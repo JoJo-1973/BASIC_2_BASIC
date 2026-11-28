@@ -7,7 +7,7 @@ PRAGMA foreign_keys = ON;
 BEGIN;
 
 INSERT INTO machine (id, code, name, manufacturer, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
-INSERT INTO dialect (id, code, name, version, author, year, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '4K ROM', 'John Grant (Nine Tiles)', 1980, 'Integer-only BASIC. Statement keywords are entered with a single key.');
+INSERT INTO dialect (id, code, name, version, author, year, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '4K ROM', 'John Grant (Nine Tiles)', 1980, 'Integer-only BASIC.');
 INSERT INTO layer (id, code, name, kind, author, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K ROM)', 'CORE', 'John Grant (Nine Tiles)', 1980);
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (1, 1, 1);
 INSERT INTO machine_dialect (machine_id, dialect_id, medium, is_default) VALUES (1, 1, 'ROM', 1);
@@ -270,7 +270,7 @@ INSERT INTO screen_code (machine_id, code, glyph_code, notes) VALUES (1, 189, 18
 INSERT INTO screen_code (machine_id, code, glyph_code, notes) VALUES (1, 190, 190, 'Inverse video');
 INSERT INTO screen_code (machine_id, code, glyph_code, notes) VALUES (1, 191, 191, 'Inverse video');
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 0, 'TESTED', 'PRINTABLE', 0);
-INSERT INTO character_code (layer_id, code, evidence, kind, name, action, notes) VALUES (1, 1, 'TESTED', 'CONTROL', 'String terminator', 'Ends a string', 'Not printable (PRINT CHR$(1) prints nothing). It ends the strings in the variables area and is the byte with which typed quotes are stored in the program. The printable quote is code 212.');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action, notes) VALUES (1, 1, 'TESTED', 'CONTROL', 'String terminator', 'Ends a string', 'Not printable (PRINT CHR$(1) prints nothing). It ends the strings in the variables area and is the byte with which typed quotes are stored in the program. The printable quote is code $D4.');
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 2, 'TESTED', 'PRINTABLE', 2);
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 3, 'TESTED', 'PRINTABLE', 3);
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 4, 'TESTED', 'PRINTABLE', 4);
@@ -510,11 +510,11 @@ INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 237, 'TES
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 238, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 239, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 240, 'TESTED', 'TOKEN');
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 241, 'TESTED', 'UNUSED', 15, 'Printed as ''?''');
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 242, 'TESTED', 'UNUSED', 15, 'Printed as ''?''');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 241, 'TESTED', 'UNUSED', 15, 'Printed as ''?'' (entered in K mode by the key L)');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 242, 'TESTED', 'UNUSED', 15, 'Printed as ''?'' (entered in K mode by the key M)');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 243, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 244, 'TESTED', 'TOKEN');
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 245, 'TESTED', 'UNUSED', 15, 'Printed as ''?''');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 245, 'TESTED', 'UNUSED', 15, 'Printed as ''?'' (entered in K mode by the key P)');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 246, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 247, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 248, 'TESTED', 'TOKEN');
@@ -524,7 +524,7 @@ INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 251, 'TES
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 252, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 253, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 254, 'TESTED', 'TOKEN');
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 255, 'TESTED', 'UNUSED', 15, 'Printed as ''?''');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 255, 'TESTED', 'UNUSED', 15, 'Printed as ''?'' (entered in K mode by the key Z)');
 
 INSERT INTO memory_area (layer_id, area, prologue, epilogue, notes, evidence) VALUES (1, 'PROGRAM', '', '$00, $00', NULL, 'MANUAL');
 INSERT INTO memory_area (layer_id, area, prologue, epilogue, notes, evidence) VALUES (1, 'VARIABLES', '', '$80', NULL, 'MANUAL');
@@ -532,27 +532,28 @@ INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_o
 INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_order, description, evidence) VALUES (1, 2, 'Line text', 2, NULL, NULL, 'Tokenized text of the line.', 'MANUAL');
 INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_order, description, evidence) VALUES (1, 3, 'NEWLINE', NULL, 1, NULL, '$76.', 'MANUAL');
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'CHARACTER_CODES';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'The ZX80 BASIC has no keyboard codes.' FROM table_kind WHERE code = 'KEYBOARD_CODES';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Reports are shown as n/m: n = error code (0 = no error), m = line number (-2 for a direct command).' FROM table_kind WHERE code = 'ERRORS';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'PARTIAL', 'The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.' FROM table_kind WHERE code = 'KEYBOARD_CODES';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).' FROM table_kind WHERE code = 'ERRORS';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'OPERATOR_PRECEDENCE';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'PROGRAM_LAYOUT';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).' FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE).' FROM table_kind WHERE code = 'PROGRAM_LAYOUT';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'The ZX80 has no sound.' FROM table_kind WHERE code = 'MUSICAL_NOTES';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'GLYPHS';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'SCREEN_CODES';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'Black and white display.' FROM table_kind WHERE code = 'COLORS';
+INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'No monitor: the ROM starts BASIC at power-on.' FROM table_kind WHERE code = 'FIRMWARE_COMMANDS';
 
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (1, 'Sinclair ZX80 Operating Manual - A Course in BASIC Programming', 'Hugo Davenport', 'Science of Cambridge Ltd', 1980, 'MANUAL', NULL, 'Second edition');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (2, 'An Assembly Listing of the ROM of the Sinclair ZX80', 'Geoff Wearmouth', NULL, 2002, 'WEB', NULL, 'Commented disassembly of the 4K ROM');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (3, 'ZX80 character set', 'Wikipedia', NULL, NULL, 'WEB', 'https://en.wikipedia.org/wiki/ZX80_character_set', NULL);
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (4, 'ZX80 keyboard layout', 'Grant Searle', NULL, NULL, 'IMAGE', NULL, 'Drawing of the original keyboard legends: data/sources/zx80_keyboard.png');
 
-INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type. Out of range: error 6.');
+INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type.');
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (2, 1, 'STRING', 'String', '$', 4, NULL, NULL, NULL, 'Any length, including empty, limited only by memory. The character with code 1 acts as terminator.');
 
 INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (1, 1, 'NUMERIC', 'Numeric variable', 1, 0, 'letter followed by letters or digits', '^[A-Z][A-Z0-9]*$', 0, 0, 'A, AB3', 'No length limit.');
 INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (2, 1, 'STRING', 'String variable', 2, 0, 'one letter followed by $', '^[A-Z]\$$', 1, 0, 'A$, Z$', 'At most 26 string variables.');
-INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (3, 1, 'NUMERIC_ARRAY', 'Numeric array', 1, 1, 'one letter; an element is written with one integer subscript in parentheses', '^[A-Z]$', 1, 0, 'B(5), F(12)', 'One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended). The manual describes integer arrays only.');
+INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (3, 1, 'NUMERIC_ARRAY', 'Numeric array', 1, 1, 'one letter; an element is written with one integer subscript in parentheses', '^[A-Z]$', 1, 0, 'B(5), F(12)', 'One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended).');
 INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (4, 1, 'LOOP_CONTROL', 'Loop control variable', 1, 0, 'one letter', '^[A-Z]$', 1, 0, 'I', NULL);
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (1, 1, 'Name of one character', 1, 'Name', 0, 1, NULL, 'Character code of the letter OR $60.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (1, 1, 'Name of one character', 2, 'Value', 1, 2, 'LITTLE', NULL, 'MANUAL');
@@ -563,13 +564,13 @@ INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, positi
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (2, 1, NULL, 1, 'Name', 0, 1, NULL, 'Character code of the letter AND $1F OR $80.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (2, 1, NULL, 2, 'Characters', 1, NULL, NULL, 'Character codes of the string, from the first to the last.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (2, 1, NULL, 3, 'Terminator', NULL, 1, NULL, '$01.', 'MANUAL');
-INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (3, 1, NULL, 1, 'Name', 0, 1, NULL, 'Character code of the letter AND $1F OR $90.', 'MANUAL');
+INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (3, 1, NULL, 1, 'Name', 0, 1, NULL, 'Character code of the letter AND $1F OR $A0.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (3, 1, NULL, 2, 'Size', 1, 1, NULL, 'Size of the array, n.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (3, 1, NULL, 3, 'Elements', 2, NULL, 'LITTLE', 'Elements from 0 to n, 2 bytes each: element k at offset 2*(k+1).', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (4, 1, NULL, 1, 'Name', 0, 1, NULL, 'Character code of the letter AND $1F OR $E0.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (4, 1, NULL, 2, 'Value', 1, 2, 'LITTLE', NULL, 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (4, 1, NULL, 3, 'Upper limit', 3, 2, 'LITTLE', 'End value of the FOR loop.', 'MANUAL');
-INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (4, 1, NULL, 4, 'FOR line', 5, 2, 'BIG', 'Number of the line where the FOR loop is defined, plus 1.', 'MANUAL');
+INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (4, 1, NULL, 4, 'FOR line', 5, 2, 'LITTLE', 'Number of the line where the FOR loop is defined, plus 1.', 'MANUAL');
 
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (1, 1, 'NUM_LITERAL', 'Numeric literal', 'LITERAL', 1, NULL, NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (2, 1, 'STR_LITERAL', 'String literal', 'LITERAL', 4, NULL, 'Enclosed in quotes.');
@@ -584,7 +585,7 @@ INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, var
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (11, 1, 'STATEMENT', 'Statement', 'STATEMENT', NULL, NULL, NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (12, 1, 'CONDITION', 'Condition', 'CONDITION', 1, NULL, 'Usually a relational expression, whose terms can also be strings (A$="Y"); its numeric value is read with the truth test: 0 = false, otherwise true.');
 
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Entering line 0 gives an error.' FROM feature_kind WHERE code = 'LINE_NUMBERS';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 1, NULL FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Mandatory', 1, 'Every statement starts with a keyword.' FROM feature_kind WHERE code = 'LET';
@@ -597,31 +598,33 @@ INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, 'With the K cursor a key enters the whole keyword; functions are typed letter by letter.' FROM feature_kind WHERE code = 'MODAL_KEYBOARD';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '8 columns', 1, '4 zones on the 32-column screen.' FROM feature_kind WHERE code = 'TAB_ZONE_WIDTH';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'VARIABLE_TAB_STOPS';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '0', 1, '`DIM A(n)` creates the elements A(0) to A(n).' FROM feature_kind WHERE code = 'ARRAY_BASE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Dynamic', 0, 'Strings of any length, the empty string included; no DIM for strings.' FROM feature_kind WHERE code = 'STRING_STORAGE';
 
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OK', 0, '0/n', 'No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/n', 'NEXT with a variable that is not the counter of an active FOR loop.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'VARIABLE_NOT_FOUND', 2, '2/n', 'Undefined variable (also an array that has not been dimensioned).');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'SUBSCRIPT_OUT_OF_RANGE', 3, '3/n', 'Array subscript out of range, or error while computing the subscript.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OUT_OF_MEMORY', 4, '4/n', 'Out of memory for a new variable, a longer string or the screen.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'SCREEN_FULL', 5, '5/n', 'No more room on the screen (PRINT).');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OVERFLOW', 6, '6/n', 'Result outside the range from -32768 to 32767.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'RETURN_WITHOUT_GOSUB', 7, '7/n', 'RETURN without a matching GO SUB.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'INPUT_AS_COMMAND', 8, '8/n', 'INPUT can only be used in a program.');
-INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'STOP', 9, '9/n', 'STOP statement executed; CONTINUE resumes from the next line.');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'ARRAY_ELEMENT', 'VARIABLE_NOT_FOUND', 'The array has not been dimensioned.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'ARRAY_ELEMENT', 'SUBSCRIPT_OUT_OF_RANGE', 'Subscript out of range, or an error while computing it.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'OPERATOR_CLASS', 'ARITHMETIC', 'OVERFLOW', 'The result is outside the range from -32768 to 32767.', 0);
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OK', 0, '0/m', 'No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/m', 'NEXT with a variable that is not the counter of an active FOR loop.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'VARIABLE_NOT_FOUND', 2, '2/m', 'Undefined variable (also an array that has not been dimensioned).');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'SUBSCRIPT_OUT_OF_RANGE', 3, '3/m', 'Array subscript out of range, or error while computing the subscript.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OUT_OF_MEMORY', 4, '4/m', 'Out of memory for a new variable, a longer string or the screen.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'SCREEN_FULL', 5, '5/m', 'No more room on the screen (PRINT).');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OVERFLOW', 6, '6/m', 'Result outside the range from -32768 to 32767.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'RETURN_WITHOUT_GOSUB', 7, '7/m', 'RETURN without a matching GO SUB.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'INPUT_AS_COMMAND', 8, '8/m', 'INPUT can only be used in a program.');
+INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'STOP', 9, '9/m', 'STOP statement executed; CONTINUE resumes from the next line.');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'STR_EXPR', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'CONDITION', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'ARRAY_ELEMENT', 'VARIABLE_NOT_FOUND', 'The array has not been dimensioned.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'ARRAY_ELEMENT', 'SUBSCRIPT_OUT_OF_RANGE', 'Subscript out of range, or an error while computing it.', 1);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'OPERATOR_CLASS', 'ARITHMETIC', 'OVERFLOW', 'The result is outside the range from -32768 to 32767.', 1);
 
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (1, 1, '"', 'String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: 10 PRINT "ABC" is stored as 0 10 244 1 38 39 40 1 118), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code 212.');
+INSERT INTO keyword (id, layer_id, text, notes) VALUES (1, 1, '"', 'String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: 10 PRINT "ABC" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.');
 INSERT INTO token (keyword_id, hex_value) VALUES (1, '01');
 INSERT INTO abbreviation (keyword_id, text) VALUES (1, 'SHIFT + Y');
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (2, 1, 'THEN', NULL);
@@ -757,9 +760,114 @@ INSERT INTO keyword (id, layer_id, text, notes) VALUES (47, 1, 'TL$', 'Function:
 INSERT INTO abbreviation (keyword_id, text) VALUES (47, '');
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (48, 1, 'USR', 'Function: typed letter by letter, it has no token.');
 INSERT INTO abbreviation (keyword_id, text) VALUES (48, '');
+INSERT INTO key_code (layer_id, machine_id, operation, key, modifier, code, read_with, keyword_id, hw_x, hw_y, is_modifier, notes) VALUES (1, 1, 'ADD', 'SHIFT', NULL, NULL, NULL, NULL, 0, 0, 1, 'Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2].');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'L mode', 63, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'K mode', 255, NULL, 'Not a keyword: the code is unused and prints ''?''.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'SHIFT', 14, NULL, 'Enters `:`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'L mode', 61, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'K mode', 253, 39, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'SHIFT', 215, 4, 'Enters `;`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'L mode', 40, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'K mode', 232, 21, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'SHIFT', 15, NULL, 'Enters `?`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'L mode', 59, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'K mode', 251, 37, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'SHIFT', 223, 12, 'Enters `/`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'L mode', 38, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'K mode', 230, 19, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'SHIFT', 9, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'L mode', 56, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'K mode', 248, 34, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'SHIFT', 8, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'L mode', 41, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'K mode', 233, 22, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'SHIFT', 6, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'L mode', 43, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'K mode', 235, 24, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'SHIFT', 7, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'L mode', 44, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'K mode', 236, 25, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'SHIFT', 11, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'L mode', 54, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'K mode', 246, 32, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'SHIFT', 2, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'L mode', 60, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'K mode', 252, 38, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'SHIFT', 3, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'L mode', 42, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'K mode', 234, 23, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'SHIFT', 4, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'L mode', 55, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'K mode', 247, 33, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'SHIFT', 5, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'L mode', 57, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'K mode', 249, 35, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'SHIFT', 10, NULL, 'Graphic character.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '1', 'Keyboard routine of the ROM, then the editor', 0, 3, 0, NULL, 29, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '1', 'Keyboard routine of the ROM, then the editor', 0, 3, 0, 'SHIFT', 219, 8, 'Enters `NOT`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '2', 'Keyboard routine of the ROM, then the editor', 1, 3, 0, NULL, 30, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '2', 'Keyboard routine of the ROM, then the editor', 1, 3, 0, 'SHIFT', 224, 13, 'Enters `AND`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '3', 'Keyboard routine of the ROM, then the editor', 2, 3, 0, NULL, 31, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '3', 'Keyboard routine of the ROM, then the editor', 2, 3, 0, 'SHIFT', 213, 2, 'Enters `THEN`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '4', 'Keyboard routine of the ROM, then the editor', 3, 3, 0, NULL, 32, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '4', 'Keyboard routine of the ROM, then the editor', 3, 3, 0, 'SHIFT', 214, 3, 'Enters `TO`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '5', 'Keyboard routine of the ROM, then the editor', 4, 3, 0, NULL, 33, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '5', 'Keyboard routine of the ROM, then the editor', 4, 3, 0, 'SHIFT', 114, NULL, 'Editing key: cursor left.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '0', 'Keyboard routine of the ROM, then the editor', 0, 4, 0, NULL, 28, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '0', 'Keyboard routine of the ROM, then the editor', 0, 4, 0, 'SHIFT', 119, NULL, 'Editing key: rubout.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '9', 'Keyboard routine of the ROM, then the editor', 1, 4, 0, NULL, 37, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '9', 'Keyboard routine of the ROM, then the editor', 1, 4, 0, 'SHIFT', 116, NULL, 'Editing key: home.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '8', 'Keyboard routine of the ROM, then the editor', 2, 4, 0, NULL, 36, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '8', 'Keyboard routine of the ROM, then the editor', 2, 4, 0, 'SHIFT', 115, NULL, 'Editing key: cursor right.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '7', 'Keyboard routine of the ROM, then the editor', 3, 4, 0, NULL, 35, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '7', 'Keyboard routine of the ROM, then the editor', 3, 4, 0, 'SHIFT', 112, NULL, 'Editing key: cursor up.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '6', 'Keyboard routine of the ROM, then the editor', 4, 4, 0, NULL, 34, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '6', 'Keyboard routine of the ROM, then the editor', 4, 4, 0, 'SHIFT', 113, NULL, 'Editing key: cursor down.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'L mode', 53, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'K mode', 245, NULL, 'Not a keyword: the code is unused and prints ''?''.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'SHIFT', 222, 11, 'Enters `*`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'L mode', 52, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'K mode', 244, 31, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'SHIFT', 217, 6, 'Enters `)`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'L mode', 46, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'K mode', 238, 27, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'SHIFT', 218, 7, 'Enters `(`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'L mode', 58, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'K mode', 250, 36, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'SHIFT', 13, NULL, 'Enters `$`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'L mode', 62, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'K mode', 254, 40, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'SHIFT', 1, 1, 'Enters `"`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'NEWLINE', 'Keyboard routine of the ROM, then the editor', 0, 6, 0, NULL, 118, NULL, 'NEWLINE: ends and enters the line.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'NEWLINE', 'Keyboard routine of the ROM, then the editor', 0, 6, 0, 'SHIFT', 117, NULL, 'Editing key: edit.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'L mode', 49, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'K mode', 241, NULL, 'Not a keyword: the code is unused and prints ''?''.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'SHIFT', 227, 16, 'Enters `=`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'L mode', 48, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'K mode', 240, 29, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'SHIFT', 221, 10, 'Enters `+`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'L mode', 47, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'K mode', 239, 28, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'SHIFT', 220, 9, 'Enters `-`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'L mode', 45, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'K mode', 237, 26, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'SHIFT', 226, 15, 'Enters `**`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'SPACE', 'Keyboard routine of the ROM, then the editor', 0, 7, 0, NULL, 0, NULL, 'Space.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'SPACE', 'Keyboard routine of the ROM, then the editor', 0, 7, 0, 'SHIFT', 12, NULL, 'UK currency symbol (pound sign).');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '.', 'Keyboard routine of the ROM, then the editor', 1, 7, 0, NULL, 27, NULL, NULL);
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', '.', 'Keyboard routine of the ROM, then the editor', 1, 7, 0, 'SHIFT', 216, 5, 'Enters `,`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'L mode', 50, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'K mode', 242, NULL, 'Not a keyword: the code is unused and prints ''?''.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'SHIFT', 228, 17, 'Enters `>`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'L mode', 51, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'K mode', 243, 30, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'SHIFT', 229, 18, 'Enters `<`.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'L mode', 39, NULL, 'The letter.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'K mode', 231, 20, 'Enters the keyword.');
+INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'SHIFT', 225, 14, 'Enters `OR`.');
 
 -- LIST
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (1, 1, 'LIST', 2, 'Lists the program from a given line, which becomes the current line.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (1, 1, 'LIST', 1, 'Lists the program from a given line, which becomes the current line.', 'Can also be used in a program (tested on the machine). In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (1, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (1, 1, 1, NULL, NULL, 'LIST n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (1, 1, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line to start from; without an argument it is 0. An error while computing n is not reported.', 'MANUAL');
@@ -774,7 +882,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (1, NULL, 1, 'List from a line', 'Line 100 becomes the current line. If it does not exist, the listing starts from the next line.', 'LIST 100', 'The program from line 100 onwards.', 1, NULL);
 
 -- RUN
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (2, 1, 'RUN', 2, 'Runs the program: same as CLEAR followed by GO TO n.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (2, 1, 'RUN', 1, 'Runs the program: same as CLEAR followed by GO TO n.', 'Can also be used in a program (tested on the machine).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (2, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (2, 2, 1, NULL, NULL, 'RUN n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (2, 2, 'n', 'NONE', NULL, 'NEXT_LINE', 'Starting line; without an argument it is 1.', 'MANUAL');
@@ -787,29 +895,40 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (2, NULL, 2, 'Run from a line', 'Clears the variables and runs the program from line 100.', 'RUN 100', NULL, 1, NULL);
 
 -- NEW
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (3, 1, 'NEW', 2, 'Returns the computer to its power-on state: erases program and variables.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (3, 1, 'NEW', 1, 'Returns the computer to its power-on state: erases program and variables.', 'Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. In the ROM listing [2] NEW is no more than a reset: it starts the initialisation again, which clears all RAM, the system variables included (so the line kept for CONTINUE is 0 again).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (3, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (3, 3, 1, NULL, NULL, 'NEW', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9, 3, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (10, 3, 9, 1, 'KEYWORD', 0, NULL, 32);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 3, id, 'FULL', NULL FROM action WHERE code = 'PROG_NEW';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, NULL, 1, 'Erase everything', 'Program and variables are erased, as at power-on.', 'NEW', 'An empty screen.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, NULL, 2, 'NEW in a program', 'Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and clears the screen, and the run stops, so line 30 never runs. Program written by the editor.', '10 PRINT "NOW YOU SEE ME..."
+20 NEW
+30 PRINT "AND NOW YOU DON''T"', 'A blank screen with only the cursor; no program is left.', 1, NULL);
 
 -- CONTINUE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (4, 1, 'CONTINUE', 2, 'Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (4, 1, 'CONTINUE', 1, 'Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.', 'Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report 5/20 in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).
+
+It is not one of the System commands of the ROM, but it can be used in a program.', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (4, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (4, 4, 1, NULL, NULL, 'CONTINUE', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (11, 4, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (12, 4, 11, 1, 'KEYWORD', 0, NULL, 35);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 4, id, 'FULL', NULL FROM action WHERE code = 'FLOW_CONTINUE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, NULL, 1, 'Resume after STOP', 'RUN stops at line 10 with report 9/10; CONTINUE resumes from line 20.', '10 STOP
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, NULL, 1, 'CONTINUE in a program', 'Run it right after switching on (no earlier interruption): CONTINUE at line 30 acts like GO TO 0. Program written by the editor.', '10 PRINT "LINE1"
+20 PRINT "LINE2"
+30 CONTINUE
+40 PRINT "LINE3"', 'LINE1 and LINE2 alternate until the screen is full: report 5/20.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, NULL, 2, 'CONTINUE after that run', 'Typed after the previous example: the system variable still holds the line of the last interruption.', 'CONTINUE', 'A screen full of LINE2.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, NULL, 3, 'RUN after that run', 'Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.', 'RUN', 'LINE1 once, then LINE2 until the screen is full.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, NULL, 4, 'Resume after STOP', 'RUN stops at line 10 with report 9/10; CONTINUE resumes from line 20.', '10 STOP
 20 PRINT "AGAIN"
 RUN
 CONTINUE', '9/10
 AGAIN', 1, NULL);
 
 -- SAVE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (5, 1, 'SAVE', 2, 'Saves system variables, program and variables to tape, preceded by 5 seconds of silence.', 'Meant as a command, not as a program statement.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (5, 1, 'SAVE', 1, 'Saves system variables, program and variables to tape, preceded by 5 seconds of silence.', 'Can also be used in a program (tested on the machine). In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (5, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (5, 5, 1, NULL, NULL, 'SAVE', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (13, 5, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -818,7 +937,9 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 5, id, 'FUL
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (5, NULL, 1, 'Save to tape', 'Start the tape recorder in record before pressing NEWLINE: system variables, program and variables are saved.', 'SAVE', NULL, 1, NULL);
 
 -- LOAD
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (6, 1, 'LOAD', 2, 'Loads from tape system variables, program and variables saved with SAVE.', 'BREAK during the leader keeps the program in memory; BREAK after the data has started is the same as NEW.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (6, 1, 'LOAD', 1, 'Loads from tape system variables, program and variables saved with SAVE.', 'BREAK during the leader keeps the program in memory; BREAK after the data has started is the same as NEW.
+
+Can also be used in a program (tested on the machine). In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (6, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (6, 6, 1, NULL, NULL, 'LOAD', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (15, 6, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -827,9 +948,9 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 6, id, 'FUL
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (6, NULL, 1, 'Load from tape', 'Start the tape recorder in play: the first program found is loaded with its variables.', 'LOAD', NULL, 1, NULL);
 
 -- LET
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (7, 1, 'LET', 1, 'Assigns a value to a variable.', 'An empty string is made only of the name byte and the terminator $01.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (7, 1, 'LET', 1, 'Assigns a value to a variable.', 'An empty string is made only of the name byte and the terminator $01.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (7, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (7, 7, 1, NULL, NULL, NULL, 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (7, 7, 1, NULL, NULL, 'LET variable = expression', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (3, 7, 'variable', 'NONE', NULL, NULL, 'Numeric variable, string variable or array element.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (4, 7, 'expression', 'NONE', NULL, NULL, 'Of the same type as the variable.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (17, 7, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -856,9 +977,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT B(2)', '7', 1, NULL);
 
 -- PRINT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (8, 1, 'PRINT', 1, 'Writes on the upper part of the screen.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (8, 1, 'PRINT', 1, 'Writes on the upper part of the screen.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (8, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (8, 8, 1, NULL, ''';'' joins the items; '','' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.', 'PRINT list', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (8, 8, 1, NULL, ''';'' joins the items; '','' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.', 'PRINT <list>', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (5, 8, 'item', 'NONE', NULL, NULL, 'Numeric or string expression. Strings appear without quotes, numbers as with STR$.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (30, 8, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (31, 8, 30, 1, 'KEYWORD', 0, NULL, 31);
@@ -881,7 +1002,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (8, NULL, 2, 'Print zones', 'The comma moves to the next zone (columns 9, 17, 25).', 'PRINT 1,2,3,4', 'Four numbers in the four 8-column zones of the line.', 1, NULL);
 
 -- INPUT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (9, 1, 'INPUT', 1, 'Reads a value from the keyboard and assigns it to a variable.', 'Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (9, 1, 'INPUT', 1, 'Reads a value from the keyboard and assigns it to a variable.', 'Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted.', 'PROGRAM');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (9, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (9, 9, 1, NULL, NULL, 'INPUT dest', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (6, 9, 'destination', 'NONE', NULL, NULL, 'Numeric variable, string variable or array element. An expression can be typed.', 'MANUAL');
@@ -900,7 +1021,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT A$', 'HELLO', 1, NULL);
 
 -- IF
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (10, 1, 'IF', 1, 'Executes the statement after THEN if the condition is not zero.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (10, 1, 'IF', 1, 'Executes the statement after THEN if the condition is not zero.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (10, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (10, 10, 1, NULL, NULL, 'IF n THEN statement', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (7, 10, 'condition', 'NONE', NULL, NULL, 'False if 0, true otherwise. Comparisons give -1 or 0.', 'MANUAL');
@@ -916,10 +1037,10 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 IF A$="Y" THEN PRINT "YES"', 'YES', 1, NULL);
 
 -- GO TO
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (11, 1, 'GO TO', 1, 'Jumps to the given line.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (11, 1, 'GO TO', 1, 'Jumps to the given line.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (11, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (11, 11, 1, NULL, NULL, 'GO TO n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (9, 11, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line number (also an expression). Beyond the end of the program execution stops with 0/n.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (9, 11, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line number (also an expression). Beyond the end of the program execution stops with 0/m.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (56, 11, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (57, 11, 56, 1, 'KEYWORD', 0, NULL, 25);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (58, 11, 56, 2, 'PARAMETER', 0, NULL, 9, 3);
@@ -930,10 +1051,10 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "HERE"', 'HERE', 1, NULL);
 
 -- GO SUB
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (12, 1, 'GO SUB', 1, 'Calls the subroutine that starts at the given line; RETURN goes back to the next line.', 'Subroutines can call themselves.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (12, 1, 'GO SUB', 1, 'Calls the subroutine that starts at the given line; RETURN goes back to the next line.', 'Subroutines can call themselves.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (12, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (12, 12, 1, NULL, NULL, 'GO SUB n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (10, 12, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line number (also an expression). Beyond the end of the program execution stops with 0/n.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (10, 12, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line number (also an expression). Beyond the end of the program execution stops with 0/m.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (59, 12, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (60, 12, 59, 1, 'KEYWORD', 0, NULL, 37);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (61, 12, 59, 2, 'PARAMETER', 0, NULL, 10, 3);
@@ -946,7 +1067,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 9/20', 1, NULL);
 
 -- RETURN
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (13, 1, 'RETURN', 1, 'Goes back to the line after the last GO SUB executed.', 'Without a matching GO SUB: error 7.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (13, 1, 'RETURN', 1, 'Goes back to the line after the last GO SUB executed.', 'Without a matching GO SUB: error 7.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (13, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (13, 13, 1, NULL, NULL, 'RETURN', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (62, 13, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -961,7 +1082,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (13, NULL, 2, 'RETURN without GO SUB', 'Report 7: RETURN without a matching GO SUB.', '10 RETURN', '7/10', 1, NULL);
 
 -- FOR...TO
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (14, 1, 'FOR...TO', 1, 'Starts a loop: the counter goes from the start value to the end value in steps of 1.', 'At the end of the loop the counter is end+1. NEXT is matched dynamically. Since the line to return to is not kept on a stack, FOR loops that are not nested can be written without causing errors.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (14, 1, 'FOR...TO', 1, 'Starts a loop: the counter goes from the start value to the end value in steps of 1.', 'At the end of the loop the counter is end+1. NEXT is matched dynamically. Since the line to return to is not kept on a stack, FOR loops that are not nested can be written without causing errors.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (14, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (14, 14, 1, NULL, NULL, 'FOR a = n TO n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (11, 14, 'a', 'NONE', NULL, NULL, 'Control variable: a single letter.', 'MANUAL');
@@ -984,7 +1105,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 3', 1, NULL);
 
 -- NEXT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (15, 1, 'NEXT', 1, 'Increments the counter and goes back to the statement after FOR if it has not passed the end value.', 'Since the line to return to of a FOR loop is not kept on a stack, FOR loops that are not nested can be written without causing errors.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (15, 1, 'NEXT', 1, 'Increments the counter and goes back to the statement after FOR if it has not passed the end value.', 'Since the line to return to of a FOR loop is not kept on a stack, FOR loops that are not nested can be written without causing errors.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (15, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (15, 15, 1, NULL, NULL, 'NEXT a', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (14, 15, 'a', 'NONE', 'NEXT_WITHOUT_FOR', NULL, 'Control variable of the loop.', 'MANUAL');
@@ -1002,7 +1123,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, NULL, 2, 'NEXT without FOR', 'Report 1: I is not the counter of an active FOR loop.', '10 NEXT I', '1/10', 1, NULL);
 
 -- STOP
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (16, 1, 'STOP', 1, 'Stops the program with code 9; CONTINUE resumes from the next line.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (16, 1, 'STOP', 1, 'Stops the program with code 9; CONTINUE resumes from the next line.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (16, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (16, 16, 1, NULL, NULL, 'STOP', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (74, 16, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1015,7 +1136,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 9/20', 1, NULL);
 
 -- DIM
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (17, 1, 'DIM', 1, 'Creates an array with subscripts from 0 to n.', 'If the array already exists, the new space is reserved but the old array is still used.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (17, 1, 'DIM', 1, 'Creates an array with subscripts from 0 to n.', 'If the array already exists, the new space is reserved but the old array is still used.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (17, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (17, 17, 1, NULL, NULL, 'DIM a(n)', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (15, 17, 'a', 'NONE', NULL, NULL, 'Array name: a single letter.', 'MANUAL');
@@ -1037,7 +1158,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, NULL, 3, 'Negative size', 'Subscript out of range.', 'DIM A(-10)', '3/-2', 1, NULL);
 
 -- CLEAR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (18, 1, 'CLEAR', 1, 'Clears all variables.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (18, 1, 'CLEAR', 1, 'Clears all variables.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (18, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (18, 18, 1, NULL, NULL, 'CLEAR', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (82, 18, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1048,7 +1169,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT A', '2/30', 1, NULL);
 
 -- CLS
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (19, 1, 'CLS', 1, 'Clears the upper part of the screen.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (19, 1, 'CLS', 1, 'Clears the upper part of the screen.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (19, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (19, 19, 1, NULL, NULL, 'CLS', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (84, 19, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1058,9 +1179,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 CLS', 'An empty screen.', 1, NULL);
 
 -- POKE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (20, 1, 'POKE', 1, 'Writes a byte to memory.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (20, 1, 'POKE', 1, 'Writes a byte to memory.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (20, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (20, 20, 1, NULL, NULL, 'POKE n,v', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (20, 20, 1, NULL, NULL, 'POKE n,n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (17, 20, 'address', 'NONE', NULL, NULL, 'Memory address.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (18, 20, 'value', 'NONE', NULL, NULL, 'Value written modulo 256.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (86, 20, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1073,7 +1194,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT PEEK(A)', '123', 1, NULL);
 
 -- RANDOMISE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (21, 1, 'RANDOMISE', 1, 'Seeds the random number generator.', 'Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (21, 1, 'RANDOMISE', 1, 'Seeds the random number generator.', 'Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (21, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (21, 21, 1, NULL, NULL, 'RANDOMISE n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (19, 21, 'n', 'NONE', NULL, NULL, 'Seed. Without an argument, or with 0, the video frame counter is used.', 'MANUAL');
@@ -1099,9 +1220,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 …', 1, NULL);
 
 -- REM
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (22, 1, 'REM', 1, 'Comment: it has no effect.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (22, 1, 'REM', 1, 'Comment: it has no effect.', '**ROM bug**: a REM with no text after it swallows the next line. The routine starts with a zero in the accumulator instead of the character after REM, so the first character it meets (here the NEWLINE that ends the line) is skipped without being compared, and the search for the end of the line goes on through the next program line, whose binary line number is skipped too (commented in the ROM listing [2]; seen on the machine). The next line is therefore never executed (and not even syntax-checked as a line of its own). The search stops early only if a byte $76 is met in that line number, i.e. when the low byte is 118 (lines 118, 374, 630...). By the ROM any text after REM, even one space, avoids it (not tested).', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (22, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (22, 22, 1, NULL, NULL, 'REM', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (22, 22, 1, NULL, NULL, 'REM any text', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (20, 22, 'text', 'NONE', NULL, NULL, 'Any text.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (95, 22, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (96, 22, 95, 1, 'KEYWORD', 0, NULL, 40);
@@ -1109,9 +1230,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (98, 22, 97, 1, 'PARAMETER', 0, NULL, 20, 10);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 22, id, 'FULL', NULL FROM action WHERE code = 'PROG_REM';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (22, NULL, 1, 'Comment', 'The line has no effect.', '10 REM GUESS THE NUMBER', NULL, 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (22, NULL, 2, 'REM with no text', 'Only A is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints A and B (not tested). Program written by the editor.', '10 PRINT "A"
+20 REM
+30 PRINT "B"', 'A
+0/20', 1, NULL);
 
 -- ABS
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (23, 1, 'ABS', 3, 'Absolute value.', '`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (23, 1, 'ABS', 3, 'Absolute value.', '`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (23, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (23, 23, 1, NULL, NULL, 'ABS(n)', 1, 'Appendix II', 1, 0, 32767, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (21, 23, 'n', 'NONE', NULL, NULL, NULL, NULL);
@@ -1125,7 +1250,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (23, NULL, 2, 'The value -32768', 'Wrong result, without any error.', 'PRINT ABS(-32767-1)', '-32768', 1, NULL);
 
 -- CHR$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (24, 1, 'CHR$', 3, 'Character with the given code.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (24, 1, 'CHR$', 3, 'Character with the given code.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (24, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (24, 24, 1, NULL, NULL, 'CHR$(n)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (22, 24, 'n', 'NONE', NULL, NULL, 'Character code, taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.', 'TESTED');
@@ -1139,7 +1264,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, NULL, 2, 'Codes above 255', 'The code is taken modulo 256.', 'PRINT CHR$(256+38)', 'A', 1, NULL);
 
 -- CODE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (25, 1, 'CODE', 3, 'Code of the first character of a string.', '`CODE("")` gives 1, the code of the string terminator.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (25, 1, 'CODE', 3, 'Code of the first character of a string.', '`CODE("")` gives 1, the code of the string terminator.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (25, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (25, 25, 1, NULL, NULL, 'CODE(s)', 1, 'Appendix II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (23, 25, 's', 'NONE', NULL, NULL, NULL, NULL);
@@ -1154,7 +1279,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, NULL, 3, 'Empty string', 'The code of the string terminator.', 'PRINT CODE("")', '1', 1, NULL);
 
 -- PEEK
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (26, 1, 'PEEK', 3, 'Byte stored at the given address.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (26, 1, 'PEEK', 3, 'Byte stored at the given address.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (26, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (26, 26, 1, NULL, NULL, 'PEEK(n)', 1, 'Appendix II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (24, 26, 'n', 'NONE', NULL, NULL, 'Memory address.', 'MANUAL');
@@ -1167,14 +1292,14 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 26, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (26, NULL, 1, 'Read a byte', '16384 is the first address of the RAM, where the system variables are.', 'PRINT PEEK(16384)', 'A number from 0 to 255.', 1, NULL);
 
 -- RND
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (27, 1, 'RND', 3, 'Random integer.', 'Algorithm (checked on an emulator against the sequences of `RANDOMISE 5` with `RND(100)` and `RND(-10)`, and of `RANDOMISE -5`):
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (27, 1, 'RND', 3, 'Random integer.', 'Algorithm (checked on an emulator against the sequences of `RANDOMISE 5` with `RND(100)` and `RND(-10)`, and of `RANDOMISE -5`):
 
 1. Let n be the seed of the pseudo-random generator (a negative seed is read as an unsigned 16-bit number: -5 becomes 65531).
 2. If n = 0, let n = 65536.
 3. Let `m = (n*77) MOD 65537`.
 4. If m = 65536, let m = 0.
 5. `RND(x)` gives `u*m/65536 + 1` (integer division), where u is x read as an unsigned 16-bit number (`x AND 65535`: -10 becomes 65526); the result is read as a signed 16-bit integer.
-6. Let n = m and go back to step 2.');
+6. Let n = m and go back to step 2.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (27, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (27, 27, 1, NULL, NULL, 'RND(n)', 1, 'Appendix II', 1, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (25, 27, 'n', 'NONE', NULL, NULL, 'With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n (see the algorithm in the notes); with n=0 it is 1.', 'TESTED');
@@ -1239,7 +1364,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 …', 1, NULL);
 
 -- STR$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (28, 1, 'STR$', 3, 'Number converted to a decimal string (1 to 6 characters, including any minus sign).', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (28, 1, 'STR$', 3, 'Number converted to a decimal string (1 to 6 characters, including any minus sign).', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (28, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (28, 28, 1, NULL, NULL, 'STR$(n)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (26, 28, 'n', 'NONE', NULL, NULL, NULL, NULL);
@@ -1253,7 +1378,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, NULL, 2, 'Negative number', 'The minus sign is part of the string.', 'PRINT STR$(-56)', '-56', 1, NULL);
 
 -- TL$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (29, 1, 'TL$', 3, 'The string without its first character.', '`TL$("")` gives the empty string, without any error.');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (29, 1, 'TL$', 3, 'The string without its first character.', '`TL$("")` gives the empty string, without any error.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (29, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (29, 29, 1, NULL, NULL, 'TL$(s)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (27, 29, 's', 'NONE', NULL, NULL, NULL, NULL);
@@ -1267,7 +1392,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (29, NULL, 2, 'Empty string', 'The result is the empty string.', 'PRINT TL$("")', 'An empty line.', 1, NULL);
 
 -- USR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (30, 1, 'USR', 3, 'Calls a machine code routine and returns its value.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (30, 1, 'USR', 3, 'Calls a machine code routine and returns its value.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (30, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (30, 30, 1, NULL, NULL, 'USR(n)', 1, 'Appendix II', 1, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (28, 30, 'n', 'NONE', NULL, NULL, 'Address of the routine.', 'MANUAL');
@@ -1280,7 +1405,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 30, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (30, NULL, 1, 'Call machine code', 'A is the address of a machine code routine ending with RET; if the routine does not change HL, the result is A.', 'PRINT USR(A)', 'The value of the HL register when the routine returns.', 1, NULL);
 
 -- **
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (31, 1, '**', 4, 'Raise to a power.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (31, 1, '**', 4, 'Raise to a power.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (31, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (31, 31, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 10, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (29, 31, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1294,7 +1419,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (31, NULL, 2, 'Overflow', '32768 is out of range: report 6, overflow.', '10 PRINT 2**15', '6/10', 1, NULL);
 
 -- -
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (32, 1, '-', 4, 'Change of sign and subtraction.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (32, 1, '-', 4, 'Change of sign and subtraction.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (32, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (32, 32, 1, 'Change of sign', NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 9, NULL, 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (31, 32, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1314,7 +1439,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (32, 33, 2, 'Subtraction', NULL, 'PRINT 10-3', '7', 1, NULL);
 
 -- *
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (33, 1, '*', 4, 'Multiplication.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (33, 1, '*', 4, 'Multiplication.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (33, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (34, 33, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 8, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (34, 34, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1327,7 +1452,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 34, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (33, NULL, 1, 'Multiplication', NULL, 'PRINT 6*7', '42', 1, NULL);
 
 -- /
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (34, 1, '/', 4, 'Integer division, truncated towards zero.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (34, 1, '/', 4, 'Integer division, truncated towards zero.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (34, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (35, 34, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 7, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (36, 35, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1343,7 +1468,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (34, NULL, 3, 'Division by zero', 'Overflow.', 'PRINT 1/0', '6/-2', 1, NULL);
 
 -- +
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (35, 1, '+', 4, 'Addition.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (35, 1, '+', 4, 'Addition.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (35, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (36, 35, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 6, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (38, 36, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1356,7 +1481,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 36, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (35, NULL, 1, 'Addition', NULL, 'PRINT 2+3', '5', 1, NULL);
 
 -- =
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (36, 1, '=', 4, 'Equal: -1 if true, 0 if false.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (36, 1, '=', 4, 'Equal: -1 if true, 0 if false.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (36, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (37, 36, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (40, 37, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1379,7 +1504,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT A$="YES"', '-1', 1, NULL);
 
 -- >
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (37, 1, '>', 4, 'Greater than: -1 if true, 0 if false.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (37, 1, '>', 4, 'Greater than: -1 if true, 0 if false.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (37, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (39, 37, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (44, 39, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1401,7 +1526,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (37, 39, 2, 'Chained comparisons', '(3>2)>1 means -1>1, which is false.', 'PRINT 3>2>1', '0', 1, NULL);
 
 -- <
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (38, 1, '<', 4, 'Less than: -1 if true, 0 if false.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (38, 1, '<', 4, 'Less than: -1 if true, 0 if false.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (38, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (41, 38, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (48, 41, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1422,14 +1547,14 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 42, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (38, 41, 1, 'Less than', 'False gives 0.', 'PRINT 3<2', '0', 1, NULL);
 
 -- NOT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (39, 1, 'NOT', 4, 'Bitwise negation: NOT n is -n-1.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (39, 1, 'NOT', 4, 'Bitwise negation: NOT n is -n-1.', 'Each bit of the result:
 
 | a | `NOT a` |
 |---|---|
 | 0 | 1 |
 | 1 | 0 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.');
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (39, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (43, 39, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 4, NULL, 2, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (52, 43, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1441,7 +1566,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (39, NULL, 2, 'NOT of a number', 'Prints -6: NOT n is -n-1.', 'PRINT NOT 5', '-6', 1, NULL);
 
 -- AND
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (40, 1, 'AND', 4, 'Bitwise conjunction.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (40, 1, 'AND', 4, 'Bitwise conjunction.', 'Each bit of the result:
 
 | a | b | `a AND b` |
 |---|---|---|
@@ -1450,7 +1575,7 @@ INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.');
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (40, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (44, 40, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 3, 'LEFT', 2, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (53, 44, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1464,7 +1589,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (40, NULL, 2, 'As a condition', '-1 AND -1 is -1: true.', 'PRINT (3>2) AND (2>1)', '-1', 1, NULL);
 
 -- OR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (41, 1, 'OR', 4, 'Bitwise disjunction.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (41, 1, 'OR', 4, 'Bitwise disjunction.', 'Each bit of the result:
 
 | a | b | `a OR b` |
 |---|---|---|
@@ -1473,7 +1598,7 @@ INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (
 | 1 | 0 | 1 |
 | 1 | 1 | 1 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.');
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (41, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (45, 41, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 2, 'LEFT', 2, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (55, 45, 'a', 'NONE', NULL, NULL, NULL, NULL);
@@ -1486,7 +1611,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 45, id, 'FU
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (41, NULL, 1, 'All the bits', 'Prints 255.', 'PRINT 85 OR 170', '255', 1, NULL);
 
 -- ( )
-INSERT INTO entry (id, layer_id, name, category_id, description, notes) VALUES (42, 1, '( )', 4, 'Parentheses: the expression inside is evaluated before what surrounds it.', NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (42, 1, '( )', 4, 'Parentheses: the expression inside is evaluated before what surrounds it.', NULL, NULL);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (42, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (46, 42, 1, NULL, NULL, NULL, 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, 8, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (57, 46, 'e', 'NONE', NULL, NULL, 'Numeric or string expression.', 'MANUAL');
@@ -1508,5 +1633,96 @@ INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (24, 25, 'SEE_AL
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (26, 20, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (27, 21, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (5, 6, 'SEE_ALSO');
+INSERT INTO procedure (id, code, name, dialect_id, machine_id, detail, description, verified) VALUES (1, 'ZX80_INKEY', 'INKEY$ emulation (read one key without waiting)', 1, NULL, 'STEPS', 'The ZX80 has no INKEY$: the keyboard is read only by the editor, which waits for a key. This routine of 80 bytes scans the keyboard **once** and returns at once, so a BASIC loop can poll the keys (games, menus). It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with `USR`.
+
+**Result** (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table (L mode, with the SHIFT plane if SHIFT is held: letters 38-63, digits 28-37, and so on); **-1** = no key; **-2** = more than one key. SHIFT alone counts as no key. The code is the same that `CODE` gives for the character.
+
+**Caveats.** (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine and the editor (inferred from the ROM listing); a game must accept this or show the picture another way. A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) is possible but is not INKEY$. (2) The routine uses no system variable and preserves IY, as USR requires. (3) Line 1 must stay: if the REM line is edited, deleted, or the program is moved, the address changes. (4) Checked only on our own Z80 emulator against the ROM key table (all 78 keys, no key, two keys); not on a real machine or a reference emulator.', 0);
+INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expected_result) VALUES (1, 1, 'BASIC', '1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X', 22, 'The line is listed with the 80 characters.');
+INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expected_result) VALUES (1, 2, 'TEXT', 'Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
+POKE 16427,33
+POKE 16428,255
+POKE 16429,255
+POKE 16430,6
+POKE 16431,254
+POKE 16432,72
+POKE 16433,237
+POKE 16434,120
+POKE 16435,246
+POKE 16436,1
+POKE 16437,246
+POKE 16438,224
+POKE 16439,87
+POKE 16440,47
+POKE 16441,254
+POKE 16442,1
+POKE 16443,159
+POKE 16444,176
+POKE 16445,165
+POKE 16446,111
+POKE 16447,124
+POKE 16448,162
+POKE 16449,103
+POKE 16450,203
+POKE 16451,0
+POKE 16452,237
+POKE 16453,120
+POKE 16454,56
+POKE 16455,237
+POKE 16456,31
+POKE 16457,203
+POKE 16458,20
+POKE 16459,68
+POKE 16460,77
+POKE 16461,121
+POKE 16462,60
+POKE 16463,40
+POKE 16464,38
+POKE 16465,203
+POKE 16466,40
+POKE 16467,159
+POKE 16468,246
+POKE 16469,38
+POKE 16470,46
+POKE 16471,5
+POKE 16472,149
+POKE 16473,133
+POKE 16474,55
+POKE 16475,203
+POKE 16476,25
+POKE 16477,56
+POKE 16478,250
+POKE 16479,12
+POKE 16480,32
+POKE 16481,17
+POKE 16482,72
+POKE 16483,45
+POKE 16484,46
+POKE 16485,1
+POKE 16486,32
+POKE 16487,241
+POKE 16488,95
+POKE 16489,22
+POKE 16490,0
+POKE 16491,33
+POKE 16492,107
+POKE 16493,0
+POKE 16494,25
+POKE 16495,110
+POKE 16496,38
+POKE 16497,0
+POKE 16498,201
+POKE 16499,33
+POKE 16500,254
+POKE 16501,255
+POKE 16502,201
+POKE 16503,33
+POKE 16504,255
+POKE 16505,255
+POKE 16506,201
+This writes the machine code over the REM text.', NULL, 'No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.');
+INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expected_result) VALUES (1, 3, 'BASIC', 'LET K=USR(16427)', 30, 'K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20.');
+INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expected_result) VALUES (1, 4, 'BASIC', 'PRINT K', 8, 'Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; with no key, -1.');
+INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) SELECT 1, id, 'PARTIAL', 'Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.' FROM action WHERE code = 'IO_KEY';
 
 COMMIT;

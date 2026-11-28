@@ -7,7 +7,7 @@
 <dl class="facts">
   <dt>Layer</dt><dd><code>{{ layer.code }}</code> — {{ layer.name }}</dd>
   <dt>Dialects</dt><dd>{% for x in dialects %}<a href="{{ root }}{{ dialect_url(x) }}">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% else %}<em>none</em>{% endfor %}</dd>
-  {% if tokens %}<dt>Token</dt><dd>{% for t in tokens %}<code>${{ t.hex }}</code>{% if t.machine %} <small>({{ t.machine.name }})</small>{% endif %}{% if t.notes %} <small>— {{ (t.notes)|mdi }}</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+  {% if tokens %}<dt>{{ 'Tokens' if tokens|length > 1 else 'Token' }}</dt><dd>{% for t in tokens %}<code>${{ t.hex }}</code>{% if t.context %} {{ t.context }}{% endif %}{% if t.machine %} <small>({{ t.machine.name }})</small>{% endif %}{% if t.notes %} <small>— {{ (t.notes)|mdi }}</small>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}
   {% if abbr %}<dt>Abbreviation</dt><dd>{% for a in abbr %}{% if a.text %}<code>{{ a.text }}</code>{% else %}<em>none</em>{% endif %}{% if a.machine %} <small>({{ a.machine.name }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
 </dl>
 {% if k.notes %}<div class="md">{{ k.notes|md }}</div>{% endif %}
@@ -19,7 +19,7 @@
   <tbody>
   {% for x in entries %}
   <tr>
-    <td class="name"><a href="{{ root }}{{ entry_url(x.e) }}">{{ x.e.name }}</a><br><small>{{ x.category.name|lower }}</small></td>
+    <td class="name"><a href="{{ root }}{{ entry_url(x.e) }}">{{ x.e.name }}</a>{% if x.e.implemented == 0 %} <span class="tag unimpl">not implemented</span>{% endif %}<br><small>{{ x.category.name|lower }}</small></td>
     <td>{% for f in x.forms %}
         {% if f.f.title and x.forms|length > 1 %}<small>{{ f.f.title }}</small>{% endif %}
         <code class="syntax">{% if f.syntax %}{{ f.syntax }}{% else %}{{ f.f.original_syntax or '' }}{% endif %}</code>{% if not loop.last %}<br>{% endif %}

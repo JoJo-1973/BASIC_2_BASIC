@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CONTINUE · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -21,13 +21,14 @@
 </header>
 <main>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
-<a class="prev" rel="prev" href="../entries/STOP-16.html" title="Previous entry (←)">‹ <span>STOP</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">17 / 42</a>
-<a class="next" rel="next" href="../entries/LIST-1.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<a class="prev" rel="prev" href="../entries/CLS-19.html" title="Previous entry (←)">‹ <span>CLS</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">3 / 42</a>
+<a class="next" rel="next" href="../entries/DIM-17.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
 
 <p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
-<h1><span class="entry-name">CONTINUE</span> <span class="category">Direct command</span></h1>
+<h1><span class="entry-name">CONTINUE</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
   <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
   <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
 </dl>
@@ -47,8 +48,28 @@
     <p><a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a> Resume after a stop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Resume an interrupted program</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span><ol class="steps">
+  <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Resume an interrupted program</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span><ol class="steps">
+  <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Resume an interrupted program</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span><ol class="steps">
+  <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Resume an interrupted program</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span><ol class="steps">
+  <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
+</ol>
+</div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
-<a href="../entries/STOP-100017.html">STOP</a> <span class="tag">partial</span> <small>— With the EXE key</small></li>
+<div class="eq-item"><a href="../entries/STOP-100017.html">STOP</a> <span class="tag">partial</span> <small>— With the EXE key</small></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
@@ -64,12 +85,27 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/CONTINUE-35.html">CONTINUE</a></td>
-      <td><code>$F9</code></td>
+      <td class="tokens"><code>$F9</code></td>
       <td><code>T</code></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
+<figure class="example">
+<h3>CONTINUE in a program</h3>  <pre>10 PRINT &#34;LINE1&#34;
+20 PRINT &#34;LINE2&#34;
+30 CONTINUE
+40 PRINT &#34;LINE3&#34;</pre>
+<pre class="output" title="Expected result">LINE1 and LINE2 alternate until the screen is full: report 5/20.</pre><figcaption>Run it right after switching on (no earlier interruption): CONTINUE at line 30 acts like GO TO 0. Program written by the editor.
+</figcaption></figure>
+<figure class="example">
+<h3>CONTINUE after that run</h3>  <pre>CONTINUE</pre>
+<pre class="output" title="Expected result">A screen full of LINE2.</pre><figcaption>Typed after the previous example: the system variable still holds the line of the last interruption.
+</figcaption></figure>
+<figure class="example">
+<h3>RUN after that run</h3>  <pre>RUN</pre>
+<pre class="output" title="Expected result">LINE1 once, then LINE2 until the screen is full.</pre><figcaption>Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.
+</figcaption></figure>
 <figure class="example">
 <h3>Resume after STOP</h3>  <pre>10 STOP
 20 PRINT &#34;AGAIN&#34;
@@ -79,20 +115,22 @@ CONTINUE</pre>
 AGAIN</pre><figcaption>RUN stops at line 10 with report 9/10; CONTINUE resumes from line 20.
 </figcaption></figure>
 
-
+<h2>Notes</h2>
+<div class="md"><p>Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report 5/20 in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).</p>
+<p>It is not one of the System commands of the ROM, but it can be used in a program.</p></div>
 <h2>Related entries</h2>
 <ul><li>See also: <a href="../entries/STOP-16.html">STOP</a></li></ul>
 
 <h2>Sources</h2>
 <ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
-<a class="prev" rel="prev" href="../entries/STOP-16.html" title="Previous entry (←)">‹ <span>STOP</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">17 / 42</a>
-<a class="next" rel="next" href="../entries/LIST-1.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<a class="prev" rel="prev" href="../entries/CLS-19.html" title="Previous entry (←)">‹ <span>CLS</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">3 / 42</a>
+<a class="next" rel="next" href="../entries/DIM-17.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

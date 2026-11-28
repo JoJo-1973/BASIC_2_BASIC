@@ -129,6 +129,62 @@ table.matrix tr:target { outline: 2px solid var(--accent); }
 .tags .tag { margin-left: 0; }
 .tag.solid { background: var(--accent); color: var(--paper); }
 .tag.warning { background: transparent; color: var(--warning); border: 1px solid currentColor; }
+.tag.usage { background: transparent; color: var(--muted); border: 1px dashed currentColor; }
+.tag.mark { margin-left: 0.15rem; margin-right: 0.15rem; border-radius: 3px; background: transparent; color: var(--accent); border: 1px solid currentColor; text-decoration: none; }
+a.tag.mark:hover { background: var(--accent-light); text-decoration: none; }
+.eq-item { margin: 0.15rem 0; }
+.proc-desc { display: block; color: var(--muted); font-size: 0.9rem; }
+ol.steps { margin: 0.2rem 0 0.4rem; padding-left: 1.4rem; font-size: 0.92rem; }
+.procedure { margin-bottom: 1.2rem; }
+
+/* token codes (grid like the character codes) */
+table.tokgrid { width: auto; border-collapse: separate; border-spacing: 2px; border: 0; background: transparent; }
+table.tokgrid th { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.1rem; border: 0; }
+table.tokgrid td { position: relative; width: 3.6rem; min-width: 3.6rem; max-width: 3.6rem; height: 2.9rem; padding: 0.2rem 0.1rem 0; text-align: center;
+  vertical-align: top; border: 1px solid var(--border); border-radius: 3px; background: var(--paper); cursor: default; overflow: hidden; }
+table.tokgrid td.t-free { background: var(--bg); }
+table.tokgrid td.t-used { background: var(--accent-light); }
+table.tokgrid td.t-unimpl { background: repeating-linear-gradient(135deg, var(--paper), var(--paper) 5px, var(--accent-light) 5px, var(--accent-light) 10px); border-style: dashed; border-color: var(--warning); }
+table.tokgrid td.t-unimpl .tk { color: var(--warning); }
+.swatch-g.g-unimpl { background: repeating-linear-gradient(135deg, var(--paper), var(--paper) 3px, var(--accent-light) 3px, var(--accent-light) 6px); border: 1px dashed var(--warning); }
+.tag.unimpl { background: transparent; color: var(--warning); border: 1px dashed currentColor; }
+.unimpl-note { color: var(--warning); }
+table.tokgrid td:hover { outline: 2px solid var(--accent); }
+table.tokgrid .tk { display: block; font-family: var(--mono); font-size: 0.64rem; font-weight: 700; color: var(--kw); line-height: 1.25;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.tokgrid .code-num { display: block; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); line-height: 1.3; }
+table.tokgrid .tk-n { position: absolute; top: 0; right: 0.15rem; font-size: 0.55rem; color: var(--muted); font-family: var(--mono); }
+
+/* keyboard codes: hardware grid */
+table.keygrid { width: auto; border-collapse: separate; border-spacing: 2px; border: 0; background: transparent; }
+table.keygrid th { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.1rem 0.3rem; border: 0; }
+table.keygrid td { width: 3.6rem; min-width: 3.6rem; max-width: 3.6rem; height: 4.2rem; padding: 0.2rem 0.1rem 0; text-align: center; vertical-align: top;
+  border: 1px solid var(--border); border-radius: 3px; background: var(--paper); cursor: default; overflow: hidden; }
+table.keygrid td.k-free { background: var(--bg); }
+table.keygrid td.k-used { background: var(--accent-light); }
+table.keygrid td.k-mod { background: var(--paper); border-style: dashed; border-color: var(--accent); }
+table.keygrid canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
+table.keygrid .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
+table.keygrid td:hover { outline: 2px solid var(--accent); }
+table.keygrid .kk { display: block; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; color: var(--kw); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.keygrid .kv, table.keygrid .code-num { display: block; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); line-height: 1.25; white-space: nowrap; }
+.swatch-g.k-mod { background: var(--paper); border: 1px dashed var(--accent); }
+
+/* lineage */
+.lnm { display: inline-block; min-width: 1.05rem; height: 1.05rem; line-height: 1rem; margin-left: 0.25rem; text-align: center;
+       font-size: 0.7rem; font-weight: 700; font-family: var(--sans); border-radius: 50%; border: 1px solid currentColor;
+       vertical-align: middle; cursor: help; }
+.lnm-unverified { color: var(--muted); }
+.lnm-doubt { color: var(--warning); background: transparent; }
+.lineage-tree, .lineage-tree ul { list-style: none; margin: 0.15rem 0; padding-left: 1.3rem; border-left: 1px dotted var(--border); }
+.lineage-tree { padding-left: 0; border-left: 0; }
+.lineage-tree li { margin: 0.3rem 0; }
+.lineage-tree small.ln-parties, .lineage-tree small.ln-also, .lineage-tree small.ln-rel { display: block; color: var(--muted); }
+.lineage-tree li:target > .ln-name { background: var(--accent-light); }
+.lineage-cols { display: flex; flex-wrap: wrap; gap: 0.5rem 3rem; }
+.lineage-block { margin-bottom: 1rem; }
+.family-list { padding-left: 1.2rem; }
+.legend { font-size: 0.85rem; }
 
 .summary-box { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.6rem 0.9rem; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; }
 
@@ -264,6 +320,10 @@ table.glyphs td.g-control { background: var(--bg); }
 table.glyphs td.g-control .token { color: var(--muted); }
 table.glyphs td.g-token { background: var(--accent-light); }
 table.glyphs td:hover { outline: 2px solid var(--accent); }
+table.glyphs td.typed { position: relative; }
+table.glyphs td.typed::before { content: ""; position: absolute; top: 3px; left: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.swatch-g.dot-typed { position: relative; background: var(--paper); }
+.swatch-g.dot-typed::before { content: ""; position: absolute; top: 2px; left: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .swatch-g { display: inline-block; width: 0.9rem; height: 0.9rem; border: 1px solid var(--border); border-radius: 2px; vertical-align: middle; }
 .swatch-g.g-unused, .swatch-g.g-control { background: var(--bg); }
 .swatch-g.g-token { background: var(--accent-light); }

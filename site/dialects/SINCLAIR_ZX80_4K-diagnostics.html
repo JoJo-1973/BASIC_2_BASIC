@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -32,19 +32,19 @@
   <tr class="done"><td><a href="#examples">Examples</a></td>
       <td class="num"><span class="nothing">Nothing left</span></td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">173</td></tr>
+      <td class="num">7</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">26</td></tr>
+      <td class="num">25</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">116</td></tr>
-  <tr class="done"><td><a href="#features">Features</a></td>
-      <td class="num"><span class="nothing">Nothing left</span></td></tr>
-  <tr class="done"><td><a href="#tables">Tables</a></td>
-      <td class="num"><span class="nothing">Nothing left</span></td></tr>
+  <tr class=""><td><a href="#features">Features</a></td>
+      <td class="num">1</td></tr>
+  <tr class=""><td><a href="#tables">Tables</a></td>
+      <td class="num">1</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">40</td></tr>
+      <td class="num">76</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">356</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">227</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -60,700 +60,36 @@
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>173</small></h2>
-<h3>Errors of the entries to verify <small>172</small></h3>
+<h2 id="errors">Errors <small>7</small></h2>
+<h3>Errors of the entries to verify <small>6</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
-    <tr><td class="name" rowspan="4"><a href="../entries/DIM-17.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/DIM-17.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No room for the array.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/FOR-TO-14.html">FOR...TO</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/FOR-TO-14.html">FOR...TO</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No room for a new control variable.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">end</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">end</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">end</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/GO-SUB-12.html">GO SUB</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/GO-SUB-12.html">GO SUB</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No room for the return address.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/GO-TO-11.html">GO TO</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/IF-10.html">IF</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">condition</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">condition</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">condition</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/INPUT-9.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/INPUT-9.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No room for a new variable or for a longer string.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>ARRAY_ELEMENT · <code class="par">destination</code></small></td>
-        <td>The array has not been dimensioned.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>ARRAY_ELEMENT · <code class="par">destination</code></small></td>
-        <td>Subscript out of range, or an error while computing it.</td></tr>
-    <tr><td class="name" rowspan="9"><a href="../entries/LET-7.html">LET</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/LET-7.html">LET</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No room for a new variable or for a longer string.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
-        <td>The array has not been dimensioned.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">expression</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
-        <td>Subscript out of range, or an error while computing it.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">expression</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">expression</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-15.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">1 <code>1/n</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-15.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">1 <code>1/m</code></a></td>
         <td><small>parameter</small></td>
         <td><small>a · <code class="par">a</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/POKE-20.html">POKE</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">value</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">value</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">value</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/PRINT-8.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">item</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">item</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">item</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/RUN-2.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/ABS-23.html">ABS</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/CHRS-24.html">CHR$</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/CODE-25.html">CODE</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/PEEK-26.html">PEEK</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/RND-27.html">RND</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/STRS-28.html">STR$</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/TLS-29.html">TL$</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/USR-30.html">USR</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/lparen-rparen-42.html">( )</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">e</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">e</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">e</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/star-33.html">*</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/star-star-31.html">**</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/plus-35.html">+</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="11"><a href="../entries/minus-32.html">-</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC (Change of sign)</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC (Subtraction)</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/slash-34.html">/</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>operator_class</small></td>
-        <td><small>ARITHMETIC</small></td>
-        <td>The result is outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="12"><a href="../entries/lt-38.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="12"><a href="../entries/eq-36.html">=</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="12"><a href="../entries/gt-37.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s1</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">s2</code> (Between strings)</small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/AND-40.html">AND</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/NOT-39.html">NOT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/OR-41.html">OR</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>2/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A variable in the expression is not defined.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>3/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>An array element in the expression has a subscript out of range.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>6/n</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
-        <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
   </tbody>
 </table>
 <h3>Errors of the dialect that no entry uses <small>1</small></h3>
@@ -762,12 +98,12 @@
   <thead><tr><th class="num">No.</th><th>Message</th><th>Code</th><th>Description</th></tr></thead>
   <tbody>
   <tr><td class="num">0</td>
-      <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors"><code>0/n</code></a></td>
+      <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors"><code>0/m</code></a></td>
       <td><small>OK</small></td><td>No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.</td></tr>
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>26</small></h2>
+<h2 id="syntax">Syntax <small>25</small></h2>
 <h3>Manual syntax different from the rebuilt one <small>12</small></h3>
 
 <table>
@@ -779,16 +115,16 @@
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">statement</span></code></td><td><code>IF n THEN statement</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-9.html">INPUT</a></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">destination</span></code></td><td><code>INPUT dest</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-1.html">LIST</a></td>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>LIST n</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-20.html">POKE</a></td>
-      <td><code class="syntax"><span class="kw">POKE</span> <span class="par">address</span><span class="kw">,</span><span class="par">value</span></code></td><td><code>POKE n,v</code></td></tr>
+      <td><code class="syntax"><span class="kw">POKE</span> <span class="par">address</span><span class="kw">,</span><span class="par">value</span></code></td><td><code>POKE n,n</code></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-8.html">PRINT</a></td>
-      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span><span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>PRINT list</code></td></tr>
+      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span><span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>PRINT &lt;list&gt;</code></td></tr>
   <tr><td class="name"><a href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
       <td><code class="syntax"><span class="kw">RANDOMISE</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>RANDOMISE n</code></td></tr>
   <tr><td class="name"><a href="../entries/REM-22.html">REM</a></td>
-      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM</code></td></tr>
-  <tr><td class="name"><a href="../entries/LIST-1.html">LIST</a></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>LIST n</code></td></tr>
+      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM any text</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-2.html">RUN</a></td>
       <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>RUN n</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small></td>
@@ -799,12 +135,11 @@
       <td><code class="syntax"><span class="par">s1</span> <span class="kw">&gt;</span> <span class="par">s2</span></code></td><td><code>s&gt;s</code></td></tr>
   </tbody>
 </table>
-<h3>Forms without the manual's syntax <small>14</small></h3>
+<h3>Forms without the manual's syntax <small>13</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
-  <tr><td class="name"><a href="../entries/LET-7.html">LET</a></td><td><code class="syntax"><span class="kw">LET</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">expression</span></code></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-42.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">e</span><span class="lit">)</span></code></td></tr>
   <tr><td class="name"><a href="../entries/star-33.html">*</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td></tr>
   <tr><td class="name"><a href="../entries/star-star-31.html">**</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">**</span> <span class="par">b</span></code></td></tr>
@@ -860,13 +195,13 @@
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-9.html">INPUT · destination</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-7.html">LET · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-7.html">LET · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-1.html">LIST · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-15.html">NEXT · a</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-20.html">POKE · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-20.html">POKE · value</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-8.html">PRINT · item</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-22.html">REM · text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-1.html">LIST · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-2.html">RUN · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-26.html">PEEK · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-30.html">USR · n</a></li>
@@ -916,6 +251,7 @@
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-26.html">PEEK → [0, 255]</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-18.html">CLEAR</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLS-19.html">CLS</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CONTINUE-4.html">CONTINUE</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DIM-17.html">DIM</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/FOR-TO-14.html">FOR...TO</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GO-SUB-12.html">GO SUB</a></li>
@@ -923,19 +259,18 @@
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-10.html">IF</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INPUT-9.html">INPUT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LET-7.html">LET</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-1.html">LIST</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-6.html">LOAD</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEW-3.html">NEW</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEXT-15.html">NEXT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/POKE-20.html">POKE</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PRINT-8.html">PRINT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/REM-22.html">REM</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RETURN-13.html">RETURN</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-16.html">STOP</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CONTINUE-4.html">CONTINUE</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-1.html">LIST</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-6.html">LOAD</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEW-3.html">NEW</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RUN-2.html">RUN</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SAVE-5.html">SAVE</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-16.html">STOP</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CHRS-24.html">CHR$</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RND-27.html">RND</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STRS-28.html">STR$</a></li>
@@ -988,22 +323,39 @@
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#variables">variables</a></li>
 </ul>
 
-<h2 id="features">Features <small>0</small></h2>
+<h2 id="features">Features <small>1</small></h2>
 <h3>Missing answers <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>0</small></h3>
-<p class="nothing">Nothing left</p>
+<h3>Answers to verify <small>1</small></h3>
 
-<h2 id="tables">Tables <small>0</small></h2>
-<h3>To do or partial <small>0</small></h3>
-<p class="nothing">Nothing left</p>
+<table>
+  <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
+  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr></tbody>
+</table>
+
+<h2 id="tables">Tables <small>1</small></h2>
+<h3>To do or partial <small>1</small></h3>
+
+<table>
+  <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Keyboard codes</a></td><td>Sinclair ZX80 BASIC (4K ROM)</td>
+      <td><span class="tag warning">partial</span></td><td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr></tbody>
+</table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>40</small></h2>
+<h2 id="gaps">Gaps <small>76</small></h2>
 <h3>Parameters without description <small>32</small></h3>
 
 <p class="diag-list"><a href="../entries/ABS-23.html">ABS</a> <code class="par">n</code> · <a href="../entries/CODE-25.html">CODE</a> <code class="par">s</code> · <a href="../entries/STRS-28.html">STR$</a> <code class="par">n</code> · <a href="../entries/TLS-29.html">TL$</a> <code class="par">s</code> · <a href="../entries/star-33.html">*</a> <code class="par">a</code> · <a href="../entries/star-33.html">*</a> <code class="par">b</code> · <a href="../entries/star-star-31.html">**</a> <code class="par">a</code> · <a href="../entries/star-star-31.html">**</a> <code class="par">b</code> · <a href="../entries/plus-35.html">+</a> <code class="par">a</code> · <a href="../entries/plus-35.html">+</a> <code class="par">b</code> · <a href="../entries/minus-32.html">-</a> <small>(Change of sign)</small> <code class="par">a</code> · <a href="../entries/minus-32.html">-</a> <small>(Subtraction)</small> <code class="par">a</code> · <a href="../entries/minus-32.html">-</a> <small>(Subtraction)</small> <code class="par">b</code> · <a href="../entries/slash-34.html">/</a> <code class="par">a</code> · <a href="../entries/slash-34.html">/</a> <code class="par">b</code> · <a href="../entries/lt-38.html">&lt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/lt-38.html">&lt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small> <code class="par">s1</code> · <a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small> <code class="par">s2</code> · <a href="../entries/eq-36.html">=</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/eq-36.html">=</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/eq-36.html">=</a> <small>(Between strings)</small> <code class="par">s1</code> · <a href="../entries/eq-36.html">=</a> <small>(Between strings)</small> <code class="par">s2</code> · <a href="../entries/gt-37.html">&gt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/gt-37.html">&gt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/gt-37.html">&gt;</a> <small>(Between strings)</small> <code class="par">s1</code> · <a href="../entries/gt-37.html">&gt;</a> <small>(Between strings)</small> <code class="par">s2</code> · <a href="../entries/AND-40.html">AND</a> <code class="par">a</code> · <a href="../entries/AND-40.html">AND</a> <code class="par">b</code> · <a href="../entries/NOT-39.html">NOT</a> <code class="par">a</code> · <a href="../entries/OR-41.html">OR</a> <code class="par">a</code> · <a href="../entries/OR-41.html">OR</a> <code class="par">b</code></p><h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>35</small></h3>
+
+<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
+<ul><li>Statements <small>15</small>: <a href="../entries/CLEAR-18.html">CLEAR</a> · <a href="../entries/CLS-19.html">CLS</a> · <a href="../entries/DIM-17.html">DIM</a> · <a href="../entries/FOR-TO-14.html">FOR...TO</a> · <a href="../entries/GO-SUB-12.html">GO SUB</a> · <a href="../entries/GO-TO-11.html">GO TO</a> · <a href="../entries/IF-10.html">IF</a> · <a href="../entries/LET-7.html">LET</a> · <a href="../entries/NEXT-15.html">NEXT</a> · <a href="../entries/POKE-20.html">POKE</a> · <a href="../entries/PRINT-8.html">PRINT</a> · <a href="../entries/RANDOMISE-21.html">RANDOMISE</a> · <a href="../entries/REM-22.html">REM</a> · <a href="../entries/RETURN-13.html">RETURN</a> · <a href="../entries/STOP-16.html">STOP</a></li><li>Functions <small>8</small>: <a href="../entries/ABS-23.html">ABS</a> · <a href="../entries/CHRS-24.html">CHR$</a> · <a href="../entries/CODE-25.html">CODE</a> · <a href="../entries/PEEK-26.html">PEEK</a> · <a href="../entries/RND-27.html">RND</a> · <a href="../entries/STRS-28.html">STR$</a> · <a href="../entries/TLS-29.html">TL$</a> · <a href="../entries/USR-30.html">USR</a></li><li>Operators <small>12</small>: <a href="../entries/lparen-rparen-42.html">( )</a> · <a href="../entries/star-33.html">*</a> · <a href="../entries/star-star-31.html">**</a> · <a href="../entries/plus-35.html">+</a> · <a href="../entries/minus-32.html">-</a> · <a href="../entries/slash-34.html">/</a> · <a href="../entries/lt-38.html">&lt;</a> · <a href="../entries/eq-36.html">=</a> · <a href="../entries/gt-37.html">&gt;</a> · <a href="../entries/AND-40.html">AND</a> · <a href="../entries/NOT-39.html">NOT</a> · <a href="../entries/OR-41.html">OR</a></li></ul><h3>Procedures to verify <small>1</small></h3>
+
+<p class="note">Written but not yet checked against a source or a machine (<code>procedure.verified</code> = 0).</p>
+<p class="diag-list"><a href="../dialects/SINCLAIR_ZX80_4K.html#procedures">INKEY$ emulation (read one key without waiting)</a></p><h3>Firmware commands without evidence <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>8</small></h3>
 
@@ -1013,7 +365,7 @@
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 </body>
 </html>

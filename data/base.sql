@@ -19,9 +19,9 @@ INSERT INTO type_class (id, code, description) VALUES
  (5,'ANY','Any type'),
  (6,'BOOLEAN','Native boolean: TRUE or FALSE (few dialects; most use numbers, see the features TRUE_VALUE, FALSE_VALUE, TRUTH_TEST)');
 
+-- No COMMAND category (removed 2026-11-27): commands are statements with entry.usage_mode = DIRECT.
 INSERT INTO category (id, code, name) VALUES
  (1,'STATEMENT','Statement'),
- (2,'COMMAND','Direct command'),
  (3,'FUNCTION','Function'),
  (4,'OPERATOR','Operator'),
  (5,'SYSTEM_VARIABLE','System variable'),
@@ -48,7 +48,8 @@ INSERT INTO table_kind (id, code, name, scope, position, description) VALUES
  (8,'VARIABLE_LAYOUT','Variables in memory','DIALECT',7,'Fields of each variable type (table variable_layout_field)'),
  (9,'PROGRAM_LAYOUT','Program in memory','DIALECT',8,'Fields of a program line (table program_layout_field)'),
  (1,'COLORS','Color codes and attributes','MACHINE',9,'Tables color and attribute'),
- (10,'MUSICAL_NOTES','Musical notes','DIALECT',10,'Value of each note in the sound statements (table musical_note)');
+ (10,'MUSICAL_NOTES','Musical notes','DIALECT',10,'Value of each note in the sound statements (table musical_note)'),
+ (11,'FIRMWARE_COMMANDS','Firmware commands','MACHINE',11,'Commands of the monitor or loader of the machine (tables firmware, firmware_command)');
 
 INSERT INTO action_group (id, code, name) VALUES
  (1,'GRAPHICS','Graphics'),
@@ -204,7 +205,15 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  -- more comparisons and grouping
  (195,'OP_STR_GE','Greater than or equal (strings)',13,NULL),
  (196,'OP_STR_LE','Less than or equal (strings)',13,NULL),
- (197,'OP_GROUP','Evaluate first (parentheses)',3,'The expression in parentheses is computed before what surrounds it');
+ (197,'OP_GROUP','Evaluate first (parentheses)',3,'The expression in parentheses is computed before what surrounds it'),
+ (198,'STR_ASSIGN_FROM','Replace a string from a position',11,'A$(m) = expression: the characters from position m on are replaced (Apple I BASIC); extracting a substring is STR_SUBSTRING'),
+ -- Apple I BASIC
+ (199,'PROG_DELETE','Erase program lines',5,'DEL n,m: erases the lines from n to m'),
+ (200,'PROG_AUTO','Automatic line numbering',5,'AUTO n,m: the interpreter supplies the line numbers'),
+ (201,'MEM_SET_HIMEM','Set the high memory limit',8,NULL),
+ (202,'MEM_SET_LOMEM','Set the low memory limit',8,NULL),
+ (203,'OP_MOD','Remainder of a division',3,NULL),
+ (204,'OP_POS','Unary plus',3,NULL);
 
 COMMIT;
 
@@ -215,7 +224,9 @@ INSERT INTO feature_section (id, code, name, position) VALUES
  (3,'NUMBERS','Numbers',3),
  (4,'LOOPS','FOR loops',4),
  (5,'KEYBOARD','Keyboard',5),
- (6,'OUTPUT','Screen output',6);
+ (6,'OUTPUT','Screen output',6),
+ (7,'ARRAYS','Arrays',7),
+ (8,'STRINGS','Strings',8);
 
 INSERT INTO feature_kind (id, code, section_id, position, name, answers, description) VALUES
  (1,'LINE_NUMBERS',1,1,'Range of line numbers','e.g. 1-9999, 0-63999',NULL),
@@ -230,7 +241,9 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (10,'FOR_VARIABLE_CHANGEABLE',4,2,'The loop variable can be changed inside the loop','Yes / No',NULL),
  (11,'MODAL_KEYBOARD',5,1,'Modal keyboard for entering keywords','Yes / No / Both','Yes: a key enters a whole keyword, depending on the current mode (e.g. the K cursor); Both: keywords can also be typed letter by letter.'),
  (12,'TAB_ZONE_WIDTH',6,1,'Width of the fixed tabulation zones','e.g. 8 columns, 10 columns','The separator that moves to the next zone is described in the PRINT entry.'),
- (13,'VARIABLE_TAB_STOPS',6,2,'Variable tab stops','No / Yes','Tab stops that can be set and changed (e.g. with control codes), alongside the fixed zones.');
+ (13,'VARIABLE_TAB_STOPS',6,2,'Variable tab stops','No / Yes','Tab stops that can be set and changed (e.g. with control codes), alongside the fixed zones.'),
+ (14,'ARRAY_BASE',7,1,'Lowest array subscript','0 / 1 / Configurable','The subscript of the first element of an array. Configurable: a statement chooses it (e.g. OPTION BASE 0 or 1).'),
+ (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.');
 
 -- Rules that link actions to the tables an entry uses (view v_entry_table_kind).
 -- Transcoding -> character codes; variable assignment, creation and deletion
@@ -270,4 +283,8 @@ FROM feature_kind k JOIN (
     UNION ALL SELECT 'FOR_VARIABLE_CHANGEABLE', 'ACTION', 'FLOW_NEXT', 'NOTE'
     UNION ALL SELECT 'TAB_ZONE_WIDTH', 'ACTION', 'IO_PRINT', 'NOTE'
     UNION ALL SELECT 'VARIABLE_TAB_STOPS', 'ACTION', 'IO_PRINT', 'NOTE'
+    UNION ALL SELECT 'ARRAY_BASE', 'ACTION', 'VAR_DIM', 'NOTE'
+    UNION ALL SELECT 'ARRAY_BASE', 'ACTION', 'VAR_LET', 'NOTE'
+    UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_DIM', 'NOTE'
+    UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_LET', 'NOTE'
 ) r ON r.code = k.code;

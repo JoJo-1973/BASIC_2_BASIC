@@ -2,6 +2,7 @@
 
 Usage:
     python build_database.py            -> schema + data/base.sql + all the other data/*.sql
+                                           (data/lineage.sql last: it refers to the dialects)
     python build_database.py --empty    -> schema + data/base.sql
     python build_database.py --test     -> schema + data/base.sql + test_data.sql
     python build_database.py --file other.db
@@ -21,6 +22,7 @@ import sys
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(FOLDER, "data")
+LOAD_LAST = {"lineage.sql"}     # data that refers to the dialects of the other files
 
 
 def empty(conn):
@@ -42,8 +44,10 @@ def scripts_to_load(args):
     if args.test:
         scripts.append(os.path.join(FOLDER, "test_data.sql"))
     elif not args.empty:
-        others = sorted(f for f in os.listdir(DATA)
-                        if f.endswith(".sql") and f != "base.sql")
+        # lineage.sql refers to the dialects (lineage_node.dialect_id): it goes last
+        others = sorted((f for f in os.listdir(DATA)
+                         if f.endswith(".sql") and f != "base.sql"),
+                        key=lambda f: (f in LOAD_LAST, f))
         scripts += [os.path.join(DATA, f) for f in others]
     return scripts
 

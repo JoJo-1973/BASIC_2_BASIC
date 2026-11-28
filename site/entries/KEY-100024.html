@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KEY · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -28,6 +28,7 @@
 <h1><span class="entry-name">KEY</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>Character of the key being pressed, without waiting; empty if no key is pressed.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
@@ -47,7 +48,98 @@
   <div class="action">
     <p><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> Read a key without waiting
 </p>
-<p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+    <ul class="equivalents">
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#procedures">INKEY$ emulation (read one key without waiting)</a> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.</small><ol class="steps">
+  <li><code>1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X</code> <small>→ The line is listed with the 80 characters.</small></li>
+  <li>Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
+POKE 16427,33
+POKE 16428,255
+POKE 16429,255
+POKE 16430,6
+POKE 16431,254
+POKE 16432,72
+POKE 16433,237
+POKE 16434,120
+POKE 16435,246
+POKE 16436,1
+POKE 16437,246
+POKE 16438,224
+POKE 16439,87
+POKE 16440,47
+POKE 16441,254
+POKE 16442,1
+POKE 16443,159
+POKE 16444,176
+POKE 16445,165
+POKE 16446,111
+POKE 16447,124
+POKE 16448,162
+POKE 16449,103
+POKE 16450,203
+POKE 16451,0
+POKE 16452,237
+POKE 16453,120
+POKE 16454,56
+POKE 16455,237
+POKE 16456,31
+POKE 16457,203
+POKE 16458,20
+POKE 16459,68
+POKE 16460,77
+POKE 16461,121
+POKE 16462,60
+POKE 16463,40
+POKE 16464,38
+POKE 16465,203
+POKE 16466,40
+POKE 16467,159
+POKE 16468,246
+POKE 16469,38
+POKE 16470,46
+POKE 16471,5
+POKE 16472,149
+POKE 16473,133
+POKE 16474,55
+POKE 16475,203
+POKE 16476,25
+POKE 16477,56
+POKE 16478,250
+POKE 16479,12
+POKE 16480,32
+POKE 16481,17
+POKE 16482,72
+POKE 16483,45
+POKE 16484,46
+POKE 16485,1
+POKE 16486,32
+POKE 16487,241
+POKE 16488,95
+POKE 16489,22
+POKE 16490,0
+POKE 16491,33
+POKE 16492,107
+POKE 16493,0
+POKE 16494,25
+POKE 16495,110
+POKE 16496,38
+POKE 16497,0
+POKE 16498,201
+POKE 16499,33
+POKE 16500,254
+POKE 16501,255
+POKE 16502,201
+POKE 16503,33
+POKE 16504,255
+POKE 16505,255
+POKE 16506,201
+This writes the machine code over the REM text. <small>→ No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.</small></li>
+  <li><code>LET K=USR(16427)</code> <small>→ K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20.</small></li>
+  <li><code>PRINT K</code> <small>→ Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</small></li>
+</ol>
+</div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 
@@ -57,7 +149,7 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/KEY-100022.html">KEY</a></td>
-      <td><code>$93</code></td>
+      <td class="tokens"><code>$93</code></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
   </tbody>
 </table>
@@ -82,8 +174,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

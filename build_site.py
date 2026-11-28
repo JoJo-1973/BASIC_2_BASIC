@@ -255,7 +255,7 @@ class SiteData:
             self.action_forms[r["action_id"]].append(r)
 
         self.tokens = defaultdict(list)
-        for r in q("SELECT * FROM token ORDER BY machine_id IS NOT NULL, machine_id"):
+        for r in q("SELECT * FROM token ORDER BY machine_id IS NOT NULL, machine_id, hex_value"):
             self.tokens[r["keyword_id"]].append(r)
         self.abbreviations = defaultdict(list)
         for r in q("SELECT * FROM abbreviation ORDER BY machine_id IS NOT NULL, machine_id"):
@@ -303,8 +303,57 @@ class SiteData:
             if r["keyword_id"] not in self.form_keywords[r["form_id"]]:
                 self.form_keywords[r["form_id"]].append(r["keyword_id"])
 
+        # procedures, firmware commands, and everything that carries out an action (v_action_cover)
+        self.procedures, self.firmwares, self.firmware_commands = {}, {}, {}
+        self.steps = defaultdict(list)
+        self.command_actions = defaultdict(list)
+        self.procedure_actions = defaultdict(list)
+        try:
+            self.cover = q("SELECT * FROM v_action_cover")
+            self.procedures = by_id(q("SELECT * FROM procedure ORDER BY name"))
+            self.firmwares = by_id(q("SELECT * FROM firmware ORDER BY machine_id, code"))
+            self.firmware_commands = by_id(q("SELECT * FROM firmware_command ORDER BY firmware_id, position"))
+            for r in q("SELECT * FROM procedure_step ORDER BY procedure_id, position"):
+                self.steps[r["procedure_id"]].append(r)
+            for r in q("SELECT * FROM procedure_action"):
+                self.procedure_actions[r["procedure_id"]].append(r)
+            for r in q("SELECT * FROM firmware_command_action"):
+                self.command_actions[r["firmware_command_id"]].append(r)
+        except sqlite3.OperationalError:          # database without procedures or firmware: entries only
+            self.procedures, self.firmwares, self.firmware_commands = {}, {}, {}
+            self.cover = []
+            for r in q("SELECT * FROM form_action"):
+                f = self.forms[r["form_id"]]
+                for did in self.entry_dialects[f["entry_id"]]:
+                    self.cover.append({"dialect_id": did, "machine_id": None, "action_id": r["action_id"],
+                                       "kind": "ENTRY", "entry_id": f["entry_id"], "form_id": f["id"],
+                                       "procedure_id": None, "firmware_command_id": None,
+                                       "coverage": r["coverage"], "notes": r["notes"],
+                                       "verified": None, "evidence": None})
+        self.cover_by_action = defaultdict(list)
+        for r in self.cover:
+            self.cover_by_action[r["action_id"]].append(r)
+
         self.renderer = HtmlRenderer(conn)
         self.renderer_expanded = HtmlRenderer(conn, expand=True)
+
+    # --- what carries out an action ---------------------------------------
+    def cover_item(self, r):
+        # a row of v_action_cover, ready for the templates
+        item = {"kind": r["kind"], "dialect": self.dialects[r["dialect_id"]], "coverage": r["coverage"],
+                "notes": r["notes"], "machine": self.machines.get(r["machine_id"]),
+                "entry": None, "form": None, "procedure": None, "steps": [], "command": None,
+                "firmware": None, "evidence": r["evidence"], "verified": r["verified"]}
+        if r["kind"] == "ENTRY":
+            item["entry"] = self.entries[r["entry_id"]]
+            item["form"] = self.forms[r["form_id"]]
+        elif r["kind"] == "PROCEDURE":
+            item["procedure"] = self.procedures[r["procedure_id"]]
+            item["steps"] = self.steps[r["procedure_id"]]
+        else:
+            item["command"] = self.firmware_commands[r["firmware_command_id"]]
+            item["firmware"] = self.firmwares[item["command"]["firmware_id"]]
+        return item
 
     # --- layers ------------------------------------------------------
     def winning_entry(self, dialect_id, name, category_id):
@@ -365,16 +414,50 @@ def interval(minimum, maximum, min_inc=1, max_inc=1):
 
 
 def keyword_tokens(d, kid):
+    """All the tokens of a keyword: general ones first, then by machine; on the same machine
+    a keyword can have several tokens, one per context (token.context, NULL = the only one)."""
     out = []
     for t in d.tokens[kid]:
         m = d.machines.get(t["machine_id"])
-        out.append({"hex": t["hex_value"], "machine": m, "notes": t["notes"]})
+        out.append({"hex": t["hex_value"], "machine": m, "notes": t["notes"], "context": t.get("context")})
     return out
+
+
+# Where an entry can be used (entry.usage_mode)
+USAGE_MODES = {
+    "DIRECT": ("Direct mode only", "direct only", "Typed without a line number only; not in a program"),
+    "PROGRAM": ("Programs only", "program only", "Only in a program line; not as a direct command"),
+    "BOTH": ("Direct mode and programs", None, "Typed without a line number or in a program line"),
+}
+
+
+def usage_mode(e):
+    """(label, short tag or None, explanation) of the entry's usage_mode; None if not known."""
+    return USAGE_MODES.get(e.get("usage_mode"))
 
 
 def keyword_abbreviations(d, kid):
     return [{"text": a["text"], "machine": d.machines.get(a["machine_id"]), "notes": a["notes"]}
             for a in d.abbreviations[kid]]
+
+
+def keyword_unimplemented(d, did):
+    # keywords of the dialect used only by entries marked not implemented (entry.implemented = 0)
+    by_text = {d.keywords[k]["text"].upper(): k for k in d.dialect_keywords[did]}
+    used = defaultdict(list)
+    for r in d.dialect_entries[did]:
+        e = d.entries[r["entry_id"]]
+        kids = []
+        for f in d.entry_forms[e["id"]]:
+            kids += d.form_keywords[f["id"]]
+        if not kids:          # entry without a syntax tree: recognized by its name (FOR...TO)
+            kids = [by_text[p.strip().upper()] for p in e["name"].split("...") if p.strip().upper() in by_text]
+        for k in set(kids):
+            used[k].append(e)
+    return {k for k, es in used.items() if all(e.get("implemented") == 0 for e in es)}
+
+
+COVER_ORDER = {"ENTRY": 0, "PROCEDURE": 1, "FIRMWARE": 2}
 
 
 def entry_context(d, e):
@@ -426,15 +509,14 @@ def entry_context(d, e):
         actions = []
         for fa in d.form_actions[f["id"]]:
             equivalents = defaultdict(list)
-            for other in d.action_forms[fa["action_id"]]:
-                fb = d.forms[other["form_id"]]
-                if fb["entry_id"] == e["id"]:
+            for r in d.cover_by_action[fa["action_id"]]:
+                if r["dialect_id"] in d.entry_dialects[e["id"]]:
                     continue
-                for did in d.entry_dialects[fb["entry_id"]]:
-                    if did in d.entry_dialects[e["id"]]:
-                        continue
-                    equivalents[did].append({"entry": d.entries[fb["entry_id"]], "form": fb,
-                                             "coverage": other["coverage"], "notes": other["notes"]})
+                if r["kind"] == "ENTRY" and r["entry_id"] == e["id"]:
+                    continue
+                equivalents[r["dialect_id"]].append(d.cover_item(r))
+            for items in equivalents.values():
+                items.sort(key=lambda q: COVER_ORDER[q["kind"]])
             uncovered = [x for x in d.dialects.values()
                          if x["id"] not in equivalents and x["id"] not in d.entry_dialects[e["id"]]]
             actions.append({
@@ -492,6 +574,7 @@ def entry_context(d, e):
     return {
         "e": e,
         "category": d.categories[e["category_id"]],
+        "usage": usage_mode(e),
         "layer": d.layers[e["layer_id"]],
         "previous": d.entries.get(e["redefines_id"]),
         "later": [x for x in d.entries.values() if x["redefines_id"] == e["id"]],
@@ -543,7 +626,7 @@ def entry_errors(d, e):
 
 
 # panel of the dialect page that shows each table kind (None: the "All tables" panel)
-TABLE_PANELS = {"GLYPHS": "characters", "CHARACTER_CODES": "characters", "SCREEN_CODES": "characters",
+TABLE_PANELS = {"GLYPHS": "characters", "CHARACTER_CODES": "characters", "SCREEN_CODES": "screens",
                 "KEYBOARD_CODES": "keys", "ERRORS": "errors", "OPERATOR_PRECEDENCE": "operators",
                 "VARIABLE_LAYOUT": "variables", "PROGRAM_LAYOUT": "program", "MUSICAL_NOTES": "notes"}
 RULE_TEXT = {"PARAMETER": "parameter {}", "ACTION": "action {}", "OPERATOR": "operator", "MANUAL": "{}"}
@@ -573,7 +656,7 @@ def dialect_context(d, dia):
         items = sorted((x for x in entries if x["category_id"] == c["id"]), key=lambda x: x["name"].upper())
         if not items:
             continue
-        rows = [{"e": x, "layer": d.layers[x["layer_id"]]} for x in items]
+        rows = [{"e": x, "layer": d.layers[x["layer_id"]], "usage": usage_mode(x)} for x in items]
         # operators: subgroups by class (an entry appears under every class of its forms)
         subgroups = []
         if c["code"] == "OPERATOR" and d.operator_classes:
@@ -593,17 +676,49 @@ def dialect_context(d, dia):
             subgroups = [(d.operator_classes.get(k), by_class[k]) for k in order]
         by_category.append((c, rows, subgroups))
 
-    # keywords with the effective token on each machine that hosts the dialect
-    machine_tokens = defaultdict(dict)
+    # keywords with the effective tokens on each machine that hosts the dialect: v_machine_token
+    # gives one row per token (several per keyword when they depend on the context) and one row
+    # with hex_value NULL for a keyword without tokens
+    machine_tokens = defaultdict(lambda: defaultdict(list))
+    byte_cells = defaultdict(lambda: defaultdict(list))        # machine -> byte -> keywords using it
     for r in d.q("SELECT * FROM v_machine_token WHERE dialect_id = ?", did):
-        machine_tokens[r["keyword_id"]][r["machine_id"]] = r["hex_value"]
+        if r["hex_value"] is not None:
+            machine_tokens[r["keyword_id"]][r["machine_id"]].append(
+                {"hex": r["hex_value"], "context": r.get("context")})
+            byte_cells[r["machine_id"]][int(r["hex_value"], 16)].append(
+                {"k": d.keywords[r["keyword_id"]], "context": r.get("context")})
+    for per_machine in machine_tokens.values():
+        for toks in per_machine.values():
+            toks.sort(key=lambda t: t["hex"])
+    unimpl = keyword_unimplemented(d, did)
     keywords = []
     for kid in d.active("v_dialect_keyword", "keyword_id", did):
         k = d.keywords[kid]
-        keywords.append({"k": k, "layer": d.layers[k["layer_id"]],
-                         "tokens": [machine_tokens[kid].get(m["m"]["id"]) for m in machines],
+        keywords.append({"k": k, "layer": d.layers[k["layer_id"]], "unimpl": kid in unimpl,
+                         "tokens": [machine_tokens[kid].get(m["m"]["id"], []) for m in machines],
                          "abbr": keyword_abbreviations(d, kid)})
     keywords.sort(key=lambda x: x["k"]["text"].upper())
+
+    # token codes: one grid per machine that hosts the dialect (bytes in 16 columns, only the rows in use)
+    token_grids = []
+    for m in machines:
+        cells = byte_cells.get(m["m"]["id"])
+        if not cells:
+            continue
+        for items in cells.values():
+            items.sort(key=lambda x: (x["k"]["text"].upper(), x["context"] or ""))
+
+        def cell(b):
+            items = cells.get(b, [])
+            unique = []
+            for x in items:
+                if x["k"] not in unique:
+                    unique.append(x["k"])
+            return {"code": b, "uses": items, "keywords": unique,
+                    "unimpl": bool(unique) and all(k["id"] in unimpl for k in unique)}
+        token_grids.append({"machine": m["m"], "n_bytes": len(cells),
+                            "rows": [{"high": h, "cells": [cell(h * 16 + i) for i in range(16)]}
+                                     for h in sorted({b // 16 for b in cells})]})
 
     types = [d.data_types[t] for t in d.active("v_dialect_data_type", "data_type_id", did)]
     types = [{"t": t, "type_class": d.type_classes[t["type_class_id"]],
@@ -679,15 +794,140 @@ def dialect_context(d, dia):
             code_evidence[(r["code"], r["mode"])] = r["evidence"]
     except sqlite3.OperationalError:          # database without the evidence column
         pass
+    # keyboard in hardware terms (columns hw_code, hw_x, hw_y, is_modifier of key_code): for each plane of the
+    # keyboard (unmodified, SHIFT, CTRL, SHIFT + CTRL...: the modifier of the rows) a grid by hardware code
+    # (PEEK(197) on the C64) or by matrix position X/Y (Apple-1 encoder); the cell has the key and its software code
+    key_grids = []
+    if key_codes and "hw_code" in key_codes[0]:
+        def plane_order(mod):
+            parts = [x for x in re.split(r"\s*\+\s*", mod) if x] if mod else []
+            known = {"SHIFT": 0, "CTRL": 1, "CONTROL": 1, "ALT": 2}
+            if mod and "mode" in mod.lower():          # a mode (ZX80: K mode, L mode) comes first
+                return (-1, 0, mod)
+            return (len(parts), known.get(parts[0].upper(), 9) if parts else 0, mod or "")
+        empty = {"labels": [], "modifier": False, "variants": []}
+        def key_cell(rows):
+            return {"labels": list(dict.fromkeys(k["key"] for k in rows)),
+                    "modifier": any(k.get("is_modifier") for k in rows),
+                    "variants": [{"modifier": k.get("modifier"), "code": k["code"], "read_with": k.get("read_with"),
+                                  "keyword": k.get("keyword_text"), "notes": k.get("notes"),
+                                  "char": shown.get(k["code"])} for k in rows]}
+        for m in machines:
+            # what the code shows on the screen: the glyph of the first character set of the machine
+            shown, first_set = {}, None
+            for r in rows:
+                if r["machine_id"] == m["m"]["id"]:
+                    first_set = first_set or r["charset_id"]
+                    if r["charset_id"] == first_set:
+                        shown.setdefault(r["code"], r)
+            cset = d.q("SELECT * FROM charset WHERE id = ?", first_set)[0] if first_set else None
+            mine = [k for k in key_codes if k["machine_id"] in (None, m["m"]["id"])
+                    and (k.get("hw_code") is not None or (k.get("hw_x") is not None and k.get("hw_y") is not None))]
+            matrix_all = [k for k in mine if k.get("hw_x") is not None]
+            scalar_all = [k for k in mine if k.get("hw_x") is None]
+            planes = sorted({k.get("modifier") or None for k in mine}, key=lambda x: plane_order(x))
+            # modes (K mode, L mode) are planes that replace the unmodified one for some keys: their grids
+            # also show the keys that are the same in every mode, and there is no grid for "unmodified"
+            modes = [p for p in planes if p and "mode" in p.lower()]
+            if modes:
+                planes = [p for p in planes if p]
+            plain = [k for k in mine if not k.get("modifier")]
+            for plane in planes:
+                name = plane or "Unmodified"
+                scalar, matrix = defaultdict(list), defaultdict(list)
+                position = lambda k: (k.get("hw_x"), k.get("hw_y"), k.get("hw_code"))
+                own = [k for k in mine if (k.get("modifier") or None) == plane]
+                taken = {position(k) for k in own}
+                if plane in modes:
+                    own += [k for k in plain if not k.get("is_modifier") and position(k) not in taken]
+                if plane:
+                    own += [k for k in plain if k.get("is_modifier") and position(k) not in taken]   # modifier keys are in every plane
+                for k in own:
+                    if k.get("hw_x") is not None:
+                        matrix[(k["hw_x"], k["hw_y"])].append(k)
+                    else:
+                        scalar[k["hw_code"]].append(k)
+                if scalar:
+                    key_grids.append({"machine": m["m"], "kind": "SCALAR", "plane": name, "n": len(scalar), "cs": cset,
+                                      "rows": [{"high": h, "cells": [dict(key_cell(scalar[c]) if c in scalar else empty, code=c)
+                                                                     for c in range(h * 16, h * 16 + 16)]}
+                                               for h in sorted({c // 16 for c in {k["hw_code"] for k in scalar_all}})]})
+                if matrix:
+                    xs = range(min(k["hw_x"] for k in matrix_all), max(k["hw_x"] for k in matrix_all) + 1)
+                    ys = range(min(k["hw_y"] for k in matrix_all), max(k["hw_y"] for k in matrix_all) + 1)
+                    key_grids.append({"machine": m["m"], "kind": "MATRIX", "plane": name, "n": len(matrix), "xs": list(xs), "cs": cset,
+                                      "rows": [{"y": y, "cells": [dict(key_cell(matrix[(x, y)]) if (x, y) in matrix else empty, x=x, y=y)
+                                                                  for x in xs]} for y in ys]})
+
+    # with the grids, the list only has the keys that are not in them (no hardware position)
+    key_list = ([k for k in key_codes if k.get("hw_code") is None and k.get("hw_x") is None]
+                if key_grids else key_codes)
+
+    # how to type each code: the keys of the keyboard codes that give it (or, for a token, enter its keyword)
+    def key_label(k):
+        mod = (k.get("modifier") or "").strip()
+        if not mod:
+            return k["key"]
+        return f"{mod} + {k['key']}" if mod.upper().replace("+", " ").split()[0] in ("SHIFT", "CTRL", "CONTROL", "ALT") \
+            else f"{k['key']} ({mod})"
+    typed_by_code, typed_by_keyword = defaultdict(list), defaultdict(list)
+    for k in key_codes:
+        label = key_label(k)
+        if k["code"] is not None:
+            typed_by_code[(k["machine_id"], k["code"])].append(label)
+        if k.get("keyword_text"):
+            typed_by_keyword[(k["machine_id"], k["keyword_text"])].append(label)
     by_set = defaultdict(list)
     for r in rows:
         r["evidence"] = code_evidence.get((r["code"], r.get("mode")))
+        found = typed_by_code[(None, r["code"])] + typed_by_code[(r["machine_id"], r["code"])]
+        if r.get("token_text"):
+            found += typed_by_keyword[(None, r["token_text"])] + typed_by_keyword[(r["machine_id"], r["token_text"])]
+        r["typed"] = list(dict.fromkeys(found))
         by_set[r["charset_id"]].append(r)
     for sid, glyphs in by_set.items():
         cs = d.q("SELECT * FROM charset WHERE id = ?", sid)[0]
         charsets.append({"s": cs, "machine": d.machines[cs["machine_id"]], "glyphs": glyphs,
                          "rows": [glyphs[i:i + 16] for i in range(0, len(glyphs), 16)]})
 
+    # procedures of the dialect (its own and those of the machines that host it)
+    procedures = []
+    try:
+        proc_rows = d.q("SELECT * FROM v_dialect_procedure WHERE dialect_id = ?", did)
+    except sqlite3.OperationalError:          # database without procedures
+        proc_rows = []
+    for r in proc_rows:
+        p = d.procedures[r["procedure_id"]]
+        procedures.append({"p": p, "steps": d.steps[p["id"]], "machine": d.machines.get(r["machine_id"]),
+                           "source": d.sources.get(p["source_id"]),
+                           "actions": [(d.actions[x["action_id"]], x) for x in d.procedure_actions[p["id"]]]})
+    procedures.sort(key=lambda x: (x["p"]["name"].upper(), x["p"]["id"]))
+    # screen codes: for each machine that hosts the dialect, the glyph shown by each code of video memory
+    # (one grid per character set of the machine; without glyphs, only the glyph number)
+    screen_grids = []
+    kind_id = next((k["id"] for k in d.table_kinds_ordered if k["code"] == "SCREEN_CODES"), None)
+    for m in machines:
+        mid = m["m"]["id"]
+        try:
+            codes = {r["code"]: r for r in d.q("SELECT * FROM screen_code WHERE machine_id = ?", mid)}
+        except sqlite3.OperationalError:          # database without the table
+            codes = {}
+        if not codes:
+            continue
+        sets = [c for c in charsets if c["machine"]["id"] == mid] or [None]
+        for cs in sets:
+            glyphs = {}
+            if cs:
+                glyphs = {g["code"]: g for g in d.q("SELECT * FROM v_effective_glyph WHERE charset_id = ?", cs["s"]["id"])}
+            rows = []
+            for high in sorted({c // 16 for c in codes}):
+                cells = []
+                for code in range(high * 16, high * 16 + 16):
+                    sc = codes.get(code)
+                    cells.append({"code": code, "sc": sc, "glyph": glyphs.get(sc["glyph_code"]) if sc else None})
+                rows.append({"high": high, "cells": cells})
+            screen_grids.append({"machine": m["m"], "s": cs["s"] if cs else None, "rows": rows, "n": len(codes),
+                                 "state": d.table_status.get((kind_id, "M", mid))})
     with_examples = sum(1 for x in entries if d.examples[x["id"]])
     examples_to_verify = sum(1 for x in entries for y in d.examples[x["id"]] if not y["verified"])
     layer_ids = [s["layer_id"] for s in d.stacks[did]]
@@ -699,6 +939,7 @@ def dialect_context(d, dia):
 
     return {"dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
             "tables": tables, "custom": custom, "program_layout": program_layout, "memory_areas": memory_areas,
+            "procedures": procedures, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
             "key_codes": key_codes, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "types": types, "errors": errors,
@@ -879,6 +1120,24 @@ def diagnostics_context(d, dia):
                                            for t in d.tokens[k])), key=lambda k: k["text"].upper())
     kinds_no_length = [{"v": v, "missing": [c for c in ("max_name_length", "significant_chars") if v.get(c) is None]}
                        for v in kinds if v.get("max_name_length") is None or v.get("significant_chars") is None]
+    # entries whose usage_mode is not known (NULL), grouped by category
+    no_usage = []
+    if entries and "usage_mode" in entries[0]:
+        for c in d.categories.values():
+            items = [e for e in entries if e["category_id"] == c["id"] and e["usage_mode"] is None]
+            if items:
+                no_usage.append((c, items))
+    # procedures not yet verified, and commands of the firmware of the machines without evidence
+    try:
+        proc_ids = {r["procedure_id"] for r in d.q("SELECT procedure_id FROM v_dialect_procedure WHERE dialect_id = ?", did)}
+    except sqlite3.OperationalError:          # database without procedures
+        proc_ids = set()
+    procedures_todo = sorted((d.procedures[i] for i in proc_ids if not d.procedures[i]["verified"]),
+                             key=lambda p: p["name"].upper())
+    commands_no_evidence = [{"c": c, "firmware": d.firmwares[c["firmware_id"]],
+                             "machine": d.machines[d.firmwares[c["firmware_id"]]["machine_id"]]}
+                            for c in d.firmware_commands.values()
+                            if c["evidence"] is None and d.firmwares[c["firmware_id"]]["machine_id"] in machine_ids]
     areas_missing = [{"a": a, "missing": [c for c in ("prologue", "epilogue") if a.get(c) is None]}
                      for a in areas if a.get("prologue") is None or a.get("epilogue") is None]
 
@@ -893,7 +1152,9 @@ def diagnostics_context(d, dia):
         ("features", "Features", len(features_missing) + len(features_todo)),
         ("tables", "Tables", len(tables_todo) + len(tables_no_status)),
         ("gaps", "Gaps", len(params_no_description) + len(forms_no_action) + len(keywords_no_token)
-                         + len(kinds_no_length) + len(areas_missing)),
+                         + len(kinds_no_length) + len(areas_missing)
+                         + sum(len(items) for _, items in no_usage)
+                         + len(procedures_todo) + len(commands_no_evidence)),
     ]
     return {"dia": dia, "sections": sections, "total": sum(n for _, _, n in sections),
             "open_questions": open_questions, "examples_todo": examples_todo, "no_examples": no_examples,
@@ -904,7 +1165,8 @@ def diagnostics_context(d, dia):
             "tables_todo": tables_todo, "tables_no_status": tables_no_status,
             "params_no_description": params_no_description, "forms_no_action": forms_no_action,
             "keywords_no_token": keywords_no_token, "kinds_no_length": kinds_no_length,
-            "areas_missing": areas_missing}
+            "areas_missing": areas_missing, "no_usage": no_usage,
+            "procedures_todo": procedures_todo, "commands_no_evidence": commands_no_evidence}
 
 
 def keyword_context(d, k):
@@ -942,8 +1204,12 @@ def machine_context(d, m):
                 for r in d.machine_dialect if r["machine_id"] == m["id"]]
     dialects.sort(key=lambda x: (-x["r"]["is_default"], x["d"]["name"]))
     tables = [t for t in d.table_states([], [m["id"]]) if t["k"]["scope"] == "MACHINE"]
+    firmwares = [{"f": f, "commands": [{"c": c, "source": d.sources.get(c["source_id"]),
+                                         "actions": [(d.actions[x["action_id"]], x) for x in d.command_actions[c["id"]]]}
+                                        for c in d.firmware_commands.values() if c["firmware_id"] == f["id"]]}
+                 for f in d.firmwares.values() if f["machine_id"] == m["id"]]
     return {"m": m, "dialects": dialects, "colors": d.colors[m["id"]], "attributes": d.attributes[m["id"]],
-            "tables": tables, "custom": d.custom_for([], [m["id"]])}
+            "tables": tables, "custom": d.custom_for([], [m["id"]]), "firmwares": firmwares}
 
 
 def actions_context(d):
@@ -957,10 +1223,10 @@ def actions_context(d):
             if g is None and a["group_id"] in d.groups:
                 continue
             cells = defaultdict(list)
-            for fa in d.action_forms[a["id"]]:
-                f = d.forms[fa["form_id"]]
-                for did in d.entry_dialects[f["entry_id"]]:
-                    cells[did].append({"entry": d.entries[f["entry_id"]], "form": f, "coverage": fa["coverage"]})
+            for r in d.cover_by_action[a["id"]]:
+                cells[r["dialect_id"]].append(d.cover_item(r))
+            for items in cells.values():
+                items.sort(key=lambda q: COVER_ORDER[q["kind"]])
             if not cells:
                 continue          # action that no dialect implements: not shown
             rows.append({"a": a, "cells": [cells.get(x["id"], []) for x in dialects],
@@ -986,7 +1252,28 @@ def translator_data(d):
     entries = {e["id"]: {"n": e["name"], "c": d.categories[e["category_id"]]["name"], "u": entry_url(e),
                          "f": [f["id"] for f in d.entry_forms[e["id"]] if f["id"] in forms]}
                for e in d.entries.values() if d.entry_dialects[e["id"]]}
+    # procedures and firmware commands that carry out each action, by dialect
+    cover = defaultdict(list)
+    for r in d.cover:
+        if r["kind"] == "ENTRY":
+            continue
+        c = d.cover_item(r)
+        item = {"d": r["dialect_id"], "c": r["coverage"], "x": r["notes"],
+                "m": c["machine"]["name"] if c["machine"] else None}
+        if r["kind"] == "PROCEDURE":
+            p = c["procedure"]
+            item.update({"k": "P", "n": p["name"], "u": dialect_url(c["dialect"]) + "#procedures",
+                         "v": p["verified"],
+                         "desc": p["description"] if p["detail"] == "MENTION_ONLY" else None,
+                         "st": [[s["kind"], s["text"], s["expected_result"]] for s in c["steps"]]})
+        else:
+            cmd = c["command"]
+            item.update({"k": "F", "n": cmd["name"], "syn": cmd["syntax"], "fw": c["firmware"]["name"],
+                         "ev": cmd["evidence"],
+                         "u": machine_url(c["machine"]) + "#firmware" if c["machine"] else None})
+        cover[r["action_id"]].append(item)
     return {
+        "cover": cover,
         "dialects": [{"id": x["id"], "c": x["code"], "n": dialect_name(x),
                       "e": sorted((r["entry_id"] for r in d.dialect_entries[x["id"]]),
                                   key=lambda i: d.entries[i]["name"].upper())}
@@ -1017,6 +1304,24 @@ def search_index(d):
         dial = [x["code"] for x in d.dialects.values() if k["id"] in d.dialect_keywords[x["id"]]]
         if dial:
             out.append({"t": k["text"], "k": "Keyword", "d": ", ".join(dial), "u": keyword_url(k)})
+    seen = set()
+    for r in d.cover:
+        if r["kind"] == "PROCEDURE" and r["procedure_id"] not in seen:
+            seen.add(r["procedure_id"])
+            p = d.procedures[r["procedure_id"]]
+            out.append({"t": p["name"], "k": "Procedure", "d": dialect_name(d.dialects[r["dialect_id"]]),
+                        "u": dialect_url(d.dialects[r["dialect_id"]]) + "#procedures"})
+    for c in d.firmware_commands.values():
+        f = d.firmwares[c["firmware_id"]]
+        m = d.machines[f["machine_id"]]
+        out.append({"t": c["name"], "k": "Firmware command", "d": f"{c['syntax']} — {f['name']} ({m['name']})",
+                    "u": machine_url(m) + "#firmware"})
+    L = lineage_data(d)
+    if L:
+        out += [{"t": n["name"], "k": "Lineage", "d": n["family"]["name"] + (f" · {n['years']}" if n["years"] else ""),
+                 "u": n["anchor"]} for n in L["nodes"].values()]
+        out += [{"t": p["name"], "k": "Producer / developer", "d": f"{len(p['nodes'])} nodes", "u": p["url"]}
+                for p in L["parties"].values() if p["nodes"]]
     # tokens: useful to recognize a byte in a tokenized listing
     for kid, toks in d.tokens.items():
         k = d.keywords[kid]
@@ -1025,14 +1330,140 @@ def search_index(d):
         for t in toks:
             for x in dial:
                 out.append({"t": "$" + t["hex_value"], "k": "Token",
-                            "d": f"{k['text']} — {x['code']}"
+                            "d": f"{k['text']}"
+                                 + (f" ({t['context']})" if t.get("context") else "")
+                                 + f" — {x['code']}"
                                  + (f" ({d.machines[t['machine_id']]['name']})" if t["machine_id"] else ""),
                             "u": keyword_url(k)})
     return out
 
 
+# ---------------------------------------------------------------------
+# Lineage: the genealogy of the BASIC dialects (families, nodes, producers)
+# ---------------------------------------------------------------------
+LINEAGE_RELATION = {"INFLUENCE": ("influenced", "influenced by"),
+                    "CONFORMS_TO": ("conforms to", "standard followed by"),
+                    "COMPATIBLE": ("compatible with", "compatible with"),
+                    "SAME_HARDWARE": ("same hardware as", "same hardware as"),
+                    "HOMONYM": ("same name as", "same name as")}
+
+
+def lineage_data(d):
+    # None when the database has no lineage tables or they are empty
+    try:
+        families = d.q("SELECT * FROM lineage_family ORDER BY position, id")
+        rows = d.q("SELECT * FROM lineage_node")
+    except sqlite3.OperationalError:
+        return None
+    if not rows:
+        return None
+    fam = {f["id"]: f for f in families}
+    for f in families:
+        f["url"] = f"lineage/family-{slug(f['code'])}.html"
+    sort_key = lambda n: (n["year_from"] if n["year_from"] is not None else 9999, n["name"].upper(), n["id"])
+
+    nodes = {}
+    for r in rows:
+        f = fam[r["family_id"]]
+        r.update({"family": f, "slug": slug(r["code"]), "parties": [], "reserves": [], "rel": []})
+        r["anchor"] = f"{f['url']}#n-{r['slug']}"
+        r["documented"] = r["dialect_id"] in d.dialects
+        r["url"] = dialect_url(d.dialects[r["dialect_id"]]) if r["documented"] else r["anchor"]
+        a, b = r["year_from"], r["year_to"]
+        r["years"] = (r["year_text"] or (f"{a}–{b}" if a is not None and b is not None and a != b
+                                         else str(a) if a is not None else f"until {b}" if b is not None else ""))
+        nodes[r["id"]] = r
+
+    parents = defaultdict(list)
+    for e in d.q("SELECT * FROM lineage_edge ORDER BY child_id, parent_id"):
+        parents[e["child_id"]].append(e)
+
+    for r in d.q("SELECT * FROM lineage_relation ORDER BY id"):
+        fwd, back = LINEAGE_RELATION[r["kind"]]
+        nodes[r["node_a_id"]]["rel"].append({"label": fwd, "node": nodes[r["node_b_id"]], "status": r["status"]})
+        nodes[r["node_b_id"]]["rel"].append({"label": back, "node": nodes[r["node_a_id"]], "status": r["status"]})
+
+    parties = {p["id"]: dict(p, url=f"lineage/party-{slug(p['code'])}.html", nodes=[])
+               for p in d.q("SELECT * FROM party ORDER BY name")}
+    for r in d.q("SELECT * FROM lineage_node_party ORDER BY node_id, role DESC, position"):
+        p, n = parties[r["party_id"]], nodes[r["node_id"]]
+        n["parties"].append({"name": p["name"], "url": p["url"], "role": r["role"], "notes": r["notes"]})
+        p["nodes"].append({"n": n, "role": r["role"]})
+    for p in parties.values():
+        p["nodes"].sort(key=lambda x: (x["role"], sort_key(x["n"])))
+
+    reserves = d.q("SELECT * FROM lineage_reserve ORDER BY resolved, number")
+    for r in reserves:
+        r["nodes"] = [nodes[x["node_id"]] for x in d.q(
+            "SELECT node_id FROM lineage_reserve_node WHERE reserve_id = ?", r["id"])]
+        if not r["resolved"]:
+            for n in r["nodes"]:
+                n["reserves"].append(r)
+    groups = d.q("SELECT * FROM lineage_group ORDER BY name")
+    for g in groups:
+        g["members"] = [dict(nodes[x["node_id"]], member_status=x["status"]) for x in d.q(
+            "SELECT * FROM lineage_group_member WHERE group_id = ?", g["id"])]
+
+    # one tree per family: each node under its first parent of the same family
+    # (the others are listed as "also from")
+    trees = {}
+    for f in families:
+        mine = sorted((n for n in nodes.values() if n["family_id"] == f["id"]), key=sort_key)
+        ids = {n["id"] for n in mine}
+        items = {}
+        for n in mine:
+            inside = sorted((e for e in parents[n["id"]] if e["parent_id"] in ids),
+                            key=lambda e: sort_key(nodes[e["parent_id"]]))
+            primary = inside[0] if inside else None
+            items[n["id"]] = {"n": n, "edge": primary, "children": [],
+                              "also": [dict(e, node=nodes[e["parent_id"]]) for e in parents[n["id"]] if e is not primary]}
+        roots = []
+        for n in mine:
+            t = items[n["id"]]
+            (items[t["edge"]["parent_id"]]["children"] if t["edge"] else roots).append(t)
+        trees[f["id"]] = roots
+
+    count = defaultdict(int)
+    for n in nodes.values():
+        f = fam[n["family_id"]]
+        while f:
+            count[f["id"]] += 1
+            f = fam.get(f["parent_id"])
+    by_parent = defaultdict(list)
+    for f in families:
+        by_parent[f["parent_id"]].append(dict(f, n_nodes=count[f["id"]]))
+    stats = {"nodes": len(nodes), "documented": sum(1 for n in nodes.values() if n["documented"]),
+             "VERIFIED": sum(1 for n in nodes.values() if n["status"] == "VERIFIED"),
+             "UNVERIFIED": sum(1 for n in nodes.values() if n["status"] == "UNVERIFIED"),
+             "DOUBT": sum(1 for n in nodes.values() if n["status"] == "DOUBT")}
+    return {"families": families, "fam": fam, "nodes": nodes, "trees": trees, "parties": parties,
+            "reserves": reserves, "groups": groups, "by_parent": by_parent, "stats": stats}
+
+
+def lineage_block(d, L, dialect_id):
+    # ancestors and descendants of a documented dialect (view v_dialect_lineage)
+    if not L:
+        return None
+    try:
+        rows = d.q("SELECT * FROM v_dialect_lineage WHERE dialect_id = ?", dialect_id)
+    except sqlite3.OperationalError:
+        return None
+    out = {"self": None, "ancestors": [], "descendants": []}
+    for r in rows:
+        item = {"node": L["nodes"][r["node_id"]], "depth": r["depth"], "status": r["status"]}
+        if r["relation"] == "SELF":
+            out["self"] = item["node"]
+        else:
+            out["ancestors" if r["relation"] == "ANCESTOR" else "descendants"].append(item)
+    if not out["self"]:
+        return None
+    out["ancestors"].sort(key=lambda x: (-x["depth"], x["node"]["name"].upper()))
+    out["descendants"].sort(key=lambda x: (x["depth"], x["node"]["name"].upper()))
+    return out
+
+
 # Plural category names for the entry menu
-PLURALS = {"Statement": "Statements", "Direct command": "Direct commands", "Function": "Functions",
+PLURALS = {"Statement": "Statements", "Function": "Functions",
            "Operator": "Operators", "System variable": "System variables",
            "Reserved variable": "Reserved variables"}
 
@@ -1065,6 +1496,8 @@ def main():
                        diagnostics_url=diagnostics_url)
     # added to the addresses of CSS and JS (?v=...), so the browser loads them again after every build
     env.globals["asset_version"] = str(int(time.time()))
+    L = lineage_data(d)
+    env.globals["has_lineage"] = bool(L)
     env.filters["md"] = md_block
     env.filters["mdi"] = md_inline
     if markdown_lib is None:
@@ -1076,7 +1509,7 @@ def main():
         if not (output / "index.html").exists():
             sys.exit(f"{output} exists and does not look like a generated site: not deleting it.")
         shutil.rmtree(output)
-    for sub in ("entries", "dialects", "machines", "keywords"):
+    for sub in ("entries", "dialects", "machines", "keywords") + (("lineage",) if L else ()):
         (output / sub).mkdir(parents=True)
     shutil.copytree(FOLDER / "static", output / "static")
 
@@ -1105,7 +1538,8 @@ def main():
     for x in d.dialects.values():
         ctx = dialect_context(d, x)
         diag = diagnostics_context(d, x)
-        write_page(dialect_url(x), "dialect.html", diag_total=diag["total"], **ctx)
+        write_page(dialect_url(x), "dialect.html", diag_total=diag["total"],
+                   lineage=lineage_block(d, L, x["id"]), **ctx)
         write_page(diagnostics_url(x), "diagnostics.html", **diag)
         order = []
         for c, rows, subgroups in ctx["by_category"]:
@@ -1120,6 +1554,16 @@ def main():
     for k in d.keywords.values():
         write_page(keyword_url(k), "keyword.html", **keyword_context(d, k))
     write_page("actions.html", "actions.html", **actions_context(d))
+    if L:
+        write_page("lineage/index.html", "lineage_index.html", L=L)
+        for f in L["families"]:
+            write_page(f["url"], "lineage_family.html", L=L, f=f, roots=L["trees"][f["id"]],
+                       children=L["by_parent"][f["id"]], parent=L["fam"].get(f["parent_id"]))
+        write_page("lineage/parties.html", "lineage_parties.html", L=L,
+                   parties=[p for p in L["parties"].values() if p["nodes"]])
+        for p in L["parties"].values():
+            if p["nodes"]:
+                write_page(p["url"], "lineage_party.html", L=L, p=p)
     write_page("translator.html", "translator.html")
 
     js = lambda name, var, obj: (output / "static" / name).write_text(

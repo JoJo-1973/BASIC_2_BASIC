@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUN · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 25 / 57</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">RUN</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Does a CLR, then runs the program from line val1, or from the lowest line if val1 is omitted.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>From the first line</h2>
+  <pre class="syntax"><span class="kw">RUN</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>RUN val1</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#PROG_RUN" class="action-code">PROG_RUN</a> Run the program
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/RUN-100001.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/RUN-2.html">RUN</a> <small>— Also clears the variables</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+<section class="form">
+  <h2>From a line</h2>
+  <pre class="syntax"><span class="kw">RUN</span> <span class="par">val1</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>RUN val1</code>
+</p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">val1</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>number (line number or value)</td>
+      <td></td>
+      <td>A line number.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#PROG_RUN" class="action-code">PROG_RUN</a> Run the program
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/RUN-100001.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/RUN-200002.html">RUN</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/RUN-2.html">RUN</a> <small>— Also clears the variables</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#program">Program in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#program">Program in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">Program in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#program">Program in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action PROG_RUN</small></li>
+</ul>
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/RUN-300004.html">RUN</a></td>
+      <td class="tokens"><code>$07</code> <small>with a line number</small><br><code>$08</code> <small>no argument</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>From a line <span class="tag warning">to verify</span></h3>  <pre>RUN 100</pre>
+<figcaption>Clears the variables and starts at line 100.
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>After an interruption GOTO n resumes the program without clearing the variables; RUN clears everything [1] p. 3.</p></div>
+<h2>Related entries</h2>
+<ul><li>See also: <a href="../entries/GOTO-300013.html">GOTO</a></li></ul>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 25 / 57</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/RETURN-300021.html" title="Previous entry (←)">‹ <span>RETURN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 25 / 55</a>
+<a class="next" rel="next" href="../entries/SCR-300004.html" title="Next entry (→)"><span>SCR</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

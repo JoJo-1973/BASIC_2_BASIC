@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>+ · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -31,6 +31,7 @@
 <h1><span class="entry-name">+</span> <span class="category">Operator</span></h1>
 <div class="subtitle md"><p>Addition, and joining of strings.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
@@ -66,18 +67,26 @@
     <p><a href="../actions.html#OP_ADD" class="action-code">OP_ADD</a> Addition
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<a href="../entries/plus-200035.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-200035.html">+</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<a href="../entries/plus-200035.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-200035.html">+</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<a href="../entries/plus-200035.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-200035.html">+</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<a href="../entries/plus-200035.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-200035.html">+</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<a href="../entries/plus-200035.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-200035.html">+</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<a href="../entries/plus-35.html">+</a></li>
+<div class="eq-item"><a href="../entries/plus-35.html">+</a></div></li>
     </ul>
   </div>
 </section>
@@ -110,6 +119,28 @@
   <div class="action">
     <p><a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a> Join two strings
 </p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+    </ul>
 <p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 
@@ -136,7 +167,7 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/plus-100048.html">+</a></td>
-      <td><code>$01</code></td>
+      <td class="tokens"><code>$01</code></td>
       <td><code>+</code> <small>(Casio FX-700P)</small>, <code>+</code> <small>(Casio PB-100)</small>, <code>+</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
   </tbody>
 </table>
@@ -161,8 +192,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

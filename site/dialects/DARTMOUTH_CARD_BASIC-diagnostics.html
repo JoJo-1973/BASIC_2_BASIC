@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Dartmouth Card BASIC October 1964 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -38,13 +38,13 @@
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">266</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">12</td></tr>
+      <td class="num">14</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">8</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">104</td></tr>
+      <td class="num">127</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">586</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">611</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>9</small></h2>
@@ -204,15 +204,15 @@ END</code></td></tr>
 100 PRINT &#34;HELLO&#34;
 110 RETURN
 999 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/STOP-200053.html">STOP</a></td>
-      <td>Two ends</td>
+  <tr><td class="name"><a href="../entries/STOP-200103.html">STOP</a></td>
+      <td>Two ends <small>(In a program)</small></td>
       <td><code class="diag-code">10 READ X
-20 IF X &lt; 0 THEN 50
+20 IF X LSS 0 THEN 50
 30 PRINT SQR(X)
 40 STOP
-50 PRINT &#34;NEGATIVE&#34;
-60 DATA 16
-99 END</code></td></tr>
+50 PRINT &#39;NEGATIVE&#39;
+99 END
+16</code></td></tr>
   <tr><td class="name"><a href="../entries/ABS-200027.html">ABS</a></td>
       <td>Absolute value</td>
       <td><code class="diag-code">10 PRINT ABS(-3.5)
@@ -1029,7 +1029,7 @@ END</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PAGE-200129.html">PAGE</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PRINT-200126.html">PRINT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/READ-200128.html">READ</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-200053.html">STOP</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-200103.html">STOP</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/ATN-200023.html">ATN</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/FN-200030.html">FN</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INT-200029.html">INT</a></li>
@@ -1054,14 +1054,14 @@ END</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/DARTMOUTH_CARD_BASIC.html#characters">0-127</a></li>
 </ul>
 
-<h2 id="features">Features <small>12</small></h2>
+<h2 id="features">Features <small>14</small></h2>
 <h3>Missing answers <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>12</small></h3>
+<h3>Answers to verify <small>14</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Range of line numbers</a></td><td><code>1-99999</code> <small>Called instruction numbers; statements are run in the order of their numbers, whatever the order they were typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Multiple statements per line</a></td><td><code>No</code> <small>One statement per line.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Statement separator</a></td><td><code>None</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">LET keyword</a></td><td><code>Mandatory</code> <small>Every assignment starts with LET: <code>10 A=5*5</code> is not a statement (source [5]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Relations can only be written in IF...THEN: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Relations can only be written in IF...THEN: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">How a value used as a condition is read</a></td><td><code>Relation only</code> <small>IF needs a relation between two formulas; a formula alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Conversion of non-integer values to integers</a></td><td><code>Not stated</code> <small>The manuals do not say what happens to a subscript that is not an integer. INT truncates towards zero (see INT).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">The loop variable can be changed inside the loop</a></td><td><code>Not stated</code></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>Teletype keyboard: everything is typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Width of the fixed tabulation zones</a></td><td><code>8 zones per line</code> <small>The high-speed printer prints 8 numbers per line, up to 18 in packed format [2] p. 50; the width of a zone is not given.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Variable tab stops</a></td><td><code>No</code></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Range of line numbers</a></td><td><code>1-99999</code> <small>Called instruction numbers; statements are run in the order of their numbers, whatever the order they were typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Multiple statements per line</a></td><td><code>No</code> <small>One statement per line.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Statement separator</a></td><td><code>None</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">LET keyword</a></td><td><code>Mandatory</code> <small>Every assignment starts with LET: <code>10 A=5*5</code> is not a statement (source [5]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Relations can only be written in IF...THEN: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Relations can only be written in IF...THEN: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">How a value used as a condition is read</a></td><td><code>Relation only</code> <small>IF needs a relation between two formulas; a formula alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Conversion of non-integer values to integers</a></td><td><code>Not stated</code> <small>The manuals do not say what happens to a subscript that is not an integer. INT truncates towards zero (see INT).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">The loop variable can be changed inside the loop</a></td><td><code>Not stated</code></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>Teletype keyboard: everything is typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Width of the fixed tabulation zones</a></td><td><code>8 zones per line</code> <small>The high-speed printer prints 8 numbers per line, up to 18 in packed format [2] p. 50; the width of a zone is not given.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Variable tab stops</a></td><td><code>No</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Lowest array subscript</a></td><td><code>1</code> <small>Lists and tables start with element 1, not 0: the manual says "matrices" for both [2] p. 51 (reading confirmed by the editor).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">How string variables are stored</a></td><td><code>None</code> <small>No string variables: text appears only as labels in PRINT. Strings came with the 4th edition.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>8</small></h2>
@@ -1082,10 +1082,17 @@ END</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>104</small></h2>
+<h2 id="gaps">Gaps <small>127</small></h2>
 <h3>Parameters without description <small>40</small></h3>
 
 <p class="diag-list"><a href="../entries/MAT-200132.html">MAT</a> <small>(Sum)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Sum)</small> <code class="par">a</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Sum)</small> <code class="par">b</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Difference)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Difference)</small> <code class="par">a</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Difference)</small> <code class="par">b</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Product)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Product)</small> <code class="par">a</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Product)</small> <code class="par">b</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Multiple)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Multiple)</small> <code class="par">a</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Zero matrix)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Ones)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Identity)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Transpose)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Transpose)</small> <code class="par">a</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Inverse)</small> <code class="par">c</code> · <a href="../entries/MAT-200132.html">MAT</a> <small>(Inverse)</small> <code class="par">a</code> · <a href="../entries/star-200033.html">*</a> <code class="par">a</code> · <a href="../entries/star-200033.html">*</a> <code class="par">b</code> · <a href="../entries/plus-200035.html">+</a> <code class="par">a</code> · <a href="../entries/plus-200035.html">+</a> <code class="par">b</code> · <a href="../entries/minus-200032.html">-</a> <small>(Change of sign)</small> <code class="par">a</code> · <a href="../entries/minus-200032.html">-</a> <small>(Subtraction)</small> <code class="par">a</code> · <a href="../entries/minus-200032.html">-</a> <small>(Subtraction)</small> <code class="par">b</code> · <a href="../entries/slash-200034.html">/</a> <code class="par">a</code> · <a href="../entries/slash-200034.html">/</a> <code class="par">b</code> · <a href="../entries/EQU-200120.html">EQU</a> <code class="par">a</code> · <a href="../entries/EQU-200120.html">EQU</a> <code class="par">b</code> · <a href="../entries/GQU-200125.html">GQU</a> <code class="par">a</code> · <a href="../entries/GQU-200125.html">GQU</a> <code class="par">b</code> · <a href="../entries/GRT-200124.html">GRT</a> <code class="par">a</code> · <a href="../entries/GRT-200124.html">GRT</a> <code class="par">b</code> · <a href="../entries/LQU-200123.html">LQU</a> <code class="par">a</code> · <a href="../entries/LQU-200123.html">LQU</a> <code class="par">b</code> · <a href="../entries/LSS-200122.html">LSS</a> <code class="par">a</code> · <a href="../entries/LSS-200122.html">LSS</a> <code class="par">b</code> · <a href="../entries/NQU-200121.html">NQU</a> <code class="par">a</code> · <a href="../entries/NQU-200121.html">NQU</a> <code class="par">b</code> · <a href="../entries/x-200031.html">↑</a> <code class="par">b</code></p><h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>23</small></h3>
+
+<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
+<ul><li>Functions <small>11</small>: <a href="../entries/ABS-200027.html">ABS</a> · <a href="../entries/ATN-200023.html">ATN</a> · <a href="../entries/COS-200021.html">COS</a> · <a href="../entries/EXP-200024.html">EXP</a> · <a href="../entries/FN-200030.html">FN</a> · <a href="../entries/INT-200029.html">INT</a> · <a href="../entries/LOG-200025.html">LOG</a> · <a href="../entries/RND-200028.html">RND</a> · <a href="../entries/SIN-200020.html">SIN</a> · <a href="../entries/SQR-200026.html">SQR</a> · <a href="../entries/TAN-200022.html">TAN</a></li><li>Operators <small>12</small>: <a href="../entries/lparen-rparen-200036.html">( )</a> · <a href="../entries/star-200033.html">*</a> · <a href="../entries/plus-200035.html">+</a> · <a href="../entries/minus-200032.html">-</a> · <a href="../entries/slash-200034.html">/</a> · <a href="../entries/EQU-200120.html">EQU</a> · <a href="../entries/GQU-200125.html">GQU</a> · <a href="../entries/GRT-200124.html">GRT</a> · <a href="../entries/LQU-200123.html">LQU</a> · <a href="../entries/LSS-200122.html">LSS</a> · <a href="../entries/NQU-200121.html">NQU</a> · <a href="../entries/x-200031.html">↑</a></li></ul><h3>Procedures to verify <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware commands without evidence <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>64</small></h3>
 
@@ -1095,7 +1102,7 @@ END</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 </body>
 </html>

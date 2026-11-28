@@ -1,0 +1,24 @@
+{# Lineage: status mark of a node (its own axis, not evidence), links, one line per node #}
+{% macro st_mark(status) %}{% if status == 'UNVERIFIED' %}<span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span>{% elif status == 'DOUBT' %}<span class="lnm lnm-doubt" title="Doubt: stated by a source but disputed or only probable">!</span>{% endif %}{% endmacro %}
+{% macro legend() %}
+<p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
+{% endmacro %}
+{% macro node_link(n) %}{% if n.documented %}<a href="{{ root }}{{ n.url }}"><strong>{{ n.name }}</strong></a>{% else %}<a href="{{ root }}{{ n.anchor }}">{{ n.name }}</a>{% endif %}{% endmacro %}
+{% macro node_line(t) %}
+{% set n = t.n %}
+<span class="ln-name">{% if n.documented %}<a href="{{ root }}{{ n.url }}"><strong>{{ n.name }}</strong></a>{% else %}<strong>{{ n.name }}</strong>{% endif %}</span>{{ st_mark(n.status) }}
+<span class="tag usage">{{ n.level|lower }}</span>{% if n.years %} <small>{{ n.years }}</small>{% endif %}
+{% if t.edge and t.edge.kind != 'DESCENT' %}<span class="tag" title="Kind of descent from the parent{% if t.edge.status != 'VERIFIED' %} ({{ t.edge.status|lower }}){% endif %}">{{ t.edge.kind|lower|replace('_', ' ') }}</span>{% endif %}
+{% if n.documented %}<span class="tag solid">in the encyclopedia</span>{% endif %}
+{% for r in n.reserves %}<span class="tag warning" title="{{ r.text }}">reserve {{ r.number }}</span>{% endfor %}
+{% if n.parties %}<small class="ln-parties">{% for p in n.parties %}<a href="{{ root }}{{ p.url }}">{{ p.name }}</a>{% if p.role == 'DEVELOPER' %} <em>(dev.)</em>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small>{% endif %}
+{% if t.also %}<small class="ln-also">also from {% for a in t.also %}<a href="{{ root }}{{ a.node.anchor }}">{{ a.node.name }}</a>{{ st_mark(a.status) }}{% if a.kind != 'DESCENT' %} <em>({{ a.kind|lower|replace('_', ' ') }})</em>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small>{% endif %}
+{% if n.rel %}<small class="ln-rel">{% for r in n.rel %}{{ r.label }} <a href="{{ root }}{{ r.node.anchor }}">{{ r.node.name }}</a>{{ st_mark(r.status) }}{% if not loop.last %}; {% endif %}{% endfor %}</small>{% endif %}
+{% endmacro %}
+{% macro tree(items) %}
+<ul class="lineage-tree">
+{% for t in items %}
+  <li id="n-{{ t.n.slug }}">{{ node_line(t) }}{% if t.children %}{{ tree(t.children) }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endmacro %}

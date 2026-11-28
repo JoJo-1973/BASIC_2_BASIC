@@ -1,0 +1,7 @@
+TODO: le entry devono avere un riferimento alla sintassi nel manuale: segnalare se manca
+TODO: Base degli indici degli array.
+
+ZX80:
+Le sintassi estratte dal manuale sono state verificate: quella di LET si trova nel capitolo 6 del manuale, quelle degli operatori nell'appendice II
+Epilogo del programma in memoria: nessuno
+Questioni aperte: nessuna

@@ -36,8 +36,18 @@ ID = 100000                       # offset of every explicit id of this dialect
 # References to the base data (data/base.sql)
 # ---------------------------------------------------------------------
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
-CATEGORY = {"STATEMENT": 1, "COMMAND": 2, "FUNCTION": 3, "OPERATOR": 4,
-            "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+
+
+def category_id(cat):
+    """The category COMMAND is no longer used (2026-11-27): an entry written here as a COMMAND is
+    stored as a STATEMENT with usage_mode DIRECT (see usage_mode())."""
+    return CATEGORY["STATEMENT" if cat == "COMMAND" else cat]
+
+
+def usage_mode(e, explicit=None):
+    """entry.usage_mode: an explicit value, else DIRECT for the entries written as COMMAND, else not known."""
+    return explicit or e.get("usage") or ("DIRECT" if e["cat"] == "COMMAND" else None)
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
 
@@ -136,6 +146,9 @@ FEATURES = [
     ("FOR_VARIABLE_CHANGEABLE", "Yes", False,
      "From the PokecomGO2 simulator (source [9]): `I=I+4` inside `FOR I=1 TO 10` gives 5, then 10, then the loop "
      "ends. Not tested on the real machine."),
+    ("ARRAY_BASE", "0", False, "There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual)."),
+    ("STRING_STORAGE", "Fixed", False,
+     "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual)."),
 ]
 
 # Errors (p. 65): code, number, description. There is no error 8.
@@ -562,6 +575,7 @@ MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", "128 glyphs of 5x7 dots for the codes 0-127, from the image [6]; 14 of them are blank."),
     ("SCREEN_CODES", "PARTIAL", "Assumed: the display shows for each code 0-127 the glyph with the same number."),
     ("COLORS", "NOT_APPLICABLE", "Monochrome LCD."),
+    ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor: the machine runs BASIC only."),
 ]
 
 # ---------------------------------------------------------------------
@@ -1251,8 +1265,8 @@ def generate():
         eid = counter["entry"]
         entry_id.setdefault(e["name"], eid)            # the first entry with the name (references, examples)
         w(f"-- {e['name']} ({e['cat']})")
-        w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=CATEGORY[e["cat"]],
-                            description=e["descr"], notes=e["notes"])))
+        w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=category_id(e["cat"]),
+                            description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e))))
         w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL, page=e["page"])))
         entry_par_ids = {}
         for k, f in enumerate(e["forms"], start=1):

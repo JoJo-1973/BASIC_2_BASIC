@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_evidence.html" import ev_mark %}
+{% from "_cover.html" import cover with context %}
 {% block title %}{{ e.name }}{% endblock %}
 {% macro entry_nav(where) %}
 {% for n in nav %}
@@ -13,10 +14,12 @@
 {% block content %}
 {{ entry_nav("top") }}
 <p class="breadcrumbs">{% for x in dialects %}<a href="{{ root }}{{ dialect_url(x) }}#entries">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if dialects %} ›{% endif %}</p>
-<h1><span class="entry-name">{{ e.name }}</span> <span class="category">{{ category.name }}</span></h1>
+<h1><span class="entry-name">{{ e.name }}</span> <span class="category">{{ category.name }}</span>{% if e.implemented == 0 %} <span class="tag unimpl">not implemented</span>{% endif %}</h1>
+{% if e.implemented == 0 %}<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p>{% endif %}
 {% if e.description %}<div class="subtitle md">{{ e.description|md }}</div>{% endif %}
 
 <dl class="facts">
+  <dt>Usage</dt><dd>{% if usage %}{{ usage[0] }} <small>— {{ usage[2]|lower }}</small>{% else %}<em>not known</em>{% endif %}</dd>
   <dt>Layer</dt><dd><code>{{ layer.code }}</code> — {{ layer.name }}</dd>
   <dt>Dialects</dt><dd>{% for x in dialects %}<a href="{{ root }}{{ dialect_url(x) }}">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% else %}<em>none: the entry is always redefined or removed</em>{% endfor %}</dd>
   {% for s in replacements %}
@@ -94,7 +97,7 @@
     <ul class="equivalents">
       {% for dia, items in a.equivalents %}
       <li><span class="dia">{{ dialect_name(dia) }}</span>
-        {% for q in items %}<a href="{{ root }}{{ entry_url(q.entry) }}">{{ q.entry.name }}</a>{% if q.form.title %} <small>({{ q.form.title }})</small>{% endif %}{% if q.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if q.notes %} <small>— {{ (q.notes)|mdi }}</small>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</li>
+        {% for q in items %}<div class="eq-item">{{ cover(q) }}</div>{% endfor %}</li>
       {% endfor %}
     </ul>
     {% endif %}
@@ -138,7 +141,7 @@
   <tbody>
   {% for k in keywords %}
   <tr><td><a class="kw" href="{{ root }}{{ keyword_url(k.k) }}">{{ k.k.text }}</a></td>
-      <td>{% for t in k.tokens %}<code>${{ t.hex }}</code>{% if t.machine %} <small>({{ t.machine.name }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td class="tokens">{% for t in k.tokens %}<code>${{ t.hex }}</code>{% if t.context %} <small>{{ t.context }}</small>{% endif %}{% if t.machine %} <small>({{ t.machine.name }})</small>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       <td>{% for a in k.abbr %}{% if a.text %}<code>{{ a.text }}</code>{% else %}<em>none</em>{% endif %}{% if a.machine %} <small>({{ a.machine.name }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
   {% endfor %}
   </tbody>

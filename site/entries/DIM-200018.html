@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -24,13 +24,13 @@
 <a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC (1st edition) · 3 / 42</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (2nd edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd edition) · 3 / 49</a>
+<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd edition) · 4 / 48</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (3rd edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd edition) · 3 / 57</a>
+<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd edition) · 4 / 56</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200087.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th edition) · 5 / 69</a>
+<a class="prev" rel="prev" href="../entries/DEF-200087.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th edition) · 7 / 68</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth Card BASIC October 1964">
 <a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC October 1964 · 2 / 41</a>
@@ -40,6 +40,7 @@
 <h1><span class="entry-name">DIM</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Gives lists and tables more elements than the default.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
   <dt>Layer</dt><dd><code>DARTMOUTH_1ED_core</code> — Dartmouth BASIC, 1st edition</dd>
   <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC (1st edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC (2nd edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC (3rd edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th edition)</a>, <a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC October 1964</a></dd>
 </dl>
@@ -82,8 +83,16 @@
     <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
 <span class="tag">partial</span><small>— Numeric arrays of one or two dimensions</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<a href="../entries/DIM-17.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only, integers only</small></li>
+<div class="eq-item"><a href="../entries/DIM-17.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only, integers only</small></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
 </section>
@@ -135,7 +144,7 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/DIM-200022.html">DIM</a></td>
-      <td></td>
+      <td class="tokens"></td>
       <td></td></tr>
   </tbody>
 </table>
@@ -151,7 +160,18 @@
 <pre class="output" title="Expected result">400</pre></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Taken from the 2nd edition manual [2] p. 38 (Part II of [1] is missing). According to source [5] the 1st edition needed DIM only for more than 10 elements, numbered from 1.</p></div>
+<div class="md"><p>Taken from the 2nd edition manual [2] p. 38 (Part II of [1] is missing). According to source [5] the 1st edition needed DIM only for more than 10 elements, numbered from 1.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">Lowest array subscript</a>: <code>1</code> <small>(Dartmouth BASIC (1st edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Lowest array subscript</a>: <code>0</code> <small>(Dartmouth BASIC (2nd edition))</small></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_3.html#features">Lowest array subscript</a>: <code>0</code> <small>(Dartmouth BASIC (3rd edition))</small></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_4.html#features">Lowest array subscript</a>: <code>0</code> <small>(Dartmouth BASIC (4th edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">Lowest array subscript</a>: <code>1</code> <small>(Dartmouth Card BASIC October 1964)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">How string variables are stored</a>: <code>None</code> <small>(Dartmouth BASIC (1st edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">How string variables are stored</a>: <code>None</code> <small>(Dartmouth BASIC (2nd edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_3.html#features">How string variables are stored</a>: <code>None</code> <small>(Dartmouth BASIC (3rd edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_BASIC_4.html#features">How string variables are stored</a>: <code>Dynamic up to 60 characters, declared beyond</code> <small>(Dartmouth BASIC (4th edition))</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/DARTMOUTH_CARD_BASIC.html#features">How string variables are stored</a>: <code>None</code> <small>(Dartmouth Card BASIC October 1964)</small> <span class="tag warning">to verify</span></li>
+</ul>
 
 <h2>Sources</h2>
 <ul><li><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 38</li></ul>
@@ -159,13 +179,13 @@
 <a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC (1st edition) · 3 / 42</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (2nd edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd edition) · 3 / 49</a>
+<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd edition) · 4 / 48</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (3rd edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd edition) · 3 / 57</a>
+<a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd edition) · 4 / 56</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th edition)">
-<a class="prev" rel="prev" href="../entries/DEF-200087.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th edition) · 5 / 69</a>
+<a class="prev" rel="prev" href="../entries/DEF-200087.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th edition) · 7 / 68</a>
 <a class="next" rel="next" href="../entries/END-200008.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth Card BASIC October 1964">
 <a class="prev" rel="prev" href="../entries/DEF-200013.html" title="Previous entry (←)">‹ <span>DEF</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC October 1964 · 2 / 41</a>
@@ -173,8 +193,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

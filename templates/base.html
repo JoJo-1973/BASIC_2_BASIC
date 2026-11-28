@@ -13,6 +13,7 @@
     <a href="{{ root }}index.html">Machines</a>
     <a href="{{ root }}actions.html">Actions</a>
     <a href="{{ root }}translator.html">Translator</a>
+    {% if has_lineage %}<a href="{{ root }}lineage/index.html">Lineage</a>{% endif %}
   </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">

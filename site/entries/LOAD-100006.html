@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOAD · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -21,13 +21,14 @@
 </header>
 <main>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Casio FX-700P BASIC">
-<a class="prev" rel="prev" href="../entries/LIST-100002.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">20 / 58</a>
-<a class="next" rel="next" href="../entries/RUN-100001.html" title="Next entry (→)"><span>RUN</span> ›</a></nav>
+<a class="prev" rel="prev" href="../entries/LIST-100002.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">12 / 58</a>
+<a class="next" rel="next" href="../entries/MODE-100020.html" title="Next entry (→)"><span>MODE</span> ›</a></nav>
 
 <p class="breadcrumbs"><a href="../dialects/CASIO_FX700P.html#entries">Casio FX-700P BASIC</a> ›</p>
-<h1><span class="entry-name">LOAD</span> <span class="category">Direct command</span></h1>
+<h1><span class="entry-name">LOAD</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
   <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
@@ -58,14 +59,50 @@
     <p><a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a> Load the program
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<a href="../entries/LOAD-6.html">LOAD</a> <small>— No file name: it loads the first program found</small></li>
+<div class="eq-item"><a href="../entries/LOAD-6.html">LOAD</a> <small>— No file name: it loads the first program found</small></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
@@ -94,14 +131,50 @@
     <p><a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a> Load the program
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load a BASIC program from tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
+  <li><code>C100R</code> <small>monitor</small></li>
+  <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
+  <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#firmware">Read a range from tape</a> <code>&lt;start&gt;.&lt;end&gt;R</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></li>
+<div class="eq-item"><a href="../entries/OLD-200047.html">OLD</a> <small>— From the disk of the time-sharing system</small></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<a href="../entries/LOAD-6.html">LOAD</a> <small>— No file name: it loads the first program found</small></li>
+<div class="eq-item"><a href="../entries/LOAD-6.html">LOAD</a> <small>— No file name: it loads the first program found</small></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
@@ -125,7 +198,7 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/LOAD-100027.html">LOAD</a></td>
-      <td><code>$C2</code></td>
+      <td class="tokens"><code>$C2</code></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
   </tbody>
 </table>
@@ -148,13 +221,13 @@
 <h2>Sources</h2>
 <ul><li>FX-700P Instruction Manual, p. 63</li></ul>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
-<a class="prev" rel="prev" href="../entries/LIST-100002.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">20 / 58</a>
-<a class="next" rel="next" href="../entries/RUN-100001.html" title="Next entry (→)"><span>RUN</span> ›</a></nav>
+<a class="prev" rel="prev" href="../entries/LIST-100002.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">12 / 58</a>
+<a class="next" rel="next" href="../entries/MODE-100020.html" title="Next entry (→)"><span>MODE</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

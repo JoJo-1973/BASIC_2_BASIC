@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Casio FX-700P BASIC · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -38,13 +38,13 @@
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">471</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">13</td></tr>
+      <td class="num">15</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">37</td></tr>
+      <td class="num">87</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">837</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">889</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -94,6 +94,18 @@
       <td>Character array</td>
       <td><code class="diag-code">10 K$(0)=&#34;ADA&#34;:K$(1)=&#34;BOB&#34;
 20 PRINT K$(1);L$</code></td></tr>
+  <tr><td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a></td>
+      <td>Erase the current area <small>(Current area)</small></td>
+      <td><code class="diag-code">CLEAR</code></td></tr>
+  <tr><td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a></td>
+      <td>Erase all programs <small>(All areas)</small></td>
+      <td><code class="diag-code">CLEAR A</code></td></tr>
+  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td>
+      <td>Expand the memories</td>
+      <td><code class="diag-code">DEFM 30</code></td></tr>
+  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td>
+      <td>Show the memories</td>
+      <td><code class="diag-code">DEFM</code></td></tr>
   <tr><td class="name"><a href="../entries/END-100018.html">END</a></td>
       <td>End before the subroutines</td>
       <td><code class="diag-code">10 GOSUB 100
@@ -156,6 +168,18 @@
       <td>Input with a message</td>
       <td><code class="diag-code">10 INPUT &#34;A=&#34;,A
 20 PRINT A*2</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a></td>
+      <td>List from a line <small>(Current area)</small></td>
+      <td><code class="diag-code">LIST 20</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a></td>
+      <td>List everything <small>(All areas)</small></td>
+      <td><code class="diag-code">LIST A</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a></td>
+      <td>Load a program <small>(Current area)</small></td>
+      <td><code class="diag-code">LOAD &#34;ABC&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a></td>
+      <td>Load all programs <small>(All areas)</small></td>
+      <td><code class="diag-code">LOAD A &#34;FX-700P&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a></td>
       <td>Degrees <small>(Angle unit)</small></td>
       <td><code class="diag-code">10 MODE 4
@@ -191,6 +215,15 @@
 30 END
 100 PRINT &#34;SUB&#34;
 110 RETURN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-100001.html">RUN</a></td>
+      <td>Run from a line</td>
+      <td><code class="diag-code">RUN 30</code></td></tr>
+  <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a></td>
+      <td>Record a program <small>(Current area)</small></td>
+      <td><code class="diag-code">SAVE &#34;ABC&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a></td>
+      <td>Record all programs <small>(All areas)</small></td>
+      <td><code class="diag-code">SAVE A &#34;FX-700P&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/SET-100021.html">SET</a></td>
       <td>Significant digits</td>
       <td><code class="diag-code">SET E4
@@ -213,39 +246,6 @@
       <td><code class="diag-code">10 A=5
 20 VAC
 30 PRINT A</code></td></tr>
-  <tr><td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a></td>
-      <td>Erase the current area <small>(Current area)</small></td>
-      <td><code class="diag-code">CLEAR</code></td></tr>
-  <tr><td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a></td>
-      <td>Erase all programs <small>(All areas)</small></td>
-      <td><code class="diag-code">CLEAR A</code></td></tr>
-  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td>
-      <td>Expand the memories</td>
-      <td><code class="diag-code">DEFM 30</code></td></tr>
-  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td>
-      <td>Show the memories</td>
-      <td><code class="diag-code">DEFM</code></td></tr>
-  <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a></td>
-      <td>List from a line <small>(Current area)</small></td>
-      <td><code class="diag-code">LIST 20</code></td></tr>
-  <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a></td>
-      <td>List everything <small>(All areas)</small></td>
-      <td><code class="diag-code">LIST A</code></td></tr>
-  <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a></td>
-      <td>Load a program <small>(Current area)</small></td>
-      <td><code class="diag-code">LOAD &#34;ABC&#34;</code></td></tr>
-  <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a></td>
-      <td>Load all programs <small>(All areas)</small></td>
-      <td><code class="diag-code">LOAD A &#34;FX-700P&#34;</code></td></tr>
-  <tr><td class="name"><a href="../entries/RUN-100001.html">RUN</a></td>
-      <td>Run from a line</td>
-      <td><code class="diag-code">RUN 30</code></td></tr>
-  <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a></td>
-      <td>Record a program <small>(Current area)</small></td>
-      <td><code class="diag-code">SAVE &#34;ABC&#34;</code></td></tr>
-  <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a></td>
-      <td>Record all programs <small>(All areas)</small></td>
-      <td><code class="diag-code">SAVE A &#34;FX-700P&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/VER-100007.html">VER</a></td>
       <td>Check a recording</td>
       <td><code class="diag-code">VER &#34;ABC&#34;</code></td></tr>
@@ -453,6 +453,10 @@ TAN 45</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>STR_EXPR · <code class="par">expression</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/DEFM-100004.html">DEFM</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">1 <code>ERR1</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Not enough free program steps for the memories asked for.</td></tr>
     <tr><td class="name" rowspan="8"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">7 <code>ERR7</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -593,6 +597,14 @@ TAN 45</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>STR_VAR · <code class="par">variable</code></small></td>
         <td>The letter is in use as a numeric variable.</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/LOAD-100006.html">LOAD</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
+        <td><small>action</small></td>
+        <td><small>TAPE_LOAD (Current area)</small></td>
+        <td>No tape recorder connected.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
+        <td><small>action</small></td>
+        <td><small>TAPE_LOAD (All areas)</small></td>
+        <td>No tape recorder connected.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/MODE-100020.html">MODE</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>IO_PRINTER (Printer)</small></td>
@@ -633,22 +645,6 @@ TAN 45</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>RETURN without GOSUB (manual; the PokecomGO2 simulator gives error 2).</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/SET-100021.html">SET</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>n outside 0-9 (inferred).</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/DEFM-100004.html">DEFM</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">1 <code>ERR1</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>Not enough free program steps for the memories asked for.</td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/LOAD-100006.html">LOAD</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
-        <td><small>action</small></td>
-        <td><small>TAPE_LOAD (Current area)</small></td>
-        <td>No tape recorder connected.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
-        <td><small>action</small></td>
-        <td><small>TAPE_LOAD (All areas)</small></td>
-        <td>No tape recorder connected.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/SAVE-100005.html">SAVE</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>TAPE_SAVE (Current area)</small></td>
@@ -657,6 +653,10 @@ TAN 45</code></td></tr>
         <td><small>action</small></td>
         <td><small>TAPE_SAVE (All areas)</small></td>
         <td>No tape recorder connected.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/SET-100021.html">SET</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>n outside 0-9 (inferred).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/VER-100007.html">VER</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>TAPE_VERIFY</small></td>
@@ -1154,26 +1154,26 @@ TAN 45</code></td></tr>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">comparison</span><span class="lit">;</span> <span class="par">statement</span></code></td><td><code>IF comparison ; command</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-100009.html">INPUT</a></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">message</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">[</span>,<span class="meta">[</span><span class="par">message</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT variable string</code></td></tr>
-  <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Angle unit)</small></td>
-      <td><code class="syntax"><span class="kw">MODE</span> <span class="par">n</span></code></td><td><code>MODE {4|5|6}</code></td></tr>
-  <tr><td class="name"><a href="../entries/PRINT-100010.html">PRINT</a></td>
-      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">]</span></code></td><td><code>PRINT output control function {;|,} output element [{;|,} ...]</code></td></tr>
-  <tr><td class="name"><a href="../entries/PUT-100022.html">PUT</a></td>
-      <td><code class="syntax"><span class="kw">PUT</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span> <span class="par">first</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>PUT [&#34;filename&#34;] variable</code></td></tr>
-  <tr><td class="name"><a href="../entries/SET-100021.html">SET</a></td>
-      <td><code class="syntax"><span class="kw">SET</span> <span class="meta">&lt;</span><span class="lit">E</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">F</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">N</span><span class="meta">&gt;</span></code></td><td><code>SET {En|Fn|N}</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a> <small>(Current area)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>LIST [line number]</code></td></tr>
   <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(Current area)</small></td>
       <td><code class="syntax"><span class="kw">LOAD</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>LOAD [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(All areas)</small></td>
       <td><code class="syntax"><span class="kw">LOAD</span> <span class="lit">A</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>LOAD A [&#34;filename&#34;]</code></td></tr>
+  <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Angle unit)</small></td>
+      <td><code class="syntax"><span class="kw">MODE</span> <span class="par">n</span></code></td><td><code>MODE {4|5|6}</code></td></tr>
+  <tr><td class="name"><a href="../entries/PRINT-100010.html">PRINT</a></td>
+      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">]</span></code></td><td><code>PRINT output control function {;|,} output element [{;|,} ...]</code></td></tr>
+  <tr><td class="name"><a href="../entries/PUT-100022.html">PUT</a></td>
+      <td><code class="syntax"><span class="kw">PUT</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span> <span class="par">first</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>PUT [&#34;filename&#34;] variable</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-100001.html">RUN</a></td>
       <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>RUN [line number]</code></td></tr>
   <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a> <small>(Current area)</small></td>
       <td><code class="syntax"><span class="kw">SAVE</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>SAVE [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a> <small>(All areas)</small></td>
       <td><code class="syntax"><span class="kw">SAVE</span> <span class="lit">A</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>SAVE A [&#34;filename&#34;]</code></td></tr>
+  <tr><td class="name"><a href="../entries/SET-100021.html">SET</a></td>
+      <td><code class="syntax"><span class="kw">SET</span> <span class="meta">&lt;</span><span class="lit">E</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">F</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">N</span><span class="meta">&gt;</span></code></td><td><code>SET {En|Fn|N}</code></td></tr>
   <tr><td class="name"><a href="../entries/VER-100007.html">VER</a></td>
       <td><code class="syntax"><span class="kw">VER</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>VER [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/CSR-100025.html">CSR</a></td>
@@ -1193,10 +1193,10 @@ TAN 45</code></td></tr>
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
+  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td><td><code class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td></tr>
   <tr><td class="name"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOSUB</span> <span class="lit">#</span><span class="par">p</span></code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOTO</span> <span class="lit">#</span><span class="par">p</span></code></td></tr>
   <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Printer)</small></td><td><code class="syntax"><span class="kw">MODE</span> <span class="par">n</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td><td><code class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td></tr>
   <tr><td class="name"><a href="../entries/x-100045.html">π</a></td><td><code class="syntax"><span class="kw">π</span></code></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-100051.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">e</span><span class="lit">)</span></code></td></tr>
   <tr><td class="name"><a href="../entries/star-100048.html">*</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td></tr>
@@ -1249,6 +1249,7 @@ TAN 45</code></td></tr>
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · v</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · e1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · e2</a></li>
@@ -1267,6 +1268,9 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · statement</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · message</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area) · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area) · filename</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-100016.html">NEXT · v</a></li>
@@ -1275,14 +1279,10 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · first</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-100001.html">RUN · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (Current area) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (All areas) · filename</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VER-100007.html">VER · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-100041.html">ABS · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · x</a></li>
@@ -1346,6 +1346,7 @@ TAN 45</code></td></tr>
 <h3 id="ev-parameter_limit">Parameter limits <small>20 not tested</small></h3>
 
 <ul class="diag-ev-list">
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n [0, 196]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · n [1, 9999]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · p [0, 9]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · n [1, 9999]</a></li>
@@ -1354,7 +1355,6 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · p [0, 9]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · n [0, 11]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · n [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n [0, 196]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · x [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN · x [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS · x (-1440, 1440)</a></li>
@@ -1387,6 +1387,9 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN → [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR → [0, ∞)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100008.html">=</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-100003.html">CLEAR (Current area)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-100003.html">CLEAR (All areas)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DEFM-100004.html">DEFM</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/END-100018.html">END</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GET-100023.html">GET</a></li>
@@ -1397,25 +1400,22 @@ TAN 45</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-100012.html">IF (Jump)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-100012.html">IF (Statement)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INPUT-100009.html">INPUT</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-100002.html">LIST (Current area)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-100002.html">LIST (All areas)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/MODE-100020.html">MODE (Printer)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEXT-100016.html">NEXT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PRINT-100010.html">PRINT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PUT-100022.html">PUT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RETURN-100014.html">RETURN</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SET-100021.html">SET</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-100017.html">STOP</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/VAC-100019.html">VAC</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-100003.html">CLEAR (Current area)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-100003.html">CLEAR (All areas)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DEFM-100004.html">DEFM</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-100002.html">LIST (Current area)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-100002.html">LIST (All areas)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RUN-100001.html">RUN</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SAVE-100005.html">SAVE (Current area)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SAVE-100005.html">SAVE (All areas)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SET-100021.html">SET</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-100017.html">STOP</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/VAC-100019.html">VAC</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/VER-100007.html">VER</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/ACS-100033.html">ACS</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/ASN-100032.html">ASN</a></li>
@@ -1494,14 +1494,14 @@ TAN 45</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#variables">variables</a></li>
 </ul>
 
-<h2 id="features">Features <small>13</small></h2>
+<h2 id="features">Features <small>15</small></h2>
 <h3>Missing answers <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>13</small></h3>
+<h3>Answers to verify <small>15</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Range of line numbers</a></td><td><code>1-9999</code> <small>A line with the same number as an existing one replaces it.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Statement separator</a></td><td><code>:</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">LET keyword</a></td><td><code>Absent</code> <small>There is no LET keyword: an assignment is written <code>variable = expression</code>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How a value used as a condition is read</a></td><td><code>Comparison only</code> <small>IF needs a comparison; a number alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (the decimal part is cut off)</code> <small>Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Modal keyboard for entering keywords</a></td><td><code>Both</code> <small>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Width of the fixed tabulation zones</a></td><td><code>None</code> <small>No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>CSR n (0-11) inside PRINT shows the next item from position n.</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Range of line numbers</a></td><td><code>1-9999</code> <small>A line with the same number as an existing one replaces it.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Statement separator</a></td><td><code>:</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">LET keyword</a></td><td><code>Absent</code> <small>There is no LET keyword: an assignment is written <code>variable = expression</code>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How a value used as a condition is read</a></td><td><code>Comparison only</code> <small>IF needs a comparison; a number alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (the decimal part is cut off)</code> <small>Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Modal keyboard for entering keywords</a></td><td><code>Both</code> <small>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Width of the fixed tabulation zones</a></td><td><code>None</code> <small>No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>CSR n (0-11) inside PRINT shows the next item from position n.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Lowest array subscript</a></td><td><code>0</code> <small>There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How string variables are stored</a></td><td><code>Fixed</code> <small>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual).</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>6</small></h2>
@@ -1520,10 +1520,17 @@ TAN 45</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>37</small></h2>
+<h2 id="gaps">Gaps <small>87</small></h2>
 <h3>Parameters without description <small>36</small></h3>
 
 <p class="diag-list"><a href="../entries/star-100048.html">*</a> <code class="par">a</code> · <a href="../entries/star-100048.html">*</a> <code class="par">b</code> · <a href="../entries/plus-100050.html">+</a> <small>(Addition)</small> <code class="par">a</code> · <a href="../entries/plus-100050.html">+</a> <small>(Addition)</small> <code class="par">b</code> · <a href="../entries/plus-100050.html">+</a> <small>(Joining)</small> <code class="par">a</code> · <a href="../entries/plus-100050.html">+</a> <small>(Joining)</small> <code class="par">b</code> · <a href="../entries/minus-100047.html">-</a> <small>(Change of sign)</small> <code class="par">a</code> · <a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small> <code class="par">a</code> · <a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small> <code class="par">b</code> · <a href="../entries/slash-100049.html">/</a> <code class="par">a</code> · <a href="../entries/slash-100049.html">/</a> <code class="par">b</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100046.html">↑</a> <code class="par">b</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small> <code class="par">b</code></p><h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>50</small></h3>
+
+<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
+<ul><li>Statements <small>16</small>: <a href="../entries/eq-100008.html">=</a> · <a href="../entries/END-100018.html">END</a> · <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> · <a href="../entries/GET-100023.html">GET</a> · <a href="../entries/GOSUB-100013.html">GOSUB</a> · <a href="../entries/GOTO-100011.html">GOTO</a> · <a href="../entries/IF-100012.html">IF</a> · <a href="../entries/INPUT-100009.html">INPUT</a> · <a href="../entries/MODE-100020.html">MODE</a> · <a href="../entries/NEXT-100016.html">NEXT</a> · <a href="../entries/PRINT-100010.html">PRINT</a> · <a href="../entries/PUT-100022.html">PUT</a> · <a href="../entries/RETURN-100014.html">RETURN</a> · <a href="../entries/SET-100021.html">SET</a> · <a href="../entries/STOP-100017.html">STOP</a> · <a href="../entries/VAC-100019.html">VAC</a></li><li>Functions <small>22</small>: <a href="../entries/ABS-100041.html">ABS</a> · <a href="../entries/ACS-100033.html">ACS</a> · <a href="../entries/ASN-100032.html">ASN</a> · <a href="../entries/ATN-100034.html">ATN</a> · <a href="../entries/COS-100030.html">COS</a> · <a href="../entries/CSR-100025.html">CSR</a> · <a href="../entries/EXP-100036.html">EXP</a> · <a href="../entries/FRAC-100040.html">FRAC</a> · <a href="../entries/INT-100039.html">INT</a> · <a href="../entries/KEY-100024.html">KEY</a> · <a href="../entries/LEN-100026.html">LEN</a> · <a href="../entries/LN-100037.html">LN</a> · <a href="../entries/LOG-100038.html">LOG</a> · <a href="../entries/MID-100027.html">MID</a> · <a href="../entries/RAN-100044.html">RAN#</a> · <a href="../entries/RND-100043.html">RND</a> · <a href="../entries/SGN-100042.html">SGN</a> · <a href="../entries/SIN-100029.html">SIN</a> · <a href="../entries/SQR-100035.html">SQR</a> · <a href="../entries/TAN-100031.html">TAN</a> · <a href="../entries/VAL-100028.html">VAL</a> · <a href="../entries/x-100045.html">π</a></li><li>Operators <small>12</small>: <a href="../entries/lparen-rparen-100051.html">( )</a> · <a href="../entries/star-100048.html">*</a> · <a href="../entries/plus-100050.html">+</a> · <a href="../entries/minus-100047.html">-</a> · <a href="../entries/slash-100049.html">/</a> · <a href="../entries/lt-100056.html">&lt;</a> · <a href="../entries/eq-100052.html">=</a> · <a href="../entries/gt-100054.html">&gt;</a> · <a href="../entries/x-100046.html">↑</a> · <a href="../entries/x-100053.html">≠</a> · <a href="../entries/x-100057.html">≤</a> · <a href="../entries/x-100055.html">≥</a></li></ul><h3>Procedures to verify <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware commands without evidence <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1533,7 +1540,7 @@ TAN 45</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 </body>
 </html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIM · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 6 / 57</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">DIM</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Dimensions an array or a string: the array named var1 to the value of expr1, var2 to expr2, and so on. Strings and arrays can be mixed. An array or string can be dimensioned only once in a program.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 12):
+    <code>DIM var1 (expr1), var2 (expr2) ...</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">string</code></td>
+      <td>string variable name</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code class="par">size</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td><code>[1, 255]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>for a string: [1] p. 6 rule 2</small><br></td>
+      <td>For an array the number of elements (subscripts 1 to size); for a string the maximum length, from 1 to 255.</td>
+    </tr>
+    <tr>
+      <td><code class="par">array</code></td>
+      <td>numeric array name</td>
+      <td></td>
+      <td></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/DIM-17.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only, integers only</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#variables">Variables in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#variables">Variables in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">Variables in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#variables">Variables in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action VAR_DIM</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>DIM</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>The array or string was already dimensioned (also by use, for a string: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>MEM_FULL</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>The memory left is not enough. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A string size outside 1-255 (the manual; the code gives &gt;255 ERR: INFERRED [8]). <small>Parameter: <code class="par">size</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">size</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>DIM</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>The array or string was already dimensioned (also by use, for a string: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>MEM_FULL</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>The memory left is not enough. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A string size outside 1-255 (the manual; the code gives &gt;255 ERR: INFERRED [8]). <small>Parameter: <code class="par">size</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">size</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>DIM</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>The array or string was already dimensioned (also by use, for a string: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>MEM_FULL</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>The memory left is not enough. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>A string size outside 1-255 (the manual; the code gives &gt;255 ERR: INFERRED [8]). <small>Parameter: <code class="par">size</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">size</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>DIM</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>The array or string was already dimensioned (also by use, for a string: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>MEM_FULL</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>The memory left is not enough. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A string size outside 1-255 (the manual; the code gives &gt;255 ERR: INFERRED [8]). <small>Parameter: <code class="par">size</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">size</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DIM-300044.html">DIM</a></td>
+      <td class="tokens"><code>$4E</code> <small>first a string</small><br><code>$4F</code> <small>first a numeric array</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/lparen-300027.html">(</a></td>
+      <td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/rparen-300066.html">)</a></td>
+      <td class="tokens"><code>$72</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>An array <span class="tag warning">to verify</span></h3>  <pre>DIM A(100)</pre>
+<figcaption>[1] p. 12.
+<small>Source: Preliminary Apple BASIC Users Manual, 12.</small></figcaption></figure>
+<figure class="example">
+<h3>Strings and an array <span class="tag warning">to verify</span></h3>  <pre>DIM A$(20),B$(10),C(50)</pre>
+<figcaption>[1] p. 12.
+<small>Source: Preliminary Apple BASIC Users Manual, 12.</small></figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>The token of DIM is $4E if the first variable is a string, $4F if it is a numeric array. Array variables are not initialized. Memory limits give MEM FULL ERR. A string size outside 1-255: the manual says RANGE ERR, the code gives &gt;255 ERR (INFERRED [8]). A string not dimensioned has a maximum length of 0 according to the manual (1 in the code).</p></div><ul class="feature-notes">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+</ul>
+<h2>Related entries</h2>
+<ul><li>See also: <a href="../entries/LET-300009.html">LET</a></li></ul>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 12</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 6 / 57</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/DEL-300003.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 6 / 55</a>
+<a class="next" rel="next" href="../entries/END-300023.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

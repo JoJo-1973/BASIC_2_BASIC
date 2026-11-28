@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -21,13 +21,14 @@
 </header>
 <main>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
-<a class="prev" rel="prev" href="../entries/LET-7.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">10 / 42</a>
+<a class="prev" rel="prev" href="../entries/NEW-3.html" title="Previous entry (←)">‹ <span>NEW</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">14 / 42</a>
 <a class="next" rel="next" href="../entries/POKE-20.html" title="Next entry (→)"><span>POKE</span> ›</a></nav>
 
 <p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
 <h1><span class="entry-name">NEXT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Increments the counter and goes back to the statement after FOR if it has not passed the end value.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
   <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
 </dl>
@@ -47,7 +48,7 @@
     <tr>
       <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>loop control variable name</td>
-      <td><small>otherwise <a href="../dialects/SINCLAIR_ZX80_4K.html#errors">error 1</a> <code>1/n</code></small></td>
+      <td><small>otherwise <a href="../dialects/SINCLAIR_ZX80_4K.html#errors">error 1</a> <code>1/m</code></small></td>
       <td>Control variable of the loop.</td>
     </tr>
     </tbody>
@@ -58,18 +59,26 @@
     <p><a href="../actions.html#FLOW_NEXT" class="action-code">FLOW_NEXT</a> End of a counted loop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/NEXT-300019.html">NEXT</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/NEXT-300019.html">NEXT</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/NEXT-300019.html">NEXT</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/NEXT-300019.html">NEXT</a></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
-<a href="../entries/NEXT-100016.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-100016.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<a href="../entries/NEXT-200010.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-200010.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<a href="../entries/NEXT-200044.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<a href="../entries/NEXT-200044.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<a href="../entries/NEXT-200044.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<a href="../entries/NEXT-200044.html">NEXT</a></li>
+<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
     </ul>
   </div>
 </section>
@@ -93,7 +102,7 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/NEXT-30.html">NEXT</a></td>
-      <td><code>$F3</code></td>
+      <td class="tokens"><code>$F3</code></td>
       <td><code>N</code></td></tr>
   </tbody>
 </table>
@@ -125,13 +134,13 @@
 <h2>Sources</h2>
 <ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
-<a class="prev" rel="prev" href="../entries/LET-7.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">10 / 42</a>
+<a class="prev" rel="prev" href="../entries/NEW-3.html" title="Previous entry (←)">‹ <span>NEW</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">14 / 42</a>
 <a class="next" rel="next" href="../entries/POKE-20.html" title="Next entry (→)"><span>POKE</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

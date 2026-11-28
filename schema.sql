@@ -237,6 +237,12 @@ CREATE TABLE keyword (
 ) STRICT;
 
 -- Byte sequence in hexadecimal: '99' or 'FE02' (2-byte token).
+-- A keyword can have several tokens on the same machine, one per context
+-- (Apple I BASIC: "=" has one token for a numeric comparison, one for a string
+-- comparison, one in FOR, ...); `context` says where each one is used, in a few
+-- words. syntax_node.token_id can say which token a KEYWORD node uses.
+-- Detokenizing stays possible: within one layer, a machine (or the general
+-- tokens) cannot give the same hex value to two tokens (trigger below).
 CREATE TABLE token (
     id          INTEGER PRIMARY KEY,
     keyword_id  INTEGER NOT NULL REFERENCES keyword(id) ON DELETE CASCADE,
@@ -244,10 +250,19 @@ CREATE TABLE token (
     hex_value   TEXT    NOT NULL
                 CHECK (length(hex_value) % 2 = 0
                        AND hex_value NOT GLOB '*[^0-9A-F]*'),
+    context     TEXT,                             -- 'first item a string'; NULL = the only token
     notes       TEXT
 ) STRICT;
-CREATE UNIQUE INDEX ux_token_general ON token(keyword_id) WHERE machine_id IS NULL;
-CREATE UNIQUE INDEX ux_token_machine ON token(keyword_id, machine_id) WHERE machine_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_token_context ON token(keyword_id, COALESCE(machine_id, 0), COALESCE(context, ''));
+CREATE TRIGGER tr_token_unique_value BEFORE INSERT ON token
+WHEN EXISTS (SELECT 1 FROM token t
+             JOIN keyword k2 ON k2.id = t.keyword_id
+             JOIN keyword k1 ON k1.id = NEW.keyword_id
+             WHERE k2.layer_id = k1.layer_id AND t.hex_value = NEW.hex_value
+               AND t.machine_id IS NEW.machine_id)
+BEGIN
+    SELECT RAISE(ABORT, 'token: the same hex value is already used in this layer on this machine');
+END;
 
 -- Key notation: P{SHIFT}R, P{CBM}R, ...
 CREATE TABLE abbreviation (
@@ -376,14 +391,27 @@ CREATE TABLE key_code (
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),     -- NULL = all machines
     key           TEXT    NOT NULL,                   -- key label: 'A', 'PgUp', 'NEWLINE'
-    modifier      TEXT,                               -- 'SHIFT', 'CTRL', 'K mode', ...
-    code          INTEGER,                            -- value returned when the key is read
+    -- Keyboard plane of the row; NULL = unmodified. Always written the same way (the site makes
+    -- one grid per distinct value): 'SHIFT', 'CTRL', 'SHIFT + CTRL' (modifiers in a fixed order,
+    -- ' + ' between them). 'Plane', not 'layer' (that is the database level).
+    modifier      TEXT,
+    code          INTEGER,                            -- SOFTWARE code: the character code returned (ASCII, PETSCII...)
     read_with     TEXT,                               -- how it is read: 'INKEY', 'INKEY$', ...
     keyword_id    INTEGER REFERENCES keyword(id),     -- keyword entered by the key
+    -- HARDWARE encoding (NULL where unknown). Either a single value (C64: PEEK(197)),
+    -- or the position in the key matrix (Apple-1: X/Y of the MM5740 encoder), not both.
+    hw_code       INTEGER CHECK (hw_code >= 0),
+    hw_x          INTEGER CHECK (hw_x >= 0),
+    hw_y          INTEGER CHECK (hw_y >= 0),
+    -- 1 = modifier key (SHIFT, CTRL, ALT...): one row of its own, modifier NULL;
+    -- it has hw_* only if the hardware sees it.
+    is_modifier   INTEGER NOT NULL DEFAULT 0 CHECK (is_modifier IN (0,1)),
     notes         TEXT,
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
-    redefines_id  INTEGER REFERENCES key_code(id)
+    redefines_id  INTEGER REFERENCES key_code(id),
+    CHECK ((hw_x IS NULL) = (hw_y IS NULL)),
+    CHECK (hw_code IS NULL OR hw_x IS NULL)
 ) STRICT;
 
 -- Musical notes (DIALECT scope): the value written in the sound statement
@@ -511,7 +539,7 @@ CREATE TABLE attribute (
 
 CREATE TABLE category (
     id          INTEGER PRIMARY KEY,
-    code        TEXT    NOT NULL UNIQUE,          -- STATEMENT, COMMAND, FUNCTION, OPERATOR, ...
+    code        TEXT    NOT NULL UNIQUE,          -- STATEMENT, FUNCTION, OPERATOR, ... (no COMMAND: see entry.usage_mode)
     name        TEXT    NOT NULL
 ) STRICT;
 
@@ -537,6 +565,16 @@ CREATE TABLE entry (
     description       TEXT,
     difference_notes  TEXT,                       -- what changes from redefines_id
     notes             TEXT,
+    -- Where the entry can be used: DIRECT (typed without a line number only),
+    -- PROGRAM (only in a program line), BOTH; NULL = not known. To be judged
+    -- dialect by dialect: the category (COMMAND / STATEMENT) is the manual's
+    -- classification and does not say it.
+    usage_mode        TEXT    CHECK (usage_mode IN ('DIRECT','PROGRAM','BOTH')),
+    -- 0 = the interpreter recognises the keyword (it has a token) but the entry
+    -- does nothing useful (accepted with no effect, error, crash...); the effect
+    -- goes in description/notes. Differences between versions pass through the
+    -- layers: each layer's entry has its own value.  1 = implemented (default).
+    implemented       INTEGER NOT NULL DEFAULT 1 CHECK (implemented IN (0,1)),
     UNIQUE (layer_id, name, category_id),
     CHECK (operation = 'ADD' OR redefines_id IS NOT NULL)
 ) STRICT;
@@ -701,6 +739,7 @@ CREATE TABLE syntax_node (
     parameter_id      INTEGER REFERENCES parameter(id),
     construct_ref_id  INTEGER REFERENCES construct(id),
     parameter_kind_id INTEGER REFERENCES parameter_kind(id),
+    token_id          INTEGER REFERENCES token(id),   -- KEYWORD nodes: the token used here (optional)
     attached          INTEGER NOT NULL DEFAULT 0 CHECK (attached IN (0,1)),
     only_if_preceded  INTEGER NOT NULL DEFAULT 0 CHECK (only_if_preceded IN (0,1)),
     separator         TEXT,
@@ -714,8 +753,16 @@ CREATE TABLE syntax_node (
     CHECK (kind <> 'PARAMETER' OR parameter_id     IS NOT NULL),
     CHECK (kind <> 'CONSTRUCT' OR construct_ref_id IS NOT NULL),
     CHECK (kind = 'PARAMETER' OR parameter_kind_id IS NULL),
+    CHECK (kind = 'KEYWORD' OR token_id IS NULL),
     UNIQUE (parent_id, position)
 ) STRICT;
+-- The token of a KEYWORD node must belong to the node's keyword.
+CREATE TRIGGER tr_node_token BEFORE INSERT ON syntax_node
+WHEN NEW.token_id IS NOT NULL
+ AND (SELECT keyword_id FROM token WHERE id = NEW.token_id) IS NOT NEW.keyword_id
+BEGIN
+    SELECT RAISE(ABORT, 'syntax_node: token_id belongs to another keyword');
+END;
 CREATE UNIQUE INDEX ux_root_form      ON syntax_node(form_id)      WHERE parent_id IS NULL AND form_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_root_construct ON syntax_node(construct_id) WHERE parent_id IS NULL AND construct_id IS NOT NULL;
 CREATE INDEX ix_node_parent ON syntax_node(parent_id);
@@ -806,6 +853,352 @@ CREATE TABLE entry_source (
     notes      TEXT,
     PRIMARY KEY (entry_id, source_id)
 ) STRICT;
+
+-- ---------------------------------------------------------------------
+-- 11. LINEAGE (genealogy of all BASIC dialects, documented or not)
+-- ---------------------------------------------------------------------
+-- A separate level from "dialect": a dialect is documented (layers, entries,
+-- machines); a lineage node is any BASIC of the genealogy, documented or not.
+-- lineage_node.dialect_id links the two when the encyclopedia covers it.
+-- The data comes from the taxonomy exports (data/sources/lineage/*.csv,
+-- generator data/lineage.py). Status of a fact read on a source:
+--   VERIFIED (read on a source, date in verified_on), UNVERIFIED, DOUBT
+--   (stated by a source but disputed or only probable).
+-- This axis is not "evidence" nor "verified": those say whether a syntax
+-- fact was tested; this one says whether the genealogy was read on a source.
+
+-- Families of the tree (6a..6d under 6).
+CREATE TABLE lineage_family (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,          -- '0', '6c', '11b'
+    name        TEXT    NOT NULL,
+    parent_id   INTEGER REFERENCES lineage_family(id),
+    position    INTEGER NOT NULL,
+    notes       TEXT
+) STRICT;
+
+-- Nodes. level: DIALECT, VERSION (of a dialect), EXTENSION (or tool built on
+-- a dialect), STANDARD (a specification, never linked to a dialect).
+-- Years: year_from/year_to for plain years; any other wording in year_text.
+CREATE TABLE lineage_node (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,
+    name        TEXT    NOT NULL,
+    name_it     TEXT,                             -- Italian name, when it differs
+    level       TEXT    NOT NULL CHECK (level IN ('DIALECT','VERSION','EXTENSION','STANDARD')),
+    family_id   INTEGER NOT NULL REFERENCES lineage_family(id),
+    year_from   INTEGER,
+    year_to     INTEGER,
+    year_text   TEXT,
+    status      TEXT    NOT NULL DEFAULT 'UNVERIFIED'
+                CHECK (status IN ('VERIFIED','UNVERIFIED','DOUBT')),
+    verified_on TEXT,                             -- ISO date
+    dialect_id  INTEGER UNIQUE REFERENCES dialect(id),
+    source_note TEXT,                             -- free text: sources of the row
+    notes       TEXT,
+    CHECK (dialect_id IS NULL OR level <> 'STANDARD'),
+    CHECK (verified_on IS NULL OR status = 'VERIFIED'),
+    CHECK (year_to IS NULL OR year_from IS NULL OR year_to >= year_from)
+) STRICT;
+CREATE INDEX idx_lineage_node_family ON lineage_node(family_id);
+
+-- Descent only (parent -> child). A node can have several parents.
+-- kind: DESCENT (not specified), VERSION (next version), INHERITED_CODE,
+-- PORT, REWRITE (same code rewritten), LICENSED (adapted under licence).
+-- Everything that is not descent goes to lineage_relation.
+CREATE TABLE lineage_edge (
+    parent_id   INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    child_id    INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    kind        TEXT    NOT NULL DEFAULT 'DESCENT'
+                CHECK (kind IN ('DESCENT','VERSION','INHERITED_CODE','PORT','REWRITE','LICENSED')),
+    status      TEXT    NOT NULL DEFAULT 'UNVERIFIED'
+                CHECK (status IN ('VERIFIED','UNVERIFIED','DOUBT')),
+    notes       TEXT,
+    PRIMARY KEY (parent_id, child_id),
+    CHECK (parent_id <> child_id)
+) STRICT;
+CREATE INDEX idx_lineage_edge_child ON lineage_edge(child_id);
+
+-- No cycles: the new child must not already be an ancestor of the new parent.
+CREATE TRIGGER tr_lineage_edge_no_cycle BEFORE INSERT ON lineage_edge
+WHEN EXISTS (
+    WITH RECURSIVE up (id) AS (
+        SELECT NEW.parent_id
+        UNION
+        SELECT e.parent_id FROM lineage_edge e JOIN up ON e.child_id = up.id
+    )
+    SELECT 1 FROM up WHERE id = NEW.child_id)
+BEGIN
+    SELECT RAISE(ABORT, 'lineage_edge: this edge would close a cycle');
+END;
+CREATE TRIGGER tr_lineage_edge_no_cycle_upd BEFORE UPDATE OF parent_id, child_id ON lineage_edge
+WHEN EXISTS (
+    WITH RECURSIVE up (id) AS (
+        SELECT NEW.parent_id
+        UNION
+        SELECT e.parent_id FROM lineage_edge e JOIN up ON e.child_id = up.id
+        WHERE NOT (e.parent_id = OLD.parent_id AND e.child_id = OLD.child_id)
+    )
+    SELECT 1 FROM up WHERE id = NEW.child_id)
+BEGIN
+    SELECT RAISE(ABORT, 'lineage_edge: this edge would close a cycle');
+END;
+
+-- Relations that are not descent. Directed: INFLUENCE (a influenced b),
+-- CONFORMS_TO (dialect a follows standard b). Symmetric, stored once:
+-- COMPATIBLE, SAME_HARDWARE, HOMONYM.
+CREATE TABLE lineage_relation (
+    id          INTEGER PRIMARY KEY,
+    node_a_id   INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    node_b_id   INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    kind        TEXT    NOT NULL
+                CHECK (kind IN ('INFLUENCE','CONFORMS_TO','COMPATIBLE','SAME_HARDWARE','HOMONYM')),
+    status      TEXT    NOT NULL DEFAULT 'UNVERIFIED'
+                CHECK (status IN ('VERIFIED','UNVERIFIED','DOUBT')),
+    notes       TEXT,
+    UNIQUE (node_a_id, node_b_id, kind),
+    CHECK (node_a_id <> node_b_id)
+) STRICT;
+CREATE TRIGGER tr_lineage_relation_symmetric BEFORE INSERT ON lineage_relation
+WHEN NEW.kind IN ('COMPATIBLE','SAME_HARDWARE','HOMONYM')
+ AND EXISTS (SELECT 1 FROM lineage_relation r
+             WHERE r.kind = NEW.kind AND r.node_a_id = NEW.node_b_id AND r.node_b_id = NEW.node_a_id)
+BEGIN
+    SELECT RAISE(ABORT, 'lineage_relation: this symmetric relation is already stored the other way round');
+END;
+CREATE TRIGGER tr_lineage_relation_standard BEFORE INSERT ON lineage_relation
+WHEN NEW.kind = 'CONFORMS_TO'
+ AND (SELECT level FROM lineage_node WHERE id = NEW.node_b_id) <> 'STANDARD'
+BEGIN
+    SELECT RAISE(ABORT, 'lineage_relation: CONFORMS_TO must point to a STANDARD node');
+END;
+
+-- Groups of unrelated nodes that share a genre (e.g. Business BASIC).
+-- Membership says nothing about descent.
+CREATE TABLE lineage_group (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,
+    name        TEXT    NOT NULL,
+    description TEXT
+) STRICT;
+
+CREATE TABLE lineage_group_member (
+    group_id    INTEGER NOT NULL REFERENCES lineage_group(id) ON DELETE CASCADE,
+    node_id     INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    status      TEXT    NOT NULL DEFAULT 'UNVERIFIED'
+                CHECK (status IN ('VERIFIED','UNVERIFIED','DOUBT')),
+    notes       TEXT,
+    PRIMARY KEY (group_id, node_id)
+) STRICT;
+
+-- Producers and developers: one row per person or organization, with the
+-- canonical name. Renamed companies stay separate parties; a chain of owners
+-- is several PRODUCER rows ordered by position.
+-- (machine.manufacturer and dialect.author stay as display text.)
+CREATE TABLE party (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,          -- P_... person, O_... organization
+    name        TEXT    NOT NULL,
+    kind        TEXT    NOT NULL CHECK (kind IN ('PERSON','ORGANIZATION')),
+    notes       TEXT
+) STRICT;
+
+CREATE TABLE lineage_node_party (
+    node_id     INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    party_id    INTEGER NOT NULL REFERENCES party(id),
+    role        TEXT    NOT NULL CHECK (role IN ('PRODUCER','DEVELOPER')),
+    position    INTEGER NOT NULL DEFAULT 1 CHECK (position >= 1),
+    notes       TEXT,
+    PRIMARY KEY (node_id, party_id, role)
+) STRICT;
+CREATE INDEX idx_lineage_node_party_party ON lineage_node_party(party_id);
+
+-- Reserves of the tree: open doubts on the derivation of one or more nodes,
+-- numbered as in the tree. (open_question accepts only a layer or a machine.)
+CREATE TABLE lineage_reserve (
+    id          INTEGER PRIMARY KEY,
+    number      INTEGER NOT NULL UNIQUE,
+    text        TEXT    NOT NULL,
+    resolved    INTEGER NOT NULL DEFAULT 0 CHECK (resolved IN (0,1)),
+    notes       TEXT
+) STRICT;
+
+CREATE TABLE lineage_reserve_node (
+    reserve_id  INTEGER NOT NULL REFERENCES lineage_reserve(id) ON DELETE CASCADE,
+    node_id     INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    PRIMARY KEY (reserve_id, node_id)
+) STRICT;
+
+-- Every ancestor of every node, through descent edges.
+-- depth = shortest number of edges; status = the best path: VERIFIED if one
+-- path has only verified edges, else UNVERIFIED if one path has no doubtful
+-- edge, else DOUBT. Descendants of X: WHERE ancestor_id = X.
+CREATE VIEW v_lineage_ancestor AS
+WITH RECURSIVE path (node_id, ancestor_id, depth, rank) AS (
+    SELECT child_id, parent_id, 1,
+           CASE status WHEN 'VERIFIED' THEN 0 WHEN 'UNVERIFIED' THEN 1 ELSE 2 END
+    FROM lineage_edge
+    UNION ALL
+    SELECT p.node_id, e.parent_id, p.depth + 1,
+           MAX(p.rank, CASE e.status WHEN 'VERIFIED' THEN 0 WHEN 'UNVERIFIED' THEN 1 ELSE 2 END)
+    FROM path p JOIN lineage_edge e ON e.child_id = p.ancestor_id
+)
+SELECT node_id, ancestor_id, MIN(depth) AS depth,
+       CASE MIN(rank) WHEN 0 THEN 'VERIFIED' WHEN 1 THEN 'UNVERIFIED' ELSE 'DOUBT' END AS status
+FROM path
+GROUP BY node_id, ancestor_id;
+
+-- Nodes of each party, with their role (trees by producer: start here and
+-- follow v_lineage_ancestor).
+CREATE VIEW v_lineage_by_party AS
+SELECT p.id AS party_id, p.code AS party_code, p.name AS party_name, np.role, np.position,
+       n.id AS node_id, n.code AS node_code, n.name AS node_name, n.level, f.code AS family_code
+FROM lineage_node_party np
+JOIN party p          ON p.id = np.party_id
+JOIN lineage_node n   ON n.id = np.node_id
+JOIN lineage_family f ON f.id = n.family_id;
+
+-- The lineage around each documented dialect: its own node (relation SELF),
+-- its ancestors (ANCESTOR) and its descendants (DESCENDANT).
+CREATE VIEW v_dialect_lineage AS
+SELECT n.dialect_id, 'SELF' AS relation, n.id AS node_id, 0 AS depth, n.status
+FROM lineage_node n WHERE n.dialect_id IS NOT NULL
+UNION ALL
+SELECT n.dialect_id, 'ANCESTOR', a.ancestor_id, a.depth, a.status
+FROM lineage_node n JOIN v_lineage_ancestor a ON a.node_id = n.id
+WHERE n.dialect_id IS NOT NULL
+UNION ALL
+SELECT n.dialect_id, 'DESCENDANT', a.node_id, a.depth, a.status
+FROM lineage_node n JOIN v_lineage_ancestor a ON a.ancestor_id = n.id
+WHERE n.dialect_id IS NOT NULL;
+
+-- Nodes not yet covered by the encyclopedia (a work plan), by family.
+CREATE VIEW v_lineage_unlinked AS
+SELECT f.position AS family_position, f.code AS family_code, n.id AS node_id, n.code, n.name,
+       n.level, n.year_from, n.status
+FROM lineage_node n JOIN lineage_family f ON f.id = n.family_id
+WHERE n.dialect_id IS NULL AND n.level <> 'STANDARD';
+
+-- Data to review (warnings, not errors): a parent later than its child.
+-- Legitimate cases exist (e.g. a port that precedes the official version).
+CREATE VIEW v_lineage_year_warning AS
+SELECT e.parent_id, p.code AS parent_code, p.year_from AS parent_year,
+       e.child_id, c.code AS child_code, c.year_from AS child_year, e.kind, e.status
+FROM lineage_edge e
+JOIN lineage_node p ON p.id = e.parent_id
+JOIN lineage_node c ON c.id = e.child_id
+WHERE p.year_from IS NOT NULL AND c.year_from IS NOT NULL AND p.year_from > c.year_from;
+
+-- ---------------------------------------------------------------------
+-- 12. FIRMWARE AND PROCEDURES
+-- ---------------------------------------------------------------------
+
+-- The firmware of a machine that is not BASIC but is used with it: the
+-- monitor of the Apple I, a cassette loader, an operating system. The
+-- commands of a firmware are not dialect entries (no layers, no syntax
+-- tree): they have their own table.
+CREATE TABLE firmware (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code        TEXT    NOT NULL UNIQUE,          -- 'APPLE1_WOZ_MONITOR'
+    name        TEXT    NOT NULL,
+    kind        TEXT    NOT NULL DEFAULT 'MONITOR'
+                CHECK (kind IN ('MONITOR','LOADER','OPERATING_SYSTEM','OTHER')),
+    rom_range   TEXT,                             -- e.g. '$FF00-$FFFF'; NULL = not known
+    notes       TEXT                              -- Markdown
+) STRICT;
+
+-- One command of a firmware, in the order of the manual. "syntax" is plain
+-- text as the user types it (e.g. '<start>.<end>W'), with <> for required
+-- parts and [] for optional ones, as in the entries. The actions it carries
+-- out (it can be more than one) are in firmware_command_action.
+CREATE TABLE firmware_command (
+    id           INTEGER PRIMARY KEY,
+    firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    position     INTEGER NOT NULL,
+    name         TEXT    NOT NULL,                -- 'Examine', 'Store', 'Run', 'Write to tape'
+    syntax       TEXT    NOT NULL,
+    description  TEXT,                            -- Markdown
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id    INTEGER REFERENCES source(id),
+    page         TEXT,
+    UNIQUE (firmware_id, position)
+) STRICT;
+
+-- The actions a firmware command carries out (as form_action does for syntax
+-- forms and procedure_action for procedures).
+CREATE TABLE firmware_command_action (
+    firmware_command_id  INTEGER NOT NULL REFERENCES firmware_command(id) ON DELETE CASCADE,
+    action_id            INTEGER NOT NULL REFERENCES action(id),
+    coverage             TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
+    notes                TEXT,
+    PRIMARY KEY (firmware_command_id, action_id)
+) STRICT;
+CREATE INDEX idx_firmware_command_action_action ON firmware_command_action(action_id);
+
+-- A procedure: an operation that is not one statement (save a program with
+-- the monitor, load a tape, expand the memory...) and that an emulator or a
+-- reader can repeat. detail:
+--   STEPS         the steps are written (procedure_step): at most 4, see the trigger
+--   MENTION_ONLY  too long to document: only the name and a description
+-- It belongs to a dialect, a machine, or both (e.g. a dialect on one machine).
+CREATE TABLE procedure (
+    id           INTEGER PRIMARY KEY,
+    code         TEXT    NOT NULL UNIQUE,         -- 'APPLE1_SAVE_PROGRAM'
+    name         TEXT    NOT NULL,
+    dialect_id   INTEGER REFERENCES dialect(id) ON DELETE CASCADE,
+    machine_id   INTEGER REFERENCES machine(id) ON DELETE CASCADE,
+    detail       TEXT    NOT NULL DEFAULT 'STEPS' CHECK (detail IN ('STEPS','MENTION_ONLY')),
+    description  TEXT,                            -- Markdown
+    -- 0 = to be verified (as for examples: what Claude writes starts at 0)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
+    source_id    INTEGER REFERENCES source(id),
+    page         TEXT,
+    CHECK (dialect_id IS NOT NULL OR machine_id IS NOT NULL)
+) STRICT;
+
+-- A step: a BASIC line, a firmware command, a key press, or free text.
+CREATE TABLE procedure_step (
+    procedure_id         INTEGER NOT NULL REFERENCES procedure(id) ON DELETE CASCADE,
+    position             INTEGER NOT NULL CHECK (position >= 1),
+    kind                 TEXT    NOT NULL DEFAULT 'TEXT'
+                         CHECK (kind IN ('BASIC','FIRMWARE','KEYS','TEXT')),
+    text                 TEXT    NOT NULL,        -- what to type or do
+    firmware_command_id  INTEGER REFERENCES firmware_command(id),  -- kind FIRMWARE
+    entry_id             INTEGER REFERENCES entry(id),             -- kind BASIC
+    expected_result      TEXT,
+    PRIMARY KEY (procedure_id, position)
+) STRICT;
+
+CREATE TRIGGER tr_procedure_step_limit BEFORE INSERT ON procedure_step
+WHEN (SELECT detail FROM procedure WHERE id = NEW.procedure_id) <> 'STEPS'
+  OR NEW.position > 4
+BEGIN
+    SELECT RAISE(ABORT, 'procedure_step: only procedures with detail STEPS have steps, at most 4 (position 1-4)');
+END;
+
+-- The actions a procedure carries out (as form_action does for syntax forms):
+-- an action done by a procedure is no longer "without equivalent".
+CREATE TABLE procedure_action (
+    procedure_id  INTEGER NOT NULL REFERENCES procedure(id) ON DELETE CASCADE,
+    action_id     INTEGER NOT NULL REFERENCES action(id),
+    coverage      TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
+    notes         TEXT,
+    PRIMARY KEY (procedure_id, action_id)
+) STRICT;
+CREATE INDEX idx_procedure_action_action ON procedure_action(action_id);
+
+-- Procedures that apply to a dialect. machine_id NULL = on every machine that
+-- hosts the dialect; set = on that machine only. A procedure with both a
+-- dialect and a machine is valid only on that machine; one with a machine
+-- only applies to every dialect the machine hosts.
+CREATE VIEW v_dialect_procedure AS
+SELECT p.dialect_id AS dialect_id, p.id AS procedure_id, p.machine_id AS machine_id
+FROM procedure p WHERE p.dialect_id IS NOT NULL
+UNION ALL
+SELECT md.dialect_id, p.id, p.machine_id FROM procedure p
+JOIN machine_dialect md ON md.machine_id = p.machine_id
+WHERE p.dialect_id IS NULL;
 
 -- =====================================================================
 -- VIEWS: dialects rebuilt from their layers
@@ -913,18 +1306,21 @@ WITH candidates AS (
 SELECT dialect_id, parameter_kind_id, layer_id, code
 FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
 
--- Effective token on each machine that hosts the dialect:
--- the machine-specific one first, then the general one.
+-- Effective tokens on each machine that hosts the dialect: the machine's own
+-- tokens of a keyword if it has any, otherwise the general ones. One row per
+-- token (a keyword can have several, with their context); a keyword without
+-- tokens has one row with hex_value NULL.
 CREATE VIEW v_machine_token AS
 SELECT md.machine_id, k.dialect_id, k.keyword_id, k.text,
-       COALESCE(
-         (SELECT t.hex_value FROM token t
-           WHERE t.keyword_id = k.keyword_id AND t.machine_id = md.machine_id),
-         (SELECT t.hex_value FROM token t
-           WHERE t.keyword_id = k.keyword_id AND t.machine_id IS NULL)
-       ) AS hex_value
+       t.id AS token_id, t.hex_value, t.context
 FROM machine_dialect md
-JOIN v_dialect_keyword k ON k.dialect_id = md.dialect_id;
+JOIN v_dialect_keyword k ON k.dialect_id = md.dialect_id
+LEFT JOIN token t
+       ON t.keyword_id = k.keyword_id
+      AND (t.machine_id = md.machine_id
+           OR (t.machine_id IS NULL
+               AND NOT EXISTS (SELECT 1 FROM token t2
+                               WHERE t2.keyword_id = k.keyword_id AND t2.machine_id = md.machine_id)));
 
 -- Effective glyphs of every character set, national variants included:
 -- for each glyph number, the glyph of the nearest set in the chain
@@ -1231,4 +1627,71 @@ WHERE NOT EXISTS (
     JOIN syntax_form fb    ON fb.id = xb.form_id
     JOIN v_dialect_entry t ON t.entry_id = fb.entry_id AND t.dialect_id = d.id
     WHERE xb.action_id = xa.action_id
+);
+
+-- ---------------------------------------------------------------------
+-- Equivalences that include procedures and firmware commands.
+-- v_equivalence and v_uncovered_action above are unchanged (entries only);
+-- these views count every way a dialect can do an action.
+-- ---------------------------------------------------------------------
+
+-- Everything that carries out an action in a dialect:
+--  ENTRY     a syntax form of an entry (form_action)
+--  PROCEDURE a procedure of the dialect or of a machine that hosts it (procedure_action)
+--  FIRMWARE  a command of the firmware of a machine that hosts it (firmware_command_action)
+-- machine_id: NULL = on every machine that hosts the dialect (always for ENTRY);
+-- set = on that machine only (firmware commands, and procedures tied to a machine).
+-- Only the columns of its own kind are filled: procedure_id / verified for
+-- PROCEDURE, firmware_command_id / evidence for FIRMWARE, entry_id / form_id
+-- for ENTRY. notes comes from form_action, procedure_action or
+-- firmware_command_action. PARTIAL counts as covered for every kind.
+CREATE VIEW v_action_cover AS
+SELECT de.dialect_id, NULL AS machine_id, xa.action_id, 'ENTRY' AS kind, de.entry_id, fa.id AS form_id,
+       NULL AS procedure_id, NULL AS firmware_command_id, xa.coverage, xa.notes,
+       NULL AS verified, NULL AS evidence
+FROM v_dialect_entry de
+JOIN syntax_form fa ON fa.entry_id = de.entry_id
+JOIN form_action xa ON xa.form_id = fa.id
+UNION ALL
+SELECT vp.dialect_id, vp.machine_id, pa.action_id, 'PROCEDURE', NULL, NULL, pa.procedure_id, NULL,
+       pa.coverage, pa.notes, p.verified, NULL
+FROM v_dialect_procedure vp
+JOIN procedure p ON p.id = vp.procedure_id
+JOIN procedure_action pa ON pa.procedure_id = vp.procedure_id
+UNION ALL
+SELECT md.dialect_id, f.machine_id, fa.action_id, 'FIRMWARE', NULL, NULL, NULL, fc.id,
+       fa.coverage, fa.notes, NULL, fc.evidence
+FROM firmware_command_action fa
+JOIN firmware_command fc ON fc.id = fa.firmware_command_id
+JOIN firmware f ON f.id = fc.firmware_id
+JOIN machine_dialect md ON md.machine_id = f.machine_id;
+
+-- Like v_equivalence, but only the pairs where at least one side is a
+-- procedure or a firmware command (entry-to-entry pairs stay in v_equivalence).
+-- The machine columns are NULL when the side applies to every machine of the dialect.
+CREATE VIEW v_equivalence_procedure AS
+SELECT a.dialect_id AS from_dialect_id, a.machine_id AS from_machine_id, a.kind AS from_kind,
+       a.entry_id AS from_entry_id, a.form_id AS from_form_id,
+       a.procedure_id AS from_procedure_id, a.firmware_command_id AS from_firmware_command_id,
+       b.dialect_id AS to_dialect_id, b.machine_id AS to_machine_id, b.kind AS to_kind,
+       b.entry_id AS to_entry_id, b.form_id AS to_form_id,
+       b.procedure_id AS to_procedure_id, b.firmware_command_id AS to_firmware_command_id,
+       a.action_id, a.coverage AS from_coverage, b.coverage AS to_coverage
+FROM v_action_cover a
+JOIN v_action_cover b ON b.action_id = a.action_id AND b.dialect_id <> a.dialect_id
+WHERE NOT (a.kind = 'ENTRY' AND b.kind = 'ENTRY');
+
+-- Actions with no equivalent in the target dialect, counting entries,
+-- procedures and firmware commands alike (on any machine of the target
+-- dialect). Same shape as v_uncovered_action plus from_kind, from_machine_id
+-- and the source columns of the other kinds.
+CREATE VIEW v_uncovered_action_all AS
+SELECT a.dialect_id AS from_dialect_id, a.machine_id AS from_machine_id, a.kind AS from_kind,
+       a.entry_id AS from_entry_id, a.form_id AS from_form_id,
+       a.procedure_id AS from_procedure_id, a.firmware_command_id AS from_firmware_command_id,
+       d.id AS to_dialect_id, a.action_id
+FROM v_action_cover a
+JOIN dialect d ON d.id <> a.dialect_id
+WHERE NOT EXISTS (
+    SELECT 1 FROM v_action_cover b WHERE b.dialect_id = d.id AND b.action_id = a.action_id
 );
