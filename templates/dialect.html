@@ -317,11 +317,12 @@
   {% for row in g.rows %}
   <tr><th>{{ '%X'|format(row[0].code // 16) }}_</th>
     {% for c in row %}
-    <td class="g-{{ c.kind|lower }}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" title="{{ c.code }} (${{ '%02X'|format(c.code) }}){% if c.code_name %} — {{ c.code_name }}{% elif c.name %} — {{ c.name }}{% endif %}{% if c.kind in ('PRINTABLE', 'UNUSED') and c.screen_code is not none %} — screen code {{ c.screen_code }}{% endif %}{% if c.unicode %} — {{ c.unicode|codepoint }}{% if c.unicode_name %} {{ c.unicode_name }}{% endif %}{% endif %}{% if c.kind == 'UNUSED' %} — not used{% if c.code_notes %}: {{ c.code_notes }}{% endif %}{% elif c.kind == 'TOKEN' %} — token{% elif c.kind == 'CONTROL' %} — control: {{ c.action or '' }}{% endif %}{% if c.inverse_of is not none %} — inverse of {{ c.inverse_of }}{% endif %}{% if c.typed %} — typed with: {{ c.typed|join('; ') }}{% endif %}{% if c.evidence == 'TESTED' %} — tested{% elif c.evidence == 'MANUAL' %} — from the manual, not tested{% elif c.evidence == 'INFERRED' %} — inferred, not tested{% endif %}">
+    <td class="g-{{ c.kind|lower }}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" title="{{ c.code }} (${{ '%02X'|format(c.code) }}){% if c.code_name %} — {{ c.code_name }}{% elif c.name %} — {{ c.name }}{% endif %}{% if c.kind in ('PRINTABLE', 'UNUSED') and c.screen_code is not none %} — screen code {{ c.screen_code }}{% endif %}{% if c.unicode %} — {{ c.unicode|codepoint }}{% if c.unicode_name %} {{ c.unicode_name }}{% endif %}{% endif %}{% if c.kind == 'UNUSED' %} — not used{% if c.code_notes %}: {{ c.code_notes }}{% endif %}{% elif c.kind == 'TOKEN' %} — token{% elif c.kind == 'CONTROL' %} — control: {{ c.action or '' }}{% endif %}{% if c.inverse_of is not none %} — inverse of {{ c.inverse_of }}{% endif %}{% if c.typed %} — typed with: {{ c.typed|join('; ') }}{% endif %}{% if c.ascii %} — {{ c.ascii.title }}{% endif %}{% if c.evidence == 'TESTED' %} — tested{% elif c.evidence == 'MANUAL' %} — from the manual, not tested{% elif c.evidence == 'INFERRED' %} — inferred, not tested{% endif %}">
       {% if c.kind == 'TOKEN' %}<span class="token">{{ c.token_text or '' }}</span>
-      {% elif c.kind == 'CONTROL' %}<span class="token">{{ c.code_name or 'ctrl' }}</span>
+      {% elif c.kind == 'CONTROL' %}<span class="token">{{ c.ascii.abbreviation if c.ascii else (c.code_name or 'ctrl') }}</span>
       {% elif c.bitmap %}<canvas data-b="{{ c.bitmap }}"{% if c.inverse %} data-inverse="1"{% endif %}></canvas>{% endif %}
       <span class="code-num">{{ c.code }}</span>
+      {% if c.ascii and c.kind != 'CONTROL' %}<span class="ascii-ab">{{ c.ascii.abbreviation }}</span>{% endif %}
     </td>
     {% endfor %}
   </tr>
@@ -371,8 +372,8 @@
 {% call panel("keys", "Keyboard codes") %}
 {% macro key_glyph(c) %}{% for v in c.variants[:1] %}{% if v.char and v.char.bitmap %}<canvas data-b="{{ v.char.bitmap }}"{% if v.char.inverse %} data-inverse="1"{% endif %}></canvas>{% elif v.char and v.char.kind in ('CONTROL', 'TOKEN') %}<span class="token">{{ (v.char.code_name or 'ctrl') if v.char.kind == 'CONTROL' else (v.char.token_text or '') }}</span>{% endif %}{% endfor %}{% endmacro %}
 {% macro key_cell(c) %}{% for k in c.labels %}<span class="kk">{{ k }}</span>{% endfor %}{% endmacro %}
-{% macro key_code_text(c) %}{% for v in c.variants %}{% if v.code is not none %}<span class="kv">{{ v.code }}</span>{% elif v.keyword %}<span class="kv">{{ v.keyword }}</span>{% endif %}{% endfor %}{% endmacro %}
-{% macro key_title(c) %}{% for v in c.variants %}{% if not loop.first %}; {% endif %}{{ c.labels|join('/') }}{% if v.code is not none %} → software code {{ v.code }} (${{ '%02X'|format(v.code) }}){% elif v.keyword %} → enters {{ v.keyword }}{% endif %}{% if v.read_with %}, read with {{ v.read_with }}{% endif %}{% if v.notes %} — {{ v.notes }}{% endif %}{% endfor %}{% endmacro %}
+{% macro key_code_text(c) %}{% for v in c.variants %}{% if v.code is not none %}<span class="kv">{{ v.code }}</span>{% if v.ascii %}<span class="kn" title="{{ v.ascii.title }}">{{ v.ascii.abbreviation }}</span>{% endif %}{% elif v.keyword %}<span class="kv">{{ v.keyword }}</span>{% endif %}{% endfor %}{% endmacro %}
+{% macro key_title(c) %}{% for v in c.variants %}{% if not loop.first %}; {% endif %}{{ c.labels|join('/') }}{% if v.code is not none %} → software code {{ v.code }} (${{ '%02X'|format(v.code) }}){% if v.ascii %}, {{ v.ascii.title }}{% endif %}{% elif v.keyword %} → enters {{ v.keyword }}{% endif %}{% if v.read_with %}, read with {{ v.read_with }}{% endif %}{% if v.notes %} — {{ v.notes }}{% endif %}{% endfor %}{% endmacro %}
 {% for g in key_grids %}
 <h3>{{ g.machine.name }}: {{ 'hardware code' if g.kind == 'SCALAR' else 'matrix position (X, Y)' }} — {{ g.plane }} <small>{{ g.n }} {{ 'codes' if g.kind == 'SCALAR' else 'positions' }}</small></h3>
 <div class="scroll">
@@ -416,7 +417,7 @@
   <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
   {% for k in key_list %}
-  <tr><td><kbd>{{ k.key }}</kbd></td><td>{{ k.modifier or '' }}</td><td class="num">{{ k.code if k.code is not none else '' }}</td>
+  <tr><td><kbd>{{ k.key }}</kbd></td><td>{{ k.modifier or '' }}</td><td class="num">{{ k.code if k.code is not none else '' }}{% if k.ascii %}<br><small title="{{ k.ascii.title }}">{{ k.ascii.abbreviation }}</small>{% endif %}</td>
       <td>{{ k.read_with or '' }}</td><td>{% if k.keyword_text %}<span class="kw">{{ k.keyword_text }}</span>{% endif %}</td><td>{{ (k.notes)|mdi }}</td></tr>
   {% endfor %}
   </tbody>

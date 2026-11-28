@@ -119,12 +119,14 @@ SOURCES = [
 APPLE1, REPLICA1 = ID + 1, ID + 2
 MACHINES = [
     dict(id=APPLE1, code="APPLE1", name="Apple-1", manufacturer="Apple Computer Company", year=1976,
+         char_encoding="ASCII_BIT7",
          cpu="MOS Technology 6502 (1.023 MHz)",
          notes="Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 "
                "characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the "
                "cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, "
                "$FF00) [1]."),
     dict(id=REPLICA1, code="REPLICA1", name="Replica 1", manufacturer="Briel Computers", year=None,
+         char_encoding="ASCII_BIT7",
          cpu="MOS Technology 6502",
          notes="A clone of the Apple-1. The BASIC image of Nelson's patch with the display port at $D012 instead of "
                "$D0F2 (2 bytes) is the one of the files named Briel and Pom1 (the POM1 emulator) [3]. Medium and year "
@@ -1365,7 +1367,8 @@ def keyboard_codes():
 
 
 def apple1_character_codes():
-    """The 256 codes. The Datanetics Rev B always gives bit 7 set (table key_code): the codes it can give are marked as such,
+    """The 256 codes. The standard names of the control codes ($0D CR, $84 EOT, $9B ESC, $7F DEL) are not written here: they come
+    from the table ascii_control, on code & $7F (machine.char_encoding = ASCII_BIT7). Only names of our own ($FF "_") are given. The Datanetics Rev B always gives bit 7 set (table key_code): the codes it can give are marked as such,
     from KEY_ROWS; the others exist (the display ignores bit 7) but that keyboard cannot give them. The control codes $80-$9F
     are given with CTRL; they have no glyph (kind UNUSED, except $84 and $9B that BASIC interprets, and $8D)."""
     given = keyboard_codes()
@@ -1376,16 +1379,16 @@ def apple1_character_codes():
     for code in range(256):
         r = dict(layer_id=L_C, code=code, evidence="INFERRED")
         if code in (0x0D, 0x8D):
-            r.update(kind="CONTROL", name="CR", action="Moves the cursor to the beginning of the next line",
+            r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line",
                      notes=kb(code) if code == 0x8D else "Same effect as $8D. " + kb(code))
         elif code == 0x84:
-            r.update(kind="CONTROL", name="CTRL-D", action="BASIC: ends AUTO (INFERRED [3])",
+            r.update(kind="CONTROL", action="BASIC: ends AUTO (INFERRED [3])",
                      notes="No glyph. " + kb(code))
         elif code == 0x9B:
-            r.update(kind="CONTROL", name="ESC", action="BASIC: cancels the line being typed (INFERRED [3])",
+            r.update(kind="CONTROL", action="BASIC: cancels the line being typed (INFERRED [3])",
                      notes="No glyph. " + kb(code))
         elif code == 0x7F:
-            r.update(kind="UNUSED", name="RUBOUT", notes="Prints nothing (not the underscore). " + kb(code))
+            r.update(kind="UNUSED", notes="Prints nothing (not the underscore). " + kb(code))
         elif glyph_of(code) is not None:
             r.update(kind="PRINTABLE", screen_code=code)
             if code == 0xFF:

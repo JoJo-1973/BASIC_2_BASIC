@@ -330,12 +330,30 @@ class SiteData:
                                        "procedure_id": None, "firmware_command_id": None,
                                        "coverage": r["coverage"], "notes": r["notes"],
                                        "verified": None, "evidence": None})
+        # standard names of the ASCII control codes (only for machines with char_encoding ASCII or ASCII_BIT7)
+        try:
+            self.ascii_control = {}
+            for r in q("SELECT * FROM ascii_control"):
+                r = dict(r)
+                r["title"] = "ASCII control code %s: %s%s" % (r["abbreviation"], r["name"],
+                                                              " (also %s)" % r["aliases"] if r["aliases"] else "")
+                self.ascii_control[r["code"]] = r
+        except sqlite3.OperationalError:          # database without the table
+            self.ascii_control = {}
         self.cover_by_action = defaultdict(list)
         for r in self.cover:
             self.cover_by_action[r["action_id"]].append(r)
 
         self.renderer = HtmlRenderer(conn)
         self.renderer_expanded = HtmlRenderer(conn, expand=True)
+
+    # --- ASCII names ----------------------------------------------------
+    def ascii_name(self, machine_id, code):
+        # standard name of the control code (computed on code & $7F), only if the machine uses ASCII
+        m = self.machines.get(machine_id)
+        if code is None or not m or m.get("char_encoding") not in ("ASCII", "ASCII_BIT7"):
+            return None
+        return self.ascii_control.get(code & 0x7F)
 
     # --- what carries out an action ---------------------------------------
     def cover_item(self, r):
@@ -797,6 +815,9 @@ def dialect_context(d, dia):
     # keyboard in hardware terms (columns hw_code, hw_x, hw_y, is_modifier of key_code): for each plane of the
     # keyboard (unmodified, SHIFT, CTRL, SHIFT + CTRL...: the modifier of the rows) a grid by hardware code
     # (PEEK(197) on the C64) or by matrix position X/Y (Apple-1 encoder); the cell has the key and its software code
+    for k in key_codes:          # standard name of the software code (a key of every machine: the first that has one)
+        mids = [k["machine_id"]] if k["machine_id"] is not None else [m["m"]["id"] for m in machines]
+        k["ascii"] = next((a for a in (d.ascii_name(i, k["code"]) for i in mids) if a), None)
     key_grids = []
     if key_codes and "hw_code" in key_codes[0]:
         def plane_order(mod):
@@ -811,7 +832,7 @@ def dialect_context(d, dia):
                     "modifier": any(k.get("is_modifier") for k in rows),
                     "variants": [{"modifier": k.get("modifier"), "code": k["code"], "read_with": k.get("read_with"),
                                   "keyword": k.get("keyword_text"), "notes": k.get("notes"),
-                                  "char": shown.get(k["code"])} for k in rows]}
+                                  "char": shown.get(k["code"]), "ascii": k.get("ascii")} for k in rows]}
         for m in machines:
             # what the code shows on the screen: the glyph of the first character set of the machine
             shown, first_set = {}, None
@@ -884,6 +905,7 @@ def dialect_context(d, dia):
         if r.get("token_text"):
             found += typed_by_keyword[(None, r["token_text"])] + typed_by_keyword[(r["machine_id"], r["token_text"])]
         r["typed"] = list(dict.fromkeys(found))
+        r["ascii"] = d.ascii_name(r["machine_id"], r["code"])
         by_set[r["charset_id"]].append(r)
     for sid, glyphs in by_set.items():
         cs = d.q("SELECT * FROM charset WHERE id = ?", sid)[0]
