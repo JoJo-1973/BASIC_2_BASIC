@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LET · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/INPUT-300022.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 15 / 57</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">LET</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Evaluates the expression and assigns the value to the variable. The word LET is optional. The variable may be of any type: numeric, array element or string.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Numeric</h2>
+  <pre class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="meta">&lt;</span><span class="par">var</span> <span class="meta">|</span> <span class="par">var</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">&gt;</span> <span class="kw">=</span> <span class="par">expr</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>LET var = expr   or   var = expr (Implied LET)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">var</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric variable name<br><small>or</small> numeric array name</td>
+      <td></td>
+      <td>A numeric variable or array element.</td>
+    </tr>
+    <tr>
+      <td><code class="par">subscript</code></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code class="par">expr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Any numeric expression.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_LET" class="action-code">VAR_LET</a> Assignment
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/eq-100008.html">=</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/LET-200077.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/LET-7.html">LET</a></div></li>
+    </ul>
+  </div>
+</section>
+<section class="form">
+  <h2>String</h2>
+  <pre class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">expr</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>LET var = expr   or   var = expr (Implied LET)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">var</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string variable name</td>
+      <td></td>
+      <td>A string variable.</td>
+    </tr>
+    <tr>
+      <td><code class="par">expr</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>string expression</td>
+      <td></td>
+      <td>A string variable, a substring or a literal: the characters are copied, up to the maximum length of the destination.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_LET" class="action-code">VAR_LET</a> Assignment
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/eq-100008.html">=</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/LET-200077.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/LET-200006.html">LET</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/LET-7.html">LET</a></div></li>
+    </ul>
+  </div>
+</section>
+<section class="form">
+  <h2>From a position of a string</h2>
+  <pre class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">var</span><span class="kw">(</span><span class="par">m</span><span class="kw">)</span> <span class="kw">=</span> <span class="par">expr</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>A$(5) = B$ ([1] p. 7 rule 3)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">var</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string variable name</td>
+      <td></td>
+      <td>A string variable.</td>
+    </tr>
+    <tr>
+      <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>The position from which the characters are replaced.</td>
+    </tr>
+    <tr>
+      <td><code class="par">expr</code></td>
+      <td>string expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#STR_ASSIGN_FROM" class="action-code">STR_ASSIGN_FROM</a> Replace a string from a position
+<small>— from position m to the end of the source</small></p>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#variables">Variables in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#variables">Variables in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">Variables in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#variables">Variables in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action VAR_LET</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>An array subscript smaller than 1 or larger than the dimensioned value. <small>Form: Numeric.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>STR_OVFL</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>The source has more characters than the maximum length of the destination. <small>Form: String.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>STRING</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>m is beyond the length plus one (INFERRED [8]). <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>m is outside the dimensioned size. <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">subscript</code>, <code class="par">expr</code>, <code class="par">m</code>.</small> <small>Form: Numeric, From a position of a string.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>An array subscript smaller than 1 or larger than the dimensioned value. <small>Form: Numeric.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>STR_OVFL</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>The source has more characters than the maximum length of the destination. <small>Form: String.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>STRING</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>m is beyond the length plus one (INFERRED [8]). <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>m is outside the dimensioned size. <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">subscript</code>, <code class="par">expr</code>, <code class="par">m</code>.</small> <small>Form: Numeric, From a position of a string.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>An array subscript smaller than 1 or larger than the dimensioned value. <small>Form: Numeric.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>STR_OVFL</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>The source has more characters than the maximum length of the destination. <small>Form: String.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>STRING</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>m is beyond the length plus one (INFERRED [8]). <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>m is outside the dimensioned size. <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">subscript</code>, <code class="par">expr</code>, <code class="par">m</code>.</small> <small>Form: Numeric, From a position of a string.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>An array subscript smaller than 1 or larger than the dimensioned value. <small>Form: Numeric.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>STR_OVFL</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>The source has more characters than the maximum length of the destination. <small>Form: String.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>STRING</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>m is beyond the length plus one (INFERRED [8]). <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>m is outside the dimensioned size. <small>Form: From a position of a string.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">subscript</code>, <code class="par">expr</code>, <code class="par">m</code>.</small> <small>Form: Numeric, From a position of a string.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/LET-300055.html">LET</a></td>
+      <td class="tokens"><code>$5E</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/lparen-300027.html">(</a></td>
+      <td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/rparen-300066.html">)</a></td>
+      <td class="tokens"><code>$72</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/eq-300016.html">=</a></td>
+      <td class="tokens"><code>$16</code> <small>numeric comparison</small><br><code>$39</code> <small>string comparison</small><br><code>$56</code> <small>in FOR</small><br><code>$70</code> <small>string assignment</small><br><code>$71</code> <small>numeric assignment</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Numeric assignment <span class="tag warning">to verify</span></h3>  <pre>A = 100
+PRINT A</pre>
+<pre class="output" title="Expected result">100</pre><figcaption>[1] p. 3: A = 100 assigns A = 100.
+<small>Form: Numeric.</small><small>Source: Preliminary Apple BASIC Users Manual, 3.</small></figcaption></figure>
+<figure class="example">
+<h3>A string and its substrings <span class="tag warning">to verify</span></h3>  <pre>DIM A$(7)
+A$=&#34;ABCDEFG&#34;
+PRINT A$(2,6)</pre>
+<pre class="output" title="Expected result">BCDEF</pre><figcaption>The manual's example of substrings [1] p. 7.
+<small>Form: String.</small><small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption></figure>
+<figure class="example">
+<h3>Joining two strings <span class="tag warning">to verify</span></h3>  <pre>DIM A$(10),B$(20)
+A$=&#34;AB&#34;
+B$=&#34;CD&#34;
+B$(LEN(B$)+1)=A$
+PRINT B$</pre>
+<pre class="output" title="Expected result">CDAB</pre><figcaption>The idiom of [1] p. 8: the characters of A$ go just after the last one of B$.
+<small>Form: From a position of a string.</small><small>Source: Preliminary Apple BASIC Users Manual, 8.</small></figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>Only one subscript is allowed for the destination: A$(3,5) = ... is a syntax error [1] p. 8 rule 4. The destination must be large enough for the source (STR OVFL ERR). Strings are joined with <code>B$(LEN(B$)+1) = A$</code>: the characters of A$ go just after the last one of B$ [1] p. 8. A subscript beyond the length plus one gives STRING ERR (INFERRED [8]). The manual says a shorter source is padded with blanks: the code does not do it, LEN stays the length assigned.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">LET keyword</a>: <code>Optional</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">LET keyword</a>: <code>Optional</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">LET keyword</a>: <code>Optional</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">LET keyword</a>: <code>Optional</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Lowest array subscript</a>: <code>1</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How string variables are stored</a>: <code>Declared</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+</ul>
+<h2>Related entries</h2>
+<ul><li>See also: <a href="../entries/Substring-300046.html">Substring</a></li><li>See also: <a href="../entries/DIM-300014.html">DIM</a></li><li>See also: <a href="../entries/LEN-300028.html">LEN</a></li></ul>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/INPUT-300022.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 15 / 57</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/INPUT-300064.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 15 / 55</a>
+<a class="next" rel="next" href="../entries/LIST-300001.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

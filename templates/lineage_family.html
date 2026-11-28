@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_lineage.html" import legend, tree with context %}
+{% block title %}{{ f.name }} · Lineage{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="{{ root }}lineage/index.html">Lineage</a> ›{% if parent %} <a href="{{ root }}{{ parent.url }}">{{ parent.name }}</a> ›{% endif %}</p>
+<h1><code>{{ f.code }}</code> {{ f.name }}</h1>
+{% if f.notes %}<div class="md">{{ f.notes|md }}</div>{% endif %}
+{% if children %}
+<p>Sub-families: {% for c in children %}<a href="{{ root }}{{ c.url }}">{{ c.name }}</a> <small>{{ c.n_nodes }}</small>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+{% if roots %}
+{{ legend() }}
+{{ tree(roots) }}
+<p class="note">Each node is shown under its first parent in this family; other parents are listed as "also from".</p>
+{% else %}
+<p class="note">No node belongs directly to this family.</p>
+{% endif %}
+{% endblock %}

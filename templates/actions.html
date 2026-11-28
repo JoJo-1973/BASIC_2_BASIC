@@ -28,7 +28,7 @@
     <tr id="{{ r.a.code }}" class="action-row" data-dialects=" {{ r.dialects|join(' ') }} ">
       <th><span class="action-code">{{ r.a.code }}</span><br><small>{{ r.a.name }}</small></th>
       {% for cell in r.cells %}
-      <td data-dialect="{{ dialects[loop.index0].id }}"{% if not cell %} class="empty"{% endif %}>{% for c in cell %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.entry.name }}</a>{% if c.form.title %} <small>{{ c.form.title|lower }}</small>{% endif %}{% if c.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      <td data-dialect="{{ dialects[loop.index0].id }}"{% if not cell %} class="empty"{% endif %}>{% for c in cell if c.kind == 'ENTRY' %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.entry.name }}</a>{% if c.form.title %} <small>{{ c.form.title|lower }}</small>{% endif %}{% if c.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}{% for c in cell if c.kind != 'ENTRY' %}{% if c.kind == 'PROCEDURE' %}<a class="tag mark" href="{{ root }}{{ dialect_url(c.dialect) }}#procedures" title="Procedure: {{ c.procedure.name }}{% if c.machine %} ({{ c.machine.name }}){% endif %}{% if c.coverage == 'PARTIAL' %} - partial{% endif %}">P{% if c.coverage == 'PARTIAL' %}~{% endif %}</a>{% else %}<a class="tag mark" href="{{ root }}{{ machine_url(c.machine) }}#firmware" title="Firmware command: {{ c.command.name }} ({{ c.firmware.name }}, {{ c.machine.name }}){% if c.coverage == 'PARTIAL' %} - partial{% endif %}">F{% if c.coverage == 'PARTIAL' %}~{% endif %}</a>{% endif %}{% endfor %}</td>
       {% endfor %}
     </tr>
     {% endfor %}
@@ -36,7 +36,7 @@
   {% endfor %}
 </table>
 </div>
-<p class="note">A hatched cell means the dialect has no equivalent. Actions that no dialect implements are not shown.</p>
+<p class="note">A hatched cell means the dialect has no equivalent. <span class="tag mark">P</span> a procedure does it, <span class="tag mark">F</span> a firmware command does it (hover for the name; <span class="tag mark">~</span> partial). Actions that no dialect implements are not shown.</p>
 {% endblock %}
 {% block script %}
 <script src="{{ root }}static/actions.js?v={{ asset_version }}"></script>

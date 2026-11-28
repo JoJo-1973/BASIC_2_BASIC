@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple-1 · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<p class="breadcrumbs"><a href="../index.html">Machines</a> ›</p>
+<h1>Apple-1</h1>
+<dl class="facts">
+<dt>Manufacturer</dt><dd>Apple Computer Company</dd><dt>Year</dt><dd>1976</dd><dt>CPU</dt><dd>MOS Technology 6502 (1.023 MHz)</dd>  <dt>Code</dt><dd><code>APPLE1</code></dd>
+</dl>
+<div class="md"><p>Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, $FF00) [1].</p></div>
+<h2>Dialects</h2>
+<table>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">57</td><td></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">55</td><td></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">55</td><td></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">55</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 id="firmware">Firmware commands: Cassette interface (ACI) firmware <small>loader</small></h2>
+<div class="md"><p>The firmware of the cassette interface board, started from the monitor with C100R; after that the range commands W and R of the monitor write and read the tape [1] pp. 1-2.</p></div><table>
+  <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td><td>Start the cassette firmware</td><td><code>C100R</code></td>
+      <td>Typed in the monitor, before reading or writing the tape. <small>(Preliminary Apple BASIC Users Manual, p. 1)</small></td>
+      <td></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">2</td><td>Read a range from tape</td><td><code>&lt;start&gt;.&lt;end&gt;R</code></td>
+      <td>Reads a memory range, not a named program: the tape is played, then RETURN is hit. <code>E000.EFFFR</code> loads BASIC in about 30 seconds; a BASIC program is read with <code>4A.00FFR 800.FFFR</code> [1] p. 2. <small>(Preliminary Apple BASIC Users Manual, p. 1)</small></td>
+      <td><a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">3</td><td>Write a range to tape</td><td><code>&lt;start&gt;.&lt;end&gt;W</code></td>
+      <td>Writes a memory range: start the recording, then hit RETURN; a backslash is printed when finished. <code>E000.EFFFW</code> copies BASIC; a BASIC program is written with <code>4A.00FFW 800.FFFW</code> [1] p. 2. <small>(Preliminary Apple BASIC Users Manual, p. 2)</small></td>
+      <td><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+<h2>Firmware commands: System monitor (WozMon) <small>monitor · <code>$FF00-$FFFF</code></small></h2>
+<div class="md"><p>The resident monitor of the Apple-1 [2]: the RESET button enters it and it prints a backslash. BASIC is started from it (E000R, or E2B3R to keep the program) and programs are saved and loaded with it [1] pp. 1-2. Only the commands shown in the manuals read are entered.</p></div><table>
+  <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td><td>Examine a location</td><td><code>&lt;address&gt;</code></td>
+      <td>Prints the address and the byte stored there. <small>(Apple-1 Operation Manual)</small></td>
+      <td></td>
+      <td class="ev-col"></td></tr>
+  <tr><td class="num">2</td><td>Examine a range</td><td><code>&lt;start&gt;.&lt;end&gt;</code></td>
+      <td>Prints the bytes from start to end inclusive. <small>(Apple-1 Operation Manual, p. 4)</small></td>
+      <td></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">3</td><td>Store bytes</td><td><code>&lt;address&gt;: &lt;byte&gt; [&lt;byte&gt;]...</code></td>
+      <td>Stores the bytes (hexadecimal) from the address on. The test program of [2] is entered this way. <small>(Apple-1 Operation Manual, p. 4)</small></td>
+      <td></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">4</td><td>Run</td><td><code>&lt;address&gt;R</code></td>
+      <td>Runs the program at the address. E000R starts BASIC with a clean program; E2B3R re-enters BASIC without losing the program (for instance after hitting RESET by mistake); C100R starts the cassette firmware [1] pp. 1-2. <small>(Preliminary Apple BASIC Users Manual, p. 1)</small></td>
+      <td></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+
+
+
+
+<h2>Hardware tables</h2>
+<table class="table-status">
+  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Glyphs</td>
+      <td class="st-complete">complete</td>
+      <td>The 64 glyphs of the Signetics 2513 CM2140 [12], 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered.</td></tr>
+  <tr><td>Screen codes</td>
+      <td class="st-complete">complete</td>
+      <td>The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) [11].</td></tr>
+  <tr><td>Color codes and attributes</td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>Black and white video.</td></tr>
+  <tr><td>Firmware commands</td>
+      <td class="st-partial">partial</td>
+      <td>The commands needed to load BASIC and to save programs [1] pp. 1-2 and the monitor commands shown in [2]; the other commands of the monitor are not entered.</td></tr>
+  </tbody>
+</table>
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+</body>
+</html>

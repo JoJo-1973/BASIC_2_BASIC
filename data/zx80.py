@@ -25,8 +25,18 @@ import os
 # References to the base data (data/base.sql)
 # ---------------------------------------------------------------------
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
-CATEGORY = {"STATEMENT": 1, "COMMAND": 2, "FUNCTION": 3, "OPERATOR": 4,
-            "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+
+
+def category_id(cat):
+    """The category COMMAND is no longer used (2026-11-27): an entry written here as a COMMAND is
+    stored as a STATEMENT with usage_mode DIRECT (see usage_mode())."""
+    return CATEGORY["STATEMENT" if cat == "COMMAND" else cat]
+
+
+def usage_mode(e, explicit=None):
+    """entry.usage_mode: an explicit value, else DIRECT for the entries written as COMMAND, else not known."""
+    return explicit or e.get("usage") or ("DIRECT" if e["cat"] == "COMMAND" else None)
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
 
@@ -38,7 +48,7 @@ MACHINE = dict(id=1, code="ZX80", name="Sinclair ZX80", manufacturer="Science of
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
 DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="4K ROM",
                author="John Grant (Nine Tiles)", year=1980,
-               notes="Integer-only BASIC. Statement keywords are entered with a single key.")
+               notes="Integer-only BASIC.")
 LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K ROM)", kind="CORE",
              author="John Grant (Nine Tiles)", year=1980)
 
@@ -53,10 +63,100 @@ SOURCES = [
      "Drawing of the original keyboard legends: data/sources/zx80_keyboard.png"),
 ]
 
+SYS_NOTE_LIST = (" In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, "
+                 "so in a program it is executed and the run then stops (no report).")
+SYS_NOTE_SAVE = SYS_NOTE_LIST
+SYS_NOTE_LOAD = SYS_NOTE_LIST
+
+# Keyboard matrix of the ZX80: (x = bit 0-4 of the port byte, y = half-row 0-7 from port $FEFE to $7FFE, key legend, code unshifted,
+# code with SHIFT, what SHIFT gives). From MAIN-KEYS of the ROM listing [2]; the SHIFT key itself is x=0 y=0 and is not in the table.
+KEY_MATRIX = [
+    (1, 0, 'Z', 0x3F, 0x0E, "':'"),
+    (2, 0, 'X', 0x3D, 0xD7, "';'"),
+    (3, 0, 'C', 0x28, 0x0F, "'?'"),
+    (4, 0, 'V', 0x3B, 0xDF, "'/'"),
+    (0, 1, 'A', 0x26, 0x09, 'mosaic $09'),
+    (1, 1, 'S', 0x38, 0x08, 'mosaic $08'),
+    (2, 1, 'D', 0x29, 0x06, 'mosaic $06'),
+    (3, 1, 'F', 0x2B, 0x07, 'mosaic $07'),
+    (4, 1, 'G', 0x2C, 0x0B, 'mosaic $0B'),
+    (0, 2, 'Q', 0x36, 0x02, 'mosaic $02'),
+    (1, 2, 'W', 0x3C, 0x03, 'mosaic $03'),
+    (2, 2, 'E', 0x2A, 0x04, 'mosaic $0A'),
+    (3, 2, 'R', 0x37, 0x05, 'mosaic $04'),
+    (4, 2, 'T', 0x39, 0x0A, 'mosaic $05'),
+    (0, 3, '1', 0x1D, 0xDB, "'NOT'"),
+    (1, 3, '2', 0x1E, 0xE0, "'AND'"),
+    (2, 3, '3', 0x1F, 0xD5, "'THEN'"),
+    (3, 3, '4', 0x20, 0xD6, "'TO'"),
+    (4, 3, '5', 0x21, 0x72, 'cursor left'),
+    (0, 4, '0', 0x1C, 0x77, '[ RUBOUT ]'),
+    (1, 4, '9', 0x25, 0x74, '[ HOME ]'),
+    (2, 4, '8', 0x24, 0x73, 'cursor right'),
+    (3, 4, '7', 0x23, 0x70, 'cursor up'),
+    (4, 4, '6', 0x22, 0x71, 'cursor down'),
+    (0, 5, 'P', 0x35, 0xDE, "'*'"),
+    (1, 5, 'O', 0x34, 0xD9, "')'"),
+    (2, 5, 'I', 0x2E, 0xDA, "'('"),
+    (3, 5, 'U', 0x3A, 0x0D, "'$'"),
+    (4, 5, 'Y', 0x3E, 0x01, '\'"\''),
+    (0, 6, 'NEWLINE', 0x76, 0x75, '[ EDIT ]'),
+    (1, 6, 'L', 0x31, 0xE3, "'='"),
+    (2, 6, 'K', 0x30, 0xDD, "'+'"),
+    (3, 6, 'J', 0x2F, 0xDC, "'-'"),
+    (4, 6, 'H', 0x2D, 0xE2, "'**'"),
+    (0, 7, 'SPACE', 0x00, 0x0C, 'uk currency symbol'),
+    (1, 7, '.', 0x1B, 0xD8, "','"),
+    (2, 7, 'M', 0x32, 0xE4, "'>'"),
+    (3, 7, 'N', 0x33, 0xE5, "'<'"),
+    (4, 7, 'B', 0x27, 0xE1, "'OR'"),
+]
+
+
+KEY_READ = "Keyboard routine of the ROM, then the editor"
+
+
+def shift_note(code, what):
+    """Note of a key in the SHIFT plane, from the label in the ROM listing."""
+    if 0x02 <= code <= 0x0B:
+        return "Graphic character."
+    if code == 0x0C:
+        return "UK currency symbol (pound sign)."
+    if 0x70 <= code <= 0x77:
+        return "Editing key: %s." % what.strip("[] ").lower()
+    return "Enters `%s`." % what.strip("'")
+
+
+def zx80_key_rows(keyword_id):
+    """key_code rows. Planes: 'K mode' and 'L mode' (unshifted: the system decides which one applies, from the point of the line
+    where the cursor is; they differ only for the 26 letter keys, which in K mode enter a keyword) and 'SHIFT' (the same in both modes).
+    A key with the same code in K and L has one row without plane. hw_x/hw_y: the matrix as the ROM reads it (see KEY_MATRIX)."""
+    by_token = {tok: text for text, tok, _ in KEYWORDS if tok}
+    kid = lambda code: keyword_id[by_token["%02X" % code]] if "%02X" % code in by_token else None
+    rows = [dict(key="SHIFT", modifier=None, code=None, read_with=None, keyword_id=None, hw_x=0, hw_y=0, is_modifier=1,
+                 notes="Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the "
+                       "key table [2].")]
+    for x, y, legend, plain, shifted, what in KEY_MATRIX:
+        base = dict(key=legend, read_with=KEY_READ, hw_x=x, hw_y=y, is_modifier=0)
+        if 0x26 <= plain <= 0x3F:        # letter key
+            k_code = plain + 0xC0
+            k_word = kid(k_code)
+            rows.append(dict(base, modifier="L mode", code=plain, keyword_id=None, notes="The letter."))
+            rows.append(dict(base, modifier="K mode", code=k_code, keyword_id=k_word,
+                             notes=("Enters the keyword." if k_word else
+                                    "Not a keyword: the code is unused and prints '?'.")))
+        else:
+            note = {0x76: "NEWLINE: ends and enters the line.", 0x00: "Space."}.get(plain)
+            rows.append(dict(base, modifier=None, code=plain, keyword_id=kid(plain), notes=note))
+        rows.append(dict(base, modifier="SHIFT", code=shifted, keyword_id=kid(shifted),
+                         notes=shift_note(shifted, what)))
+    return rows
+
+
 DATA_TYPES = [
     # id, code, name, suffix, class, minimum, maximum, bytes, notes
     (1, "INT16", "Integer", None, "INTEGER", -32768, 32767, 2,
-     "The only numeric type. Out of range: error 6."),
+     "The only numeric type."),
     (2, "STRING", "String", "$", "STRING", None, None, None,
      "Any length, including empty, limited only by memory. The character with code 1 acts as terminator."),
 ]
@@ -65,7 +165,8 @@ DATA_TYPES = [
 # code, value, verified, notes. verified=False when the answer is not certain.
 # All verified by the editor on 2026-11-21.
 FEATURES = [
-    ("LINE_NUMBERS", "1-9999", True, "Entering line 0 gives an error."),
+    ("LINE_NUMBERS", "1-9999", True,
+     "Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine)."),
     ("MULTIPLE_STATEMENTS", "No", True, None),
     ("STATEMENT_SEPARATOR", "None", True, None),
     ("LET", "Mandatory", True, "Every statement starts with a keyword."),
@@ -79,6 +180,8 @@ FEATURES = [
      "With the K cursor a key enters the whole keyword; functions are typed letter by letter."),
     ("TAB_ZONE_WIDTH", "8 columns", True, "4 zones on the 32-column screen."),
     ("VARIABLE_TAB_STOPS", "No", True, None),
+    ("ARRAY_BASE", "0", True, "`DIM A(n)` creates the elements A(0) to A(n)."),
+    ("STRING_STORAGE", "Dynamic", False, "Strings of any length, the empty string included; no DIM for strings."),
 ]
 
 ERRORS = [
@@ -97,24 +200,24 @@ ERRORS = [
 
 # Errors given by every entry with a parameter of a kind, an action or an
 # operator class: selector, value, error code, cause, verified.
-# All TO BE VERIFIED (proposed by Claude).
+# Proposed by Claude, verified against the ROM listing [2] on 2026-11-28 (ERROR-02 variable not found, ERROR-03 subscript, ERROR-06 overflow).
 EXPR_VARIABLE = "A variable in the expression is not defined."
 EXPR_SUBSCRIPT = "An array element in the expression has a subscript out of range."
 EXPR_OVERFLOW = "A calculation in the expression goes outside the range from -32768 to 32767."
 ERROR_RULES = [
-    ("PARAMETER_KIND", "NUM_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, False),
-    ("PARAMETER_KIND", "NUM_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, False),
-    ("PARAMETER_KIND", "NUM_EXPR", "OVERFLOW", EXPR_OVERFLOW, False),
-    ("PARAMETER_KIND", "STR_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, False),
-    ("PARAMETER_KIND", "STR_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, False),
-    ("PARAMETER_KIND", "STR_EXPR", "OVERFLOW", EXPR_OVERFLOW, False),
-    ("PARAMETER_KIND", "CONDITION", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, False),
-    ("PARAMETER_KIND", "CONDITION", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, False),
-    ("PARAMETER_KIND", "CONDITION", "OVERFLOW", EXPR_OVERFLOW, False),
-    ("PARAMETER_KIND", "ARRAY_ELEMENT", "VARIABLE_NOT_FOUND", "The array has not been dimensioned.", False),
+    ("PARAMETER_KIND", "NUM_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
+    ("PARAMETER_KIND", "NUM_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
+    ("PARAMETER_KIND", "NUM_EXPR", "OVERFLOW", EXPR_OVERFLOW, True),
+    ("PARAMETER_KIND", "STR_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
+    ("PARAMETER_KIND", "STR_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
+    ("PARAMETER_KIND", "STR_EXPR", "OVERFLOW", EXPR_OVERFLOW, True),
+    ("PARAMETER_KIND", "CONDITION", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
+    ("PARAMETER_KIND", "CONDITION", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
+    ("PARAMETER_KIND", "CONDITION", "OVERFLOW", EXPR_OVERFLOW, True),
+    ("PARAMETER_KIND", "ARRAY_ELEMENT", "VARIABLE_NOT_FOUND", "The array has not been dimensioned.", True),
     ("PARAMETER_KIND", "ARRAY_ELEMENT", "SUBSCRIPT_OUT_OF_RANGE",
-     "Subscript out of range, or an error while computing it.", False),
-    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is outside the range from -32768 to 32767.", False),
+     "Subscript out of range, or an error while computing it.", True),
+    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is outside the range from -32768 to 32767.", True),
 ]
 
 
@@ -145,8 +248,8 @@ ENTRY_ERRORS = {
 # Keywords: text, token (hexadecimal code or None), notes
 KEYWORDS = [
     ('"', "01", "String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: "
-                "10 PRINT \"ABC\" is stored as 0 10 244 1 38 39 40 1 118), although the token table of the manual "
-                "lists $D4. $01 is not printable; the printable quote is code 212."),
+                "10 PRINT \"ABC\" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual "
+                "lists $D4. $01 is not printable; the printable quote is code $D4."),
     ("THEN", "D5", None), ("TO", "D6", None),
     (";", "D7", "Symbol: code used in the program."), (",", "D8", "Symbol: code used in the program."),
     (")", "D9", "Symbol: code used in the program (on screen 17)."),
@@ -321,6 +424,11 @@ ZX80_NAMES = {0: "space", 1: "quote", 128: "inverse space"}
 ZX80_NAMES.update({i: "graphic" for i in range(2, 12)})
 ZX80_NAMES.update({128 + i: "inverse graphic" for i in range(2, 12)})
 
+# In K mode the keyboard routine adds $C0 to the code of a letter key and, from $E6 up, enters the sum as a command token: the keys
+# Z, L, M and P give these four codes, which are not keywords (ROM listing [2], KEY-LINE and EDC-2; the keyword/key pairs of the
+# other letters agree with ABBREVIATIONS).
+KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key Z)", 241: " (entered in K mode by the key L)",
+                       242: " (entered in K mode by the key M)", 245: " (entered in K mode by the key P)"}
 PRINTED_AS_QUESTION_MARK = set(range(64, 128)) | set(range(192, 212)) | {241, 242, 245, 255}
 
 
@@ -354,7 +462,7 @@ def zx80_character_codes():
             r.update(kind="CONTROL", name="String terminator", action="Ends a string",
                      notes="Not printable (PRINT CHR$(1) prints nothing). It ends the strings in the variables area "
                            "and is the byte with which typed quotes are stored in the program. "
-                           "The printable quote is code 212.")
+                           "The printable quote is code $D4.")
         elif code == 212:
             r.update(kind="PRINTABLE", screen_code=1,
                      notes="Printable quote: cannot be typed from the keyboard, but can be put in string variables.")
@@ -363,7 +471,7 @@ def zx80_character_codes():
         elif code == 0x76:
             r.update(kind="CONTROL", name="NEWLINE", action="Ends a program line")
         elif code in PRINTED_AS_QUESTION_MARK:
-            r.update(kind="UNUSED", screen_code=15, notes="Printed as '?'")
+            r.update(kind="UNUSED", screen_code=15, notes="Printed as '?'" + KEY_OF_UNUSED_TOKEN.get(code, ""))
         else:
             r.update(kind="TOKEN")
         yield r
@@ -407,7 +515,7 @@ VARIABLE_LAYOUTS = {
     ],
     "NUMERIC_ARRAY": [
         (None, [
-            ("Name", 0, 1, None, "Character code of the letter AND $1F OR $90."),
+            ("Name", 0, 1, None, "Character code of the letter AND $1F OR $A0."),
             ("Size", 1, 1, None, "Size of the array, n."),
             ("Elements", 2, None, "LITTLE", "Elements from 0 to n, 2 bytes each: element k at offset 2*(k+1)."),
         ]),
@@ -417,7 +525,7 @@ VARIABLE_LAYOUTS = {
             ("Name", 0, 1, None, "Character code of the letter AND $1F OR $E0."),
             ("Value", 1, 2, "LITTLE", None),
             ("Upper limit", 3, 2, "LITTLE", "End value of the FOR loop."),
-            ("FOR line", 5, 2, "BIG", "Number of the line where the FOR loop is defined, plus 1."),
+            ("FOR line", 5, 2, "LITTLE", "Number of the line where the FOR loop is defined, plus 1."),
         ]),
     ],
 }
@@ -426,17 +534,21 @@ VARIABLE_LAYOUTS = {
 # State of the tables that always exist: (table kind, status, notes)
 LAYER_TABLES = [
     ("CHARACTER_CODES", "COMPLETE", None),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "The ZX80 BASIC has no keyboard codes."),
-    ("ERRORS", "COMPLETE", "Reports are shown as n/m: n = error code (0 = no error), m = line number (-2 for a direct command)."),
+    ("KEYBOARD_CODES", "PARTIAL", "The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine "
+                                 "(MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT "
+                                 "and the position in the matrix. The unshifted key codes of the other planes and the way a program "
+                                 "can read the keys (the routine at $013F, or IN on port $FE) are not entered."),
+    ("ERRORS", "COMPLETE", "Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command)."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", None),
-    ("VARIABLE_LAYOUT", "COMPLETE", None),
-    ("PROGRAM_LAYOUT", "COMPLETE", None),
+    ("VARIABLE_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE)."),
+    ("PROGRAM_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The ZX80 has no sound."),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", None),
     ("SCREEN_CODES", "COMPLETE", None),
     ("COLORS", "NOT_APPLICABLE", "Black and white display."),
+    ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor: the ROM starts BASIC at power-on."),
 ]
 
 
@@ -453,7 +565,7 @@ VARIABLE_KINDS = [
      "one letter; an element is written with one integer subscript in parentheses",
      r"^[A-Z]$", 1, 0, "B(5), F(12)",
      "One dimension, subscripts start from 0. An array can have the same name as a variable "
-     "(not recommended). The manual describes integer arrays only."),
+     "(not recommended)."),
     (4, "LOOP_CONTROL", "Loop control variable", "INT16", 0, "one letter",
      r"^[A-Z]$", 1, 0, "I", None),
 ]
@@ -523,7 +635,7 @@ def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, p
 
 
 # A line number that does not exist: the next existing line is used.
-LINE_NO = dict(descr="Line number (also an expression). Beyond the end of the program execution stops with 0/n.",
+LINE_NO = dict(descr="Line number (also an expression). Beyond the end of the program execution stops with 0/m.",
                missing_line="NEXT_LINE")
 
 ENTRIES = [
@@ -532,21 +644,30 @@ ENTRIES = [
         F(S(K("LIST"), O(P("n"))),
           {"n": dict(descr="Line to start from; without an argument it is 0. An error while computing n is not reported.",
                      missing_line="NEXT_LINE")},
-          [("PROG_LIST", "FULL", None)], orig="LIST n")]),
+          [("PROG_LIST", "FULL", None)], orig="LIST n")],
+      notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_LIST),
     E("RUN", "COMMAND", "Runs the program: same as CLEAR followed by GO TO n.", [
         F(S(K("RUN"), O(P("n"))),
           {"n": dict(descr="Starting line; without an argument it is 1.", missing_line="NEXT_LINE")},
-          [("PROG_RUN", "FULL", "Also clears the variables")], orig="RUN n")]),
+          [("PROG_RUN", "FULL", "Also clears the variables")], orig="RUN n")],
+      notes="Can also be used in a program (tested on the machine)."),
     E("NEW", "COMMAND", "Returns the computer to its power-on state: erases program and variables.", [
-        F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)], orig="NEW")]),
+        F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)], orig="NEW")],
+      notes="Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. In the ROM listing [2] NEW is no more than a reset: it starts the initialisation again, which clears all RAM, the system variables included (so the line kept for CONTINUE is 0 again)."),
     E("CONTINUE", "COMMAND", "Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.", [
-        F(S(K("CONTINUE")), actions=[("FLOW_CONTINUE", "FULL", None)], orig="CONTINUE")]),
+        F(S(K("CONTINUE")), actions=[("FLOW_CONTINUE", "FULL", None)], orig="CONTINUE")],
+      notes="Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. "
+            "The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): "
+            "to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. "
+            "Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops "
+            "until the screen is full (report 5/20 in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
+            "or a new RUN reaching CONTINUE, resumes from the same line (see the examples).\n\nIt is not one of the System commands of the ROM, but it can be used in a program."),
     E("SAVE", "COMMAND", "Saves system variables, program and variables to tape, preceded by 5 seconds of silence.", [
         F(S(K("SAVE")), actions=[("TAPE_SAVE", "FULL", "No file name: it also saves the variables")], orig="SAVE")],
-      notes="Meant as a command, not as a program statement."),
+      notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_SAVE),
     E("LOAD", "COMMAND", "Loads from tape system variables, program and variables saved with SAVE.", [
         F(S(K("LOAD")), actions=[("TAPE_LOAD", "FULL", "No file name: it loads the first program found")], orig="LOAD")],
-      notes="BREAK during the leader keeps the program in memory; BREAK after the data has started is the same as NEW."),
+      notes="BREAK during the leader keeps the program in memory; BREAK after the data has started is the same as NEW.\n\nCan also be used in a program (tested on the machine)."+SYS_NOTE_LOAD),
     # ---------------------------------------------------------- statements
     E("LET", "STATEMENT", "Assigns a value to a variable.", [
         F(S(K("LET"),
@@ -554,13 +675,13 @@ ENTRIES = [
               S(P("variable", "STR_VAR"), K("="), P("expression", "STR_EXPR")))),
           {"variable": dict(descr="Numeric variable, string variable or array element."),
            "expression": dict(descr="Of the same type as the variable.")},
-          [("VAR_LET", "FULL", None)], orig=None)],
+          [("VAR_LET", "FULL", None)], orig="LET variable = expression")],
       notes="An empty string is made only of the name byte and the terminator $01."),
     E("PRINT", "STATEMENT", "Writes on the upper part of the screen.", [
         F(S(K("PRINT"), O(C(P("item", "NUM_EXPR"), P("item", "STR_EXPR"))),
             R(S(C(K(";"), K(",")), O(C(P("item", "NUM_EXPR"), P("item", "STR_EXPR")), att=True)), min=0, att=True)),
           {"item": dict(descr="Numeric or string expression. Strings appear without quotes, numbers as with STR$.")},
-          [("IO_PRINT", "FULL", None)], orig="PRINT list",
+          [("IO_PRINT", "FULL", None)], orig="PRINT <list>",
           descr="';' joins the items; ',' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.")]),
     E("INPUT", "STATEMENT", "Reads a value from the keyboard and assigns it to a variable.", [
         F(S(K("INPUT"), C(P("destination", "NUM_VAR"), P("destination", "STR_VAR"), P("destination", "ARRAY_ELEMENT"))),
@@ -611,7 +732,7 @@ ENTRIES = [
         F(S(K("POKE"), P("address"), K(",", att=True), P("value", att=True)),
           {"address": dict(descr="Memory address."),
            "value": dict(descr="Value written modulo 256.")},
-          [("MEM_POKE", "FULL", None)], orig="POKE n,v")]),
+          [("MEM_POKE", "FULL", None)], orig="POKE n,n")]),
     E("RANDOMISE", "STATEMENT", "Seeds the random number generator.", [
         F(S(K("RANDOMISE"), O(P("n"))),
           {"n": dict(descr="Seed. Without an argument, or with 0, the video frame counter is used.")},
@@ -620,7 +741,13 @@ ENTRIES = [
             "A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531."),
     E("REM", "STATEMENT", "Comment: it has no effect.", [
         F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")},
-          [("PROG_REM", "FULL", None)], orig="REM")]),
+          [("PROG_REM", "FULL", None)], orig="REM any text")],
+      notes="**ROM bug**: a REM with no text after it swallows the next line. The routine starts with a zero in the accumulator "
+            "instead of the character after REM, so the first character it meets (here the NEWLINE that ends the line) is skipped without being "
+            "compared, and the search for the end of the line goes on through the next program line, whose binary line number is skipped too "
+            "(commented in the ROM listing [2]; seen on the machine). The next line is therefore never executed (and not even syntax-checked "
+            "as a line of its own). The search stops early only if a byte $76 is met in that line number, i.e. when the low byte is 118 "
+            "(lines 118, 374, 630...). By the ROM any text after REM, even one space, avoids it (not tested)."),
     # ----------------------------------------------------------- functions
     E("ABS", "FUNCTION", "Absolute value.", [
         F(function("ABS", "n"), {}, [("MATH_ABS", "FULL", None)],
@@ -734,8 +861,20 @@ EXAMPLES = {
     ],
     "NEW": [
         X("Erase everything", "NEW", "An empty screen.", "Program and variables are erased, as at power-on.", verified=True),
+        X("NEW in a program", '10 PRINT "NOW YOU SEE ME..."\n20 NEW\n30 PRINT "AND NOW YOU DON\'T"',
+          "A blank screen with only the cursor; no program is left.",
+          "Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and "
+          "clears the screen, and the run stops, so line 30 never runs. Program written by the editor.", verified=True),
     ],
     "CONTINUE": [
+        X("CONTINUE in a program", '10 PRINT "LINE1"\n20 PRINT "LINE2"\n30 CONTINUE\n40 PRINT "LINE3"',
+          "LINE1 and LINE2 alternate until the screen is full: report 5/20.",
+          "Run it right after switching on (no earlier interruption): CONTINUE at line 30 acts like GO TO 0. "
+          "Program written by the editor.", verified=True),
+        X("CONTINUE after that run", "CONTINUE", "A screen full of LINE2.",
+          "Typed after the previous example: the system variable still holds the line of the last interruption.", verified=True),
+        X("RUN after that run", "RUN", "LINE1 once, then LINE2 until the screen is full.",
+          "Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.", verified=True),
         X("Resume after STOP", '10 STOP\n20 PRINT "AGAIN"\nRUN\nCONTINUE', "9/10\nAGAIN",
           "RUN stops at line 10 with report 9/10; CONTINUE resumes from line 20.", verified=True),
     ],
@@ -819,6 +958,9 @@ EXAMPLES = {
     ],
     "REM": [
         X("Comment", "10 REM GUESS THE NUMBER", None, "The line has no effect.", verified=True),
+        X("REM with no text", '10 PRINT "A"\n20 REM\n30 PRINT "B"', "A\n0/20",
+          "Only A is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints A and B (not tested). "
+          "Program written by the editor.", verified=True),
     ],
     # ----------------------------------------------------------- functions
     "ABS": [
@@ -931,9 +1073,69 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+# Where an entry can be used (entry.usage_mode); entries not listed: not known.
+# Tested on the machine: LIST, RUN, CONTINUE, LOAD, SAVE and NEW also work in a program (BOTH);
+# INPUT is the only PROGRAM-only entry.
+USAGE_MODE = {"INPUT": "PROGRAM",    # as a direct command it gives error 8
+              "LIST": "BOTH", "RUN": "BOTH", "CONTINUE": "BOTH", "LOAD": "BOTH", "SAVE": "BOTH", "NEW": "BOTH"}
+
+
 def row(table, values):
     columns = ", ".join(values)
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
+
+
+
+# ---------------------------------------------------------------------------
+# Procedures (table procedure): things the BASIC cannot do alone.
+# ---------------------------------------------------------------------------
+# INKEY$ emulation: one scan of the keyboard, no waiting. Machine code routine of 80 bytes
+# (claude/tools/z80/zx80_inkey.asm) hidden in a REM line and called with USR.
+# Checked with our own Z80 emulator (claude/tools/z80/zx80_keys.py): for all 78 keys (39 plain + 39 with SHIFT)
+# the value returned equals the MAIN-KEYS table of the ROM; no key = -1, several keys = -2.
+# NOT tested on a real ZX80 or on a reference emulator: verified = 0.
+INKEY_CODE = bytes([33, 255, 255, 6, 254, 72, 237, 120, 246, 1, 246, 224, 87, 47, 254, 1, 159, 176, 165, 111, 124, 162,
+                    103, 203, 0, 237, 120, 56, 237, 31, 203, 20, 68, 77, 121, 60, 40, 38, 203, 40, 159, 246, 38, 46, 5,
+                    149, 133, 55, 203, 25, 56, 250, 12, 32, 17, 72, 45, 46, 1, 32, 241, 95, 22, 0, 33, 107, 0, 25, 110,
+                    38, 0, 201, 33, 254, 255, 201, 33, 255, 255, 201])
+INKEY_ADDR = 16427     # first byte after the REM token of line 1: 16384 + 40 (system variables) + 2 (line number) + 1 (REM)
+assert len(INKEY_CODE) == 80
+
+PROCEDURES = [dict(
+    code="ZX80_INKEY",
+    name="INKEY$ emulation (read one key without waiting)",
+    description=(
+        "The ZX80 has no INKEY$: the keyboard is read only by the editor, which waits for a key. This routine of 80 bytes "
+        "scans the keyboard **once** and returns at once, so a BASIC loop can poll the keys (games, menus). "
+        "It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with `USR`.\n\n"
+        "**Result** (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table "
+        "(L mode, with the SHIFT plane if SHIFT is held: letters 38-63, digits 28-37, and so on); **-1** = no key; "
+        "**-2** = more than one key. SHIFT alone counts as no key. The code is the same that `CODE` gives for the character.\n\n"
+        "**Caveats.** (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine "
+        "and the editor (inferred from the ROM listing); a game must accept this or show the picture another way. "
+        "A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) "
+        "is possible but is not INKEY$. (2) The routine uses no system variable and preserves IY, as USR requires. "
+        "(3) Line 1 must stay: if the REM line is edited, deleted, or the program is moved, the address changes. "
+        "(4) Checked only on our own Z80 emulator against the ROM key table (all 78 keys, no key, two keys); "
+        "not on a real machine or a reference emulator."),
+    steps=[
+        ("BASIC", "1 REM" + " X" * 40,
+         "Line 1: a REM with exactly 80 characters after the keyword (here 40 times a space and X, any characters do): "
+         "this reserves the 80 bytes at 16427-16506.", "REM",
+         "The line is listed with the 80 characters."),
+        ("TEXT", "Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):\n" +
+         "\n".join("POKE %d,%d" % (INKEY_ADDR + i, b) for i, b in enumerate(INKEY_CODE)) +
+         "\nThis writes the machine code over the REM text.", None, None,
+         "No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal."),
+        ("BASIC", "LET K=USR(%d)" % INKEY_ADDR, None, "USR",
+         "K = -1 with no key pressed (take care to release every key), the key code otherwise. "
+         "In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20."),
+        ("BASIC", "PRINT K", None, "PRINT",
+         "Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; "
+         "with no key, -1."),
+    ],
+    actions=[("IO_KEY", "PARTIAL", "Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.")],
+)]
 
 
 def generate():
@@ -1007,7 +1209,7 @@ def generate():
           f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
     w("")
     for code, number, descr in ERRORS:
-        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/n", description=descr)))
+        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/m", description=descr)))
     error_codes = {x[0] for x in ERRORS}
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
@@ -1022,6 +1224,8 @@ def generate():
         if tok:
             w(row("token", dict(keyword_id=i, hex_value=tok)))
         w(row("abbreviation", dict(keyword_id=i, text=ABBREVIATIONS.get(text, ""))))
+    for kr in zx80_key_rows(keyword_id):
+        w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")
 
     assert set(ENTRY_ERRORS) <= {e["name"] for e in ENTRIES}, set(ENTRY_ERRORS) - {e["name"] for e in ENTRIES}
@@ -1058,8 +1262,8 @@ def generate():
         counter["entry"] += 1
         eid = entry_id[e["name"]] = counter["entry"]
         w(f"-- {e['name']}")
-        w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=CATEGORY[e["cat"]],
-                            description=e["descr"], notes=e["notes"])))
+        w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=category_id(e["cat"]),
+                            description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e, USAGE_MODE.get(e["name"])))))
         w(row("entry_source", dict(entry_id=eid, source_id=1, page="Appendix II")))
         entry_par_ids = {}                    # (form position, parameter name) -> parameter id
         for k, f in enumerate(e["forms"], start=1):
@@ -1116,6 +1320,15 @@ def generate():
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
     for a, b, kind in REFERENCES:
         w(row("reference", dict(entry_id=entry_id[a], related_entry_id=entry_id[b], kind=kind)))
+    for k, pr in enumerate(PROCEDURES, start=1):
+        w(row("procedure", dict(id=k, code=pr["code"], name=pr["name"], dialect_id=DIALECT["id"], machine_id=None,
+                                detail="STEPS", description=pr["description"], verified=0)))
+        for pos, (kind, text, _expl, entry, expected) in enumerate(pr["steps"], start=1):
+            w(row("procedure_step", dict(procedure_id=k, position=pos, kind=kind, text=text,
+                                         entry_id=entry_id[entry] if entry else None, expected_result=expected)))
+        for code, coverage, note in pr["actions"]:
+            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) "
+              f"SELECT {k}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
     w("")
     w("COMMIT;")
     return "\n".join(out) + "\n"

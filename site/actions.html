@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actions · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="static/style.css?v=1795390139">
+<link rel="stylesheet" href="static/style.css?v=1795889278">
 </head>
 <body data-root="">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="index.html">Machines</a>
     <a href="actions.html">Actions</a>
     <a href="translator.html">Translator</a>
-  </nav>
+<a href="lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -26,7 +26,7 @@
   <label>Dialect
     <select id="filter-dialect">
       <option value="">All dialects</option>
-<option value="2">Casio FX-700P BASIC</option><option value="200001">Dartmouth BASIC (1st edition)</option><option value="200002">Dartmouth BASIC (2nd edition)</option><option value="200003">Dartmouth BASIC (3rd edition)</option><option value="200004">Dartmouth BASIC (4th edition)</option><option value="200005">Dartmouth Card BASIC October 1964</option><option value="1">Sinclair ZX80 BASIC 4K ROM</option>    </select>
+<option value="300001">Apple I BASIC C</option><option value="300002">Apple I BASIC D</option><option value="300003">Apple I BASIC Huston</option><option value="300004">Apple I BASIC, Nelson&#39;s patch</option><option value="2">Casio FX-700P BASIC</option><option value="200001">Dartmouth BASIC (1st edition)</option><option value="200002">Dartmouth BASIC (2nd edition)</option><option value="200003">Dartmouth BASIC (3rd edition)</option><option value="200004">Dartmouth BASIC (4th edition)</option><option value="200005">Dartmouth Card BASIC October 1964</option><option value="1">Sinclair ZX80 BASIC 4K ROM</option>    </select>
   </label>
   <label>Category
     <select id="filter-group">
@@ -37,11 +37,15 @@
 </form>
 <div class="scroll">
 <table class="matrix" id="matrix">
-  <thead><tr><th>Action</th><th data-dialect="2"><a href="dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></th><th data-dialect="200001"><a href="dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC (1st edition)</a></th><th data-dialect="200002"><a href="dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC (2nd edition)</a></th><th data-dialect="200003"><a href="dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC (3rd edition)</a></th><th data-dialect="200004"><a href="dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th edition)</a></th><th data-dialect="200005"><a href="dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC October 1964</a></th><th data-dialect="1"><a href="dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></th></tr></thead>
+  <thead><tr><th>Action</th><th data-dialect="300001"><a href="dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a></th><th data-dialect="300002"><a href="dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></th><th data-dialect="300003"><a href="dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a></th><th data-dialect="300004"><a href="dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></th><th data-dialect="2"><a href="dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></th><th data-dialect="200001"><a href="dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC (1st edition)</a></th><th data-dialect="200002"><a href="dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC (2nd edition)</a></th><th data-dialect="200003"><a href="dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC (3rd edition)</a></th><th data-dialect="200004"><a href="dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th edition)</a></th><th data-dialect="200005"><a href="dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC October 1964</a></th><th data-dialect="1"><a href="dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></th></tr></thead>
   <tbody data-group="COMPARE">
-    <tr class="group"><th colspan="8">Comparisons</th></tr>
-    <tr id="OP_EQ" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr class="group"><th colspan="12">Comparisons</th></tr>
+    <tr id="OP_EQ" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_EQ</span><br><small>Equal (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/eq-300035.html">=</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/eq-300035.html">=</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/eq-300035.html">=</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/eq-300035.html">=</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/eq-100052.html">=</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/eq-200037.html">=</a></td>
       <td data-dialect="200002"><a href="entries/eq-200037.html">=</a></td>
@@ -50,8 +54,12 @@
       <td data-dialect="200005"><a href="entries/EQU-200120.html">EQU</a></td>
       <td data-dialect="1"><a href="entries/eq-36.html">=</a> <small>between numbers</small></td>
     </tr>
-    <tr id="OP_GE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_GE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_GE</span><br><small>Greater than or equal (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/gt-eq-300041.html">&gt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/gt-eq-300041.html">&gt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/gt-eq-300041.html">&gt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/gt-eq-300041.html">&gt;=</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/x-100055.html">≥</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/gt-eq-200040.html">&gt;=</a></td>
       <td data-dialect="200002"><a href="entries/gt-eq-200040.html">&gt;=</a></td>
@@ -60,8 +68,12 @@
       <td data-dialect="200005"><a href="entries/GQU-200125.html">GQU</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="OP_GT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_GT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_GT</span><br><small>Greater than (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/gt-300039.html">&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/gt-300039.html">&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/gt-300039.html">&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/gt-300039.html">&gt;</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/gt-100054.html">&gt;</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/gt-200039.html">&gt;</a></td>
       <td data-dialect="200002"><a href="entries/gt-200039.html">&gt;</a></td>
@@ -70,8 +82,12 @@
       <td data-dialect="200005"><a href="entries/GRT-200124.html">GRT</a></td>
       <td data-dialect="1"><a href="entries/gt-37.html">&gt;</a> <small>between numbers</small></td>
     </tr>
-    <tr id="OP_LE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_LE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_LE</span><br><small>Less than or equal (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/lt-eq-300040.html">&lt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/lt-eq-300040.html">&lt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/lt-eq-300040.html">&lt;=</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/lt-eq-300040.html">&lt;=</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/x-100057.html">≤</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/lt-eq-200042.html">&lt;=</a></td>
       <td data-dialect="200002"><a href="entries/lt-eq-200042.html">&lt;=</a></td>
@@ -80,8 +96,12 @@
       <td data-dialect="200005"><a href="entries/LQU-200123.html">LQU</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="OP_LT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_LT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_LT</span><br><small>Less than (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/lt-300038.html">&lt;</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/lt-300038.html">&lt;</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/lt-300038.html">&lt;</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/lt-300038.html">&lt;</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/lt-100056.html">&lt;</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/lt-200041.html">&lt;</a></td>
       <td data-dialect="200002"><a href="entries/lt-200041.html">&lt;</a></td>
@@ -90,8 +110,12 @@
       <td data-dialect="200005"><a href="entries/LSS-200122.html">LSS</a></td>
       <td data-dialect="1"><a href="entries/lt-38.html">&lt;</a> <small>between numbers</small></td>
     </tr>
-    <tr id="OP_NE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_NE" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_NE</span><br><small>Not equal (numbers)</small></th>
+      <td data-dialect="300001"><a href="entries/hash-300036.html">#</a> <small>between numbers</small><br><a href="entries/lt-gt-300037.html">&lt;&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300002"><a href="entries/hash-300036.html">#</a> <small>between numbers</small><br><a href="entries/lt-gt-300037.html">&lt;&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300003"><a href="entries/hash-300036.html">#</a> <small>between numbers</small><br><a href="entries/lt-gt-300037.html">&lt;&gt;</a> <small>between numbers</small></td>
+      <td data-dialect="300004"><a href="entries/hash-300036.html">#</a> <small>between numbers</small><br><a href="entries/lt-gt-300037.html">&lt;&gt;</a> <small>between numbers</small></td>
       <td data-dialect="2"><a href="entries/x-100053.html">≠</a> <small>between numbers</small></td>
       <td data-dialect="200001"><a href="entries/lt-gt-200038.html">&lt;&gt;</a></td>
       <td data-dialect="200002"><a href="entries/lt-gt-200038.html">&lt;&gt;</a></td>
@@ -100,8 +124,12 @@
       <td data-dialect="200005"><a href="entries/NQU-200121.html">NQU</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="OP_STR_EQ" class="action-row" data-dialects=" 1 2 200004 ">
+    <tr id="OP_STR_EQ" class="action-row" data-dialects=" 1 2 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_STR_EQ</span><br><small>Equal (strings)</small></th>
+      <td data-dialect="300001"><a href="entries/eq-300035.html">=</a> <small>between strings</small></td>
+      <td data-dialect="300002"><a href="entries/eq-300035.html">=</a> <small>between strings</small></td>
+      <td data-dialect="300003"><a href="entries/eq-300035.html">=</a> <small>between strings</small></td>
+      <td data-dialect="300004"><a href="entries/eq-300035.html">=</a> <small>between strings</small></td>
       <td data-dialect="2"><a href="entries/eq-100052.html">=</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -112,6 +140,10 @@
     </tr>
     <tr id="OP_STR_GE" class="action-row" data-dialects=" 2 200004 ">
       <th><span class="action-code">OP_STR_GE</span><br><small>Greater than or equal (strings)</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/x-100055.html">≥</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -122,6 +154,10 @@
     </tr>
     <tr id="OP_STR_GT" class="action-row" data-dialects=" 1 2 200004 ">
       <th><span class="action-code">OP_STR_GT</span><br><small>Greater than (strings)</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/gt-100054.html">&gt;</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -132,6 +168,10 @@
     </tr>
     <tr id="OP_STR_LE" class="action-row" data-dialects=" 2 200004 ">
       <th><span class="action-code">OP_STR_LE</span><br><small>Less than or equal (strings)</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/x-100057.html">≤</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -142,6 +182,10 @@
     </tr>
     <tr id="OP_STR_LT" class="action-row" data-dialects=" 1 2 200004 ">
       <th><span class="action-code">OP_STR_LT</span><br><small>Less than (strings)</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/lt-100056.html">&lt;</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -150,8 +194,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/lt-38.html">&lt;</a> <small>between strings</small></td>
     </tr>
-    <tr id="OP_STR_NE" class="action-row" data-dialects=" 2 200004 ">
+    <tr id="OP_STR_NE" class="action-row" data-dialects=" 2 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_STR_NE</span><br><small>Not equal (strings)</small></th>
+      <td data-dialect="300001"><a href="entries/hash-300036.html">#</a> <small>between strings</small></td>
+      <td data-dialect="300002"><a href="entries/hash-300036.html">#</a> <small>between strings</small></td>
+      <td data-dialect="300003"><a href="entries/hash-300036.html">#</a> <small>between strings</small></td>
+      <td data-dialect="300004"><a href="entries/hash-300036.html">#</a> <small>between strings</small></td>
       <td data-dialect="2"><a href="entries/x-100053.html">≠</a> <small>between strings</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -162,9 +210,13 @@
     </tr>
   </tbody>
   <tbody data-group="FLOW">
-    <tr class="group"><th colspan="8">Flow control</th></tr>
-    <tr id="FLOW_CONTINUE" class="action-row" data-dialects=" 1 2 ">
+    <tr class="group"><th colspan="12">Flow control</th></tr>
+    <tr id="FLOW_CONTINUE" class="action-row" data-dialects=" 1 2 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_CONTINUE</span><br><small>Resume after a stop</small></th>
+      <td data-dialect="300001"><a class="tag mark" href="dialects/APPLE1_BASIC_C.html#procedures" title="Procedure: Resume an interrupted program (Apple-1)">P</a></td>
+      <td data-dialect="300002"><a class="tag mark" href="dialects/APPLE1_BASIC_D.html#procedures" title="Procedure: Resume an interrupted program (Apple-1)">P</a></td>
+      <td data-dialect="300003"><a class="tag mark" href="dialects/APPLE1_BASIC_HUSTON.html#procedures" title="Procedure: Resume an interrupted program (Apple-1)">P</a></td>
+      <td data-dialect="300004"><a class="tag mark" href="dialects/APPLE1_BASIC_NELSON.html#procedures" title="Procedure: Resume an interrupted program (Apple-1)">P</a></td>
       <td data-dialect="2"><a href="entries/STOP-100017.html">STOP</a> <span class="tag">partial</span></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -173,8 +225,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/CONTINUE-4.html">CONTINUE</a></td>
     </tr>
-    <tr id="FLOW_END" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_END" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_END</span><br><small>End the program</small></th>
+      <td data-dialect="300001"><a href="entries/END-300023.html">END</a></td>
+      <td data-dialect="300002"><a href="entries/END-300023.html">END</a></td>
+      <td data-dialect="300003"><a href="entries/END-300023.html">END</a></td>
+      <td data-dialect="300004"><a href="entries/END-300023.html">END</a></td>
       <td data-dialect="2"><a href="entries/END-100018.html">END</a></td>
       <td data-dialect="200001"><a href="entries/END-200008.html">END</a></td>
       <td data-dialect="200002"><a href="entries/END-200008.html">END</a></td>
@@ -183,8 +239,12 @@
       <td data-dialect="200005"><a href="entries/END-200008.html">END</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="FLOW_FOR" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_FOR" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_FOR</span><br><small>Start of a counted loop</small></th>
+      <td data-dialect="300001"><a href="entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
+      <td data-dialect="300002"><a href="entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
+      <td data-dialect="300003"><a href="entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
+      <td data-dialect="300004"><a href="entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
       <td data-dialect="2"><a href="entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></td>
       <td data-dialect="200001"><a href="entries/FOR-TO-STEP-200009.html">FOR...TO...STEP</a></td>
       <td data-dialect="200002"><a href="entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></td>
@@ -193,8 +253,12 @@
       <td data-dialect="200005"><a href="entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></td>
       <td data-dialect="1"><a href="entries/FOR-TO-14.html">FOR...TO</a> <span class="tag">partial</span></td>
     </tr>
-    <tr id="FLOW_GOSUB" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_GOSUB" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_GOSUB</span><br><small>Subroutine call</small></th>
+      <td data-dialect="300001"><a href="entries/GOSUB-300020.html">GOSUB</a></td>
+      <td data-dialect="300002"><a href="entries/GOSUB-300020.html">GOSUB</a></td>
+      <td data-dialect="300003"><a href="entries/GOSUB-300020.html">GOSUB</a></td>
+      <td data-dialect="300004"><a href="entries/GOSUB-300020.html">GOSUB</a></td>
       <td data-dialect="2"><a href="entries/GOSUB-100013.html">GOSUB</a> <small>line</small><br><a href="entries/GOSUB-100013.html">GOSUB</a> <small>program area</small> <span class="tag">partial</span></td>
       <td data-dialect="200001"><a href="entries/GOSUB-200016.html">GOSUB</a></td>
       <td data-dialect="200002"><a href="entries/GOSUB-200016.html">GOSUB</a></td>
@@ -203,8 +267,12 @@
       <td data-dialect="200005"><a href="entries/GOSUB-200016.html">GOSUB</a></td>
       <td data-dialect="1"><a href="entries/GO-SUB-12.html">GO SUB</a></td>
     </tr>
-    <tr id="FLOW_GOTO" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_GOTO" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_GOTO</span><br><small>Jump to a line</small></th>
+      <td data-dialect="300001"><a href="entries/GOTO-300013.html">GOTO</a></td>
+      <td data-dialect="300002"><a href="entries/GOTO-300013.html">GOTO</a></td>
+      <td data-dialect="300003"><a href="entries/GOTO-300013.html">GOTO</a></td>
+      <td data-dialect="300004"><a href="entries/GOTO-300013.html">GOTO</a></td>
       <td data-dialect="2"><a href="entries/GOTO-100011.html">GOTO</a> <small>line</small><br><a href="entries/GOTO-100011.html">GOTO</a> <small>program area</small> <span class="tag">partial</span></td>
       <td data-dialect="200001"><a href="entries/GO-TO-200011.html">GO TO</a></td>
       <td data-dialect="200002"><a href="entries/GO-TO-200011.html">GO TO</a></td>
@@ -213,8 +281,12 @@
       <td data-dialect="200005"><a href="entries/GO-TO-200011.html">GO TO</a></td>
       <td data-dialect="1"><a href="entries/GO-TO-11.html">GO TO</a></td>
     </tr>
-    <tr id="FLOW_IF" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_IF" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_IF</span><br><small>Conditional execution</small></th>
+      <td data-dialect="300001"><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a statement</small><br><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a line number</small></td>
+      <td data-dialect="300002"><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a statement</small><br><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a line number</small></td>
+      <td data-dialect="300003"><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a statement</small><br><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a line number</small></td>
+      <td data-dialect="300004"><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a statement</small><br><a href="entries/IF-THEN-300012.html">IF...THEN</a> <small>then a line number</small></td>
       <td data-dialect="2"><a href="entries/IF-100012.html">IF</a> <small>jump</small><br><a href="entries/IF-100012.html">IF</a> <small>statement</small></td>
       <td data-dialect="200001"><a href="entries/IF-THEN-200012.html">IF...THEN</a> <span class="tag">partial</span></td>
       <td data-dialect="200002"><a href="entries/IF-THEN-200012.html">IF...THEN</a> <span class="tag">partial</span></td>
@@ -223,8 +295,12 @@
       <td data-dialect="200005"><a href="entries/IF-THEN-200012.html">IF...THEN</a> <span class="tag">partial</span></td>
       <td data-dialect="1"><a href="entries/IF-10.html">IF</a></td>
     </tr>
-    <tr id="FLOW_NEXT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_NEXT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_NEXT</span><br><small>End of a counted loop</small></th>
+      <td data-dialect="300001"><a href="entries/NEXT-300019.html">NEXT</a></td>
+      <td data-dialect="300002"><a href="entries/NEXT-300019.html">NEXT</a></td>
+      <td data-dialect="300003"><a href="entries/NEXT-300019.html">NEXT</a></td>
+      <td data-dialect="300004"><a href="entries/NEXT-300019.html">NEXT</a></td>
       <td data-dialect="2"><a href="entries/NEXT-100016.html">NEXT</a></td>
       <td data-dialect="200001"><a href="entries/NEXT-200010.html">NEXT</a></td>
       <td data-dialect="200002"><a href="entries/NEXT-200044.html">NEXT</a></td>
@@ -235,6 +311,10 @@
     </tr>
     <tr id="FLOW_ON_GOTO" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">FLOW_ON_GOTO</span><br><small>Computed jump</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -243,8 +323,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="FLOW_RETURN" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="FLOW_RETURN" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">FLOW_RETURN</span><br><small>Return from subroutine</small></th>
+      <td data-dialect="300001"><a href="entries/RETURN-300021.html">RETURN</a></td>
+      <td data-dialect="300002"><a href="entries/RETURN-300021.html">RETURN</a></td>
+      <td data-dialect="300003"><a href="entries/RETURN-300021.html">RETURN</a></td>
+      <td data-dialect="300004"><a href="entries/RETURN-300021.html">RETURN</a></td>
       <td data-dialect="2"><a href="entries/RETURN-100014.html">RETURN</a></td>
       <td data-dialect="200001"><a href="entries/RETURN-200017.html">RETURN</a></td>
       <td data-dialect="200002"><a href="entries/RETURN-200017.html">RETURN</a></td>
@@ -255,19 +339,27 @@
     </tr>
     <tr id="FLOW_STOP" class="action-row" data-dialects=" 1 2 200002 200003 200004 200005 ">
       <th><span class="action-code">FLOW_STOP</span><br><small>Stop the program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/STOP-100017.html">STOP</a></td>
       <td data-dialect="200001" class="empty"></td>
-      <td data-dialect="200002"><a href="entries/STOP-200053.html">STOP</a></td>
-      <td data-dialect="200003"><a href="entries/STOP-200053.html">STOP</a></td>
-      <td data-dialect="200004"><a href="entries/STOP-200053.html">STOP</a></td>
-      <td data-dialect="200005"><a href="entries/STOP-200053.html">STOP</a></td>
+      <td data-dialect="200002"><a href="entries/STOP-200053.html">STOP</a> <small>in a program</small></td>
+      <td data-dialect="200003"><a href="entries/STOP-200053.html">STOP</a> <small>in a program</small></td>
+      <td data-dialect="200004"><a href="entries/STOP-200053.html">STOP</a> <small>in a program</small></td>
+      <td data-dialect="200005"><a href="entries/STOP-200103.html">STOP</a> <small>in a program</small></td>
       <td data-dialect="1"><a href="entries/STOP-16.html">STOP</a></td>
     </tr>
   </tbody>
   <tbody data-group="IO">
-    <tr class="group"><th colspan="8">Input/output</th></tr>
+    <tr class="group"><th colspan="12">Input/output</th></tr>
     <tr id="IO_FORMAT" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">IO_FORMAT</span><br><small>Format of the displayed numbers</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/SET-100021.html">SET</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -276,8 +368,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="IO_INPUT" class="action-row" data-dialects=" 1 2 200003 200004 ">
+    <tr id="IO_INPUT" class="action-row" data-dialects=" 1 2 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">IO_INPUT</span><br><small>Read values from the keyboard</small></th>
+      <td data-dialect="300001"><a href="entries/INPUT-300022.html">INPUT</a></td>
+      <td data-dialect="300002"><a href="entries/INPUT-300064.html">INPUT</a></td>
+      <td data-dialect="300003"><a href="entries/INPUT-300064.html">INPUT</a></td>
+      <td data-dialect="300004"><a href="entries/INPUT-300064.html">INPUT</a></td>
       <td data-dialect="2"><a href="entries/INPUT-100009.html">INPUT</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -286,18 +382,26 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span></td>
     </tr>
-    <tr id="IO_KEY" class="action-row" data-dialects=" 2 ">
+    <tr id="IO_KEY" class="action-row" data-dialects=" 1 2 ">
       <th><span class="action-code">IO_KEY</span><br><small>Read a key without waiting</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/KEY-100024.html">KEY</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
       <td data-dialect="200003" class="empty"></td>
       <td data-dialect="200004" class="empty"></td>
       <td data-dialect="200005" class="empty"></td>
-      <td data-dialect="1" class="empty"></td>
+      <td data-dialect="1"><a class="tag mark" href="dialects/SINCLAIR_ZX80_4K.html#procedures" title="Procedure: INKEY$ emulation (read one key without waiting) - partial">P~</a></td>
     </tr>
     <tr id="IO_NEW_PAGE" class="action-row" data-dialects=" 200005 ">
       <th><span class="action-code">IO_NEW_PAGE</span><br><small>Start a new page</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -306,8 +410,12 @@
       <td data-dialect="200005"><a href="entries/PAGE-200129.html">PAGE</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="IO_POSITION" class="action-row" data-dialects=" 2 200004 ">
+    <tr id="IO_POSITION" class="action-row" data-dialects=" 2 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">IO_POSITION</span><br><small>Output from a given position</small></th>
+      <td data-dialect="300001"><a href="entries/TAB-300011.html">TAB</a> <span class="tag">partial</span></td>
+      <td data-dialect="300002"><a href="entries/TAB-300011.html">TAB</a> <span class="tag">partial</span></td>
+      <td data-dialect="300003"><a href="entries/TAB-300011.html">TAB</a> <span class="tag">partial</span></td>
+      <td data-dialect="300004"><a href="entries/TAB-300011.html">TAB</a> <span class="tag">partial</span></td>
       <td data-dialect="2"><a href="entries/PRINT-100010.html">PRINT</a><br><a href="entries/CSR-100025.html">CSR</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -316,8 +424,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="IO_PRINT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="IO_PRINT" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">IO_PRINT</span><br><small>Write to the screen</small></th>
+      <td data-dialect="300001"><a href="entries/PRINT-300010.html">PRINT</a></td>
+      <td data-dialect="300002"><a href="entries/PRINT-300010.html">PRINT</a></td>
+      <td data-dialect="300003"><a href="entries/PRINT-300010.html">PRINT</a></td>
+      <td data-dialect="300004"><a href="entries/PRINT-300010.html">PRINT</a></td>
       <td data-dialect="2"><a href="entries/PRINT-100010.html">PRINT</a></td>
       <td data-dialect="200001"><a href="entries/PRINT-200007.html">PRINT</a></td>
       <td data-dialect="200002"><a href="entries/PRINT-200054.html">PRINT</a></td>
@@ -328,6 +440,10 @@
     </tr>
     <tr id="IO_PRINTER" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">IO_PRINTER</span><br><small>Send the output to the printer</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/MODE-100020.html">MODE</a> <small>printer</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -338,9 +454,13 @@
     </tr>
   </tbody>
   <tbody data-group="LOGIC">
-    <tr class="group"><th colspan="8">Logical operators</th></tr>
-    <tr id="OP_AND" class="action-row" data-dialects=" 1 ">
+    <tr class="group"><th colspan="12">Logical operators</th></tr>
+    <tr id="OP_AND" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_AND</span><br><small>Logical conjunction</small></th>
+      <td data-dialect="300001"><a href="entries/AND-300042.html">AND</a></td>
+      <td data-dialect="300002"><a href="entries/AND-300042.html">AND</a></td>
+      <td data-dialect="300003"><a href="entries/AND-300042.html">AND</a></td>
+      <td data-dialect="300004"><a href="entries/AND-300042.html">AND</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -349,8 +469,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/AND-40.html">AND</a></td>
     </tr>
-    <tr id="OP_NOT" class="action-row" data-dialects=" 1 ">
+    <tr id="OP_NOT" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_NOT</span><br><small>Logical negation</small></th>
+      <td data-dialect="300001"><a href="entries/NOT-300044.html">NOT</a></td>
+      <td data-dialect="300002"><a href="entries/NOT-300044.html">NOT</a></td>
+      <td data-dialect="300003"><a href="entries/NOT-300044.html">NOT</a></td>
+      <td data-dialect="300004"><a href="entries/NOT-300044.html">NOT</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -359,8 +483,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/NOT-39.html">NOT</a></td>
     </tr>
-    <tr id="OP_OR" class="action-row" data-dialects=" 1 ">
+    <tr id="OP_OR" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_OR</span><br><small>Logical disjunction</small></th>
+      <td data-dialect="300001"><a href="entries/OR-300043.html">OR</a></td>
+      <td data-dialect="300002"><a href="entries/OR-300043.html">OR</a></td>
+      <td data-dialect="300003"><a href="entries/OR-300043.html">OR</a></td>
+      <td data-dialect="300004"><a href="entries/OR-300043.html">OR</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -371,9 +499,13 @@
     </tr>
   </tbody>
   <tbody data-group="MATH">
-    <tr class="group"><th colspan="8">Mathematics</th></tr>
-    <tr id="MATH_ABS" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr class="group"><th colspan="12">Mathematics</th></tr>
+    <tr id="MATH_ABS" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">MATH_ABS</span><br><small>Absolute value</small></th>
+      <td data-dialect="300001"><a href="entries/ABS-300024.html">ABS</a></td>
+      <td data-dialect="300002"><a href="entries/ABS-300024.html">ABS</a></td>
+      <td data-dialect="300003"><a href="entries/ABS-300024.html">ABS</a></td>
+      <td data-dialect="300004"><a href="entries/ABS-300024.html">ABS</a></td>
       <td data-dialect="2"><a href="entries/ABS-100041.html">ABS</a></td>
       <td data-dialect="200001"><a href="entries/ABS-200027.html">ABS</a></td>
       <td data-dialect="200002"><a href="entries/ABS-200027.html">ABS</a></td>
@@ -384,6 +516,10 @@
     </tr>
     <tr id="MATH_ACS" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_ACS</span><br><small>Arc cosine</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/ACS-100033.html">ACS</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -394,6 +530,10 @@
     </tr>
     <tr id="MATH_ANGLE_UNIT" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_ANGLE_UNIT</span><br><small>Choose the angle unit</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/MODE-100020.html">MODE</a> <small>angle unit</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -404,6 +544,10 @@
     </tr>
     <tr id="MATH_ASN" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_ASN</span><br><small>Arc sine</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/ASN-100032.html">ASN</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -414,6 +558,10 @@
     </tr>
     <tr id="MATH_ATN" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_ATN</span><br><small>Arc tangent</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/ATN-100034.html">ATN</a></td>
       <td data-dialect="200001"><a href="entries/ATN-200023.html">ATN</a></td>
       <td data-dialect="200002"><a href="entries/ATN-200023.html">ATN</a></td>
@@ -424,6 +572,10 @@
     </tr>
     <tr id="MATH_COS" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_COS</span><br><small>Cosine</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/COS-100030.html">COS</a></td>
       <td data-dialect="200001"><a href="entries/COS-200021.html">COS</a></td>
       <td data-dialect="200002"><a href="entries/COS-200021.html">COS</a></td>
@@ -434,6 +586,10 @@
     </tr>
     <tr id="MATH_COT" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">MATH_COT</span><br><small>Cotangent</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -444,6 +600,10 @@
     </tr>
     <tr id="MATH_EXP" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_EXP</span><br><small>Exponential</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/EXP-100036.html">EXP</a> <span class="tag">partial</span></td>
       <td data-dialect="200001"><a href="entries/EXP-200024.html">EXP</a></td>
       <td data-dialect="200002"><a href="entries/EXP-200024.html">EXP</a></td>
@@ -454,6 +614,10 @@
     </tr>
     <tr id="MATH_FRAC" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_FRAC</span><br><small>Fractional part</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/FRAC-100040.html">FRAC</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -464,6 +628,10 @@
     </tr>
     <tr id="MATH_INT" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_INT</span><br><small>Integer part</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/INT-100039.html">INT</a></td>
       <td data-dialect="200001"><a href="entries/INT-200029.html">INT</a> <span class="tag">partial</span></td>
       <td data-dialect="200002"><a href="entries/INT-200029.html">INT</a> <span class="tag">partial</span></td>
@@ -474,6 +642,10 @@
     </tr>
     <tr id="MATH_LN" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_LN</span><br><small>Natural logarithm</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/LN-100037.html">LN</a></td>
       <td data-dialect="200001"><a href="entries/LOG-200025.html">LOG</a></td>
       <td data-dialect="200002"><a href="entries/LOG-200025.html">LOG</a></td>
@@ -484,6 +656,10 @@
     </tr>
     <tr id="MATH_LOG" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_LOG</span><br><small>Common logarithm</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/LOG-100038.html">LOG</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -494,6 +670,10 @@
     </tr>
     <tr id="MATH_PI" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_PI</span><br><small>The constant pi</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/x-100045.html">π</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -504,6 +684,10 @@
     </tr>
     <tr id="MATH_ROUND" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">MATH_ROUND</span><br><small>Round to a given digit</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/RND-100043.html">RND</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -512,8 +696,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="MATH_SGN" class="action-row" data-dialects=" 2 200003 200004 ">
+    <tr id="MATH_SGN" class="action-row" data-dialects=" 2 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">MATH_SGN</span><br><small>Sign</small></th>
+      <td data-dialect="300001"><a href="entries/SIGN-300025.html">SIGN</a></td>
+      <td data-dialect="300002"><a href="entries/SGN-300062.html">SGN</a></td>
+      <td data-dialect="300003"><a href="entries/SGN-300062.html">SGN</a></td>
+      <td data-dialect="300004"><a href="entries/SGN-300062.html">SGN</a></td>
       <td data-dialect="2"><a href="entries/SGN-100042.html">SGN</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -524,6 +712,10 @@
     </tr>
     <tr id="MATH_SIN" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_SIN</span><br><small>Sine</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/SIN-100029.html">SIN</a></td>
       <td data-dialect="200001"><a href="entries/SIN-200020.html">SIN</a></td>
       <td data-dialect="200002"><a href="entries/SIN-200020.html">SIN</a></td>
@@ -534,6 +726,10 @@
     </tr>
     <tr id="MATH_SQR" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_SQR</span><br><small>Square root</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/SQR-100035.html">SQR</a></td>
       <td data-dialect="200001"><a href="entries/SQR-200026.html">SQR</a></td>
       <td data-dialect="200002"><a href="entries/SQR-200026.html">SQR</a></td>
@@ -544,6 +740,10 @@
     </tr>
     <tr id="MATH_TAN" class="action-row" data-dialects=" 2 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">MATH_TAN</span><br><small>Tangent</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/TAN-100031.html">TAN</a></td>
       <td data-dialect="200001"><a href="entries/TAN-200022.html">TAN</a></td>
       <td data-dialect="200002"><a href="entries/TAN-200022.html">TAN</a></td>
@@ -552,8 +752,12 @@
       <td data-dialect="200005"><a href="entries/TAN-200022.html">TAN</a></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="OP_ADD" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_ADD" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_ADD</span><br><small>Addition</small></th>
+      <td data-dialect="300001"><a href="entries/plus-300029.html">+</a> <small>addition</small></td>
+      <td data-dialect="300002"><a href="entries/plus-300029.html">+</a> <small>addition</small></td>
+      <td data-dialect="300003"><a href="entries/plus-300029.html">+</a> <small>addition</small></td>
+      <td data-dialect="300004"><a href="entries/plus-300029.html">+</a> <small>addition</small></td>
       <td data-dialect="2"><a href="entries/plus-100050.html">+</a> <small>addition</small></td>
       <td data-dialect="200001"><a href="entries/plus-200035.html">+</a></td>
       <td data-dialect="200002"><a href="entries/plus-200035.html">+</a></td>
@@ -562,8 +766,12 @@
       <td data-dialect="200005"><a href="entries/plus-200035.html">+</a></td>
       <td data-dialect="1"><a href="entries/plus-35.html">+</a></td>
     </tr>
-    <tr id="OP_DIV" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_DIV" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_DIV</span><br><small>Division</small></th>
+      <td data-dialect="300001"><a href="entries/slash-300032.html">/</a> <small>division</small></td>
+      <td data-dialect="300002"><a href="entries/slash-300032.html">/</a> <small>division</small></td>
+      <td data-dialect="300003"><a href="entries/slash-300032.html">/</a> <small>division</small></td>
+      <td data-dialect="300004"><a href="entries/slash-300032.html">/</a> <small>division</small></td>
       <td data-dialect="2"><a href="entries/slash-100049.html">/</a></td>
       <td data-dialect="200001"><a href="entries/slash-200034.html">/</a></td>
       <td data-dialect="200002"><a href="entries/slash-200034.html">/</a></td>
@@ -572,8 +780,12 @@
       <td data-dialect="200005"><a href="entries/slash-200034.html">/</a></td>
       <td data-dialect="1"><a href="entries/slash-34.html">/</a> <span class="tag">partial</span></td>
     </tr>
-    <tr id="OP_GROUP" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_GROUP" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_GROUP</span><br><small>Evaluate first (parentheses)</small></th>
+      <td data-dialect="300001"><a href="entries/lparen-rparen-300045.html">( )</a></td>
+      <td data-dialect="300002"><a href="entries/lparen-rparen-300045.html">( )</a></td>
+      <td data-dialect="300003"><a href="entries/lparen-rparen-300045.html">( )</a></td>
+      <td data-dialect="300004"><a href="entries/lparen-rparen-300045.html">( )</a></td>
       <td data-dialect="2"><a href="entries/lparen-rparen-100051.html">( )</a></td>
       <td data-dialect="200001"><a href="entries/lparen-rparen-200036.html">( )</a></td>
       <td data-dialect="200002"><a href="entries/lparen-rparen-200036.html">( )</a></td>
@@ -582,8 +794,26 @@
       <td data-dialect="200005"><a href="entries/lparen-rparen-200036.html">( )</a></td>
       <td data-dialect="1"><a href="entries/lparen-rparen-42.html">( )</a></td>
     </tr>
-    <tr id="OP_MUL" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_MOD" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">OP_MOD</span><br><small>Remainder of a division</small></th>
+      <td data-dialect="300001"><a href="entries/MOD-300033.html">MOD</a> <small>remainder</small></td>
+      <td data-dialect="300002"><a href="entries/MOD-300033.html">MOD</a> <small>remainder</small></td>
+      <td data-dialect="300003"><a href="entries/MOD-300033.html">MOD</a> <small>remainder</small></td>
+      <td data-dialect="300004"><a href="entries/MOD-300033.html">MOD</a> <small>remainder</small></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
+    <tr id="OP_MUL" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_MUL</span><br><small>Multiplication</small></th>
+      <td data-dialect="300001"><a href="entries/star-300031.html">*</a> <small>multiplication</small></td>
+      <td data-dialect="300002"><a href="entries/star-300031.html">*</a> <small>multiplication</small></td>
+      <td data-dialect="300003"><a href="entries/star-300031.html">*</a> <small>multiplication</small></td>
+      <td data-dialect="300004"><a href="entries/star-300031.html">*</a> <small>multiplication</small></td>
       <td data-dialect="2"><a href="entries/star-100048.html">*</a></td>
       <td data-dialect="200001"><a href="entries/star-200033.html">*</a></td>
       <td data-dialect="200002"><a href="entries/star-200033.html">*</a></td>
@@ -592,8 +822,12 @@
       <td data-dialect="200005"><a href="entries/star-200033.html">*</a></td>
       <td data-dialect="1"><a href="entries/star-33.html">*</a></td>
     </tr>
-    <tr id="OP_NEG" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_NEG" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_NEG</span><br><small>Change of sign</small></th>
+      <td data-dialect="300001"><a href="entries/minus-300030.html">-</a> <small>negation</small></td>
+      <td data-dialect="300002"><a href="entries/minus-300030.html">-</a> <small>negation</small></td>
+      <td data-dialect="300003"><a href="entries/minus-300030.html">-</a> <small>negation</small></td>
+      <td data-dialect="300004"><a href="entries/minus-300030.html">-</a> <small>negation</small></td>
       <td data-dialect="2"><a href="entries/minus-100047.html">-</a> <small>change of sign</small></td>
       <td data-dialect="200001"><a href="entries/minus-200032.html">-</a> <small>change of sign</small></td>
       <td data-dialect="200002"><a href="entries/minus-200032.html">-</a> <small>change of sign</small></td>
@@ -602,8 +836,26 @@
       <td data-dialect="200005"><a href="entries/minus-200032.html">-</a> <small>change of sign</small></td>
       <td data-dialect="1"><a href="entries/minus-32.html">-</a> <small>change of sign</small></td>
     </tr>
-    <tr id="OP_POWER" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_POS" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">OP_POS</span><br><small>Unary plus</small></th>
+      <td data-dialect="300001"><a href="entries/plus-300029.html">+</a> <small>unary plus</small></td>
+      <td data-dialect="300002"><a href="entries/plus-300029.html">+</a> <small>unary plus</small></td>
+      <td data-dialect="300003"><a href="entries/plus-300029.html">+</a> <small>unary plus</small></td>
+      <td data-dialect="300004"><a href="entries/plus-300029.html">+</a> <small>unary plus</small></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
+    <tr id="OP_POWER" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300003 ">
       <th><span class="action-code">OP_POWER</span><br><small>Raise to a power</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003"><a href="entries/caret-300073.html">^</a> <small>power</small></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/x-100046.html">↑</a></td>
       <td data-dialect="200001"><a href="entries/x-200031.html">↑</a> <span class="tag">partial</span></td>
       <td data-dialect="200002"><a href="entries/x-200031.html">↑</a> <span class="tag">partial</span></td>
@@ -612,8 +864,12 @@
       <td data-dialect="200005"><a href="entries/x-200031.html">↑</a> <span class="tag">partial</span></td>
       <td data-dialect="1"><a href="entries/star-star-31.html">**</a></td>
     </tr>
-    <tr id="OP_SUB" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="OP_SUB" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">OP_SUB</span><br><small>Subtraction</small></th>
+      <td data-dialect="300001"><a href="entries/minus-300030.html">-</a> <small>subtraction</small></td>
+      <td data-dialect="300002"><a href="entries/minus-300030.html">-</a> <small>subtraction</small></td>
+      <td data-dialect="300003"><a href="entries/minus-300030.html">-</a> <small>subtraction</small></td>
+      <td data-dialect="300004"><a href="entries/minus-300030.html">-</a> <small>subtraction</small></td>
       <td data-dialect="2"><a href="entries/minus-100047.html">-</a> <small>subtraction</small></td>
       <td data-dialect="200001"><a href="entries/minus-200032.html">-</a> <small>subtraction</small></td>
       <td data-dialect="200002"><a href="entries/minus-200032.html">-</a> <small>subtraction</small></td>
@@ -624,9 +880,13 @@
     </tr>
   </tbody>
   <tbody data-group="MATRIX">
-    <tr class="group"><th colspan="8">Matrices</th></tr>
+    <tr class="group"><th colspan="12">Matrices</th></tr>
     <tr id="MAT_ADD" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_ADD</span><br><small>Matrix addition</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -637,6 +897,10 @@
     </tr>
     <tr id="MAT_COPY" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">MAT_COPY</span><br><small>Copy a matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -647,6 +911,10 @@
     </tr>
     <tr id="MAT_DET" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">MAT_DET</span><br><small>Determinant of a matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -657,6 +925,10 @@
     </tr>
     <tr id="MAT_IDENTITY" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_IDENTITY</span><br><small>Identity matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -667,6 +939,10 @@
     </tr>
     <tr id="MAT_INPUT" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">MAT_INPUT</span><br><small>Read a matrix from the keyboard</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -677,6 +953,10 @@
     </tr>
     <tr id="MAT_INPUT_COUNT" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">MAT_INPUT_COUNT</span><br><small>Number of values read by a matrix input</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -687,6 +967,10 @@
     </tr>
     <tr id="MAT_INVERSE" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_INVERSE</span><br><small>Inverse of a matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -697,6 +981,10 @@
     </tr>
     <tr id="MAT_MUL" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_MUL</span><br><small>Matrix multiplication</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -707,6 +995,10 @@
     </tr>
     <tr id="MAT_ONES" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_ONES</span><br><small>Matrix of ones</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -717,6 +1009,10 @@
     </tr>
     <tr id="MAT_PRINT" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_PRINT</span><br><small>Print a matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -727,6 +1023,10 @@
     </tr>
     <tr id="MAT_READ" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_READ</span><br><small>Read a matrix from the data list</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -737,6 +1037,10 @@
     </tr>
     <tr id="MAT_SCALAR" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_SCALAR</span><br><small>Multiply a matrix by a number</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -747,6 +1051,10 @@
     </tr>
     <tr id="MAT_SUB" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_SUB</span><br><small>Matrix subtraction</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -757,6 +1065,10 @@
     </tr>
     <tr id="MAT_TRANSPOSE" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_TRANSPOSE</span><br><small>Transpose of a matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -767,6 +1079,10 @@
     </tr>
     <tr id="MAT_ZERO" class="action-row" data-dialects=" 200003 200004 200005 ">
       <th><span class="action-code">MAT_ZERO</span><br><small>Zero matrix</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -777,9 +1093,13 @@
     </tr>
   </tbody>
   <tbody data-group="MEMORY">
-    <tr class="group"><th colspan="8">Memory and machine code</th></tr>
-    <tr id="MEM_CALL" class="action-row" data-dialects=" 1 ">
+    <tr class="group"><th colspan="12">Memory and machine code</th></tr>
+    <tr id="MEM_CALL" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">MEM_CALL</span><br><small>Call a machine code routine</small></th>
+      <td data-dialect="300001"><a href="entries/CALL-300017.html">CALL</a></td>
+      <td data-dialect="300002"><a href="entries/CALL-300017.html">CALL</a></td>
+      <td data-dialect="300003"><a href="entries/CALL-300017.html">CALL</a></td>
+      <td data-dialect="300004"><a href="entries/CALL-300017.html">CALL</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -788,8 +1108,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/USR-30.html">USR</a></td>
     </tr>
-    <tr id="MEM_PEEK" class="action-row" data-dialects=" 1 ">
+    <tr id="MEM_PEEK" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">MEM_PEEK</span><br><small>Read a byte from memory</small></th>
+      <td data-dialect="300001"><a href="entries/INP-300026.html">INP</a></td>
+      <td data-dialect="300002"><a href="entries/PEEK-300061.html">PEEK</a></td>
+      <td data-dialect="300003"><a href="entries/PEEK-300061.html">PEEK</a></td>
+      <td data-dialect="300004"><a href="entries/PEEK-300061.html">PEEK</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -798,8 +1122,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/PEEK-26.html">PEEK</a></td>
     </tr>
-    <tr id="MEM_POKE" class="action-row" data-dialects=" 1 ">
+    <tr id="MEM_POKE" class="action-row" data-dialects=" 1 300001 300002 300003 300004 ">
       <th><span class="action-code">MEM_POKE</span><br><small>Write a byte to memory</small></th>
+      <td data-dialect="300001"><a href="entries/OUT-300016.html">OUT</a></td>
+      <td data-dialect="300002"><a href="entries/POKE-300063.html">POKE</a></td>
+      <td data-dialect="300003"><a href="entries/POKE-300063.html">POKE</a></td>
+      <td data-dialect="300004"><a href="entries/POKE-300063.html">POKE</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -808,21 +1136,85 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/POKE-20.html">POKE</a></td>
     </tr>
+    <tr id="MEM_SET_HIMEM" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">MEM_SET_HIMEM</span><br><small>Set the high memory limit</small></th>
+      <td data-dialect="300001"><a href="entries/HIMEM-300007.html">HIMEM=</a></td>
+      <td data-dialect="300002"><a href="entries/HIMEM-300007.html">HIMEM=</a></td>
+      <td data-dialect="300003"><a href="entries/HIMEM-300007.html">HIMEM=</a></td>
+      <td data-dialect="300004"><a href="entries/HIMEM-300078.html">HIMEM=</a></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
+    <tr id="MEM_SET_LOMEM" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">MEM_SET_LOMEM</span><br><small>Set the low memory limit</small></th>
+      <td data-dialect="300001"><a href="entries/LOMEM-300008.html">LOMEM=</a></td>
+      <td data-dialect="300002"><a href="entries/LOMEM-300008.html">LOMEM=</a></td>
+      <td data-dialect="300003"><a href="entries/LOMEM-300008.html">LOMEM=</a></td>
+      <td data-dialect="300004"><a href="entries/LOMEM-300079.html">LOMEM=</a></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
   </tbody>
   <tbody data-group="PROGRAM">
-    <tr class="group"><th colspan="8">Program management</th></tr>
+    <tr class="group"><th colspan="12">Program management</th></tr>
+    <tr id="PROG_AUTO" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">PROG_AUTO</span><br><small>Automatic line numbering</small></th>
+      <td data-dialect="300001"><a href="entries/AUTO-300006.html">AUTO</a></td>
+      <td data-dialect="300002"><a href="entries/AUTO-300006.html">AUTO</a></td>
+      <td data-dialect="300003"><a href="entries/AUTO-300006.html">AUTO</a></td>
+      <td data-dialect="300004"><a href="entries/AUTO-300006.html">AUTO</a></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
     <tr id="PROG_BREAK" class="action-row" data-dialects=" 200001 200002 200003 200004 ">
       <th><span class="action-code">PROG_BREAK</span><br><small>Interrupt the running program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
-      <td data-dialect="200001"><a href="entries/STOP-200005.html">STOP</a></td>
-      <td data-dialect="200002"><a href="entries/STOP-200005.html">STOP</a></td>
-      <td data-dialect="200003"><a href="entries/STOP-200005.html">STOP</a></td>
-      <td data-dialect="200004"><a href="entries/STOP-200005.html">STOP</a></td>
+      <td data-dialect="200001"><a href="entries/STOP-200005.html">STOP</a> <small>typed</small></td>
+      <td data-dialect="200002"><a href="entries/STOP-200053.html">STOP</a> <small>typed</small></td>
+      <td data-dialect="200003"><a href="entries/STOP-200053.html">STOP</a> <small>typed</small></td>
+      <td data-dialect="200004"><a href="entries/STOP-200053.html">STOP</a> <small>typed</small></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
+    <tr id="PROG_DELETE" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">PROG_DELETE</span><br><small>Erase program lines</small></th>
+      <td data-dialect="300001"><a href="entries/DEL-300003.html">DEL</a></td>
+      <td data-dialect="300002"><a href="entries/DEL-300003.html">DEL</a></td>
+      <td data-dialect="300003"><a href="entries/DEL-300003.html">DEL</a></td>
+      <td data-dialect="300004"><a href="entries/DEL-300003.html">DEL</a></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
     <tr id="PROG_LENGTH" class="action-row" data-dialects=" 200003 200004 ">
       <th><span class="action-code">PROG_LENGTH</span><br><small>Size of the program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -831,8 +1223,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="PROG_LIST" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 ">
+    <tr id="PROG_LIST" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">PROG_LIST</span><br><small>List the program</small></th>
+      <td data-dialect="300001"><a href="entries/LIST-300001.html">LIST</a> <small>whole program</small><br><a href="entries/LIST-300001.html">LIST</a> <small>from line to line</small></td>
+      <td data-dialect="300002"><a href="entries/LIST-300001.html">LIST</a> <small>whole program</small><br><a href="entries/LIST-300001.html">LIST</a> <small>from line to line</small></td>
+      <td data-dialect="300003"><a href="entries/LIST-300001.html">LIST</a> <small>whole program</small><br><a href="entries/LIST-300001.html">LIST</a> <small>from line to line</small></td>
+      <td data-dialect="300004"><a href="entries/LIST-300001.html">LIST</a> <small>whole program</small><br><a href="entries/LIST-300001.html">LIST</a> <small>from line to line</small></td>
       <td data-dialect="2"><a href="entries/LIST-100002.html">LIST</a> <small>current area</small><br><a href="entries/LIST-100002.html">LIST</a> <small>all areas</small></td>
       <td data-dialect="200001"><a href="entries/LIST-200003.html">LIST</a></td>
       <td data-dialect="200002"><a href="entries/LIST-200052.html">LIST</a></td>
@@ -841,8 +1237,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/LIST-1.html">LIST</a></td>
     </tr>
-    <tr id="PROG_NEW" class="action-row" data-dialects=" 1 2 200002 200003 200004 ">
+    <tr id="PROG_NEW" class="action-row" data-dialects=" 1 2 200002 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">PROG_NEW</span><br><small>Erase the program</small></th>
+      <td data-dialect="300001"><a href="entries/SCR-300004.html">SCR</a></td>
+      <td data-dialect="300002"><a href="entries/SCR-300004.html">SCR</a></td>
+      <td data-dialect="300003"><a href="entries/SCR-300004.html">SCR</a></td>
+      <td data-dialect="300004"><a href="entries/SCR-300004.html">SCR</a></td>
       <td data-dialect="2"><a href="entries/CLEAR-100003.html">CLEAR</a> <small>current area</small> <span class="tag">partial</span><br><a href="entries/CLEAR-100003.html">CLEAR</a> <small>all areas</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002"><a href="entries/NEW-200046.html">NEW</a><br><a href="entries/SCRATCH-200048.html">SCRATCH</a> <span class="tag">partial</span></td>
@@ -851,8 +1251,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/NEW-3.html">NEW</a></td>
     </tr>
-    <tr id="PROG_REM" class="action-row" data-dialects=" 1 200001 200002 200003 200004 200005 ">
+    <tr id="PROG_REM" class="action-row" data-dialects=" 1 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">PROG_REM</span><br><small>Comment</small></th>
+      <td data-dialect="300001"><a href="entries/REM-300015.html">REM</a></td>
+      <td data-dialect="300002"><a href="entries/REM-300015.html">REM</a></td>
+      <td data-dialect="300003"><a href="entries/REM-300015.html">REM</a></td>
+      <td data-dialect="300004"><a href="entries/REM-300015.html">REM</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/REM-200019.html">REM</a></td>
       <td data-dialect="200002"><a href="entries/REM-200019.html">REM</a></td>
@@ -863,6 +1267,10 @@
     </tr>
     <tr id="PROG_RENAME" class="action-row" data-dialects=" 200002 200003 200004 ">
       <th><span class="action-code">PROG_RENAME</span><br><small>Rename the program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002"><a href="entries/RENAME-200049.html">RENAME</a></td>
@@ -871,8 +1279,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="PROG_RUN" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 ">
+    <tr id="PROG_RUN" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">PROG_RUN</span><br><small>Run the program</small></th>
+      <td data-dialect="300001"><a href="entries/RUN-300002.html">RUN</a> <small>from the first line</small><br><a href="entries/RUN-300002.html">RUN</a> <small>from a line</small></td>
+      <td data-dialect="300002"><a href="entries/RUN-300002.html">RUN</a> <small>from the first line</small><br><a href="entries/RUN-300002.html">RUN</a> <small>from a line</small></td>
+      <td data-dialect="300003"><a href="entries/RUN-300002.html">RUN</a> <small>from the first line</small><br><a href="entries/RUN-300002.html">RUN</a> <small>from a line</small></td>
+      <td data-dialect="300004"><a href="entries/RUN-300002.html">RUN</a> <small>from the first line</small><br><a href="entries/RUN-300002.html">RUN</a> <small>from a line</small></td>
       <td data-dialect="2"><a href="entries/RUN-100001.html">RUN</a></td>
       <td data-dialect="200001"><a href="entries/RUN-200002.html">RUN</a></td>
       <td data-dialect="200002"><a href="entries/RUN-200002.html">RUN</a></td>
@@ -883,9 +1295,13 @@
     </tr>
   </tbody>
   <tbody data-group="RANDOM">
-    <tr class="group"><th colspan="8">Random numbers</th></tr>
+    <tr class="group"><th colspan="12">Random numbers</th></tr>
     <tr id="RND_SEED" class="action-row" data-dialects=" 1 200004 ">
       <th><span class="action-code">RND_SEED</span><br><small>Seed the random numbers</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -894,8 +1310,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/RANDOMISE-21.html">RANDOMISE</a></td>
     </tr>
-    <tr id="RND_VALUE" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="RND_VALUE" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">RND_VALUE</span><br><small>Random number</small></th>
+      <td data-dialect="300001"><a href="entries/RND-300027.html">RND</a></td>
+      <td data-dialect="300002"><a href="entries/RND-300027.html">RND</a></td>
+      <td data-dialect="300003"><a href="entries/RND-300027.html">RND</a></td>
+      <td data-dialect="300004"><a href="entries/RND-300027.html">RND</a></td>
       <td data-dialect="2"><a href="entries/RAN-100044.html">RAN#</a> <span class="tag">partial</span></td>
       <td data-dialect="200001"><a href="entries/RND-200028.html">RND</a> <span class="tag">partial</span></td>
       <td data-dialect="200002"><a href="entries/RND-200028.html">RND</a> <span class="tag">partial</span></td>
@@ -906,9 +1326,13 @@
     </tr>
   </tbody>
   <tbody data-group="SCREEN">
-    <tr class="group"><th colspan="8">Screen</th></tr>
+    <tr class="group"><th colspan="12">Screen</th></tr>
     <tr id="SCREEN_CLS" class="action-row" data-dialects=" 1 ">
       <th><span class="action-code">SCREEN_CLS</span><br><small>Clear the screen</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -919,9 +1343,13 @@
     </tr>
   </tbody>
   <tbody data-group="SESSION">
-    <tr class="group"><th colspan="8">Session</th></tr>
+    <tr class="group"><th colspan="12">Session</th></tr>
     <tr id="SESSION_END" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">SESSION_END</span><br><small>End a session</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -932,6 +1360,10 @@
     </tr>
     <tr id="SESSION_START" class="action-row" data-dialects=" 200001 200002 200003 200004 ">
       <th><span class="action-code">SESSION_START</span><br><small>Start a session</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/HELLO-200001.html">HELLO</a></td>
       <td data-dialect="200002"><a href="entries/HELLO-200001.html">HELLO</a></td>
@@ -942,6 +1374,10 @@
     </tr>
     <tr id="SYSTEM_SELECT" class="action-row" data-dialects=" 200003 200004 ">
       <th><span class="action-code">SYSTEM_SELECT</span><br><small>Choose the language system</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -952,9 +1388,27 @@
     </tr>
   </tbody>
   <tbody data-group="STRING">
-    <tr class="group"><th colspan="8">Strings</th></tr>
+    <tr class="group"><th colspan="12">Strings</th></tr>
+    <tr id="STR_ASSIGN_FROM" class="action-row" data-dialects=" 300001 300002 300003 300004 ">
+      <th><span class="action-code">STR_ASSIGN_FROM</span><br><small>Replace a string from a position</small></th>
+      <td data-dialect="300001"><a href="entries/LET-300009.html">LET</a> <small>from a position of a string</small></td>
+      <td data-dialect="300002"><a href="entries/LET-300009.html">LET</a> <small>from a position of a string</small></td>
+      <td data-dialect="300003"><a href="entries/LET-300009.html">LET</a> <small>from a position of a string</small></td>
+      <td data-dialect="300004"><a href="entries/LET-300009.html">LET</a> <small>from a position of a string</small></td>
+      <td data-dialect="2" class="empty"></td>
+      <td data-dialect="200001" class="empty"></td>
+      <td data-dialect="200002" class="empty"></td>
+      <td data-dialect="200003" class="empty"></td>
+      <td data-dialect="200004" class="empty"></td>
+      <td data-dialect="200005" class="empty"></td>
+      <td data-dialect="1" class="empty"></td>
+    </tr>
     <tr id="STR_CHR" class="action-row" data-dialects=" 1 ">
       <th><span class="action-code">STR_CHR</span><br><small>Character from its code</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -965,6 +1419,10 @@
     </tr>
     <tr id="STR_CODE" class="action-row" data-dialects=" 1 ">
       <th><span class="action-code">STR_CODE</span><br><small>Code of a character</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -973,8 +1431,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/CODE-25.html">CODE</a></td>
     </tr>
-    <tr id="STR_CONCAT" class="action-row" data-dialects=" 2 ">
+    <tr id="STR_CONCAT" class="action-row" data-dialects=" 2 300001 300002 300003 300004 ">
       <th><span class="action-code">STR_CONCAT</span><br><small>Join two strings</small></th>
+      <td data-dialect="300001"><a class="tag mark" href="dialects/APPLE1_BASIC_C.html#procedures" title="Procedure: Join two strings (Apple-1)">P</a></td>
+      <td data-dialect="300002"><a class="tag mark" href="dialects/APPLE1_BASIC_D.html#procedures" title="Procedure: Join two strings (Apple-1)">P</a></td>
+      <td data-dialect="300003"><a class="tag mark" href="dialects/APPLE1_BASIC_HUSTON.html#procedures" title="Procedure: Join two strings (Apple-1)">P</a></td>
+      <td data-dialect="300004"><a class="tag mark" href="dialects/APPLE1_BASIC_NELSON.html#procedures" title="Procedure: Join two strings (Apple-1)">P</a></td>
       <td data-dialect="2"><a href="entries/plus-100050.html">+</a> <small>joining</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -985,6 +1447,10 @@
     </tr>
     <tr id="STR_FROM_CODES" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">STR_FROM_CODES</span><br><small>String built from character codes</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -995,6 +1461,10 @@
     </tr>
     <tr id="STR_FROM_NUM" class="action-row" data-dialects=" 1 ">
       <th><span class="action-code">STR_FROM_NUM</span><br><small>Number converted to a string</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1003,8 +1473,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/STRS-28.html">STR$</a></td>
     </tr>
-    <tr id="STR_LEN" class="action-row" data-dialects=" 2 ">
+    <tr id="STR_LEN" class="action-row" data-dialects=" 2 300001 300002 300003 300004 ">
       <th><span class="action-code">STR_LEN</span><br><small>Length of a string</small></th>
+      <td data-dialect="300001"><a href="entries/LEN-300028.html">LEN</a></td>
+      <td data-dialect="300002"><a href="entries/LEN-300028.html">LEN</a></td>
+      <td data-dialect="300003"><a href="entries/LEN-300028.html">LEN</a></td>
+      <td data-dialect="300004"><a href="entries/LEN-300028.html">LEN</a></td>
       <td data-dialect="2"><a href="entries/LEN-100026.html">LEN</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1013,8 +1487,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="STR_SUBSTRING" class="action-row" data-dialects=" 1 2 ">
+    <tr id="STR_SUBSTRING" class="action-row" data-dialects=" 1 2 300001 300002 300003 300004 ">
       <th><span class="action-code">STR_SUBSTRING</span><br><small>Part of a string</small></th>
+      <td data-dialect="300001"><a href="entries/Substring-300046.html">Substring</a> <small>from a position</small><br><a href="entries/Substring-300046.html">Substring</a> <small>between two positions</small></td>
+      <td data-dialect="300002"><a href="entries/Substring-300046.html">Substring</a> <small>from a position</small><br><a href="entries/Substring-300046.html">Substring</a> <small>between two positions</small></td>
+      <td data-dialect="300003"><a href="entries/Substring-300046.html">Substring</a> <small>from a position</small><br><a href="entries/Substring-300046.html">Substring</a> <small>between two positions</small></td>
+      <td data-dialect="300004"><a href="entries/Substring-300046.html">Substring</a> <small>from a position</small><br><a href="entries/Substring-300046.html">Substring</a> <small>between two positions</small></td>
       <td data-dialect="2"><a href="entries/MID-100027.html">MID</a> <span class="tag">partial</span></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1025,6 +1503,10 @@
     </tr>
     <tr id="STR_TO_CODES" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">STR_TO_CODES</span><br><small>String converted to character codes</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1035,6 +1517,10 @@
     </tr>
     <tr id="STR_TO_NUM" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">STR_TO_NUM</span><br><small>String converted to a number</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/VAL-100028.html">VAL</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1045,9 +1531,13 @@
     </tr>
   </tbody>
   <tbody data-group="TAPE">
-    <tr class="group"><th colspan="8">Tape and disk</th></tr>
+    <tr class="group"><th colspan="12">Tape and disk</th></tr>
     <tr id="DISK_DELETE" class="action-row" data-dialects=" 200002 200003 200004 ">
       <th><span class="action-code">DISK_DELETE</span><br><small>Delete a saved program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002"><a href="entries/UNSAVE-200051.html">UNSAVE</a></td>
@@ -1058,6 +1548,10 @@
     </tr>
     <tr id="DISK_DIRECTORY" class="action-row" data-dialects=" 200002 200003 200004 ">
       <th><span class="action-code">DISK_DIRECTORY</span><br><small>Show the disk contents</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002"><a href="entries/CATALOG-200050.html">CATALOG</a></td>
@@ -1066,8 +1560,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="TAPE_LOAD" class="action-row" data-dialects=" 1 2 200002 200003 200004 ">
+    <tr id="TAPE_LOAD" class="action-row" data-dialects=" 1 2 200002 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">TAPE_LOAD</span><br><small>Load the program</small></th>
+      <td data-dialect="300001"><a class="tag mark" href="dialects/APPLE1_BASIC_C.html#procedures" title="Procedure: Load a BASIC program from tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Read a range from tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300002"><a class="tag mark" href="dialects/APPLE1_BASIC_D.html#procedures" title="Procedure: Load a BASIC program from tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Read a range from tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300003"><a class="tag mark" href="dialects/APPLE1_BASIC_HUSTON.html#procedures" title="Procedure: Load a BASIC program from tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Read a range from tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300004"><a class="tag mark" href="dialects/APPLE1_BASIC_NELSON.html#procedures" title="Procedure: Load a BASIC program from tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Read a range from tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
       <td data-dialect="2"><a href="entries/LOAD-100006.html">LOAD</a> <small>current area</small><br><a href="entries/LOAD-100006.html">LOAD</a> <small>all areas</small></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002"><a href="entries/OLD-200047.html">OLD</a></td>
@@ -1078,6 +1576,10 @@
     </tr>
     <tr id="TAPE_LOAD_DATA" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">TAPE_LOAD_DATA</span><br><small>Load variables</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/GET-100023.html">GET</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1086,8 +1588,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="TAPE_SAVE" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 ">
+    <tr id="TAPE_SAVE" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 300001 300002 300003 300004 ">
       <th><span class="action-code">TAPE_SAVE</span><br><small>Save the program</small></th>
+      <td data-dialect="300001"><a class="tag mark" href="dialects/APPLE1_BASIC_C.html#procedures" title="Procedure: Save a BASIC program on tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Write a range to tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300002"><a class="tag mark" href="dialects/APPLE1_BASIC_D.html#procedures" title="Procedure: Save a BASIC program on tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Write a range to tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300003"><a class="tag mark" href="dialects/APPLE1_BASIC_HUSTON.html#procedures" title="Procedure: Save a BASIC program on tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Write a range to tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
+      <td data-dialect="300004"><a class="tag mark" href="dialects/APPLE1_BASIC_NELSON.html#procedures" title="Procedure: Save a BASIC program on tape (Apple-1)">P</a><a class="tag mark" href="machines/APPLE1.html#firmware" title="Firmware command: Write a range to tape (Cassette interface (ACI) firmware, Apple-1) - partial">F~</a></td>
       <td data-dialect="2"><a href="entries/SAVE-100005.html">SAVE</a> <small>current area</small> <span class="tag">partial</span><br><a href="entries/SAVE-100005.html">SAVE</a> <small>all areas</small></td>
       <td data-dialect="200001"><a href="entries/SAVE-200004.html">SAVE</a></td>
       <td data-dialect="200002"><a href="entries/SAVE-200004.html">SAVE</a></td>
@@ -1098,6 +1604,10 @@
     </tr>
     <tr id="TAPE_SAVE_DATA" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">TAPE_SAVE_DATA</span><br><small>Save variables</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/PUT-100022.html">PUT</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1108,6 +1618,10 @@
     </tr>
     <tr id="TAPE_VERIFY" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">TAPE_VERIFY</span><br><small>Verify a recording</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/VER-100007.html">VER</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1118,9 +1632,13 @@
     </tr>
   </tbody>
   <tbody data-group="FUNCTIONS">
-    <tr class="group"><th colspan="8">User functions</th></tr>
+    <tr class="group"><th colspan="12">User functions</th></tr>
     <tr id="FN_CALL" class="action-row" data-dialects=" 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">FN_CALL</span><br><small>Call a user function</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/FN-200030.html">FN</a></td>
       <td data-dialect="200002"><a href="entries/FN-200030.html">FN</a></td>
@@ -1131,6 +1649,10 @@
     </tr>
     <tr id="FN_DEFINE" class="action-row" data-dialects=" 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">FN_DEFINE</span><br><small>Define a function</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/DEF-200013.html">DEF</a></td>
       <td data-dialect="200002"><a href="entries/DEF-200013.html">DEF</a></td>
@@ -1141,6 +1663,10 @@
     </tr>
     <tr id="FN_END" class="action-row" data-dialects=" 200004 ">
       <th><span class="action-code">FN_END</span><br><small>End of a multi-line function</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1151,9 +1677,13 @@
     </tr>
   </tbody>
   <tbody data-group="VARIABLES">
-    <tr class="group"><th colspan="8">Variables and arrays</th></tr>
+    <tr class="group"><th colspan="12">Variables and arrays</th></tr>
     <tr id="DATA_DEFINE" class="action-row" data-dialects=" 200001 200002 200003 200004 ">
       <th><span class="action-code">DATA_DEFINE</span><br><small>Data list in the program</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/DATA-200015.html">DATA</a></td>
       <td data-dialect="200002"><a href="entries/DATA-200045.html">DATA</a></td>
@@ -1164,6 +1694,10 @@
     </tr>
     <tr id="DATA_READ" class="action-row" data-dialects=" 200001 200002 200003 200004 200005 ">
       <th><span class="action-code">DATA_READ</span><br><small>Read values from the data list</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/READ-200014.html">READ</a></td>
       <td data-dialect="200002"><a href="entries/READ-200014.html">READ</a></td>
@@ -1174,6 +1708,10 @@
     </tr>
     <tr id="DATA_RESTORE" class="action-row" data-dialects=" 200003 200004 ">
       <th><span class="action-code">DATA_RESTORE</span><br><small>Restart the data list</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1182,8 +1720,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1" class="empty"></td>
     </tr>
-    <tr id="VAR_CLEAR" class="action-row" data-dialects=" 1 2 ">
+    <tr id="VAR_CLEAR" class="action-row" data-dialects=" 1 2 300001 300002 300003 300004 ">
       <th><span class="action-code">VAR_CLEAR</span><br><small>Clear all variables</small></th>
+      <td data-dialect="300001"><a href="entries/CLR-300005.html">CLR</a></td>
+      <td data-dialect="300002"><a href="entries/CLR-300005.html">CLR</a></td>
+      <td data-dialect="300003"><a href="entries/CLR-300005.html">CLR</a></td>
+      <td data-dialect="300004"><a href="entries/CLR-300005.html">CLR</a></td>
       <td data-dialect="2"><a href="entries/VAC-100019.html">VAC</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1192,8 +1734,12 @@
       <td data-dialect="200005" class="empty"></td>
       <td data-dialect="1"><a href="entries/CLEAR-18.html">CLEAR</a></td>
     </tr>
-    <tr id="VAR_DIM" class="action-row" data-dialects=" 1 200001 200002 200003 200004 200005 ">
+    <tr id="VAR_DIM" class="action-row" data-dialects=" 1 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">VAR_DIM</span><br><small>Declare an array</small></th>
+      <td data-dialect="300001"><a href="entries/DIM-300014.html">DIM</a></td>
+      <td data-dialect="300002"><a href="entries/DIM-300014.html">DIM</a></td>
+      <td data-dialect="300003"><a href="entries/DIM-300014.html">DIM</a></td>
+      <td data-dialect="300004"><a href="entries/DIM-300014.html">DIM</a></td>
       <td data-dialect="2" class="empty"></td>
       <td data-dialect="200001"><a href="entries/DIM-200018.html">DIM</a> <span class="tag">partial</span></td>
       <td data-dialect="200002"><a href="entries/DIM-200018.html">DIM</a> <span class="tag">partial</span></td>
@@ -1202,8 +1748,12 @@
       <td data-dialect="200005"><a href="entries/DIM-200018.html">DIM</a> <span class="tag">partial</span></td>
       <td data-dialect="1"><a href="entries/DIM-17.html">DIM</a> <span class="tag">partial</span></td>
     </tr>
-    <tr id="VAR_LET" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 ">
+    <tr id="VAR_LET" class="action-row" data-dialects=" 1 2 200001 200002 200003 200004 200005 300001 300002 300003 300004 ">
       <th><span class="action-code">VAR_LET</span><br><small>Assignment</small></th>
+      <td data-dialect="300001"><a href="entries/LET-300009.html">LET</a> <small>numeric</small><br><a href="entries/LET-300009.html">LET</a> <small>string</small></td>
+      <td data-dialect="300002"><a href="entries/LET-300009.html">LET</a> <small>numeric</small><br><a href="entries/LET-300009.html">LET</a> <small>string</small></td>
+      <td data-dialect="300003"><a href="entries/LET-300009.html">LET</a> <small>numeric</small><br><a href="entries/LET-300009.html">LET</a> <small>string</small></td>
+      <td data-dialect="300004"><a href="entries/LET-300009.html">LET</a> <small>numeric</small><br><a href="entries/LET-300009.html">LET</a> <small>string</small></td>
       <td data-dialect="2"><a href="entries/eq-100008.html">=</a></td>
       <td data-dialect="200001"><a href="entries/LET-200006.html">LET</a></td>
       <td data-dialect="200002"><a href="entries/LET-200006.html">LET</a></td>
@@ -1214,6 +1764,10 @@
     </tr>
     <tr id="VAR_RESERVE" class="action-row" data-dialects=" 2 ">
       <th><span class="action-code">VAR_RESERVE</span><br><small>Reserve memory for variables</small></th>
+      <td data-dialect="300001" class="empty"></td>
+      <td data-dialect="300002" class="empty"></td>
+      <td data-dialect="300003" class="empty"></td>
+      <td data-dialect="300004" class="empty"></td>
       <td data-dialect="2"><a href="entries/DEFM-100004.html">DEFM</a></td>
       <td data-dialect="200001" class="empty"></td>
       <td data-dialect="200002" class="empty"></td>
@@ -1225,11 +1779,11 @@
   </tbody>
 </table>
 </div>
-<p class="note">A hatched cell means the dialect has no equivalent. Actions that no dialect implements are not shown.</p>
+<p class="note">A hatched cell means the dialect has no equivalent. <span class="tag mark">P</span> a procedure does it, <span class="tag mark">F</span> a firmware command does it (hover for the name; <span class="tag mark">~</span> partial). Actions that no dialect implements are not shown.</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="static/search_index.js?v=1795390139"></script>
-<script src="static/search.js?v=1795390139"></script>
-<script src="static/actions.js?v=1795390139"></script>
+<script src="static/search_index.js?v=1795889278"></script>
+<script src="static/search.js?v=1795889278"></script>
+<script src="static/actions.js?v=1795889278"></script>
 </body>
 </html>

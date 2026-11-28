@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIST · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 16 / 57</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300079.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">LIST</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Displays the program lines from val1 to val2, one line if val2 is omitted, the whole program if both are.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Whole program</h2>
+  <pre class="syntax"><span class="kw">LIST</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>LIST val1, val2</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/LIST-100002.html">LIST</a> <small>(Current area)</small></div><div class="eq-item"><a href="../entries/LIST-100002.html">LIST</a> <small>(All areas)</small> <small>— All areas, and the variables too</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200003.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/LIST-1.html">LIST</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+<section class="form">
+  <h2>From line to line</h2>
+  <pre class="syntax"><span class="kw">LIST</span> <span class="par">val1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">val2</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>LIST val1, val2</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">val1</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>number (line number or value)</td>
+      <td></td>
+      <td>A line number.</td>
+    </tr>
+    <tr>
+      <td><code class="par">val2</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>number (line number or value)</td>
+      <td></td>
+      <td>A line number.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/LIST-100002.html">LIST</a> <small>(Current area)</small></div><div class="eq-item"><a href="../entries/LIST-100002.html">LIST</a> <small>(All areas)</small> <small>— All areas, and the variables too</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200003.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/LIST-200052.html">LIST</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/LIST-1.html">LIST</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#program">Program in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#program">Program in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">Program in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#program">Program in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action PROG_LIST</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>Typed in a program line: direct mode only (INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>Typed in a program line: direct mode only (INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>Typed in a program line: direct mode only (INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>Typed in a program line: direct mode only (INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/LIST-300002.html">LIST</a></td>
+      <td class="tokens"><code>$04</code> <small>with line numbers</small><br><code>$06</code> <small>no argument</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/comma-300003.html">,</a></td>
+      <td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small><br><code>$6D</code> <small>in VLIN</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>A range <span class="tag warning">to verify</span></h3>  <pre>LIST 10,50</pre>
+<figcaption>Lists the lines 10 to 50.
+</figcaption></figure>
+
+
+<h2>Related entries</h2>
+<ul><li>See also: <a href="../entries/DEL-300003.html">DEL</a></li></ul>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 16 / 57</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300008.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/LET-300009.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 16 / 55</a>
+<a class="next" rel="next" href="../entries/LOMEM-300079.html" title="Next entry (→)"><span>LOMEM=</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

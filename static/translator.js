@@ -40,6 +40,51 @@
     return p;
   }
 
+  // a procedure (P) or a firmware command (F) that carries out the action
+  function mark(ev) {
+    var m = {INFERRED: ["evm-inferred", "I", "Inferred: neither stated by a source nor tested"],
+             MANUAL: ["evm-manual", "M", "Stated by a source, not tested"],
+             TESTED: ["evm-tested", "\u2713", "Tested on the machine or an emulator"]}[ev];
+    if (!m) return null;
+    var s = el("span", "evm " + m[0], m[1]); s.title = m[2];
+    return s;
+  }
+  function coverBox(y) {
+    var r = el("div", "equivalent");
+    var t = el("p");
+    t.appendChild(el("span", "tag mark", y.k));
+    t.lastChild.title = y.k === "P" ? "Procedure" : "Firmware command";
+    t.appendChild(document.createTextNode(" "));
+    if (y.u) { var a = el("a", null, y.n); a.href = root + y.u; t.appendChild(a); } else t.appendChild(document.createTextNode(y.n));
+    if (y.k === "F") {
+      t.appendChild(document.createTextNode(" "));
+      t.appendChild(el("code", null, y.syn));
+      t.appendChild(el("small", null, " " + y.fw + (y.m ? ", " + y.m : "")));
+      var ev = mark(y.ev); if (ev) t.appendChild(ev);
+    } else if (y.m) {
+      t.appendChild(el("small", null, " (" + y.m + ")"));
+    }
+    if (y.k === "P" && !y.v) { var w = el("span", "tag warning", "to verify"); w.title = "Not yet verified"; t.appendChild(w); }
+    if (y.c === "PARTIAL") t.appendChild(el("span", "tag", "partial"));
+    if (y.x) t.appendChild(el("small", null, " \u2014 " + y.x));
+    r.appendChild(t);
+    if (y.st && y.st.length) {
+      var ol = el("ol", "steps");
+      y.st.forEach(function (s) {
+        var li = el("li");
+        if (s[0] === "TEXT") li.textContent = s[1]; else li.appendChild(el("code", null, s[1]));
+        if (s[0] === "KEYS") li.appendChild(el("small", null, " keys"));
+        if (s[0] === "FIRMWARE") li.appendChild(el("small", null, " monitor"));
+        if (s[2]) li.appendChild(el("small", null, " \u2192 " + s[2]));
+        ol.appendChild(li);
+      });
+      r.appendChild(ol);
+    } else if (y.desc) {
+      r.appendChild(el("span", "proc-desc", y.desc));
+    }
+    return r;
+  }
+
   D.dialects.forEach(function (d) { option(selFrom, d.id, d.n); option(selTo, d.id, d.n); });
 
   function fillEntries(choice) {
@@ -84,9 +129,11 @@
           var eb = D.forms[y[0]].e;
           return D.ed[eb].indexOf(to) >= 0;
         });
-        if (!found.length) {
+        var others = ((D.cover || {})[x[0]] || []).filter(function (y) { return y.d === to; });
+        if (!found.length && !others.length) {
           box.appendChild(el("p", "uncovered", "No equivalent in " + dialect[to].n + "."));
         }
+        others.forEach(function (y) { box.appendChild(coverBox(y)); });
         found.forEach(function (y) {
           var fb = D.forms[y[0]];
           var r = el("div", "equivalent");

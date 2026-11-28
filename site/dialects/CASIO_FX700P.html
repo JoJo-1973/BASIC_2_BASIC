@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -30,17 +30,30 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>58</small></a>
-<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#program" data-panel>Program in memory</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>837</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#program" data-panel>Program in memory</a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>889</small></a>
 </nav>
+
+<section class="lineage-block">
+<h2 id="lineage">Ancestors and descendants</h2>
+<p>In the genealogy: <a href="../lineage/family-15.html#n-CASIO-FX-700P-PB-100-BASIC">Casio FX-700P / PB-100 BASIC</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span>
+  <small>· <a href="../lineage/family-15.html">Casio</a> · 1981–1982</small></p>
+<div class="lineage-cols">
+  <div><h3>Ancestors <small>0</small></h3>
+<p class="note">None recorded.</p></div>
+  <div><h3>Descendants <small>0</small></h3>
+<p class="note">None recorded.</p></div>
+</div>
+<p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
+
+</section>
 
 <h2 id="entries">Entries <small>57</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (16)</option>
-<option value="COMMAND">Direct commands (7)</option>
+<option value="STATEMENT">Statements (23)</option>
 <option value="FUNCTION">Functions (22)</option>
 <option value="OPERATOR">Operators (12)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -59,6 +72,16 @@
     <td class="name"><a href="../entries/eq-100008.html">=</a>
 </td>
     <td>Assignment: gives a variable the value of an expression.</td>
+  </tr>
+  <tr data-text="CLEAR Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9." data-entry="100003">
+    <td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.</td>
+  </tr>
+  <tr data-text="DEFM Turns program steps into memories (variables), or shows how many memories there are." data-entry="100004">
+    <td class="name"><a href="../entries/DEFM-100004.html">DEFM</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Turns program steps into memories (variables), or shows how many memories there are.</td>
   </tr>
   <tr data-text="END Ends the program; it cannot be continued with EXE." data-entry="100018">
     <td class="name"><a href="../entries/END-100018.html">END</a>
@@ -95,6 +118,16 @@
 </td>
     <td>Stops the program and reads values from the keyboard.</td>
   </tr>
+  <tr data-text="LIST Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories." data-entry="100002">
+    <td class="name"><a href="../entries/LIST-100002.html">LIST</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories.</td>
+  </tr>
+  <tr data-text="LOAD Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A." data-entry="100006">
+    <td class="name"><a href="../entries/LOAD-100006.html">LOAD</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A.</td>
+  </tr>
   <tr data-text="MODE Chooses the angle unit, or switches the printer on and off." data-entry="100020">
     <td class="name"><a href="../entries/MODE-100020.html">MODE</a>
 </td>
@@ -120,6 +153,16 @@
 </td>
     <td>Ends a subroutine and goes back to the statement after the GOSUB.</td>
   </tr>
+  <tr data-text="RUN Runs the program of the current area." data-entry="100001">
+    <td class="name"><a href="../entries/RUN-100001.html">RUN</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Runs the program of the current area.</td>
+  </tr>
+  <tr data-text="SAVE Records on tape the program of the current area, or (SAVE A) the programs of all areas." data-entry="100005">
+    <td class="name"><a href="../entries/SAVE-100005.html">SAVE</a>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
+    <td>Records on tape the program of the current area, or (SAVE A) the programs of all areas.</td>
+  </tr>
   <tr data-text="SET Chooses how many significant digits or decimal places the numbers are shown with." data-entry="100021">
     <td class="name"><a href="../entries/SET-100021.html">SET</a>
 </td>
@@ -135,47 +178,9 @@
 </td>
     <td>Clears all variables (sets them to 0).</td>
   </tr>
-  </tbody>
-</table>
-
-</section>
-<section class="category-entries" data-category="COMMAND">
-<h3>Direct commands</h3>
-  <table class="entries">
-  <tbody>
-  <tr data-text="CLEAR Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9." data-entry="100003">
-    <td class="name"><a href="../entries/CLEAR-100003.html">CLEAR</a>
-</td>
-    <td>Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.</td>
-  </tr>
-  <tr data-text="DEFM Turns program steps into memories (variables), or shows how many memories there are." data-entry="100004">
-    <td class="name"><a href="../entries/DEFM-100004.html">DEFM</a>
-</td>
-    <td>Turns program steps into memories (variables), or shows how many memories there are.</td>
-  </tr>
-  <tr data-text="LIST Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories." data-entry="100002">
-    <td class="name"><a href="../entries/LIST-100002.html">LIST</a>
-</td>
-    <td>Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories.</td>
-  </tr>
-  <tr data-text="LOAD Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A." data-entry="100006">
-    <td class="name"><a href="../entries/LOAD-100006.html">LOAD</a>
-</td>
-    <td>Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A.</td>
-  </tr>
-  <tr data-text="RUN Runs the program of the current area." data-entry="100001">
-    <td class="name"><a href="../entries/RUN-100001.html">RUN</a>
-</td>
-    <td>Runs the program of the current area.</td>
-  </tr>
-  <tr data-text="SAVE Records on tape the program of the current area, or (SAVE A) the programs of all areas." data-entry="100005">
-    <td class="name"><a href="../entries/SAVE-100005.html">SAVE</a>
-</td>
-    <td>Records on tape the program of the current area, or (SAVE A) the programs of all areas.</td>
-  </tr>
   <tr data-text="VER Checks that a program or data file has been recorded correctly on tape." data-entry="100007">
     <td class="name"><a href="../entries/VER-100007.html">VER</a>
-</td>
+<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
     <td>Checks that a program or data file has been recorded correctly on tape.</td>
   </tr>
   </tbody>
@@ -420,180 +425,1262 @@
   <tbody>
   <tr><td><a class="kw" href="../keywords/star-100050.html">*</a></td>
       <td><code>*</code> <small>(Casio FX-700P)</small>, <code>*</code> <small>(Casio PB-100)</small>, <code>*</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$03</code></td><td><code>$03</code></td><td><code>$03</code></td></tr>
+<td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td></tr>
   <tr><td><a class="kw" href="../keywords/plus-100048.html">+</a></td>
       <td><code>+</code> <small>(Casio FX-700P)</small>, <code>+</code> <small>(Casio PB-100)</small>, <code>+</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$01</code></td><td><code>$01</code></td><td><code>$01</code></td></tr>
+<td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td></tr>
   <tr><td><a class="kw" href="../keywords/minus-100049.html">-</a></td>
       <td><code>-</code> <small>(Casio FX-700P)</small>, <code>-</code> <small>(Casio PB-100)</small>, <code>-</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$02</code></td><td><code>$02</code></td><td><code>$02</code></td></tr>
+<td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td></tr>
   <tr><td><a class="kw" href="../keywords/slash-100051.html">/</a></td>
       <td><code>/</code> <small>(Casio FX-700P)</small>, <code>/</code> <small>(Casio PB-100)</small>, <code>/</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$04</code></td><td><code>$04</code></td><td><code>$04</code></td></tr>
+<td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td></tr>
   <tr><td><a class="kw" href="../keywords/lt-100057.html">&lt;</a></td>
       <td><code>S + /</code> <small>(Casio FX-700P)</small>, <code>S + /</code> <small>(Casio PB-100)</small>, <code>S + /</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0E</code></td><td><code>$0E</code></td><td><code>$0E</code></td></tr>
+<td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td></tr>
   <tr><td><a class="kw" href="../keywords/eq-100053.html">=</a></td>
       <td><code>=</code> <small>(Casio FX-700P)</small>, <code>=</code> <small>(Casio PB-100)</small>, <code>=</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0C</code></td><td><code>$0C</code></td><td><code>$0C</code></td></tr>
+<td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td></tr>
   <tr><td><a class="kw" href="../keywords/gt-100055.html">&gt;</a></td>
       <td><code>S + *</code> <small>(Casio FX-700P)</small>, <code>S + *</code> <small>(Casio PB-100)</small>, <code>S + *</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0A</code></td><td><code>$0A</code></td><td><code>$0A</code></td></tr>
+<td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td></tr>
   <tr><td><a class="kw" href="../keywords/ABS-100043.html">ABS</a></td>
       <td><code>F + X</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8C</code></td><td><code>$8C</code></td><td><code>$8C</code></td></tr>
+<td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td></tr>
   <tr><td><a class="kw" href="../keywords/ACS-100035.html">ACS</a></td>
       <td><code>F + G</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$84</code></td><td><code>$84</code></td><td><code>$84</code></td></tr>
+<td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td></tr>
   <tr><td><a class="kw" href="../keywords/ASN-100034.html">ASN</a></td>
       <td><code>F + F</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$83</code></td><td><code>$83</code></td><td><code>$83</code></td></tr>
+<td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td></tr>
   <tr><td><a class="kw" href="../keywords/ATN-100036.html">ATN</a></td>
       <td><code>F + H</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$85</code></td><td><code>$85</code></td><td><code>$85</code></td></tr>
+<td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td></tr>
   <tr><td><a class="kw" href="../keywords/CLEAR-100018.html">CLEAR</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C6</code></td><td><code>$C6</code></td><td><code>$C6</code></td></tr>
+<td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td></tr>
   <tr><td><a class="kw" href="../keywords/COS-100032.html">COS</a></td>
       <td><code>F + S</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$81</code></td><td><code>$81</code></td><td><code>$81</code></td></tr>
+<td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td></tr>
   <tr><td><a class="kw" href="../keywords/CSR-100003.html">CSR</a></td>
       <td><code>F + M</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$94</code></td><td><code>$94</code></td><td><code>$94</code></td></tr>
+<td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td></tr>
   <tr><td><a class="kw" href="../keywords/DEFM-100021.html">DEFM</a></td>
       <td><code>S + V</code> <small>(Casio FX-700P)</small>, <code>S + V</code> <small>(Casio PB-100)</small>, <code>S + V</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C0</code></td><td><code>$C0</code></td><td><code>$C0</code></td></tr>
+<td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td></tr>
   <tr><td><a class="kw" href="../keywords/END-100014.html">END</a></td>
       <td><code>S + C</code> <small>(Casio FX-700P)</small>, <code>S + C</code> <small>(Casio PB-100)</small>, <code>S + C</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$AA</code></td><td><code>$AA</code></td><td><code>$AA</code></td></tr>
+<td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td></tr>
   <tr><td><a class="kw" href="../keywords/EXP-100038.html">EXP</a></td>
       <td><code>F + L</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$88</code></td><td><code>$88</code></td><td><code>$88</code></td></tr>
+<td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td></tr>
   <tr><td><a class="kw" href="../keywords/FOR-100009.html">FOR</a></td>
       <td><code>S + S</code> <small>(Casio FX-700P)</small>, <code>S + S</code> <small>(Casio PB-100)</small>, <code>S + S</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A0</code></td><td><code>$A0</code></td><td><code>$A0</code></td></tr>
+<td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td></tr>
   <tr><td><a class="kw" href="../keywords/FRAC-100042.html">FRAC</a></td>
       <td><code>F + B</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8B</code></td><td><code>$8B</code></td><td><code>$8B</code></td></tr>
+<td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td></tr>
   <tr><td><a class="kw" href="../keywords/GET-100029.html">GET</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$B3</code></td><td><code>$B3</code></td><td><code>$B3</code></td></tr>
+<td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td></tr>
   <tr><td><a class="kw" href="../keywords/GOSUB-100007.html">GOSUB</a></td>
       <td><code>S + A</code> <small>(Casio FX-700P)</small>, <code>S + A</code> <small>(Casio PB-100)</small>, <code>S + A</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A3</code></td><td><code>$A3</code></td><td><code>$A3</code></td></tr>
+<td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td></tr>
   <tr><td><a class="kw" href="../keywords/GOTO-100004.html">GOTO</a></td>
       <td><code>S + H</code> <small>(Casio FX-700P)</small>, <code>S + H</code> <small>(Casio PB-100)</small>, <code>S + H</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A2</code></td><td><code>$A2</code></td><td><code>$A2</code></td></tr>
+<td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td></tr>
   <tr><td><a class="kw" href="../keywords/IF-100005.html">IF</a></td>
       <td><code>S + J</code> <small>(Casio FX-700P)</small>, <code>S + J</code> <small>(Casio PB-100)</small>, <code>S + J</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A5</code></td><td><code>$A5</code></td><td><code>$A5</code></td></tr>
+<td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td></tr>
   <tr><td><a class="kw" href="../keywords/INPUT-100001.html">INPUT</a></td>
       <td><code>S + M</code> <small>(Casio FX-700P)</small>, <code>S + M</code> <small>(Casio PB-100)</small>, <code>S + M</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A7</code></td><td><code>$A7</code></td><td><code>$A7</code></td></tr>
+<td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td></tr>
   <tr><td><a class="kw" href="../keywords/INT-100041.html">INT</a></td>
       <td><code>F + V</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8A</code></td><td><code>$8A</code></td><td><code>$8A</code></td></tr>
+<td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td></tr>
   <tr><td><a class="kw" href="../keywords/KEY-100022.html">KEY</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$93</code></td><td><code>$93</code></td><td><code>$93</code></td></tr>
+<td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LEN-100023.html">LEN(</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$90</code></td><td><code>$90</code></td><td><code>$90</code></td></tr>
+<td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LIST-100016.html">LIST</a></td>
       <td><code>S + N</code> <small>(Casio FX-700P)</small>, <code>S + N</code> <small>(Casio PB-100)</small>, <code>S + N</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C4</code></td><td><code>$C4</code></td><td><code>$C4</code></td></tr>
+<td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LN-100039.html">LN</a></td>
       <td><code>F + K</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$87</code></td><td><code>$87</code></td><td><code>$87</code></td></tr>
+<td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LOAD-100027.html">LOAD</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C2</code></td><td><code>$C2</code></td><td><code>$C2</code></td></tr>
+<td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LOG-100040.html">LOG</a></td>
       <td><code>F + J</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$86</code></td><td><code>$86</code></td><td><code>$86</code></td></tr>
+<td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td></tr>
   <tr><td><a class="kw" href="../keywords/MID-100024.html">MID(</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$92</code></td><td><code>$92</code></td><td><code>$92</code></td></tr>
+<td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td></tr>
   <tr><td><a class="kw" href="../keywords/MODE-100019.html">MODE</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A8</code></td><td><code>$A8</code></td><td><code>$A8</code></td></tr>
+<td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td></tr>
   <tr><td><a class="kw" href="../keywords/NEXT-100012.html">NEXT</a></td>
       <td><code>S + G</code> <small>(Casio FX-700P)</small>, <code>S + G</code> <small>(Casio PB-100)</small>, <code>S + G</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A1</code></td><td><code>$A1</code></td><td><code>$A1</code></td></tr>
+<td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td></tr>
   <tr><td><a class="kw" href="../keywords/PRINT-100002.html">PRINT</a></td>
       <td><code>S + L</code> <small>(Casio FX-700P)</small>, <code>S + L</code> <small>(Casio PB-100)</small>, <code>S + L</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A6</code></td><td><code>$A6</code></td><td><code>$A6</code></td></tr>
+<td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td></tr>
   <tr><td><a class="kw" href="../keywords/PUT-100028.html">PUT</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$B2</code></td><td><code>$B2</code></td><td><code>$B2</code></td></tr>
+<td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RAN-100046.html">RAN#</a></td>
       <td><code>F + N</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8F</code></td><td><code>$8F</code></td><td><code>$8F</code></td></tr>
+<td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RETURN-100008.html">RETURN</a></td>
       <td><code>S + Z</code> <small>(Casio FX-700P)</small>, <code>S + Z</code> <small>(Casio PB-100)</small>, <code>S + Z</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A4</code></td><td><code>$A4</code></td><td><code>$A4</code></td></tr>
+<td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RND-100045.html">RND(</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8E</code></td><td><code>$8E</code></td><td><code>$8E</code></td></tr>
+<td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RUN-100017.html">RUN</a></td>
       <td><code>S + B</code> <small>(Casio FX-700P)</small>, <code>S + B</code> <small>(Casio PB-100)</small>, <code>S + B</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C5</code></td><td><code>$C5</code></td><td><code>$C5</code></td></tr>
+<td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SAVE-100026.html">SAVE</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C1</code></td><td><code>$C1</code></td><td><code>$C1</code></td></tr>
+<td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SET-100020.html">SET</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$B1</code></td><td><code>$B1</code></td><td><code>$B1</code></td></tr>
+<td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SGN-100044.html">SGN</a></td>
       <td><code>F + C</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$8D</code></td><td><code>$8D</code></td><td><code>$8D</code></td></tr>
+<td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SIN-100031.html">SIN</a></td>
       <td><code>F + A</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$80</code></td><td><code>$80</code></td><td><code>$80</code></td></tr>
+<td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SQR-100037.html">SQR</a></td>
       <td><code>F + Z</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$89</code></td><td><code>$89</code></td><td><code>$89</code></td></tr>
+<td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td></tr>
   <tr><td><a class="kw" href="../keywords/STEP-100011.html">STEP</a></td>
       <td><code>S + F</code> <small>(Casio FX-700P)</small>, <code>S + F</code> <small>(Casio PB-100)</small>, <code>S + F</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$96</code></td><td><code>$96</code></td><td><code>$96</code></td></tr>
+<td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td></tr>
   <tr><td><a class="kw" href="../keywords/STOP-100013.html">STOP</a></td>
       <td><code>S + X</code> <small>(Casio FX-700P)</small>, <code>S + X</code> <small>(Casio PB-100)</small>, <code>S + X</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$A9</code></td><td><code>$A9</code></td><td><code>$A9</code></td></tr>
+<td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td></tr>
   <tr><td><a class="kw" href="../keywords/TAN-100033.html">TAN</a></td>
       <td><code>F + D</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$82</code></td><td><code>$82</code></td><td><code>$82</code></td></tr>
+<td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td></tr>
   <tr><td><a class="kw" href="../keywords/THEN-100006.html">THEN</a></td>
       <td><code>S + K</code> <small>(Casio FX-700P)</small>, <code>S + K</code> <small>(Casio PB-100)</small>, <code>S + K</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$97</code></td><td><code>$97</code></td><td><code>$97</code></td></tr>
+<td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td></tr>
   <tr><td><a class="kw" href="../keywords/TO-100010.html">TO</a></td>
       <td><code>S + D</code> <small>(Casio FX-700P)</small>, <code>S + D</code> <small>(Casio PB-100)</small>, <code>S + D</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$95</code></td><td><code>$95</code></td><td><code>$95</code></td></tr>
+<td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td></tr>
   <tr><td><a class="kw" href="../keywords/VAC-100015.html">VAC</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$B0</code></td><td><code>$B0</code></td><td><code>$B0</code></td></tr>
+<td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td></tr>
   <tr><td><a class="kw" href="../keywords/VAL-100025.html">VAL(</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$91</code></td><td><code>$91</code></td><td><code>$91</code></td></tr>
+<td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td></tr>
   <tr><td><a class="kw" href="../keywords/VER-100030.html">VER</a></td>
       <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$C3</code></td><td><code>$C3</code></td><td><code>$C3</code></td></tr>
+<td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td></tr>
   <tr><td><a class="kw" href="../keywords/x-100047.html">π</a></td>
       <td><code>S + EE</code> <small>(Casio FX-700P)</small>, <code>S + EE</code> <small>(Casio PB-100)</small>, <code>S + EE</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$1B</code></td><td><code>$1B</code></td><td><code>$1B</code></td></tr>
+<td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td></tr>
   <tr><td><a class="kw" href="../keywords/x-100052.html">↑</a></td>
       <td><code>S + .</code> <small>(Casio FX-700P)</small>, <code>S + .</code> <small>(Casio PB-100)</small>, <code>S + .</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$05</code></td><td><code>$05</code></td><td><code>$05</code></td></tr>
+<td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td></tr>
   <tr><td><a class="kw" href="../keywords/x-100054.html">≠</a></td>
       <td><code>S + =</code> <small>(Casio FX-700P)</small>, <code>S + =</code> <small>(Casio PB-100)</small>, <code>S + =</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0F</code></td><td><code>$0F</code></td><td><code>$0F</code></td></tr>
+<td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td></tr>
   <tr><td><a class="kw" href="../keywords/x-100058.html">≤</a></td>
       <td><code>S + -</code> <small>(Casio FX-700P)</small>, <code>S + -</code> <small>(Casio PB-100)</small>, <code>S + -</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0D</code></td><td><code>$0D</code></td><td><code>$0D</code></td></tr>
+<td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td></tr>
   <tr><td><a class="kw" href="../keywords/x-100056.html">≥</a></td>
       <td><code>S + +</code> <small>(Casio FX-700P)</small>, <code>S + +</code> <small>(Casio PB-100)</small>, <code>S + +</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td><code>$0B</code></td><td><code>$0B</code></td><td><code>$0B</code></td></tr>
+<td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td></tr>
   </tbody>
 </table>
+</div>
+</dialog>
+
+<dialog class="panel" id="tokens" aria-labelledby="tokens-title">
+  <header><h2 id="tokens-title">Token codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Casio FX-700P <small>58 bytes in use</small></h3>
+<div class="scroll">
+<table class="tokgrid">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="t-free" title="$00 (0) — no token">
+      <span class="code-num">$00</span>
+    </td>
+    <td class="t-used" title="$01 (1) — +">
+<a class="tk" href="../keywords/plus-100048.html">+</a>      <span class="code-num">$01</span>
+    </td>
+    <td class="t-used" title="$02 (2) — -">
+<a class="tk" href="../keywords/minus-100049.html">-</a>      <span class="code-num">$02</span>
+    </td>
+    <td class="t-used" title="$03 (3) — *">
+<a class="tk" href="../keywords/star-100050.html">*</a>      <span class="code-num">$03</span>
+    </td>
+    <td class="t-used" title="$04 (4) — /">
+<a class="tk" href="../keywords/slash-100051.html">/</a>      <span class="code-num">$04</span>
+    </td>
+    <td class="t-used" title="$05 (5) — ↑">
+<a class="tk" href="../keywords/x-100052.html">↑</a>      <span class="code-num">$05</span>
+    </td>
+    <td class="t-free" title="$06 (6) — no token">
+      <span class="code-num">$06</span>
+    </td>
+    <td class="t-free" title="$07 (7) — no token">
+      <span class="code-num">$07</span>
+    </td>
+    <td class="t-free" title="$08 (8) — no token">
+      <span class="code-num">$08</span>
+    </td>
+    <td class="t-free" title="$09 (9) — no token">
+      <span class="code-num">$09</span>
+    </td>
+    <td class="t-used" title="$0A (10) — &gt;">
+<a class="tk" href="../keywords/gt-100055.html">&gt;</a>      <span class="code-num">$0A</span>
+    </td>
+    <td class="t-used" title="$0B (11) — ≥">
+<a class="tk" href="../keywords/x-100056.html">≥</a>      <span class="code-num">$0B</span>
+    </td>
+    <td class="t-used" title="$0C (12) — =">
+<a class="tk" href="../keywords/eq-100053.html">=</a>      <span class="code-num">$0C</span>
+    </td>
+    <td class="t-used" title="$0D (13) — ≤">
+<a class="tk" href="../keywords/x-100058.html">≤</a>      <span class="code-num">$0D</span>
+    </td>
+    <td class="t-used" title="$0E (14) — &lt;">
+<a class="tk" href="../keywords/lt-100057.html">&lt;</a>      <span class="code-num">$0E</span>
+    </td>
+    <td class="t-used" title="$0F (15) — ≠">
+<a class="tk" href="../keywords/x-100054.html">≠</a>      <span class="code-num">$0F</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="t-free" title="$10 (16) — no token">
+      <span class="code-num">$10</span>
+    </td>
+    <td class="t-free" title="$11 (17) — no token">
+      <span class="code-num">$11</span>
+    </td>
+    <td class="t-free" title="$12 (18) — no token">
+      <span class="code-num">$12</span>
+    </td>
+    <td class="t-free" title="$13 (19) — no token">
+      <span class="code-num">$13</span>
+    </td>
+    <td class="t-free" title="$14 (20) — no token">
+      <span class="code-num">$14</span>
+    </td>
+    <td class="t-free" title="$15 (21) — no token">
+      <span class="code-num">$15</span>
+    </td>
+    <td class="t-free" title="$16 (22) — no token">
+      <span class="code-num">$16</span>
+    </td>
+    <td class="t-free" title="$17 (23) — no token">
+      <span class="code-num">$17</span>
+    </td>
+    <td class="t-free" title="$18 (24) — no token">
+      <span class="code-num">$18</span>
+    </td>
+    <td class="t-free" title="$19 (25) — no token">
+      <span class="code-num">$19</span>
+    </td>
+    <td class="t-free" title="$1A (26) — no token">
+      <span class="code-num">$1A</span>
+    </td>
+    <td class="t-used" title="$1B (27) — π">
+<a class="tk" href="../keywords/x-100047.html">π</a>      <span class="code-num">$1B</span>
+    </td>
+    <td class="t-free" title="$1C (28) — no token">
+      <span class="code-num">$1C</span>
+    </td>
+    <td class="t-free" title="$1D (29) — no token">
+      <span class="code-num">$1D</span>
+    </td>
+    <td class="t-free" title="$1E (30) — no token">
+      <span class="code-num">$1E</span>
+    </td>
+    <td class="t-free" title="$1F (31) — no token">
+      <span class="code-num">$1F</span>
+    </td>
+  </tr>
+  <tr><th>8_</th>
+    <td class="t-used" title="$80 (128) — SIN">
+<a class="tk" href="../keywords/SIN-100031.html">SIN</a>      <span class="code-num">$80</span>
+    </td>
+    <td class="t-used" title="$81 (129) — COS">
+<a class="tk" href="../keywords/COS-100032.html">COS</a>      <span class="code-num">$81</span>
+    </td>
+    <td class="t-used" title="$82 (130) — TAN">
+<a class="tk" href="../keywords/TAN-100033.html">TAN</a>      <span class="code-num">$82</span>
+    </td>
+    <td class="t-used" title="$83 (131) — ASN">
+<a class="tk" href="../keywords/ASN-100034.html">ASN</a>      <span class="code-num">$83</span>
+    </td>
+    <td class="t-used" title="$84 (132) — ACS">
+<a class="tk" href="../keywords/ACS-100035.html">ACS</a>      <span class="code-num">$84</span>
+    </td>
+    <td class="t-used" title="$85 (133) — ATN">
+<a class="tk" href="../keywords/ATN-100036.html">ATN</a>      <span class="code-num">$85</span>
+    </td>
+    <td class="t-used" title="$86 (134) — LOG">
+<a class="tk" href="../keywords/LOG-100040.html">LOG</a>      <span class="code-num">$86</span>
+    </td>
+    <td class="t-used" title="$87 (135) — LN">
+<a class="tk" href="../keywords/LN-100039.html">LN</a>      <span class="code-num">$87</span>
+    </td>
+    <td class="t-used" title="$88 (136) — EXP">
+<a class="tk" href="../keywords/EXP-100038.html">EXP</a>      <span class="code-num">$88</span>
+    </td>
+    <td class="t-used" title="$89 (137) — SQR">
+<a class="tk" href="../keywords/SQR-100037.html">SQR</a>      <span class="code-num">$89</span>
+    </td>
+    <td class="t-used" title="$8A (138) — INT">
+<a class="tk" href="../keywords/INT-100041.html">INT</a>      <span class="code-num">$8A</span>
+    </td>
+    <td class="t-used" title="$8B (139) — FRAC">
+<a class="tk" href="../keywords/FRAC-100042.html">FRAC</a>      <span class="code-num">$8B</span>
+    </td>
+    <td class="t-used" title="$8C (140) — ABS">
+<a class="tk" href="../keywords/ABS-100043.html">ABS</a>      <span class="code-num">$8C</span>
+    </td>
+    <td class="t-used" title="$8D (141) — SGN">
+<a class="tk" href="../keywords/SGN-100044.html">SGN</a>      <span class="code-num">$8D</span>
+    </td>
+    <td class="t-used" title="$8E (142) — RND(">
+<a class="tk" href="../keywords/RND-100045.html">RND(</a>      <span class="code-num">$8E</span>
+    </td>
+    <td class="t-used" title="$8F (143) — RAN#">
+<a class="tk" href="../keywords/RAN-100046.html">RAN#</a>      <span class="code-num">$8F</span>
+    </td>
+  </tr>
+  <tr><th>9_</th>
+    <td class="t-used" title="$90 (144) — LEN(">
+<a class="tk" href="../keywords/LEN-100023.html">LEN(</a>      <span class="code-num">$90</span>
+    </td>
+    <td class="t-used" title="$91 (145) — VAL(">
+<a class="tk" href="../keywords/VAL-100025.html">VAL(</a>      <span class="code-num">$91</span>
+    </td>
+    <td class="t-used" title="$92 (146) — MID(">
+<a class="tk" href="../keywords/MID-100024.html">MID(</a>      <span class="code-num">$92</span>
+    </td>
+    <td class="t-used" title="$93 (147) — KEY">
+<a class="tk" href="../keywords/KEY-100022.html">KEY</a>      <span class="code-num">$93</span>
+    </td>
+    <td class="t-used" title="$94 (148) — CSR">
+<a class="tk" href="../keywords/CSR-100003.html">CSR</a>      <span class="code-num">$94</span>
+    </td>
+    <td class="t-used" title="$95 (149) — TO">
+<a class="tk" href="../keywords/TO-100010.html">TO</a>      <span class="code-num">$95</span>
+    </td>
+    <td class="t-used" title="$96 (150) — STEP">
+<a class="tk" href="../keywords/STEP-100011.html">STEP</a>      <span class="code-num">$96</span>
+    </td>
+    <td class="t-used" title="$97 (151) — THEN">
+<a class="tk" href="../keywords/THEN-100006.html">THEN</a>      <span class="code-num">$97</span>
+    </td>
+    <td class="t-free" title="$98 (152) — no token">
+      <span class="code-num">$98</span>
+    </td>
+    <td class="t-free" title="$99 (153) — no token">
+      <span class="code-num">$99</span>
+    </td>
+    <td class="t-free" title="$9A (154) — no token">
+      <span class="code-num">$9A</span>
+    </td>
+    <td class="t-free" title="$9B (155) — no token">
+      <span class="code-num">$9B</span>
+    </td>
+    <td class="t-free" title="$9C (156) — no token">
+      <span class="code-num">$9C</span>
+    </td>
+    <td class="t-free" title="$9D (157) — no token">
+      <span class="code-num">$9D</span>
+    </td>
+    <td class="t-free" title="$9E (158) — no token">
+      <span class="code-num">$9E</span>
+    </td>
+    <td class="t-free" title="$9F (159) — no token">
+      <span class="code-num">$9F</span>
+    </td>
+  </tr>
+  <tr><th>A_</th>
+    <td class="t-used" title="$A0 (160) — FOR">
+<a class="tk" href="../keywords/FOR-100009.html">FOR</a>      <span class="code-num">$A0</span>
+    </td>
+    <td class="t-used" title="$A1 (161) — NEXT">
+<a class="tk" href="../keywords/NEXT-100012.html">NEXT</a>      <span class="code-num">$A1</span>
+    </td>
+    <td class="t-used" title="$A2 (162) — GOTO">
+<a class="tk" href="../keywords/GOTO-100004.html">GOTO</a>      <span class="code-num">$A2</span>
+    </td>
+    <td class="t-used" title="$A3 (163) — GOSUB">
+<a class="tk" href="../keywords/GOSUB-100007.html">GOSUB</a>      <span class="code-num">$A3</span>
+    </td>
+    <td class="t-used" title="$A4 (164) — RETURN">
+<a class="tk" href="../keywords/RETURN-100008.html">RETURN</a>      <span class="code-num">$A4</span>
+    </td>
+    <td class="t-used" title="$A5 (165) — IF">
+<a class="tk" href="../keywords/IF-100005.html">IF</a>      <span class="code-num">$A5</span>
+    </td>
+    <td class="t-used" title="$A6 (166) — PRINT">
+<a class="tk" href="../keywords/PRINT-100002.html">PRINT</a>      <span class="code-num">$A6</span>
+    </td>
+    <td class="t-used" title="$A7 (167) — INPUT">
+<a class="tk" href="../keywords/INPUT-100001.html">INPUT</a>      <span class="code-num">$A7</span>
+    </td>
+    <td class="t-used" title="$A8 (168) — MODE">
+<a class="tk" href="../keywords/MODE-100019.html">MODE</a>      <span class="code-num">$A8</span>
+    </td>
+    <td class="t-used" title="$A9 (169) — STOP">
+<a class="tk" href="../keywords/STOP-100013.html">STOP</a>      <span class="code-num">$A9</span>
+    </td>
+    <td class="t-used" title="$AA (170) — END">
+<a class="tk" href="../keywords/END-100014.html">END</a>      <span class="code-num">$AA</span>
+    </td>
+    <td class="t-free" title="$AB (171) — no token">
+      <span class="code-num">$AB</span>
+    </td>
+    <td class="t-free" title="$AC (172) — no token">
+      <span class="code-num">$AC</span>
+    </td>
+    <td class="t-free" title="$AD (173) — no token">
+      <span class="code-num">$AD</span>
+    </td>
+    <td class="t-free" title="$AE (174) — no token">
+      <span class="code-num">$AE</span>
+    </td>
+    <td class="t-free" title="$AF (175) — no token">
+      <span class="code-num">$AF</span>
+    </td>
+  </tr>
+  <tr><th>B_</th>
+    <td class="t-used" title="$B0 (176) — VAC">
+<a class="tk" href="../keywords/VAC-100015.html">VAC</a>      <span class="code-num">$B0</span>
+    </td>
+    <td class="t-used" title="$B1 (177) — SET">
+<a class="tk" href="../keywords/SET-100020.html">SET</a>      <span class="code-num">$B1</span>
+    </td>
+    <td class="t-used" title="$B2 (178) — PUT">
+<a class="tk" href="../keywords/PUT-100028.html">PUT</a>      <span class="code-num">$B2</span>
+    </td>
+    <td class="t-used" title="$B3 (179) — GET">
+<a class="tk" href="../keywords/GET-100029.html">GET</a>      <span class="code-num">$B3</span>
+    </td>
+    <td class="t-free" title="$B4 (180) — no token">
+      <span class="code-num">$B4</span>
+    </td>
+    <td class="t-free" title="$B5 (181) — no token">
+      <span class="code-num">$B5</span>
+    </td>
+    <td class="t-free" title="$B6 (182) — no token">
+      <span class="code-num">$B6</span>
+    </td>
+    <td class="t-free" title="$B7 (183) — no token">
+      <span class="code-num">$B7</span>
+    </td>
+    <td class="t-free" title="$B8 (184) — no token">
+      <span class="code-num">$B8</span>
+    </td>
+    <td class="t-free" title="$B9 (185) — no token">
+      <span class="code-num">$B9</span>
+    </td>
+    <td class="t-free" title="$BA (186) — no token">
+      <span class="code-num">$BA</span>
+    </td>
+    <td class="t-free" title="$BB (187) — no token">
+      <span class="code-num">$BB</span>
+    </td>
+    <td class="t-free" title="$BC (188) — no token">
+      <span class="code-num">$BC</span>
+    </td>
+    <td class="t-free" title="$BD (189) — no token">
+      <span class="code-num">$BD</span>
+    </td>
+    <td class="t-free" title="$BE (190) — no token">
+      <span class="code-num">$BE</span>
+    </td>
+    <td class="t-free" title="$BF (191) — no token">
+      <span class="code-num">$BF</span>
+    </td>
+  </tr>
+  <tr><th>C_</th>
+    <td class="t-used" title="$C0 (192) — DEFM">
+<a class="tk" href="../keywords/DEFM-100021.html">DEFM</a>      <span class="code-num">$C0</span>
+    </td>
+    <td class="t-used" title="$C1 (193) — SAVE">
+<a class="tk" href="../keywords/SAVE-100026.html">SAVE</a>      <span class="code-num">$C1</span>
+    </td>
+    <td class="t-used" title="$C2 (194) — LOAD">
+<a class="tk" href="../keywords/LOAD-100027.html">LOAD</a>      <span class="code-num">$C2</span>
+    </td>
+    <td class="t-used" title="$C3 (195) — VER">
+<a class="tk" href="../keywords/VER-100030.html">VER</a>      <span class="code-num">$C3</span>
+    </td>
+    <td class="t-used" title="$C4 (196) — LIST">
+<a class="tk" href="../keywords/LIST-100016.html">LIST</a>      <span class="code-num">$C4</span>
+    </td>
+    <td class="t-used" title="$C5 (197) — RUN">
+<a class="tk" href="../keywords/RUN-100017.html">RUN</a>      <span class="code-num">$C5</span>
+    </td>
+    <td class="t-used" title="$C6 (198) — CLEAR">
+<a class="tk" href="../keywords/CLEAR-100018.html">CLEAR</a>      <span class="code-num">$C6</span>
+    </td>
+    <td class="t-free" title="$C7 (199) — no token">
+      <span class="code-num">$C7</span>
+    </td>
+    <td class="t-free" title="$C8 (200) — no token">
+      <span class="code-num">$C8</span>
+    </td>
+    <td class="t-free" title="$C9 (201) — no token">
+      <span class="code-num">$C9</span>
+    </td>
+    <td class="t-free" title="$CA (202) — no token">
+      <span class="code-num">$CA</span>
+    </td>
+    <td class="t-free" title="$CB (203) — no token">
+      <span class="code-num">$CB</span>
+    </td>
+    <td class="t-free" title="$CC (204) — no token">
+      <span class="code-num">$CC</span>
+    </td>
+    <td class="t-free" title="$CD (205) — no token">
+      <span class="code-num">$CD</span>
+    </td>
+    <td class="t-free" title="$CE (206) — no token">
+      <span class="code-num">$CE</span>
+    </td>
+    <td class="t-free" title="$CF (207) — no token">
+      <span class="code-num">$CF</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Casio PB-100 <small>58 bytes in use</small></h3>
+<div class="scroll">
+<table class="tokgrid">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="t-free" title="$00 (0) — no token">
+      <span class="code-num">$00</span>
+    </td>
+    <td class="t-used" title="$01 (1) — +">
+<a class="tk" href="../keywords/plus-100048.html">+</a>      <span class="code-num">$01</span>
+    </td>
+    <td class="t-used" title="$02 (2) — -">
+<a class="tk" href="../keywords/minus-100049.html">-</a>      <span class="code-num">$02</span>
+    </td>
+    <td class="t-used" title="$03 (3) — *">
+<a class="tk" href="../keywords/star-100050.html">*</a>      <span class="code-num">$03</span>
+    </td>
+    <td class="t-used" title="$04 (4) — /">
+<a class="tk" href="../keywords/slash-100051.html">/</a>      <span class="code-num">$04</span>
+    </td>
+    <td class="t-used" title="$05 (5) — ↑">
+<a class="tk" href="../keywords/x-100052.html">↑</a>      <span class="code-num">$05</span>
+    </td>
+    <td class="t-free" title="$06 (6) — no token">
+      <span class="code-num">$06</span>
+    </td>
+    <td class="t-free" title="$07 (7) — no token">
+      <span class="code-num">$07</span>
+    </td>
+    <td class="t-free" title="$08 (8) — no token">
+      <span class="code-num">$08</span>
+    </td>
+    <td class="t-free" title="$09 (9) — no token">
+      <span class="code-num">$09</span>
+    </td>
+    <td class="t-used" title="$0A (10) — &gt;">
+<a class="tk" href="../keywords/gt-100055.html">&gt;</a>      <span class="code-num">$0A</span>
+    </td>
+    <td class="t-used" title="$0B (11) — ≥">
+<a class="tk" href="../keywords/x-100056.html">≥</a>      <span class="code-num">$0B</span>
+    </td>
+    <td class="t-used" title="$0C (12) — =">
+<a class="tk" href="../keywords/eq-100053.html">=</a>      <span class="code-num">$0C</span>
+    </td>
+    <td class="t-used" title="$0D (13) — ≤">
+<a class="tk" href="../keywords/x-100058.html">≤</a>      <span class="code-num">$0D</span>
+    </td>
+    <td class="t-used" title="$0E (14) — &lt;">
+<a class="tk" href="../keywords/lt-100057.html">&lt;</a>      <span class="code-num">$0E</span>
+    </td>
+    <td class="t-used" title="$0F (15) — ≠">
+<a class="tk" href="../keywords/x-100054.html">≠</a>      <span class="code-num">$0F</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="t-free" title="$10 (16) — no token">
+      <span class="code-num">$10</span>
+    </td>
+    <td class="t-free" title="$11 (17) — no token">
+      <span class="code-num">$11</span>
+    </td>
+    <td class="t-free" title="$12 (18) — no token">
+      <span class="code-num">$12</span>
+    </td>
+    <td class="t-free" title="$13 (19) — no token">
+      <span class="code-num">$13</span>
+    </td>
+    <td class="t-free" title="$14 (20) — no token">
+      <span class="code-num">$14</span>
+    </td>
+    <td class="t-free" title="$15 (21) — no token">
+      <span class="code-num">$15</span>
+    </td>
+    <td class="t-free" title="$16 (22) — no token">
+      <span class="code-num">$16</span>
+    </td>
+    <td class="t-free" title="$17 (23) — no token">
+      <span class="code-num">$17</span>
+    </td>
+    <td class="t-free" title="$18 (24) — no token">
+      <span class="code-num">$18</span>
+    </td>
+    <td class="t-free" title="$19 (25) — no token">
+      <span class="code-num">$19</span>
+    </td>
+    <td class="t-free" title="$1A (26) — no token">
+      <span class="code-num">$1A</span>
+    </td>
+    <td class="t-used" title="$1B (27) — π">
+<a class="tk" href="../keywords/x-100047.html">π</a>      <span class="code-num">$1B</span>
+    </td>
+    <td class="t-free" title="$1C (28) — no token">
+      <span class="code-num">$1C</span>
+    </td>
+    <td class="t-free" title="$1D (29) — no token">
+      <span class="code-num">$1D</span>
+    </td>
+    <td class="t-free" title="$1E (30) — no token">
+      <span class="code-num">$1E</span>
+    </td>
+    <td class="t-free" title="$1F (31) — no token">
+      <span class="code-num">$1F</span>
+    </td>
+  </tr>
+  <tr><th>8_</th>
+    <td class="t-used" title="$80 (128) — SIN">
+<a class="tk" href="../keywords/SIN-100031.html">SIN</a>      <span class="code-num">$80</span>
+    </td>
+    <td class="t-used" title="$81 (129) — COS">
+<a class="tk" href="../keywords/COS-100032.html">COS</a>      <span class="code-num">$81</span>
+    </td>
+    <td class="t-used" title="$82 (130) — TAN">
+<a class="tk" href="../keywords/TAN-100033.html">TAN</a>      <span class="code-num">$82</span>
+    </td>
+    <td class="t-used" title="$83 (131) — ASN">
+<a class="tk" href="../keywords/ASN-100034.html">ASN</a>      <span class="code-num">$83</span>
+    </td>
+    <td class="t-used" title="$84 (132) — ACS">
+<a class="tk" href="../keywords/ACS-100035.html">ACS</a>      <span class="code-num">$84</span>
+    </td>
+    <td class="t-used" title="$85 (133) — ATN">
+<a class="tk" href="../keywords/ATN-100036.html">ATN</a>      <span class="code-num">$85</span>
+    </td>
+    <td class="t-used" title="$86 (134) — LOG">
+<a class="tk" href="../keywords/LOG-100040.html">LOG</a>      <span class="code-num">$86</span>
+    </td>
+    <td class="t-used" title="$87 (135) — LN">
+<a class="tk" href="../keywords/LN-100039.html">LN</a>      <span class="code-num">$87</span>
+    </td>
+    <td class="t-used" title="$88 (136) — EXP">
+<a class="tk" href="../keywords/EXP-100038.html">EXP</a>      <span class="code-num">$88</span>
+    </td>
+    <td class="t-used" title="$89 (137) — SQR">
+<a class="tk" href="../keywords/SQR-100037.html">SQR</a>      <span class="code-num">$89</span>
+    </td>
+    <td class="t-used" title="$8A (138) — INT">
+<a class="tk" href="../keywords/INT-100041.html">INT</a>      <span class="code-num">$8A</span>
+    </td>
+    <td class="t-used" title="$8B (139) — FRAC">
+<a class="tk" href="../keywords/FRAC-100042.html">FRAC</a>      <span class="code-num">$8B</span>
+    </td>
+    <td class="t-used" title="$8C (140) — ABS">
+<a class="tk" href="../keywords/ABS-100043.html">ABS</a>      <span class="code-num">$8C</span>
+    </td>
+    <td class="t-used" title="$8D (141) — SGN">
+<a class="tk" href="../keywords/SGN-100044.html">SGN</a>      <span class="code-num">$8D</span>
+    </td>
+    <td class="t-used" title="$8E (142) — RND(">
+<a class="tk" href="../keywords/RND-100045.html">RND(</a>      <span class="code-num">$8E</span>
+    </td>
+    <td class="t-used" title="$8F (143) — RAN#">
+<a class="tk" href="../keywords/RAN-100046.html">RAN#</a>      <span class="code-num">$8F</span>
+    </td>
+  </tr>
+  <tr><th>9_</th>
+    <td class="t-used" title="$90 (144) — LEN(">
+<a class="tk" href="../keywords/LEN-100023.html">LEN(</a>      <span class="code-num">$90</span>
+    </td>
+    <td class="t-used" title="$91 (145) — VAL(">
+<a class="tk" href="../keywords/VAL-100025.html">VAL(</a>      <span class="code-num">$91</span>
+    </td>
+    <td class="t-used" title="$92 (146) — MID(">
+<a class="tk" href="../keywords/MID-100024.html">MID(</a>      <span class="code-num">$92</span>
+    </td>
+    <td class="t-used" title="$93 (147) — KEY">
+<a class="tk" href="../keywords/KEY-100022.html">KEY</a>      <span class="code-num">$93</span>
+    </td>
+    <td class="t-used" title="$94 (148) — CSR">
+<a class="tk" href="../keywords/CSR-100003.html">CSR</a>      <span class="code-num">$94</span>
+    </td>
+    <td class="t-used" title="$95 (149) — TO">
+<a class="tk" href="../keywords/TO-100010.html">TO</a>      <span class="code-num">$95</span>
+    </td>
+    <td class="t-used" title="$96 (150) — STEP">
+<a class="tk" href="../keywords/STEP-100011.html">STEP</a>      <span class="code-num">$96</span>
+    </td>
+    <td class="t-used" title="$97 (151) — THEN">
+<a class="tk" href="../keywords/THEN-100006.html">THEN</a>      <span class="code-num">$97</span>
+    </td>
+    <td class="t-free" title="$98 (152) — no token">
+      <span class="code-num">$98</span>
+    </td>
+    <td class="t-free" title="$99 (153) — no token">
+      <span class="code-num">$99</span>
+    </td>
+    <td class="t-free" title="$9A (154) — no token">
+      <span class="code-num">$9A</span>
+    </td>
+    <td class="t-free" title="$9B (155) — no token">
+      <span class="code-num">$9B</span>
+    </td>
+    <td class="t-free" title="$9C (156) — no token">
+      <span class="code-num">$9C</span>
+    </td>
+    <td class="t-free" title="$9D (157) — no token">
+      <span class="code-num">$9D</span>
+    </td>
+    <td class="t-free" title="$9E (158) — no token">
+      <span class="code-num">$9E</span>
+    </td>
+    <td class="t-free" title="$9F (159) — no token">
+      <span class="code-num">$9F</span>
+    </td>
+  </tr>
+  <tr><th>A_</th>
+    <td class="t-used" title="$A0 (160) — FOR">
+<a class="tk" href="../keywords/FOR-100009.html">FOR</a>      <span class="code-num">$A0</span>
+    </td>
+    <td class="t-used" title="$A1 (161) — NEXT">
+<a class="tk" href="../keywords/NEXT-100012.html">NEXT</a>      <span class="code-num">$A1</span>
+    </td>
+    <td class="t-used" title="$A2 (162) — GOTO">
+<a class="tk" href="../keywords/GOTO-100004.html">GOTO</a>      <span class="code-num">$A2</span>
+    </td>
+    <td class="t-used" title="$A3 (163) — GOSUB">
+<a class="tk" href="../keywords/GOSUB-100007.html">GOSUB</a>      <span class="code-num">$A3</span>
+    </td>
+    <td class="t-used" title="$A4 (164) — RETURN">
+<a class="tk" href="../keywords/RETURN-100008.html">RETURN</a>      <span class="code-num">$A4</span>
+    </td>
+    <td class="t-used" title="$A5 (165) — IF">
+<a class="tk" href="../keywords/IF-100005.html">IF</a>      <span class="code-num">$A5</span>
+    </td>
+    <td class="t-used" title="$A6 (166) — PRINT">
+<a class="tk" href="../keywords/PRINT-100002.html">PRINT</a>      <span class="code-num">$A6</span>
+    </td>
+    <td class="t-used" title="$A7 (167) — INPUT">
+<a class="tk" href="../keywords/INPUT-100001.html">INPUT</a>      <span class="code-num">$A7</span>
+    </td>
+    <td class="t-used" title="$A8 (168) — MODE">
+<a class="tk" href="../keywords/MODE-100019.html">MODE</a>      <span class="code-num">$A8</span>
+    </td>
+    <td class="t-used" title="$A9 (169) — STOP">
+<a class="tk" href="../keywords/STOP-100013.html">STOP</a>      <span class="code-num">$A9</span>
+    </td>
+    <td class="t-used" title="$AA (170) — END">
+<a class="tk" href="../keywords/END-100014.html">END</a>      <span class="code-num">$AA</span>
+    </td>
+    <td class="t-free" title="$AB (171) — no token">
+      <span class="code-num">$AB</span>
+    </td>
+    <td class="t-free" title="$AC (172) — no token">
+      <span class="code-num">$AC</span>
+    </td>
+    <td class="t-free" title="$AD (173) — no token">
+      <span class="code-num">$AD</span>
+    </td>
+    <td class="t-free" title="$AE (174) — no token">
+      <span class="code-num">$AE</span>
+    </td>
+    <td class="t-free" title="$AF (175) — no token">
+      <span class="code-num">$AF</span>
+    </td>
+  </tr>
+  <tr><th>B_</th>
+    <td class="t-used" title="$B0 (176) — VAC">
+<a class="tk" href="../keywords/VAC-100015.html">VAC</a>      <span class="code-num">$B0</span>
+    </td>
+    <td class="t-used" title="$B1 (177) — SET">
+<a class="tk" href="../keywords/SET-100020.html">SET</a>      <span class="code-num">$B1</span>
+    </td>
+    <td class="t-used" title="$B2 (178) — PUT">
+<a class="tk" href="../keywords/PUT-100028.html">PUT</a>      <span class="code-num">$B2</span>
+    </td>
+    <td class="t-used" title="$B3 (179) — GET">
+<a class="tk" href="../keywords/GET-100029.html">GET</a>      <span class="code-num">$B3</span>
+    </td>
+    <td class="t-free" title="$B4 (180) — no token">
+      <span class="code-num">$B4</span>
+    </td>
+    <td class="t-free" title="$B5 (181) — no token">
+      <span class="code-num">$B5</span>
+    </td>
+    <td class="t-free" title="$B6 (182) — no token">
+      <span class="code-num">$B6</span>
+    </td>
+    <td class="t-free" title="$B7 (183) — no token">
+      <span class="code-num">$B7</span>
+    </td>
+    <td class="t-free" title="$B8 (184) — no token">
+      <span class="code-num">$B8</span>
+    </td>
+    <td class="t-free" title="$B9 (185) — no token">
+      <span class="code-num">$B9</span>
+    </td>
+    <td class="t-free" title="$BA (186) — no token">
+      <span class="code-num">$BA</span>
+    </td>
+    <td class="t-free" title="$BB (187) — no token">
+      <span class="code-num">$BB</span>
+    </td>
+    <td class="t-free" title="$BC (188) — no token">
+      <span class="code-num">$BC</span>
+    </td>
+    <td class="t-free" title="$BD (189) — no token">
+      <span class="code-num">$BD</span>
+    </td>
+    <td class="t-free" title="$BE (190) — no token">
+      <span class="code-num">$BE</span>
+    </td>
+    <td class="t-free" title="$BF (191) — no token">
+      <span class="code-num">$BF</span>
+    </td>
+  </tr>
+  <tr><th>C_</th>
+    <td class="t-used" title="$C0 (192) — DEFM">
+<a class="tk" href="../keywords/DEFM-100021.html">DEFM</a>      <span class="code-num">$C0</span>
+    </td>
+    <td class="t-used" title="$C1 (193) — SAVE">
+<a class="tk" href="../keywords/SAVE-100026.html">SAVE</a>      <span class="code-num">$C1</span>
+    </td>
+    <td class="t-used" title="$C2 (194) — LOAD">
+<a class="tk" href="../keywords/LOAD-100027.html">LOAD</a>      <span class="code-num">$C2</span>
+    </td>
+    <td class="t-used" title="$C3 (195) — VER">
+<a class="tk" href="../keywords/VER-100030.html">VER</a>      <span class="code-num">$C3</span>
+    </td>
+    <td class="t-used" title="$C4 (196) — LIST">
+<a class="tk" href="../keywords/LIST-100016.html">LIST</a>      <span class="code-num">$C4</span>
+    </td>
+    <td class="t-used" title="$C5 (197) — RUN">
+<a class="tk" href="../keywords/RUN-100017.html">RUN</a>      <span class="code-num">$C5</span>
+    </td>
+    <td class="t-used" title="$C6 (198) — CLEAR">
+<a class="tk" href="../keywords/CLEAR-100018.html">CLEAR</a>      <span class="code-num">$C6</span>
+    </td>
+    <td class="t-free" title="$C7 (199) — no token">
+      <span class="code-num">$C7</span>
+    </td>
+    <td class="t-free" title="$C8 (200) — no token">
+      <span class="code-num">$C8</span>
+    </td>
+    <td class="t-free" title="$C9 (201) — no token">
+      <span class="code-num">$C9</span>
+    </td>
+    <td class="t-free" title="$CA (202) — no token">
+      <span class="code-num">$CA</span>
+    </td>
+    <td class="t-free" title="$CB (203) — no token">
+      <span class="code-num">$CB</span>
+    </td>
+    <td class="t-free" title="$CC (204) — no token">
+      <span class="code-num">$CC</span>
+    </td>
+    <td class="t-free" title="$CD (205) — no token">
+      <span class="code-num">$CD</span>
+    </td>
+    <td class="t-free" title="$CE (206) — no token">
+      <span class="code-num">$CE</span>
+    </td>
+    <td class="t-free" title="$CF (207) — no token">
+      <span class="code-num">$CF</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Tandy Radio Shack TRS-80 PC-4 <small>58 bytes in use</small></h3>
+<div class="scroll">
+<table class="tokgrid">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="t-free" title="$00 (0) — no token">
+      <span class="code-num">$00</span>
+    </td>
+    <td class="t-used" title="$01 (1) — +">
+<a class="tk" href="../keywords/plus-100048.html">+</a>      <span class="code-num">$01</span>
+    </td>
+    <td class="t-used" title="$02 (2) — -">
+<a class="tk" href="../keywords/minus-100049.html">-</a>      <span class="code-num">$02</span>
+    </td>
+    <td class="t-used" title="$03 (3) — *">
+<a class="tk" href="../keywords/star-100050.html">*</a>      <span class="code-num">$03</span>
+    </td>
+    <td class="t-used" title="$04 (4) — /">
+<a class="tk" href="../keywords/slash-100051.html">/</a>      <span class="code-num">$04</span>
+    </td>
+    <td class="t-used" title="$05 (5) — ↑">
+<a class="tk" href="../keywords/x-100052.html">↑</a>      <span class="code-num">$05</span>
+    </td>
+    <td class="t-free" title="$06 (6) — no token">
+      <span class="code-num">$06</span>
+    </td>
+    <td class="t-free" title="$07 (7) — no token">
+      <span class="code-num">$07</span>
+    </td>
+    <td class="t-free" title="$08 (8) — no token">
+      <span class="code-num">$08</span>
+    </td>
+    <td class="t-free" title="$09 (9) — no token">
+      <span class="code-num">$09</span>
+    </td>
+    <td class="t-used" title="$0A (10) — &gt;">
+<a class="tk" href="../keywords/gt-100055.html">&gt;</a>      <span class="code-num">$0A</span>
+    </td>
+    <td class="t-used" title="$0B (11) — ≥">
+<a class="tk" href="../keywords/x-100056.html">≥</a>      <span class="code-num">$0B</span>
+    </td>
+    <td class="t-used" title="$0C (12) — =">
+<a class="tk" href="../keywords/eq-100053.html">=</a>      <span class="code-num">$0C</span>
+    </td>
+    <td class="t-used" title="$0D (13) — ≤">
+<a class="tk" href="../keywords/x-100058.html">≤</a>      <span class="code-num">$0D</span>
+    </td>
+    <td class="t-used" title="$0E (14) — &lt;">
+<a class="tk" href="../keywords/lt-100057.html">&lt;</a>      <span class="code-num">$0E</span>
+    </td>
+    <td class="t-used" title="$0F (15) — ≠">
+<a class="tk" href="../keywords/x-100054.html">≠</a>      <span class="code-num">$0F</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="t-free" title="$10 (16) — no token">
+      <span class="code-num">$10</span>
+    </td>
+    <td class="t-free" title="$11 (17) — no token">
+      <span class="code-num">$11</span>
+    </td>
+    <td class="t-free" title="$12 (18) — no token">
+      <span class="code-num">$12</span>
+    </td>
+    <td class="t-free" title="$13 (19) — no token">
+      <span class="code-num">$13</span>
+    </td>
+    <td class="t-free" title="$14 (20) — no token">
+      <span class="code-num">$14</span>
+    </td>
+    <td class="t-free" title="$15 (21) — no token">
+      <span class="code-num">$15</span>
+    </td>
+    <td class="t-free" title="$16 (22) — no token">
+      <span class="code-num">$16</span>
+    </td>
+    <td class="t-free" title="$17 (23) — no token">
+      <span class="code-num">$17</span>
+    </td>
+    <td class="t-free" title="$18 (24) — no token">
+      <span class="code-num">$18</span>
+    </td>
+    <td class="t-free" title="$19 (25) — no token">
+      <span class="code-num">$19</span>
+    </td>
+    <td class="t-free" title="$1A (26) — no token">
+      <span class="code-num">$1A</span>
+    </td>
+    <td class="t-used" title="$1B (27) — π">
+<a class="tk" href="../keywords/x-100047.html">π</a>      <span class="code-num">$1B</span>
+    </td>
+    <td class="t-free" title="$1C (28) — no token">
+      <span class="code-num">$1C</span>
+    </td>
+    <td class="t-free" title="$1D (29) — no token">
+      <span class="code-num">$1D</span>
+    </td>
+    <td class="t-free" title="$1E (30) — no token">
+      <span class="code-num">$1E</span>
+    </td>
+    <td class="t-free" title="$1F (31) — no token">
+      <span class="code-num">$1F</span>
+    </td>
+  </tr>
+  <tr><th>8_</th>
+    <td class="t-used" title="$80 (128) — SIN">
+<a class="tk" href="../keywords/SIN-100031.html">SIN</a>      <span class="code-num">$80</span>
+    </td>
+    <td class="t-used" title="$81 (129) — COS">
+<a class="tk" href="../keywords/COS-100032.html">COS</a>      <span class="code-num">$81</span>
+    </td>
+    <td class="t-used" title="$82 (130) — TAN">
+<a class="tk" href="../keywords/TAN-100033.html">TAN</a>      <span class="code-num">$82</span>
+    </td>
+    <td class="t-used" title="$83 (131) — ASN">
+<a class="tk" href="../keywords/ASN-100034.html">ASN</a>      <span class="code-num">$83</span>
+    </td>
+    <td class="t-used" title="$84 (132) — ACS">
+<a class="tk" href="../keywords/ACS-100035.html">ACS</a>      <span class="code-num">$84</span>
+    </td>
+    <td class="t-used" title="$85 (133) — ATN">
+<a class="tk" href="../keywords/ATN-100036.html">ATN</a>      <span class="code-num">$85</span>
+    </td>
+    <td class="t-used" title="$86 (134) — LOG">
+<a class="tk" href="../keywords/LOG-100040.html">LOG</a>      <span class="code-num">$86</span>
+    </td>
+    <td class="t-used" title="$87 (135) — LN">
+<a class="tk" href="../keywords/LN-100039.html">LN</a>      <span class="code-num">$87</span>
+    </td>
+    <td class="t-used" title="$88 (136) — EXP">
+<a class="tk" href="../keywords/EXP-100038.html">EXP</a>      <span class="code-num">$88</span>
+    </td>
+    <td class="t-used" title="$89 (137) — SQR">
+<a class="tk" href="../keywords/SQR-100037.html">SQR</a>      <span class="code-num">$89</span>
+    </td>
+    <td class="t-used" title="$8A (138) — INT">
+<a class="tk" href="../keywords/INT-100041.html">INT</a>      <span class="code-num">$8A</span>
+    </td>
+    <td class="t-used" title="$8B (139) — FRAC">
+<a class="tk" href="../keywords/FRAC-100042.html">FRAC</a>      <span class="code-num">$8B</span>
+    </td>
+    <td class="t-used" title="$8C (140) — ABS">
+<a class="tk" href="../keywords/ABS-100043.html">ABS</a>      <span class="code-num">$8C</span>
+    </td>
+    <td class="t-used" title="$8D (141) — SGN">
+<a class="tk" href="../keywords/SGN-100044.html">SGN</a>      <span class="code-num">$8D</span>
+    </td>
+    <td class="t-used" title="$8E (142) — RND(">
+<a class="tk" href="../keywords/RND-100045.html">RND(</a>      <span class="code-num">$8E</span>
+    </td>
+    <td class="t-used" title="$8F (143) — RAN#">
+<a class="tk" href="../keywords/RAN-100046.html">RAN#</a>      <span class="code-num">$8F</span>
+    </td>
+  </tr>
+  <tr><th>9_</th>
+    <td class="t-used" title="$90 (144) — LEN(">
+<a class="tk" href="../keywords/LEN-100023.html">LEN(</a>      <span class="code-num">$90</span>
+    </td>
+    <td class="t-used" title="$91 (145) — VAL(">
+<a class="tk" href="../keywords/VAL-100025.html">VAL(</a>      <span class="code-num">$91</span>
+    </td>
+    <td class="t-used" title="$92 (146) — MID(">
+<a class="tk" href="../keywords/MID-100024.html">MID(</a>      <span class="code-num">$92</span>
+    </td>
+    <td class="t-used" title="$93 (147) — KEY">
+<a class="tk" href="../keywords/KEY-100022.html">KEY</a>      <span class="code-num">$93</span>
+    </td>
+    <td class="t-used" title="$94 (148) — CSR">
+<a class="tk" href="../keywords/CSR-100003.html">CSR</a>      <span class="code-num">$94</span>
+    </td>
+    <td class="t-used" title="$95 (149) — TO">
+<a class="tk" href="../keywords/TO-100010.html">TO</a>      <span class="code-num">$95</span>
+    </td>
+    <td class="t-used" title="$96 (150) — STEP">
+<a class="tk" href="../keywords/STEP-100011.html">STEP</a>      <span class="code-num">$96</span>
+    </td>
+    <td class="t-used" title="$97 (151) — THEN">
+<a class="tk" href="../keywords/THEN-100006.html">THEN</a>      <span class="code-num">$97</span>
+    </td>
+    <td class="t-free" title="$98 (152) — no token">
+      <span class="code-num">$98</span>
+    </td>
+    <td class="t-free" title="$99 (153) — no token">
+      <span class="code-num">$99</span>
+    </td>
+    <td class="t-free" title="$9A (154) — no token">
+      <span class="code-num">$9A</span>
+    </td>
+    <td class="t-free" title="$9B (155) — no token">
+      <span class="code-num">$9B</span>
+    </td>
+    <td class="t-free" title="$9C (156) — no token">
+      <span class="code-num">$9C</span>
+    </td>
+    <td class="t-free" title="$9D (157) — no token">
+      <span class="code-num">$9D</span>
+    </td>
+    <td class="t-free" title="$9E (158) — no token">
+      <span class="code-num">$9E</span>
+    </td>
+    <td class="t-free" title="$9F (159) — no token">
+      <span class="code-num">$9F</span>
+    </td>
+  </tr>
+  <tr><th>A_</th>
+    <td class="t-used" title="$A0 (160) — FOR">
+<a class="tk" href="../keywords/FOR-100009.html">FOR</a>      <span class="code-num">$A0</span>
+    </td>
+    <td class="t-used" title="$A1 (161) — NEXT">
+<a class="tk" href="../keywords/NEXT-100012.html">NEXT</a>      <span class="code-num">$A1</span>
+    </td>
+    <td class="t-used" title="$A2 (162) — GOTO">
+<a class="tk" href="../keywords/GOTO-100004.html">GOTO</a>      <span class="code-num">$A2</span>
+    </td>
+    <td class="t-used" title="$A3 (163) — GOSUB">
+<a class="tk" href="../keywords/GOSUB-100007.html">GOSUB</a>      <span class="code-num">$A3</span>
+    </td>
+    <td class="t-used" title="$A4 (164) — RETURN">
+<a class="tk" href="../keywords/RETURN-100008.html">RETURN</a>      <span class="code-num">$A4</span>
+    </td>
+    <td class="t-used" title="$A5 (165) — IF">
+<a class="tk" href="../keywords/IF-100005.html">IF</a>      <span class="code-num">$A5</span>
+    </td>
+    <td class="t-used" title="$A6 (166) — PRINT">
+<a class="tk" href="../keywords/PRINT-100002.html">PRINT</a>      <span class="code-num">$A6</span>
+    </td>
+    <td class="t-used" title="$A7 (167) — INPUT">
+<a class="tk" href="../keywords/INPUT-100001.html">INPUT</a>      <span class="code-num">$A7</span>
+    </td>
+    <td class="t-used" title="$A8 (168) — MODE">
+<a class="tk" href="../keywords/MODE-100019.html">MODE</a>      <span class="code-num">$A8</span>
+    </td>
+    <td class="t-used" title="$A9 (169) — STOP">
+<a class="tk" href="../keywords/STOP-100013.html">STOP</a>      <span class="code-num">$A9</span>
+    </td>
+    <td class="t-used" title="$AA (170) — END">
+<a class="tk" href="../keywords/END-100014.html">END</a>      <span class="code-num">$AA</span>
+    </td>
+    <td class="t-free" title="$AB (171) — no token">
+      <span class="code-num">$AB</span>
+    </td>
+    <td class="t-free" title="$AC (172) — no token">
+      <span class="code-num">$AC</span>
+    </td>
+    <td class="t-free" title="$AD (173) — no token">
+      <span class="code-num">$AD</span>
+    </td>
+    <td class="t-free" title="$AE (174) — no token">
+      <span class="code-num">$AE</span>
+    </td>
+    <td class="t-free" title="$AF (175) — no token">
+      <span class="code-num">$AF</span>
+    </td>
+  </tr>
+  <tr><th>B_</th>
+    <td class="t-used" title="$B0 (176) — VAC">
+<a class="tk" href="../keywords/VAC-100015.html">VAC</a>      <span class="code-num">$B0</span>
+    </td>
+    <td class="t-used" title="$B1 (177) — SET">
+<a class="tk" href="../keywords/SET-100020.html">SET</a>      <span class="code-num">$B1</span>
+    </td>
+    <td class="t-used" title="$B2 (178) — PUT">
+<a class="tk" href="../keywords/PUT-100028.html">PUT</a>      <span class="code-num">$B2</span>
+    </td>
+    <td class="t-used" title="$B3 (179) — GET">
+<a class="tk" href="../keywords/GET-100029.html">GET</a>      <span class="code-num">$B3</span>
+    </td>
+    <td class="t-free" title="$B4 (180) — no token">
+      <span class="code-num">$B4</span>
+    </td>
+    <td class="t-free" title="$B5 (181) — no token">
+      <span class="code-num">$B5</span>
+    </td>
+    <td class="t-free" title="$B6 (182) — no token">
+      <span class="code-num">$B6</span>
+    </td>
+    <td class="t-free" title="$B7 (183) — no token">
+      <span class="code-num">$B7</span>
+    </td>
+    <td class="t-free" title="$B8 (184) — no token">
+      <span class="code-num">$B8</span>
+    </td>
+    <td class="t-free" title="$B9 (185) — no token">
+      <span class="code-num">$B9</span>
+    </td>
+    <td class="t-free" title="$BA (186) — no token">
+      <span class="code-num">$BA</span>
+    </td>
+    <td class="t-free" title="$BB (187) — no token">
+      <span class="code-num">$BB</span>
+    </td>
+    <td class="t-free" title="$BC (188) — no token">
+      <span class="code-num">$BC</span>
+    </td>
+    <td class="t-free" title="$BD (189) — no token">
+      <span class="code-num">$BD</span>
+    </td>
+    <td class="t-free" title="$BE (190) — no token">
+      <span class="code-num">$BE</span>
+    </td>
+    <td class="t-free" title="$BF (191) — no token">
+      <span class="code-num">$BF</span>
+    </td>
+  </tr>
+  <tr><th>C_</th>
+    <td class="t-used" title="$C0 (192) — DEFM">
+<a class="tk" href="../keywords/DEFM-100021.html">DEFM</a>      <span class="code-num">$C0</span>
+    </td>
+    <td class="t-used" title="$C1 (193) — SAVE">
+<a class="tk" href="../keywords/SAVE-100026.html">SAVE</a>      <span class="code-num">$C1</span>
+    </td>
+    <td class="t-used" title="$C2 (194) — LOAD">
+<a class="tk" href="../keywords/LOAD-100027.html">LOAD</a>      <span class="code-num">$C2</span>
+    </td>
+    <td class="t-used" title="$C3 (195) — VER">
+<a class="tk" href="../keywords/VER-100030.html">VER</a>      <span class="code-num">$C3</span>
+    </td>
+    <td class="t-used" title="$C4 (196) — LIST">
+<a class="tk" href="../keywords/LIST-100016.html">LIST</a>      <span class="code-num">$C4</span>
+    </td>
+    <td class="t-used" title="$C5 (197) — RUN">
+<a class="tk" href="../keywords/RUN-100017.html">RUN</a>      <span class="code-num">$C5</span>
+    </td>
+    <td class="t-used" title="$C6 (198) — CLEAR">
+<a class="tk" href="../keywords/CLEAR-100018.html">CLEAR</a>      <span class="code-num">$C6</span>
+    </td>
+    <td class="t-free" title="$C7 (199) — no token">
+      <span class="code-num">$C7</span>
+    </td>
+    <td class="t-free" title="$C8 (200) — no token">
+      <span class="code-num">$C8</span>
+    </td>
+    <td class="t-free" title="$C9 (201) — no token">
+      <span class="code-num">$C9</span>
+    </td>
+    <td class="t-free" title="$CA (202) — no token">
+      <span class="code-num">$CA</span>
+    </td>
+    <td class="t-free" title="$CB (203) — no token">
+      <span class="code-num">$CB</span>
+    </td>
+    <td class="t-free" title="$CC (204) — no token">
+      <span class="code-num">$CC</span>
+    </td>
+    <td class="t-free" title="$CD (205) — no token">
+      <span class="code-num">$CD</span>
+    </td>
+    <td class="t-free" title="$CE (206) — no token">
+      <span class="code-num">$CE</span>
+    </td>
+    <td class="t-free" title="$CF (207) — no token">
+      <span class="code-num">$CF</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-token swatch-g"></span> byte used as a token ·
+  <span class="swatch-g g-unimpl"></span> token of a command that is not implemented (see its page) ·
+  ×n: the byte is used n times, depending on the context (hover for each) · only the rows in use are shown.</p>
 </div>
 </dialog>
 
@@ -829,7 +1916,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>13 to verify.</p><table class="features">
+  <div class="panel-body"><p>15 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -898,6 +1985,20 @@
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
       <td>CSR n (0-11) inside PRINT shows the next item from position n.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Arrays</th></tr>
+  <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
+      <td><code>0</code> <span class="tag warning">to verify</span></td>
+      <td>There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual).</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Strings</th></tr>
+  <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
+      <td><code>Fixed</code> <span class="tag warning">to verify</span></td>
+      <td>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual).</td>
 </tr>
   </tbody>
 </table>
@@ -1768,6 +2869,7 @@
   <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
+  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   hover over a character for the details.</p>
 <h3>LCD character set <small>Casio PB-100 · 5×7 pixels</small></h3>
 <div class="md note"><p>128 characters of 5x7 dots: capital and small letters, digits, operators and symbols. The order of the glyphs is the internal character code, which is not ASCII.</p></div><div class="scroll">
@@ -2630,6 +3732,7 @@
   <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
+  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   hover over a character for the details.</p>
 <h3>LCD character set <small>Tandy Radio Shack TRS-80 PC-4 · 5×7 pixels</small></h3>
 <div class="md note"><p>128 characters of 5x7 dots: capital and small letters, digits, operators and symbols. The order of the glyphs is the internal character code, which is not ASCII.</p></div><div class="scroll">
@@ -3492,7 +4595,1622 @@
   <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
+  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   hover over a character for the details.</p>
+</div>
+</dialog>
+<dialog class="panel" id="screens" aria-labelledby="screens-title">
+  <header><h2 id="screens-title">Screen codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">The values written in video memory and the glyph each one shows. A code missing from the grid is not used.</p>
+<h3>Casio FX-700P: LCD character set <small>128 codes · 5×7 pixels</small></h3>
+<p class="note">Partial. Assumed: the display shows for each code 0-127 the glyph with the same number.</p><div class="scroll">
+<table class="glyphs" data-width="5" data-height="7">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="g-printable" title="screen code 0 ($00) — glyph 0 — Space — U+0020">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">0</span>
+    </td>
+    <td class="g-printable" title="screen code 1 ($01) — glyph 1 — U+002B">
+<canvas data-b="002020F8202000"></canvas>
+      <span class="code-num">1</span>
+    </td>
+    <td class="g-printable" title="screen code 2 ($02) — glyph 2 — U+002D">
+<canvas data-b="000000F8000000"></canvas>
+      <span class="code-num">2</span>
+    </td>
+    <td class="g-printable" title="screen code 3 ($03) — glyph 3 — U+002A">
+<canvas data-b="0020A870A82000"></canvas>
+      <span class="code-num">3</span>
+    </td>
+    <td class="g-printable" title="screen code 4 ($04) — glyph 4 — U+002F">
+<canvas data-b="00081020408000"></canvas>
+      <span class="code-num">4</span>
+    </td>
+    <td class="g-printable" title="screen code 5 ($05) — glyph 5 — U+2191">
+<canvas data-b="2070A820202020"></canvas>
+      <span class="code-num">5</span>
+    </td>
+    <td class="g-printable" title="screen code 6 ($06) — glyph 6 — U+0021">
+<canvas data-b="20202020200020"></canvas>
+      <span class="code-num">6</span>
+    </td>
+    <td class="g-printable" title="screen code 7 ($07) — glyph 7 — U+0022">
+<canvas data-b="50505000000000"></canvas>
+      <span class="code-num">7</span>
+    </td>
+    <td class="g-printable" title="screen code 8 ($08) — glyph 8 — U+0023">
+<canvas data-b="5050F850F85050"></canvas>
+      <span class="code-num">8</span>
+    </td>
+    <td class="g-printable" title="screen code 9 ($09) — glyph 9 — U+0024">
+<canvas data-b="2078A07028F020"></canvas>
+      <span class="code-num">9</span>
+    </td>
+    <td class="g-printable" title="screen code 10 ($0A) — glyph 10 — U+003E">
+<canvas data-b="40201008102040"></canvas>
+      <span class="code-num">10</span>
+    </td>
+    <td class="g-printable" title="screen code 11 ($0B) — glyph 11 — U+2265">
+<canvas data-b="80402010F800F8"></canvas>
+      <span class="code-num">11</span>
+    </td>
+    <td class="g-printable" title="screen code 12 ($0C) — glyph 12 — U+003D">
+<canvas data-b="0000F800F80000"></canvas>
+      <span class="code-num">12</span>
+    </td>
+    <td class="g-printable" title="screen code 13 ($0D) — glyph 13 — U+2264">
+<canvas data-b="08102040F800F8"></canvas>
+      <span class="code-num">13</span>
+    </td>
+    <td class="g-printable" title="screen code 14 ($0E) — glyph 14 — U+003C">
+<canvas data-b="10204080402010"></canvas>
+      <span class="code-num">14</span>
+    </td>
+    <td class="g-printable" title="screen code 15 ($0F) — glyph 15 — U+2260">
+<canvas data-b="0040F820F81000"></canvas>
+      <span class="code-num">15</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="g-printable" title="screen code 16 ($10) — glyph 16 — U+0030">
+<canvas data-b="708898A8C88870"></canvas>
+      <span class="code-num">16</span>
+    </td>
+    <td class="g-printable" title="screen code 17 ($11) — glyph 17 — U+0031">
+<canvas data-b="20602020202070"></canvas>
+      <span class="code-num">17</span>
+    </td>
+    <td class="g-printable" title="screen code 18 ($12) — glyph 18 — U+0032">
+<canvas data-b="708808102040F8"></canvas>
+      <span class="code-num">18</span>
+    </td>
+    <td class="g-printable" title="screen code 19 ($13) — glyph 19 — U+0033">
+<canvas data-b="F8102010088870"></canvas>
+      <span class="code-num">19</span>
+    </td>
+    <td class="g-printable" title="screen code 20 ($14) — glyph 20 — U+0034">
+<canvas data-b="10305090F81010"></canvas>
+      <span class="code-num">20</span>
+    </td>
+    <td class="g-printable" title="screen code 21 ($15) — glyph 21 — U+0035">
+<canvas data-b="F880F008088870"></canvas>
+      <span class="code-num">21</span>
+    </td>
+    <td class="g-printable" title="screen code 22 ($16) — glyph 22 — U+0036">
+<canvas data-b="304080F0888870"></canvas>
+      <span class="code-num">22</span>
+    </td>
+    <td class="g-printable" title="screen code 23 ($17) — glyph 23 — U+0037">
+<canvas data-b="F8081020202020"></canvas>
+      <span class="code-num">23</span>
+    </td>
+    <td class="g-printable" title="screen code 24 ($18) — glyph 24 — U+0038">
+<canvas data-b="70888870888870"></canvas>
+      <span class="code-num">24</span>
+    </td>
+    <td class="g-printable" title="screen code 25 ($19) — glyph 25 — U+0039">
+<canvas data-b="70888878081060"></canvas>
+      <span class="code-num">25</span>
+    </td>
+    <td class="g-printable" title="screen code 26 ($1A) — glyph 26 — U+002E">
+<canvas data-b="00000000006060"></canvas>
+      <span class="code-num">26</span>
+    </td>
+    <td class="g-printable" title="screen code 27 ($1B) — glyph 27 — U+03C0">
+<canvas data-b="0000F850505098"></canvas>
+      <span class="code-num">27</span>
+    </td>
+    <td class="g-printable" title="screen code 28 ($1C) — glyph 28 — U+0029">
+<canvas data-b="40201010102040"></canvas>
+      <span class="code-num">28</span>
+    </td>
+    <td class="g-printable" title="screen code 29 ($1D) — glyph 29 — U+0028">
+<canvas data-b="10204040402010"></canvas>
+      <span class="code-num">29</span>
+    </td>
+    <td class="g-printable" title="screen code 30 ($1E) — glyph 30 — Exponent sign, negative exponent">
+<canvas data-b="3800E080E080E0"></canvas>
+      <span class="code-num">30</span>
+    </td>
+    <td class="g-printable" title="screen code 31 ($1F) — glyph 31 — Exponent sign — U+1D07">
+<canvas data-b="0000F080E080F0"></canvas>
+      <span class="code-num">31</span>
+    </td>
+  </tr>
+  <tr><th>2_</th>
+    <td class="g-printable" title="screen code 32 ($20) — glyph 32 — U+0041">
+<canvas data-b="708888F8888888"></canvas>
+      <span class="code-num">32</span>
+    </td>
+    <td class="g-printable" title="screen code 33 ($21) — glyph 33 — U+0042">
+<canvas data-b="F08888F08888F0"></canvas>
+      <span class="code-num">33</span>
+    </td>
+    <td class="g-printable" title="screen code 34 ($22) — glyph 34 — U+0043">
+<canvas data-b="70888080808870"></canvas>
+      <span class="code-num">34</span>
+    </td>
+    <td class="g-printable" title="screen code 35 ($23) — glyph 35 — U+0044">
+<canvas data-b="E09088888890E0"></canvas>
+      <span class="code-num">35</span>
+    </td>
+    <td class="g-printable" title="screen code 36 ($24) — glyph 36 — U+0045">
+<canvas data-b="F88080F08080F8"></canvas>
+      <span class="code-num">36</span>
+    </td>
+    <td class="g-printable" title="screen code 37 ($25) — glyph 37 — U+0046">
+<canvas data-b="F88080F0808080"></canvas>
+      <span class="code-num">37</span>
+    </td>
+    <td class="g-printable" title="screen code 38 ($26) — glyph 38 — U+0047">
+<canvas data-b="708880B8888878"></canvas>
+      <span class="code-num">38</span>
+    </td>
+    <td class="g-printable" title="screen code 39 ($27) — glyph 39 — U+0048">
+<canvas data-b="888888F8888888"></canvas>
+      <span class="code-num">39</span>
+    </td>
+    <td class="g-printable" title="screen code 40 ($28) — glyph 40 — U+0049">
+<canvas data-b="70202020202070"></canvas>
+      <span class="code-num">40</span>
+    </td>
+    <td class="g-printable" title="screen code 41 ($29) — glyph 41 — U+004A">
+<canvas data-b="38101010109060"></canvas>
+      <span class="code-num">41</span>
+    </td>
+    <td class="g-printable" title="screen code 42 ($2A) — glyph 42 — U+004B">
+<canvas data-b="8890A0C0A09088"></canvas>
+      <span class="code-num">42</span>
+    </td>
+    <td class="g-printable" title="screen code 43 ($2B) — glyph 43 — U+004C">
+<canvas data-b="808080808080F8"></canvas>
+      <span class="code-num">43</span>
+    </td>
+    <td class="g-printable" title="screen code 44 ($2C) — glyph 44 — U+004D">
+<canvas data-b="88D8A8A8888888"></canvas>
+      <span class="code-num">44</span>
+    </td>
+    <td class="g-printable" title="screen code 45 ($2D) — glyph 45 — U+004E">
+<canvas data-b="8888C8A8988888"></canvas>
+      <span class="code-num">45</span>
+    </td>
+    <td class="g-printable" title="screen code 46 ($2E) — glyph 46 — U+004F">
+<canvas data-b="70888888888870"></canvas>
+      <span class="code-num">46</span>
+    </td>
+    <td class="g-printable" title="screen code 47 ($2F) — glyph 47 — U+0050">
+<canvas data-b="F08888F0808080"></canvas>
+      <span class="code-num">47</span>
+    </td>
+  </tr>
+  <tr><th>3_</th>
+    <td class="g-printable" title="screen code 48 ($30) — glyph 48 — U+0051">
+<canvas data-b="70888888A89068"></canvas>
+      <span class="code-num">48</span>
+    </td>
+    <td class="g-printable" title="screen code 49 ($31) — glyph 49 — U+0052">
+<canvas data-b="F08888F0A09088"></canvas>
+      <span class="code-num">49</span>
+    </td>
+    <td class="g-printable" title="screen code 50 ($32) — glyph 50 — U+0053">
+<canvas data-b="788080700808F0"></canvas>
+      <span class="code-num">50</span>
+    </td>
+    <td class="g-printable" title="screen code 51 ($33) — glyph 51 — U+0054">
+<canvas data-b="F8202020202020"></canvas>
+      <span class="code-num">51</span>
+    </td>
+    <td class="g-printable" title="screen code 52 ($34) — glyph 52 — U+0055">
+<canvas data-b="88888888888870"></canvas>
+      <span class="code-num">52</span>
+    </td>
+    <td class="g-printable" title="screen code 53 ($35) — glyph 53 — U+0056">
+<canvas data-b="88888888885020"></canvas>
+      <span class="code-num">53</span>
+    </td>
+    <td class="g-printable" title="screen code 54 ($36) — glyph 54 — U+0057">
+<canvas data-b="888888A8A8D888"></canvas>
+      <span class="code-num">54</span>
+    </td>
+    <td class="g-printable" title="screen code 55 ($37) — glyph 55 — U+0058">
+<canvas data-b="88885020508888"></canvas>
+      <span class="code-num">55</span>
+    </td>
+    <td class="g-printable" title="screen code 56 ($38) — glyph 56 — U+0059">
+<canvas data-b="88885020202020"></canvas>
+      <span class="code-num">56</span>
+    </td>
+    <td class="g-printable" title="screen code 57 ($39) — glyph 57 — U+005A">
+<canvas data-b="F80810204080F8"></canvas>
+      <span class="code-num">57</span>
+    </td>
+    <td class="g-printable" title="screen code 58 ($3A) — glyph 58">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">58</span>
+    </td>
+    <td class="g-printable" title="screen code 59 ($3B) — glyph 59">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">59</span>
+    </td>
+    <td class="g-printable" title="screen code 60 ($3C) — glyph 60">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">60</span>
+    </td>
+    <td class="g-printable" title="screen code 61 ($3D) — glyph 61">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">61</span>
+    </td>
+    <td class="g-printable" title="screen code 62 ($3E) — glyph 62">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">62</span>
+    </td>
+    <td class="g-printable" title="screen code 63 ($3F) — glyph 63">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">63</span>
+    </td>
+  </tr>
+  <tr><th>4_</th>
+    <td class="g-printable" title="screen code 64 ($40) — glyph 64 — U+0061">
+<canvas data-b="00007008788878"></canvas>
+      <span class="code-num">64</span>
+    </td>
+    <td class="g-printable" title="screen code 65 ($41) — glyph 65 — U+0062">
+<canvas data-b="8080B0C8888870"></canvas>
+      <span class="code-num">65</span>
+    </td>
+    <td class="g-printable" title="screen code 66 ($42) — glyph 66 — U+0063">
+<canvas data-b="00007080808870"></canvas>
+      <span class="code-num">66</span>
+    </td>
+    <td class="g-printable" title="screen code 67 ($43) — glyph 67 — U+0064">
+<canvas data-b="08086898888878"></canvas>
+      <span class="code-num">67</span>
+    </td>
+    <td class="g-printable" title="screen code 68 ($44) — glyph 68 — U+0065">
+<canvas data-b="00007088F88070"></canvas>
+      <span class="code-num">68</span>
+    </td>
+    <td class="g-printable" title="screen code 69 ($45) — glyph 69 — U+0066">
+<canvas data-b="10282070202020"></canvas>
+      <span class="code-num">69</span>
+    </td>
+    <td class="g-printable" title="screen code 70 ($46) — glyph 70 — U+0067">
+<canvas data-b="00007888780870"></canvas>
+      <span class="code-num">70</span>
+    </td>
+    <td class="g-printable" title="screen code 71 ($47) — glyph 71 — U+0068">
+<canvas data-b="8080B0C8888888"></canvas>
+      <span class="code-num">71</span>
+    </td>
+    <td class="g-printable" title="screen code 72 ($48) — glyph 72 — U+0069">
+<canvas data-b="20006020202070"></canvas>
+      <span class="code-num">72</span>
+    </td>
+    <td class="g-printable" title="screen code 73 ($49) — glyph 73 — U+006A">
+<canvas data-b="10001010109060"></canvas>
+      <span class="code-num">73</span>
+    </td>
+    <td class="g-printable" title="screen code 74 ($4A) — glyph 74 — U+006B">
+<canvas data-b="40404850605048"></canvas>
+      <span class="code-num">74</span>
+    </td>
+    <td class="g-printable" title="screen code 75 ($4B) — glyph 75 — U+006C">
+<canvas data-b="60202020202070"></canvas>
+      <span class="code-num">75</span>
+    </td>
+    <td class="g-printable" title="screen code 76 ($4C) — glyph 76 — U+006D">
+<canvas data-b="0000D0A8A8A8A8"></canvas>
+      <span class="code-num">76</span>
+    </td>
+    <td class="g-printable" title="screen code 77 ($4D) — glyph 77 — U+006E">
+<canvas data-b="0000B0C8888888"></canvas>
+      <span class="code-num">77</span>
+    </td>
+    <td class="g-printable" title="screen code 78 ($4E) — glyph 78 — U+006F">
+<canvas data-b="00007088888870"></canvas>
+      <span class="code-num">78</span>
+    </td>
+    <td class="g-printable" title="screen code 79 ($4F) — glyph 79 — U+0070">
+<canvas data-b="0000F088F08080"></canvas>
+      <span class="code-num">79</span>
+    </td>
+  </tr>
+  <tr><th>5_</th>
+    <td class="g-printable" title="screen code 80 ($50) — glyph 80 — U+0071">
+<canvas data-b="00007888780808"></canvas>
+      <span class="code-num">80</span>
+    </td>
+    <td class="g-printable" title="screen code 81 ($51) — glyph 81 — U+0072">
+<canvas data-b="00005860404040"></canvas>
+      <span class="code-num">81</span>
+    </td>
+    <td class="g-printable" title="screen code 82 ($52) — glyph 82 — U+0073">
+<canvas data-b="000078807008F0"></canvas>
+      <span class="code-num">82</span>
+    </td>
+    <td class="g-printable" title="screen code 83 ($53) — glyph 83 — U+0074">
+<canvas data-b="00207020202810"></canvas>
+      <span class="code-num">83</span>
+    </td>
+    <td class="g-printable" title="screen code 84 ($54) — glyph 84 — U+0075">
+<canvas data-b="00008888889868"></canvas>
+      <span class="code-num">84</span>
+    </td>
+    <td class="g-printable" title="screen code 85 ($55) — glyph 85 — U+0076">
+<canvas data-b="00008888885020"></canvas>
+      <span class="code-num">85</span>
+    </td>
+    <td class="g-printable" title="screen code 86 ($56) — glyph 86 — U+0077">
+<canvas data-b="00008888A8A850"></canvas>
+      <span class="code-num">86</span>
+    </td>
+    <td class="g-printable" title="screen code 87 ($57) — glyph 87 — U+0078">
+<canvas data-b="0000C830206098"></canvas>
+      <span class="code-num">87</span>
+    </td>
+    <td class="g-printable" title="screen code 88 ($58) — glyph 88 — U+0079">
+<canvas data-b="000088483020C0"></canvas>
+      <span class="code-num">88</span>
+    </td>
+    <td class="g-printable" title="screen code 89 ($59) — glyph 89 — U+007A">
+<canvas data-b="0000F8102040F8"></canvas>
+      <span class="code-num">89</span>
+    </td>
+    <td class="g-printable" title="screen code 90 ($5A) — glyph 90">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">90</span>
+    </td>
+    <td class="g-printable" title="screen code 91 ($5B) — glyph 91">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">91</span>
+    </td>
+    <td class="g-printable" title="screen code 92 ($5C) — glyph 92 — U+003F">
+<canvas data-b="70880810200020"></canvas>
+      <span class="code-num">92</span>
+    </td>
+    <td class="g-printable" title="screen code 93 ($5D) — glyph 93 — U+002C">
+<canvas data-b="00000000602040"></canvas>
+      <span class="code-num">93</span>
+    </td>
+    <td class="g-printable" title="screen code 94 ($5E) — glyph 94 — U+003B">
+<canvas data-b="00606000602040"></canvas>
+      <span class="code-num">94</span>
+    </td>
+    <td class="g-printable" title="screen code 95 ($5F) — glyph 95 — U+003A">
+<canvas data-b="00606000606000"></canvas>
+      <span class="code-num">95</span>
+    </td>
+  </tr>
+  <tr><th>6_</th>
+    <td class="g-printable" title="screen code 96 ($60) — glyph 96 — U+25CB">
+<canvas data-b="00708888887000"></canvas>
+      <span class="code-num">96</span>
+    </td>
+    <td class="g-printable" title="screen code 97 ($61) — glyph 97 — U+03A3">
+<canvas data-b="F88840204088F8"></canvas>
+      <span class="code-num">97</span>
+    </td>
+    <td class="g-printable" title="screen code 98 ($62) — glyph 98 — U+00B0">
+<canvas data-b="60909060000000"></canvas>
+      <span class="code-num">98</span>
+    </td>
+    <td class="g-printable" title="screen code 99 ($63) — glyph 99 — U+25B3">
+<canvas data-b="00002050F80000"></canvas>
+      <span class="code-num">99</span>
+    </td>
+    <td class="g-printable" title="screen code 100 ($64) — glyph 100 — U+0040">
+<canvas data-b="70880868A8A870"></canvas>
+      <span class="code-num">100</span>
+    </td>
+    <td class="g-printable" title="screen code 101 ($65) — glyph 101 — U+00D7">
+<canvas data-b="00885020508800"></canvas>
+      <span class="code-num">101</span>
+    </td>
+    <td class="g-printable" title="screen code 102 ($66) — glyph 102 — U+00F7">
+<canvas data-b="002000F8002000"></canvas>
+      <span class="code-num">102</span>
+    </td>
+    <td class="g-printable" title="screen code 103 ($67) — glyph 103 — U+2660">
+<canvas data-b="2070F8F8A82070"></canvas>
+      <span class="code-num">103</span>
+    </td>
+    <td class="g-printable" title="screen code 104 ($68) — glyph 104 — U+2190">
+<canvas data-b="002040F8402000"></canvas>
+      <span class="code-num">104</span>
+    </td>
+    <td class="g-printable" title="screen code 105 ($69) — glyph 105 — U+2665">
+<canvas data-b="0050F8F8702000"></canvas>
+      <span class="code-num">105</span>
+    </td>
+    <td class="g-printable" title="screen code 106 ($6A) — glyph 106 — U+2666">
+<canvas data-b="002070F8702000"></canvas>
+      <span class="code-num">106</span>
+    </td>
+    <td class="g-printable" title="screen code 107 ($6B) — glyph 107 — U+2663">
+<canvas data-b="7020F8F8202070"></canvas>
+      <span class="code-num">107</span>
+    </td>
+    <td class="g-printable" title="screen code 108 ($6C) — glyph 108 — U+03BC">
+<canvas data-b="00009090E88080"></canvas>
+      <span class="code-num">108</span>
+    </td>
+    <td class="g-printable" title="screen code 109 ($6D) — glyph 109 — U+03A9">
+<canvas data-b="708888885050D8"></canvas>
+      <span class="code-num">109</span>
+    </td>
+    <td class="g-printable" title="screen code 110 ($6E) — glyph 110 — U+2193">
+<canvas data-b="20202020A87020"></canvas>
+      <span class="code-num">110</span>
+    </td>
+    <td class="g-printable" title="screen code 111 ($6F) — glyph 111 — U+2192">
+<canvas data-b="002010F8102000"></canvas>
+      <span class="code-num">111</span>
+    </td>
+  </tr>
+  <tr><th>7_</th>
+    <td class="g-printable" title="screen code 112 ($70) — glyph 112 — U+0025">
+<canvas data-b="C0C81020409818"></canvas>
+      <span class="code-num">112</span>
+    </td>
+    <td class="g-printable" title="screen code 113 ($71) — glyph 113 — U+00A5">
+<canvas data-b="8850F820F82020"></canvas>
+      <span class="code-num">113</span>
+    </td>
+    <td class="g-printable" title="screen code 114 ($72) — glyph 114 — U+25A1">
+<canvas data-b="00F8888888F800"></canvas>
+      <span class="code-num">114</span>
+    </td>
+    <td class="g-printable" title="screen code 115 ($73) — glyph 115 — U+005B">
+<canvas data-b="70404040404070"></canvas>
+      <span class="code-num">115</span>
+    </td>
+    <td class="g-printable" title="screen code 116 ($74) — glyph 116 — U+0026">
+<canvas data-b="6090A040A89068"></canvas>
+      <span class="code-num">116</span>
+    </td>
+    <td class="g-printable" title="screen code 117 ($75) — glyph 117 — U+005F">
+<canvas data-b="000000000000F8"></canvas>
+      <span class="code-num">117</span>
+    </td>
+    <td class="g-printable" title="screen code 118 ($76) — glyph 118 — U+0027">
+<canvas data-b="60204000000000"></canvas>
+      <span class="code-num">118</span>
+    </td>
+    <td class="g-printable" title="screen code 119 ($77) — glyph 119 — U+00B7">
+<canvas data-b="00000060600000"></canvas>
+      <span class="code-num">119</span>
+    </td>
+    <td class="g-printable" title="screen code 120 ($78) — glyph 120 — U+005D">
+<canvas data-b="70101010101070"></canvas>
+      <span class="code-num">120</span>
+    </td>
+    <td class="g-printable" title="screen code 121 ($79) — glyph 121 — U+25A0">
+<canvas data-b="F8F8F8F8F8F8F8"></canvas>
+      <span class="code-num">121</span>
+    </td>
+    <td class="g-printable" title="screen code 122 ($7A) — glyph 122">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">122</span>
+    </td>
+    <td class="g-printable" title="screen code 123 ($7B) — glyph 123">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">123</span>
+    </td>
+    <td class="g-printable" title="screen code 124 ($7C) — glyph 124">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">124</span>
+    </td>
+    <td class="g-printable" title="screen code 125 ($7D) — glyph 125">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">125</span>
+    </td>
+    <td class="g-printable" title="screen code 126 ($7E) — glyph 126">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">126</span>
+    </td>
+    <td class="g-printable" title="screen code 127 ($7F) — glyph 127">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">127</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Casio PB-100: LCD character set <small>128 codes · 5×7 pixels</small></h3>
+<p class="note">Partial. Assumed: the display shows for each code 0-127 the glyph with the same number.</p><div class="scroll">
+<table class="glyphs" data-width="5" data-height="7">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="g-printable" title="screen code 0 ($00) — glyph 0 — Space — U+0020">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">0</span>
+    </td>
+    <td class="g-printable" title="screen code 1 ($01) — glyph 1 — U+002B">
+<canvas data-b="002020F8202000"></canvas>
+      <span class="code-num">1</span>
+    </td>
+    <td class="g-printable" title="screen code 2 ($02) — glyph 2 — U+002D">
+<canvas data-b="000000F8000000"></canvas>
+      <span class="code-num">2</span>
+    </td>
+    <td class="g-printable" title="screen code 3 ($03) — glyph 3 — U+002A">
+<canvas data-b="0020A870A82000"></canvas>
+      <span class="code-num">3</span>
+    </td>
+    <td class="g-printable" title="screen code 4 ($04) — glyph 4 — U+002F">
+<canvas data-b="00081020408000"></canvas>
+      <span class="code-num">4</span>
+    </td>
+    <td class="g-printable" title="screen code 5 ($05) — glyph 5 — U+2191">
+<canvas data-b="2070A820202020"></canvas>
+      <span class="code-num">5</span>
+    </td>
+    <td class="g-printable" title="screen code 6 ($06) — glyph 6 — U+0021">
+<canvas data-b="20202020200020"></canvas>
+      <span class="code-num">6</span>
+    </td>
+    <td class="g-printable" title="screen code 7 ($07) — glyph 7 — U+0022">
+<canvas data-b="50505000000000"></canvas>
+      <span class="code-num">7</span>
+    </td>
+    <td class="g-printable" title="screen code 8 ($08) — glyph 8 — U+0023">
+<canvas data-b="5050F850F85050"></canvas>
+      <span class="code-num">8</span>
+    </td>
+    <td class="g-printable" title="screen code 9 ($09) — glyph 9 — U+0024">
+<canvas data-b="2078A07028F020"></canvas>
+      <span class="code-num">9</span>
+    </td>
+    <td class="g-printable" title="screen code 10 ($0A) — glyph 10 — U+003E">
+<canvas data-b="40201008102040"></canvas>
+      <span class="code-num">10</span>
+    </td>
+    <td class="g-printable" title="screen code 11 ($0B) — glyph 11 — U+2265">
+<canvas data-b="80402010F800F8"></canvas>
+      <span class="code-num">11</span>
+    </td>
+    <td class="g-printable" title="screen code 12 ($0C) — glyph 12 — U+003D">
+<canvas data-b="0000F800F80000"></canvas>
+      <span class="code-num">12</span>
+    </td>
+    <td class="g-printable" title="screen code 13 ($0D) — glyph 13 — U+2264">
+<canvas data-b="08102040F800F8"></canvas>
+      <span class="code-num">13</span>
+    </td>
+    <td class="g-printable" title="screen code 14 ($0E) — glyph 14 — U+003C">
+<canvas data-b="10204080402010"></canvas>
+      <span class="code-num">14</span>
+    </td>
+    <td class="g-printable" title="screen code 15 ($0F) — glyph 15 — U+2260">
+<canvas data-b="0040F820F81000"></canvas>
+      <span class="code-num">15</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="g-printable" title="screen code 16 ($10) — glyph 16 — U+0030">
+<canvas data-b="708898A8C88870"></canvas>
+      <span class="code-num">16</span>
+    </td>
+    <td class="g-printable" title="screen code 17 ($11) — glyph 17 — U+0031">
+<canvas data-b="20602020202070"></canvas>
+      <span class="code-num">17</span>
+    </td>
+    <td class="g-printable" title="screen code 18 ($12) — glyph 18 — U+0032">
+<canvas data-b="708808102040F8"></canvas>
+      <span class="code-num">18</span>
+    </td>
+    <td class="g-printable" title="screen code 19 ($13) — glyph 19 — U+0033">
+<canvas data-b="F8102010088870"></canvas>
+      <span class="code-num">19</span>
+    </td>
+    <td class="g-printable" title="screen code 20 ($14) — glyph 20 — U+0034">
+<canvas data-b="10305090F81010"></canvas>
+      <span class="code-num">20</span>
+    </td>
+    <td class="g-printable" title="screen code 21 ($15) — glyph 21 — U+0035">
+<canvas data-b="F880F008088870"></canvas>
+      <span class="code-num">21</span>
+    </td>
+    <td class="g-printable" title="screen code 22 ($16) — glyph 22 — U+0036">
+<canvas data-b="304080F0888870"></canvas>
+      <span class="code-num">22</span>
+    </td>
+    <td class="g-printable" title="screen code 23 ($17) — glyph 23 — U+0037">
+<canvas data-b="F8081020202020"></canvas>
+      <span class="code-num">23</span>
+    </td>
+    <td class="g-printable" title="screen code 24 ($18) — glyph 24 — U+0038">
+<canvas data-b="70888870888870"></canvas>
+      <span class="code-num">24</span>
+    </td>
+    <td class="g-printable" title="screen code 25 ($19) — glyph 25 — U+0039">
+<canvas data-b="70888878081060"></canvas>
+      <span class="code-num">25</span>
+    </td>
+    <td class="g-printable" title="screen code 26 ($1A) — glyph 26 — U+002E">
+<canvas data-b="00000000006060"></canvas>
+      <span class="code-num">26</span>
+    </td>
+    <td class="g-printable" title="screen code 27 ($1B) — glyph 27 — U+03C0">
+<canvas data-b="0000F850505098"></canvas>
+      <span class="code-num">27</span>
+    </td>
+    <td class="g-printable" title="screen code 28 ($1C) — glyph 28 — U+0029">
+<canvas data-b="40201010102040"></canvas>
+      <span class="code-num">28</span>
+    </td>
+    <td class="g-printable" title="screen code 29 ($1D) — glyph 29 — U+0028">
+<canvas data-b="10204040402010"></canvas>
+      <span class="code-num">29</span>
+    </td>
+    <td class="g-printable" title="screen code 30 ($1E) — glyph 30 — Exponent sign, negative exponent">
+<canvas data-b="3800E080E080E0"></canvas>
+      <span class="code-num">30</span>
+    </td>
+    <td class="g-printable" title="screen code 31 ($1F) — glyph 31 — Exponent sign — U+1D07">
+<canvas data-b="0000F080E080F0"></canvas>
+      <span class="code-num">31</span>
+    </td>
+  </tr>
+  <tr><th>2_</th>
+    <td class="g-printable" title="screen code 32 ($20) — glyph 32 — U+0041">
+<canvas data-b="708888F8888888"></canvas>
+      <span class="code-num">32</span>
+    </td>
+    <td class="g-printable" title="screen code 33 ($21) — glyph 33 — U+0042">
+<canvas data-b="F08888F08888F0"></canvas>
+      <span class="code-num">33</span>
+    </td>
+    <td class="g-printable" title="screen code 34 ($22) — glyph 34 — U+0043">
+<canvas data-b="70888080808870"></canvas>
+      <span class="code-num">34</span>
+    </td>
+    <td class="g-printable" title="screen code 35 ($23) — glyph 35 — U+0044">
+<canvas data-b="E09088888890E0"></canvas>
+      <span class="code-num">35</span>
+    </td>
+    <td class="g-printable" title="screen code 36 ($24) — glyph 36 — U+0045">
+<canvas data-b="F88080F08080F8"></canvas>
+      <span class="code-num">36</span>
+    </td>
+    <td class="g-printable" title="screen code 37 ($25) — glyph 37 — U+0046">
+<canvas data-b="F88080F0808080"></canvas>
+      <span class="code-num">37</span>
+    </td>
+    <td class="g-printable" title="screen code 38 ($26) — glyph 38 — U+0047">
+<canvas data-b="708880B8888878"></canvas>
+      <span class="code-num">38</span>
+    </td>
+    <td class="g-printable" title="screen code 39 ($27) — glyph 39 — U+0048">
+<canvas data-b="888888F8888888"></canvas>
+      <span class="code-num">39</span>
+    </td>
+    <td class="g-printable" title="screen code 40 ($28) — glyph 40 — U+0049">
+<canvas data-b="70202020202070"></canvas>
+      <span class="code-num">40</span>
+    </td>
+    <td class="g-printable" title="screen code 41 ($29) — glyph 41 — U+004A">
+<canvas data-b="38101010109060"></canvas>
+      <span class="code-num">41</span>
+    </td>
+    <td class="g-printable" title="screen code 42 ($2A) — glyph 42 — U+004B">
+<canvas data-b="8890A0C0A09088"></canvas>
+      <span class="code-num">42</span>
+    </td>
+    <td class="g-printable" title="screen code 43 ($2B) — glyph 43 — U+004C">
+<canvas data-b="808080808080F8"></canvas>
+      <span class="code-num">43</span>
+    </td>
+    <td class="g-printable" title="screen code 44 ($2C) — glyph 44 — U+004D">
+<canvas data-b="88D8A8A8888888"></canvas>
+      <span class="code-num">44</span>
+    </td>
+    <td class="g-printable" title="screen code 45 ($2D) — glyph 45 — U+004E">
+<canvas data-b="8888C8A8988888"></canvas>
+      <span class="code-num">45</span>
+    </td>
+    <td class="g-printable" title="screen code 46 ($2E) — glyph 46 — U+004F">
+<canvas data-b="70888888888870"></canvas>
+      <span class="code-num">46</span>
+    </td>
+    <td class="g-printable" title="screen code 47 ($2F) — glyph 47 — U+0050">
+<canvas data-b="F08888F0808080"></canvas>
+      <span class="code-num">47</span>
+    </td>
+  </tr>
+  <tr><th>3_</th>
+    <td class="g-printable" title="screen code 48 ($30) — glyph 48 — U+0051">
+<canvas data-b="70888888A89068"></canvas>
+      <span class="code-num">48</span>
+    </td>
+    <td class="g-printable" title="screen code 49 ($31) — glyph 49 — U+0052">
+<canvas data-b="F08888F0A09088"></canvas>
+      <span class="code-num">49</span>
+    </td>
+    <td class="g-printable" title="screen code 50 ($32) — glyph 50 — U+0053">
+<canvas data-b="788080700808F0"></canvas>
+      <span class="code-num">50</span>
+    </td>
+    <td class="g-printable" title="screen code 51 ($33) — glyph 51 — U+0054">
+<canvas data-b="F8202020202020"></canvas>
+      <span class="code-num">51</span>
+    </td>
+    <td class="g-printable" title="screen code 52 ($34) — glyph 52 — U+0055">
+<canvas data-b="88888888888870"></canvas>
+      <span class="code-num">52</span>
+    </td>
+    <td class="g-printable" title="screen code 53 ($35) — glyph 53 — U+0056">
+<canvas data-b="88888888885020"></canvas>
+      <span class="code-num">53</span>
+    </td>
+    <td class="g-printable" title="screen code 54 ($36) — glyph 54 — U+0057">
+<canvas data-b="888888A8A8D888"></canvas>
+      <span class="code-num">54</span>
+    </td>
+    <td class="g-printable" title="screen code 55 ($37) — glyph 55 — U+0058">
+<canvas data-b="88885020508888"></canvas>
+      <span class="code-num">55</span>
+    </td>
+    <td class="g-printable" title="screen code 56 ($38) — glyph 56 — U+0059">
+<canvas data-b="88885020202020"></canvas>
+      <span class="code-num">56</span>
+    </td>
+    <td class="g-printable" title="screen code 57 ($39) — glyph 57 — U+005A">
+<canvas data-b="F80810204080F8"></canvas>
+      <span class="code-num">57</span>
+    </td>
+    <td class="g-printable" title="screen code 58 ($3A) — glyph 58">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">58</span>
+    </td>
+    <td class="g-printable" title="screen code 59 ($3B) — glyph 59">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">59</span>
+    </td>
+    <td class="g-printable" title="screen code 60 ($3C) — glyph 60">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">60</span>
+    </td>
+    <td class="g-printable" title="screen code 61 ($3D) — glyph 61">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">61</span>
+    </td>
+    <td class="g-printable" title="screen code 62 ($3E) — glyph 62">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">62</span>
+    </td>
+    <td class="g-printable" title="screen code 63 ($3F) — glyph 63">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">63</span>
+    </td>
+  </tr>
+  <tr><th>4_</th>
+    <td class="g-printable" title="screen code 64 ($40) — glyph 64 — U+0061">
+<canvas data-b="00007008788878"></canvas>
+      <span class="code-num">64</span>
+    </td>
+    <td class="g-printable" title="screen code 65 ($41) — glyph 65 — U+0062">
+<canvas data-b="8080B0C8888870"></canvas>
+      <span class="code-num">65</span>
+    </td>
+    <td class="g-printable" title="screen code 66 ($42) — glyph 66 — U+0063">
+<canvas data-b="00007080808870"></canvas>
+      <span class="code-num">66</span>
+    </td>
+    <td class="g-printable" title="screen code 67 ($43) — glyph 67 — U+0064">
+<canvas data-b="08086898888878"></canvas>
+      <span class="code-num">67</span>
+    </td>
+    <td class="g-printable" title="screen code 68 ($44) — glyph 68 — U+0065">
+<canvas data-b="00007088F88070"></canvas>
+      <span class="code-num">68</span>
+    </td>
+    <td class="g-printable" title="screen code 69 ($45) — glyph 69 — U+0066">
+<canvas data-b="10282070202020"></canvas>
+      <span class="code-num">69</span>
+    </td>
+    <td class="g-printable" title="screen code 70 ($46) — glyph 70 — U+0067">
+<canvas data-b="00007888780870"></canvas>
+      <span class="code-num">70</span>
+    </td>
+    <td class="g-printable" title="screen code 71 ($47) — glyph 71 — U+0068">
+<canvas data-b="8080B0C8888888"></canvas>
+      <span class="code-num">71</span>
+    </td>
+    <td class="g-printable" title="screen code 72 ($48) — glyph 72 — U+0069">
+<canvas data-b="20006020202070"></canvas>
+      <span class="code-num">72</span>
+    </td>
+    <td class="g-printable" title="screen code 73 ($49) — glyph 73 — U+006A">
+<canvas data-b="10001010109060"></canvas>
+      <span class="code-num">73</span>
+    </td>
+    <td class="g-printable" title="screen code 74 ($4A) — glyph 74 — U+006B">
+<canvas data-b="40404850605048"></canvas>
+      <span class="code-num">74</span>
+    </td>
+    <td class="g-printable" title="screen code 75 ($4B) — glyph 75 — U+006C">
+<canvas data-b="60202020202070"></canvas>
+      <span class="code-num">75</span>
+    </td>
+    <td class="g-printable" title="screen code 76 ($4C) — glyph 76 — U+006D">
+<canvas data-b="0000D0A8A8A8A8"></canvas>
+      <span class="code-num">76</span>
+    </td>
+    <td class="g-printable" title="screen code 77 ($4D) — glyph 77 — U+006E">
+<canvas data-b="0000B0C8888888"></canvas>
+      <span class="code-num">77</span>
+    </td>
+    <td class="g-printable" title="screen code 78 ($4E) — glyph 78 — U+006F">
+<canvas data-b="00007088888870"></canvas>
+      <span class="code-num">78</span>
+    </td>
+    <td class="g-printable" title="screen code 79 ($4F) — glyph 79 — U+0070">
+<canvas data-b="0000F088F08080"></canvas>
+      <span class="code-num">79</span>
+    </td>
+  </tr>
+  <tr><th>5_</th>
+    <td class="g-printable" title="screen code 80 ($50) — glyph 80 — U+0071">
+<canvas data-b="00007888780808"></canvas>
+      <span class="code-num">80</span>
+    </td>
+    <td class="g-printable" title="screen code 81 ($51) — glyph 81 — U+0072">
+<canvas data-b="00005860404040"></canvas>
+      <span class="code-num">81</span>
+    </td>
+    <td class="g-printable" title="screen code 82 ($52) — glyph 82 — U+0073">
+<canvas data-b="000078807008F0"></canvas>
+      <span class="code-num">82</span>
+    </td>
+    <td class="g-printable" title="screen code 83 ($53) — glyph 83 — U+0074">
+<canvas data-b="00207020202810"></canvas>
+      <span class="code-num">83</span>
+    </td>
+    <td class="g-printable" title="screen code 84 ($54) — glyph 84 — U+0075">
+<canvas data-b="00008888889868"></canvas>
+      <span class="code-num">84</span>
+    </td>
+    <td class="g-printable" title="screen code 85 ($55) — glyph 85 — U+0076">
+<canvas data-b="00008888885020"></canvas>
+      <span class="code-num">85</span>
+    </td>
+    <td class="g-printable" title="screen code 86 ($56) — glyph 86 — U+0077">
+<canvas data-b="00008888A8A850"></canvas>
+      <span class="code-num">86</span>
+    </td>
+    <td class="g-printable" title="screen code 87 ($57) — glyph 87 — U+0078">
+<canvas data-b="0000C830206098"></canvas>
+      <span class="code-num">87</span>
+    </td>
+    <td class="g-printable" title="screen code 88 ($58) — glyph 88 — U+0079">
+<canvas data-b="000088483020C0"></canvas>
+      <span class="code-num">88</span>
+    </td>
+    <td class="g-printable" title="screen code 89 ($59) — glyph 89 — U+007A">
+<canvas data-b="0000F8102040F8"></canvas>
+      <span class="code-num">89</span>
+    </td>
+    <td class="g-printable" title="screen code 90 ($5A) — glyph 90">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">90</span>
+    </td>
+    <td class="g-printable" title="screen code 91 ($5B) — glyph 91">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">91</span>
+    </td>
+    <td class="g-printable" title="screen code 92 ($5C) — glyph 92 — U+003F">
+<canvas data-b="70880810200020"></canvas>
+      <span class="code-num">92</span>
+    </td>
+    <td class="g-printable" title="screen code 93 ($5D) — glyph 93 — U+002C">
+<canvas data-b="00000000602040"></canvas>
+      <span class="code-num">93</span>
+    </td>
+    <td class="g-printable" title="screen code 94 ($5E) — glyph 94 — U+003B">
+<canvas data-b="00606000602040"></canvas>
+      <span class="code-num">94</span>
+    </td>
+    <td class="g-printable" title="screen code 95 ($5F) — glyph 95 — U+003A">
+<canvas data-b="00606000606000"></canvas>
+      <span class="code-num">95</span>
+    </td>
+  </tr>
+  <tr><th>6_</th>
+    <td class="g-printable" title="screen code 96 ($60) — glyph 96 — U+25CB">
+<canvas data-b="00708888887000"></canvas>
+      <span class="code-num">96</span>
+    </td>
+    <td class="g-printable" title="screen code 97 ($61) — glyph 97 — U+03A3">
+<canvas data-b="F88840204088F8"></canvas>
+      <span class="code-num">97</span>
+    </td>
+    <td class="g-printable" title="screen code 98 ($62) — glyph 98 — U+00B0">
+<canvas data-b="60909060000000"></canvas>
+      <span class="code-num">98</span>
+    </td>
+    <td class="g-printable" title="screen code 99 ($63) — glyph 99 — U+25B3">
+<canvas data-b="00002050F80000"></canvas>
+      <span class="code-num">99</span>
+    </td>
+    <td class="g-printable" title="screen code 100 ($64) — glyph 100 — U+0040">
+<canvas data-b="70880868A8A870"></canvas>
+      <span class="code-num">100</span>
+    </td>
+    <td class="g-printable" title="screen code 101 ($65) — glyph 101 — U+00D7">
+<canvas data-b="00885020508800"></canvas>
+      <span class="code-num">101</span>
+    </td>
+    <td class="g-printable" title="screen code 102 ($66) — glyph 102 — U+00F7">
+<canvas data-b="002000F8002000"></canvas>
+      <span class="code-num">102</span>
+    </td>
+    <td class="g-printable" title="screen code 103 ($67) — glyph 103 — U+2660">
+<canvas data-b="2070F8F8A82070"></canvas>
+      <span class="code-num">103</span>
+    </td>
+    <td class="g-printable" title="screen code 104 ($68) — glyph 104 — U+2190">
+<canvas data-b="002040F8402000"></canvas>
+      <span class="code-num">104</span>
+    </td>
+    <td class="g-printable" title="screen code 105 ($69) — glyph 105 — U+2665">
+<canvas data-b="0050F8F8702000"></canvas>
+      <span class="code-num">105</span>
+    </td>
+    <td class="g-printable" title="screen code 106 ($6A) — glyph 106 — U+2666">
+<canvas data-b="002070F8702000"></canvas>
+      <span class="code-num">106</span>
+    </td>
+    <td class="g-printable" title="screen code 107 ($6B) — glyph 107 — U+2663">
+<canvas data-b="7020F8F8202070"></canvas>
+      <span class="code-num">107</span>
+    </td>
+    <td class="g-printable" title="screen code 108 ($6C) — glyph 108 — U+03BC">
+<canvas data-b="00009090E88080"></canvas>
+      <span class="code-num">108</span>
+    </td>
+    <td class="g-printable" title="screen code 109 ($6D) — glyph 109 — U+03A9">
+<canvas data-b="708888885050D8"></canvas>
+      <span class="code-num">109</span>
+    </td>
+    <td class="g-printable" title="screen code 110 ($6E) — glyph 110 — U+2193">
+<canvas data-b="20202020A87020"></canvas>
+      <span class="code-num">110</span>
+    </td>
+    <td class="g-printable" title="screen code 111 ($6F) — glyph 111 — U+2192">
+<canvas data-b="002010F8102000"></canvas>
+      <span class="code-num">111</span>
+    </td>
+  </tr>
+  <tr><th>7_</th>
+    <td class="g-printable" title="screen code 112 ($70) — glyph 112 — U+0025">
+<canvas data-b="C0C81020409818"></canvas>
+      <span class="code-num">112</span>
+    </td>
+    <td class="g-printable" title="screen code 113 ($71) — glyph 113 — U+00A5">
+<canvas data-b="8850F820F82020"></canvas>
+      <span class="code-num">113</span>
+    </td>
+    <td class="g-printable" title="screen code 114 ($72) — glyph 114 — U+25A1">
+<canvas data-b="00F8888888F800"></canvas>
+      <span class="code-num">114</span>
+    </td>
+    <td class="g-printable" title="screen code 115 ($73) — glyph 115 — U+005B">
+<canvas data-b="70404040404070"></canvas>
+      <span class="code-num">115</span>
+    </td>
+    <td class="g-printable" title="screen code 116 ($74) — glyph 116 — U+0026">
+<canvas data-b="6090A040A89068"></canvas>
+      <span class="code-num">116</span>
+    </td>
+    <td class="g-printable" title="screen code 117 ($75) — glyph 117 — U+005F">
+<canvas data-b="000000000000F8"></canvas>
+      <span class="code-num">117</span>
+    </td>
+    <td class="g-printable" title="screen code 118 ($76) — glyph 118 — U+0027">
+<canvas data-b="60204000000000"></canvas>
+      <span class="code-num">118</span>
+    </td>
+    <td class="g-printable" title="screen code 119 ($77) — glyph 119 — U+00B7">
+<canvas data-b="00000060600000"></canvas>
+      <span class="code-num">119</span>
+    </td>
+    <td class="g-printable" title="screen code 120 ($78) — glyph 120 — U+005D">
+<canvas data-b="70101010101070"></canvas>
+      <span class="code-num">120</span>
+    </td>
+    <td class="g-printable" title="screen code 121 ($79) — glyph 121 — U+25A0">
+<canvas data-b="F8F8F8F8F8F8F8"></canvas>
+      <span class="code-num">121</span>
+    </td>
+    <td class="g-printable" title="screen code 122 ($7A) — glyph 122">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">122</span>
+    </td>
+    <td class="g-printable" title="screen code 123 ($7B) — glyph 123">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">123</span>
+    </td>
+    <td class="g-printable" title="screen code 124 ($7C) — glyph 124">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">124</span>
+    </td>
+    <td class="g-printable" title="screen code 125 ($7D) — glyph 125">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">125</span>
+    </td>
+    <td class="g-printable" title="screen code 126 ($7E) — glyph 126">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">126</span>
+    </td>
+    <td class="g-printable" title="screen code 127 ($7F) — glyph 127">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">127</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Tandy Radio Shack TRS-80 PC-4: LCD character set <small>128 codes · 5×7 pixels</small></h3>
+<p class="note">Partial. Assumed: the display shows for each code 0-127 the glyph with the same number.</p><div class="scroll">
+<table class="glyphs" data-width="5" data-height="7">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="g-printable" title="screen code 0 ($00) — glyph 0 — Space — U+0020">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">0</span>
+    </td>
+    <td class="g-printable" title="screen code 1 ($01) — glyph 1 — U+002B">
+<canvas data-b="002020F8202000"></canvas>
+      <span class="code-num">1</span>
+    </td>
+    <td class="g-printable" title="screen code 2 ($02) — glyph 2 — U+002D">
+<canvas data-b="000000F8000000"></canvas>
+      <span class="code-num">2</span>
+    </td>
+    <td class="g-printable" title="screen code 3 ($03) — glyph 3 — U+002A">
+<canvas data-b="0020A870A82000"></canvas>
+      <span class="code-num">3</span>
+    </td>
+    <td class="g-printable" title="screen code 4 ($04) — glyph 4 — U+002F">
+<canvas data-b="00081020408000"></canvas>
+      <span class="code-num">4</span>
+    </td>
+    <td class="g-printable" title="screen code 5 ($05) — glyph 5 — U+2191">
+<canvas data-b="2070A820202020"></canvas>
+      <span class="code-num">5</span>
+    </td>
+    <td class="g-printable" title="screen code 6 ($06) — glyph 6 — U+0021">
+<canvas data-b="20202020200020"></canvas>
+      <span class="code-num">6</span>
+    </td>
+    <td class="g-printable" title="screen code 7 ($07) — glyph 7 — U+0022">
+<canvas data-b="50505000000000"></canvas>
+      <span class="code-num">7</span>
+    </td>
+    <td class="g-printable" title="screen code 8 ($08) — glyph 8 — U+0023">
+<canvas data-b="5050F850F85050"></canvas>
+      <span class="code-num">8</span>
+    </td>
+    <td class="g-printable" title="screen code 9 ($09) — glyph 9 — U+0024">
+<canvas data-b="2078A07028F020"></canvas>
+      <span class="code-num">9</span>
+    </td>
+    <td class="g-printable" title="screen code 10 ($0A) — glyph 10 — U+003E">
+<canvas data-b="40201008102040"></canvas>
+      <span class="code-num">10</span>
+    </td>
+    <td class="g-printable" title="screen code 11 ($0B) — glyph 11 — U+2265">
+<canvas data-b="80402010F800F8"></canvas>
+      <span class="code-num">11</span>
+    </td>
+    <td class="g-printable" title="screen code 12 ($0C) — glyph 12 — U+003D">
+<canvas data-b="0000F800F80000"></canvas>
+      <span class="code-num">12</span>
+    </td>
+    <td class="g-printable" title="screen code 13 ($0D) — glyph 13 — U+2264">
+<canvas data-b="08102040F800F8"></canvas>
+      <span class="code-num">13</span>
+    </td>
+    <td class="g-printable" title="screen code 14 ($0E) — glyph 14 — U+003C">
+<canvas data-b="10204080402010"></canvas>
+      <span class="code-num">14</span>
+    </td>
+    <td class="g-printable" title="screen code 15 ($0F) — glyph 15 — U+2260">
+<canvas data-b="0040F820F81000"></canvas>
+      <span class="code-num">15</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="g-printable" title="screen code 16 ($10) — glyph 16 — U+0030">
+<canvas data-b="708898A8C88870"></canvas>
+      <span class="code-num">16</span>
+    </td>
+    <td class="g-printable" title="screen code 17 ($11) — glyph 17 — U+0031">
+<canvas data-b="20602020202070"></canvas>
+      <span class="code-num">17</span>
+    </td>
+    <td class="g-printable" title="screen code 18 ($12) — glyph 18 — U+0032">
+<canvas data-b="708808102040F8"></canvas>
+      <span class="code-num">18</span>
+    </td>
+    <td class="g-printable" title="screen code 19 ($13) — glyph 19 — U+0033">
+<canvas data-b="F8102010088870"></canvas>
+      <span class="code-num">19</span>
+    </td>
+    <td class="g-printable" title="screen code 20 ($14) — glyph 20 — U+0034">
+<canvas data-b="10305090F81010"></canvas>
+      <span class="code-num">20</span>
+    </td>
+    <td class="g-printable" title="screen code 21 ($15) — glyph 21 — U+0035">
+<canvas data-b="F880F008088870"></canvas>
+      <span class="code-num">21</span>
+    </td>
+    <td class="g-printable" title="screen code 22 ($16) — glyph 22 — U+0036">
+<canvas data-b="304080F0888870"></canvas>
+      <span class="code-num">22</span>
+    </td>
+    <td class="g-printable" title="screen code 23 ($17) — glyph 23 — U+0037">
+<canvas data-b="F8081020202020"></canvas>
+      <span class="code-num">23</span>
+    </td>
+    <td class="g-printable" title="screen code 24 ($18) — glyph 24 — U+0038">
+<canvas data-b="70888870888870"></canvas>
+      <span class="code-num">24</span>
+    </td>
+    <td class="g-printable" title="screen code 25 ($19) — glyph 25 — U+0039">
+<canvas data-b="70888878081060"></canvas>
+      <span class="code-num">25</span>
+    </td>
+    <td class="g-printable" title="screen code 26 ($1A) — glyph 26 — U+002E">
+<canvas data-b="00000000006060"></canvas>
+      <span class="code-num">26</span>
+    </td>
+    <td class="g-printable" title="screen code 27 ($1B) — glyph 27 — U+03C0">
+<canvas data-b="0000F850505098"></canvas>
+      <span class="code-num">27</span>
+    </td>
+    <td class="g-printable" title="screen code 28 ($1C) — glyph 28 — U+0029">
+<canvas data-b="40201010102040"></canvas>
+      <span class="code-num">28</span>
+    </td>
+    <td class="g-printable" title="screen code 29 ($1D) — glyph 29 — U+0028">
+<canvas data-b="10204040402010"></canvas>
+      <span class="code-num">29</span>
+    </td>
+    <td class="g-printable" title="screen code 30 ($1E) — glyph 30 — Exponent sign, negative exponent">
+<canvas data-b="3800E080E080E0"></canvas>
+      <span class="code-num">30</span>
+    </td>
+    <td class="g-printable" title="screen code 31 ($1F) — glyph 31 — Exponent sign — U+1D07">
+<canvas data-b="0000F080E080F0"></canvas>
+      <span class="code-num">31</span>
+    </td>
+  </tr>
+  <tr><th>2_</th>
+    <td class="g-printable" title="screen code 32 ($20) — glyph 32 — U+0041">
+<canvas data-b="708888F8888888"></canvas>
+      <span class="code-num">32</span>
+    </td>
+    <td class="g-printable" title="screen code 33 ($21) — glyph 33 — U+0042">
+<canvas data-b="F08888F08888F0"></canvas>
+      <span class="code-num">33</span>
+    </td>
+    <td class="g-printable" title="screen code 34 ($22) — glyph 34 — U+0043">
+<canvas data-b="70888080808870"></canvas>
+      <span class="code-num">34</span>
+    </td>
+    <td class="g-printable" title="screen code 35 ($23) — glyph 35 — U+0044">
+<canvas data-b="E09088888890E0"></canvas>
+      <span class="code-num">35</span>
+    </td>
+    <td class="g-printable" title="screen code 36 ($24) — glyph 36 — U+0045">
+<canvas data-b="F88080F08080F8"></canvas>
+      <span class="code-num">36</span>
+    </td>
+    <td class="g-printable" title="screen code 37 ($25) — glyph 37 — U+0046">
+<canvas data-b="F88080F0808080"></canvas>
+      <span class="code-num">37</span>
+    </td>
+    <td class="g-printable" title="screen code 38 ($26) — glyph 38 — U+0047">
+<canvas data-b="708880B8888878"></canvas>
+      <span class="code-num">38</span>
+    </td>
+    <td class="g-printable" title="screen code 39 ($27) — glyph 39 — U+0048">
+<canvas data-b="888888F8888888"></canvas>
+      <span class="code-num">39</span>
+    </td>
+    <td class="g-printable" title="screen code 40 ($28) — glyph 40 — U+0049">
+<canvas data-b="70202020202070"></canvas>
+      <span class="code-num">40</span>
+    </td>
+    <td class="g-printable" title="screen code 41 ($29) — glyph 41 — U+004A">
+<canvas data-b="38101010109060"></canvas>
+      <span class="code-num">41</span>
+    </td>
+    <td class="g-printable" title="screen code 42 ($2A) — glyph 42 — U+004B">
+<canvas data-b="8890A0C0A09088"></canvas>
+      <span class="code-num">42</span>
+    </td>
+    <td class="g-printable" title="screen code 43 ($2B) — glyph 43 — U+004C">
+<canvas data-b="808080808080F8"></canvas>
+      <span class="code-num">43</span>
+    </td>
+    <td class="g-printable" title="screen code 44 ($2C) — glyph 44 — U+004D">
+<canvas data-b="88D8A8A8888888"></canvas>
+      <span class="code-num">44</span>
+    </td>
+    <td class="g-printable" title="screen code 45 ($2D) — glyph 45 — U+004E">
+<canvas data-b="8888C8A8988888"></canvas>
+      <span class="code-num">45</span>
+    </td>
+    <td class="g-printable" title="screen code 46 ($2E) — glyph 46 — U+004F">
+<canvas data-b="70888888888870"></canvas>
+      <span class="code-num">46</span>
+    </td>
+    <td class="g-printable" title="screen code 47 ($2F) — glyph 47 — U+0050">
+<canvas data-b="F08888F0808080"></canvas>
+      <span class="code-num">47</span>
+    </td>
+  </tr>
+  <tr><th>3_</th>
+    <td class="g-printable" title="screen code 48 ($30) — glyph 48 — U+0051">
+<canvas data-b="70888888A89068"></canvas>
+      <span class="code-num">48</span>
+    </td>
+    <td class="g-printable" title="screen code 49 ($31) — glyph 49 — U+0052">
+<canvas data-b="F08888F0A09088"></canvas>
+      <span class="code-num">49</span>
+    </td>
+    <td class="g-printable" title="screen code 50 ($32) — glyph 50 — U+0053">
+<canvas data-b="788080700808F0"></canvas>
+      <span class="code-num">50</span>
+    </td>
+    <td class="g-printable" title="screen code 51 ($33) — glyph 51 — U+0054">
+<canvas data-b="F8202020202020"></canvas>
+      <span class="code-num">51</span>
+    </td>
+    <td class="g-printable" title="screen code 52 ($34) — glyph 52 — U+0055">
+<canvas data-b="88888888888870"></canvas>
+      <span class="code-num">52</span>
+    </td>
+    <td class="g-printable" title="screen code 53 ($35) — glyph 53 — U+0056">
+<canvas data-b="88888888885020"></canvas>
+      <span class="code-num">53</span>
+    </td>
+    <td class="g-printable" title="screen code 54 ($36) — glyph 54 — U+0057">
+<canvas data-b="888888A8A8D888"></canvas>
+      <span class="code-num">54</span>
+    </td>
+    <td class="g-printable" title="screen code 55 ($37) — glyph 55 — U+0058">
+<canvas data-b="88885020508888"></canvas>
+      <span class="code-num">55</span>
+    </td>
+    <td class="g-printable" title="screen code 56 ($38) — glyph 56 — U+0059">
+<canvas data-b="88885020202020"></canvas>
+      <span class="code-num">56</span>
+    </td>
+    <td class="g-printable" title="screen code 57 ($39) — glyph 57 — U+005A">
+<canvas data-b="F80810204080F8"></canvas>
+      <span class="code-num">57</span>
+    </td>
+    <td class="g-printable" title="screen code 58 ($3A) — glyph 58">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">58</span>
+    </td>
+    <td class="g-printable" title="screen code 59 ($3B) — glyph 59">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">59</span>
+    </td>
+    <td class="g-printable" title="screen code 60 ($3C) — glyph 60">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">60</span>
+    </td>
+    <td class="g-printable" title="screen code 61 ($3D) — glyph 61">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">61</span>
+    </td>
+    <td class="g-printable" title="screen code 62 ($3E) — glyph 62">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">62</span>
+    </td>
+    <td class="g-printable" title="screen code 63 ($3F) — glyph 63">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">63</span>
+    </td>
+  </tr>
+  <tr><th>4_</th>
+    <td class="g-printable" title="screen code 64 ($40) — glyph 64 — U+0061">
+<canvas data-b="00007008788878"></canvas>
+      <span class="code-num">64</span>
+    </td>
+    <td class="g-printable" title="screen code 65 ($41) — glyph 65 — U+0062">
+<canvas data-b="8080B0C8888870"></canvas>
+      <span class="code-num">65</span>
+    </td>
+    <td class="g-printable" title="screen code 66 ($42) — glyph 66 — U+0063">
+<canvas data-b="00007080808870"></canvas>
+      <span class="code-num">66</span>
+    </td>
+    <td class="g-printable" title="screen code 67 ($43) — glyph 67 — U+0064">
+<canvas data-b="08086898888878"></canvas>
+      <span class="code-num">67</span>
+    </td>
+    <td class="g-printable" title="screen code 68 ($44) — glyph 68 — U+0065">
+<canvas data-b="00007088F88070"></canvas>
+      <span class="code-num">68</span>
+    </td>
+    <td class="g-printable" title="screen code 69 ($45) — glyph 69 — U+0066">
+<canvas data-b="10282070202020"></canvas>
+      <span class="code-num">69</span>
+    </td>
+    <td class="g-printable" title="screen code 70 ($46) — glyph 70 — U+0067">
+<canvas data-b="00007888780870"></canvas>
+      <span class="code-num">70</span>
+    </td>
+    <td class="g-printable" title="screen code 71 ($47) — glyph 71 — U+0068">
+<canvas data-b="8080B0C8888888"></canvas>
+      <span class="code-num">71</span>
+    </td>
+    <td class="g-printable" title="screen code 72 ($48) — glyph 72 — U+0069">
+<canvas data-b="20006020202070"></canvas>
+      <span class="code-num">72</span>
+    </td>
+    <td class="g-printable" title="screen code 73 ($49) — glyph 73 — U+006A">
+<canvas data-b="10001010109060"></canvas>
+      <span class="code-num">73</span>
+    </td>
+    <td class="g-printable" title="screen code 74 ($4A) — glyph 74 — U+006B">
+<canvas data-b="40404850605048"></canvas>
+      <span class="code-num">74</span>
+    </td>
+    <td class="g-printable" title="screen code 75 ($4B) — glyph 75 — U+006C">
+<canvas data-b="60202020202070"></canvas>
+      <span class="code-num">75</span>
+    </td>
+    <td class="g-printable" title="screen code 76 ($4C) — glyph 76 — U+006D">
+<canvas data-b="0000D0A8A8A8A8"></canvas>
+      <span class="code-num">76</span>
+    </td>
+    <td class="g-printable" title="screen code 77 ($4D) — glyph 77 — U+006E">
+<canvas data-b="0000B0C8888888"></canvas>
+      <span class="code-num">77</span>
+    </td>
+    <td class="g-printable" title="screen code 78 ($4E) — glyph 78 — U+006F">
+<canvas data-b="00007088888870"></canvas>
+      <span class="code-num">78</span>
+    </td>
+    <td class="g-printable" title="screen code 79 ($4F) — glyph 79 — U+0070">
+<canvas data-b="0000F088F08080"></canvas>
+      <span class="code-num">79</span>
+    </td>
+  </tr>
+  <tr><th>5_</th>
+    <td class="g-printable" title="screen code 80 ($50) — glyph 80 — U+0071">
+<canvas data-b="00007888780808"></canvas>
+      <span class="code-num">80</span>
+    </td>
+    <td class="g-printable" title="screen code 81 ($51) — glyph 81 — U+0072">
+<canvas data-b="00005860404040"></canvas>
+      <span class="code-num">81</span>
+    </td>
+    <td class="g-printable" title="screen code 82 ($52) — glyph 82 — U+0073">
+<canvas data-b="000078807008F0"></canvas>
+      <span class="code-num">82</span>
+    </td>
+    <td class="g-printable" title="screen code 83 ($53) — glyph 83 — U+0074">
+<canvas data-b="00207020202810"></canvas>
+      <span class="code-num">83</span>
+    </td>
+    <td class="g-printable" title="screen code 84 ($54) — glyph 84 — U+0075">
+<canvas data-b="00008888889868"></canvas>
+      <span class="code-num">84</span>
+    </td>
+    <td class="g-printable" title="screen code 85 ($55) — glyph 85 — U+0076">
+<canvas data-b="00008888885020"></canvas>
+      <span class="code-num">85</span>
+    </td>
+    <td class="g-printable" title="screen code 86 ($56) — glyph 86 — U+0077">
+<canvas data-b="00008888A8A850"></canvas>
+      <span class="code-num">86</span>
+    </td>
+    <td class="g-printable" title="screen code 87 ($57) — glyph 87 — U+0078">
+<canvas data-b="0000C830206098"></canvas>
+      <span class="code-num">87</span>
+    </td>
+    <td class="g-printable" title="screen code 88 ($58) — glyph 88 — U+0079">
+<canvas data-b="000088483020C0"></canvas>
+      <span class="code-num">88</span>
+    </td>
+    <td class="g-printable" title="screen code 89 ($59) — glyph 89 — U+007A">
+<canvas data-b="0000F8102040F8"></canvas>
+      <span class="code-num">89</span>
+    </td>
+    <td class="g-printable" title="screen code 90 ($5A) — glyph 90">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">90</span>
+    </td>
+    <td class="g-printable" title="screen code 91 ($5B) — glyph 91">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">91</span>
+    </td>
+    <td class="g-printable" title="screen code 92 ($5C) — glyph 92 — U+003F">
+<canvas data-b="70880810200020"></canvas>
+      <span class="code-num">92</span>
+    </td>
+    <td class="g-printable" title="screen code 93 ($5D) — glyph 93 — U+002C">
+<canvas data-b="00000000602040"></canvas>
+      <span class="code-num">93</span>
+    </td>
+    <td class="g-printable" title="screen code 94 ($5E) — glyph 94 — U+003B">
+<canvas data-b="00606000602040"></canvas>
+      <span class="code-num">94</span>
+    </td>
+    <td class="g-printable" title="screen code 95 ($5F) — glyph 95 — U+003A">
+<canvas data-b="00606000606000"></canvas>
+      <span class="code-num">95</span>
+    </td>
+  </tr>
+  <tr><th>6_</th>
+    <td class="g-printable" title="screen code 96 ($60) — glyph 96 — U+25CB">
+<canvas data-b="00708888887000"></canvas>
+      <span class="code-num">96</span>
+    </td>
+    <td class="g-printable" title="screen code 97 ($61) — glyph 97 — U+03A3">
+<canvas data-b="F88840204088F8"></canvas>
+      <span class="code-num">97</span>
+    </td>
+    <td class="g-printable" title="screen code 98 ($62) — glyph 98 — U+00B0">
+<canvas data-b="60909060000000"></canvas>
+      <span class="code-num">98</span>
+    </td>
+    <td class="g-printable" title="screen code 99 ($63) — glyph 99 — U+25B3">
+<canvas data-b="00002050F80000"></canvas>
+      <span class="code-num">99</span>
+    </td>
+    <td class="g-printable" title="screen code 100 ($64) — glyph 100 — U+0040">
+<canvas data-b="70880868A8A870"></canvas>
+      <span class="code-num">100</span>
+    </td>
+    <td class="g-printable" title="screen code 101 ($65) — glyph 101 — U+00D7">
+<canvas data-b="00885020508800"></canvas>
+      <span class="code-num">101</span>
+    </td>
+    <td class="g-printable" title="screen code 102 ($66) — glyph 102 — U+00F7">
+<canvas data-b="002000F8002000"></canvas>
+      <span class="code-num">102</span>
+    </td>
+    <td class="g-printable" title="screen code 103 ($67) — glyph 103 — U+2660">
+<canvas data-b="2070F8F8A82070"></canvas>
+      <span class="code-num">103</span>
+    </td>
+    <td class="g-printable" title="screen code 104 ($68) — glyph 104 — U+2190">
+<canvas data-b="002040F8402000"></canvas>
+      <span class="code-num">104</span>
+    </td>
+    <td class="g-printable" title="screen code 105 ($69) — glyph 105 — U+2665">
+<canvas data-b="0050F8F8702000"></canvas>
+      <span class="code-num">105</span>
+    </td>
+    <td class="g-printable" title="screen code 106 ($6A) — glyph 106 — U+2666">
+<canvas data-b="002070F8702000"></canvas>
+      <span class="code-num">106</span>
+    </td>
+    <td class="g-printable" title="screen code 107 ($6B) — glyph 107 — U+2663">
+<canvas data-b="7020F8F8202070"></canvas>
+      <span class="code-num">107</span>
+    </td>
+    <td class="g-printable" title="screen code 108 ($6C) — glyph 108 — U+03BC">
+<canvas data-b="00009090E88080"></canvas>
+      <span class="code-num">108</span>
+    </td>
+    <td class="g-printable" title="screen code 109 ($6D) — glyph 109 — U+03A9">
+<canvas data-b="708888885050D8"></canvas>
+      <span class="code-num">109</span>
+    </td>
+    <td class="g-printable" title="screen code 110 ($6E) — glyph 110 — U+2193">
+<canvas data-b="20202020A87020"></canvas>
+      <span class="code-num">110</span>
+    </td>
+    <td class="g-printable" title="screen code 111 ($6F) — glyph 111 — U+2192">
+<canvas data-b="002010F8102000"></canvas>
+      <span class="code-num">111</span>
+    </td>
+  </tr>
+  <tr><th>7_</th>
+    <td class="g-printable" title="screen code 112 ($70) — glyph 112 — U+0025">
+<canvas data-b="C0C81020409818"></canvas>
+      <span class="code-num">112</span>
+    </td>
+    <td class="g-printable" title="screen code 113 ($71) — glyph 113 — U+00A5">
+<canvas data-b="8850F820F82020"></canvas>
+      <span class="code-num">113</span>
+    </td>
+    <td class="g-printable" title="screen code 114 ($72) — glyph 114 — U+25A1">
+<canvas data-b="00F8888888F800"></canvas>
+      <span class="code-num">114</span>
+    </td>
+    <td class="g-printable" title="screen code 115 ($73) — glyph 115 — U+005B">
+<canvas data-b="70404040404070"></canvas>
+      <span class="code-num">115</span>
+    </td>
+    <td class="g-printable" title="screen code 116 ($74) — glyph 116 — U+0026">
+<canvas data-b="6090A040A89068"></canvas>
+      <span class="code-num">116</span>
+    </td>
+    <td class="g-printable" title="screen code 117 ($75) — glyph 117 — U+005F">
+<canvas data-b="000000000000F8"></canvas>
+      <span class="code-num">117</span>
+    </td>
+    <td class="g-printable" title="screen code 118 ($76) — glyph 118 — U+0027">
+<canvas data-b="60204000000000"></canvas>
+      <span class="code-num">118</span>
+    </td>
+    <td class="g-printable" title="screen code 119 ($77) — glyph 119 — U+00B7">
+<canvas data-b="00000060600000"></canvas>
+      <span class="code-num">119</span>
+    </td>
+    <td class="g-printable" title="screen code 120 ($78) — glyph 120 — U+005D">
+<canvas data-b="70101010101070"></canvas>
+      <span class="code-num">120</span>
+    </td>
+    <td class="g-printable" title="screen code 121 ($79) — glyph 121 — U+25A0">
+<canvas data-b="F8F8F8F8F8F8F8"></canvas>
+      <span class="code-num">121</span>
+    </td>
+    <td class="g-printable" title="screen code 122 ($7A) — glyph 122">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">122</span>
+    </td>
+    <td class="g-printable" title="screen code 123 ($7B) — glyph 123">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">123</span>
+    </td>
+    <td class="g-printable" title="screen code 124 ($7C) — glyph 124">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">124</span>
+    </td>
+    <td class="g-printable" title="screen code 125 ($7D) — glyph 125">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">125</span>
+    </td>
+    <td class="g-printable" title="screen code 126 ($7E) — glyph 126">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">126</span>
+    </td>
+    <td class="g-printable" title="screen code 127 ($7F) — glyph 127">
+<canvas data-b="00000000000000"></canvas>
+      <span class="code-num">127</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell for the glyph number, the inversion and the notes. Codes are in decimal.</p>
 </div>
 </dialog>
 
@@ -3515,6 +6233,7 @@
 
 </div>
 </dialog>
+
 
 
 
@@ -3571,6 +6290,15 @@
   <tr><td rowspan="1">Musical notes</td>      <td><code>FX700P_core</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>The command list has no sound command.</td></tr>
+  <tr><td rowspan="3">Firmware commands</td>      <td><code>FX700P</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the machine runs BASIC only.</td></tr>
+  <tr>      <td><code>PB100</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the machine runs BASIC only.</td></tr>
+  <tr>      <td><code>TRS80_PC4</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the machine runs BASIC only.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -3579,8 +6307,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
-<script src="../static/dialect.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script src="../static/dialect.js?v=1795889278"></script>
 </body>
 </html>

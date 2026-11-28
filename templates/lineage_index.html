@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_lineage.html" import legend with context %}
+{% block title %}Lineage{% endblock %}
+{% macro family_list(parent_id) %}
+<ul class="family-list">
+{% for f in L.by_parent[parent_id] %}
+  <li><a href="{{ root }}{{ f.url }}"><code>{{ f.code }}</code> {{ f.name }}</a> <small>{{ f.n_nodes }} nodes</small>
+    {% if L.by_parent[f.id] %}{{ family_list(f.id) }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{% block content %}
+<h1>Lineage</h1>
+<p class="subtitle">The family tree of the BASIC dialects: which one descends from which, who produced it and who wrote it. A node is any BASIC of the genealogy, documented in the encyclopedia or not.</p>
+<p>{{ L.stats.nodes }} nodes, {{ L.stats.documented }} of them documented in the encyclopedia.
+  Read on a source: {{ L.stats.VERIFIED }}; not yet: {{ L.stats.UNVERIFIED }}; in doubt: {{ L.stats.DOUBT }}.
+  <a href="{{ root }}lineage/parties.html">Producers and developers</a></p>
+{{ legend() }}
+<h2>Families</h2>
+{{ family_list(none) }}
+{% if L.groups %}
+<h2>Groups of unrelated nodes</h2>
+<p class="note">Membership says nothing about descent.</p>
+{% for g in L.groups %}
+<h3>{{ g.name }}</h3>
+{% if g.description %}<div class="md">{{ g.description|md }}</div>{% endif %}
+<ul>{% for n in g.members %}<li><a href="{{ root }}{{ n.anchor }}">{{ n.name }}</a> <small>{{ n.family.name }}</small></li>{% endfor %}</ul>
+{% endfor %}
+{% endif %}
+{% if L.reserves %}
+<h2>Open reserves</h2>
+<p class="note">Doubts on the derivation of one or more nodes.</p>
+<ol class="reserves">
+{% for r in L.reserves %}
+  <li value="{{ r.number }}">{{ r.text|mdi }}{% if r.resolved %} <span class="tag">resolved</span>{% endif %}
+    <small>{% for n in r.nodes %}<a href="{{ root }}{{ n.anchor }}">{{ n.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</small></li>
+{% endfor %}
+</ol>
+{% endif %}
+{% endblock %}

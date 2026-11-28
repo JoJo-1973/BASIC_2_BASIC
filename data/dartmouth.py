@@ -40,8 +40,22 @@ ID = 200000                       # offset of every explicit id of this dialect
 # References to the base data (data/base.sql)
 # ---------------------------------------------------------------------
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
-CATEGORY = {"STATEMENT": 1, "COMMAND": 2, "FUNCTION": 3, "OPERATOR": 4,
-            "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
+
+
+def category_id(cat):
+    """The category COMMAND is no longer used (2026-11-27): an entry written here as a COMMAND is
+    stored as a STATEMENT with usage_mode DIRECT (see usage_mode())."""
+    return CATEGORY["STATEMENT" if cat == "COMMAND" else cat]
+
+
+def usage_mode(e, explicit=None):
+    """entry.usage_mode: an explicit value, else DIRECT for the commands typed at the terminal to manage the
+    system (written as COMMAND), PROGRAM for every other statement: in Dartmouth BASIC (a compiler) the line
+    between the two is sharp (decision of the editor, 2026-11-27). STOP is the one exception (key usage)."""
+    if explicit or e.get("usage"):
+        return explicit or e["usage"]
+    return {"COMMAND": "DIRECT", "STATEMENT": "PROGRAM"}.get(e["cat"])
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
 
@@ -324,6 +338,11 @@ FEATURES_1 = [
      "Five zones of 15 characters on a 75-character line: from the 2nd edition manual [2] p. 31; the May manual "
      "only shows that commas separate the printed values."),
     ("VARIABLE_TAB_STOPS", "No", False, None),
+    ("ARRAY_BASE", "1", False,
+     "Lists and tables numbered from 1 (1 to 10 without DIM): from source [5] and Kurtz [9], since Part II of the "
+     "May manual is missing. Subscript 0 came with the 2nd edition."),
+    ("STRING_STORAGE", "None", False, "No string variables: text appears only as labels in PRINT. Strings came with "
+                                      "the 4th edition."),
 ]
 
 ERRORS_1 = [
@@ -409,7 +428,7 @@ ENTRIES_1 = [
       notes="A saved program stays available for about a month; it is called back with HELLO and the answer OLD "
             "[1] p. 18.", page="18"),
     E("STOP", "COMMAND", "Stops whatever is going on, even while the Teletype is typing at full speed.", [
-        F(S(K("STOP")), {}, [("PROG_BREAK", "FULL", None)], orig="STOP")],
+        F(S(K("STOP")), {}, [("PROG_BREAK", "FULL", None)], orig="STOP", title="Typed")],
       notes="The letters do not show until the typing has stopped, but the command works [1] p. 18.", page="18"),
     # ---------------------------------------------------------- statements
     E("LET", "STATEMENT", "Computes the value of a formula and gives it to a variable.", [
@@ -720,6 +739,7 @@ MACHINE_TABLES = [
     ("SCREEN_CODES", "COMPLETE", "No screen: output on paper. These rows only link each printed code (32-95) to the "
                                  "glyph with the same number."),
     ("COLORS", "NOT_APPLICABLE", "Output on paper."),
+    ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor: BASIC is a compiler of the time-sharing system."),
 ]
 
 # =====================================================================
@@ -738,6 +758,8 @@ FEATURES_2 = [
      "value minus one step: after `FOR Z = 2 TO -2` Z is 1 [2] p. 30. Checked on DTSS-Win (compiler of February "
      "1965)."),
     ("TAB_ZONE_WIDTH", "15 columns", False, "Five zones of 15 characters on a 75-character line [2] p. 31."),
+    ("ARRAY_BASE", "0", True, "Subscripts from 0 to 10 without DIM [2] pp. 36-37. Checked on DTSS-Win (compiler of "
+                              "February 1965): `LET A(0) = 1` works."),
 ]
 KEYWORDS_2 = [("NEW", None), ("OLD", None), ("SCRATCH", None), ("RENAME", None), ("CATALOG", None),
               ("UNSAVE", None), (";", "Packed output in PRINT.")]
@@ -745,6 +767,7 @@ KEYWORDS_2 = [("NEW", None), ("OLD", None), ("SCRATCH", None), ("RENAME", None),
 _print1 = find(ENTRIES_1, "PRINT", "STATEMENT")
 PRINT_SEP_2 = C(L(","), L(";"))
 _for1, _next1 = find(ENTRIES_1, "FOR...TO...STEP", "STATEMENT"), find(ENTRIES_1, "NEXT", "STATEMENT")
+_stop1 = find(ENTRIES_1, "STOP", "COMMAND")
 ENTRIES_2 = [
     redo(_for1, "The loop variable can be any unsubscripted variable (FOR X1).",
          forms=[F(S(K("FOR"), P("v", "NUM_VAR"), K("="), P("f1"), K("TO"), P("f2"), O(S(K("STEP"), P("f3")))),
@@ -781,9 +804,15 @@ ENTRIES_2 = [
                   {"n": dict(descr="First line to list.", limit=(1, 99999))},
                   [("PROG_LIST", "FULL", None)], orig="LIST - XXXXX")],
          notes="Typing S stops the listing.", page="20", src=None),
-    E("STOP", "STATEMENT", "Stops the program.", [
-        F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None)], orig="STOP")],
-      notes="It can replace a GO TO the END line where a program has several ends [2] p. 45.", page="45"),
+    # STOP was a command in the 1st edition and becomes also a statement: with the category COMMAND gone
+    # (2026-11-27) they are one entry with two forms.
+    redo(_stop1, "Also a statement: STOP in a program stops it [2] p. 45.",
+         descr="Typed, stops whatever is going on; in a program, stops the program.",
+         forms=[dict(copy.deepcopy(_stop1["forms"][0]), title="Typed"),
+                F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None)], orig="STOP", title="In a program")],
+         notes=((_stop1["notes"] + "\n\n") if _stop1["notes"] else "") +
+               "In a program it can replace a GO TO the END line where a program has several ends [2] p. 45.",
+         page="45", src=None, usage="BOTH"),
     redo(_print1, "The semicolon packs the output: the next item starts at the next multiple of three characters.",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(PRINT_SEP_2, PRINT_ITEM_1), min=0), O(PRINT_SEP_2)))),
                   {"label": dict(descr="Text in quotes, typed as it is; it fills whole zones."),
@@ -806,7 +835,7 @@ EXAMPLES_2 = {
                           "1965).", verified=True)],
 
     "STOP": [X("Two ends", '10 READ X\n20 IF X < 0 THEN 50\n30 PRINT SQR(X)\n40 STOP\n50 PRINT "NEGATIVE"\n'
-                           '60 DATA 16\n99 END', "4")],
+                           '60 DATA 16\n99 END', "4", form=2)],
     "PRINT": [X("Zones and packed output", "10 PRINT 1, 2, 3\n20 PRINT 1; 2; 3\n30 END",
                 " 1             2             3\n 1    2    3", "Comma: zones of 15; semicolon: multiples of 3.")],
     "LIST": [X("List from a line", "LIST-100", None, "The program from line 100 on.", manual=True, page="18")],
@@ -1094,6 +1123,11 @@ FEATURES_4 = [
      "The start, limit and step are computed once; the body may change the variable, and the end test uses its "
      "current value [4] p. 37."),
     ("VARIABLE_TAB_STOPS", "No", False, "TAB(n) in PRINT moves to column n (0-74), but there are no tab stops."),
+    ("ARRAY_BASE", "0", False,
+     "Subscripts start from 0, as in the 2nd and 3rd editions, but the MAT statements ignore row and column 0, which "
+     "still take room: for MAT the first element is (1,1) [4] pp. 53-61, [9]. In the 3rd edition MAT counted from 0."),
+    ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond", False,
+     "No fixed maximum length; a string longer than 60 characters needs a DIM, e.g. `DIM A$(1000)` [4] p. 75."),
 ]
 ERRORS_4 = [
     ("INCORRECT_FORMAT", "ILLEGAL FORMAT", "The form of the statement is wrong [4] p. 70.", "REPLACE"),
@@ -1364,6 +1398,8 @@ PARAMETER_KINDS_C = [
     ("MATRIX_NAME", "Matrix name", "ARRAY_NAME", None, None, "A list (vector) or table (matrix) with a DIM."),
 ]
 FEATURES_C = [
+    ("ARRAY_BASE", "1", False, "Lists and tables start with element 1, not 0: the manual says \"matrices\" "
+                               "for both [2] p. 51 (reading confirmed by the editor)."),
     ("TAB_ZONE_WIDTH", "8 zones per line", False,
      "The high-speed printer prints 8 numbers per line, up to 18 in packed format [2] p. 50; the width of a zone is "
      "not given."),
@@ -1374,7 +1410,10 @@ KEYWORDS_C = [("EQU", None), ("NQU", None), ("LSS", None), ("LQU", None),
               ("ZER", None), ("CON", None), ("IDN", None), ("TRN", None), ("INV", None)]
 
 CARD_INF = "Inferred: Card BASIC is run from a deck of cards, and the manual does not describe Teletype commands for it."
-ENTRIES_C = [REMOVE(_c, "COMMAND", CARD_INF) for _c in ("HELLO", "RUN", "LIST", "SAVE", "STOP", "NEW", "OLD",
+_stop2 = find(ENTRIES_2, "STOP", "COMMAND")
+ENTRIES_C = [redo(_stop2, "Only the statement: on cards nothing is typed at the Teletype (inferred).",
+                  forms=[copy.deepcopy(_stop2["forms"][1])], src=None, usage="PROGRAM")]
+ENTRIES_C += [REMOVE(_c, "COMMAND", CARD_INF) for _c in ("HELLO", "RUN", "LIST", "SAVE", "NEW", "OLD",
                                                         "SCRATCH", "RENAME", "CATALOG", "UNSAVE")]
 ENTRIES_C += [REMOVE(_op, "OPERATOR", "Relations are written as three-letter words on the cards [2] p. 50.")
               for _op in ("=", "<>", "<", "<=", ">", ">=")]
@@ -1420,6 +1459,9 @@ ENTRY_ERRORS_C = {
     "MAT READ": [EE("DIMENSION_TOO_LARGE", "More than the limits of [2] p. 51.")],
 }
 EXAMPLES_C = {
+    "STOP": [X("Two ends", "10 READ X\n20 IF X LSS 0 THEN 50\n30 PRINT SQR(X)\n40 STOP\n50 PRINT 'NEGATIVE'\n"
+                           "99 END\n16", "4", "The 2nd edition example on cards: relation LSS, single quotes, the "
+                           "data deck after END.", form=1)],
     "EQU": [X("Equal", "10 READ A\n20 IF A EQU 2 THEN 50\n30 PRINT 'NO'\n40 STOP\n50 PRINT 'YES'\n60 END\n2", "YES",
               "The last card is the data deck.")],
     "LSS": [X("Less than", "10 IF 1 LSS 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES")],
@@ -1744,7 +1786,7 @@ EXAMPLES_2.setdefault('PRINT', []).extend([
     X('Plot of the normal curve', '100 REM PLOT A NORMAL DISTRIBUTION CURVE\n110\n120 DEF FNN(X) = EXP(-(X↑2/2))/SQR(2*3.14159265)\n130\n140 FOR X = -2 TO 2 STEP .1\n150 LET Y = FNN(X)\n160 LET Y = INT(100*Y)\n170 FOR Z = 1 TO Y\n180 PRINT " ";\n190 NEXT Z\n200 PRINT "*"\n210 NEXT X\n220 END', None, 'From the DTSS-Win simulator files (LIB/NORMAL). The file writes the power as ^, the ASCII character with the code of ↑ (94). Lines 110 and 130 are empty.', manual=True, src=SRC_DTSSWIN, page='LIB/NORMAL'),
 ])
 EXAMPLES_2.setdefault('STOP', []).extend([
-    X('Compiling long expressions', '005 STOP\n010 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n020 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n030 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n040 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n999 END', None, 'From the DTSS-Win simulator files (BASTIM). A test of the compiler: STOP ends the run before the long LETs, which are only compiled.', manual=True, src=SRC_DTSSWIN, page='BASTIM'),
+    X('Compiling long expressions', '005 STOP\n010 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n020 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n030 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n040 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n999 END', None, 'From the DTSS-Win simulator files (BASTIM). A test of the compiler: STOP ends the run before the long LETs, which are only compiled.', manual=True, src=SRC_DTSSWIN, page='BASTIM', form=2),
 ])
 EXAMPLES_3.setdefault('INPUT', []).extend([
     X('Ask for a move', '10 PRINT "YOUR MOVE";\n20 INPUT N\n30 PRINT N\n40 END', 'YOUR MOVE?', 'From the DTSS-Win simulator files (BASINP).', manual=True, src=SRC_DTSSWIN, page='BASINP'),
@@ -2012,15 +2054,16 @@ def generate():
             src = e["src"] or ld["src"]
             if e["remove"]:
                 assert prev, key
-                w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]],
+                w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                     operation="REMOVE", redefines_id=prev["id"], difference_notes=e["diff"])))
                 del entry_latest[key]
                 continue
             assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
             w(f"-- {e['name']} ({e['cat']})")
-            w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]],
+            w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
-                                description=e["descr"], difference_notes=e["diff"], notes=e["notes"])))
+                                description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
+                                usage_mode=usage_mode(e))))
             w(row("entry_source", dict(entry_id=eid, source_id=src, page=e["page"])))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -26,21 +26,35 @@
 <p class="dialect-header">
   <code>SINCLAIR_ZX80_4K</code>
  · John Grant (Nine Tiles) · 1980  · <a href="../machines/ZX80.html">Sinclair ZX80</a> (rom)</p>
-<div class="md"><p>Integer-only BASIC. Statement keywords are entered with a single key.</p></div>
+<div class="md"><p>Integer-only BASIC.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>48</small></a>
-<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#program" data-panel>Program in memory</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>356</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#procedures" data-panel>Procedures <small>1</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>227</small></a>
 </nav>
+
+<section class="lineage-block">
+<h2 id="lineage">Ancestors and descendants</h2>
+<p>In the genealogy: <a href="../lineage/family-10.html#n-SINCLAIR-4K-BASIC-ZX80">Sinclair 4K BASIC (ZX80)</a>
+  <small>· <a href="../lineage/family-10.html">Sinclair</a> · 1980</small></p>
+<div class="lineage-cols">
+  <div><h3>Ancestors <small>0</small></h3>
+<p class="note">None recorded.</p></div>
+  <div><h3>Descendants <small>6</small></h3>
+<ul><li><a href="../lineage/family-10.html#n-SINCLAIR-8K-BASIC-ZX81">Sinclair 8K BASIC (ZX81)</a> <small>child · 1981</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-48-BASIC">Sinclair 48 BASIC</a> <small>2 generations down · 1982</small></li><li><a href="../lineage/family-10.html#n-BETA-BASIC">Beta BASIC</a> <small>3 generations down · 1983</small></li><li><a href="../lineage/family-10.html#n-LASER-BASIC">Laser BASIC</a> <small>3 generations down · 1986</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-128-PLUS-3-BASIC">Sinclair 128 / +3 BASIC</a> <small>3 generations down · 1985–1987</small></li><li><a href="../lineage/family-10.html#n-YS-MEGABASIC">YS MegaBasic</a> <small>3 generations down · 1984</small></li></ul>
+</div>
+</div>
+<p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
+
+</section>
 
 <h2 id="entries">Entries <small>42</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (16)</option>
-<option value="COMMAND">Direct commands (6)</option>
+<option value="STATEMENT">Statements (22)</option>
 <option value="FUNCTION">Functions (8)</option>
 <option value="OPERATOR">Operators (12)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -64,6 +78,11 @@
     <td class="name"><a href="../entries/CLS-19.html">CLS</a>
 </td>
     <td>Clears the upper part of the screen.</td>
+  </tr>
+  <tr data-text="CONTINUE Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1." data-entry="4">
+    <td class="name"><a href="../entries/CONTINUE-4.html">CONTINUE</a>
+</td>
+    <td>Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.</td>
   </tr>
   <tr data-text="DIM Creates an array with subscripts from 0 to n." data-entry="17">
     <td class="name"><a href="../entries/DIM-17.html">DIM</a>
@@ -92,13 +111,28 @@
   </tr>
   <tr data-text="INPUT Reads a value from the keyboard and assigns it to a variable." data-entry="9">
     <td class="name"><a href="../entries/INPUT-9.html">INPUT</a>
-</td>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Reads a value from the keyboard and assigns it to a variable.</td>
   </tr>
   <tr data-text="LET Assigns a value to a variable." data-entry="7">
     <td class="name"><a href="../entries/LET-7.html">LET</a>
 </td>
     <td>Assigns a value to a variable.</td>
+  </tr>
+  <tr data-text="LIST Lists the program from a given line, which becomes the current line." data-entry="1">
+    <td class="name"><a href="../entries/LIST-1.html">LIST</a>
+</td>
+    <td>Lists the program from a given line, which becomes the current line.</td>
+  </tr>
+  <tr data-text="LOAD Loads from tape system variables, program and variables saved with SAVE." data-entry="6">
+    <td class="name"><a href="../entries/LOAD-6.html">LOAD</a>
+</td>
+    <td>Loads from tape system variables, program and variables saved with SAVE.</td>
+  </tr>
+  <tr data-text="NEW Returns the computer to its power-on state: erases program and variables." data-entry="3">
+    <td class="name"><a href="../entries/NEW-3.html">NEW</a>
+</td>
+    <td>Returns the computer to its power-on state: erases program and variables.</td>
   </tr>
   <tr data-text="NEXT Increments the counter and goes back to the statement after FOR if it has not passed the end value." data-entry="15">
     <td class="name"><a href="../entries/NEXT-15.html">NEXT</a>
@@ -130,39 +164,6 @@
 </td>
     <td>Goes back to the line after the last GO SUB executed.</td>
   </tr>
-  <tr data-text="STOP Stops the program with code 9; CONTINUE resumes from the next line." data-entry="16">
-    <td class="name"><a href="../entries/STOP-16.html">STOP</a>
-</td>
-    <td>Stops the program with code 9; CONTINUE resumes from the next line.</td>
-  </tr>
-  </tbody>
-</table>
-
-</section>
-<section class="category-entries" data-category="COMMAND">
-<h3>Direct commands</h3>
-  <table class="entries">
-  <tbody>
-  <tr data-text="CONTINUE Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1." data-entry="4">
-    <td class="name"><a href="../entries/CONTINUE-4.html">CONTINUE</a>
-</td>
-    <td>Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.</td>
-  </tr>
-  <tr data-text="LIST Lists the program from a given line, which becomes the current line." data-entry="1">
-    <td class="name"><a href="../entries/LIST-1.html">LIST</a>
-</td>
-    <td>Lists the program from a given line, which becomes the current line.</td>
-  </tr>
-  <tr data-text="LOAD Loads from tape system variables, program and variables saved with SAVE." data-entry="6">
-    <td class="name"><a href="../entries/LOAD-6.html">LOAD</a>
-</td>
-    <td>Loads from tape system variables, program and variables saved with SAVE.</td>
-  </tr>
-  <tr data-text="NEW Returns the computer to its power-on state: erases program and variables." data-entry="3">
-    <td class="name"><a href="../entries/NEW-3.html">NEW</a>
-</td>
-    <td>Returns the computer to its power-on state: erases program and variables.</td>
-  </tr>
   <tr data-text="RUN Runs the program: same as CLEAR followed by GO TO n." data-entry="2">
     <td class="name"><a href="../entries/RUN-2.html">RUN</a>
 </td>
@@ -172,6 +173,11 @@
     <td class="name"><a href="../entries/SAVE-5.html">SAVE</a>
 </td>
     <td>Saves system variables, program and variables to tape, preceded by 5 seconds of silence.</td>
+  </tr>
+  <tr data-text="STOP Stops the program with code 9; CONTINUE resumes from the next line." data-entry="16">
+    <td class="name"><a href="../entries/STOP-16.html">STOP</a>
+</td>
+    <td>Stops the program with code 9; CONTINUE resumes from the next line.</td>
   </tr>
   </tbody>
 </table>
@@ -340,150 +346,366 @@
   <tbody>
   <tr><td><a class="kw" href="../keywords/quote-1.html">&#34;</a></td>
       <td><code>SHIFT + Y</code></td>
-<td><code>$01</code></td></tr>
+<td class="tokens"><code>$01</code></td></tr>
   <tr><td><a class="kw" href="../keywords/lparen-7.html">(</a></td>
       <td><code>SHIFT + I</code></td>
-<td><code>$DA</code></td></tr>
+<td class="tokens"><code>$DA</code></td></tr>
   <tr><td><a class="kw" href="../keywords/rparen-6.html">)</a></td>
       <td><code>SHIFT + O</code></td>
-<td><code>$D9</code></td></tr>
+<td class="tokens"><code>$D9</code></td></tr>
   <tr><td><a class="kw" href="../keywords/star-11.html">*</a></td>
       <td><code>SHIFT + P</code></td>
-<td><code>$DE</code></td></tr>
+<td class="tokens"><code>$DE</code></td></tr>
   <tr><td><a class="kw" href="../keywords/star-star-15.html">**</a></td>
       <td><code>SHIFT + H</code></td>
-<td><code>$E2</code></td></tr>
+<td class="tokens"><code>$E2</code></td></tr>
   <tr><td><a class="kw" href="../keywords/plus-10.html">+</a></td>
       <td><code>SHIFT + K</code></td>
-<td><code>$DD</code></td></tr>
+<td class="tokens"><code>$DD</code></td></tr>
   <tr><td><a class="kw" href="../keywords/comma-5.html">,</a></td>
       <td><code>SHIFT + .</code></td>
-<td><code>$D8</code></td></tr>
+<td class="tokens"><code>$D8</code></td></tr>
   <tr><td><a class="kw" href="../keywords/minus-9.html">-</a></td>
       <td><code>SHIFT + J</code></td>
-<td><code>$DC</code></td></tr>
+<td class="tokens"><code>$DC</code></td></tr>
   <tr><td><a class="kw" href="../keywords/slash-12.html">/</a></td>
       <td><code>SHIFT + V</code></td>
-<td><code>$DF</code></td></tr>
+<td class="tokens"><code>$DF</code></td></tr>
   <tr><td><a class="kw" href="../keywords/semicolon-4.html">;</a></td>
       <td><code>SHIFT + X</code></td>
-<td><code>$D7</code></td></tr>
+<td class="tokens"><code>$D7</code></td></tr>
   <tr><td><a class="kw" href="../keywords/lt-18.html">&lt;</a></td>
       <td><code>SHIFT + N</code></td>
-<td><code>$E5</code></td></tr>
+<td class="tokens"><code>$E5</code></td></tr>
   <tr><td><a class="kw" href="../keywords/eq-16.html">=</a></td>
       <td><code>SHIFT + L</code></td>
-<td><code>$E3</code></td></tr>
+<td class="tokens"><code>$E3</code></td></tr>
   <tr><td><a class="kw" href="../keywords/gt-17.html">&gt;</a></td>
       <td><code>SHIFT + M</code></td>
-<td><code>$E4</code></td></tr>
+<td class="tokens"><code>$E4</code></td></tr>
   <tr><td><a class="kw" href="../keywords/ABS-41.html">ABS</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/AND-13.html">AND</a></td>
       <td><code>SHIFT + 2</code></td>
-<td><code>$E0</code></td></tr>
+<td class="tokens"><code>$E0</code></td></tr>
   <tr><td><a class="kw" href="../keywords/CHRS-42.html">CHR$</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/CLEAR-39.html">CLEAR</a></td>
       <td><code>X</code></td>
-<td><code>$FD</code></td></tr>
+<td class="tokens"><code>$FD</code></td></tr>
   <tr><td><a class="kw" href="../keywords/CLS-21.html">CLS</a></td>
       <td><code>C</code></td>
-<td><code>$E8</code></td></tr>
+<td class="tokens"><code>$E8</code></td></tr>
   <tr><td><a class="kw" href="../keywords/CODE-43.html">CODE</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/CONTINUE-35.html">CONTINUE</a></td>
       <td><code>T</code></td>
-<td><code>$F9</code></td></tr>
+<td class="tokens"><code>$F9</code></td></tr>
   <tr><td><a class="kw" href="../keywords/DIM-22.html">DIM</a></td>
       <td><code>D</code></td>
-<td><code>$E9</code></td></tr>
+<td class="tokens"><code>$E9</code></td></tr>
   <tr><td><a class="kw" href="../keywords/FOR-24.html">FOR</a></td>
       <td><code>F</code></td>
-<td><code>$EB</code></td></tr>
+<td class="tokens"><code>$EB</code></td></tr>
   <tr><td><a class="kw" href="../keywords/GO-SUB-37.html">GO SUB</a></td>
       <td><code>V</code></td>
-<td><code>$FB</code></td></tr>
+<td class="tokens"><code>$FB</code></td></tr>
   <tr><td><a class="kw" href="../keywords/GO-TO-25.html">GO TO</a></td>
       <td><code>G</code></td>
-<td><code>$EC</code></td></tr>
+<td class="tokens"><code>$EC</code></td></tr>
   <tr><td><a class="kw" href="../keywords/IF-36.html">IF</a></td>
       <td><code>U</code></td>
-<td><code>$FA</code></td></tr>
+<td class="tokens"><code>$FA</code></td></tr>
   <tr><td><a class="kw" href="../keywords/INPUT-27.html">INPUT</a></td>
       <td><code>I</code></td>
-<td><code>$EE</code></td></tr>
+<td class="tokens"><code>$EE</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LET-29.html">LET</a></td>
       <td><code>K</code></td>
-<td><code>$F0</code></td></tr>
+<td class="tokens"><code>$F0</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LIST-19.html">LIST</a></td>
       <td><code>A</code></td>
-<td><code>$E6</code></td></tr>
+<td class="tokens"><code>$E6</code></td></tr>
   <tr><td><a class="kw" href="../keywords/LOAD-38.html">LOAD</a></td>
       <td><code>W</code></td>
-<td><code>$FC</code></td></tr>
+<td class="tokens"><code>$FC</code></td></tr>
   <tr><td><a class="kw" href="../keywords/NEW-32.html">NEW</a></td>
       <td><code>Q</code></td>
-<td><code>$F6</code></td></tr>
+<td class="tokens"><code>$F6</code></td></tr>
   <tr><td><a class="kw" href="../keywords/NEXT-30.html">NEXT</a></td>
       <td><code>N</code></td>
-<td><code>$F3</code></td></tr>
+<td class="tokens"><code>$F3</code></td></tr>
   <tr><td><a class="kw" href="../keywords/NOT-8.html">NOT</a></td>
       <td><code>SHIFT + 1</code></td>
-<td><code>$DB</code></td></tr>
+<td class="tokens"><code>$DB</code></td></tr>
   <tr><td><a class="kw" href="../keywords/OR-14.html">OR</a></td>
       <td><code>SHIFT + B</code></td>
-<td><code>$E1</code></td></tr>
+<td class="tokens"><code>$E1</code></td></tr>
   <tr><td><a class="kw" href="../keywords/PEEK-44.html">PEEK</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/POKE-26.html">POKE</a></td>
       <td><code>H</code></td>
-<td><code>$ED</code></td></tr>
+<td class="tokens"><code>$ED</code></td></tr>
   <tr><td><a class="kw" href="../keywords/PRINT-31.html">PRINT</a></td>
       <td><code>O</code></td>
-<td><code>$F4</code></td></tr>
+<td class="tokens"><code>$F4</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RANDOMISE-28.html">RANDOMISE</a></td>
       <td><code>J</code></td>
-<td><code>$EF</code></td></tr>
+<td class="tokens"><code>$EF</code></td></tr>
   <tr><td><a class="kw" href="../keywords/REM-40.html">REM</a></td>
       <td><code>Y</code></td>
-<td><code>$FE</code></td></tr>
+<td class="tokens"><code>$FE</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RETURN-20.html">RETURN</a></td>
       <td><code>B</code></td>
-<td><code>$E7</code></td></tr>
+<td class="tokens"><code>$E7</code></td></tr>
   <tr><td><a class="kw" href="../keywords/RND-45.html">RND</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/RUN-33.html">RUN</a></td>
       <td><code>R</code></td>
-<td><code>$F7</code></td></tr>
+<td class="tokens"><code>$F7</code></td></tr>
   <tr><td><a class="kw" href="../keywords/SAVE-23.html">SAVE</a></td>
       <td><code>E</code></td>
-<td><code>$EA</code></td></tr>
+<td class="tokens"><code>$EA</code></td></tr>
   <tr><td><a class="kw" href="../keywords/STOP-34.html">STOP</a></td>
       <td><code>S</code></td>
-<td><code>$F8</code></td></tr>
+<td class="tokens"><code>$F8</code></td></tr>
   <tr><td><a class="kw" href="../keywords/STRS-46.html">STR$</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/THEN-2.html">THEN</a></td>
       <td><code>SHIFT + 3</code></td>
-<td><code>$D5</code></td></tr>
+<td class="tokens"><code>$D5</code></td></tr>
   <tr><td><a class="kw" href="../keywords/TLS-47.html">TL$</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   <tr><td><a class="kw" href="../keywords/TO-3.html">TO</a></td>
       <td><code>SHIFT + 4</code></td>
-<td><code>$D6</code></td></tr>
+<td class="tokens"><code>$D6</code></td></tr>
   <tr><td><a class="kw" href="../keywords/USR-48.html">USR</a></td>
       <td><em>none</em></td>
-<td></td></tr>
+<td class="tokens"></td></tr>
   </tbody>
 </table>
+</div>
+</dialog>
+
+<dialog class="panel" id="tokens" aria-labelledby="tokens-title">
+  <header><h2 id="tokens-title">Token codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Sinclair ZX80 <small>40 bytes in use</small></h3>
+<div class="scroll">
+<table class="tokgrid">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="t-free" title="$00 (0) — no token">
+      <span class="code-num">$00</span>
+    </td>
+    <td class="t-used" title="$01 (1) — &#34;">
+<a class="tk" href="../keywords/quote-1.html">&#34;</a>      <span class="code-num">$01</span>
+    </td>
+    <td class="t-free" title="$02 (2) — no token">
+      <span class="code-num">$02</span>
+    </td>
+    <td class="t-free" title="$03 (3) — no token">
+      <span class="code-num">$03</span>
+    </td>
+    <td class="t-free" title="$04 (4) — no token">
+      <span class="code-num">$04</span>
+    </td>
+    <td class="t-free" title="$05 (5) — no token">
+      <span class="code-num">$05</span>
+    </td>
+    <td class="t-free" title="$06 (6) — no token">
+      <span class="code-num">$06</span>
+    </td>
+    <td class="t-free" title="$07 (7) — no token">
+      <span class="code-num">$07</span>
+    </td>
+    <td class="t-free" title="$08 (8) — no token">
+      <span class="code-num">$08</span>
+    </td>
+    <td class="t-free" title="$09 (9) — no token">
+      <span class="code-num">$09</span>
+    </td>
+    <td class="t-free" title="$0A (10) — no token">
+      <span class="code-num">$0A</span>
+    </td>
+    <td class="t-free" title="$0B (11) — no token">
+      <span class="code-num">$0B</span>
+    </td>
+    <td class="t-free" title="$0C (12) — no token">
+      <span class="code-num">$0C</span>
+    </td>
+    <td class="t-free" title="$0D (13) — no token">
+      <span class="code-num">$0D</span>
+    </td>
+    <td class="t-free" title="$0E (14) — no token">
+      <span class="code-num">$0E</span>
+    </td>
+    <td class="t-free" title="$0F (15) — no token">
+      <span class="code-num">$0F</span>
+    </td>
+  </tr>
+  <tr><th>D_</th>
+    <td class="t-free" title="$D0 (208) — no token">
+      <span class="code-num">$D0</span>
+    </td>
+    <td class="t-free" title="$D1 (209) — no token">
+      <span class="code-num">$D1</span>
+    </td>
+    <td class="t-free" title="$D2 (210) — no token">
+      <span class="code-num">$D2</span>
+    </td>
+    <td class="t-free" title="$D3 (211) — no token">
+      <span class="code-num">$D3</span>
+    </td>
+    <td class="t-free" title="$D4 (212) — no token">
+      <span class="code-num">$D4</span>
+    </td>
+    <td class="t-used" title="$D5 (213) — THEN">
+<a class="tk" href="../keywords/THEN-2.html">THEN</a>      <span class="code-num">$D5</span>
+    </td>
+    <td class="t-used" title="$D6 (214) — TO">
+<a class="tk" href="../keywords/TO-3.html">TO</a>      <span class="code-num">$D6</span>
+    </td>
+    <td class="t-used" title="$D7 (215) — ;">
+<a class="tk" href="../keywords/semicolon-4.html">;</a>      <span class="code-num">$D7</span>
+    </td>
+    <td class="t-used" title="$D8 (216) — ,">
+<a class="tk" href="../keywords/comma-5.html">,</a>      <span class="code-num">$D8</span>
+    </td>
+    <td class="t-used" title="$D9 (217) — )">
+<a class="tk" href="../keywords/rparen-6.html">)</a>      <span class="code-num">$D9</span>
+    </td>
+    <td class="t-used" title="$DA (218) — (">
+<a class="tk" href="../keywords/lparen-7.html">(</a>      <span class="code-num">$DA</span>
+    </td>
+    <td class="t-used" title="$DB (219) — NOT">
+<a class="tk" href="../keywords/NOT-8.html">NOT</a>      <span class="code-num">$DB</span>
+    </td>
+    <td class="t-used" title="$DC (220) — -">
+<a class="tk" href="../keywords/minus-9.html">-</a>      <span class="code-num">$DC</span>
+    </td>
+    <td class="t-used" title="$DD (221) — +">
+<a class="tk" href="../keywords/plus-10.html">+</a>      <span class="code-num">$DD</span>
+    </td>
+    <td class="t-used" title="$DE (222) — *">
+<a class="tk" href="../keywords/star-11.html">*</a>      <span class="code-num">$DE</span>
+    </td>
+    <td class="t-used" title="$DF (223) — /">
+<a class="tk" href="../keywords/slash-12.html">/</a>      <span class="code-num">$DF</span>
+    </td>
+  </tr>
+  <tr><th>E_</th>
+    <td class="t-used" title="$E0 (224) — AND">
+<a class="tk" href="../keywords/AND-13.html">AND</a>      <span class="code-num">$E0</span>
+    </td>
+    <td class="t-used" title="$E1 (225) — OR">
+<a class="tk" href="../keywords/OR-14.html">OR</a>      <span class="code-num">$E1</span>
+    </td>
+    <td class="t-used" title="$E2 (226) — **">
+<a class="tk" href="../keywords/star-star-15.html">**</a>      <span class="code-num">$E2</span>
+    </td>
+    <td class="t-used" title="$E3 (227) — =">
+<a class="tk" href="../keywords/eq-16.html">=</a>      <span class="code-num">$E3</span>
+    </td>
+    <td class="t-used" title="$E4 (228) — &gt;">
+<a class="tk" href="../keywords/gt-17.html">&gt;</a>      <span class="code-num">$E4</span>
+    </td>
+    <td class="t-used" title="$E5 (229) — &lt;">
+<a class="tk" href="../keywords/lt-18.html">&lt;</a>      <span class="code-num">$E5</span>
+    </td>
+    <td class="t-used" title="$E6 (230) — LIST">
+<a class="tk" href="../keywords/LIST-19.html">LIST</a>      <span class="code-num">$E6</span>
+    </td>
+    <td class="t-used" title="$E7 (231) — RETURN">
+<a class="tk" href="../keywords/RETURN-20.html">RETURN</a>      <span class="code-num">$E7</span>
+    </td>
+    <td class="t-used" title="$E8 (232) — CLS">
+<a class="tk" href="../keywords/CLS-21.html">CLS</a>      <span class="code-num">$E8</span>
+    </td>
+    <td class="t-used" title="$E9 (233) — DIM">
+<a class="tk" href="../keywords/DIM-22.html">DIM</a>      <span class="code-num">$E9</span>
+    </td>
+    <td class="t-used" title="$EA (234) — SAVE">
+<a class="tk" href="../keywords/SAVE-23.html">SAVE</a>      <span class="code-num">$EA</span>
+    </td>
+    <td class="t-used" title="$EB (235) — FOR">
+<a class="tk" href="../keywords/FOR-24.html">FOR</a>      <span class="code-num">$EB</span>
+    </td>
+    <td class="t-used" title="$EC (236) — GO TO">
+<a class="tk" href="../keywords/GO-TO-25.html">GO TO</a>      <span class="code-num">$EC</span>
+    </td>
+    <td class="t-used" title="$ED (237) — POKE">
+<a class="tk" href="../keywords/POKE-26.html">POKE</a>      <span class="code-num">$ED</span>
+    </td>
+    <td class="t-used" title="$EE (238) — INPUT">
+<a class="tk" href="../keywords/INPUT-27.html">INPUT</a>      <span class="code-num">$EE</span>
+    </td>
+    <td class="t-used" title="$EF (239) — RANDOMISE">
+<a class="tk" href="../keywords/RANDOMISE-28.html">RANDOMISE</a>      <span class="code-num">$EF</span>
+    </td>
+  </tr>
+  <tr><th>F_</th>
+    <td class="t-used" title="$F0 (240) — LET">
+<a class="tk" href="../keywords/LET-29.html">LET</a>      <span class="code-num">$F0</span>
+    </td>
+    <td class="t-free" title="$F1 (241) — no token">
+      <span class="code-num">$F1</span>
+    </td>
+    <td class="t-free" title="$F2 (242) — no token">
+      <span class="code-num">$F2</span>
+    </td>
+    <td class="t-used" title="$F3 (243) — NEXT">
+<a class="tk" href="../keywords/NEXT-30.html">NEXT</a>      <span class="code-num">$F3</span>
+    </td>
+    <td class="t-used" title="$F4 (244) — PRINT">
+<a class="tk" href="../keywords/PRINT-31.html">PRINT</a>      <span class="code-num">$F4</span>
+    </td>
+    <td class="t-free" title="$F5 (245) — no token">
+      <span class="code-num">$F5</span>
+    </td>
+    <td class="t-used" title="$F6 (246) — NEW">
+<a class="tk" href="../keywords/NEW-32.html">NEW</a>      <span class="code-num">$F6</span>
+    </td>
+    <td class="t-used" title="$F7 (247) — RUN">
+<a class="tk" href="../keywords/RUN-33.html">RUN</a>      <span class="code-num">$F7</span>
+    </td>
+    <td class="t-used" title="$F8 (248) — STOP">
+<a class="tk" href="../keywords/STOP-34.html">STOP</a>      <span class="code-num">$F8</span>
+    </td>
+    <td class="t-used" title="$F9 (249) — CONTINUE">
+<a class="tk" href="../keywords/CONTINUE-35.html">CONTINUE</a>      <span class="code-num">$F9</span>
+    </td>
+    <td class="t-used" title="$FA (250) — IF">
+<a class="tk" href="../keywords/IF-36.html">IF</a>      <span class="code-num">$FA</span>
+    </td>
+    <td class="t-used" title="$FB (251) — GO SUB">
+<a class="tk" href="../keywords/GO-SUB-37.html">GO SUB</a>      <span class="code-num">$FB</span>
+    </td>
+    <td class="t-used" title="$FC (252) — LOAD">
+<a class="tk" href="../keywords/LOAD-38.html">LOAD</a>      <span class="code-num">$FC</span>
+    </td>
+    <td class="t-used" title="$FD (253) — CLEAR">
+<a class="tk" href="../keywords/CLEAR-39.html">CLEAR</a>      <span class="code-num">$FD</span>
+    </td>
+    <td class="t-used" title="$FE (254) — REM">
+<a class="tk" href="../keywords/REM-40.html">REM</a>      <span class="code-num">$FE</span>
+    </td>
+    <td class="t-free" title="$FF (255) — no token">
+      <span class="code-num">$FF</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-token swatch-g"></span> byte used as a token ·
+  <span class="swatch-g g-unimpl"></span> token of a command that is not implemented (see its page) ·
+  ×n: the byte is used n times, depending on the context (hover for each) · only the rows in use are shown.</p>
 </div>
 </dialog>
 
@@ -542,7 +764,7 @@
   <tr><td>Integer</td><td></td>
       <td>integer</td>
       <td class="nowrap">[-32768, 32767]</td>
-      <td></td><td class="num">2</td><td>The only numeric type. Out of range: error 6.</td></tr>
+      <td></td><td class="num">2</td><td>The only numeric type.</td></tr>
   <tr><td>String</td><td><code>$</code></td>
       <td>string</td>
       <td class="nowrap"></td>
@@ -574,7 +796,7 @@
       <td>1</td>
       <td>all</td>
       <td><code>B(5), F(12)</code></td>
-      <td>One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended). The manual describes integer arrays only.</td></tr>
+      <td>One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended).</td></tr>
   <tr><td>Loop control variable</td><td>Integer</td><td class="num">0</td>
       <td>one letter</td>
       <td>1</td>
@@ -629,7 +851,7 @@
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
   <tr><td class="num">0</td><td class="num">1</td>
-      <td>Name</td><td></td><td>Character code of the letter AND $1F OR $90.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+      <td>Name</td><td></td><td>Character code of the letter AND $1F OR $A0.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr><td class="num">1</td><td class="num">1</td>
       <td>Size</td><td></td><td>Size of the array, n.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr><td class="num">2</td><td class="num">variable</td>
@@ -648,7 +870,7 @@
   <tr><td class="num">3</td><td class="num">2</td>
       <td>Upper limit</td><td>little</td><td>End value of the FOR loop.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr><td class="num">5</td><td class="num">2</td>
-      <td>FOR line</td><td>big</td><td>Number of the line where the FOR loop is defined, plus 1.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+      <td>FOR line</td><td>little</td><td>Number of the line where the FOR loop is defined, plus 1.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   </tbody>
 </table>
 
@@ -703,29 +925,29 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-2 for a direct command).</p></div><table>
+  <div class="panel-body"><div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-OK"><td class="num">0</td>
-      <td class="nowrap"><code>0/n</code></td><td>No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.</td></tr>
+      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.</td></tr>
   <tr id="err-NEXT_WITHOUT_FOR"><td class="num">1</td>
-      <td class="nowrap"><code>1/n</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td></tr>
+      <td class="nowrap"><code>1/m</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td></tr>
   <tr id="err-VARIABLE_NOT_FOUND"><td class="num">2</td>
-      <td class="nowrap"><code>2/n</code></td><td>Undefined variable (also an array that has not been dimensioned).</td></tr>
+      <td class="nowrap"><code>2/m</code></td><td>Undefined variable (also an array that has not been dimensioned).</td></tr>
   <tr id="err-SUBSCRIPT_OUT_OF_RANGE"><td class="num">3</td>
-      <td class="nowrap"><code>3/n</code></td><td>Array subscript out of range, or error while computing the subscript.</td></tr>
+      <td class="nowrap"><code>3/m</code></td><td>Array subscript out of range, or error while computing the subscript.</td></tr>
   <tr id="err-OUT_OF_MEMORY"><td class="num">4</td>
-      <td class="nowrap"><code>4/n</code></td><td>Out of memory for a new variable, a longer string or the screen.</td></tr>
+      <td class="nowrap"><code>4/m</code></td><td>Out of memory for a new variable, a longer string or the screen.</td></tr>
   <tr id="err-SCREEN_FULL"><td class="num">5</td>
-      <td class="nowrap"><code>5/n</code></td><td>No more room on the screen (PRINT).</td></tr>
+      <td class="nowrap"><code>5/m</code></td><td>No more room on the screen (PRINT).</td></tr>
   <tr id="err-OVERFLOW"><td class="num">6</td>
-      <td class="nowrap"><code>6/n</code></td><td>Result outside the range from -32768 to 32767.</td></tr>
+      <td class="nowrap"><code>6/m</code></td><td>Result outside the range from -32768 to 32767.</td></tr>
   <tr id="err-RETURN_WITHOUT_GOSUB"><td class="num">7</td>
-      <td class="nowrap"><code>7/n</code></td><td>RETURN without a matching GO SUB.</td></tr>
+      <td class="nowrap"><code>7/m</code></td><td>RETURN without a matching GO SUB.</td></tr>
   <tr id="err-INPUT_AS_COMMAND"><td class="num">8</td>
-      <td class="nowrap"><code>8/n</code></td><td>INPUT can only be used in a program.</td></tr>
+      <td class="nowrap"><code>8/m</code></td><td>INPUT can only be used in a program.</td></tr>
   <tr id="err-STOP"><td class="num">9</td>
-      <td class="nowrap"><code>9/n</code></td><td>STOP statement executed; CONTINUE resumes from the next line.</td></tr>
+      <td class="nowrap"><code>9/m</code></td><td>STOP statement executed; CONTINUE resumes from the next line.</td></tr>
   </tbody>
 </table>
 </div>
@@ -733,12 +955,12 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="features">
+  <div class="panel-body"><p>1 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td><code>1-9999</code></td>
-      <td>Entering line 0 gives an error.</td>
+      <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints 1 and ends with report 0/-2; tested on the machine).</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>No</code></td>
@@ -804,6 +1026,20 @@
       <td></td>
 </tr>
   </tbody>
+  <tbody>
+  <tr><th colspan="3">Arrays</th></tr>
+  <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
+      <td><code>0</code></td>
+      <td><code>DIM A(n)</code> creates the elements A(0) to A(n).</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Strings</th></tr>
+  <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
+      <td><code>Dynamic</code> <span class="tag warning">to verify</span></td>
+      <td>Strings of any length, the empty string included; no DIM for strings.</td>
+</tr>
+  </tbody>
 </table>
 </div>
 </dialog>
@@ -817,53 +1053,53 @@
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
   <tr><th>0_</th>
-    <td class="g-printable" title="0 ($00) — space — screen code 0 — U+0020 SPACE — tested">
+    <td class="g-printable typed" title="0 ($00) — space — screen code 0 — U+0020 SPACE — typed with: SPACE — tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-control" title="1 ($01) — String terminator — control: Ends a string — tested">
+    <td class="g-control typed" title="1 ($01) — String terminator — control: Ends a string — typed with: SHIFT + Y — tested">
 <span class="token">String terminator</span>
       <span class="code-num">1</span>
     </td>
-    <td class="g-printable" title="2 ($02) — graphic — screen code 2 — U+258C LEFT HALF BLOCK — tested">
+    <td class="g-printable typed" title="2 ($02) — graphic — screen code 2 — U+258C LEFT HALF BLOCK — typed with: SHIFT + Q — tested">
 <canvas data-b="F0F0F0F0F0F0F0F0"></canvas>      <span class="code-num">2</span>
     </td>
-    <td class="g-printable" title="3 ($03) — graphic — screen code 3 — U+2584 LOWER HALF BLOCK — tested">
+    <td class="g-printable typed" title="3 ($03) — graphic — screen code 3 — U+2584 LOWER HALF BLOCK — typed with: SHIFT + W — tested">
 <canvas data-b="00000000FFFFFFFF"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable" title="4 ($04) — graphic — screen code 4 — U+2598 QUADRANT UPPER LEFT — tested">
+    <td class="g-printable typed" title="4 ($04) — graphic — screen code 4 — U+2598 QUADRANT UPPER LEFT — typed with: SHIFT + E — tested">
 <canvas data-b="F0F0F0F000000000"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable" title="5 ($05) — graphic — screen code 5 — U+259D QUADRANT UPPER RIGHT — tested">
+    <td class="g-printable typed" title="5 ($05) — graphic — screen code 5 — U+259D QUADRANT UPPER RIGHT — typed with: SHIFT + R — tested">
 <canvas data-b="0F0F0F0F00000000"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-printable" title="6 ($06) — graphic — screen code 6 — U+2596 QUADRANT LOWER LEFT — tested">
+    <td class="g-printable typed" title="6 ($06) — graphic — screen code 6 — U+2596 QUADRANT LOWER LEFT — typed with: SHIFT + D — tested">
 <canvas data-b="00000000F0F0F0F0"></canvas>      <span class="code-num">6</span>
     </td>
-    <td class="g-printable" title="7 ($07) — graphic — screen code 7 — U+2597 QUADRANT LOWER RIGHT — tested">
+    <td class="g-printable typed" title="7 ($07) — graphic — screen code 7 — U+2597 QUADRANT LOWER RIGHT — typed with: SHIFT + F — tested">
 <canvas data-b="000000000F0F0F0F"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-printable" title="8 ($08) — graphic — screen code 8 — U+259E QUADRANT UPPER RIGHT AND LOWER LEFT — tested">
+    <td class="g-printable typed" title="8 ($08) — graphic — screen code 8 — U+259E QUADRANT UPPER RIGHT AND LOWER LEFT — typed with: SHIFT + S — tested">
 <canvas data-b="0F0F0F0FF0F0F0F0"></canvas>      <span class="code-num">8</span>
     </td>
-    <td class="g-printable" title="9 ($09) — graphic — screen code 9 — U+2592 MEDIUM SHADE — tested">
+    <td class="g-printable typed" title="9 ($09) — graphic — screen code 9 — U+2592 MEDIUM SHADE — typed with: SHIFT + A — tested">
 <canvas data-b="AA55AA55AA55AA55"></canvas>      <span class="code-num">9</span>
     </td>
-    <td class="g-printable" title="10 ($0A) — graphic — screen code 10 — U+1FB8F LOWER HALF MEDIUM SHADE — tested">
+    <td class="g-printable typed" title="10 ($0A) — graphic — screen code 10 — U+1FB8F LOWER HALF MEDIUM SHADE — typed with: SHIFT + T — tested">
 <canvas data-b="00000000AA55AA55"></canvas>      <span class="code-num">10</span>
     </td>
-    <td class="g-printable" title="11 ($0B) — graphic — screen code 11 — U+1FB8E UPPER HALF MEDIUM SHADE — tested">
+    <td class="g-printable typed" title="11 ($0B) — graphic — screen code 11 — U+1FB8E UPPER HALF MEDIUM SHADE — typed with: SHIFT + G — tested">
 <canvas data-b="AA55AA5500000000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-printable" title="12 ($0C) — screen code 12 — U+00A3 POUND SIGN — tested">
+    <td class="g-printable typed" title="12 ($0C) — screen code 12 — U+00A3 POUND SIGN — typed with: SHIFT + SPACE — tested">
 <canvas data-b="001E217820207F00"></canvas>      <span class="code-num">12</span>
     </td>
-    <td class="g-printable" title="13 ($0D) — screen code 13 — U+0024 DOLLAR SIGN — tested">
+    <td class="g-printable typed" title="13 ($0D) — screen code 13 — U+0024 DOLLAR SIGN — typed with: SHIFT + U — tested">
 <canvas data-b="00083E483E093E08"></canvas>      <span class="code-num">13</span>
     </td>
-    <td class="g-printable" title="14 ($0E) — screen code 14 — U+003A COLON — tested">
+    <td class="g-printable typed" title="14 ($0E) — screen code 14 — U+003A COLON — typed with: SHIFT + Z — tested">
 <canvas data-b="0000000800000800"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable" title="15 ($0F) — screen code 15 — U+003F QUESTION MARK — tested">
+    <td class="g-printable typed" title="15 ($0F) — screen code 15 — U+003F QUESTION MARK — typed with: SHIFT + C — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
@@ -901,119 +1137,119 @@
     <td class="g-printable" title="26 ($1A) — screen code 26 — U+002C COMMA — tested">
 <canvas data-b="0000000000080810"></canvas>      <span class="code-num">26</span>
     </td>
-    <td class="g-printable" title="27 ($1B) — screen code 27 — U+002E FULL STOP — tested">
+    <td class="g-printable typed" title="27 ($1B) — screen code 27 — U+002E FULL STOP — typed with: . — tested">
 <canvas data-b="00000000000C0C00"></canvas>      <span class="code-num">27</span>
     </td>
-    <td class="g-printable" title="28 ($1C) — screen code 28 — U+0030 DIGIT ZERO — tested">
+    <td class="g-printable typed" title="28 ($1C) — screen code 28 — U+0030 DIGIT ZERO — typed with: 0 — tested">
 <canvas data-b="001C224141221C00"></canvas>      <span class="code-num">28</span>
     </td>
-    <td class="g-printable" title="29 ($1D) — screen code 29 — U+0031 DIGIT ONE — tested">
+    <td class="g-printable typed" title="29 ($1D) — screen code 29 — U+0031 DIGIT ONE — typed with: 1 — tested">
 <canvas data-b="000C140404041E00"></canvas>      <span class="code-num">29</span>
     </td>
-    <td class="g-printable" title="30 ($1E) — screen code 30 — U+0032 DIGIT TWO — tested">
+    <td class="g-printable typed" title="30 ($1E) — screen code 30 — U+0032 DIGIT TWO — typed with: 2 — tested">
 <canvas data-b="003E41013E407F00"></canvas>      <span class="code-num">30</span>
     </td>
-    <td class="g-printable" title="31 ($1F) — screen code 31 — U+0033 DIGIT THREE — tested">
+    <td class="g-printable typed" title="31 ($1F) — screen code 31 — U+0033 DIGIT THREE — typed with: 3 — tested">
 <canvas data-b="003E410601413E00"></canvas>      <span class="code-num">31</span>
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable" title="32 ($20) — screen code 32 — U+0034 DIGIT FOUR — tested">
+    <td class="g-printable typed" title="32 ($20) — screen code 32 — U+0034 DIGIT FOUR — typed with: 4 — tested">
 <canvas data-b="000C1424447F0400"></canvas>      <span class="code-num">32</span>
     </td>
-    <td class="g-printable" title="33 ($21) — screen code 33 — U+0035 DIGIT FIVE — tested">
+    <td class="g-printable typed" title="33 ($21) — screen code 33 — U+0035 DIGIT FIVE — typed with: 5 — tested">
 <canvas data-b="007F407E01413E00"></canvas>      <span class="code-num">33</span>
     </td>
-    <td class="g-printable" title="34 ($22) — screen code 34 — U+0036 DIGIT SIX — tested">
+    <td class="g-printable typed" title="34 ($22) — screen code 34 — U+0036 DIGIT SIX — typed with: 6 — tested">
 <canvas data-b="003E407E41413E00"></canvas>      <span class="code-num">34</span>
     </td>
-    <td class="g-printable" title="35 ($23) — screen code 35 — U+0037 DIGIT SEVEN — tested">
+    <td class="g-printable typed" title="35 ($23) — screen code 35 — U+0037 DIGIT SEVEN — typed with: 7 — tested">
 <canvas data-b="007F010204080800"></canvas>      <span class="code-num">35</span>
     </td>
-    <td class="g-printable" title="36 ($24) — screen code 36 — U+0038 DIGIT EIGHT — tested">
+    <td class="g-printable typed" title="36 ($24) — screen code 36 — U+0038 DIGIT EIGHT — typed with: 8 — tested">
 <canvas data-b="003E413E41413E00"></canvas>      <span class="code-num">36</span>
     </td>
-    <td class="g-printable" title="37 ($25) — screen code 37 — U+0039 DIGIT NINE — tested">
+    <td class="g-printable typed" title="37 ($25) — screen code 37 — U+0039 DIGIT NINE — typed with: 9 — tested">
 <canvas data-b="003E41413F013E00"></canvas>      <span class="code-num">37</span>
     </td>
-    <td class="g-printable" title="38 ($26) — screen code 38 — U+0041 LATIN CAPITAL LETTER A — tested">
+    <td class="g-printable typed" title="38 ($26) — screen code 38 — U+0041 LATIN CAPITAL LETTER A — typed with: A (L mode) — tested">
 <canvas data-b="003E41417F414100"></canvas>      <span class="code-num">38</span>
     </td>
-    <td class="g-printable" title="39 ($27) — screen code 39 — U+0042 LATIN CAPITAL LETTER B — tested">
+    <td class="g-printable typed" title="39 ($27) — screen code 39 — U+0042 LATIN CAPITAL LETTER B — typed with: B (L mode) — tested">
 <canvas data-b="007E417E41417E00"></canvas>      <span class="code-num">39</span>
     </td>
-    <td class="g-printable" title="40 ($28) — screen code 40 — U+0043 LATIN CAPITAL LETTER C — tested">
+    <td class="g-printable typed" title="40 ($28) — screen code 40 — U+0043 LATIN CAPITAL LETTER C — typed with: C (L mode) — tested">
 <canvas data-b="001E214040211E00"></canvas>      <span class="code-num">40</span>
     </td>
-    <td class="g-printable" title="41 ($29) — screen code 41 — U+0044 LATIN CAPITAL LETTER D — tested">
+    <td class="g-printable typed" title="41 ($29) — screen code 41 — U+0044 LATIN CAPITAL LETTER D — typed with: D (L mode) — tested">
 <canvas data-b="007C424141427C00"></canvas>      <span class="code-num">41</span>
     </td>
-    <td class="g-printable" title="42 ($2A) — screen code 42 — U+0045 LATIN CAPITAL LETTER E — tested">
+    <td class="g-printable typed" title="42 ($2A) — screen code 42 — U+0045 LATIN CAPITAL LETTER E — typed with: E (L mode) — tested">
 <canvas data-b="007F407C40407F00"></canvas>      <span class="code-num">42</span>
     </td>
-    <td class="g-printable" title="43 ($2B) — screen code 43 — U+0046 LATIN CAPITAL LETTER F — tested">
+    <td class="g-printable typed" title="43 ($2B) — screen code 43 — U+0046 LATIN CAPITAL LETTER F — typed with: F (L mode) — tested">
 <canvas data-b="007F407C40404000"></canvas>      <span class="code-num">43</span>
     </td>
-    <td class="g-printable" title="44 ($2C) — screen code 44 — U+0047 LATIN CAPITAL LETTER G — tested">
+    <td class="g-printable typed" title="44 ($2C) — screen code 44 — U+0047 LATIN CAPITAL LETTER G — typed with: G (L mode) — tested">
 <canvas data-b="001E214047211E00"></canvas>      <span class="code-num">44</span>
     </td>
-    <td class="g-printable" title="45 ($2D) — screen code 45 — U+0048 LATIN CAPITAL LETTER H — tested">
+    <td class="g-printable typed" title="45 ($2D) — screen code 45 — U+0048 LATIN CAPITAL LETTER H — typed with: H (L mode) — tested">
 <canvas data-b="0041417F41414100"></canvas>      <span class="code-num">45</span>
     </td>
-    <td class="g-printable" title="46 ($2E) — screen code 46 — U+0049 LATIN CAPITAL LETTER I — tested">
+    <td class="g-printable typed" title="46 ($2E) — screen code 46 — U+0049 LATIN CAPITAL LETTER I — typed with: I (L mode) — tested">
 <canvas data-b="003E080808083E00"></canvas>      <span class="code-num">46</span>
     </td>
-    <td class="g-printable" title="47 ($2F) — screen code 47 — U+004A LATIN CAPITAL LETTER J — tested">
+    <td class="g-printable typed" title="47 ($2F) — screen code 47 — U+004A LATIN CAPITAL LETTER J — typed with: J (L mode) — tested">
 <canvas data-b="0002020242221C00"></canvas>      <span class="code-num">47</span>
     </td>
   </tr>
   <tr><th>3_</th>
-    <td class="g-printable" title="48 ($30) — screen code 48 — U+004B LATIN CAPITAL LETTER K — tested">
+    <td class="g-printable typed" title="48 ($30) — screen code 48 — U+004B LATIN CAPITAL LETTER K — typed with: K (L mode) — tested">
 <canvas data-b="0042447844424100"></canvas>      <span class="code-num">48</span>
     </td>
-    <td class="g-printable" title="49 ($31) — screen code 49 — U+004C LATIN CAPITAL LETTER L — tested">
+    <td class="g-printable typed" title="49 ($31) — screen code 49 — U+004C LATIN CAPITAL LETTER L — typed with: L (L mode) — tested">
 <canvas data-b="0040404040407F00"></canvas>      <span class="code-num">49</span>
     </td>
-    <td class="g-printable" title="50 ($32) — screen code 50 — U+004D LATIN CAPITAL LETTER M — tested">
+    <td class="g-printable typed" title="50 ($32) — screen code 50 — U+004D LATIN CAPITAL LETTER M — typed with: M (L mode) — tested">
 <canvas data-b="0041635549414100"></canvas>      <span class="code-num">50</span>
     </td>
-    <td class="g-printable" title="51 ($33) — screen code 51 — U+004E LATIN CAPITAL LETTER N — tested">
+    <td class="g-printable typed" title="51 ($33) — screen code 51 — U+004E LATIN CAPITAL LETTER N — typed with: N (L mode) — tested">
 <canvas data-b="0061514945434100"></canvas>      <span class="code-num">51</span>
     </td>
-    <td class="g-printable" title="52 ($34) — screen code 52 — U+004F LATIN CAPITAL LETTER O — tested">
+    <td class="g-printable typed" title="52 ($34) — screen code 52 — U+004F LATIN CAPITAL LETTER O — typed with: O (L mode) — tested">
 <canvas data-b="003E414141413E00"></canvas>      <span class="code-num">52</span>
     </td>
-    <td class="g-printable" title="53 ($35) — screen code 53 — U+0050 LATIN CAPITAL LETTER P — tested">
+    <td class="g-printable typed" title="53 ($35) — screen code 53 — U+0050 LATIN CAPITAL LETTER P — typed with: P (L mode) — tested">
 <canvas data-b="007E41417E404000"></canvas>      <span class="code-num">53</span>
     </td>
-    <td class="g-printable" title="54 ($36) — screen code 54 — U+0051 LATIN CAPITAL LETTER Q — tested">
+    <td class="g-printable typed" title="54 ($36) — screen code 54 — U+0051 LATIN CAPITAL LETTER Q — typed with: Q (L mode) — tested">
 <canvas data-b="003E414149453E00"></canvas>      <span class="code-num">54</span>
     </td>
-    <td class="g-printable" title="55 ($37) — screen code 55 — U+0052 LATIN CAPITAL LETTER R — tested">
+    <td class="g-printable typed" title="55 ($37) — screen code 55 — U+0052 LATIN CAPITAL LETTER R — typed with: R (L mode) — tested">
 <canvas data-b="007E41417E444200"></canvas>      <span class="code-num">55</span>
     </td>
-    <td class="g-printable" title="56 ($38) — screen code 56 — U+0053 LATIN CAPITAL LETTER S — tested">
+    <td class="g-printable typed" title="56 ($38) — screen code 56 — U+0053 LATIN CAPITAL LETTER S — typed with: S (L mode) — tested">
 <canvas data-b="003E403E01413E00"></canvas>      <span class="code-num">56</span>
     </td>
-    <td class="g-printable" title="57 ($39) — screen code 57 — U+0054 LATIN CAPITAL LETTER T — tested">
+    <td class="g-printable typed" title="57 ($39) — screen code 57 — U+0054 LATIN CAPITAL LETTER T — typed with: T (L mode) — tested">
 <canvas data-b="007F080808080800"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-printable" title="58 ($3A) — screen code 58 — U+0055 LATIN CAPITAL LETTER U — tested">
+    <td class="g-printable typed" title="58 ($3A) — screen code 58 — U+0055 LATIN CAPITAL LETTER U — typed with: U (L mode) — tested">
 <canvas data-b="0041414141413E00"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-printable" title="59 ($3B) — screen code 59 — U+0056 LATIN CAPITAL LETTER V — tested">
+    <td class="g-printable typed" title="59 ($3B) — screen code 59 — U+0056 LATIN CAPITAL LETTER V — typed with: V (L mode) — tested">
 <canvas data-b="0041414122140800"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-printable" title="60 ($3C) — screen code 60 — U+0057 LATIN CAPITAL LETTER W — tested">
+    <td class="g-printable typed" title="60 ($3C) — screen code 60 — U+0057 LATIN CAPITAL LETTER W — typed with: W (L mode) — tested">
 <canvas data-b="0041414149552200"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-printable" title="61 ($3D) — screen code 61 — U+0058 LATIN CAPITAL LETTER X — tested">
+    <td class="g-printable typed" title="61 ($3D) — screen code 61 — U+0058 LATIN CAPITAL LETTER X — typed with: X (L mode) — tested">
 <canvas data-b="0021120C0C122100"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-printable" title="62 ($3E) — screen code 62 — U+0059 LATIN CAPITAL LETTER Y — tested">
+    <td class="g-printable typed" title="62 ($3E) — screen code 62 — U+0059 LATIN CAPITAL LETTER Y — typed with: Y (L mode) — tested">
 <canvas data-b="0041221C08080800"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-printable" title="63 ($3F) — screen code 63 — U+005A LATIN CAPITAL LETTER Z — tested">
+    <td class="g-printable typed" title="63 ($3F) — screen code 63 — U+005A LATIN CAPITAL LETTER Z — typed with: Z (L mode) — tested">
 <canvas data-b="007F020408107F00"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
@@ -1168,29 +1404,29 @@
     </td>
   </tr>
   <tr><th>7_</th>
-    <td class="g-unused" title="112 ($70) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="112 ($70) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 7 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">112</span>
     </td>
-    <td class="g-unused" title="113 ($71) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="113 ($71) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 6 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">113</span>
     </td>
-    <td class="g-unused" title="114 ($72) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="114 ($72) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 5 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">114</span>
     </td>
-    <td class="g-unused" title="115 ($73) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="115 ($73) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 8 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">115</span>
     </td>
-    <td class="g-unused" title="116 ($74) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="116 ($74) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 9 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">116</span>
     </td>
-    <td class="g-unused" title="117 ($75) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="117 ($75) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + NEWLINE — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">117</span>
     </td>
-    <td class="g-control" title="118 ($76) — NEWLINE — control: Ends a program line — tested">
+    <td class="g-control typed" title="118 ($76) — NEWLINE — control: Ends a program line — typed with: NEWLINE — tested">
 <span class="token">NEWLINE</span>
       <span class="code-num">118</span>
     </td>
-    <td class="g-unused" title="119 ($77) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="119 ($77) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — typed with: SHIFT + 0 — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">119</span>
     </td>
     <td class="g-unused" title="120 ($78) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
@@ -1484,176 +1720,176 @@
     <td class="g-printable" title="212 ($D4) — quote — screen code 1 — U+0022 QUOTATION MARK — tested">
 <canvas data-b="0014140000000000"></canvas>      <span class="code-num">212</span>
     </td>
-    <td class="g-token" title="213 ($D5) — token — tested">
+    <td class="g-token typed" title="213 ($D5) — token — typed with: SHIFT + 3 — tested">
 <span class="token">THEN</span>
       <span class="code-num">213</span>
     </td>
-    <td class="g-token" title="214 ($D6) — token — tested">
+    <td class="g-token typed" title="214 ($D6) — token — typed with: SHIFT + 4 — tested">
 <span class="token">TO</span>
       <span class="code-num">214</span>
     </td>
-    <td class="g-token" title="215 ($D7) — token — tested">
+    <td class="g-token typed" title="215 ($D7) — token — typed with: SHIFT + X — tested">
 <span class="token">;</span>
       <span class="code-num">215</span>
     </td>
-    <td class="g-token" title="216 ($D8) — token — tested">
+    <td class="g-token typed" title="216 ($D8) — token — typed with: SHIFT + . — tested">
 <span class="token">,</span>
       <span class="code-num">216</span>
     </td>
-    <td class="g-token" title="217 ($D9) — token — tested">
+    <td class="g-token typed" title="217 ($D9) — token — typed with: SHIFT + O — tested">
 <span class="token">)</span>
       <span class="code-num">217</span>
     </td>
-    <td class="g-token" title="218 ($DA) — token — tested">
+    <td class="g-token typed" title="218 ($DA) — token — typed with: SHIFT + I — tested">
 <span class="token">(</span>
       <span class="code-num">218</span>
     </td>
-    <td class="g-token" title="219 ($DB) — token — tested">
+    <td class="g-token typed" title="219 ($DB) — token — typed with: SHIFT + 1 — tested">
 <span class="token">NOT</span>
       <span class="code-num">219</span>
     </td>
-    <td class="g-token" title="220 ($DC) — token — tested">
+    <td class="g-token typed" title="220 ($DC) — token — typed with: SHIFT + J — tested">
 <span class="token">-</span>
       <span class="code-num">220</span>
     </td>
-    <td class="g-token" title="221 ($DD) — token — tested">
+    <td class="g-token typed" title="221 ($DD) — token — typed with: SHIFT + K — tested">
 <span class="token">+</span>
       <span class="code-num">221</span>
     </td>
-    <td class="g-token" title="222 ($DE) — token — tested">
+    <td class="g-token typed" title="222 ($DE) — token — typed with: SHIFT + P — tested">
 <span class="token">*</span>
       <span class="code-num">222</span>
     </td>
-    <td class="g-token" title="223 ($DF) — token — tested">
+    <td class="g-token typed" title="223 ($DF) — token — typed with: SHIFT + V — tested">
 <span class="token">/</span>
       <span class="code-num">223</span>
     </td>
   </tr>
   <tr><th>E_</th>
-    <td class="g-token" title="224 ($E0) — token — tested">
+    <td class="g-token typed" title="224 ($E0) — token — typed with: SHIFT + 2 — tested">
 <span class="token">AND</span>
       <span class="code-num">224</span>
     </td>
-    <td class="g-token" title="225 ($E1) — token — tested">
+    <td class="g-token typed" title="225 ($E1) — token — typed with: SHIFT + B — tested">
 <span class="token">OR</span>
       <span class="code-num">225</span>
     </td>
-    <td class="g-token" title="226 ($E2) — token — tested">
+    <td class="g-token typed" title="226 ($E2) — token — typed with: SHIFT + H — tested">
 <span class="token">**</span>
       <span class="code-num">226</span>
     </td>
-    <td class="g-token" title="227 ($E3) — token — tested">
+    <td class="g-token typed" title="227 ($E3) — token — typed with: SHIFT + L — tested">
 <span class="token">=</span>
       <span class="code-num">227</span>
     </td>
-    <td class="g-token" title="228 ($E4) — token — tested">
+    <td class="g-token typed" title="228 ($E4) — token — typed with: SHIFT + M — tested">
 <span class="token">&gt;</span>
       <span class="code-num">228</span>
     </td>
-    <td class="g-token" title="229 ($E5) — token — tested">
+    <td class="g-token typed" title="229 ($E5) — token — typed with: SHIFT + N — tested">
 <span class="token">&lt;</span>
       <span class="code-num">229</span>
     </td>
-    <td class="g-token" title="230 ($E6) — token — tested">
+    <td class="g-token typed" title="230 ($E6) — token — typed with: A (K mode) — tested">
 <span class="token">LIST</span>
       <span class="code-num">230</span>
     </td>
-    <td class="g-token" title="231 ($E7) — token — tested">
+    <td class="g-token typed" title="231 ($E7) — token — typed with: B (K mode) — tested">
 <span class="token">RETURN</span>
       <span class="code-num">231</span>
     </td>
-    <td class="g-token" title="232 ($E8) — token — tested">
+    <td class="g-token typed" title="232 ($E8) — token — typed with: C (K mode) — tested">
 <span class="token">CLS</span>
       <span class="code-num">232</span>
     </td>
-    <td class="g-token" title="233 ($E9) — token — tested">
+    <td class="g-token typed" title="233 ($E9) — token — typed with: D (K mode) — tested">
 <span class="token">DIM</span>
       <span class="code-num">233</span>
     </td>
-    <td class="g-token" title="234 ($EA) — token — tested">
+    <td class="g-token typed" title="234 ($EA) — token — typed with: E (K mode) — tested">
 <span class="token">SAVE</span>
       <span class="code-num">234</span>
     </td>
-    <td class="g-token" title="235 ($EB) — token — tested">
+    <td class="g-token typed" title="235 ($EB) — token — typed with: F (K mode) — tested">
 <span class="token">FOR</span>
       <span class="code-num">235</span>
     </td>
-    <td class="g-token" title="236 ($EC) — token — tested">
+    <td class="g-token typed" title="236 ($EC) — token — typed with: G (K mode) — tested">
 <span class="token">GO TO</span>
       <span class="code-num">236</span>
     </td>
-    <td class="g-token" title="237 ($ED) — token — tested">
+    <td class="g-token typed" title="237 ($ED) — token — typed with: H (K mode) — tested">
 <span class="token">POKE</span>
       <span class="code-num">237</span>
     </td>
-    <td class="g-token" title="238 ($EE) — token — tested">
+    <td class="g-token typed" title="238 ($EE) — token — typed with: I (K mode) — tested">
 <span class="token">INPUT</span>
       <span class="code-num">238</span>
     </td>
-    <td class="g-token" title="239 ($EF) — token — tested">
+    <td class="g-token typed" title="239 ($EF) — token — typed with: J (K mode) — tested">
 <span class="token">RANDOMISE</span>
       <span class="code-num">239</span>
     </td>
   </tr>
   <tr><th>F_</th>
-    <td class="g-token" title="240 ($F0) — token — tested">
+    <td class="g-token typed" title="240 ($F0) — token — typed with: K (K mode) — tested">
 <span class="token">LET</span>
       <span class="code-num">240</span>
     </td>
-    <td class="g-unused" title="241 ($F1) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="241 ($F1) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key L) — typed with: L (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">241</span>
     </td>
-    <td class="g-unused" title="242 ($F2) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="242 ($F2) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key M) — typed with: M (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">242</span>
     </td>
-    <td class="g-token" title="243 ($F3) — token — tested">
+    <td class="g-token typed" title="243 ($F3) — token — typed with: N (K mode) — tested">
 <span class="token">NEXT</span>
       <span class="code-num">243</span>
     </td>
-    <td class="g-token" title="244 ($F4) — token — tested">
+    <td class="g-token typed" title="244 ($F4) — token — typed with: O (K mode) — tested">
 <span class="token">PRINT</span>
       <span class="code-num">244</span>
     </td>
-    <td class="g-unused" title="245 ($F5) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="245 ($F5) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key P) — typed with: P (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">245</span>
     </td>
-    <td class="g-token" title="246 ($F6) — token — tested">
+    <td class="g-token typed" title="246 ($F6) — token — typed with: Q (K mode) — tested">
 <span class="token">NEW</span>
       <span class="code-num">246</span>
     </td>
-    <td class="g-token" title="247 ($F7) — token — tested">
+    <td class="g-token typed" title="247 ($F7) — token — typed with: R (K mode) — tested">
 <span class="token">RUN</span>
       <span class="code-num">247</span>
     </td>
-    <td class="g-token" title="248 ($F8) — token — tested">
+    <td class="g-token typed" title="248 ($F8) — token — typed with: S (K mode) — tested">
 <span class="token">STOP</span>
       <span class="code-num">248</span>
     </td>
-    <td class="g-token" title="249 ($F9) — token — tested">
+    <td class="g-token typed" title="249 ($F9) — token — typed with: T (K mode) — tested">
 <span class="token">CONTINUE</span>
       <span class="code-num">249</span>
     </td>
-    <td class="g-token" title="250 ($FA) — token — tested">
+    <td class="g-token typed" title="250 ($FA) — token — typed with: U (K mode) — tested">
 <span class="token">IF</span>
       <span class="code-num">250</span>
     </td>
-    <td class="g-token" title="251 ($FB) — token — tested">
+    <td class="g-token typed" title="251 ($FB) — token — typed with: V (K mode) — tested">
 <span class="token">GO SUB</span>
       <span class="code-num">251</span>
     </td>
-    <td class="g-token" title="252 ($FC) — token — tested">
+    <td class="g-token typed" title="252 ($FC) — token — typed with: W (K mode) — tested">
 <span class="token">LOAD</span>
       <span class="code-num">252</span>
     </td>
-    <td class="g-token" title="253 ($FD) — token — tested">
+    <td class="g-token typed" title="253 ($FD) — token — typed with: X (K mode) — tested">
 <span class="token">CLEAR</span>
       <span class="code-num">253</span>
     </td>
-    <td class="g-token" title="254 ($FE) — token — tested">
+    <td class="g-token typed" title="254 ($FE) — token — typed with: Y (K mode) — tested">
 <span class="token">REM</span>
       <span class="code-num">254</span>
     </td>
-    <td class="g-unused" title="255 ($FF) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; — tested">
+    <td class="g-unused typed" title="255 ($FF) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key Z) — typed with: Z (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">255</span>
     </td>
   </tr>
@@ -1665,7 +1901,749 @@
   <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
+  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   hover over a character for the details.</p>
+</div>
+</dialog>
+<dialog class="panel" id="screens" aria-labelledby="screens-title">
+  <header><h2 id="screens-title">Screen codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">The values written in video memory and the glyph each one shows. A code missing from the grid is not used.</p>
+<h3>Sinclair ZX80: ROM character set <small>128 codes · 8×8 pixels</small></h3>
+<p class="note">Complete.</p><div class="scroll">
+<table class="glyphs" data-width="8" data-height="8">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>0_</th>
+    <td class="g-printable" title="screen code 0 ($00) — glyph 0 — space — U+0020">
+<canvas data-b="0000000000000000"></canvas>
+      <span class="code-num">0</span>
+    </td>
+    <td class="g-printable" title="screen code 1 ($01) — glyph 1 — quote — U+0022">
+<canvas data-b="0014140000000000"></canvas>
+      <span class="code-num">1</span>
+    </td>
+    <td class="g-printable" title="screen code 2 ($02) — glyph 2 — graphic — U+258C">
+<canvas data-b="F0F0F0F0F0F0F0F0"></canvas>
+      <span class="code-num">2</span>
+    </td>
+    <td class="g-printable" title="screen code 3 ($03) — glyph 3 — graphic — U+2584">
+<canvas data-b="00000000FFFFFFFF"></canvas>
+      <span class="code-num">3</span>
+    </td>
+    <td class="g-printable" title="screen code 4 ($04) — glyph 4 — graphic — U+2598">
+<canvas data-b="F0F0F0F000000000"></canvas>
+      <span class="code-num">4</span>
+    </td>
+    <td class="g-printable" title="screen code 5 ($05) — glyph 5 — graphic — U+259D">
+<canvas data-b="0F0F0F0F00000000"></canvas>
+      <span class="code-num">5</span>
+    </td>
+    <td class="g-printable" title="screen code 6 ($06) — glyph 6 — graphic — U+2596">
+<canvas data-b="00000000F0F0F0F0"></canvas>
+      <span class="code-num">6</span>
+    </td>
+    <td class="g-printable" title="screen code 7 ($07) — glyph 7 — graphic — U+2597">
+<canvas data-b="000000000F0F0F0F"></canvas>
+      <span class="code-num">7</span>
+    </td>
+    <td class="g-printable" title="screen code 8 ($08) — glyph 8 — graphic — U+259E">
+<canvas data-b="0F0F0F0FF0F0F0F0"></canvas>
+      <span class="code-num">8</span>
+    </td>
+    <td class="g-printable" title="screen code 9 ($09) — glyph 9 — graphic — U+2592">
+<canvas data-b="AA55AA55AA55AA55"></canvas>
+      <span class="code-num">9</span>
+    </td>
+    <td class="g-printable" title="screen code 10 ($0A) — glyph 10 — graphic — U+1FB8F">
+<canvas data-b="00000000AA55AA55"></canvas>
+      <span class="code-num">10</span>
+    </td>
+    <td class="g-printable" title="screen code 11 ($0B) — glyph 11 — graphic — U+1FB8E">
+<canvas data-b="AA55AA5500000000"></canvas>
+      <span class="code-num">11</span>
+    </td>
+    <td class="g-printable" title="screen code 12 ($0C) — glyph 12 — U+00A3">
+<canvas data-b="001E217820207F00"></canvas>
+      <span class="code-num">12</span>
+    </td>
+    <td class="g-printable" title="screen code 13 ($0D) — glyph 13 — U+0024">
+<canvas data-b="00083E483E093E08"></canvas>
+      <span class="code-num">13</span>
+    </td>
+    <td class="g-printable" title="screen code 14 ($0E) — glyph 14 — U+003A">
+<canvas data-b="0000000800000800"></canvas>
+      <span class="code-num">14</span>
+    </td>
+    <td class="g-printable" title="screen code 15 ($0F) — glyph 15 — U+003F">
+<canvas data-b="003E410608000800"></canvas>
+      <span class="code-num">15</span>
+    </td>
+  </tr>
+  <tr><th>1_</th>
+    <td class="g-printable" title="screen code 16 ($10) — glyph 16 — U+0028">
+<canvas data-b="0004080808080400"></canvas>
+      <span class="code-num">16</span>
+    </td>
+    <td class="g-printable" title="screen code 17 ($11) — glyph 17 — U+0029">
+<canvas data-b="0010080808081000"></canvas>
+      <span class="code-num">17</span>
+    </td>
+    <td class="g-printable" title="screen code 18 ($12) — glyph 18 — U+002D">
+<canvas data-b="000000003E000000"></canvas>
+      <span class="code-num">18</span>
+    </td>
+    <td class="g-printable" title="screen code 19 ($13) — glyph 19 — U+002B">
+<canvas data-b="000008083E080800"></canvas>
+      <span class="code-num">19</span>
+    </td>
+    <td class="g-printable" title="screen code 20 ($14) — glyph 20 — U+002A">
+<canvas data-b="00002A1C081C2A00"></canvas>
+      <span class="code-num">20</span>
+    </td>
+    <td class="g-printable" title="screen code 21 ($15) — glyph 21 — U+002F">
+<canvas data-b="0000020408102000"></canvas>
+      <span class="code-num">21</span>
+    </td>
+    <td class="g-printable" title="screen code 22 ($16) — glyph 22 — U+003D">
+<canvas data-b="0000003E003E0000"></canvas>
+      <span class="code-num">22</span>
+    </td>
+    <td class="g-printable" title="screen code 23 ($17) — glyph 23 — U+003E">
+<canvas data-b="0000100804081000"></canvas>
+      <span class="code-num">23</span>
+    </td>
+    <td class="g-printable" title="screen code 24 ($18) — glyph 24 — U+003C">
+<canvas data-b="0000040810080400"></canvas>
+      <span class="code-num">24</span>
+    </td>
+    <td class="g-printable" title="screen code 25 ($19) — glyph 25 — U+003B">
+<canvas data-b="0000080000080810"></canvas>
+      <span class="code-num">25</span>
+    </td>
+    <td class="g-printable" title="screen code 26 ($1A) — glyph 26 — U+002C">
+<canvas data-b="0000000000080810"></canvas>
+      <span class="code-num">26</span>
+    </td>
+    <td class="g-printable" title="screen code 27 ($1B) — glyph 27 — U+002E">
+<canvas data-b="00000000000C0C00"></canvas>
+      <span class="code-num">27</span>
+    </td>
+    <td class="g-printable" title="screen code 28 ($1C) — glyph 28 — U+0030">
+<canvas data-b="001C224141221C00"></canvas>
+      <span class="code-num">28</span>
+    </td>
+    <td class="g-printable" title="screen code 29 ($1D) — glyph 29 — U+0031">
+<canvas data-b="000C140404041E00"></canvas>
+      <span class="code-num">29</span>
+    </td>
+    <td class="g-printable" title="screen code 30 ($1E) — glyph 30 — U+0032">
+<canvas data-b="003E41013E407F00"></canvas>
+      <span class="code-num">30</span>
+    </td>
+    <td class="g-printable" title="screen code 31 ($1F) — glyph 31 — U+0033">
+<canvas data-b="003E410601413E00"></canvas>
+      <span class="code-num">31</span>
+    </td>
+  </tr>
+  <tr><th>2_</th>
+    <td class="g-printable" title="screen code 32 ($20) — glyph 32 — U+0034">
+<canvas data-b="000C1424447F0400"></canvas>
+      <span class="code-num">32</span>
+    </td>
+    <td class="g-printable" title="screen code 33 ($21) — glyph 33 — U+0035">
+<canvas data-b="007F407E01413E00"></canvas>
+      <span class="code-num">33</span>
+    </td>
+    <td class="g-printable" title="screen code 34 ($22) — glyph 34 — U+0036">
+<canvas data-b="003E407E41413E00"></canvas>
+      <span class="code-num">34</span>
+    </td>
+    <td class="g-printable" title="screen code 35 ($23) — glyph 35 — U+0037">
+<canvas data-b="007F010204080800"></canvas>
+      <span class="code-num">35</span>
+    </td>
+    <td class="g-printable" title="screen code 36 ($24) — glyph 36 — U+0038">
+<canvas data-b="003E413E41413E00"></canvas>
+      <span class="code-num">36</span>
+    </td>
+    <td class="g-printable" title="screen code 37 ($25) — glyph 37 — U+0039">
+<canvas data-b="003E41413F013E00"></canvas>
+      <span class="code-num">37</span>
+    </td>
+    <td class="g-printable" title="screen code 38 ($26) — glyph 38 — U+0041">
+<canvas data-b="003E41417F414100"></canvas>
+      <span class="code-num">38</span>
+    </td>
+    <td class="g-printable" title="screen code 39 ($27) — glyph 39 — U+0042">
+<canvas data-b="007E417E41417E00"></canvas>
+      <span class="code-num">39</span>
+    </td>
+    <td class="g-printable" title="screen code 40 ($28) — glyph 40 — U+0043">
+<canvas data-b="001E214040211E00"></canvas>
+      <span class="code-num">40</span>
+    </td>
+    <td class="g-printable" title="screen code 41 ($29) — glyph 41 — U+0044">
+<canvas data-b="007C424141427C00"></canvas>
+      <span class="code-num">41</span>
+    </td>
+    <td class="g-printable" title="screen code 42 ($2A) — glyph 42 — U+0045">
+<canvas data-b="007F407C40407F00"></canvas>
+      <span class="code-num">42</span>
+    </td>
+    <td class="g-printable" title="screen code 43 ($2B) — glyph 43 — U+0046">
+<canvas data-b="007F407C40404000"></canvas>
+      <span class="code-num">43</span>
+    </td>
+    <td class="g-printable" title="screen code 44 ($2C) — glyph 44 — U+0047">
+<canvas data-b="001E214047211E00"></canvas>
+      <span class="code-num">44</span>
+    </td>
+    <td class="g-printable" title="screen code 45 ($2D) — glyph 45 — U+0048">
+<canvas data-b="0041417F41414100"></canvas>
+      <span class="code-num">45</span>
+    </td>
+    <td class="g-printable" title="screen code 46 ($2E) — glyph 46 — U+0049">
+<canvas data-b="003E080808083E00"></canvas>
+      <span class="code-num">46</span>
+    </td>
+    <td class="g-printable" title="screen code 47 ($2F) — glyph 47 — U+004A">
+<canvas data-b="0002020242221C00"></canvas>
+      <span class="code-num">47</span>
+    </td>
+  </tr>
+  <tr><th>3_</th>
+    <td class="g-printable" title="screen code 48 ($30) — glyph 48 — U+004B">
+<canvas data-b="0042447844424100"></canvas>
+      <span class="code-num">48</span>
+    </td>
+    <td class="g-printable" title="screen code 49 ($31) — glyph 49 — U+004C">
+<canvas data-b="0040404040407F00"></canvas>
+      <span class="code-num">49</span>
+    </td>
+    <td class="g-printable" title="screen code 50 ($32) — glyph 50 — U+004D">
+<canvas data-b="0041635549414100"></canvas>
+      <span class="code-num">50</span>
+    </td>
+    <td class="g-printable" title="screen code 51 ($33) — glyph 51 — U+004E">
+<canvas data-b="0061514945434100"></canvas>
+      <span class="code-num">51</span>
+    </td>
+    <td class="g-printable" title="screen code 52 ($34) — glyph 52 — U+004F">
+<canvas data-b="003E414141413E00"></canvas>
+      <span class="code-num">52</span>
+    </td>
+    <td class="g-printable" title="screen code 53 ($35) — glyph 53 — U+0050">
+<canvas data-b="007E41417E404000"></canvas>
+      <span class="code-num">53</span>
+    </td>
+    <td class="g-printable" title="screen code 54 ($36) — glyph 54 — U+0051">
+<canvas data-b="003E414149453E00"></canvas>
+      <span class="code-num">54</span>
+    </td>
+    <td class="g-printable" title="screen code 55 ($37) — glyph 55 — U+0052">
+<canvas data-b="007E41417E444200"></canvas>
+      <span class="code-num">55</span>
+    </td>
+    <td class="g-printable" title="screen code 56 ($38) — glyph 56 — U+0053">
+<canvas data-b="003E403E01413E00"></canvas>
+      <span class="code-num">56</span>
+    </td>
+    <td class="g-printable" title="screen code 57 ($39) — glyph 57 — U+0054">
+<canvas data-b="007F080808080800"></canvas>
+      <span class="code-num">57</span>
+    </td>
+    <td class="g-printable" title="screen code 58 ($3A) — glyph 58 — U+0055">
+<canvas data-b="0041414141413E00"></canvas>
+      <span class="code-num">58</span>
+    </td>
+    <td class="g-printable" title="screen code 59 ($3B) — glyph 59 — U+0056">
+<canvas data-b="0041414122140800"></canvas>
+      <span class="code-num">59</span>
+    </td>
+    <td class="g-printable" title="screen code 60 ($3C) — glyph 60 — U+0057">
+<canvas data-b="0041414149552200"></canvas>
+      <span class="code-num">60</span>
+    </td>
+    <td class="g-printable" title="screen code 61 ($3D) — glyph 61 — U+0058">
+<canvas data-b="0021120C0C122100"></canvas>
+      <span class="code-num">61</span>
+    </td>
+    <td class="g-printable" title="screen code 62 ($3E) — glyph 62 — U+0059">
+<canvas data-b="0041221C08080800"></canvas>
+      <span class="code-num">62</span>
+    </td>
+    <td class="g-printable" title="screen code 63 ($3F) — glyph 63 — U+005A">
+<canvas data-b="007F020408107F00"></canvas>
+      <span class="code-num">63</span>
+    </td>
+  </tr>
+  <tr><th>8_</th>
+    <td class="g-printable" title="screen code 128 ($80) — glyph 128 — inverse space — U+2588 — Inverse video">
+<canvas data-b="FFFFFFFFFFFFFFFF"></canvas>
+      <span class="code-num">128</span>
+    </td>
+    <td class="g-printable" title="screen code 129 ($81) — glyph 129 — Inverse video">
+<canvas data-b="FFEBEBFFFFFFFFFF"></canvas>
+      <span class="code-num">129</span>
+    </td>
+    <td class="g-printable" title="screen code 130 ($82) — glyph 130 — inverse graphic — U+2590 — Inverse video">
+<canvas data-b="0F0F0F0F0F0F0F0F"></canvas>
+      <span class="code-num">130</span>
+    </td>
+    <td class="g-printable" title="screen code 131 ($83) — glyph 131 — inverse graphic — U+2580 — Inverse video">
+<canvas data-b="FFFFFFFF00000000"></canvas>
+      <span class="code-num">131</span>
+    </td>
+    <td class="g-printable" title="screen code 132 ($84) — glyph 132 — inverse graphic — U+259F — Inverse video">
+<canvas data-b="0F0F0F0FFFFFFFFF"></canvas>
+      <span class="code-num">132</span>
+    </td>
+    <td class="g-printable" title="screen code 133 ($85) — glyph 133 — inverse graphic — U+2599 — Inverse video">
+<canvas data-b="F0F0F0F0FFFFFFFF"></canvas>
+      <span class="code-num">133</span>
+    </td>
+    <td class="g-printable" title="screen code 134 ($86) — glyph 134 — inverse graphic — U+259C — Inverse video">
+<canvas data-b="FFFFFFFF0F0F0F0F"></canvas>
+      <span class="code-num">134</span>
+    </td>
+    <td class="g-printable" title="screen code 135 ($87) — glyph 135 — inverse graphic — U+259B — Inverse video">
+<canvas data-b="FFFFFFFFF0F0F0F0"></canvas>
+      <span class="code-num">135</span>
+    </td>
+    <td class="g-printable" title="screen code 136 ($88) — glyph 136 — inverse graphic — U+259A — Inverse video">
+<canvas data-b="F0F0F0F00F0F0F0F"></canvas>
+      <span class="code-num">136</span>
+    </td>
+    <td class="g-printable" title="screen code 137 ($89) — glyph 137 — inverse graphic — U+1FB90 — Inverse video">
+<canvas data-b="55AA55AA55AA55AA"></canvas>
+      <span class="code-num">137</span>
+    </td>
+    <td class="g-printable" title="screen code 138 ($8A) — glyph 138 — inverse graphic — U+1FB91 — Inverse video">
+<canvas data-b="FFFFFFFF55AA55AA"></canvas>
+      <span class="code-num">138</span>
+    </td>
+    <td class="g-printable" title="screen code 139 ($8B) — glyph 139 — inverse graphic — U+1FB92 — Inverse video">
+<canvas data-b="55AA55AAFFFFFFFF"></canvas>
+      <span class="code-num">139</span>
+    </td>
+    <td class="g-printable" title="screen code 140 ($8C) — glyph 140 — Inverse video">
+<canvas data-b="FFE1DE87DFDF80FF"></canvas>
+      <span class="code-num">140</span>
+    </td>
+    <td class="g-printable" title="screen code 141 ($8D) — glyph 141 — Inverse video">
+<canvas data-b="FFF7C1B7C1F6C1F7"></canvas>
+      <span class="code-num">141</span>
+    </td>
+    <td class="g-printable" title="screen code 142 ($8E) — glyph 142 — Inverse video">
+<canvas data-b="FFFFFFF7FFFFF7FF"></canvas>
+      <span class="code-num">142</span>
+    </td>
+    <td class="g-printable" title="screen code 143 ($8F) — glyph 143 — Inverse video">
+<canvas data-b="FFC1BEF9F7FFF7FF"></canvas>
+      <span class="code-num">143</span>
+    </td>
+  </tr>
+  <tr><th>9_</th>
+    <td class="g-printable" title="screen code 144 ($90) — glyph 144 — Inverse video">
+<canvas data-b="FFFBF7F7F7F7FBFF"></canvas>
+      <span class="code-num">144</span>
+    </td>
+    <td class="g-printable" title="screen code 145 ($91) — glyph 145 — Inverse video">
+<canvas data-b="FFEFF7F7F7F7EFFF"></canvas>
+      <span class="code-num">145</span>
+    </td>
+    <td class="g-printable" title="screen code 146 ($92) — glyph 146 — Inverse video">
+<canvas data-b="FFFFFFFFC1FFFFFF"></canvas>
+      <span class="code-num">146</span>
+    </td>
+    <td class="g-printable" title="screen code 147 ($93) — glyph 147 — Inverse video">
+<canvas data-b="FFFFF7F7C1F7F7FF"></canvas>
+      <span class="code-num">147</span>
+    </td>
+    <td class="g-printable" title="screen code 148 ($94) — glyph 148 — Inverse video">
+<canvas data-b="FFFFD5E3F7E3D5FF"></canvas>
+      <span class="code-num">148</span>
+    </td>
+    <td class="g-printable" title="screen code 149 ($95) — glyph 149 — Inverse video">
+<canvas data-b="FFFFFDFBF7EFDFFF"></canvas>
+      <span class="code-num">149</span>
+    </td>
+    <td class="g-printable" title="screen code 150 ($96) — glyph 150 — Inverse video">
+<canvas data-b="FFFFFFC1FFC1FFFF"></canvas>
+      <span class="code-num">150</span>
+    </td>
+    <td class="g-printable" title="screen code 151 ($97) — glyph 151 — Inverse video">
+<canvas data-b="FFFFEFF7FBF7EFFF"></canvas>
+      <span class="code-num">151</span>
+    </td>
+    <td class="g-printable" title="screen code 152 ($98) — glyph 152 — Inverse video">
+<canvas data-b="FFFFFBF7EFF7FBFF"></canvas>
+      <span class="code-num">152</span>
+    </td>
+    <td class="g-printable" title="screen code 153 ($99) — glyph 153 — Inverse video">
+<canvas data-b="FFFFF7FFFFF7F7EF"></canvas>
+      <span class="code-num">153</span>
+    </td>
+    <td class="g-printable" title="screen code 154 ($9A) — glyph 154 — Inverse video">
+<canvas data-b="FFFFFFFFFFF7F7EF"></canvas>
+      <span class="code-num">154</span>
+    </td>
+    <td class="g-printable" title="screen code 155 ($9B) — glyph 155 — Inverse video">
+<canvas data-b="FFFFFFFFFFF3F3FF"></canvas>
+      <span class="code-num">155</span>
+    </td>
+    <td class="g-printable" title="screen code 156 ($9C) — glyph 156 — Inverse video">
+<canvas data-b="FFE3DDBEBEDDE3FF"></canvas>
+      <span class="code-num">156</span>
+    </td>
+    <td class="g-printable" title="screen code 157 ($9D) — glyph 157 — Inverse video">
+<canvas data-b="FFF3EBFBFBFBE1FF"></canvas>
+      <span class="code-num">157</span>
+    </td>
+    <td class="g-printable" title="screen code 158 ($9E) — glyph 158 — Inverse video">
+<canvas data-b="FFC1BEFEC1BF80FF"></canvas>
+      <span class="code-num">158</span>
+    </td>
+    <td class="g-printable" title="screen code 159 ($9F) — glyph 159 — Inverse video">
+<canvas data-b="FFC1BEF9FEBEC1FF"></canvas>
+      <span class="code-num">159</span>
+    </td>
+  </tr>
+  <tr><th>A_</th>
+    <td class="g-printable" title="screen code 160 ($A0) — glyph 160 — Inverse video">
+<canvas data-b="FFF3EBDBBB80FBFF"></canvas>
+      <span class="code-num">160</span>
+    </td>
+    <td class="g-printable" title="screen code 161 ($A1) — glyph 161 — Inverse video">
+<canvas data-b="FF80BF81FEBEC1FF"></canvas>
+      <span class="code-num">161</span>
+    </td>
+    <td class="g-printable" title="screen code 162 ($A2) — glyph 162 — Inverse video">
+<canvas data-b="FFC1BF81BEBEC1FF"></canvas>
+      <span class="code-num">162</span>
+    </td>
+    <td class="g-printable" title="screen code 163 ($A3) — glyph 163 — Inverse video">
+<canvas data-b="FF80FEFDFBF7F7FF"></canvas>
+      <span class="code-num">163</span>
+    </td>
+    <td class="g-printable" title="screen code 164 ($A4) — glyph 164 — Inverse video">
+<canvas data-b="FFC1BEC1BEBEC1FF"></canvas>
+      <span class="code-num">164</span>
+    </td>
+    <td class="g-printable" title="screen code 165 ($A5) — glyph 165 — Inverse video">
+<canvas data-b="FFC1BEBEC0FEC1FF"></canvas>
+      <span class="code-num">165</span>
+    </td>
+    <td class="g-printable" title="screen code 166 ($A6) — glyph 166 — Inverse video">
+<canvas data-b="FFC1BEBE80BEBEFF"></canvas>
+      <span class="code-num">166</span>
+    </td>
+    <td class="g-printable" title="screen code 167 ($A7) — glyph 167 — Inverse video">
+<canvas data-b="FF81BE81BEBE81FF"></canvas>
+      <span class="code-num">167</span>
+    </td>
+    <td class="g-printable" title="screen code 168 ($A8) — glyph 168 — Inverse video">
+<canvas data-b="FFE1DEBFBFDEE1FF"></canvas>
+      <span class="code-num">168</span>
+    </td>
+    <td class="g-printable" title="screen code 169 ($A9) — glyph 169 — Inverse video">
+<canvas data-b="FF83BDBEBEBD83FF"></canvas>
+      <span class="code-num">169</span>
+    </td>
+    <td class="g-printable" title="screen code 170 ($AA) — glyph 170 — Inverse video">
+<canvas data-b="FF80BF83BFBF80FF"></canvas>
+      <span class="code-num">170</span>
+    </td>
+    <td class="g-printable" title="screen code 171 ($AB) — glyph 171 — Inverse video">
+<canvas data-b="FF80BF83BFBFBFFF"></canvas>
+      <span class="code-num">171</span>
+    </td>
+    <td class="g-printable" title="screen code 172 ($AC) — glyph 172 — Inverse video">
+<canvas data-b="FFE1DEBFB8DEE1FF"></canvas>
+      <span class="code-num">172</span>
+    </td>
+    <td class="g-printable" title="screen code 173 ($AD) — glyph 173 — Inverse video">
+<canvas data-b="FFBEBE80BEBEBEFF"></canvas>
+      <span class="code-num">173</span>
+    </td>
+    <td class="g-printable" title="screen code 174 ($AE) — glyph 174 — Inverse video">
+<canvas data-b="FFC1F7F7F7F7C1FF"></canvas>
+      <span class="code-num">174</span>
+    </td>
+    <td class="g-printable" title="screen code 175 ($AF) — glyph 175 — Inverse video">
+<canvas data-b="FFFDFDFDBDDDE3FF"></canvas>
+      <span class="code-num">175</span>
+    </td>
+  </tr>
+  <tr><th>B_</th>
+    <td class="g-printable" title="screen code 176 ($B0) — glyph 176 — Inverse video">
+<canvas data-b="FFBDBB87BBBDBEFF"></canvas>
+      <span class="code-num">176</span>
+    </td>
+    <td class="g-printable" title="screen code 177 ($B1) — glyph 177 — Inverse video">
+<canvas data-b="FFBFBFBFBFBF80FF"></canvas>
+      <span class="code-num">177</span>
+    </td>
+    <td class="g-printable" title="screen code 178 ($B2) — glyph 178 — Inverse video">
+<canvas data-b="FFBE9CAAB6BEBEFF"></canvas>
+      <span class="code-num">178</span>
+    </td>
+    <td class="g-printable" title="screen code 179 ($B3) — glyph 179 — Inverse video">
+<canvas data-b="FF9EAEB6BABCBEFF"></canvas>
+      <span class="code-num">179</span>
+    </td>
+    <td class="g-printable" title="screen code 180 ($B4) — glyph 180 — Inverse video">
+<canvas data-b="FFC1BEBEBEBEC1FF"></canvas>
+      <span class="code-num">180</span>
+    </td>
+    <td class="g-printable" title="screen code 181 ($B5) — glyph 181 — Inverse video">
+<canvas data-b="FF81BEBE81BFBFFF"></canvas>
+      <span class="code-num">181</span>
+    </td>
+    <td class="g-printable" title="screen code 182 ($B6) — glyph 182 — Inverse video">
+<canvas data-b="FFC1BEBEB6BAC1FF"></canvas>
+      <span class="code-num">182</span>
+    </td>
+    <td class="g-printable" title="screen code 183 ($B7) — glyph 183 — Inverse video">
+<canvas data-b="FF81BEBE81BBBDFF"></canvas>
+      <span class="code-num">183</span>
+    </td>
+    <td class="g-printable" title="screen code 184 ($B8) — glyph 184 — Inverse video">
+<canvas data-b="FFC1BFC1FEBEC1FF"></canvas>
+      <span class="code-num">184</span>
+    </td>
+    <td class="g-printable" title="screen code 185 ($B9) — glyph 185 — Inverse video">
+<canvas data-b="FF80F7F7F7F7F7FF"></canvas>
+      <span class="code-num">185</span>
+    </td>
+    <td class="g-printable" title="screen code 186 ($BA) — glyph 186 — Inverse video">
+<canvas data-b="FFBEBEBEBEBEC1FF"></canvas>
+      <span class="code-num">186</span>
+    </td>
+    <td class="g-printable" title="screen code 187 ($BB) — glyph 187 — Inverse video">
+<canvas data-b="FFBEBEBEDDEBF7FF"></canvas>
+      <span class="code-num">187</span>
+    </td>
+    <td class="g-printable" title="screen code 188 ($BC) — glyph 188 — Inverse video">
+<canvas data-b="FFBEBEBEB6AADDFF"></canvas>
+      <span class="code-num">188</span>
+    </td>
+    <td class="g-printable" title="screen code 189 ($BD) — glyph 189 — Inverse video">
+<canvas data-b="FFDEEDF3F3EDDEFF"></canvas>
+      <span class="code-num">189</span>
+    </td>
+    <td class="g-printable" title="screen code 190 ($BE) — glyph 190 — Inverse video">
+<canvas data-b="FFBEDDE3F7F7F7FF"></canvas>
+      <span class="code-num">190</span>
+    </td>
+    <td class="g-printable" title="screen code 191 ($BF) — glyph 191 — Inverse video">
+<canvas data-b="FF80FDFBF7EF80FF"></canvas>
+      <span class="code-num">191</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell for the glyph number, the inversion and the notes. Codes are in decimal.</p>
+</div>
+</dialog>
+<dialog class="panel" id="keys" aria-labelledby="keys-title">
+  <header><h2 id="keys-title">Keyboard codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Sinclair ZX80: matrix position (X, Y) — K mode <small>40 positions</small></h3>
+<div class="scroll">
+<table class="keygrid" data-width="8" data-height="8">
+  <thead><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+  <tbody>
+  <tr><th>0</th>
+    <td class="k-mod" title="X 0, Y 0, k mode — SHIFT — Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2]."><span class="kk">SHIFT</span></td>
+    <td class="k-used" title="X 1, Y 0, k mode — Z → software code 255 ($FF), read with Keyboard routine of the ROM, then the editor — Not a keyword: the code is unused and prints &#39;?&#39;."><canvas data-b="003E410608000800"></canvas><span class="kk">Z</span><span class="kv">255</span></td>
+    <td class="k-used" title="X 2, Y 0, k mode — X → software code 253 ($FD), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">CLEAR</span><span class="kk">X</span><span class="kv">253</span></td>
+    <td class="k-used" title="X 3, Y 0, k mode — C → software code 232 ($E8), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">CLS</span><span class="kk">C</span><span class="kv">232</span></td>
+    <td class="k-used" title="X 4, Y 0, k mode — V → software code 251 ($FB), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">GO SUB</span><span class="kk">V</span><span class="kv">251</span></td>
+  </tr>
+  <tr><th>1</th>
+    <td class="k-used" title="X 0, Y 1, k mode — A → software code 230 ($E6), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">LIST</span><span class="kk">A</span><span class="kv">230</span></td>
+    <td class="k-used" title="X 1, Y 1, k mode — S → software code 248 ($F8), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">STOP</span><span class="kk">S</span><span class="kv">248</span></td>
+    <td class="k-used" title="X 2, Y 1, k mode — D → software code 233 ($E9), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">DIM</span><span class="kk">D</span><span class="kv">233</span></td>
+    <td class="k-used" title="X 3, Y 1, k mode — F → software code 235 ($EB), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">FOR</span><span class="kk">F</span><span class="kv">235</span></td>
+    <td class="k-used" title="X 4, Y 1, k mode — G → software code 236 ($EC), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">GO TO</span><span class="kk">G</span><span class="kv">236</span></td>
+  </tr>
+  <tr><th>2</th>
+    <td class="k-used" title="X 0, Y 2, k mode — Q → software code 246 ($F6), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">NEW</span><span class="kk">Q</span><span class="kv">246</span></td>
+    <td class="k-used" title="X 1, Y 2, k mode — W → software code 252 ($FC), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">LOAD</span><span class="kk">W</span><span class="kv">252</span></td>
+    <td class="k-used" title="X 2, Y 2, k mode — E → software code 234 ($EA), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">SAVE</span><span class="kk">E</span><span class="kv">234</span></td>
+    <td class="k-used" title="X 3, Y 2, k mode — R → software code 247 ($F7), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">RUN</span><span class="kk">R</span><span class="kv">247</span></td>
+    <td class="k-used" title="X 4, Y 2, k mode — T → software code 249 ($F9), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">CONTINUE</span><span class="kk">T</span><span class="kv">249</span></td>
+  </tr>
+  <tr><th>3</th>
+    <td class="k-used" title="X 0, Y 3, k mode — 1 → software code 29 ($1D), read with Keyboard routine of the ROM, then the editor"><canvas data-b="000C140404041E00"></canvas><span class="kk">1</span><span class="kv">29</span></td>
+    <td class="k-used" title="X 1, Y 3, k mode — 2 → software code 30 ($1E), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E41013E407F00"></canvas><span class="kk">2</span><span class="kv">30</span></td>
+    <td class="k-used" title="X 2, Y 3, k mode — 3 → software code 31 ($1F), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E410601413E00"></canvas><span class="kk">3</span><span class="kv">31</span></td>
+    <td class="k-used" title="X 3, Y 3, k mode — 4 → software code 32 ($20), read with Keyboard routine of the ROM, then the editor"><canvas data-b="000C1424447F0400"></canvas><span class="kk">4</span><span class="kv">32</span></td>
+    <td class="k-used" title="X 4, Y 3, k mode — 5 → software code 33 ($21), read with Keyboard routine of the ROM, then the editor"><canvas data-b="007F407E01413E00"></canvas><span class="kk">5</span><span class="kv">33</span></td>
+  </tr>
+  <tr><th>4</th>
+    <td class="k-used" title="X 0, Y 4, k mode — 0 → software code 28 ($1C), read with Keyboard routine of the ROM, then the editor"><canvas data-b="001C224141221C00"></canvas><span class="kk">0</span><span class="kv">28</span></td>
+    <td class="k-used" title="X 1, Y 4, k mode — 9 → software code 37 ($25), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E41413F013E00"></canvas><span class="kk">9</span><span class="kv">37</span></td>
+    <td class="k-used" title="X 2, Y 4, k mode — 8 → software code 36 ($24), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E413E41413E00"></canvas><span class="kk">8</span><span class="kv">36</span></td>
+    <td class="k-used" title="X 3, Y 4, k mode — 7 → software code 35 ($23), read with Keyboard routine of the ROM, then the editor"><canvas data-b="007F010204080800"></canvas><span class="kk">7</span><span class="kv">35</span></td>
+    <td class="k-used" title="X 4, Y 4, k mode — 6 → software code 34 ($22), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E407E41413E00"></canvas><span class="kk">6</span><span class="kv">34</span></td>
+  </tr>
+  <tr><th>5</th>
+    <td class="k-used" title="X 0, Y 5, k mode — P → software code 245 ($F5), read with Keyboard routine of the ROM, then the editor — Not a keyword: the code is unused and prints &#39;?&#39;."><canvas data-b="003E410608000800"></canvas><span class="kk">P</span><span class="kv">245</span></td>
+    <td class="k-used" title="X 1, Y 5, k mode — O → software code 244 ($F4), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">PRINT</span><span class="kk">O</span><span class="kv">244</span></td>
+    <td class="k-used" title="X 2, Y 5, k mode — I → software code 238 ($EE), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">INPUT</span><span class="kk">I</span><span class="kv">238</span></td>
+    <td class="k-used" title="X 3, Y 5, k mode — U → software code 250 ($FA), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">IF</span><span class="kk">U</span><span class="kv">250</span></td>
+    <td class="k-used" title="X 4, Y 5, k mode — Y → software code 254 ($FE), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">REM</span><span class="kk">Y</span><span class="kv">254</span></td>
+  </tr>
+  <tr><th>6</th>
+    <td class="k-used" title="X 0, Y 6, k mode — NEWLINE → software code 118 ($76), read with Keyboard routine of the ROM, then the editor — NEWLINE: ends and enters the line."><span class="token">NEWLINE</span><span class="kk">NEWLINE</span><span class="kv">118</span></td>
+    <td class="k-used" title="X 1, Y 6, k mode — L → software code 241 ($F1), read with Keyboard routine of the ROM, then the editor — Not a keyword: the code is unused and prints &#39;?&#39;."><canvas data-b="003E410608000800"></canvas><span class="kk">L</span><span class="kv">241</span></td>
+    <td class="k-used" title="X 2, Y 6, k mode — K → software code 240 ($F0), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">LET</span><span class="kk">K</span><span class="kv">240</span></td>
+    <td class="k-used" title="X 3, Y 6, k mode — J → software code 239 ($EF), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">RANDOMISE</span><span class="kk">J</span><span class="kv">239</span></td>
+    <td class="k-used" title="X 4, Y 6, k mode — H → software code 237 ($ED), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">POKE</span><span class="kk">H</span><span class="kv">237</span></td>
+  </tr>
+  <tr><th>7</th>
+    <td class="k-used" title="X 0, Y 7, k mode — SPACE → software code 0 ($00), read with Keyboard routine of the ROM, then the editor — Space."><canvas data-b="0000000000000000"></canvas><span class="kk">SPACE</span><span class="kv">0</span></td>
+    <td class="k-used" title="X 1, Y 7, k mode — . → software code 27 ($1B), read with Keyboard routine of the ROM, then the editor"><canvas data-b="00000000000C0C00"></canvas><span class="kk">.</span><span class="kv">27</span></td>
+    <td class="k-used" title="X 2, Y 7, k mode — M → software code 242 ($F2), read with Keyboard routine of the ROM, then the editor — Not a keyword: the code is unused and prints &#39;?&#39;."><canvas data-b="003E410608000800"></canvas><span class="kk">M</span><span class="kv">242</span></td>
+    <td class="k-used" title="X 3, Y 7, k mode — N → software code 243 ($F3), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">NEXT</span><span class="kk">N</span><span class="kv">243</span></td>
+    <td class="k-used" title="X 4, Y 7, k mode — B → software code 231 ($E7), read with Keyboard routine of the ROM, then the editor — Enters the keyword."><span class="token">RETURN</span><span class="kk">B</span><span class="kv">231</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Sinclair ZX80: matrix position (X, Y) — L mode <small>40 positions</small></h3>
+<div class="scroll">
+<table class="keygrid" data-width="8" data-height="8">
+  <thead><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+  <tbody>
+  <tr><th>0</th>
+    <td class="k-mod" title="X 0, Y 0, l mode — SHIFT — Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2]."><span class="kk">SHIFT</span></td>
+    <td class="k-used" title="X 1, Y 0, l mode — Z → software code 63 ($3F), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007F020408107F00"></canvas><span class="kk">Z</span><span class="kv">63</span></td>
+    <td class="k-used" title="X 2, Y 0, l mode — X → software code 61 ($3D), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0021120C0C122100"></canvas><span class="kk">X</span><span class="kv">61</span></td>
+    <td class="k-used" title="X 3, Y 0, l mode — C → software code 40 ($28), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="001E214040211E00"></canvas><span class="kk">C</span><span class="kv">40</span></td>
+    <td class="k-used" title="X 4, Y 0, l mode — V → software code 59 ($3B), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041414122140800"></canvas><span class="kk">V</span><span class="kv">59</span></td>
+  </tr>
+  <tr><th>1</th>
+    <td class="k-used" title="X 0, Y 1, l mode — A → software code 38 ($26), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="003E41417F414100"></canvas><span class="kk">A</span><span class="kv">38</span></td>
+    <td class="k-used" title="X 1, Y 1, l mode — S → software code 56 ($38), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="003E403E01413E00"></canvas><span class="kk">S</span><span class="kv">56</span></td>
+    <td class="k-used" title="X 2, Y 1, l mode — D → software code 41 ($29), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007C424141427C00"></canvas><span class="kk">D</span><span class="kv">41</span></td>
+    <td class="k-used" title="X 3, Y 1, l mode — F → software code 43 ($2B), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007F407C40404000"></canvas><span class="kk">F</span><span class="kv">43</span></td>
+    <td class="k-used" title="X 4, Y 1, l mode — G → software code 44 ($2C), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="001E214047211E00"></canvas><span class="kk">G</span><span class="kv">44</span></td>
+  </tr>
+  <tr><th>2</th>
+    <td class="k-used" title="X 0, Y 2, l mode — Q → software code 54 ($36), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="003E414149453E00"></canvas><span class="kk">Q</span><span class="kv">54</span></td>
+    <td class="k-used" title="X 1, Y 2, l mode — W → software code 60 ($3C), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041414149552200"></canvas><span class="kk">W</span><span class="kv">60</span></td>
+    <td class="k-used" title="X 2, Y 2, l mode — E → software code 42 ($2A), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007F407C40407F00"></canvas><span class="kk">E</span><span class="kv">42</span></td>
+    <td class="k-used" title="X 3, Y 2, l mode — R → software code 55 ($37), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007E41417E444200"></canvas><span class="kk">R</span><span class="kv">55</span></td>
+    <td class="k-used" title="X 4, Y 2, l mode — T → software code 57 ($39), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007F080808080800"></canvas><span class="kk">T</span><span class="kv">57</span></td>
+  </tr>
+  <tr><th>3</th>
+    <td class="k-used" title="X 0, Y 3, l mode — 1 → software code 29 ($1D), read with Keyboard routine of the ROM, then the editor"><canvas data-b="000C140404041E00"></canvas><span class="kk">1</span><span class="kv">29</span></td>
+    <td class="k-used" title="X 1, Y 3, l mode — 2 → software code 30 ($1E), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E41013E407F00"></canvas><span class="kk">2</span><span class="kv">30</span></td>
+    <td class="k-used" title="X 2, Y 3, l mode — 3 → software code 31 ($1F), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E410601413E00"></canvas><span class="kk">3</span><span class="kv">31</span></td>
+    <td class="k-used" title="X 3, Y 3, l mode — 4 → software code 32 ($20), read with Keyboard routine of the ROM, then the editor"><canvas data-b="000C1424447F0400"></canvas><span class="kk">4</span><span class="kv">32</span></td>
+    <td class="k-used" title="X 4, Y 3, l mode — 5 → software code 33 ($21), read with Keyboard routine of the ROM, then the editor"><canvas data-b="007F407E01413E00"></canvas><span class="kk">5</span><span class="kv">33</span></td>
+  </tr>
+  <tr><th>4</th>
+    <td class="k-used" title="X 0, Y 4, l mode — 0 → software code 28 ($1C), read with Keyboard routine of the ROM, then the editor"><canvas data-b="001C224141221C00"></canvas><span class="kk">0</span><span class="kv">28</span></td>
+    <td class="k-used" title="X 1, Y 4, l mode — 9 → software code 37 ($25), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E41413F013E00"></canvas><span class="kk">9</span><span class="kv">37</span></td>
+    <td class="k-used" title="X 2, Y 4, l mode — 8 → software code 36 ($24), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E413E41413E00"></canvas><span class="kk">8</span><span class="kv">36</span></td>
+    <td class="k-used" title="X 3, Y 4, l mode — 7 → software code 35 ($23), read with Keyboard routine of the ROM, then the editor"><canvas data-b="007F010204080800"></canvas><span class="kk">7</span><span class="kv">35</span></td>
+    <td class="k-used" title="X 4, Y 4, l mode — 6 → software code 34 ($22), read with Keyboard routine of the ROM, then the editor"><canvas data-b="003E407E41413E00"></canvas><span class="kk">6</span><span class="kv">34</span></td>
+  </tr>
+  <tr><th>5</th>
+    <td class="k-used" title="X 0, Y 5, l mode — P → software code 53 ($35), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007E41417E404000"></canvas><span class="kk">P</span><span class="kv">53</span></td>
+    <td class="k-used" title="X 1, Y 5, l mode — O → software code 52 ($34), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="003E414141413E00"></canvas><span class="kk">O</span><span class="kv">52</span></td>
+    <td class="k-used" title="X 2, Y 5, l mode — I → software code 46 ($2E), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="003E080808083E00"></canvas><span class="kk">I</span><span class="kv">46</span></td>
+    <td class="k-used" title="X 3, Y 5, l mode — U → software code 58 ($3A), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041414141413E00"></canvas><span class="kk">U</span><span class="kv">58</span></td>
+    <td class="k-used" title="X 4, Y 5, l mode — Y → software code 62 ($3E), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041221C08080800"></canvas><span class="kk">Y</span><span class="kv">62</span></td>
+  </tr>
+  <tr><th>6</th>
+    <td class="k-used" title="X 0, Y 6, l mode — NEWLINE → software code 118 ($76), read with Keyboard routine of the ROM, then the editor — NEWLINE: ends and enters the line."><span class="token">NEWLINE</span><span class="kk">NEWLINE</span><span class="kv">118</span></td>
+    <td class="k-used" title="X 1, Y 6, l mode — L → software code 49 ($31), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0040404040407F00"></canvas><span class="kk">L</span><span class="kv">49</span></td>
+    <td class="k-used" title="X 2, Y 6, l mode — K → software code 48 ($30), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0042447844424100"></canvas><span class="kk">K</span><span class="kv">48</span></td>
+    <td class="k-used" title="X 3, Y 6, l mode — J → software code 47 ($2F), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0002020242221C00"></canvas><span class="kk">J</span><span class="kv">47</span></td>
+    <td class="k-used" title="X 4, Y 6, l mode — H → software code 45 ($2D), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041417F41414100"></canvas><span class="kk">H</span><span class="kv">45</span></td>
+  </tr>
+  <tr><th>7</th>
+    <td class="k-used" title="X 0, Y 7, l mode — SPACE → software code 0 ($00), read with Keyboard routine of the ROM, then the editor — Space."><canvas data-b="0000000000000000"></canvas><span class="kk">SPACE</span><span class="kv">0</span></td>
+    <td class="k-used" title="X 1, Y 7, l mode — . → software code 27 ($1B), read with Keyboard routine of the ROM, then the editor"><canvas data-b="00000000000C0C00"></canvas><span class="kk">.</span><span class="kv">27</span></td>
+    <td class="k-used" title="X 2, Y 7, l mode — M → software code 50 ($32), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0041635549414100"></canvas><span class="kk">M</span><span class="kv">50</span></td>
+    <td class="k-used" title="X 3, Y 7, l mode — N → software code 51 ($33), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="0061514945434100"></canvas><span class="kk">N</span><span class="kv">51</span></td>
+    <td class="k-used" title="X 4, Y 7, l mode — B → software code 39 ($27), read with Keyboard routine of the ROM, then the editor — The letter."><canvas data-b="007E417E41417E00"></canvas><span class="kk">B</span><span class="kv">39</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<h3>Sinclair ZX80: matrix position (X, Y) — SHIFT <small>40 positions</small></h3>
+<div class="scroll">
+<table class="keygrid" data-width="8" data-height="8">
+  <thead><tr><th>Y \ X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+  <tbody>
+  <tr><th>0</th>
+    <td class="k-mod" title="X 0, Y 0, shift — SHIFT — Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2]."><span class="kk">SHIFT</span></td>
+    <td class="k-used" title="X 1, Y 0, shift — Z → software code 14 ($0E), read with Keyboard routine of the ROM, then the editor — Enters `:`."><canvas data-b="0000000800000800"></canvas><span class="kk">Z</span><span class="kv">14</span></td>
+    <td class="k-used" title="X 2, Y 0, shift — X → software code 215 ($D7), read with Keyboard routine of the ROM, then the editor — Enters `;`."><span class="token">;</span><span class="kk">X</span><span class="kv">215</span></td>
+    <td class="k-used" title="X 3, Y 0, shift — C → software code 15 ($0F), read with Keyboard routine of the ROM, then the editor — Enters `?`."><canvas data-b="003E410608000800"></canvas><span class="kk">C</span><span class="kv">15</span></td>
+    <td class="k-used" title="X 4, Y 0, shift — V → software code 223 ($DF), read with Keyboard routine of the ROM, then the editor — Enters `/`."><span class="token">/</span><span class="kk">V</span><span class="kv">223</span></td>
+  </tr>
+  <tr><th>1</th>
+    <td class="k-used" title="X 0, Y 1, shift — A → software code 9 ($09), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="AA55AA55AA55AA55"></canvas><span class="kk">A</span><span class="kv">9</span></td>
+    <td class="k-used" title="X 1, Y 1, shift — S → software code 8 ($08), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="0F0F0F0FF0F0F0F0"></canvas><span class="kk">S</span><span class="kv">8</span></td>
+    <td class="k-used" title="X 2, Y 1, shift — D → software code 6 ($06), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="00000000F0F0F0F0"></canvas><span class="kk">D</span><span class="kv">6</span></td>
+    <td class="k-used" title="X 3, Y 1, shift — F → software code 7 ($07), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="000000000F0F0F0F"></canvas><span class="kk">F</span><span class="kv">7</span></td>
+    <td class="k-used" title="X 4, Y 1, shift — G → software code 11 ($0B), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="AA55AA5500000000"></canvas><span class="kk">G</span><span class="kv">11</span></td>
+  </tr>
+  <tr><th>2</th>
+    <td class="k-used" title="X 0, Y 2, shift — Q → software code 2 ($02), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="F0F0F0F0F0F0F0F0"></canvas><span class="kk">Q</span><span class="kv">2</span></td>
+    <td class="k-used" title="X 1, Y 2, shift — W → software code 3 ($03), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="00000000FFFFFFFF"></canvas><span class="kk">W</span><span class="kv">3</span></td>
+    <td class="k-used" title="X 2, Y 2, shift — E → software code 4 ($04), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="F0F0F0F000000000"></canvas><span class="kk">E</span><span class="kv">4</span></td>
+    <td class="k-used" title="X 3, Y 2, shift — R → software code 5 ($05), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="0F0F0F0F00000000"></canvas><span class="kk">R</span><span class="kv">5</span></td>
+    <td class="k-used" title="X 4, Y 2, shift — T → software code 10 ($0A), read with Keyboard routine of the ROM, then the editor — Graphic character."><canvas data-b="00000000AA55AA55"></canvas><span class="kk">T</span><span class="kv">10</span></td>
+  </tr>
+  <tr><th>3</th>
+    <td class="k-used" title="X 0, Y 3, shift — 1 → software code 219 ($DB), read with Keyboard routine of the ROM, then the editor — Enters `NOT`."><span class="token">NOT</span><span class="kk">1</span><span class="kv">219</span></td>
+    <td class="k-used" title="X 1, Y 3, shift — 2 → software code 224 ($E0), read with Keyboard routine of the ROM, then the editor — Enters `AND`."><span class="token">AND</span><span class="kk">2</span><span class="kv">224</span></td>
+    <td class="k-used" title="X 2, Y 3, shift — 3 → software code 213 ($D5), read with Keyboard routine of the ROM, then the editor — Enters `THEN`."><span class="token">THEN</span><span class="kk">3</span><span class="kv">213</span></td>
+    <td class="k-used" title="X 3, Y 3, shift — 4 → software code 214 ($D6), read with Keyboard routine of the ROM, then the editor — Enters `TO`."><span class="token">TO</span><span class="kk">4</span><span class="kv">214</span></td>
+    <td class="k-used" title="X 4, Y 3, shift — 5 → software code 114 ($72), read with Keyboard routine of the ROM, then the editor — Editing key: cursor left."><canvas data-b="003E410608000800"></canvas><span class="kk">5</span><span class="kv">114</span></td>
+  </tr>
+  <tr><th>4</th>
+    <td class="k-used" title="X 0, Y 4, shift — 0 → software code 119 ($77), read with Keyboard routine of the ROM, then the editor — Editing key: rubout."><canvas data-b="003E410608000800"></canvas><span class="kk">0</span><span class="kv">119</span></td>
+    <td class="k-used" title="X 1, Y 4, shift — 9 → software code 116 ($74), read with Keyboard routine of the ROM, then the editor — Editing key: home."><canvas data-b="003E410608000800"></canvas><span class="kk">9</span><span class="kv">116</span></td>
+    <td class="k-used" title="X 2, Y 4, shift — 8 → software code 115 ($73), read with Keyboard routine of the ROM, then the editor — Editing key: cursor right."><canvas data-b="003E410608000800"></canvas><span class="kk">8</span><span class="kv">115</span></td>
+    <td class="k-used" title="X 3, Y 4, shift — 7 → software code 112 ($70), read with Keyboard routine of the ROM, then the editor — Editing key: cursor up."><canvas data-b="003E410608000800"></canvas><span class="kk">7</span><span class="kv">112</span></td>
+    <td class="k-used" title="X 4, Y 4, shift — 6 → software code 113 ($71), read with Keyboard routine of the ROM, then the editor — Editing key: cursor down."><canvas data-b="003E410608000800"></canvas><span class="kk">6</span><span class="kv">113</span></td>
+  </tr>
+  <tr><th>5</th>
+    <td class="k-used" title="X 0, Y 5, shift — P → software code 222 ($DE), read with Keyboard routine of the ROM, then the editor — Enters `*`."><span class="token">*</span><span class="kk">P</span><span class="kv">222</span></td>
+    <td class="k-used" title="X 1, Y 5, shift — O → software code 217 ($D9), read with Keyboard routine of the ROM, then the editor — Enters `)`."><span class="token">)</span><span class="kk">O</span><span class="kv">217</span></td>
+    <td class="k-used" title="X 2, Y 5, shift — I → software code 218 ($DA), read with Keyboard routine of the ROM, then the editor — Enters `(`."><span class="token">(</span><span class="kk">I</span><span class="kv">218</span></td>
+    <td class="k-used" title="X 3, Y 5, shift — U → software code 13 ($0D), read with Keyboard routine of the ROM, then the editor — Enters `$`."><canvas data-b="00083E483E093E08"></canvas><span class="kk">U</span><span class="kv">13</span></td>
+    <td class="k-used" title="X 4, Y 5, shift — Y → software code 1 ($01), read with Keyboard routine of the ROM, then the editor — Enters `&#34;`."><span class="token">String terminator</span><span class="kk">Y</span><span class="kv">1</span></td>
+  </tr>
+  <tr><th>6</th>
+    <td class="k-used" title="X 0, Y 6, shift — NEWLINE → software code 117 ($75), read with Keyboard routine of the ROM, then the editor — Editing key: edit."><canvas data-b="003E410608000800"></canvas><span class="kk">NEWLINE</span><span class="kv">117</span></td>
+    <td class="k-used" title="X 1, Y 6, shift — L → software code 227 ($E3), read with Keyboard routine of the ROM, then the editor — Enters `=`."><span class="token">=</span><span class="kk">L</span><span class="kv">227</span></td>
+    <td class="k-used" title="X 2, Y 6, shift — K → software code 221 ($DD), read with Keyboard routine of the ROM, then the editor — Enters `+`."><span class="token">+</span><span class="kk">K</span><span class="kv">221</span></td>
+    <td class="k-used" title="X 3, Y 6, shift — J → software code 220 ($DC), read with Keyboard routine of the ROM, then the editor — Enters `-`."><span class="token">-</span><span class="kk">J</span><span class="kv">220</span></td>
+    <td class="k-used" title="X 4, Y 6, shift — H → software code 226 ($E2), read with Keyboard routine of the ROM, then the editor — Enters `**`."><span class="token">**</span><span class="kk">H</span><span class="kv">226</span></td>
+  </tr>
+  <tr><th>7</th>
+    <td class="k-used" title="X 0, Y 7, shift — SPACE → software code 12 ($0C), read with Keyboard routine of the ROM, then the editor — UK currency symbol (pound sign)."><canvas data-b="001E217820207F00"></canvas><span class="kk">SPACE</span><span class="kv">12</span></td>
+    <td class="k-used" title="X 1, Y 7, shift — . → software code 216 ($D8), read with Keyboard routine of the ROM, then the editor — Enters `,`."><span class="token">,</span><span class="kk">.</span><span class="kv">216</span></td>
+    <td class="k-used" title="X 2, Y 7, shift — M → software code 228 ($E4), read with Keyboard routine of the ROM, then the editor — Enters `&gt;`."><span class="token">&gt;</span><span class="kk">M</span><span class="kv">228</span></td>
+    <td class="k-used" title="X 3, Y 7, shift — N → software code 229 ($E5), read with Keyboard routine of the ROM, then the editor — Enters `&lt;`."><span class="token">&lt;</span><span class="kk">N</span><span class="kv">229</span></td>
+    <td class="k-used" title="X 4, Y 7, shift — B → software code 225 ($E1), read with Keyboard routine of the ROM, then the editor — Enters `OR`."><span class="token">OR</span><span class="kk">B</span><span class="kv">225</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend">The hardware code is what the keyboard gives to the input ports of the machine: the position of the switch, before any program interprets it. It is the only level at which the press of a modifier key can be told apart.
+  Each cell shows the glyph that appears on the screen, the main label of the key (the one printed on the keycap, whatever the plane) and the software code, the one the BASIC reads (GET, INKEY$, the keyboard port), which is the character code. There is one grid for each plane of the keyboard (unmodified, SHIFT, CTRL, SHIFT + CTRL...), because the same switch gives a different code in each.
+  <span class="swatch-g k-mod"></span> modifier key · hover over a cell for the details.</p>
 </div>
 </dialog>
 
@@ -1691,6 +2669,104 @@
 
 
 
+<dialog class="panel" id="procedures" aria-labelledby="procedures-title">
+  <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<div class="procedure" id="proc-ZX80_INKEY">
+  <h3>INKEY$ emulation (read one key without waiting) <span class="tag warning" title="Not yet verified">to verify</span></h3>
+<ol class="steps">
+  <li><code>1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X</code> <small>→ The line is listed with the 80 characters.</small></li>
+  <li>Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
+POKE 16427,33
+POKE 16428,255
+POKE 16429,255
+POKE 16430,6
+POKE 16431,254
+POKE 16432,72
+POKE 16433,237
+POKE 16434,120
+POKE 16435,246
+POKE 16436,1
+POKE 16437,246
+POKE 16438,224
+POKE 16439,87
+POKE 16440,47
+POKE 16441,254
+POKE 16442,1
+POKE 16443,159
+POKE 16444,176
+POKE 16445,165
+POKE 16446,111
+POKE 16447,124
+POKE 16448,162
+POKE 16449,103
+POKE 16450,203
+POKE 16451,0
+POKE 16452,237
+POKE 16453,120
+POKE 16454,56
+POKE 16455,237
+POKE 16456,31
+POKE 16457,203
+POKE 16458,20
+POKE 16459,68
+POKE 16460,77
+POKE 16461,121
+POKE 16462,60
+POKE 16463,40
+POKE 16464,38
+POKE 16465,203
+POKE 16466,40
+POKE 16467,159
+POKE 16468,246
+POKE 16469,38
+POKE 16470,46
+POKE 16471,5
+POKE 16472,149
+POKE 16473,133
+POKE 16474,55
+POKE 16475,203
+POKE 16476,25
+POKE 16477,56
+POKE 16478,250
+POKE 16479,12
+POKE 16480,32
+POKE 16481,17
+POKE 16482,72
+POKE 16483,45
+POKE 16484,46
+POKE 16485,1
+POKE 16486,32
+POKE 16487,241
+POKE 16488,95
+POKE 16489,22
+POKE 16490,0
+POKE 16491,33
+POKE 16492,107
+POKE 16493,0
+POKE 16494,25
+POKE 16495,110
+POKE 16496,38
+POKE 16497,0
+POKE 16498,201
+POKE 16499,33
+POKE 16500,254
+POKE 16501,255
+POKE 16502,201
+POKE 16503,33
+POKE 16504,255
+POKE 16505,255
+POKE 16506,201
+This writes the machine code over the REM text. <small>→ No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.</small></li>
+  <li><code>LET K=USR(16427)</code> <small>→ K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20.</small></li>
+  <li><code>PRINT K</code> <small>→ Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</small></li>
+</ol>
+<div class="md"><p>The ZX80 has no INKEY$: the keyboard is read only by the editor, which waits for a key. This routine of 80 bytes scans the keyboard <strong>once</strong> and returns at once, so a BASIC loop can poll the keys (games, menus). It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with <code>USR</code>.</p>
+<p><strong>Result</strong> (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table (L mode, with the SHIFT plane if SHIFT is held: letters 38-63, digits 28-37, and so on); <strong>-1</strong> = no key; <strong>-2</strong> = more than one key. SHIFT alone counts as no key. The code is the same that <code>CODE</code> gives for the character.</p>
+<p><strong>Caveats.</strong> (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine and the editor (inferred from the ROM listing); a game must accept this or show the picture another way. A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) is possible but is not INKEY$. (2) The routine uses no system variable and preserves IY, as USR requires. (3) Line 1 must stay: if the REM line is edited, deleted, or the program is moved, the address changes. (4) Checked only on our own Z80 emulator against the ROM key table (all 78 keys, no key, two keys); not on a real machine or a reference emulator.</p></div><p><small>Carries out: <a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (partial)</small></p></div>
+</div>
+</dialog>
+
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="table-status">
@@ -1706,26 +2782,29 @@
       <td class="st-complete">complete</td>
       <td></td></tr>
   <tr><td rowspan="1">Keyboard codes</td>      <td><code>ZX80_4K_core</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>The ZX80 BASIC has no keyboard codes.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr>
   <tr><td rowspan="1">Error messages</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Reports are shown as n/m: n = error code (0 = no error), m = line number (-2 for a direct command).</td></tr>
+      <td>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).</td></tr>
   <tr><td rowspan="1">Operator precedence</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
       <td></td></tr>
   <tr><td rowspan="1">Variables in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td></td></tr>
+      <td>Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).</td></tr>
   <tr><td rowspan="1">Program in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td></td></tr>
+      <td>Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE).</td></tr>
   <tr><td rowspan="1">Color codes and attributes</td>      <td><code>ZX80</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>Black and white display.</td></tr>
   <tr><td rowspan="1">Musical notes</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>The ZX80 has no sound.</td></tr>
+  <tr><td rowspan="1">Firmware commands</td>      <td><code>ZX80</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the ROM starts BASIC at power-on.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -1734,8 +2813,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
-<script src="../static/dialect.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
+<script src="../static/dialect.js?v=1795889278"></script>
 </body>
 </html>

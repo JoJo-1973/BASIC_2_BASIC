@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_lineage.html" import st_mark, legend with context %}
+{% block title %}{{ p.name }} · Lineage{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="{{ root }}lineage/index.html">Lineage</a> › <a href="{{ root }}lineage/parties.html">Producers and developers</a> ›</p>
+<h1>{{ p.name }}</h1>
+<p class="dialect-header"><code>{{ p.code }}</code> · {{ p.kind|lower }}</p>
+{% if p.notes %}<div class="md">{{ p.notes|md }}</div>{% endif %}
+{{ legend() }}
+{% for role in ['PRODUCER', 'DEVELOPER'] %}
+{% set items = p.nodes|selectattr('role', 'equalto', role)|list %}
+{% if items %}
+<h2>{{ 'Produced' if role == 'PRODUCER' else 'Developed' }} <small>{{ items|length }}</small></h2>
+<ul>
+{% for x in items %}{% set n = x.n %}
+  <li>{% if n.documented %}<a href="{{ root }}{{ n.url }}"><strong>{{ n.name }}</strong></a>{% else %}<a href="{{ root }}{{ n.anchor }}">{{ n.name }}</a>{% endif %}{{ st_mark(n.status) }}
+    <span class="tag usage">{{ n.level|lower }}</span>{% if n.years %} <small>{{ n.years }}</small>{% endif %}
+    <small><a href="{{ root }}{{ n.family.url }}">{{ n.family.name }}</a></small></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+{% endblock %}

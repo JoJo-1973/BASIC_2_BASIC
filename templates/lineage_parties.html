@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Producers and developers · Lineage{% endblock %}
+{% block content %}
+<p class="breadcrumbs"><a href="{{ root }}lineage/index.html">Lineage</a> ›</p>
+<h1>Producers and developers</h1>
+<p class="subtitle">People and organizations behind the nodes of the genealogy.</p>
+<table>
+  <thead><tr><th>Name</th><th>Kind</th><th class="num">Nodes</th></tr></thead>
+  <tbody>
+  {% for p in parties %}
+  <tr><td><a href="{{ root }}{{ p.url }}">{{ p.name }}</a></td><td>{{ p.kind|lower }}</td><td class="num">{{ p.nodes|length }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -184,6 +184,17 @@
 <h3>Forms without actions <small>{{ forms_no_action|length }}</small></h3>
 {{ nothing(forms_no_action) }}
 {% if forms_no_action %}<p class="diag-list">{% for x in forms_no_action %}{{ form_link(x) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<h3>Entries without usage mode <small>{{ no_usage|map(attribute=1)|map('length')|sum }}</small></h3>
+{{ nothing(no_usage) }}
+{% if no_usage %}<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
+<ul>{% for c, items in no_usage %}<li>{{ plural(c.name) }} <small>{{ items|length }}</small>: {% for e in items %}<a href="{{ root }}{{ entry_url(e) }}">{{ e.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</li>{% endfor %}</ul>{% endif %}
+<h3>Procedures to verify <small>{{ procedures_todo|length }}</small></h3>
+{{ nothing(procedures_todo) }}
+{% if procedures_todo %}<p class="note">Written but not yet checked against a source or a machine (<code>procedure.verified</code> = 0).</p>
+<p class="diag-list">{% for p in procedures_todo %}<a href="{{ root }}{{ dialect_url(dia) }}#procedures">{{ p.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<h3>Firmware commands without evidence <small>{{ commands_no_evidence|length }}</small></h3>
+{{ nothing(commands_no_evidence) }}
+{% if commands_no_evidence %}<ul>{% for x in commands_no_evidence %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.c.name }}</a> <code>{{ x.c.syntax }}</code> <small>{{ x.firmware.name }}, {{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
 <h3>Keywords without token <small>{{ keywords_no_token|length }}</small></h3>
 {{ nothing(keywords_no_token) }}
 {% if keywords_no_token %}<p class="diag-list">{% for k in keywords_no_token %}<a class="kw" href="{{ root }}{{ keyword_url(k) }}">{{ k.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}

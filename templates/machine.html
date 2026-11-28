@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_evidence.html" import ev_mark %}
 {% block title %}{{ m.name }}{% endblock %}
 {% block content %}
 <p class="breadcrumbs"><a href="{{ root }}index.html">Machines</a> ›</p>
@@ -22,6 +23,22 @@
   {% endfor %}
   </tbody>
 </table>
+
+{% for x in firmwares %}
+<h2{% if loop.first %} id="firmware"{% endif %}>Firmware commands: {{ x.f.name }} <small>{{ x.f.kind|lower|replace('_', ' ') }}{% if x.f.rom_range %} · <code>{{ x.f.rom_range }}</code>{% endif %}</small></h2>
+{% if x.f.notes %}<div class="md">{{ x.f.notes|md }}</div>{% endif %}
+<table>
+  <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  {% for c in x.commands %}
+  <tr><td class="num">{{ c.c.position }}</td><td>{{ c.c.name }}</td><td><code>{{ c.c.syntax }}</code></td>
+      <td>{{ (c.c.description)|mdi }}{% if c.source %} <small>({{ c.source.title }}{% if c.c.page %}, p. {{ c.c.page }}{% endif %})</small>{% endif %}</td>
+      <td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td class="ev-col">{{ ev_mark(c.c.evidence) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
 
 {% if colors %}
 <h2>Colors</h2>

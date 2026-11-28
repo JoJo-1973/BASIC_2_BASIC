@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODE · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795390139">
+<link rel="stylesheet" href="../static/style.css?v=1795889278">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -13,7 +13,7 @@
     <a href="../index.html">Machines</a>
     <a href="../actions.html">Actions</a>
     <a href="../translator.html">Translator</a>
-  </nav>
+<a href="../lineage/index.html">Lineage</a>  </nav>
   <div class="search">
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
@@ -28,6 +28,7 @@
 <h1><span class="entry-name">CODE</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>Code of the first character of a string.</p></div>
 <dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
   <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
 </dl>
@@ -58,7 +59,7 @@
   <div class="action">
     <p><a href="../actions.html#STR_CODE" class="action-code">STR_CODE</a> Code of a character
 <small>— The ZX80's own character set, not ASCII</small></p>
-<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+<p class="uncovered">No equivalent in: Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 <h2>Tables</h2>
@@ -71,11 +72,11 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
-      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
-      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
-      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   </tbody>
 </table>
 
@@ -84,13 +85,13 @@
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../keywords/CODE-43.html">CODE</a></td>
-      <td></td>
+      <td class="tokens"></td>
       <td><em>none</em></td></tr>
   <tr><td><a class="kw" href="../keywords/lparen-7.html">(</a></td>
-      <td><code>$DA</code></td>
+      <td class="tokens"><code>$DA</code></td>
       <td><code>SHIFT + I</code></td></tr>
   <tr><td><a class="kw" href="../keywords/rparen-6.html">)</a></td>
-      <td><code>$D9</code></td>
+      <td class="tokens"><code>$D9</code></td>
       <td><code>SHIFT + O</code></td></tr>
   </tbody>
 </table>
@@ -121,8 +122,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795390139"></script>
-<script src="../static/search.js?v=1795390139"></script>
+<script src="../static/search_index.js?v=1795889278"></script>
+<script src="../static/search.js?v=1795889278"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

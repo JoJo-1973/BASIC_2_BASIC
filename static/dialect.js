@@ -74,7 +74,7 @@
   window.addEventListener("hashchange", function () { open(location.hash.slice(1), false); });
 
   // ---------------------------------------------------------------- glyphs
-  document.querySelectorAll("table.glyphs").forEach(function (t) {
+  document.querySelectorAll("table.glyphs, table.keygrid[data-width]").forEach(function (t) {
     // one scale for both axes, so the glyph keeps its shape (8x8 -> 3, 5x7 -> 3, 8x16 -> 2)
     var w = +t.dataset.width, h = +t.dataset.height;
     var scale = Math.max(1, Math.round(24 / Math.max(w, h)));

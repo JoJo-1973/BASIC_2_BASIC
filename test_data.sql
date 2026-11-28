@@ -142,7 +142,7 @@ INSERT INTO entry (id, layer_id, name, category_id, operation, description) VALU
 INSERT INTO entry (id, layer_id, name, category_id, operation, description) VALUES (21, 7, 'CIRCLE', 1, 'ADD', 'Draws circles, arcs and ellipses');
 INSERT INTO entry (id, layer_id, name, category_id, operation, description) VALUES (25, 7, 'INPUT', 1, 'ADD', 'Reads values from the keyboard');
 INSERT INTO entry (id, layer_id, name, category_id, operation, description) VALUES (30, 4, 'BOX', 1, 'ADD', 'Draws a rectangle, optionally rotated and filled');
-INSERT INTO entry (id, layer_id, name, category_id, operation, description) VALUES (31, 4, 'DIRECTORY', 2, 'ADD', 'Shows the disk contents');
+INSERT INTO entry (id, layer_id, name, category_id, operation, description, usage_mode) VALUES (31, 4, 'DIRECTORY', 1, 'ADD', 'Shows the disk contents', 'DIRECT');
 
 -- syntax_form
 INSERT INTO syntax_form (id, entry_id, position, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive) VALUES (51, 5, 1, 'SIN(x)', 1, -1.0, 1.0, 1, 1);
