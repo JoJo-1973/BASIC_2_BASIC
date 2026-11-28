@@ -163,6 +163,8 @@ table.keygrid td { width: 3.6rem; min-width: 3.6rem; max-width: 3.6rem; height: 
 table.keygrid td.k-free { background: var(--bg); }
 table.keygrid td.k-used { background: var(--accent-light); }
 table.keygrid td.k-mod { background: var(--paper); border-style: dashed; border-color: var(--accent); }
+table.keygrid .kn { display: block; font-family: var(--mono); font-size: 0.56rem; color: var(--accent); line-height: 1.2; cursor: help; }
+table.glyphs .ascii-ab { display: block; font-family: var(--mono); font-size: 0.55rem; color: var(--accent); line-height: 1.1; }
 table.keygrid canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
 table.keygrid .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
 table.keygrid td:hover { outline: 2px solid var(--accent); }

@@ -288,3 +288,44 @@ FROM feature_kind k JOIN (
     UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_DIM', 'NOTE'
     UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_LET', 'NOTE'
 ) r ON r.code = k.code;
+
+
+-- ---------------------------------------------------------------------
+-- Standard names of the ASCII control codes (ascii_control). The aliases marked
+-- (Teletype) are the legends of the Teletype Model 33; the functions of the
+-- Teletype for each code are in the character codes of the dialects, not here.
+-- ---------------------------------------------------------------------
+INSERT INTO ascii_control (code, abbreviation, name, aliases) VALUES
+    (0, 'NUL', 'Null', NULL),
+    (1, 'SOH', 'Start of Heading', NULL),
+    (2, 'STX', 'Start of Text', NULL),
+    (3, 'ETX', 'End of Text', NULL),
+    (4, 'EOT', 'End of Transmission', NULL),
+    (5, 'ENQ', 'Enquiry', 'WRU (Teletype: ''Who are you?'')'),
+    (6, 'ACK', 'Acknowledge', NULL),
+    (7, 'BEL', 'Bell', NULL),
+    (8, 'BS', 'Backspace', NULL),
+    (9, 'HT', 'Horizontal Tab', 'TAB'),
+    (10, 'LF', 'Line Feed', NULL),
+    (11, 'VT', 'Vertical Tab', NULL),
+    (12, 'FF', 'Form Feed', NULL),
+    (13, 'CR', 'Carriage Return', 'RETURN'),
+    (14, 'SO', 'Shift Out', NULL),
+    (15, 'SI', 'Shift In', NULL),
+    (16, 'DLE', 'Data Link Escape', NULL),
+    (17, 'DC1', 'Device Control 1', 'XON; TAPE READER ON (Teletype)'),
+    (18, 'DC2', 'Device Control 2', 'TAPE PUNCH ON (Teletype)'),
+    (19, 'DC3', 'Device Control 3', 'XOFF; TAPE READER OFF (Teletype)'),
+    (20, 'DC4', 'Device Control 4', 'TAPE PUNCH OFF (Teletype)'),
+    (21, 'NAK', 'Negative Acknowledge', NULL),
+    (22, 'SYN', 'Synchronous Idle', NULL),
+    (23, 'ETB', 'End of Transmission Block', NULL),
+    (24, 'CAN', 'Cancel', NULL),
+    (25, 'EM', 'End of Medium', NULL),
+    (26, 'SUB', 'Substitute', NULL),
+    (27, 'ESC', 'Escape', 'ALT MODE (Teletype)'),
+    (28, 'FS', 'File Separator', NULL),
+    (29, 'GS', 'Group Separator', NULL),
+    (30, 'RS', 'Record Separator', NULL),
+    (31, 'US', 'Unit Separator', NULL),
+    (127, 'DEL', 'Delete', 'RUBOUT (Teletype)');

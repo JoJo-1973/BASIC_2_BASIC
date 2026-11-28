@@ -54,7 +54,7 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # ---------------------------------------------------------------------
 # Dialect identity
 # ---------------------------------------------------------------------
-MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", year=None,
+MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", year=None, char_encoding="PROPRIETARY",
                cpu="Hitachi HD61913A01 (4-bit, internal ROM) (source [4])",
                notes="Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with "
                      "26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and "
@@ -63,12 +63,12 @@ MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", 
 # without the F functions (according to the editor's sources). Their key combinations are
 # in PB100_ABBREVIATIONS.
 OTHER_MACHINES = [
-    dict(id=ID + 2, code="PB100", name="Casio PB-100", manufacturer="Casio", year=1982,
+    dict(id=ID + 2, code="PB100", name="Casio PB-100", manufacturer="Casio", year=1982, char_encoding="PROPRIETARY",
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)",
          notes="The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack "
                "as much as the FX-700P (222 memories; the scan of the manual reads 1,668 steps). Keys with one or "
                "two operations (SHIFT); the functions have no F key and are typed letter by letter."),
-    dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack",
+    dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY",
          year=1983,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)", notes="The Casio PB-100 sold under the Radio Shack name."),
 ]

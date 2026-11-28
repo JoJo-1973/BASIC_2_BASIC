@@ -64,6 +64,7 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # ---------------------------------------------------------------------
 SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_DTSSWIN, SRC_HOPL, SRC_TTY33 = (
     ID + k for k in range(1, 11))
+SRC_TTYKB = ID + 11
 SOURCES = [
     (SRC_MAY64, "BASIC Instruction Manual, May 1964 (First Draft)", "John G. Kemeny, Thomas E. Kurtz",
      "Dartmouth College Computation Center", 1964, "MANUAL", "https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf",
@@ -104,6 +105,12 @@ SOURCES = [
     (SRC_TTY33, "Teletype Model 33", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Teletype_Model_33",
      "Typewheel of 64 characters; the keyboard sends 7-bit ASCII but only its upper-case subset: no lower case, no "
      "` { | } ~."),
+    (SRC_TTYKB, "33 Keyboard: general description and principles of operation (Section 574-121-100TC, issue 4, "
+                "June 1974)", None, "Teletype Corporation", 1974, "MANUAL", None,
+     "Local copy: data/sources/574-121-100TC - Keyboard Operation.pdf. Figure 3 (the application of ASCII to the "
+     "keyboard: SHIFT and CTRL characters, lockouts, notes 1-7), 5.21-5.28 (how SHIFT and CTRL change the code "
+     "elements), figure 12 (typical keyboard). Read by the database chat. The Model 33 typewheel chart "
+     "(data/sources/33-typewheel-chart_orig.jpg) gives the printing characters."),
 ]
 
 # ---------------------------------------------------------------------
@@ -112,18 +119,18 @@ SOURCES = [
 GE225, GE235, GE635 = ID + 1, ID + 2, ID + 3
 MACHINES = [
     dict(id=GE225, code="GE225", name="General Electric GE-225", manufacturer="General Electric", year=None,
-         cpu="GE-225 (20-bit words)",
+         cpu="GE-225 (20-bit words)", char_encoding="ASCII",
          notes="With a Datanet-30 communications computer handling the Teletype terminals (Model 33 and 35), the first "
                "Dartmouth Time-Sharing System: the first BASIC programs ran on it on 1 May 1964. Replaced by the "
                "faster GE-235 around June 1964 (source [5])."),
     dict(id=GE235, code="GE235", name="General Electric GE-235", manufacturer="General Electric", year=None,
-         cpu="GE-235 (20-bit words: three 6-bit characters)",
+         cpu="GE-235 (20-bit words: three 6-bit characters)", char_encoding="ASCII",
          notes="The faster GE-225, with the Datanet-30: the Dartmouth Time-Sharing System from mid-1964 to 1967 "
                "(Phase I). Floating point of about 30 bits of mantissa (nine to ten digits), binary exponent from "
                "-256 to 255 (source [6]). The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the "
                "Datanet-30 as the GE-265, with a copy of the Dartmouth system, from early 1965 [9]."),
     dict(id=GE635, code="GE635", name="General Electric GE-635", manufacturer="General Electric", year=None,
-         cpu="GE-635 (36-bit words)",
+         cpu="GE-635 (36-bit words)", char_encoding="ASCII",
          notes="Installed at Dartmouth in late 1966 and early 1967; GE's Phase I operating system ran on it from "
                "September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of "
                "spring 1967, was the BASIC of this machine [9]. The 3rd edition stayed on the GE-235."),
@@ -715,14 +722,19 @@ OPEN_QUESTIONS_1 = [
 TABLES_1 = [
     # table kind, status, notes (DIALECT scope)
     ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case "
-                                    "only [10]), as the terminal handles them: the printer decodes six control codes "
-                                    "(ENQ, BEL, LF, CR, DC1, DC3) with its function levers and ignores the others; NUL "
+                                    "only [10]), as the terminal handles them: the printer decodes eight control codes "
+                                    "(ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL "
                                     "and RUB-OUT are punched on tape (information supplied by the editor). The table "
                                     "of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of "
                                     "the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects "
                                     "them at RUN (`ILLEGAL INSTRUCTION IN 10`); it prints ( and [ of a label alike, "
                                     "as [."),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "No statement reads the keyboard."),
+    ("KEYBOARD_CODES", "COMPLETE", "The keyboard of the Teletype Model 33 (non-parity), which the GE machines used as "
+                                   "terminal: planes none, SHIFT, CTRL, SHIFT + CTRL. Only the combinations that send a "
+                                   "code have a row (the others are locked out); the code is the 7-bit one, the eighth "
+                                   "bit is always marking. ALT MODE ($7D) and ESC ($1B) are two keys. No statement "
+                                   "reads the keyboard: INPUT reads whole lines. Card BASIC has no keyboard (cards): "
+                                   "this table does not apply to it. [Teletype 33 Keyboard 574-121-100TC]"),
     ("ERRORS", "PARTIAL", "Printed with the line number: `ILLEGAL FORMULA IN 30` [1] p. 19 (some messages without "
                           "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Parentheses, then the change of sign (before the power, source [6]), the "
@@ -852,7 +864,8 @@ OPEN_QUESTIONS_2 = ["Card BASIC (chapter IV of the October 1964 manual: PAGE, MA
                     "entered: is it worth a dialect of its own?"]
 TABLES_2 = [
     ("CHARACTER_CODES", "COMPLETE", "As in the 1st edition."),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "No statement reads the keyboard."),
+    ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. No statement "
+                                   "reads single keys."),
     ("ERRORS", "COMPLETE", "Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not "
                            "run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of "
                            "February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: "
@@ -1074,7 +1087,8 @@ OPEN_QUESTIONS_3 = [
 ]
 TABLES_3 = [
     ("CHARACTER_CODES", "COMPLETE", "As in the 1st edition."),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "INPUT reads whole lines."),
+    ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
+                                   "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time "
                            "errors only print a message and the program goes on."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power (source [5])."),
@@ -1371,7 +1385,8 @@ TABLES_4 = [
     ("CHARACTER_CODES", "COMPLETE", "The table of CHANGE [4] p. 68: printable characters 32-94, the back arrow 95 "
                                     "(\"useful on output\"), EOT 4, BELL 7, LF 10, CR 13, RUB-OUT 127 (tape only); "
                                     "128 codes in all, the others duplicates, lower case for other Teletypes, or useless."),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "INPUT reads whole lines."),
+    ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
+                                   "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "Section 2.8 of [4] pp. 70-73: compile-time messages, run-time messages that stop the "
                            "program or let it go on, input messages. Printed with the line: `OUT OF DATA IN 20`."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 3rd edition [4] p. 12."),
@@ -1485,7 +1500,7 @@ TABLES_C = [
     ("CHARACTER_CODES", "TO_DO", "The rows shown are inherited from the Teletype version. On the cards: single quote "
                                  "for the double quote, multiple punch 5-8 for the semicolon [2] p. 50; card and "
                                  "printer codes not entered."),
-    ("KEYBOARD_CODES", "NOT_APPLICABLE", "No keyboard: punched cards."),
+    ("KEYBOARD_CODES", "NOT_APPLICABLE", "No keyboard: punched cards. The keyboard rows of the core are REMOVEd."),
     ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 2nd edition; relations as three-letter words."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
@@ -1657,7 +1672,12 @@ GLYPH_UNICODE = {94: ("\u2191", "UPWARDS ARROW"), 95: ("\u2190", "LEFTWARDS ARRO
 # Codes the 4th edition lists in the table of CHANGE [4] p. 68.
 CONTROL_CODES = {4: ("EOT", "End of transmission"), 7: ("BELL", "Rings the bell of the Teletype"),
                  10: ("LF", "Line feed"), 13: ("CR", "Carriage return"), 127: ("RUB-OUT", "Tape use only")}
-# What the ASR-33 itself does with the codes that print nothing (information supplied by the editor).
+# The labels of the manual that differ from the standard ASCII abbreviation. The standard names of the
+# control codes are not copied here: they come from the table ascii_control (data/base.sql), shown because
+# the GE machines have char_encoding ASCII; the first item of each tuple below is only a reminder.
+MANUAL_LABELS = {"BELL", "RUB-OUT"}
+# What the ASR-33 itself does with the codes that print nothing (information supplied by the editor; DC2
+# and DC4 from the Teletype manual read by the database chat, which is authoritative).
 TTY_CONTROL = {
     4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
        "optional function contacts behind the printer can drive an external relay with it."),
@@ -1667,7 +1687,10 @@ TTY_CONTROL = {
     10: ("LF", "Line feed", "LINE FEED (CTRL + J): moves the paper up one line, the carriage stays where it is."),
     13: ("CR", "Carriage return", "RETURN (CTRL + M): moves the carriage back to column 1 without moving the paper."),
     17: ("DC1 (X-ON)", "Starts the tape reader", "CTRL + Q, TAPE ON."),
+    18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed (Teletype manual, read "
+         "by the database chat)."),
     19: ("DC3 (X-OFF)", "Stops the tape reader", "CTRL + S, TAPE OFF."),
+    20: ("DC4", "Stops the tape punch", "TAPE PUNCH OFF (Teletype manual, read by the database chat)."),
     127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
           "cancel a wrong character; the printer and the carriage ignore it."),
 }
@@ -1679,6 +1702,63 @@ TTY_IGNORED = {
     11: "VT: the ASR-33 has no vertical tabulation; ignored, unless the optional function contacts use it.",
     12: "FF: the ASR-33 has no form feed; ignored.",
 }
+
+
+# ---------------------------------------------------------------------
+# Keyboard codes of the Teletype Model 33 (ASR-33), non-parity keyboard [SRC_TTYKB]
+# ---------------------------------------------------------------------
+# How the keyboard builds the code (5.21-5.28 and figure 3): SHIFT inverts code element 5 (bit $10), CTRL
+# clears element 7 (bit $40) and mechanically blocks every key whose code has element 6 set (bit $20: digits,
+# punctuation, space, RUBOUT); the keys of figure 3 locked out by SHIFT send nothing with it. Rows are written
+# only for the combinations that send a code. The eighth bit is always marking on a non-parity keyboard (note 4):
+# the code recorded is the 7-bit one. Not entered: hw_x/hw_y (the keyboard is a mechanical codebar, not a matrix).
+TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
+
+
+def tty_key_rows(layer_id):
+    rows = []
+
+    def add(key, modifier, code, notes=None, is_modifier=0):
+        rows.append(dict(id=ID + 3000 + len(rows), layer_id=layer_id, key=key, modifier=modifier, code=code, is_modifier=is_modifier,
+                         notes=(TTYKB + notes) if notes else TTYKB.strip()))
+
+    shifted_letter = {"K": 0x5B, "L": 0x5C, "M": 0x5D, "N": 0x5E, "O": 0x5F, "P": 0x40}
+    for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        c = ord(ch)
+        add(ch, None, c)
+        add(ch, "CTRL", c - 0x40, "CTRL + letter: control code %d." % (c - 0x40))
+        if ch in shifted_letter:
+            sc = shifted_letter[ch]
+            add(ch, "SHIFT", sc, "SHIFT + %s gives the character printed above the key." % ch)
+            add(ch, "SHIFT + CTRL", sc - 0x40 if sc >= 0x40 else sc, "Note 7: SHIFT + CTRL + %s." % ch)
+    for ch in "123456789":
+        add(ch, None, ord(ch))
+        add(ch, "SHIFT", ord(ch) - 0x10)
+    add("0", None, 0x30, "SHIFT and CTRL are both locked out on this key.")
+    # key legend, code unshifted, code shifted
+    for ch, plain, shifted in ((":", 0x3A, 0x2A), ("-", 0x2D, 0x3D), (";", 0x3B, 0x2B), (",", 0x2C, 0x3C),
+                               (".", 0x2E, 0x3E), ("/", 0x2F, 0x3F)):
+        add(ch, None, plain)
+        add(ch, "SHIFT", shifted)
+    add("SPACE", None, 0x20, "SHIFT and CTRL are both locked out on this key.")
+    add("RETURN", None, 0x0D, "Dedicated key: the same code as CTRL + M.")
+    add("LINE FEED", None, 0x0A, "Dedicated key: the same code as CTRL + J.")
+    add("ESC", None, 0x1B, "The ESC key (note 6); also SHIFT + CTRL + K.")
+    add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
+        "not ESC ($1B). ALT MODE was the name of code $7D in ASCII-1963.")
+    add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL.")
+    add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
+    add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
+    add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).")
+    add("SHIFT", None, None, "Two keys: inverts code element 5.", is_modifier=1)
+    add("CTRL", None, None, "Clears code element 7 and blocks the keys with element 6 set.", is_modifier=1)
+    return rows
+
+
+def key_remove_rows(layer_id, core_rows, base_id):
+    """REMOVE of every keyboard row of the core (Card BASIC: no keyboard, punched cards)."""
+    return [dict(id=base_id + k, layer_id=layer_id, key=r["key"], modifier=r["modifier"], operation="REMOVE",
+                 redefines_id=r["id"]) for k, r in enumerate(core_rows)]
 
 
 def glyph_rows(charset_id):
@@ -1708,10 +1788,12 @@ def character_code_rows(layer_id, base_id, manual, redefines=None):
                 r["notes"] = "The power operator (circumflex in later ASCII)."
         elif manual:
             name, action = CONTROL_CODES[code]
-            r.update(kind="CONTROL", name=name, action=action)
+            r.update(kind="CONTROL", action=action)
+            if name in MANUAL_LABELS:
+                r["notes"] = f"Called {name} in the table of [4] p. 68."
         elif code in TTY_CONTROL:
             name, action, notes = TTY_CONTROL[code]
-            r.update(kind="CONTROL", name=name, action=action, notes=notes)
+            r.update(kind="CONTROL", action=action, notes=notes)
         elif 96 <= code <= 126:
             r.update(kind="UNUSED", notes="Not on the ASR-33: no lower case, no ` { | } ~ [10]. What the printer does "
                                           "when it receives them is not stated; on some Teletypes these codes duplicate "
@@ -1850,8 +1932,9 @@ _x['description'] = (_x['description'] or '') + 'Output checked on DTSS-Win (com
 # ---------------------------------------------------------------------
 # The layers in order
 # ---------------------------------------------------------------------
+TTY_KEYS = tty_key_rows(L1)
 LAYER_DATA = [
-    dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
+    dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
          parameter_kinds=PARAMETER_KINDS_1, features=FEATURES_1,
          errors=[(c, m, d, None) for c, m, d in ERRORS_1], error_rules=ERROR_RULES_1, keywords=KEYWORDS_1,
          entries=ENTRIES_1, entry_errors=ENTRY_ERRORS_1, examples=EXAMPLES_1, references=REFERENCES_1,
@@ -1869,7 +1952,7 @@ LAYER_DATA = [
          parameter_kinds=PARAMETER_KINDS_4, features=FEATURES_4, errors=ERRORS_4, error_rules=ERROR_RULES_4,
          keywords=KEYWORDS_4, entries=ENTRIES_4, entry_errors=ENTRY_ERRORS_4, examples=EXAMPLES_4,
          references=REFERENCES_4, open_questions=OPEN_QUESTIONS_4, tables=TABLES_4),
-    dict(layer=LAYERS[4], base=L2, src=SRC_OCT64, data_types=[], variable_kinds=VARIABLE_KINDS_C,
+    dict(layer=LAYERS[4], base=L2, src=SRC_OCT64, key_codes=key_remove_rows(L5, TTY_KEYS, ID + 3500), data_types=[], variable_kinds=VARIABLE_KINDS_C,
          parameter_kinds=PARAMETER_KINDS_C, features=FEATURES_C, errors=[], error_rules=[], keywords=KEYWORDS_C,
          entries=ENTRIES_C, entry_errors=ENTRY_ERRORS_C, examples=EXAMPLES_C, references=REFERENCES_C,
          open_questions=OPEN_QUESTIONS_C, tables=TABLES_C),
@@ -1975,6 +2058,8 @@ def generate():
         w(f"-- ================= layer {ld['layer']['code']}")
         for cc in ld.get("character_codes", []):
             w(row("character_code", cc))
+        for kc in ld.get("key_codes", []):
+            w(row("key_code", kc))
         for kind, status, notes in ld["tables"]:
             w(f"INSERT INTO table_status (table_kind_id, layer_id, status, notes) "
               f"SELECT id, {lid}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")

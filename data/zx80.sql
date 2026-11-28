@@ -6,7 +6,7 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
-INSERT INTO machine (id, code, name, manufacturer, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
+INSERT INTO machine (id, code, name, manufacturer, char_encoding, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 'PROPRIETARY', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
 INSERT INTO dialect (id, code, name, version, author, year, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '4K ROM', 'John Grant (Nine Tiles)', 1980, 'Integer-only BASIC.');
 INSERT INTO layer (id, code, name, kind, author, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K ROM)', 'CORE', 'John Grant (Nine Tiles)', 1980);
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (1, 1, 1);

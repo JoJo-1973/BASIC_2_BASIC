@@ -44,6 +44,7 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # Dialect identity
 # ---------------------------------------------------------------------
 MACHINE = dict(id=1, code="ZX80", name="Sinclair ZX80", manufacturer="Science of Cambridge (Sinclair)",
+               char_encoding="PROPRIETARY",
                year=1980, cpu="Z80A (NEC µPD780C-1), 3.25 MHz",
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
 DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="4K ROM",

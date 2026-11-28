@@ -37,6 +37,12 @@ CREATE TABLE machine (
     manufacturer  TEXT,
     year          INTEGER,
     cpu           TEXT,
+    -- Encoding of the characters the machine's keyboard and display use. ASCII = ASCII (7 bits);
+    -- ASCII_BIT7 = ASCII with bit 7 always set on the keyboard (Apple-1: codes $80-$FF, bit 7 ignored
+    -- by the display); PROPRIETARY = own encoding, no ASCII compatibility (ZX80, PETSCII, ATASCII...).
+    -- NULL = not entered. Only for ASCII and ASCII_BIT7 the site shows the standard control names
+    -- (table ascii_control), computed on code & $7F.
+    char_encoding TEXT CHECK (char_encoding IN ('ASCII','ASCII_BIT7','PROPRIETARY')),
     notes         TEXT
 ) STRICT;
 
@@ -380,6 +386,17 @@ CREATE TABLE character_code (
     CHECK (kind <> 'PRINTABLE' OR screen_code IS NOT NULL),
     CHECK (kind = 'CONTROL' OR action IS NULL)
 ) STRICT;
+-- Standard names of the ASCII control codes (vocabulary in data/base.sql): 0-31 and 127. Not a table of
+-- a dialect: a dialect's meaning of a code stays in character_code. Used by machines whose
+-- char_encoding is ASCII or ASCII_BIT7, on code & $7F.
+CREATE TABLE ascii_control (
+    code          INTEGER PRIMARY KEY CHECK (code BETWEEN 0 AND 31 OR code = 127),
+    abbreviation  TEXT    NOT NULL UNIQUE,            -- 'NUL', 'BEL', 'ESC', 'DEL'
+    name          TEXT    NOT NULL,                   -- 'Null', 'Bell', 'Escape', 'Delete'
+    aliases       TEXT,                               -- other names: 'XON', 'ALT MODE (Teletype)', 'RUBOUT (Teletype)'
+    notes         TEXT
+) STRICT;
+
 CREATE UNIQUE INDEX ux_character_code_all  ON character_code(layer_id, code) WHERE mode IS NULL;
 CREATE UNIQUE INDEX ux_character_code_mode ON character_code(layer_id, code, mode) WHERE mode IS NOT NULL;
 
