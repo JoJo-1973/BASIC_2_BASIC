@@ -195,6 +195,20 @@
 <h3>Firmware commands without evidence <small>{{ commands_no_evidence|length }}</small></h3>
 {{ nothing(commands_no_evidence) }}
 {% if commands_no_evidence %}<ul>{% for x in commands_no_evidence %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.c.name }}</a> <code>{{ x.c.syntax }}</code> <small>{{ x.firmware.name }}, {{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
+{% if fw_gaps %}
+<h3>Firmware commands without syntax tree <small>{{ fw_gaps.no_tree|length }}</small></h3>
+{{ nothing(fw_gaps.no_tree) }}
+{% if fw_gaps.no_tree %}<ul>{% for x in fw_gaps.no_tree %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.c.name }}</a> <code>{{ x.c.syntax }}</code> <small>{{ x.firmware.name }}, {{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
+<h3>Firmware value types without description <small>{{ fw_gaps.kinds|length }}</small></h3>
+{{ nothing(fw_gaps.kinds) }}
+{% if fw_gaps.kinds %}<ul>{% for x in fw_gaps.kinds %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.k.name }}</a> <small>{{ x.firmware.name }}, {{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
+<h3>Firmware states without lifetime <small>{{ fw_gaps.states|length }}</small></h3>
+{{ nothing(fw_gaps.states) }}
+{% if fw_gaps.states %}<ul>{% for x in fw_gaps.states %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.s.name }}</a> <small>{{ x.firmware.name }}, {{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
+<h3>Firmware without parsing mode <small>{{ fw_gaps.no_mode|length }}</small></h3>
+{{ nothing(fw_gaps.no_mode) }}
+{% if fw_gaps.no_mode %}<ul>{% for x in fw_gaps.no_mode %}<li><a href="{{ root }}{{ machine_url(x.machine) }}#firmware">{{ x.firmware.name }}</a> <small>{{ x.machine.name }}</small></li>{% endfor %}</ul>{% endif %}
+{% endif %}
 <h3>Keywords without token <small>{{ keywords_no_token|length }}</small></h3>
 {{ nothing(keywords_no_token) }}
 {% if keywords_no_token %}<p class="diag-list">{% for k in keywords_no_token %}<a class="kw" href="{{ root }}{{ keyword_url(k) }}">{{ k.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}

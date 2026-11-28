@@ -39,6 +39,15 @@ class Renderer:
             r["form_id"]: r for r in self.nodes.values()
             if r["form_id"] is not None and r["parent_id"] is None
         }
+        # trees of the commands of a firmware (only in databases that have them)
+        self.command_root = {
+            r["firmware_command_id"]: r for r in self.nodes.values()
+            if "firmware_command_id" in r.keys() and r["firmware_command_id"] is not None and r["parent_id"] is None
+        }
+        try:
+            self.command_names = {r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM firmware_command")}
+        except sqlite3.OperationalError:
+            self.command_names = {}
         self.constructs_used = set()
 
     # --- helpers -----------------------------------------------------
@@ -128,10 +137,17 @@ class Renderer:
             self.constructs_used.add(node["construct_ref_id"])
             return self.render(self.construct_root[node["construct_ref_id"]])
 
+        if kind == "COMMAND":
+            return "<" + self.command_names[node["command_ref_id"]] + ">"
+
         raise ValueError(f"Unknown node kind: {kind} (node {node['id']})")
 
     def render_form(self, form_id):
         root = self.form_root.get(form_id)
+        return None if root is None else self.render(root)
+
+    def render_command(self, command_id):
+        root = self.command_root.get(command_id)
         return None if root is None else self.render(root)
 
     def render_construct(self, construct_id):

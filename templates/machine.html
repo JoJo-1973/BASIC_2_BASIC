@@ -24,20 +24,96 @@
   </tbody>
 </table>
 
+{% macro code_cell(l) %}<code>{{ l.hex }}</code>{% if l.text %} <span class="fw-name"{% if l.title %} title="{{ l.title }}"{% endif %}>{{ l.text }}</span>{% endif %}{% endmacro %}
 {% for x in firmwares %}
-<h2{% if loop.first %} id="firmware"{% endif %}>Firmware commands: {{ x.f.name }} <small>{{ x.f.kind|lower|replace('_', ' ') }}{% if x.f.rom_range %} · <code>{{ x.f.rom_range }}</code>{% endif %}</small></h2>
+<section class="firmware" id="firmware{% if not loop.first %}-{{ x.f.code }}{% endif %}">
+<h2>Firmware: {{ x.f.name }} <small>{{ x.f.kind|lower|replace('_', ' ') }}{% if x.f.rom_range %} · <code>{{ x.f.rom_range }}</code>{% endif %}</small></h2>
 {% if x.f.notes %}<div class="md">{{ x.f.notes|md }}</div>{% endif %}
+{% if x.has_header %}
+<dl class="facts">
+  {% if x.parse_mode %}<dt>Parsing</dt><dd>{{ x.parse_mode }}</dd>{% endif %}
+  {% if x.f.prompt is not none %}<dt>Prompt</dt><dd><code>{{ x.f.prompt }}</code></dd>{% endif %}
+  {% if x.f.input_buffer_size %}<dt>Line buffer</dt><dd>{{ x.f.input_buffer_size }} characters</dd>{% endif %}
+</dl>
+{% if x.f.overflow_effect %}<p><strong>Beyond the buffer:</strong></p><div class="md">{{ x.f.overflow_effect|md }}</div>{% endif %}
+{% if x.f.error_effect %}<p><strong>On an error:</strong></p><div class="md">{{ x.f.error_effect|md }}</div>{% endif %}
+{% endif %}
+
+{% if x.line %}
+<h3>Grammar of the line</h3>
+<pre class="syntax">{{ x.line.tree }}</pre>
+{% if x.line.c.description %}<div class="md">{{ x.line.c.description|md }}</div>{% endif %}
+<p class="manual">As written: <code>{{ x.line.c.syntax }}</code> {{ ev_mark(x.line.c.evidence) }}
+  {% if x.line.matches == false %}<span class="tag warning">differs from the rebuilt syntax</span>{% endif %}</p>
+{% for n in x.line.notes %}<div class="md note">{{ n|md }}</div>{% endfor %}
+{% endif %}
+
+<h3>Commands</h3>
 <table>
   <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
   {% for c in x.commands %}
-  <tr><td class="num">{{ c.c.position }}</td><td>{{ c.c.name }}</td><td><code>{{ c.c.syntax }}</code></td>
+  <tr><td class="num">{{ c.c.position }}</td><td>{{ c.c.name }}</td>
+      <td>{% if c.tree %}<pre class="syntax">{{ c.tree }}</pre>
+          <p class="manual">As written: <code>{{ c.c.syntax }}</code>{% if c.matches == false %} <span class="tag warning">differs from the rebuilt syntax</span>{% endif %}</p>
+          {% for n in c.notes %}<div class="md note">{{ n|md }}</div>{% endfor %}
+          {% else %}<code>{{ c.c.syntax }}</code>{% endif %}</td>
       <td>{{ (c.c.description)|mdi }}{% if c.source %} <small>({{ c.source.title }}{% if c.c.page %}, p. {{ c.c.page }}{% endif %})</small>{% endif %}</td>
       <td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
       <td class="ev-col">{{ ev_mark(c.c.evidence) }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
+
+{% if x.kinds %}
+<h3>Value types</h3>
+<table>
+  <thead><tr><th>Type</th><th>Nature</th><th>Base</th><th>Digits</th><th>Marks</th><th>Notes</th></tr></thead>
+  <tbody>
+  {% for k in x.kinds %}
+  <tr><td>{{ k.k.name }} <small><code>{{ k.k.code }}</code></small></td><td>{{ k.k.nature|lower|replace('_', ' ') }}</td>
+      <td>{% if k.k.radix %}{{ {2: 'binary', 8: 'octal', 10: 'decimal', 16: 'hexadecimal'}[k.k.radix] }}{% endif %}</td>
+      <td>{% if k.k.digits_kept %}only the last {{ k.k.digits_kept }} count{% endif %}</td>
+      <td>{% for mk in k.marks %}<code>{{ mk.mark }}</code> <small>{{ mk.side }}, {{ mk.base }}, {{ 'optional' if mk.optional else 'required' }}</small>{% if mk.notes %} <small>({{ mk.notes }})</small>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      <td>{{ (k.k.notes)|mdi }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if x.ignored %}
+<h3>Codes ignored</h3>
+<p class="note">Ignored wherever they come, when the firmware reads a line (codes at 7 bits).</p>
+<ul>{% for r in x.ignored %}<li>{{ code_cell(r.first) }}{% if not r.single %} – {{ code_cell(r.last) }}{% endif %}{% if r.notes %} <small>{{ r.notes|mdi }}</small>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if x.edit_keys %}
+<h3>Line editing keys</h3>
+<table>
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody>{% for k in x.edit_keys %}<tr><td><code>${{ '%02X'|format(k.code) }}</code>{% if k.label.text %} <span class="fw-name"{% if k.label.title %} title="{{ k.label.title }}"{% endif %}>{{ k.label.text }}</span>{% endif %}</td><td>{{ k.effect|mdi }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+
+{% if x.states %}
+<h3>State</h3>
+<table>
+  <thead><tr><th>State</th><th>Lifetime</th><th>Initial value</th><th>Description</th></tr></thead>
+  <tbody>{% for s in x.states %}<tr><td>{{ s.name }} <small><code>{{ s.code }}</code></small></td>
+    <td>{% if s.lifetime == 'PERSISTENT' %}persistent{% elif s.lifetime == 'LINE' %}within the line{% else %}<small>not known</small>{% endif %}</td>
+    <td>{{ s.initial_value or '' }}</td><td>{{ (s.description)|mdi }}</td></tr>{% endfor %}</tbody>
+</table>
+{% if x.matrix %}
+<h3>Commands and state</h3>
+<p class="note"><span class="tag mark" title="reads">R</span> reads · <span class="tag mark" title="writes">W</span> writes · <span class="tag mark" title="reads and writes">RW</span> reads and writes</p>
+<div class="table-wrap"><table class="fw-matrix">
+  <thead><tr><th>Command</th>{% for s in x.states %}<th>{{ s.name }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in x.matrix %}<tr><td>{{ r.c.name }}</td>
+    {% for cell in r.cells %}<td{% if not cell %} class="empty"{% endif %}>{% if cell %}<span class="tag mark">{{ {'READS': 'R', 'WRITES': 'W', 'READS_WRITES': 'RW'}[cell.access] }}</span> {{ (cell.effect)|mdi }} {{ ev_mark(cell.evidence) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endif %}
+</section>
 {% endfor %}
 
 {% if colors %}
