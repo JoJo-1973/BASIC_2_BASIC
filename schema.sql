@@ -666,7 +666,10 @@ CREATE TABLE construct (
 --                 FALSE_VALUE, TRUTH_TEST) or is a native boolean
 CREATE TABLE parameter_kind (
     id                INTEGER PRIMARY KEY,
-    layer_id          INTEGER NOT NULL REFERENCES layer(id),
+    -- Owner: a layer (kinds of a dialect) or a firmware (kinds used only by the commands of a firmware,
+    -- e.g. the Apple-1 monitor's 'address'); exactly one of the two. Firmware kinds do not follow the layers.
+    layer_id          INTEGER REFERENCES layer(id),
+    firmware_id       INTEGER REFERENCES firmware(id) ON DELETE CASCADE,
     code              TEXT    NOT NULL,           -- 'NUM_EXPR', 'STR_LITERAL', 'LOOP_VAR'
     name              TEXT    NOT NULL,
     nature            TEXT    NOT NULL CHECK (nature IN
@@ -674,20 +677,44 @@ CREATE TABLE parameter_kind (
                        'ARRAY_ELEMENT','FREE_TEXT','STATEMENT')),
     type_class_id     INTEGER REFERENCES type_class(id),      -- LITERAL, EXPRESSION, CONDITION
     variable_kind_id  INTEGER REFERENCES variable_kind(id),   -- VARIABLE, ARRAY_NAME, ARRAY_ELEMENT
+    -- Numbers typed in digits (a literal). radix = 2, 8, 10 or 16: the base of the number typed WITHOUT a mark
+    -- (NULL = no unmarked form, or not a number typed in digits). A mark that gives the base ('$', '%',
+    -- '0x', '&H', a suffix 'H'...) is a row of parameter_kind_base_mark: a mark is optional when the kind also has
+    -- a radix (the unmarked form is accepted), required when radix is NULL. digits_kept = N: only the last N
+    -- digits typed count, the earlier ones are dropped without an error (Apple-1 monitor: address 4, byte 2);
+    -- NULL = all digits count.
+    radix             INTEGER CHECK (radix IN (2,8,10,16)),
+    digits_kept       INTEGER CHECK (digits_kept > 0),
     notes             TEXT,
     operation         TEXT    NOT NULL DEFAULT 'ADD'
                       CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id      INTEGER REFERENCES parameter_kind(id),
     UNIQUE (layer_id, code),
+    UNIQUE (firmware_id, code),
+    CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
     CHECK (nature NOT IN ('LITERAL','EXPRESSION','CONDITION') OR type_class_id IS NOT NULL),
     CHECK (nature IN ('LITERAL','EXPRESSION','CONDITION') OR type_class_id IS NULL),
     CHECK (nature IN ('VARIABLE','ARRAY_NAME','ARRAY_ELEMENT') OR variable_kind_id IS NULL)
+) STRICT;
+
+-- Marks that give the base of a number typed in digits: '$' (hexadecimal), '%' (binary), '0x', '&H'... as a
+-- prefix, or 'H' as a suffix. One kind can have several (a monitor that takes $FF, 0xFF and 255); the number
+-- typed without a mark is in parameter_kind.radix. Digits after the mark are read in the base of the mark.
+CREATE TABLE parameter_kind_base_mark (
+    parameter_kind_id  INTEGER NOT NULL REFERENCES parameter_kind(id) ON DELETE CASCADE,
+    mark               TEXT    NOT NULL CHECK (mark <> ''),
+    side               TEXT    NOT NULL DEFAULT 'PREFIX' CHECK (side IN ('PREFIX','SUFFIX')),
+    radix              INTEGER NOT NULL CHECK (radix IN (2,8,10,16)),
+    case_sensitive     INTEGER NOT NULL DEFAULT 0 CHECK (case_sensitive IN (0,1)),   -- 0x and 0X alike
+    notes              TEXT,
+    PRIMARY KEY (parameter_kind_id, mark, side)
 ) STRICT;
 
 CREATE TABLE parameter (
     id                 INTEGER PRIMARY KEY,
     form_id            INTEGER REFERENCES syntax_form(id) ON DELETE CASCADE,
     construct_id       INTEGER REFERENCES construct(id) ON DELETE CASCADE,
+    firmware_command_id INTEGER REFERENCES firmware_command(id) ON DELETE CASCADE,   -- a command of a firmware (monitor)
     name               TEXT    NOT NULL,          -- as shown in the syntax
     construct_type_id  INTEGER REFERENCES construct(id),    -- the parameter is a construct
     conversion         TEXT    NOT NULL DEFAULT 'NONE'
@@ -700,7 +727,8 @@ CREATE TABLE parameter (
     missing_line       TEXT    CHECK (missing_line IN ('NEXT_LINE','ERROR')),
     description        TEXT,
     evidence           TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    CHECK ((form_id IS NULL) <> (construct_id IS NULL))
+    -- exactly one owner: a syntax form, a construct or a firmware command
+    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) = 1)
 ) STRICT;
 
 CREATE TABLE parameter_limit (
@@ -746,15 +774,17 @@ CREATE TABLE syntax_node (
     id                INTEGER PRIMARY KEY,
     form_id           INTEGER REFERENCES syntax_form(id) ON DELETE CASCADE,
     construct_id      INTEGER REFERENCES construct(id) ON DELETE CASCADE,
+    firmware_command_id INTEGER REFERENCES firmware_command(id) ON DELETE CASCADE,   -- tree of a firmware command
     parent_id         INTEGER REFERENCES syntax_node(id) ON DELETE CASCADE,
     position          INTEGER NOT NULL DEFAULT 1,
     kind              TEXT    NOT NULL CHECK (kind IN
                       ('SEQUENCE','CHOICE','OPTIONAL','REPEAT','LIST',
-                       'LITERAL','KEYWORD','PARAMETER','CONSTRUCT')),
+                       'LITERAL','KEYWORD','PARAMETER','CONSTRUCT','COMMAND')),
     text              TEXT,
     keyword_id        INTEGER REFERENCES keyword(id),
     parameter_id      INTEGER REFERENCES parameter(id),
     construct_ref_id  INTEGER REFERENCES construct(id),
+    command_ref_id    INTEGER REFERENCES firmware_command(id),   -- COMMAND nodes: a command of the same firmware (a line = REPEAT of commands)
     parameter_kind_id INTEGER REFERENCES parameter_kind(id),
     token_id          INTEGER REFERENCES token(id),   -- KEYWORD nodes: the token used here (optional)
     attached          INTEGER NOT NULL DEFAULT 0 CHECK (attached IN (0,1)),
@@ -764,7 +794,10 @@ CREATE TABLE syntax_node (
     max_occ           INTEGER,                    -- NULL = unlimited
     meaning           TEXT,                       -- e.g. '+' = relative position
     notes             TEXT,
-    CHECK ((form_id IS NULL) <> (construct_id IS NULL)),
+    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) = 1),
+    CHECK (kind <> 'COMMAND'   OR command_ref_id   IS NOT NULL),
+    CHECK (kind <> 'COMMAND'   OR firmware_command_id IS NOT NULL),
+    CHECK (kind = 'COMMAND'    OR command_ref_id   IS NULL),
     CHECK (kind <> 'LITERAL'   OR text             IS NOT NULL),
     CHECK (kind <> 'KEYWORD'   OR keyword_id       IS NOT NULL),
     CHECK (kind <> 'PARAMETER' OR parameter_id     IS NOT NULL),
@@ -774,6 +807,14 @@ CREATE TABLE syntax_node (
     UNIQUE (parent_id, position)
 ) STRICT;
 -- The token of a KEYWORD node must belong to the node's keyword.
+-- The command of a COMMAND node must belong to the same firmware as the tree it is in.
+CREATE TRIGGER tr_node_command BEFORE INSERT ON syntax_node
+WHEN NEW.command_ref_id IS NOT NULL
+ AND (SELECT firmware_id FROM firmware_command WHERE id = NEW.command_ref_id)
+     IS NOT (SELECT firmware_id FROM firmware_command WHERE id = NEW.firmware_command_id)
+BEGIN
+    SELECT RAISE(ABORT, 'syntax_node: command_ref_id belongs to another firmware');
+END;
 CREATE TRIGGER tr_node_token BEFORE INSERT ON syntax_node
 WHEN NEW.token_id IS NOT NULL
  AND (SELECT keyword_id FROM token WHERE id = NEW.token_id) IS NOT NEW.keyword_id
@@ -782,6 +823,7 @@ BEGIN
 END;
 CREATE UNIQUE INDEX ux_root_form      ON syntax_node(form_id)      WHERE parent_id IS NULL AND form_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_root_construct ON syntax_node(construct_id) WHERE parent_id IS NULL AND construct_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_root_firmware_command ON syntax_node(firmware_command_id) WHERE parent_id IS NULL AND firmware_command_id IS NOT NULL;
 CREATE INDEX ix_node_parent ON syntax_node(parent_id);
 
 -- ---------------------------------------------------------------------
@@ -1122,12 +1164,66 @@ CREATE TABLE firmware (
     kind        TEXT    NOT NULL DEFAULT 'MONITOR'
                 CHECK (kind IN ('MONITOR','LOADER','OPERATING_SYSTEM','OTHER')),
     rom_range   TEXT,                             -- e.g. '$FF00-$FFFF'; NULL = not known
+    -- When the firmware executes what is typed: IMMEDIATE = each command as soon as it is recognized, without
+    -- checking the rest of the line (the Apple-1 monitor: a line with an error at the end has already executed the
+    -- commands before it, so a whole line is never "valid" or "invalid"); WHOLE_LINE = the line is analyzed
+    -- completely before anything is executed; NULL = not known. For IMMEDIATE the syntax of the line is a REPEAT
+    -- of COMMAND nodes (see the syntax tree of firmware_command).
+    parse_mode  TEXT    CHECK (parse_mode IN ('IMMEDIATE','WHOLE_LINE')),
+    -- What the firmware does on any error or character it does not accept (Markdown): e.g. stops the
+    -- execution and prints a backslash and CR. Valid for every command unless a command says otherwise.
+    error_effect TEXT,
+    -- Line editing (not syntax, but part of how the firmware is used). prompt: what it prints when it waits for a
+    -- line ('\\' + CR, '*' + CR); input_buffer_size: characters of a line (NULL = not known);
+    -- overflow_effect: what happens beyond it (Markdown). The keys that edit the line are in firmware_input_key.
+    prompt           TEXT,
+    input_buffer_size INTEGER CHECK (input_buffer_size > 0),
+    overflow_effect  TEXT,
     notes       TEXT                              -- Markdown
 ) STRICT;
 
--- One command of a firmware, in the order of the manual. "syntax" is plain
--- text as the user types it (e.g. '<start>.<end>W'), with <> for required
--- parts and [] for optional ones, as in the entries. The actions it carries
+-- Codes the firmware ignores when it reads a line, wherever they come (Apple-1 monitor: every code below '.',
+-- that is $20-$2D at 7 bits; the Apple Cassette Interface monitor: only the space). Codes are written at 7 bits; the
+-- name is found as for ascii_control (code & $7F). The syntax tree then contains no separator.
+CREATE TABLE firmware_ignored_code (
+    firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    first_code   INTEGER NOT NULL CHECK (first_code BETWEEN 0 AND 127),
+    last_code    INTEGER NOT NULL CHECK (last_code BETWEEN 0 AND 127),
+    notes        TEXT,
+    PRIMARY KEY (firmware_id, first_code),
+    CHECK (last_code >= first_code)
+) STRICT;
+
+-- Keys that edit the line being typed: delete the last character, cancel the line, execute it...
+-- code = the real value of the key (with bit 7 if the keyboard sets it); the name, if the machine's
+-- char_encoding is ASCII or ASCII_BIT7, comes from code & $7F.
+CREATE TABLE firmware_input_key (
+    firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    code         INTEGER NOT NULL CHECK (code >= 0),
+    effect       TEXT    NOT NULL,                -- Markdown
+    PRIMARY KEY (firmware_id, code)
+) STRICT;
+
+-- State kept by a firmware between one command and the next (Apple-1 monitor: the default address and the
+-- active location). It is not syntax: it is what the commands read and change.
+CREATE TABLE firmware_state (
+    id           INTEGER PRIMARY KEY,
+    firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    code         TEXT    NOT NULL,                -- 'DEFAULT_ADDRESS'
+    name         TEXT    NOT NULL,
+    description  TEXT,                            -- Markdown: where it is kept
+    -- PERSISTENT = lives between lines and is not reset by an error; LINE = only within the line being
+    -- typed (e.g. the monitor's mode, which starts from normal on every line); NULL = not known.
+    lifetime       TEXT    CHECK (lifetime IN ('PERSISTENT','LINE')),
+    initial_value  TEXT,                          -- value at start (after reset); 'not initialized' is a valid text
+    UNIQUE (firmware_id, code)
+) STRICT;
+
+-- One command of a firmware, in the order of the manual. "syntax" is the text
+-- as the user types it (e.g. '<start>.<end>W'), with <> for required
+-- parts and [] for optional ones, as in the entries: the original, like
+-- syntax_form.original_syntax. The grammar is a tree of syntax_node (and parameter,
+-- parameter_kind) with firmware_command_id, as for forms and constructs. The actions it carries
 -- out (it can be more than one) are in firmware_command_action.
 CREATE TABLE firmware_command (
     id           INTEGER PRIMARY KEY,
@@ -1140,6 +1236,17 @@ CREATE TABLE firmware_command (
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
     UNIQUE (firmware_id, position)
+) STRICT;
+
+-- How a command uses the state of its firmware: what it reads, what it sets (and the effect in words).
+CREATE TABLE firmware_command_state (
+    firmware_command_id INTEGER NOT NULL REFERENCES firmware_command(id) ON DELETE CASCADE,
+    state_id            INTEGER NOT NULL REFERENCES firmware_state(id) ON DELETE CASCADE,
+    access              TEXT    NOT NULL CHECK (access IN ('READS','WRITES','READS_WRITES')),
+    effect              TEXT,                     -- Markdown: e.g. 'becomes the address of the last location examined'
+    evidence            TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- effects read in a listing and stated by the user differ
+    source_id           INTEGER REFERENCES source(id),
+    PRIMARY KEY (firmware_command_id, state_id)
 ) STRICT;
 
 -- The actions a firmware command carries out (as form_action does for syntax

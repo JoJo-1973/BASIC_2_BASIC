@@ -90,6 +90,8 @@ class HtmlRenderer(Renderer):
             return "\x05" + node["text"] + "\x06"
         if kind == "KEYWORD":
             return "\x01" + self.keywords[node["keyword_id"]] + "\x02"
+        if kind == "COMMAND":
+            return "\x03<" + self.command_names[node["command_ref_id"]] + ">\x04"
         if kind == "PARAMETER":
             p = self.parameters[node["parameter_id"]]
             if p["construct_type_id"] is None or not self.expand:
@@ -322,6 +324,35 @@ class SiteData:
         except sqlite3.OperationalError:          # database without procedures or firmware: entries only
             self.procedures, self.firmwares, self.firmware_commands = {}, {}, {}
             self.cover = []
+        # what a firmware has besides its commands (each table only if the database has it)
+        self.fw_ignored, self.fw_keys, self.fw_states = defaultdict(list), defaultdict(list), defaultdict(list)
+        self.fw_command_states = defaultdict(dict)                 # command id -> state id -> row
+        self.fw_kinds, self.kind_marks = defaultdict(list), defaultdict(list)
+        self.has_command_trees = False
+        for table, store, key, order in (("firmware_ignored_code", self.fw_ignored, "firmware_id", "first_code"),
+                                         ("firmware_input_key", self.fw_keys, "firmware_id", "code"),
+                                         ("firmware_state", self.fw_states, "firmware_id", "id")):
+            try:
+                for r in q("SELECT * FROM %s ORDER BY %s" % (table, order)):
+                    store[r[key]].append(r)
+            except sqlite3.OperationalError:
+                pass
+        try:
+            for r in q("SELECT * FROM firmware_command_state"):
+                self.fw_command_states[r["firmware_command_id"]][r["state_id"]] = r
+        except sqlite3.OperationalError:
+            pass
+        try:
+            for r in q("SELECT * FROM parameter_kind WHERE firmware_id IS NOT NULL ORDER BY firmware_id, id"):
+                self.fw_kinds[r["firmware_id"]].append(r)
+            for r in q("SELECT * FROM parameter_kind_base_mark ORDER BY parameter_kind_id, radix"):
+                self.kind_marks[r["parameter_kind_id"]].append(r)
+        except sqlite3.OperationalError:
+            pass
+        try:
+            self.has_command_trees = bool(q("SELECT 1 FROM pragma_table_info('syntax_node') WHERE name = 'firmware_command_id'"))
+        except sqlite3.OperationalError:
+            pass
             for r in q("SELECT * FROM form_action"):
                 f = self.forms[r["form_id"]]
                 for did in self.entry_dialects[f["entry_id"]]:
@@ -413,6 +444,22 @@ class SiteData:
         constructs = sorted(self.renderer.constructs_used)
         expanded = self.renderer_expanded.render_form(form_id) if constructs else None
         return raw, expanded, constructs
+
+    def command_syntax(self, command_id):
+        """(rebuilt syntax as HTML, notes of the nodes in tree order, True if it is a line grammar) or None."""
+        root = self.renderer.command_root.get(command_id)
+        if root is None:
+            return None
+        raw = self.renderer.render(root)
+        notes, stack, is_line = [], [root], False
+        while stack:
+            n = stack.pop()
+            if n["kind"] == "COMMAND":
+                is_line = True
+            if n["notes"]:
+                notes.append(n["notes"])
+            stack.extend(reversed(self.renderer.children.get(n["id"], [])))
+        return raw, notes, is_line
 
     def construct_syntax(self, construct_id):
         return syntax_html(self.renderer.render_construct(construct_id))
@@ -1160,6 +1207,22 @@ def diagnostics_context(d, dia):
                              "machine": d.machines[d.firmwares[c["firmware_id"]]["machine_id"]]}
                             for c in d.firmware_commands.values()
                             if c["evidence"] is None and d.firmwares[c["firmware_id"]]["machine_id"] in machine_ids]
+    # firmware: only if the database has the new data
+    fw_gaps = None
+    if d.has_command_trees:
+        fws = [f for f in d.firmwares.values() if f["machine_id"] in machine_ids]
+        fw_gaps = {
+            "no_tree": [{"c": c, "firmware": f, "machine": d.machines[f["machine_id"]]} for f in fws
+                        for c in d.firmware_commands.values()
+                        if c["firmware_id"] == f["id"] and c["id"] not in d.renderer.command_root],
+            "kinds": [{"k": k, "firmware": f, "machine": d.machines[f["machine_id"]]} for f in fws
+                      for k in d.fw_kinds[f["id"]] if not k["notes"]],
+            "states": [{"s": s, "firmware": f, "machine": d.machines[f["machine_id"]]} for f in fws
+                       for s in d.fw_states[f["id"]] if s.get("lifetime") is None],
+            "no_mode": [{"firmware": f, "machine": d.machines[f["machine_id"]]} for f in fws
+                        if f.get("parse_mode") is None],
+        }
+        fw_gaps["total"] = sum(len(v) for v in fw_gaps.values())
     areas_missing = [{"a": a, "missing": [c for c in ("prologue", "epilogue") if a.get(c) is None]}
                      for a in areas if a.get("prologue") is None or a.get("epilogue") is None]
 
@@ -1176,7 +1239,7 @@ def diagnostics_context(d, dia):
         ("gaps", "Gaps", len(params_no_description) + len(forms_no_action) + len(keywords_no_token)
                          + len(kinds_no_length) + len(areas_missing)
                          + sum(len(items) for _, items in no_usage)
-                         + len(procedures_todo) + len(commands_no_evidence)),
+                         + len(procedures_todo) + len(commands_no_evidence) + (fw_gaps["total"] if fw_gaps else 0)),
     ]
     return {"dia": dia, "sections": sections, "total": sum(n for _, _, n in sections),
             "open_questions": open_questions, "examples_todo": examples_todo, "no_examples": no_examples,
@@ -1188,7 +1251,8 @@ def diagnostics_context(d, dia):
             "params_no_description": params_no_description, "forms_no_action": forms_no_action,
             "keywords_no_token": keywords_no_token, "kinds_no_length": kinds_no_length,
             "areas_missing": areas_missing, "no_usage": no_usage,
-            "procedures_todo": procedures_todo, "commands_no_evidence": commands_no_evidence}
+            "procedures_todo": procedures_todo, "commands_no_evidence": commands_no_evidence,
+            "fw_gaps": fw_gaps}
 
 
 def keyword_context(d, k):
@@ -1220,16 +1284,75 @@ def keyword_context(d, k):
             "tokens": keyword_tokens(d, k["id"]), "abbr": keyword_abbreviations(d, k["id"]), "entries": entries}
 
 
+PARSE_MODES = {"IMMEDIATE": "immediate: each command is executed as soon as it is recognized, without checking the rest "
+                            "of the line (an error at the end leaves what came before already executed)",
+               "WHOLE_LINE": "whole line: the line is analyzed completely before anything is executed"}
+
+
+def code_label(d, machine_id, code):
+    """A 7-bit code as the site shows it: hex value, and the standard name (control code) or the character."""
+    a = d.ascii_name(machine_id, code)
+    if a:
+        return {"hex": "$%02X" % code, "text": a["abbreviation"], "title": a["title"]}
+    c = code & 0x7F
+    if c == 0x20:
+        return {"hex": "$%02X" % code, "text": "space", "title": "space"}
+    return {"hex": "$%02X" % code, "text": chr(c) if 0x20 < c < 0x7F else "", "title": None}
+
+
+def mark_text(k, mark):
+    side = "prefix" if mark["side"] == "PREFIX" else "suffix"
+    base = {2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal"}[mark["radix"]]
+    return {"mark": mark["mark"], "side": side, "base": base, "notes": mark["notes"],
+            "optional": k["radix"] is not None}
+
+
+def firmware_context(d, f, m):
+    """A firmware as the machine page shows it: header, commands with their trees, value types, tables."""
+    mid = m["id"]
+    commands = []
+    for c in d.firmware_commands.values():
+        if c["firmware_id"] != f["id"]:
+            continue
+        tree = d.command_syntax(c["id"]) if d.has_command_trees else None
+        commands.append({"c": c, "source": d.sources.get(c["source_id"]),
+                         "actions": [(d.actions[x["action_id"]], x) for x in d.command_actions[c["id"]]],
+                         "tree": syntax_html(tree[0]) if tree else None,
+                         "notes": tree[1] if tree else [],
+                         "is_line": bool(tree and tree[2]),
+                         "matches": (None if tree[2] else same_syntax(tree[0].replace("<", "").replace(">", ""),
+                                                                      c["syntax"].replace("<", "").replace(">", ""))) if tree else None})
+    line = [x for x in commands if x["is_line"]]
+    commands = [x for x in commands if not x["is_line"]] + []
+    kinds = []
+    for k in d.fw_kinds[f["id"]]:
+        kinds.append({"k": k, "marks": [mark_text(k, x) for x in d.kind_marks[k["id"]]],
+                      "type_class": d.type_classes.get(k["type_class_id"])})
+    ignored = [{"first": code_label(d, mid, r["first_code"]), "last": code_label(d, mid, r["last_code"]),
+                "single": r["first_code"] == r["last_code"], "notes": r["notes"]} for r in d.fw_ignored[f["id"]]]
+    keys = [{"code": r["code"], "label": code_label(d, mid, r["code"] & 0x7F), "effect": r["effect"]}
+            for r in d.fw_keys[f["id"]]]
+    states = d.fw_states[f["id"]]
+    matrix = []
+    if states:
+        for x in commands + line:
+            row = d.fw_command_states.get(x["c"]["id"])
+            if row:
+                matrix.append({"c": x["c"], "cells": [row.get(s["id"]) for s in states]})
+    return {"f": f, "commands": commands, "line": line[0] if line else None, "kinds": kinds,
+            "ignored": ignored, "edit_keys": keys, "states": states, "matrix": matrix,
+            "parse_mode": PARSE_MODES.get(f.get("parse_mode")),
+            "has_header": any(f.get(k) is not None for k in ("parse_mode", "prompt", "input_buffer_size",
+                                                               "overflow_effect", "error_effect"))}
+
+
 def machine_context(d, m):
     dialects = [{"d": d.dialects[r["dialect_id"]], "r": r,
                  "n_entries": len(d.dialect_entries[r["dialect_id"]])}
                 for r in d.machine_dialect if r["machine_id"] == m["id"]]
     dialects.sort(key=lambda x: (-x["r"]["is_default"], x["d"]["name"]))
     tables = [t for t in d.table_states([], [m["id"]]) if t["k"]["scope"] == "MACHINE"]
-    firmwares = [{"f": f, "commands": [{"c": c, "source": d.sources.get(c["source_id"]),
-                                         "actions": [(d.actions[x["action_id"]], x) for x in d.command_actions[c["id"]]]}
-                                        for c in d.firmware_commands.values() if c["firmware_id"] == f["id"]]}
-                 for f in d.firmwares.values() if f["machine_id"] == m["id"]]
+    firmwares = [firmware_context(d, f, m) for f in d.firmwares.values() if f["machine_id"] == m["id"]]
     return {"m": m, "dialects": dialects, "colors": d.colors[m["id"]], "attributes": d.attributes[m["id"]],
             "tables": tables, "custom": d.custom_for([], [m["id"]]), "firmwares": firmwares}
 
