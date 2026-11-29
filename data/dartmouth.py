@@ -403,7 +403,7 @@ ERRORS_1 = [
                                                    "From [2]."),
     ("ILLEGAL_INSTRUCTION", "ILLEGAL INSTRUCTION", "The word after the line number is not a statement. From [2]."),
     ("ILLEGAL_VARIABLE", "ILLEGAL VARIABLE", "From [2]."),
-    ("NO_END", "NO END INSTRUCTION", "From [2]."),
+    ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
     ("UNDEFINED_FUNCTION", "UNDEFINED FUNCTION", "A function FN is used but never defined with DEF. From [2]."),
     ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]. In the compiler of February 1965 [7]: more than 240 lines, or "
                                              "the object program reaching the source text (BA-1 pp. 4, 7)."),
@@ -710,9 +710,9 @@ EXAMPLES_1 = {
                                           '40 LET S = S + FNL(N)\n50 NEXT N\n60 LET S = S/100\n70 PRINT S\n'
                                           '80 DEF FNL(Z) = LOG(Z)/LOG(10)\n99 END',
               "AVERAGE OF 100 LOGS\n1.5797", manual=True, page="21")],
-    "SQR": [X("Root of a negative number", "10 PRINT SQR(-4)\n20 END", "2", "The absolute value is used, with no "
-              "message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER "
-              "IN 10` and then 2.")],
+    "SQR": [X("Root of a negative number", "10 PRINT SQR(-4)\n20 END", "SQUARE ROOT OF NEGATIVE NUMBER IN 10\n2",
+              "The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) "
+              "prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2; the expected text is that of DTSS-Win.")],
     "ABS": [X("Absolute value", "10 PRINT ABS(-3.5)\n20 END", "3.5")],
     "RND": [X("Three random numbers", "10 FOR I = 1 TO 3\n20 PRINT RND(0),\n30 NEXT I\n40 END", None,
               "The same three numbers at every run.")],
@@ -736,6 +736,14 @@ EXAMPLES_1 = {
               "The compiler treats [ ] as ( ). Checked on DTSS-Win (compiler of February 1965).", verified=True)],
     "=": [X("Equal", '10 LET A = 2\n20 IF A = 2 THEN 50\n30 PRINT "NO"\n40 GO TO 99\n50 PRINT "YES"\n99 END', "YES")],
     "<": [X("Less than", '10 IF 1 < 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES")],
+    "<=": [X("Less than or equal", '10 IF 2 <= 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES",
+        "Written by Claude from the rule of the relation, not run yet.")],
+    ">": [X("Greater than", '10 IF 3 > 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES",
+        "Written by Claude from the rule of the relation, not run yet.")],
+    ">=": [X("Greater than or equal", '10 IF 2 >= 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES",
+        "Written by Claude from the rule of the relation, not run yet.")],
+    "<>": [X("Not equal", '10 IF 1 <> 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES",
+        "Written by Claude from the rule of the relation, not run yet.")],
 }
 
 REFERENCES_1 = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"),
@@ -758,7 +766,7 @@ OPEN_QUESTIONS_1 = [
 TABLES_1 = [
     # table kind, status, notes (DIALECT scope)
     ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case "
-                                    "only [10]), as the terminal handles them: the printer decodes eight control codes "
+                                    "only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes "
                                     "(ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL "
                                     "and RUB-OUT are punched on tape (information supplied by the editor). The table "
                                     "of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of "
@@ -1237,7 +1245,7 @@ TABLES_2 = [
     ("ERRORS", "COMPLETE", "Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not "
                            "run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of "
                            "February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: "
-                           "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of "
+                           "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of "
                            "Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed "
                            "labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list "
                            "and table elements. Messages about the whole program or line, not tied to one statement: "
@@ -1887,6 +1895,14 @@ EXAMPLES_C = {
     "EQU": [X("Equal", "10 READ A\n20 IF A EQU 2 THEN 50\n30 PRINT 'NO'\n40 STOP\n50 PRINT 'YES'\n60 END\n2", "YES",
               "The last card is the data deck.")],
     "LSS": [X("Less than", "10 IF 1 LSS 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES")],
+    "LQU": [X("Less than or equal", "10 IF 2 LQU 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES",
+              "Same as `IF 2 <= 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.")],
+    "GRT": [X("Greater than", "10 IF 3 GRT 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES",
+              "Same as `IF 3 > 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.")],
+    "GQU": [X("Greater than or equal", "10 IF 2 GQU 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES",
+              "Same as `IF 2 >= 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.")],
+    "NQU": [X("Not equal", "10 IF 1 NQU 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES",
+              "Same as `IF 1 <> 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.")],
     "PRINT": [X("Label in single quotes", "10 PRINT 'SQUARE ROOT OF 2 =' SQR(2)\n20 END", "SQUARE ROOT OF 2 = 1.41421")],
     "READ": [X("Data deck", "10 READ A, B\n20 PRINT A + B\n30 END\n3, 4", "7", "The data card follows END.")],
     "PAGE": [X("Two pages", "10 PRINT 'FIRST'\n20 PAGE\n30 PRINT 'SECOND'\n40 END", None)],

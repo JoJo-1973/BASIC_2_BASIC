@@ -1,0 +1,87 @@
+entry,n,title,code (lines separated by |),expected,description,manual,verified
+RUN,1,Run from a line,RUN 30,,Runs the program of the current area from line 30.,0,0
+LIST,1,List from a line,LIST 20,"The lines from 20 on, one at a time.",,0,0
+LIST,2,List everything,LIST A,All programs P0-P9 and the contents of the memories.,,0,0
+CLEAR,1,Erase the current area,CLEAR,,Only the program of the current area is erased.,1,0
+CLEAR,2,Erase all programs,CLEAR A,,The programs of P0-P9 are erased.,1,0
+DEFM,1,Expand the memories,DEFM 30,***VAR:56,26 + 30 memories; 240 program steps are used.,1,0
+DEFM,2,Show the memories,DEFM,***VAR:56,,1,0
+SAVE,1,Record a program,"SAVE ""ABC""",,The tape recorder must be recording.,1,0
+SAVE,2,Record all programs,"SAVE A ""FX-700P""",,,1,0
+LOAD,1,Load a program,"LOAD ""ABC""",PF:ABC,Shown while loading.,1,0
+LOAD,2,Load all programs,"LOAD A ""FX-700P""",AF:FX-700P,Shown while loading.,1,0
+VER,1,Check a recording,"VER ""ABC""",,"Works like LOAD, without changing the memory.",0,0
+INPUT,1,Input with a message,"10 INPUT ""A="",A | 20 PRINT A*2",A=?,Type 21 and EXE: 42 is shown.,1,0
+PRINT,1,Text and number,"10 N=15 | 20 PRINT ""N="";N",N= 15,The space is the sign position.,1,0
+PRINT,2,Position on the display,10 X=3 | 20 PRINT X;CSR 5;X↑2,,"3 is shown, then 9 from position 5.",1,0
+GOTO,1,Computed jump,10 INPUT A | 20 GOTO A*100,,"With A = 1, 2 or 3 the program goes on at line 100, 200 or 300.",1,0
+GOTO,2,Another program area,GOTO #5,,Jumps to the first line of P5.,1,0
+IF,1,Conditional jump,"10 INPUT A | 20 IF A>10 THEN 50 | 30 PRINT ""SMALL"" | 40 END | 50 PRINT ""LARGE""",,Type 15: LARGE is shown.,0,0
+IF,2,Conditional statement,70 IF A>B;B=A,,B gets the value of A when A is greater.,1,0
+GOSUB,1,Call a subroutine,10 A=2 | 20 GOSUB 100 | 30 PRINT A | 40 END | 100 A=A*A | 110 RETURN,4,,0,0
+RETURN,1,End of a subroutine,"10 GOSUB 100 | 20 PRINT ""BACK"" | 30 END | 100 PRINT ""SUB"" | 110 RETURN","SUB
+BACK",,0,0
+FOR...TO...STEP,1,Sum of squares,10 B=0 | 20 FOR I=1 TO 10 | 30 B=B+I↑2 | 40 NEXT I | 50 PRINT B,385,,0,0
+FOR...TO...STEP,2,Count down,10 FOR I=10 TO 1 STEP -1 | 20 PRINT I | 30 NEXT I,"10
+9
+...
+1",,0,0
+FOR...TO...STEP,3,Body executed at least once,"10 FOR I=5 TO 1 | 20 PRINT I | 30 NEXT I | 40 PRINT ""FINE""","5
+FINE","The end value is smaller than the start, but the body runs once (so in the PokecomGO2 simulator, source [9]).",0,0
+FOR...TO...STEP,4,Changing the loop variable,10 FOR I=1 TO 10 | 20 I=I+4 | 30 PRINT I | 40 NEXT I,"5
+10",NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).,0,0
+NEXT,1,Steps of 2,10 FOR I=1 TO 10 STEP 2 | 20 PRINT I; | 30 NEXT I,1 3 5 7 9,,0,0
+STOP,1,Pause,"10 PRINT ""A"" | 20 STOP | 30 PRINT ""B""",A,EXE continues and shows B.,0,0
+END,1,End before the subroutines,10 GOSUB 100 | 20 END | 100 PRINT 1 | 110 RETURN,1,,0,0
+VAC,1,Clear the variables,10 A=5 | 20 VAC | 30 PRINT A,0,,0,0
+MODE,1,Degrees,10 MODE 4 | 20 PRINT SIN 30,0.5,,1,0
+MODE,2,Print a result,100 MODE 7 | 110 PRINT A | 120 MODE 8,,A is printed too.,1,0
+SET,1,Significant digits,SET E4 | 100/6,1.667E01,,1,0
+SET,2,Decimal places,SET F2 | 123/7,17.57,,1,0
+SET,3,Back to normal,SET N | 1/3,0.3333333333,,1,0
+PUT,1,Record variables,"PUT ""1-2"" A,Z",,Records the variables from A to Z.,1,0
+PUT,2,Record $ and an array,"PUT ""DT"" $,A,Z(10)",,$ must come first.,1,0
+GET,1,Load variables,"GET ""1-2"" A,Z",,Loads the variables from A to Z.,0,0
+KEY,1,Wait for a key,"10 A$=KEY:IF A$="""" THEN 10 | 20 PRINT A$",,Line 10 repeats until a key is pressed.,1,0
+CSR,1,Position,"PRINT CSR 5;""A""",,A is shown at position 5.,0,0
+LEN,1,Length,"10 C$=""ABCDE"" | 20 D=LEN(C$) | 30 PRINT D",5,,0,0
+MID,1,Part of $,"10 $=""ABCDEFGHIJ"" | 20 PRINT MID(3,4)",CDEF,,1,0
+MID,2,To the end,"10 $=""ABCDEFGHIJ"" | 20 PRINT MID(5)",EFGHIJ,,1,0
+VAL,1,Number from a string,"10 Z$=""78963"" | 20 PRINT VAL(Z$)",78963,,1,0
+SIN,1,Sine in degrees,MODE 4 | SIN 30,0.5,,0,0
+SIN,2,Function before power,MODE 4 | PRINT SIN 30↑2,0.25,"The function is calculated first: (SIN 30)↑2, not SIN 900 (so in PokecomGO2 and in the manual's order of calculation).",0,0
+COS,1,Cosine in degrees,MODE 4 | COS 60,0.5,,0,0
+TAN,1,Tangent in degrees,MODE 4 | TAN 45,1,,0,0
+ASN,1,Arc sine,MODE 4 | ASN 0.5,30,,0,0
+ACS,1,Arc cosine,MODE 4 | ACS 0.5,60,,0,0
+ATN,1,Arc tangent,MODE 4 | ATN 1,45,,0,0
+SQR,1,Sum of roots,SQR 2+SQR 5,3.65028154,,1,0
+EXP,1,Power of e,"10 E=EXP 1 | 20 INPUT A,B | 30 C=(A+E↑1.5)/B | 40 PRINT C",,"e is put in E, then (A+e↑1.5)/B is calculated.",1,0
+LN,1,Natural logarithm,LN 90,4.49980967,,1,0
+LOG,1,Gain in dB,"10 INPUT X,Y | 20 Z=20*LOG (Y/X) | 30 PRINT Z",,,1,0
+INT,1,Integer part,INT (7800/96),81,,1,0
+FRAC,1,Fractional part,FRAC (7800/96),0.25,,1,0
+ABS,1,Absolute value,ABS (-78.9/5.6),14.08928571,,1,0
+SGN,1,Sign,SGN -2,-1,,1,0
+RND,1,Round,"RND (12.3*4.56,-2)",56.1,As printed in the manual (56.088 rounded).,1,0
+RAN#,1,Three-digit random number,"10 N=RND(RAN#,-4)*1000 | 20 PRINT N | 30 END",,,1,0
+π,1,Area of a circle,10 INPUT R | 20 S=π*R↑2 | 30 PRINT S,,Type 2: 12.56637061.,1,0
+↑,1,Power,2↑10,1024,,0,0
+↑,2,Negative exponent,2↑-2,0.25,The change of sign can follow the power sign (so in PokecomGO2).,0,0
+-,1,Subtraction,2431-1593,838,,1,0
+-,2,Change of sign and power,-2↑2,4,The change of sign is calculated first: (-2)↑2 (so in PokecomGO2).,0,0
+-,3,Minus after minus,3--2,5,Subtraction of a negative number (so in PokecomGO2).,0,0
+-,4,Minus after times,-2*-3,6,So in PokecomGO2.,0,0
+*,1,Multiplication,838*2,1676,,1,0
+/,1,Division,1E5/7,14285.71429,,1,0
++,1,Addition,741+852,1593,,1,0
+( ),1,Order of calculation,MODE 4 | 2+3*SIN(17+13)↑2,2.75,,1,0
+=,1,Equal strings,"10 A$=""XYZ"" | 20 IF A$=""XYZ"" THEN 40 | 30 END | 40 PRINT ""SAME""",SAME,,0,0
+≠,1,Different strings,"10 P$=""A"":Q$=""B"" | 20 IF P$≠Q$ THEN 40 | 30 END | 40 PRINT ""DIFF""",DIFF,,0,0
+>,1,Greater,"10 A=12 | 20 IF A>10 THEN 40 | 30 END | 40 PRINT ""YES""",YES,,0,0
+≥,1,Greater or equal,"10 X=5:Y=5 | 20 IF X≥Y THEN 40 | 30 END | 40 PRINT ""YES""",YES,,0,0
+<,1,Less,"10 A=3 | 20 IF A<10 THEN 40 | 30 END | 40 PRINT ""YES""",YES,,0,0
+≤,1,Less or equal,"10 A=10 | 20 IF A≤10 THEN 40 | 30 END | 40 PRINT ""YES""",YES,,0,0
+= (STATEMENT),1,Increase a variable,10 I=0 | 20 I=I+1 | 30 PRINT I,1,,0,0
+= (STATEMENT),2,Join strings,"10 A$=""123"":B$=""456"" | 20 C$=A$+B$ | 30 PRINT C$",123456,,1,0
+= (STATEMENT),3,Character array,"10 K$(0)=""ADA"":K$(1)=""BOB"" | 20 PRINT K$(1);L$",BOBBOB,"K$(1) is the memory L, so L$ holds the same string (source [8]).",0,0

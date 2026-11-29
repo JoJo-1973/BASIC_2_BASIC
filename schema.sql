@@ -836,7 +836,7 @@ CREATE TABLE parameter (
     table_kind_id      INTEGER REFERENCES table_kind(id),   -- e.g. COLORS
     error_code         TEXT,                      -- error when out of range (error.code)
     -- line numbers: what happens when the line does not exist
-    --   NEXT_LINE  the next existing line is used (ZX80 GO TO, LIST, ...)
+    --   NEXT_LINE  the next existing line is used (ZX80 GO TO, RUN, ...)
     --   ERROR      an error is reported
     missing_line       TEXT    CHECK (missing_line IN ('NEXT_LINE','ERROR')),
     description        TEXT,
@@ -986,6 +986,19 @@ CREATE TABLE form_action (
     coverage    TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
     notes       TEXT,                             -- e.g. 'relative coordinates'
     PRIMARY KEY (form_id, action_id)
+) STRICT;
+
+-- A form shared by several layers (inherited unchanged) can need a different note in each: the behaviour of
+-- the token is not the same in every version. form_action.notes is the note for every layer; a row here
+-- replaces it for one layer and, as for the other tables that follow the layers, the last layer of the
+-- dialect wins (view v_dialect_form_action_note). Shown by the site; the fallback is form_action.notes.
+CREATE TABLE form_action_note (
+    form_id     INTEGER NOT NULL,
+    action_id   INTEGER NOT NULL,
+    layer_id    INTEGER NOT NULL REFERENCES layer(id),
+    notes       TEXT    NOT NULL,
+    PRIMARY KEY (form_id, action_id, layer_id),
+    FOREIGN KEY (form_id, action_id) REFERENCES form_action(form_id, action_id) ON DELETE CASCADE
 ) STRICT;
 
 -- ---------------------------------------------------------------------
@@ -1206,6 +1219,66 @@ CREATE TABLE lineage_reserve_node (
 -- depth = shortest number of edges; status = the best path: VERIFIED if one
 -- path has only verified edges, else UNVERIFIED if one path has no doubtful
 -- edge, else DOUBT. Descendants of X: WHERE ancestor_id = X.
+-- Sources of the facts of the lineage, one row per fact and source (C9). `source` is the shared table of sources;
+-- the free text lineage_node.source_note stays until the migration is complete. A node or an edge without rows
+-- has no structured source (never an invented one): see the views v_lineage_node_no_source and v_lineage_edge_no_source.
+CREATE TABLE lineage_node_source (
+    id         INTEGER PRIMARY KEY,
+    node_id    INTEGER NOT NULL REFERENCES lineage_node(id) ON DELETE CASCADE,
+    source_id  INTEGER NOT NULL REFERENCES source(id),
+    fact       TEXT    NOT NULL CHECK (fact IN ('EXISTENCE','YEAR','AUTHOR','PRODUCER','OTHER')),
+    page       TEXT,
+    notes      TEXT,
+    CHECK (fact <> 'OTHER' OR notes IS NOT NULL)      -- OTHER must say which fact
+) STRICT;
+CREATE UNIQUE INDEX ux_lineage_node_source ON lineage_node_source(node_id, source_id, fact, COALESCE(page, ''));
+
+-- The source of an ancestry: the edge as a whole (its `kind` says which relation).
+CREATE TABLE lineage_edge_source (
+    id         INTEGER PRIMARY KEY,
+    parent_id  INTEGER NOT NULL,
+    child_id   INTEGER NOT NULL,
+    source_id  INTEGER NOT NULL REFERENCES source(id),
+    page       TEXT,
+    notes      TEXT,
+    FOREIGN KEY (parent_id, child_id) REFERENCES lineage_edge(parent_id, child_id) ON DELETE CASCADE
+) STRICT;
+CREATE UNIQUE INDEX ux_lineage_edge_source ON lineage_edge_source(parent_id, child_id, source_id, COALESCE(page, ''));
+
+-- Migration progress: VERIFIED nodes and edges that still have no structured source.
+CREATE VIEW v_lineage_node_no_source AS
+SELECT n.id, n.code, n.name, n.level, n.source_note
+FROM lineage_node n
+WHERE n.status = 'VERIFIED' AND NOT EXISTS (SELECT 1 FROM lineage_node_source s WHERE s.node_id = n.id);
+
+CREATE VIEW v_lineage_edge_no_source AS
+SELECT e.parent_id, e.child_id, p.code AS parent_code, c.code AS child_code, e.kind
+FROM lineage_edge e
+JOIN lineage_node p ON p.id = e.parent_id
+JOIN lineage_node c ON c.id = e.child_id
+WHERE e.status = 'VERIFIED' AND NOT EXISTS (
+    SELECT 1 FROM lineage_edge_source s WHERE s.parent_id = e.parent_id AND s.child_id = e.child_id);
+
+-- Rows whose source is a placeholder (not a real source): the tree itself, a web search with no page, a
+-- Wikipedia article not named. Recognised by the title written by the taxonomy chat; to be replaced when a real
+-- source is found.
+CREATE VIEW v_lineage_weak_source AS
+SELECT 'NODE' AS target, n.code AS code, NULL AS child_code, s.id AS source_id, s.title AS source_title,
+       ns.fact AS fact, ns.page AS page
+FROM lineage_node_source ns
+JOIN source s ON s.id = ns.source_id
+JOIN lineage_node n ON n.id = ns.node_id
+WHERE s.title LIKE '%no external source recorded' OR s.title LIKE 'Web search (no specific page recorded)'
+   OR s.title LIKE 'Wikipedia (page not named%'
+UNION ALL
+SELECT 'EDGE', p.code, c.code, s.id, s.title, NULL, es.page
+FROM lineage_edge_source es
+JOIN source s ON s.id = es.source_id
+JOIN lineage_node p ON p.id = es.parent_id
+JOIN lineage_node c ON c.id = es.child_id
+WHERE s.title LIKE '%no external source recorded' OR s.title LIKE 'Web search (no specific page recorded)'
+   OR s.title LIKE 'Wikipedia (page not named%';
+
 CREATE VIEW v_lineage_ancestor AS
 WITH RECURSIVE path (node_id, ancestor_id, depth, rank) AS (
     SELECT child_id, parent_id, 1,
@@ -1453,6 +1526,18 @@ WITH candidates AS (
 )
 SELECT dialect_id, entry_id, layer_id, layer_position, name, category_id
 FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- The note of a form's action in each dialect: the row of form_action_note of the last layer of the dialect that has one
+-- (no row: the dialect uses form_action.notes).
+CREATE VIEW v_dialect_form_action_note AS
+WITH candidates AS (
+    SELECT dl.dialect_id, n.form_id, n.action_id, n.layer_id, n.notes,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, n.form_id, n.action_id
+                              ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN form_action_note n ON n.layer_id = dl.layer_id
+)
+SELECT dialect_id, form_id, action_id, layer_id, notes FROM candidates WHERE rn = 1;
 
 CREATE VIEW v_dialect_keyword AS
 WITH candidates AS (
@@ -1871,7 +1956,8 @@ JOIN form_action xa  ON xa.form_id = fa.id
 JOIN form_action xb  ON xb.action_id = xa.action_id
 JOIN syntax_form fb  ON fb.id = xb.form_id
 JOIN v_dialect_entry t ON t.entry_id = fb.entry_id
-WHERE t.dialect_id <> fr.dialect_id;
+WHERE t.dialect_id <> fr.dialect_id
+  AND xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT');  -- a token with no effect is equivalent to nothing
 
 -- Actions of a form that have no equivalent in the target dialect.
 CREATE VIEW v_uncovered_action AS
@@ -1881,7 +1967,8 @@ FROM v_dialect_entry fr
 JOIN syntax_form fa ON fa.entry_id = fr.entry_id
 JOIN form_action xa ON xa.form_id = fa.id
 JOIN dialect d      ON d.id <> fr.dialect_id
-WHERE NOT EXISTS (
+WHERE xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
+  AND NOT EXISTS (
     SELECT 1
     FROM form_action xb
     JOIN syntax_form fb    ON fb.id = xb.form_id
@@ -1904,7 +1991,8 @@ WHERE NOT EXISTS (
 -- Only the columns of its own kind are filled: procedure_id / verified for
 -- PROCEDURE, firmware_command_id / evidence for FIRMWARE, entry_id / form_id
 -- for ENTRY. notes comes from form_action, procedure_action or
--- firmware_command_action. PARTIAL counts as covered for every kind.
+-- firmware_command_action. PARTIAL counts as covered for every kind. SYS_NO_EFFECT (a token with
+-- no effect) is not here: it is not a way of doing anything, so it never creates an equivalence.
 CREATE VIEW v_action_cover AS
 SELECT de.dialect_id, NULL AS machine_id, xa.action_id, 'ENTRY' AS kind, de.entry_id, fa.id AS form_id,
        NULL AS procedure_id, NULL AS firmware_command_id, xa.coverage, xa.notes,
@@ -1912,19 +2000,22 @@ SELECT de.dialect_id, NULL AS machine_id, xa.action_id, 'ENTRY' AS kind, de.entr
 FROM v_dialect_entry de
 JOIN syntax_form fa ON fa.entry_id = de.entry_id
 JOIN form_action xa ON xa.form_id = fa.id
+WHERE xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 UNION ALL
 SELECT vp.dialect_id, vp.machine_id, pa.action_id, 'PROCEDURE', NULL, NULL, pa.procedure_id, NULL,
        pa.coverage, pa.notes, p.verified, NULL
 FROM v_dialect_procedure vp
 JOIN procedure p ON p.id = vp.procedure_id
 JOIN procedure_action pa ON pa.procedure_id = vp.procedure_id
+WHERE pa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 UNION ALL
 SELECT md.dialect_id, f.machine_id, fa.action_id, 'FIRMWARE', NULL, NULL, NULL, fc.id,
        fa.coverage, fa.notes, NULL, fc.evidence
 FROM firmware_command_action fa
 JOIN firmware_command fc ON fc.id = fa.firmware_command_id
 JOIN firmware f ON f.id = fc.firmware_id
-JOIN machine_dialect md ON md.machine_id = f.machine_id;
+JOIN machine_dialect md ON md.machine_id = f.machine_id
+WHERE fa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT');
 
 -- Like v_equivalence, but only the pairs where at least one side is a
 -- procedure or a firmware command (entry-to-entry pairs stay in v_equivalence).
@@ -1939,7 +2030,8 @@ SELECT a.dialect_id AS from_dialect_id, a.machine_id AS from_machine_id, a.kind 
        a.action_id, a.coverage AS from_coverage, b.coverage AS to_coverage
 FROM v_action_cover a
 JOIN v_action_cover b ON b.action_id = a.action_id AND b.dialect_id <> a.dialect_id
-WHERE NOT (a.kind = 'ENTRY' AND b.kind = 'ENTRY');
+WHERE NOT (a.kind = 'ENTRY' AND b.kind = 'ENTRY')
+  AND a.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT');
 
 -- Actions with no equivalent in the target dialect, counting entries,
 -- procedures and firmware commands alike (on any machine of the target
@@ -1952,6 +2044,7 @@ SELECT a.dialect_id AS from_dialect_id, a.machine_id AS from_machine_id, a.kind 
        d.id AS to_dialect_id, a.action_id
 FROM v_action_cover a
 JOIN dialect d ON d.id <> a.dialect_id
-WHERE NOT EXISTS (
+WHERE a.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
+  AND NOT EXISTS (
     SELECT 1 FROM v_action_cover b WHERE b.dialect_id = d.id AND b.action_id = a.action_id
 );

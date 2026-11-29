@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIGHT$ · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/POS-400073.html" title="Previous entry (←)">‹ <span>POS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">44 / 65</a>
+<a class="next" rel="next" href="../entries/RND-400070.html" title="Next entry (→)"><span>RND</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
+<h1><span class="entry-name">RIGHT$</span> <span class="category">Function</span></h1>
+<div class="subtitle md"><p>The last n characters of a string.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ALTAIR_BASIC_2_0_8K_layer</code> — Altair 8K BASIC 2.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">RIGHT$</span><span class="lit">(</span><span class="par">s</span><span class="lit">,</span><span class="par">n</span><span class="lit">)</span></pre>
+
+  <p><strong>Returns:</strong> String (<code>$</code>) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">s</code></td>
+      <td>string expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code class="par">n</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>integer expression<br><small>truncated to integer</small></td>
+      <td></td>
+      <td>1-255 (0 gives FC).</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/MID-100027.html">MID</a> <span class="tag">partial</span> <small>— Only on the exclusive variable $</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/TLS-29.html">TL$</a> <span class="tag">partial</span> <small>— Only removes the first character</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">8 <code>FC</code></a></td>
+      <td>Length 0. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">8 <code>FC</code></a></td>
+      <td>The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte). <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a></td>
+      <td>A number where a string is needed. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a></td>
+      <td>A string where a number is needed. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">26 <code>OS</code></a></td>
+      <td>No room in the string space for the result. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">28 <code>LS</code></a></td>
+      <td>A result longer than 255 characters. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">30 <code>ST</code></a></td>
+      <td>More than three temporary strings in the expression. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/RIGHTS-400111.html">RIGHT$</a></td>
+      <td class="tokens"><code>$C2</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Last characters <span class="tag warning">to verify</span></h3>  <pre>PRINT RIGHT$(&#34;ALTAIR&#34;,3)</pre>
+<pre class="output" title="Expected result">AIR</pre><figcaption>Written from the disassembly of 2.0, not run yet.
+</figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/POS-400073.html" title="Previous entry (←)">‹ <span>POS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">44 / 65</a>
+<a class="next" rel="next" href="../entries/RND-400070.html" title="Next entry (→)"><span>RND</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

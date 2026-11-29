@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>= · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,8 +31,12 @@
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
+  <dd>replaced by <a href="../entries/eq-400094.html">=</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
+<div class="box">
+<p>Redefined in a later layer: <a href="../entries/eq-400094.html">=</a> — Works in any expression and gives -1 or 0; also compares strings (1.0: only in IF).</p></div>
 
 <section class="form">
   <h2>In IF</h2>
@@ -64,6 +68,8 @@
     <p><a href="../actions.html#OP_EQ" class="action-code">OP_EQ</a> Equal (numbers)
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/eq-400094.html">=</a> <small>(Numbers)</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/eq-300035.html">=</a> <small>(Between numbers)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -92,6 +98,8 @@
     <p><a href="../actions.html#OP_LE" class="action-code">OP_LE</a> Less than or equal (numbers)
 <span class="tag">partial</span><small>— Combined with another sign</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/eq-400094.html">=</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/lt-eq-300040.html">&lt;=</a> <small>(Between numbers)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -118,6 +126,8 @@
     <p><a href="../actions.html#OP_GE" class="action-code">OP_GE</a> Greater than or equal (numbers)
 <span class="tag">partial</span><small>— Combined with another sign</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/eq-400094.html">=</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/gt-eq-300041.html">&gt;=</a> <small>(Between numbers)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -172,6 +182,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Equal <span class="tag warning">to verify</span></h3>  <pre>10 IF 4=4 THEN PRINT &#34;EQ&#34;</pre>
+<pre class="output" title="Expected result">EQ</pre><figcaption>Written from the disassembly, not run yet.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>The three signs can be combined in any order, each one adding a case (bit mask 01 &lt;, 02 =, 04 &gt;). A comparison has no value outside IF.</p></div>
@@ -184,8 +199,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

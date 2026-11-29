@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXP · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -20,17 +20,20 @@
   </div>
 </header>
 <main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/COS-400065.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 33 / 65</a>
+<a class="next" rel="next" href="../entries/FN-400084.html" title="Next entry (→)"><span>FN</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
-<a class="prev" rel="prev" href="../entries/COS-400029.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">25 / 40</a>
+<a class="prev" rel="prev" href="../entries/COS-400029.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0 · 25 / 40</a>
 <a class="next" rel="next" href="../entries/INT-400023.html" title="Next entry (→)"><span>INT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a>, <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
 <h1><span class="entry-name">EXP</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>e to the power x.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a>, <a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
 </dl>
 
 
@@ -78,20 +81,38 @@
 <table class="entry-errors">
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>The result is too large. <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>A calculation in the expression overflows. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>A variable or array met for the first time is created and there is no room for it. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>BS</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>BS</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>/0</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>/0</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>A division by zero in the expression. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">8 <code>FC</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">10 <code>OV</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>The result is too large. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">10 <code>OV</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>A calculation in the expression overflows. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>A variable or array met for the first time is created and there is no room. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">16 <code>BS</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">20 <code>/0</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>A division by zero in the expression. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>A string where a number is needed. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">30 <code>ST</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>More than three temporary strings in the expression. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -105,6 +126,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>e to the power 0 <span class="tag warning">to verify</span></h3>  <pre>PRINT EXP(0)</pre>
+<pre class="output" title="Expected result"> 1 </pre><figcaption>Written from the disassembly, not run yet.
+</figcaption></figure>
 
 
 <h2>Related entries</h2>
@@ -112,14 +138,17 @@
 
 <h2>Sources</h2>
 <ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/COS-400065.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 33 / 65</a>
+<a class="next" rel="next" href="../entries/FN-400084.html" title="Next entry (→)"><span>FN</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
-<a class="prev" rel="prev" href="../entries/COS-400029.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">25 / 40</a>
+<a class="prev" rel="prev" href="../entries/COS-400029.html" title="Previous entry (←)">‹ <span>COS</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0 · 25 / 40</a>
 <a class="next" rel="next" href="../entries/INT-400023.html" title="Next entry (→)"><span>INT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

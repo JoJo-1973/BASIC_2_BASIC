@@ -1,0 +1,63 @@
+name,edition,entry,title,expected,description
+T001,1,LET,Increase a variable,4,
+T002,1,PRINT,Values and a label,"SINE OF 30, 60, 90 DEGREES.
+ .5            .866025       1.",
+T003,1,PRINT,Label followed by a value,ROOTS = 3,No separator is needed between a label and a formula (as in [1] p. 21).
+T004,1,END,The shortest program,5,"The first program of the manual, written without line numbers in the preface."
+T005,1,FOR...TO...STEP,Sum of 100 fifth powers,,
+T006,1,FOR...TO...STEP,Even numbers,,
+T007,1,NEXT,Table of exponentials,,
+T008,1,GO TO,Back to an earlier line,"1             1
+2             4
+3             9",The program stops when the data are used up.
+T009,1,IF...THEN,Largest value of the sine,,
+T010,1,DEF,Sine in degrees and common logarithm,.5            2,Lines 10-30 are in the manual.
+T011,1,READ,Data for several runs,,"Stops after the fifth value, with no message."
+T012,1,DATA,Order of the data,1             7,"A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7."
+T013,1,GOSUB,Call a subroutine,9,STOP comes with the 2nd edition: in the 1st write `40 GO TO 120`.
+T014,1,RETURN,Two calls,"HELLO
+HELLO",
+T015,1,DIM,A longer list,400,
+T016,1,REM,A remark,9,
+T017,1,SIN,Sine of 30 degrees,.5,
+T018,1,COS,Cosine of 0,1,
+T019,1,TAN,Tangent,1,
+T020,1,ATN,Arc tangent,3.14159,
+T021,1,EXP,The number e,2.71828,
+T022,1,SQR,Root of a negative number,2,"The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2."
+T023,1,ABS,Absolute value,3.5,
+T024,1,RND,Three random numbers,,The same three numbers at every run.
+T025,1,FN,Root of a function,"ROOT OF FUNCTION.
+ROOT = .837585",
+T026,1,↑,Power of a negative number,8,The absolute value of the base is used according to [1] p. 5 and [2] p. 9; DTSS-Win (compiler of February 1965) prints -8.
+T027,1,*,Product,42,
+T028,1,/,Division from the left,3,
+T029,1,+,Sum,1593,
+T030,1,( ),Parentheses,5,
+T031,1,=,Equal,YES,
+T032,1,<,Less than,YES,
+T033,1,<=,Less than or equal,YES,"Written by Claude from the rule of the relation, not run yet."
+T034,1,>,Greater than,YES,"Written by Claude from the rule of the relation, not run yet."
+T035,1,>=,Greater than or equal,YES,"Written by Claude from the rule of the relation, not run yet."
+T036,1,<>,Not equal,YES,"Written by Claude from the rule of the relation, not run yet."
+T037,2,STOP,Two ends,4,
+T038,2,PRINT,Zones and packed output," 1             2             3
+ 1    2    3",Comma: zones of 15; semicolon: multiples of 3.
+T039,3,INPUT,Ask for two numbers,?,"Type 2, 3 and RETURN: 5 is printed."
+T040,3,RESTORE,Read the data twice,1             2             1,
+T041,3,SGN,Signs,-1            0             1,
+T042,3,MAT READ,Read and print a matrix," 1             2             3
+
+ 4             5             6",
+T043,3,MAT PRINT,Packed,,
+T044,3,MAT,Product," 1             2
+
+ 3             4",
+T045,3,MAT,Inverse," .5            0
+
+ 0             .25",
+T046,3,INT,Floor,7            -3,
+T047,3,-,Minus after the power,-9,
+T048,3,↑,"Negative base, integer exponent",-27,
+T049,3,/,Division by zero,DIVISION BY ZERO IN 10,Then the largest number is printed.
+T050,3,GOSUB,Nested subroutines,DEEP,

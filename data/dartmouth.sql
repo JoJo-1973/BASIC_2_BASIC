@@ -989,7 +989,7 @@ INSERT INTO key_code (id, layer_id, key, modifier, code, is_modifier, notes) VAL
 INSERT INTO control_structure (id, layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, description, evidence, operation, redefines_id) VALUES (204001, 200001, 1, NULL, NULL, NULL, NULL, NULL, 'TOO_MANY_LOOPS', 'NOT_MATCH_WITH_FOR', 'Both checks are made while compiling: no more than 26 FOR statements in a program (TOO MANY LOOPS counts statements, not open loops), and loops nested, never crossed, each NEXT with the variable of its FOR (NOT MATCH WITH FOR, FOR WITHOUT NEXT) [2] pp. 53-55, from the 2nd edition manual. Where the loop is kept while the program runs is not documented.', 'MANUAL', 'ADD', NULL);
 INSERT INTO control_structure (id, layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, description, evidence, operation, redefines_id) VALUES (204002, 200001, 2, NULL, NULL, NULL, 'FIXED', 1, NULL, 'ILLEGAL_RETURN', 'One level only: a GOSUB inside a subroutine "just won''t work", and no error is given for it [2] p. 43. RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] appendix A. Taken from the 2nd edition manual (Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack for the return address; the compiler of February 1965 (DTSS-Win) nests GOSUBs.', 'MANUAL', 'ADD', NULL);
 INSERT INTO control_structure (id, layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, description, evidence, operation, redefines_id) VALUES (204003, 200001, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'DEF FNA to FNZ: up to 26 functions of exactly one argument, on one line, anywhere in the program [1] p. 13, [9]. Where the argument is kept during the call is not documented.', 'MANUAL', 'ADD', NULL);
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200001, 'COMPLETE', 'The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (`ILLEGAL INSTRUCTION IN 10`); it prints ( and [ of a label alike, as [.' FROM table_kind WHERE code = 'CHARACTER_CODES';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200001, 'COMPLETE', 'The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (`ILLEGAL INSTRUCTION IN 10`); it prints ( and [ of a label alike, as [.' FROM table_kind WHERE code = 'CHARACTER_CODES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200001, 'COMPLETE', 'The keyboard of the Teletype Model 33 (non-parity), which the GE machines used as terminal: planes none, SHIFT, CTRL, SHIFT + CTRL. Only the combinations that send a code have a row (the others are locked out); the code is the 7-bit one, the eighth bit is always marking. ALT MODE ($7D) and ESC ($1B) are two keys. No statement reads the keyboard: INPUT reads whole lines. Card BASIC has no keyboard (cards): this table does not apply to it. [Teletype 33 Keyboard 574-121-100TC]' FROM table_kind WHERE code = 'KEYBOARD_CODES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200001, 'PARTIAL', 'Printed with the line number: `ILLEGAL FORMULA IN 30` [1] p. 19 (some messages without it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2].' FROM table_kind WHERE code = 'ERRORS';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200001, 'COMPLETE', 'Parentheses, then the change of sign (before the power, source [6]), the power, * and /, + and -, left to right at the same level [2] p. 10.' FROM table_kind WHERE code = 'OPERATOR_PRECEDENCE';
@@ -1047,7 +1047,7 @@ INSERT INTO error (id, layer_id, code, message, operation, redefines_id, descrip
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200009, 200001, 'ILLEGAL_LINE_NUMBER', 'ILLEGAL LINE NUMBER', 'ADD', NULL, 'A line number of the wrong form or of more than five digits (the compiler of February 1965 [7] prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From [2].');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200010, 200001, 'ILLEGAL_INSTRUCTION', 'ILLEGAL INSTRUCTION', 'ADD', NULL, 'The word after the line number is not a statement. From [2].');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200011, 200001, 'ILLEGAL_VARIABLE', 'ILLEGAL VARIABLE', 'ADD', NULL, 'From [2].');
-INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200012, 200001, 'NO_END', 'NO END INSTRUCTION', 'ADD', NULL, 'From [2].');
+INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200012, 200001, 'NO_END', 'NO END INSTRUCTION', 'ADD', NULL, 'From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200013, 200001, 'UNDEFINED_FUNCTION', 'UNDEFINED FUNCTION', 'ADD', NULL, 'A function FN is used but never defined with DEF. From [2].');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200014, 200001, 'PROGRAM_TOO_LONG', 'PROGRAM TOO LONG', 'ADD', NULL, 'From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description) VALUES (200015, 200001, 'TOO_MUCH_DATA', 'TOO MUCH DATA', 'ADD', NULL, 'From [2].');
@@ -1811,8 +1811,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000125, 200021, 2000122, 3, 'PARAMETER', 1, NULL, 200029, 200005);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000126, 200021, 2000122, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200021, id, 'FULL', NULL FROM action WHERE code = 'MATH_SQR';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200021, NULL, 1, 'Root of a negative number', 'The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2.', '10 PRINT SQR(-4)
-20 END', '2', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200021, NULL, 1, 'Root of a negative number', 'The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2; the expected text is that of DTSS-Win.', '10 PRINT SQR(-4)
+20 END', 'SQUARE ROOT OF NEGATIVE NUMBER IN 10
+2', 0, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200021, NULL, 2, 'Table of square roots', 'From the DTSS-Win simulator files (BASSQR). Output checked on DTSS-Win (compiler of February 1965).', '10 FOR X = 0 TO 10
 20 PRINT X, SQR(X)
 30 NEXT X
@@ -2065,6 +2066,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000181, 200034, 2000179, 2, 'KEYWORD', 0, NULL, 200039);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000182, 200034, 2000179, 3, 'PARAMETER', 0, NULL, 200050, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200034, id, 'FULL', NULL FROM action WHERE code = 'OP_NE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200033, NULL, 1, 'Not equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 1 <> 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- > (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200034, 200001, '>', 4, 'ADD', NULL, 'Greater than: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', NULL);
@@ -2077,6 +2083,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000185, 200035, 2000183, 2, 'KEYWORD', 0, NULL, 200037);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000186, 200035, 2000183, 3, 'PARAMETER', 0, NULL, 200052, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200035, id, 'FULL', NULL FROM action WHERE code = 'OP_GT';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200034, NULL, 1, 'Greater than', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 3 > 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- >= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200035, 200001, '>=', 4, 'ADD', NULL, 'Greater than or equal: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', NULL);
@@ -2089,6 +2100,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000189, 200036, 2000187, 2, 'KEYWORD', 0, NULL, 200038);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000190, 200036, 2000187, 3, 'PARAMETER', 0, NULL, 200054, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200036, id, 'FULL', NULL FROM action WHERE code = 'OP_GE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200035, NULL, 1, 'Greater than or equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 2 >= 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- < (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200036, 200001, '<', 4, 'ADD', NULL, 'Less than: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', NULL);
@@ -2118,6 +2134,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000197, 200038, 2000195, 2, 'KEYWORD', 0, NULL, 200036);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000198, 200038, 2000195, 3, 'PARAMETER', 0, NULL, 200058, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200038, id, 'FULL', NULL FROM action WHERE code = 'OP_LE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200037, NULL, 1, 'Less than or equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 2 <= 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200004, 200005, 'OPENS_BLOCK');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200011, 200012, 'OPENS_BLOCK');
@@ -2147,7 +2168,7 @@ INSERT INTO control_structure_field (control_structure_id, position, name, offse
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, description, evidence) VALUES (204051, 2, 'Step', 2, 2, 'Value after STEP (1 when omitted), two words, computed once by FOR.', 'INFERRED');
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'As in the 1st edition.' FROM table_kind WHERE code = 'CHARACTER_CODES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'The same Teletype keyboard as the 1st edition: no rows of its own. No statement reads single keys.' FROM table_kind WHERE code = 'KEYBOARD_CODES';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: `SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.' FROM table_kind WHERE code = 'ERRORS';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: `SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.' FROM table_kind WHERE code = 'ERRORS';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'As in the 1st edition [2] p. 10.' FROM table_kind WHERE code = 'OPERATOR_PRECEDENCE';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'PARTIAL', 'From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer.' FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'PARTIAL', 'From the compiler listing of February 1965 [7] (BA-1 pp. 0-7; INFERRED): the source is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, STX) followed by the code of the statement. The fields of a line are not entered as rows. The table s2 (BA-3 lines 1284-1360) gives the internal 6-bit codes: digits 0-9, letters A-I 17-25, J-R 33-41, S-Z 50-57; the blank and the tab are deleted (outside quotes, which are copied exactly), carriage return ends the line and starts the compilation, the round brackets become 61 and 62, the codes of the square brackets; question mark, bell, line feed and fill are marked -63 and deleted from the line (bell and line feed "never input"); checked on the scan, where positions 18 and 44 are B and * (the transcription has "a" and "+").' FROM table_kind WHERE code = 'PROGRAM_LAYOUT';
@@ -2893,8 +2914,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000382, 200063, 2000378, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200063, id, 'FULL', NULL FROM action WHERE code = 'MATH_SQR';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200053, NULL, NULL, 'SQR_NEGATIVE', 'ADD', 'The argument is negative: the root of its absolute value is used.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200053, NULL, 1, 'Root of a negative number', 'The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2.', '10 PRINT SQR(-4)
-20 END', '2', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200053, NULL, 1, 'Root of a negative number', 'The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints `SQUARE ROOT OF NEGATIVE NUMBER IN 10` and then 2; the expected text is that of DTSS-Win.', '10 PRINT SQR(-4)
+20 END', 'SQUARE ROOT OF NEGATIVE NUMBER IN 10
+2', 0, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200053, NULL, 2, 'Table of square roots', 'From the DTSS-Win simulator files (BASSQR). Output checked on DTSS-Win (compiler of February 1965).', '10 FOR X = 0 TO 10
 20 PRINT X, SQR(X)
 30 NEXT X
@@ -4015,6 +4037,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000677, 200107, 2000675, 2, 'KEYWORD', 0, NULL, 200039);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000678, 200107, 2000675, 3, 'PARAMETER', 0, NULL, 200170, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200107, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_NE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200082, NULL, 1, 'Not equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 1 <> 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- > (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200083, 200004, '>', 4, 'REPLACE', 200034, 'Greater than: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', NULL);
@@ -4035,6 +4062,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000685, 200109, 2000683, 2, 'KEYWORD', 0, NULL, 200037);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000686, 200109, 2000683, 3, 'PARAMETER', 0, NULL, 200174, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200109, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_GT';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200083, NULL, 1, 'Greater than', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 3 > 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- >= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200084, 200004, '>=', 4, 'REPLACE', 200035, 'Greater than or equal: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', NULL);
@@ -4055,6 +4087,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000693, 200111, 2000691, 2, 'KEYWORD', 0, NULL, 200038);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000694, 200111, 2000691, 3, 'PARAMETER', 0, NULL, 200178, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200111, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_GE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200084, NULL, 1, 'Greater than or equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 2 >= 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 -- < (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200085, 200004, '<', 4, 'REPLACE', 200036, 'Less than: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', NULL);
@@ -4100,6 +4137,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000709, 200115, 2000707, 2, 'KEYWORD', 0, NULL, 200036);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000710, 200115, 2000707, 3, 'PARAMETER', 0, NULL, 200186, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200115, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_LE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200086, NULL, 1, 'Less than or equal', 'Written by Claude from the rule of the relation, not run yet.', '10 IF 2 <= 2 THEN 40
+20 PRINT "NO"
+30 GO TO 99
+40 PRINT "YES"
+99 END', 'YES', 0, NULL, NULL);
 
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200068, 200006, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200069, 200074, 'SEE_ALSO');
@@ -4339,6 +4381,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000717, 200117, 2000715, 2, 'KEYWORD', 0, NULL, 200063);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000718, 200117, 2000715, 3, 'PARAMETER', 0, NULL, 200190, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200117, id, 'FULL', NULL FROM action WHERE code = 'OP_NE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200094, NULL, 1, 'Not equal', 'Same as `IF 1 <> 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.', '10 IF 1 NQU 2 THEN 40
+20 PRINT ''NO''
+30 STOP
+40 PRINT ''YES''
+50 END', 'YES', 0, NULL, NULL);
 
 -- LSS (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200095, 200005, 'LSS', 4, 'ADD', NULL, 'Less than: only in the relation of IF...THEN; written < on the Teletype.', NULL, 'Card equivalent of <: the key-punch has fewer symbols [2] p. 50.', NULL);
@@ -4368,6 +4415,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000725, 200119, 2000723, 2, 'KEYWORD', 0, NULL, 200065);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000726, 200119, 2000723, 3, 'PARAMETER', 0, NULL, 200194, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200119, id, 'FULL', NULL FROM action WHERE code = 'OP_LE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200096, NULL, 1, 'Less than or equal', 'Same as `IF 2 <= 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.', '10 IF 2 LQU 2 THEN 40
+20 PRINT ''NO''
+30 STOP
+40 PRINT ''YES''
+50 END', 'YES', 0, NULL, NULL);
 
 -- GRT (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200097, 200005, 'GRT', 4, 'ADD', NULL, 'Greater than: only in the relation of IF...THEN; written > on the Teletype.', NULL, 'Card equivalent of >: the key-punch has fewer symbols [2] p. 50.', NULL);
@@ -4380,6 +4432,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000729, 200120, 2000727, 2, 'KEYWORD', 0, NULL, 200066);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000730, 200120, 2000727, 3, 'PARAMETER', 0, NULL, 200196, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200120, id, 'FULL', NULL FROM action WHERE code = 'OP_GT';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200097, NULL, 1, 'Greater than', 'Same as `IF 3 > 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.', '10 IF 3 GRT 2 THEN 40
+20 PRINT ''NO''
+30 STOP
+40 PRINT ''YES''
+50 END', 'YES', 0, NULL, NULL);
 
 -- GQU (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200098, 200005, 'GQU', 4, 'ADD', NULL, 'Greater than or equal: only in the relation of IF...THEN; written >= on the Teletype.', NULL, 'Card equivalent of >=: the key-punch has fewer symbols [2] p. 50.', NULL);
@@ -4392,6 +4449,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000733, 200121, 2000731, 2, 'KEYWORD', 0, NULL, 200067);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000734, 200121, 2000731, 3, 'PARAMETER', 0, NULL, 200198, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200121, id, 'FULL', NULL FROM action WHERE code = 'OP_GE';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200098, NULL, 1, 'Greater than or equal', 'Same as `IF 2 >= 2` on the Teletype. Written by Claude from the rule of the relation, not run yet.', '10 IF 2 GQU 2 THEN 40
+20 PRINT ''NO''
+30 STOP
+40 PRINT ''YES''
+50 END', 'YES', 0, NULL, NULL);
 
 -- PRINT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode) VALUES (200099, 200005, 'PRINT', 1, 'REPLACE', 200042, 'Types the values of formulas and labels on a line.', 'Labels between single quotes; the semicolon is punched as a multiple punch 5-8; 8 numbers per line on the printer.', 'Single quotes replace the double quotes; the semicolon is a 5-8 multiple punch [2] p. 50. The high-speed printer prints 8 numbers per line, up to 18 in packed format.', 'PROGRAM');

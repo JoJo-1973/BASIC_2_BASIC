@@ -171,7 +171,12 @@ table.fw-matrix td.empty { background: repeating-linear-gradient(45deg, transpar
 section.firmware pre.syntax { margin: 0 0 .3rem; }
 table.pointers tr.ptr-fixed td:first-child { border-left: 3px solid var(--accent); }
 table.pointers tr.ptr-mem td:first-child { border-left: 3px solid transparent; }
-table.cardcodes td.cc-char { font-size: 1.1rem; text-align: center; }
+table.cardgrid td { width: 3.4rem; height: 3.6rem; }
+table.cardgrid td.g-unused { background: var(--bg); }
+table.cardgrid td:hover { outline: 2px solid var(--accent); }
+table.cardgrid .cc-char { display: block; font-size: 1.15rem; line-height: 1.2; }
+table.cardgrid .cc-punch { display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--accent); line-height: 1.2; }
+table.cardgrid .code-num { display: block; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); line-height: 1.3; }
 table.control td { vertical-align: top; }
 table.keygrid canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
 table.keygrid .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
@@ -315,9 +320,9 @@ dialog.panel .panel-body > table:first-child, dialog.panel .panel-body > h3:firs
 td.nowrap { white-space: nowrap; }
 
 /* glyph table */
-table.glyphs { width: auto; border-collapse: separate; border-spacing: 2px; border: 0; background: transparent; }
-table.glyphs th { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.1rem; border: 0; }
-table.glyphs td {
+table.glyphs, table.cardgrid { width: auto; border-collapse: separate; border-spacing: 2px; border: 0; background: transparent; }
+table.glyphs th, table.cardgrid th { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.1rem; border: 0; }
+table.glyphs td, table.cardgrid td {
   width: 2.6rem; height: 2.9rem; padding: 0.2rem 0 0; text-align: center; vertical-align: top;
   background: var(--paper); border: 1px solid var(--border); border-radius: 3px; color: var(--text); cursor: default;
 }
@@ -410,11 +415,11 @@ ul.diag-ev-list li.ev-row-inferred { font-weight: 600; }
 .evm-manual { color: var(--warning); border-color: var(--warning); background: transparent; }
 .evm-tested { color: var(--accent); border-color: transparent; background: transparent; font-size: 0.8rem; }
 th.ev-col, td.ev-col { width: 1%; text-align: center; white-space: nowrap; }
-table.glyphs td.ev-manual, table.glyphs td.ev-inferred { position: relative; }
-table.glyphs td.ev-manual::after, table.glyphs td.ev-inferred::after {
+table.glyphs td.ev-manual, table.glyphs td.ev-inferred, table.cardgrid td.ev-manual, table.cardgrid td.ev-inferred { position: relative; }
+table.glyphs td.ev-manual::after, table.glyphs td.ev-inferred::after, table.cardgrid td.ev-manual::after, table.cardgrid td.ev-inferred::after {
   content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 7px 7px 0;
   border-color: transparent var(--warning) transparent transparent; opacity: 0.45; }
-table.glyphs td.ev-inferred::after { opacity: 1; border-width: 0 9px 9px 0; }
+table.glyphs td.ev-inferred::after, table.cardgrid td.ev-inferred::after { opacity: 1; border-width: 0 9px 9px 0; }
 .swatch-g.corner-manual, .swatch-g.corner-inferred { position: relative; background: var(--paper); }
 .swatch-g.corner-manual::after, .swatch-g.corner-inferred::after { content: ""; position: absolute; top: 0; right: 0;
   border-style: solid; border-width: 0 6px 6px 0; border-color: transparent var(--warning) transparent transparent; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -59,6 +59,8 @@
     <p><a href="../actions.html#FLOW_NEXT" class="action-code">FLOW_NEXT</a> End of a counted loop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/NEXT-400055.html">NEXT</a></div></li>
       <li><span class="dia">Altair BASIC 1.0</span>
 <div class="eq-item"><a href="../entries/NEXT-400014.html">NEXT</a> <small>— One variable only</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
@@ -124,8 +126,9 @@
 4</pre><figcaption>After the loop the counter is end+1.
 </figcaption></figure>
 <figure class="example">
-<h3>NEXT without FOR</h3>  <pre>10 NEXT I</pre>
-<pre class="output" title="Expected result">1/10</pre><figcaption>Report 1: I is not the counter of an active FOR loop.
+<h3>NEXT without FOR</h3>  <pre>10 LET I=1
+20 NEXT I</pre>
+<pre class="output" title="Expected result">1/20</pre><figcaption>Report 1: I exists but is not the counter of an active FOR loop. If I did not exist at all the report would be 2 (variable not found).
 </figcaption></figure>
 
 <h2>Notes</h2>
@@ -147,8 +150,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

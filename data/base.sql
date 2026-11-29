@@ -68,7 +68,8 @@ INSERT INTO action_group (id, code, name) VALUES
  (13,'COMPARE','Comparisons'),
  (14,'MATRIX','Matrices'),
  (15,'FUNCTIONS','User functions'),
- (16,'SESSION','Session');
+ (16,'SESSION','Session'),
+ (17,'SYSTEM','System');
 
 INSERT INTO action (id, code, name, group_id, description) VALUES
  (1,'PLOT_LINE','Draw a line',1,NULL),
@@ -214,7 +215,15 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (201,'MEM_SET_HIMEM','Set the high memory limit',8,NULL),
  (202,'MEM_SET_LOMEM','Set the low memory limit',8,NULL),
  (203,'OP_MOD','Remainder of a division',3,NULL),
- (204,'OP_POS','Unary plus',3,NULL);
+ (204,'OP_POS','Unary plus',3,NULL),
+ (205,'IO_PORT_OUT','Write a byte to an I/O port',2,'OUT p,v'),
+ (206,'IO_PORT_IN','Read a byte from an I/O port',2,'INP(p)'),
+ (207,'IO_PORT_WAIT','Wait for bits on an I/O port',2,'WAIT p,m[,x]: the program waits until the port value, XORed with x and ANDed with m, is not zero'),
+ (208,'IO_PADDING','Characters sent after each new line',2,'NULL n: n NUL characters are sent after each line, for slow terminals'),
+ (209,'MEM_FREE','Free memory',8,'FRE(x): with a numeric argument the free memory, with a string argument the free string space'),
+ (210,'SYS_NO_EFFECT','Token accepted with no effect, or rejected',17,'For tokens that exist in the interpreter but do nothing or are refused (undocumented or unimplemented): it gives the form an action without making it equivalent to anything. Never an equivalence: v_equivalence, v_uncovered_action and their procedure/firmware versions leave it out.'),
+ (211,'MEM_GET_HIMEM','Read the high memory limit',8,'Function that gives the current upper limit of the memory used by BASIC (counterpart of MEM_SET_HIMEM)'),
+ (212,'MEM_GET_LOMEM','Read the low memory limit',8,'Function that gives the current lower limit of the memory used by BASIC (counterpart of MEM_SET_LOMEM)');
 
 COMMIT;
 

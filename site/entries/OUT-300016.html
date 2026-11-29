@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OUT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -70,6 +70,8 @@
     <p><a href="../actions.html#MEM_POKE" class="action-code">MEM_POKE</a> Write a byte to memory
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/POKE-400061.html">POKE</a> <span class="tag">partial</span> <small>— Addresses up to 32767 only</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
 <div class="eq-item"><a href="../entries/POKE-300063.html">POKE</a></div></li>
       <li><span class="dia">Apple I BASIC Huston</span>
@@ -107,6 +109,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Write a byte <span class="tag warning">to verify</span></h3>  <pre>OUT 55 TO 4</pre>
+<figcaption>Version C: OUT value TO address, the POKE of D (same tokens). Stores 55 in location 4.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>Known only from the disassembly 01 [3]: the same tokens $64 and $65 and the same code as POKE in D.</p></div>
@@ -121,8 +128,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

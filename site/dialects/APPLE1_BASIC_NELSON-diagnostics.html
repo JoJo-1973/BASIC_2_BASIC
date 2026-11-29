@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Apple I BASIC, Nelson&#39;s patch · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,7 +30,7 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">68</td></tr>
+      <td class="num">75</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">123</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
@@ -42,9 +42,9 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">3</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">31</td></tr>
+      <td class="num">21</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">755</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">752</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -74,8 +74,8 @@
   <p class="note">Apple I BASIC, version C</p>
 </div>
 
-<h2 id="examples">Examples <small>68</small></h2>
-<h3>Examples to verify <small>39</small></h3>
+<h2 id="examples">Examples <small>75</small></h2>
+<h3>Examples to verify <small>75</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -86,6 +86,14 @@
   <tr><td class="name"><a href="../entries/CALL-300017.html">CALL</a></td>
       <td>Machine code</td>
       <td><code class="diag-code">CALL 64</code></td></tr>
+  <tr><td class="name"><a href="../entries/CLR-300005.html">CLR</a></td>
+      <td>Variables to zero</td>
+      <td><code class="diag-code">A=5
+CLR
+PRINT A</code></td></tr>
+  <tr><td class="name"><a href="../entries/COLOR-300048.html">COLOR=</a></td>
+      <td>Set the colour</td>
+      <td><code class="diag-code">COLOR= 5</code></td></tr>
   <tr><td class="name"><a href="../entries/DEL-300003.html">DEL</a></td>
       <td>A range</td>
       <td><code class="diag-code">DEL 10,20</code></td></tr>
@@ -95,6 +103,15 @@
   <tr><td class="name"><a href="../entries/DIM-300014.html">DIM</a></td>
       <td>Strings and an array</td>
       <td><code class="diag-code">DIM A$(20),B$(10),C(50)</code></td></tr>
+  <tr><td class="name"><a href="../entries/END-300023.html">END</a></td>
+      <td>Stop the program</td>
+      <td><code class="diag-code">IF NOT (A&gt;4) THEN END</code></td></tr>
+  <tr><td class="name"><a href="../entries/END-300023.html">END</a></td>
+      <td>Lines after END</td>
+      <td><code class="diag-code">10 PRINT 1
+20 END
+30 PRINT 2
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
       <td>Counting down</td>
       <td><code class="diag-code">FOR A= 100 TO 1 STEP -5</code></td></tr>
@@ -111,6 +128,14 @@ RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-300013.html">GOTO</a></td>
       <td>A computed line</td>
       <td><code class="diag-code">GOTO (A+B/2)</code></td></tr>
+  <tr><td class="name"><a href="../entries/HIMEM-300078.html">HIMEM=</a></td>
+      <td>Keeps the program</td>
+      <td><code class="diag-code">10 PRINT 1
+HIMEM= 3500
+LIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/HLIN-AT-300081.html">HLIN...AT</a></td>
+      <td>A horizontal line</td>
+      <td><code class="diag-code">HLIN 1,10 AT 5</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
       <td>A statement after THEN <small>(THEN a statement)</small></td>
       <td><code class="diag-code">IF A=B THEN C=1</code></td></tr>
@@ -145,9 +170,20 @@ PRINT B$</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a></td>
       <td>A range</td>
       <td><code class="diag-code">LIST 10,50</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOMEM-300079.html">LOMEM=</a></td>
+      <td>Keeps the program</td>
+      <td><code class="diag-code">10 PRINT 1
+LOMEM= 2100
+LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-300019.html">NEXT</a></td>
       <td>Two loops closed at once</td>
       <td><code class="diag-code">NEXT I,J</code></td></tr>
+  <tr><td class="name"><a href="../entries/OFF-300080.html">OFF</a></td>
+      <td>Corrupts the pointers</td>
+      <td><code class="diag-code">OFF</code></td></tr>
+  <tr><td class="name"><a href="../entries/PLOT-300049.html">PLOT</a></td>
+      <td>A point</td>
+      <td><code class="diag-code">PLOT 10,20</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-300063.html">POKE</a></td>
       <td>A byte in memory</td>
       <td><code class="diag-code">POKE 4,64</code></td></tr>
@@ -162,14 +198,32 @@ PRINT B$</code></td></tr>
       <td><code class="diag-code">PRINT &#34;A$=&#34;;A$;&#34;--END&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-300010.html">PRINT</a></td>
       <td>Print here, then there</td>
-      <td><code class="diag-code">PRINT 1;
-PRINT 2</code></td></tr>
+      <td><code class="diag-code">10 PRINT 1;
+20 PRINT 2
+30 END
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/REM-300015.html">REM</a></td>
       <td>A comment</td>
       <td><code class="diag-code">REM THIS IS A REMARK</code></td></tr>
+  <tr><td class="name"><a href="../entries/RETURN-300021.html">RETURN</a></td>
+      <td>End of a subroutine</td>
+      <td><code class="diag-code">RETURN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RETURN-300021.html">RETURN</a></td>
+      <td>Call and return</td>
+      <td><code class="diag-code">10 GOSUB 100
+20 PRINT 2
+30 END
+100 PRINT 1
+110 RETURN
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-300002.html">RUN</a></td>
       <td>From a line</td>
       <td><code class="diag-code">RUN 100</code></td></tr>
+  <tr><td class="name"><a href="../entries/SCR-300004.html">SCR</a></td>
+      <td>Erase the program</td>
+      <td><code class="diag-code">10 PRINT 1
+SCR
+LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/TAB-300011.html">TAB</a></td>
       <td>Spaces then text</td>
       <td><code class="diag-code">TAB 20: PRINT &#34;Hello&#34;</code></td></tr>
@@ -179,29 +233,101 @@ PRINT 2</code></td></tr>
   <tr><td class="name"><a href="../entries/ABS-300024.html">ABS</a></td>
       <td>Absolute value</td>
       <td><code class="diag-code">PRINT ABS(-5)</code></td></tr>
+  <tr><td class="name"><a href="../entries/COLOR-300082.html">COLOR</a></td>
+      <td>Corrupts the pointers</td>
+      <td><code class="diag-code">PRINT COLOR</code></td></tr>
+  <tr><td class="name"><a href="../entries/HIMEM-300083.html">HIMEM</a></td>
+      <td>Corrupts the pointers</td>
+      <td><code class="diag-code">PRINT HIMEM</code></td></tr>
   <tr><td class="name"><a href="../entries/LEN-300028.html">LEN</a></td>
       <td>Length</td>
       <td><code class="diag-code">DIM A$(10)
 A$=&#34;ABC&#34;
 PRINT LEN(A$)</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOMEM-300084.html">LOMEM</a></td>
+      <td>Corrupts the pointers</td>
+      <td><code class="diag-code">PRINT LOMEM</code></td></tr>
   <tr><td class="name"><a href="../entries/PEEK-300061.html">PEEK</a></td>
       <td>A byte of memory</td>
       <td><code class="diag-code">PRINT PEEK(-2048)</code></td></tr>
+  <tr><td class="name"><a href="../entries/RND-300027.html">RND</a></td>
+      <td>A random number</td>
+      <td><code class="diag-code">PRINT RND(10)</code></td></tr>
+  <tr><td class="name"><a href="../entries/RNDX-300066.html">RNDX</a></td>
+      <td>Rejected</td>
+      <td><code class="diag-code">PRINT RNDX</code></td></tr>
   <tr><td class="name"><a href="../entries/SGN-300062.html">SGN</a></td>
       <td>Sign</td>
       <td><code class="diag-code">PRINT SGN(-9)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-300053.html">USR</a></td>
+      <td>A call</td>
+      <td><code class="diag-code">PRINT USR(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/hash-300036.html">#</a></td>
+      <td>Numbers not equal <small>(Between numbers)</small></td>
+      <td><code class="diag-code">PRINT 3#4</code></td></tr>
+  <tr><td class="name"><a href="../entries/hash-300036.html">#</a></td>
+      <td>Strings not equal <small>(Between strings)</small></td>
+      <td><code class="diag-code">DIM A$(3),B$(3)
+A$=&#34;X&#34;
+B$=&#34;Y&#34;
+IF A$#B$ THEN PRINT 9</code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a></td>
+      <td>Parentheses first</td>
+      <td><code class="diag-code">IF (A=B AND C=D) THEN 50</code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a></td>
+      <td>Order of the operations</td>
+      <td><code class="diag-code">PRINT (2+3)*4</code></td></tr>
+  <tr><td class="name"><a href="../entries/star-300031.html">*</a></td>
+      <td>Product</td>
+      <td><code class="diag-code">PRINT 6*7</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-300029.html">+</a></td>
+      <td>Sum <small>(Addition)</small></td>
+      <td><code class="diag-code">PRINT 2+3</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-300029.html">+</a></td>
+      <td>Unary plus <small>(Unary plus)</small></td>
+      <td><code class="diag-code">PRINT +5</code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-300030.html">-</a></td>
+      <td>Difference <small>(Subtraction)</small></td>
+      <td><code class="diag-code">PRINT 7-9</code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-300030.html">-</a></td>
+      <td>Negative <small>(Negation)</small></td>
+      <td><code class="diag-code">PRINT -(3)</code></td></tr>
   <tr><td class="name"><a href="../entries/slash-300032.html">/</a></td>
       <td>Truncating division</td>
       <td><code class="diag-code">PRINT 7/2</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-300038.html">&lt;</a></td>
+      <td>Less than</td>
+      <td><code class="diag-code">PRINT 2&lt;3</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-eq-300040.html">&lt;=</a></td>
+      <td>Less than or equal</td>
+      <td><code class="diag-code">PRINT 3&lt;=3</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
+      <td>Unequal</td>
+      <td><code class="diag-code">PRINT 3&lt;&gt;3</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-300035.html">=</a></td>
       <td>Comparison</td>
       <td><code class="diag-code">PRINT 3=3</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-300039.html">&gt;</a></td>
+      <td>Greater than</td>
+      <td><code class="diag-code">PRINT 4&gt;5</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-eq-300041.html">&gt;=</a></td>
+      <td>Greater than or equal</td>
+      <td><code class="diag-code">PRINT 4&gt;=4</code></td></tr>
   <tr><td class="name"><a href="../entries/AND-300042.html">AND</a></td>
       <td>Both non-zero</td>
       <td><code class="diag-code">PRINT 3 AND 4</code></td></tr>
   <tr><td class="name"><a href="../entries/MOD-300033.html">MOD</a></td>
       <td>Remainder</td>
       <td><code class="diag-code">PRINT 17 MOD 5</code></td></tr>
+  <tr><td class="name"><a href="../entries/NOT-300044.html">NOT</a></td>
+      <td>Logical negation</td>
+      <td><code class="diag-code">PRINT NOT 0</code></td></tr>
+  <tr><td class="name"><a href="../entries/NOT-300044.html">NOT</a></td>
+      <td>In a condition</td>
+      <td><code class="diag-code">IF NOT (A&gt;4) THEN END</code></td></tr>
+  <tr><td class="name"><a href="../entries/OR-300043.html">OR</a></td>
+      <td>One is enough</td>
+      <td><code class="diag-code">PRINT 0 OR 5</code></td></tr>
   <tr><td class="name"><a href="../entries/Substring-300046.html">Substring</a></td>
       <td>From the 5th character <small>(From a position)</small></td>
       <td><code class="diag-code">DIM A$(7)
@@ -217,11 +343,14 @@ PRINT A$(2,6)</code></td></tr>
       <td><code class="diag-code">DIM A$(7)
 A$=&#34;ABCDEFG&#34;
 PRINT A$(1,1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/caret-300034.html">^</a></td>
+      <td>A power</td>
+      <td><code class="diag-code">PRINT 2^3</code></td></tr>
   </tbody>
 </table>
-<h3>Entries without examples <small>29</small></h3>
+<h3>Entries without examples <small>0</small></h3>
+<p class="nothing">Nothing left</p>
 
-<p class="diag-list"><a href="../entries/CLR-300005.html">CLR</a> · <a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/END-300023.html">END</a> · <a href="../entries/HIMEM-300078.html">HIMEM=</a> · <a href="../entries/HLIN-AT-300081.html">HLIN...AT</a> · <a href="../entries/LOMEM-300079.html">LOMEM=</a> · <a href="../entries/OFF-300080.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a> · <a href="../entries/RETURN-300021.html">RETURN</a> · <a href="../entries/SCR-300004.html">SCR</a> · <a href="../entries/COLOR-300082.html">COLOR</a> · <a href="../entries/HIMEM-300083.html">HIMEM</a> · <a href="../entries/LOMEM-300084.html">LOMEM</a> · <a href="../entries/RND-300027.html">RND</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a> · <a href="../entries/hash-300036.html">#</a> · <a href="../entries/lparen-rparen-300045.html">( )</a> · <a href="../entries/star-300031.html">*</a> · <a href="../entries/plus-300029.html">+</a> · <a href="../entries/minus-300030.html">-</a> · <a href="../entries/lt-300038.html">&lt;</a> · <a href="../entries/lt-eq-300040.html">&lt;=</a> · <a href="../entries/lt-gt-300037.html">&lt;&gt;</a> · <a href="../entries/gt-300039.html">&gt;</a> · <a href="../entries/gt-eq-300041.html">&gt;=</a> · <a href="../entries/NOT-300044.html">NOT</a> · <a href="../entries/OR-300043.html">OR</a> · <a href="../entries/caret-300034.html">^</a></p>
 <h2 id="errors">Errors <small>123</small></h2>
 <h3>Errors of the entries to verify <small>120</small></h3>
 
@@ -1123,12 +1252,12 @@ PRINT A$(1,1)</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>31</small></h2>
+<h2 id="gaps">Gaps <small>21</small></h2>
 <h3>Parameters without description <small>5</small></h3>
 
-<p class="diag-list"><a href="../entries/DIM-300014.html">DIM</a> <code class="par">string</code> · <a href="../entries/DIM-300014.html">DIM</a> <code class="par">array</code> · <a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small> <code class="par">statement</code> · <a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small> <code class="par">subscript</code> · <a href="../entries/LET-300009.html">LET</a> <small>(From a position of a string)</small> <code class="par">expr</code></p><h3>Forms without actions <small>10</small></h3>
-
-<p class="diag-list"><a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/HLIN-AT-300081.html">HLIN...AT</a> · <a href="../entries/OFF-300080.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a> · <a href="../entries/COLOR-300082.html">COLOR</a> · <a href="../entries/HIMEM-300083.html">HIMEM</a> · <a href="../entries/LOMEM-300084.html">LOMEM</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a> · <a href="../entries/caret-300034.html">^</a></p><h3>Entries without usage mode <small>9</small></h3>
+<p class="diag-list"><a href="../entries/DIM-300014.html">DIM</a> <code class="par">string</code> · <a href="../entries/DIM-300014.html">DIM</a> <code class="par">array</code> · <a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small> <code class="par">statement</code> · <a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small> <code class="par">subscript</code> · <a href="../entries/LET-300009.html">LET</a> <small>(From a position of a string)</small> <code class="par">expr</code></p><h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>9</small></h3>
 
 <p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
 <ul><li>Statements <small>4</small>: <a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/HLIN-AT-300081.html">HLIN...AT</a> · <a href="../entries/OFF-300080.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a></li><li>Functions <small>5</small>: <a href="../entries/COLOR-300082.html">COLOR</a> · <a href="../entries/HIMEM-300083.html">HIMEM</a> · <a href="../entries/LOMEM-300084.html">LOMEM</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a></li></ul><h3>Procedures to verify <small>7</small></h3>
@@ -1152,7 +1281,7 @@ PRINT A$(1,1)</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 </body>
 </html>

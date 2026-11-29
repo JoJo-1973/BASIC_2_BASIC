@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQR · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,6 +66,8 @@
     <p><a href="../actions.html#MATH_SQR" class="action-code">MATH_SQR</a> Square root
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/SQR-400069.html">SQR</a></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/SQR-100035.html">SQR</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
@@ -116,7 +118,8 @@
 <figure class="example">
 <h3>Root of a negative number <span class="tag warning">to verify</span></h3>  <pre>10 PRINT SQR(-4)
 20 END</pre>
-<pre class="output" title="Expected result">2</pre><figcaption>The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints <code>SQUARE ROOT OF NEGATIVE NUMBER IN 10</code> and then 2.
+<pre class="output" title="Expected result">SQUARE ROOT OF NEGATIVE NUMBER IN 10
+2</pre><figcaption>The absolute value is used, with no message according to [1]. DTSS-Win (compiler of February 1965) prints <code>SQUARE ROOT OF NEGATIVE NUMBER IN 10</code> and then 2; the expected text is that of DTSS-Win.
 </figcaption></figure>
 <figure class="example">
 <h3>Table of square roots</h3>  <pre>10 FOR X = 0 TO 10
@@ -150,8 +153,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -601,7 +601,7 @@ INSERT INTO control_structure_field (control_structure_id, position, name, offse
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 3, 'Line', 5, 2, 'LITTLE', 'Line after the FOR line, where NEXT goes back (PPC+1).', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'FOR';
 INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, variable_kind_id, description, evidence) SELECT 1, id, 'MACHINE_STACK', 'The Z80 stack, below the return address of the command routine.', 2, 'MEMORY', NULL, 'OUT_OF_MEMORY', 'RETURN_WITHOUT_GOSUB', NULL, 'GOSUB pushes the number of the next line (a line holds one statement) and goes to the line; it then checks that 6 bytes are free (TEST-ROOM), otherwise reports 4. RETURN pops the number: if its high byte is $3F (the marker pushed at start-up) it reports 7, otherwise it goes to that line. Only memory limits the depth. CLEAR and RUN do not empty the stack.', 'INFERRED' FROM control_structure_kind WHERE code = 'GOSUB';
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 1, 'Return line', 0, 2, 'LITTLE', 'Line number to go back to.', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'GOSUB';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine). A number above 9999 (e.g. `10000 PRINT 1`) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 1, NULL FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Mandatory', 1, 'Every statement starts with a keyword.' FROM feature_kind WHERE code = 'LET';
@@ -891,10 +891,10 @@ INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_
 INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, modifier, code, keyword_id, notes) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'SHIFT', 225, 14, 'Enters `OR`.');
 
 -- LIST
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (1, 1, 'LIST', 1, 'Lists the program from a given line, which becomes the current line.', 'Can also be used in a program (tested on the machine). In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report).', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (1, 1, 'LIST', 1, 'Makes a line the current line and lists the program on the upper screen.', 'Can also be used in a program (tested on the machine). In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report). LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen (S_TOP), unless the current line comes before it; if the current line does not appear on the screen, the top line moves down one line at a time until it does (AUTO-LIST in the ROM listing [2]; INFERRED on our emulator for short programs).', 'BOTH');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (1, 1, 'Appendix II');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (1, 1, 1, NULL, NULL, 'LIST n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (1, 1, 'n', 'NONE', NULL, 'NEXT_LINE', 'Line to start from; without an argument it is 0. An error while computing n is not reported.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (1, 1, 'n', 'NONE', NULL, NULL, 'The line that becomes the current line, shown with an inverse > after its number in the listing; without an argument it is 0. If there is no such line, no line is marked. An error while computing n is not reported.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1, 1, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2, 1, 1, 1, 'KEYWORD', 0, NULL, 19);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3, 1, 1, 2, 'OPTIONAL', 0, NULL);
@@ -904,7 +904,10 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'SUBSCRIPT_OUT_OF_RANGE', 'REMOVE', 'An error while computing n is not reported.', 1, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'OVERFLOW', 'REMOVE', 'An error while computing n is not reported.', 1, 3);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room to add a character to the display file (PRINT-A tests the room for every character).', 1, 4);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (1, NULL, 1, 'List from a line', 'Line 100 becomes the current line. If it does not exist, the listing starts from the next line.', 'LIST 100', 'The program from line 100 onwards.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (1, NULL, 1, 'Make a line current', 'LIST 20 makes line 20 the current line. The listing starts at the top of the program, not at line 20. With LIST 15 (no such line) the same listing appears with no line marked.', '10 PRINT 1
+20 PRINT 2
+30 PRINT 3
+LIST 20', 'All three lines are listed; line 20 is marked with > after its number.', 1, NULL);
 
 -- RUN
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (2, 1, 'RUN', 1, 'Runs the program: same as CLEAR followed by GO TO n.', 'Can also be used in a program (tested on the machine).', 'BOTH');
@@ -927,9 +930,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (10, 3, 9, 1, 'KEYWORD', 0, NULL, 32);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 3, id, 'FULL', NULL FROM action WHERE code = 'PROG_NEW';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, NULL, 1, 'Erase everything', 'Program and variables are erased, as at power-on.', 'NEW', 'An empty screen.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, NULL, 2, 'NEW in a program', 'Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and clears the screen, and the run stops, so line 30 never runs. Program written by the editor.', '10 PRINT "NOW YOU SEE ME..."
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, NULL, 2, 'NEW in a program', 'Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and clears the screen, and the run stops, so line 30 never runs. Program written by the editor. The text of line 30 has no apostrophe because the ZX80 character set does not have one.', '10 PRINT "NOW YOU SEE ME..."
 20 NEW
-30 PRINT "AND NOW YOU DON''T"', 'A blank screen with only the cursor; no program is left.', 1, NULL);
+30 PRINT "AND NOW YOU DONT"', 'A blank screen with only the cursor; no program is left.', 1, NULL);
 
 -- CONTINUE
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (4, 1, 'CONTINUE', 1, 'Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.', 'Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report 5/20 in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).
@@ -1147,7 +1150,8 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 2
 3
 4', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, NULL, 2, 'NEXT without FOR', 'Report 1: I is not the counter of an active FOR loop.', '10 NEXT I', '1/10', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, NULL, 2, 'NEXT without FOR', 'Report 1: I exists but is not the counter of an active FOR loop. If I did not exist at all the report would be 2 (variable not found).', '10 LET I=1
+20 NEXT I', '1/20', 1, NULL);
 
 -- STOP
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (16, 1, 'STOP', 1, 'Stops the program with code 9; CONTINUE resumes from the next line.', NULL, NULL);
@@ -1217,8 +1221,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (89, 20, 86, 3, 'KEYWORD', 1, NULL, 5);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (90, 20, 86, 4, 'PARAMETER', 1, NULL, 18, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 20, id, 'FULL', NULL FROM action WHERE code = 'MEM_POKE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (20, NULL, 1, 'Write and read back a byte', 'A must be the address of a free memory location: it depends on the memory fitted and on the program.', '10 POKE A,123
-20 PRINT PEEK(A)', '123', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (20, NULL, 1, 'Write and read back a byte', 'A must be the address of a free memory location: 17000 is free with a short program and a small screen, but it depends on the memory fitted and on the program.', '10 LET A=17000
+20 POKE A,123
+30 PRINT PEEK(A)', '123', 1, NULL);
 
 -- RANDOMISE
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (21, 1, 'RANDOMISE', 1, 'Seeds the random number generator.', 'Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531.', NULL);
@@ -1431,7 +1436,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (137, 30, 134, 3, 'PARAMETER', 1, NULL, 28, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (138, 30, 134, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 30, id, 'FULL', 'Returns HL, or n if HL does not change' FROM action WHERE code = 'MEM_CALL';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (30, NULL, 1, 'Call machine code', 'A is the address of a machine code routine ending with RET; if the routine does not change HL, the result is A.', 'PRINT USR(A)', 'The value of the HL register when the routine returns.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (30, NULL, 1, 'Call machine code', 'The routine at address 17000 is LD HL,100 followed by RET (bytes 33, 100, 0, 201): USR returns the value of the HL register when the routine returns. If the routine does not change HL, the result is the address. 17000 is free with a short program, but it depends on the memory fitted. USR with an address of 0 restarts the machine.', '10 POKE 17000,33
+20 POKE 17001,100
+30 POKE 17002,0
+40 POKE 17003,201
+50 PRINT USR(17000)', '100', 1, NULL);
 
 -- **
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (31, 1, '**', 4, 'Raise to a power.', NULL, NULL);

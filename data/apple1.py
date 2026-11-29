@@ -795,7 +795,8 @@ def relation(name, ctx, num_action, str_action, descr, notes=None, str_ctx=None)
     return E(name, "OPERATOR", descr, forms, notes=notes, page="5")
 
 
-POWER_BROKEN = F(S(P("a", "NUM_EXPR"), K("^"), P("b", "NUM_EXPR")), par=TWO, prec=7, op="ARITHMETIC", assoc="LEFT",
+POWER_BROKEN = F(S(P("a", "NUM_EXPR"), K("^"), P("b", "NUM_EXPR")), par=TWO, prec=7,
+                 actions=[("OP_POWER", "PARTIAL", "Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)")], op="ARITHMETIC", assoc="LEFT",
                  ret=INT_RET, ev="INFERRED", title="Power (does not work)")
 ENTRIES_C += [
     # ---- functions
@@ -916,9 +917,11 @@ UNDOC = "Undocumented keyword (not in the manual)."
 UNDOC_STMT_PAR = dict(expr=dict(descr="A numeric expression."))
 
 
-def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implemented=0, ret=None):
+def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implemented=0, ret=None, actions=None):
+    if actions is None:
+        actions = [("SYS_NO_EFFECT", "FULL", effect)]
     return E(name, cat, descr,
-             [F(tree, par=par or {}, actions=[], orig=None, ev="INFERRED", title=forms_title, ret=ret)],
+             [F(tree, par=par or {}, actions=actions, orig=None, ev="INFERRED", title=forms_title, ret=ret)],
              notes=effect + " (INFERRED [8]; the manual does not describe it.)", usage=None, implemented=implemented)
 
 
@@ -947,16 +950,19 @@ ENTRIES_C += [
     _undoc("USR", "FUNCTION", UNDOC + " USR (token $32) with an argument in parentheses: the argument is parsed and the "
                               "program then crashes (the handler is $0000).",
            fn("USR"), "All versions: the program crashes", par=dict(expr=dict(descr="A numeric expression.")),
-           ret=(INT16, None, None)),
+           ret=(INT16, None, None),
+           actions=[("MEM_CALL", "PARTIAL", "Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)")]),
     _undoc("INPX", "FUNCTION", UNDOC + " The keyword INPX (token $33) is in the syntax table, but every use is rejected "
                                "(RNDX in D: same token).",
            S(K("INPX")), "Version C: rejected"),
     _undoc("COLOR", "FUNCTION", UNDOC + " COLOR without an argument (token $3C) as a function: the value is garbage.",
            S(K("COLOR")), "Version C: a garbage value", ret=(INT16, None, None)),
     _undoc("HIMEM", "FUNCTION", UNDOC + " The current high memory limit (4096 at start-up). It works only in version C.",
-           S(K("HIMEM")), "Version C: works and returns the value of HIMEM", implemented=1, ret=(INT16, None, None)),
+           S(K("HIMEM")), "Version C: works and returns the value of HIMEM", implemented=1, ret=(INT16, None, None),
+           actions=[("MEM_GET_HIMEM", "FULL", None)]),
     _undoc("LOMEM", "FUNCTION", UNDOC + " The current low memory limit (2048 at start-up). It works only in version C.",
-           S(K("LOMEM")), "Version C: works and returns the value of LOMEM", implemented=1, ret=(INT16, None, None)),
+           S(K("LOMEM")), "Version C: works and returns the value of LOMEM", implemented=1, ret=(INT16, None, None),
+           actions=[("MEM_GET_LOMEM", "FULL", None)]),
 ]
 
 ENTRIES_D = [
@@ -1053,6 +1059,39 @@ ENTRIES_N += [
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
 ]
 
+# Notes of the actions. form_action.notes holds only what is true in every layer where the form is visible (no version is
+# named); a form that a layer redefines carries the note of that layer. The layers do not share a form with different
+# behaviour, so no row of form_action_note is needed (a form can carry f["action_notes"] if that changes).
+NE = "SYS_NO_EFFECT"
+LAYER_ACTIONS = [
+    (ENTRIES_C, "OFF", "STATEMENT", (NE, "FULL", "Accepted, no useful effect: it is refused while AUTO is on")),
+    (ENTRIES_C, "COLOR=", "STATEMENT", (NE, "FULL", "No effect")),
+    (ENTRIES_C, "PLOT", "STATEMENT", (NE, "FULL", "No effect")),
+    (ENTRIES_C, "HLIN...AT", "STATEMENT", (NE, "FULL", "The arguments are checked (>256 ERR above 255, RANGE ERR if y is 48 or more), nothing is drawn")),
+    (ENTRIES_C, "VLIN...AT", "STATEMENT", (NE, "FULL", "The arguments are checked (>256 ERR above 255, RANGE ERR if x is 48 or more), nothing is drawn")),
+    (ENTRIES_C, "VTAB", "STATEMENT", (NE, "FULL", "Accepted, no effect")),
+    (ENTRIES_C, "INPX", "FUNCTION", (NE, "FULL", "Every use is rejected")),
+    (ENTRIES_C, "COLOR", "FUNCTION", (NE, "FULL", "A garbage value")),
+    (ENTRIES_D, "RNDX", "FUNCTION", (NE, "FULL", "Every use is rejected")),
+    (ENTRIES_D, "HLIN...AT", "STATEMENT", (NE, "FULL", "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash")),
+    (ENTRIES_D, "COLOR", "FUNCTION", (NE, "FULL", "The program crashes")),
+    (ENTRIES_D, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it returns 0")),
+    (ENTRIES_D, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: a garbage value or a crash")),
+    (ENTRIES_H, "COLOR=", "STATEMENT", (NE, "FULL", "The program crashes")),
+    (ENTRIES_H, "HLIN...AT", "STATEMENT", (NE, "FULL", "The program crashes")),
+    (ENTRIES_H, "COLOR", "FUNCTION", (NE, "FULL", "It returns 0")),
+    (ENTRIES_H, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: a garbage value")),
+    (ENTRIES_N, "OFF", "STATEMENT", (NE, "FULL", "The dead handler is overwritten: it corrupts the program pointers")),
+    (ENTRIES_N, "HLIN...AT", "STATEMENT", (NE, "FULL", "No error and no effect")),
+    (ENTRIES_N, "COLOR", "FUNCTION", (NE, "FULL", "The dead handler is overwritten: it corrupts the program pointers")),
+    (ENTRIES_N, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it corrupts the program pointers")),
+    (ENTRIES_N, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: it corrupts the program pointers")),
+]
+for _layer, _name, _cat, _act in LAYER_ACTIONS:
+    _e = find(_layer, _name, _cat)
+    assert _e is not None, (_name, _cat)
+    _e["forms"][0]["actions"] = [_act]
+
 # ---------------------------------------------------------------------
 # Errors of each entry, examples, references, open questions, tables
 # ---------------------------------------------------------------------
@@ -1129,7 +1168,7 @@ EXAMPLES_C = {
               "The idiom of [1] p. 8: the characters of A$ go just after the last one of B$.", manual=True, page="8", form=3)],
     "PRINT": [X("Several items", "PRINT A,C$,D(2)", None, "[1] p. 11.", manual=True, page="11"),
               X("Messages and variables", "PRINT \"A$=\";A$;\"--END\"", None, "[1] p. 11.", manual=True, page="11"),
-              X("Print here, then there", "PRINT 1;\nPRINT 2", "12", "A semicolon at the end keeps the cursor.")],
+              X("Print here, then there", "10 PRINT 1;\n20 PRINT 2\n30 END\nRUN", "12", "A semicolon at the end keeps the cursor, in a program: typed as two direct commands, the prompt starts a new line.")],
     "TAB": [X("Spaces then text", "TAB 20: PRINT \"Hello\"", None, "[1] p. 11.", manual=True, page="11"),
             X("Between two PRINTs", "PRINT A;:TAB 20:PRINT B", None, "[1] p. 11.", manual=True, page="11")],
     "INPUT": [X("One variable", "INPUT A", None, "[1] p. 11.", manual=True, page="11"),
@@ -1160,12 +1199,76 @@ EXAMPLES_C = {
     "Substring": [X("From the 5th character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(5)", "EFG", "[1] p. 7.", manual=True, page="7", form=1),
                   X("Between two positions", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF", "[1] p. 7.", manual=True, page="7", form=2),
                   X("One character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(1,1)", "A", "[1] p. 7.", manual=True, page="7", form=2)],
+    "#": [X("Numbers not equal", "PRINT 3#4", "1", "Same as <> [1] p. 5.", form=1),
+          X("Strings not equal", "DIM A$(3),B$(3)\nA$=\"X\"\nB$=\"Y\"\nIF A$#B$ THEN PRINT 9", "9",
+            "Strings are compared only with = and # (<> is rejected).", form=2)],
+    "( )": [X("Parentheses first", "IF (A=B AND C=D) THEN 50", None, "[1] p. 12.", manual=True, page="12"),
+            X("Order of the operations", "PRINT (2+3)*4", "20", "[1] p. 3: the operations inside parentheses come first.")],
+    "*": [X("Product", "PRINT 6*7", "42", "[1] p. 4.")],
+    "+": [X("Sum", "PRINT 2+3", "5", "[1] p. 4.", form=1),
+          X("Unary plus", "PRINT +5", "5", "The value is unchanged.", form=2)],
+    "-": [X("Difference", "PRINT 7-9", "-2", "[1] p. 4.", form=1),
+          X("Negative", "PRINT -(3)", "-3", "[1] p. 4: -1 times the value.", form=2)],
+    "<": [X("Less than", "PRINT 2<3", "1", "[1] p. 5.")],
+    "<=": [X("Less than or equal", "PRINT 3<=3", "1", "[1] p. 5.")],
+    "<>": [X("Unequal", "PRINT 3<>3", "0", "[1] p. 5.")],
+    ">": [X("Greater than", "PRINT 4>5", "0", "[1] p. 5.")],
+    ">=": [X("Greater than or equal", "PRINT 4>=4", "1", "[1] p. 5.")],
+    "^": [X("A power", "PRINT 2^3", "The interpreter crashes", "The operator is parsed but its handler is $0000 (INFERRED [8]); it works only in the Huston copy.")],
+    "NOT": [X("Logical negation", "PRINT NOT 0", "1", "[1] p. 4: 1 if the expression is zero, otherwise 0."),
+            X("In a condition", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12")],
+    "OR": [X("One is enough", "PRINT 0 OR 5", "1", "[1] p. 5: 1 unless both are zero.")],
+    "CLR": [X("Variables to zero", "A=5\nCLR\nPRINT A", "0", "[1] p. 9: CLR sets all the variables to zero.")],
+    "SCR": [X("Erase the program", "10 PRINT 1\nSCR\nLIST", "Nothing is listed", "[1] p. 10: the whole program is deleted.")],
+    "END": [X("Stop the program", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12"),
+            X("Lines after END", "10 PRINT 1\n20 END\n30 PRINT 2\nRUN", "1", "Line 30 is not executed.")],
+    "RETURN": [X("End of a subroutine", "RETURN", None, "[1] p. 12.", manual=True, page="12"),
+               X("Call and return", "10 GOSUB 100\n20 PRINT 2\n30 END\n100 PRINT 1\n110 RETURN\nRUN", "1\n2", None)],
+    "RND": [X("A random number", "PRINT RND(10)", None, "A random integer from 0 to 9 [1] p. 5; the value changes at every run.")],
+    "HIMEM=": [X("The initial value", "HIMEM= 4096", None, "[1] p. 10: sets the high memory boundary (4096 at start) and destroys the current program.")],
+    "LOMEM=": [X("The initial value", "LOMEM= 2048", None, "[1] p. 10: sets the low memory boundary (2048 at start) and destroys the current program.")],
+    "HIMEM": [X("Read the limit", "PRINT HIMEM", "4096", UNDOC + " Version C: the value of the limit.")],
+    "LOMEM": [X("Read the limit", "PRINT LOMEM", "2048", UNDOC + " Version C: the value of the limit.")],
+    "COLOR": [X("A garbage value", "PRINT COLOR", None, UNDOC + " No argument; version C prints a garbage value (15360 in the emulator).")],
+    "COLOR=": [X("Set the colour", "COLOR= 5", None, UNDOC + " Accepted, no effect: the Apple-1 has no graphics.")],
+    "PLOT": [X("A point", "PLOT 10,20", None, UNDOC + " Accepted, nothing is drawn.")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, UNDOC + " Accepted, nothing is drawn.")],
+    "VLIN...AT": [X("A vertical line", "VLIN 1,10 AT 5", None, UNDOC + " Accepted in C, nothing is drawn.")],
+    "VTAB": [X("Move the cursor", "VTAB 5", None, UNDOC + " Accepted in C, no effect.")],
+    "USR": [X("A call", "PRINT USR(0)", "The interpreter crashes", UNDOC + " The token is parsed but its handler is $0000.")],
+    "OFF": [X("Leave AUTO", "OFF", None, UNDOC + " Accepted but useless: it is rejected while AUTO is on.")],
+    "INP": [X("Read a byte", "OUT 55 TO 4\nPRINT INP(4)", "55", "Version C: the PEEK of D (same token).")],
+    "OUT": [X("Write a byte", "OUT 55 TO 4", None, "Version C: OUT value TO address, the POKE of D (same tokens). Stores 55 in location 4.")],
+    "SIGN": [X("Sign", "PRINT SIGN(-9)", "-1", "Version C: the SGN of D (same token).")],
+    "INPX": [X("Rejected", "PRINT INPX", "*** SYNTAX ERR", UNDOC + " The syntax table rejects it.")],
 }
 EXAMPLES_D = {
+    "RNDX": [X("Rejected", "PRINT RNDX", "*** SYNTAX ERR", "Undocumented token, the INPX of C; the syntax table rejects it (emulator, INFERRED [8]).")],
+    "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "Undocumented. In direct mode it gives RANGE ERR even with small values; in a program it crashes (emulator, INFERRED [8]).")],
+    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Undocumented: version D crashes (emulator, INFERRED [8]).")],
+    "HIMEM": [X("It returns 0", "PRINT HIMEM", "0", "Undocumented: in D it no longer returns the limit (emulator, INFERRED [8]).")],
+    "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "Undocumented: in D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
     "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4 [1] p. 13.", manual=True, page="13"),
              X("A negative address", "POKE -2048,55", None, "Stores 55 in $D000 (-2048) [1] p. 13.", manual=True, page="13")],
     "PEEK": [X("A byte of memory", "PRINT PEEK(-2048)", None, "The value of the location $D000.")],
     "SGN": [X("Sign", "PRINT SGN(-9)", "-1", None)],
+}
+EXAMPLES_H = {
+    "^": [X("A power", "PRINT 2^3", "8", "Huston copy: the operator works (new code at $EEA6)."),
+          X("Left to right", "PRINT 2*3^2", "18", "Huston copy: ^ binds tighter than * but chains from left to right (emulator, INFERRED [8]).")],
+    "COLOR=": [X("Set the colour", "COLOR= 5", "The interpreter crashes", "Undocumented: the Huston copy crashes (emulator, INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", "The interpreter crashes", "Undocumented: the Huston copy crashes (emulator, INFERRED [8]).")],
+    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "Undocumented: the Huston copy returns 0 (emulator, INFERRED [8]).")],
+    "LOMEM": [X("A garbage value", "PRINT LOMEM", None, "Undocumented: the Huston copy returns a garbage value (emulator, INFERRED [8]).")],
+}
+EXAMPLES_N = {
+    "HIMEM=": [X("Keeps the program", "10 PRINT 1\nHIMEM= 3500\nLIST", "   10 PRINT 1", "Nelson's patch: the program is moved up and kept (emulator, INFERRED [8]).")],
+    "LOMEM=": [X("Keeps the program", "10 PRINT 1\nLOMEM= 2100\nLIST", "   10 PRINT 1", "Nelson's patch: the program is kept, the variables are cleared (emulator, INFERRED [8]).")],
+    "OFF": [X("Corrupts the pointers", "OFF", None, "Undocumented: the patch overwrote its handler and the program pointers are corrupted (INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "Undocumented: no error and no effect (emulator, INFERRED [8]).")],
+    "COLOR": [X("Corrupts the pointers", "PRINT COLOR", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
+    "HIMEM": [X("Corrupts the pointers", "PRINT HIMEM", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
+    "LOMEM": [X("Corrupts the pointers", "PRINT LOMEM", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
 }
 REFERENCES_C = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"), ("LET", "Substring", "SEE_ALSO"),
                 ("LET", "DIM", "SEE_ALSO"), ("=", "#", "SEE_ALSO"), ("#", "<>", "SEE_ALSO"), ("PRINT", "TAB", "SEE_ALSO"),
@@ -1741,8 +1844,8 @@ LAYER_DATA = [
            open_questions=OPEN_QUESTIONS_C, tables=TABLES_C, core=True),
     _layer(LAYERS[1], L_C, src=SRC_MANUAL, errors=ERRORS_D, keywords=KEYWORDS_D, entries=ENTRIES_D, entry_errors=ENTRY_ERRORS_D, examples=EXAMPLES_D,
            references=REFERENCES_D, open_questions=OPEN_QUESTIONS_D),
-    _layer(LAYERS[2], L_D, src=SRC_HUSTON, entries=ENTRIES_H, entry_errors=ENTRY_ERRORS_H, open_questions=OPEN_QUESTIONS_H),
-    _layer(LAYERS[3], L_D, src=SRC_HOWELL, entries=ENTRIES_N, entry_errors=ENTRY_ERRORS_N, open_questions=OPEN_QUESTIONS_N),
+    _layer(LAYERS[2], L_D, src=SRC_HUSTON, entries=ENTRIES_H, entry_errors=ENTRY_ERRORS_H, examples=EXAMPLES_H, open_questions=OPEN_QUESTIONS_H),
+    _layer(LAYERS[3], L_D, src=SRC_HOWELL, entries=ENTRIES_N, entry_errors=ENTRY_ERRORS_N, examples=EXAMPLES_N, open_questions=OPEN_QUESTIONS_N),
 ]
 
 
@@ -1997,6 +2100,10 @@ def generate():
                 for code, coverage, note in f["actions"]:
                     w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
                       f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+                # A note that differs per layer when a form is inherited unchanged: f["action_notes"] = [(layer_id, action, note)]
+                for note_layer, code, note in f.get("action_notes", []):
+                    w(f"INSERT INTO form_action_note (form_id, action_id, layer_id, notes) "
+                      f"SELECT {fid}, id, {note_layer}, {q(note)} FROM action WHERE code = {q(code)};")
             own_err = ld["entry_errors"].get(e["name"])
             own_ex = ld["examples"].get(e["name"])
             errors = own_err if own_err is not None else (prev["errors"] if prev else [])

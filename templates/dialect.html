@@ -73,6 +73,7 @@
   {% if card_codes %}<a href="#cards" data-panel>Card codes</a>{% endif %}
   {% if program_layout or pointers.PROGRAM or pointers.OTHER or memory_areas.PROGRAM %}<a href="#program" data-panel>Program in memory</a>{% endif %}
   {% if control_structures %}<a href="#control" data-panel>Loops and subroutines</a>{% endif %}
+  {% if no_effect %}<a href="#noeffect" data-panel>Tokens with no effect <small>{{ no_effect|length }}</small></a>{% endif %}
   {% if musical_notes %}<a href="#notes" data-panel>Musical notes</a>{% endif %}
   {% if procedures %}<a href="#procedures" data-panel>Procedures <small>{{ procedures|length }}</small></a>{% endif %}
   {% for x in custom %}<a href="#custom-{{ x.t.code }}" data-panel>{{ x.t.title }}</a>{% endfor %}
@@ -481,23 +482,62 @@
 {% endcall %}
 {% endif %}
 
-{% if card_codes %}
-{% call panel("cards", "Punched-card codes") %}
-<p class="note">Rows punched in one column of the card (manual's notation), the value the card reader gives to the program, and the software code of the same character.</p>
-<table class="cardcodes">
-  <thead><tr><th>Character</th><th>Name</th><th>Punches</th><th class="num">Value read</th><th class="num">Software code</th>{% if card_codes|selectattr("machine")|list %}<th>Machine</th>{% endif %}<th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+{% if no_effect %}
+{% call panel("noeffect", "Tokens with no effect") %}
+<p class="note">Tokens that exist in the interpreter but do nothing, or are refused (undocumented or not implemented). They are not equivalent to anything.</p>
+<table>
+  <thead><tr><th>Entry</th><th>Syntax</th><th>What happens</th></tr></thead>
   <tbody>
-  {% for c in card_codes %}
-  <tr><td class="cc-char"><code>{{ c.character }}</code></td><td>{{ c.name or '' }}</td>
-      <td class="nowrap">{% if c.punches %}<code>{{ c.punches }}</code>{% endif %}</td>
-      <td class="num">{{ c.value if c.value is not none else '' }}</td>
-      <td class="num">{% if c.char_code is not none %}{{ c.char_code }} <small>(${{ '%02X'|format(c.char_code) }})</small>{% endif %}</td>
-      {% if card_codes|selectattr("machine")|list %}<td>{{ c.machine.name if c.machine else 'all' }}</td>{% endif %}
-      <td>{{ (c.notes)|mdi }}</td>
-      <td class="ev-col">{{ ev_mark(c.evidence) }}{% if c.evidence == 'INFERRED' %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
+  {% for x in no_effect %}
+  <tr><td><a href="{{ root }}{{ entry_url(x.e) }}">{{ x.e.name }}</a>{% if x.multi and x.f.title %} <small>({{ x.f.title }})</small>{% endif %}</td>
+      <td>{% if x.syntax %}<code class="syntax">{{ x.syntax }}</code>{% endif %}</td>
+      <td>{{ (x.notes)|mdi }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
+{% endcall %}
+{% endif %}
+
+{% if card_codes %}
+{% call panel("cards", "Punched-card codes") %}
+<p class="note">One cell per value the card reader gives to the program: the character, the rows punched in the column (manual's notation) and the software code of the character. Hover over a cell for the rest.</p>
+{% macro card_title(c) %}{{ c.character }}{% if c.name %} ({{ c.name }}){% endif %}{% if c.punches %} — punches {{ c.punches }}{% endif %}{% if c.value is not none %} — value {{ c.value }}{% endif %}{% if c.char_code is not none %} — software code {{ c.char_code }} (${{ '%02X'|format(c.char_code) }}){% endif %}{% if c.evidence == 'INFERRED' %} — to verify{% elif c.evidence == 'MANUAL' %} — from the manual, not tested{% endif %}{% if c.notes %} — {{ c.notes }}{% endif %}{% endmacro %}
+{% for g in card_grids %}
+{% if card_grids|length > 1 or g.machine %}<h3>{{ g.machine.name if g.machine else 'All machines' }}</h3>{% endif %}
+<div class="scroll">
+<table class="cardgrid">
+  <thead><tr><th></th>{% for i in range(16) %}<th>+{{ i }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in g.rows %}
+  <tr><th>{{ row.base }}</th>
+    {% for c in row.cells %}
+    <td class="{% if not c['items'] %}g-unused{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}"
+        {% if c['items'] %}title="{% for x in c['items'] %}{{ card_title(x) }}{% if not loop.last %} | {% endif %}{% endfor %}"{% else %}title="{{ c.value }}: not assigned"{% endif %}>
+      {% for x in c['items'] %}<span class="cc-char">{{ x.character }}</span><span class="cc-punch">{{ x.punches or '' }}</span><span class="code-num">{{ x.char_code if x.char_code is not none else '–' }}</span>{% endfor %}
+      {% if not c['items'] %}<span class="code-num">{{ c.value }}</span>{% endif %}
+    </td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-unused swatch-g"></span> value not assigned ·
+  <span class="swatch-g corner-manual"></span> from the manual, not tested ·
+  <span class="swatch-g corner-inferred"></span> inferred, to verify · in a cell: character, punches, software code</p>
+{% if g.unplaced %}
+<h4>Without a value read</h4>
+<table><thead><tr><th>Character</th><th>Punches</th><th class="num">Software code</th><th>Notes</th><th class="ev-col">Ev.</th></tr></thead><tbody>
+{% for c in g.unplaced %}<tr><td><code>{{ c.character }}</code>{% if c.name %} <small>{{ c.name }}</small>{% endif %}</td><td>{{ c.punches or '' }}</td><td class="num">{{ c.char_code if c.char_code is not none else '' }}</td><td>{{ (c.notes)|mdi }}</td><td class="ev-col">{{ ev_mark(c.evidence) }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% if g.notes %}
+<h4>Notes</h4>
+<table><thead><tr><th>Character</th><th>Punches</th><th>Note</th></tr></thead><tbody>
+{% for c in g.notes %}<tr><td><code>{{ c.character }}</code>{% if c.name %} <small>{{ c.name }}</small>{% endif %}</td><td>{{ c.punches or '' }}</td><td>{{ (c.notes)|mdi }}{% if c.evidence %} {{ ev_mark(c.evidence) }}{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endfor %}
 {% endcall %}
 {% endif %}
 

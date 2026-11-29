@@ -87,12 +87,13 @@
   {% endif %}
 
   {% if x.actions %}
-  <h3>Equivalents in other dialects</h3>
+  <h3>{% if x.actions|rejectattr('action.code', 'equalto', 'SYS_NO_EFFECT')|list %}Equivalents in other dialects{% else %}Effect{% endif %}</h3>
   {% for a in x.actions %}
   <div class="action">
-    <p><a href="{{ root }}actions.html#{{ a.action.code }}" class="action-code">{{ a.action.code }}</a> {{ a.action.name }}
+    <p>{% if a.action.code == 'SYS_NO_EFFECT' %}<span class="action-code">{{ a.action.code }}</span>{% else %}<a href="{{ root }}actions.html#{{ a.action.code }}" class="action-code">{{ a.action.code }}</a>{% endif %} {{ a.action.name }}
       {% if a.coverage == 'PARTIAL' %}<span class="tag">partial</span>{% endif %}
       {% if a.notes %}<small>— {{ (a.notes)|mdi }}</small>{% endif %}</p>
+    {% if a.dnotes %}<ul class="dnotes">{% for dia, n in a.dnotes %}<li><span class="dia">{{ dialect_name(dia) }}</span> {{ n|mdi }}</li>{% endfor %}</ul>{% endif %}
     {% if a.equivalents %}
     <ul class="equivalents">
       {% for dia, items in a.equivalents %}

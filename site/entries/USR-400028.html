@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USR · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,8 +31,12 @@
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
+  <dd>replaced by <a href="../entries/USR-400071.html">USR</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
+<div class="box">
+<p>Redefined in a later layer: <a href="../entries/USR-400071.html">USR</a> — The entry to patch is the word at 004FH in the function table (1.0: the jump at 004BH).</p></div>
 
 <section class="form">
   <h2>Syntax</h2>
@@ -57,14 +61,16 @@
     <p><a href="../actions.html#MEM_CALL" class="action-code">MEM_CALL</a> Call a machine code routine
 <span class="tag">partial</span><small>— Through a fixed jump that the user must patch</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/USR-400071.html">USR</a> <span class="tag">partial</span> <small>— The user must patch the dispatch entry</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div></li>
+<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div></li>
+<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div></li>
+<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
-<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div></li>
+<div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/USR-30.html">USR</a> <small>— Returns HL, or n if HL does not change</small></div></li>
     </ul>
@@ -103,6 +109,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>USR without a routine <span class="tag warning">to verify</span></h3>  <pre>PRINT USR(0)</pre>
+<pre class="output" title="Expected result">?FC ERROR IN 0</pre><figcaption>Until the jump at 004BH is patched, USR gives FC. Written from the disassembly, not run yet.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>By default the jump at 004BH goes to the FC error. How the argument is passed and the result returned is da verificare.</p></div>
@@ -115,8 +126,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

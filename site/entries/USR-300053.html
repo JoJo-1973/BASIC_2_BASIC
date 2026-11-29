@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USR · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -61,6 +61,19 @@
     </tbody>
   </table>
 
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#MEM_CALL" class="action-code">MEM_CALL</a> Call a machine code routine
+<span class="tag">partial</span><small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/USR-400071.html">USR</a> <span class="tag">partial</span> <small>— The user must patch the dispatch entry</small></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/USR-400028.html">USR</a> <span class="tag">partial</span> <small>— Through a fixed jump that the user must patch</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/USR-30.html">USR</a> <small>— Returns HL, or n if HL does not change</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 
@@ -95,6 +108,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>A call <span class="tag warning">to verify</span></h3>  <pre>PRINT USR(0)</pre>
+<pre class="output" title="Expected result">The interpreter crashes</pre><figcaption>Undocumented keyword (not in the manual). The token is parsed but its handler is $0000.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>All versions: the program crashes (INFERRED [8]; the manual does not describe it.)</p></div>
@@ -116,8 +134,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -29,3 +29,10 @@ Files (on disk, in `tools/6502/` of the working folder; they import each other, 
 - BRK at $0000 means a handler table entry is 0 (unimplemented keyword): treat it as "crashes", not as an error.
 - Feed the keyboard one line at a time: the BASIC discards pending keys after RUN.
 - Real machines hang the display-ready flag differently ($D0F2 vs $D012 on the Apple I clones): set it in `io_read`.
+
+## Apple I BASIC suite (added 2026-11-29)
+- `apple1_images.py` builds `images/apple1_{C,D,H,N}.bin` (4096 bytes at $E000) from the listings in `data/sources/apple1/`
+  (the images are derived files; identical to the ones used in the analysis).
+- `runsuite.py` (superseded 29/11/2026): the old runner of `tests/apple1/basic.suite`. The cases now live in
+  `tests/apple1/tests.json` and are run, exported as text to paste into POM1 and compared with a POM1 transcript by
+  `tools/testsuite/suite.py apple1 --tests / --export / --compare` (see `tests/PROCEDURE.md`).

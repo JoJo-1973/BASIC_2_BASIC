@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,7 +31,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>43</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>723</small></a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>730</small></a>
 </nav>
 
 
@@ -1389,7 +1389,7 @@
       <td class="num">18</td>
       <td>limited by memory</td>
       <td>?OC ERROR IN n</td>
-      <td>?NF ERROR IN n</td>
+      <td>?NF ERROR</td>
       <td>FOR assigns the start value (through LET), evaluates limit and step once and pushes an 18-byte frame marked by the FOR token 82H, then goes on with the next statement: there is no test before the first pass. NEXT checks the frame on top of the stack (NF if it is not a FOR frame, FN if the variable named is another), adds the step, stores the variable, compares with the limit taking the sign of the step, and either goes back to the end of the FOR statement or removes the frame. FOR does not search the stack for an open loop on the same variable. Overflow is noticed by the sentinel check before the next statement (OC). Errors, RUN, CLEAR and entering a line reset the stack to MEMTOP. A GOTO out of a loop leaves its frame on the stack.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr id="cs-GOSUB"><td>Subroutine call</td>
       <td>machine stack</td>
@@ -1397,7 +1397,7 @@
       <td class="num">6</td>
       <td>limited by memory</td>
       <td>?OC ERROR IN n</td>
-      <td>?RG ERROR IN n</td>
+      <td>?RG ERROR</td>
       <td>GOSUB pushes a 6-byte frame marked by the GOSUB token 98H and jumps to the line. RETURN checks the frame on top of the stack (RG if it is not a GOSUB frame, for example an open FOR inside the subroutine), restores the line number and continues after the GOSUB statement. Only memory limits the depth; recursion is allowed.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
@@ -1448,6 +1448,7 @@
 
 
 
+
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="table-status">
@@ -1492,13 +1493,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 0 of 40 entries have at least one usage example.</p>
+<p><strong>Examples:</strong> 40 of 40 entries have at least one usage example; 47 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
-<script src="../static/dialect.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/dialect.js?v=1795994191"></script>
 </body>
 </html>

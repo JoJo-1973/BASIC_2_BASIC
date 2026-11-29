@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>READ · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,8 +31,12 @@
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
+  <dd>replaced by <a href="../entries/READ-400057.html">READ</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
+<div class="box">
+<p>Redefined in a later layer: <a href="../entries/READ-400057.html">READ</a> — String variables; a DATA item of the wrong kind gives SN reported in the DATA line.</p></div>
 
 <section class="form">
   <h2>Syntax</h2>
@@ -56,6 +60,8 @@
     <p><a href="../actions.html#DATA_READ" class="action-code">DATA_READ</a> Read values from the data list
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/READ-400057.html">READ</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
 <div class="eq-item"><a href="../entries/READ-200009.html">READ</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
@@ -102,6 +108,13 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Read values from DATA <span class="tag warning">to verify</span></h3>  <pre>10 READ A,B
+20 PRINT A*B
+30 DATA 6,7</pre>
+<pre class="output" title="Expected result"> 42 </pre><figcaption>Written from the disassembly, not run yet.
+</figcaption></figure>
 
 
 <h2>Related entries</h2>
@@ -115,8 +128,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

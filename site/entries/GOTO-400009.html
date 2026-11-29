@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GOTO · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -20,17 +20,20 @@
   </div>
 </header>
 <main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 9 / 65</a>
+<a class="next" rel="next" href="../entries/IF-400051.html" title="Next entry (→)"><span>IF</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
-<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">7 / 40</a>
+<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0 · 7 / 40</a>
 <a class="next" rel="next" href="../entries/IF-400008.html" title="Next entry (→)"><span>IF</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a>, <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
 <h1><span class="entry-name">GOTO</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Jumps to a line.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a>, <a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
 </dl>
 
 
@@ -45,7 +48,7 @@
     <tr>
       <td><code class="par">n</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>line number</td>
-      <td><small>Range of line numbers:</small> <code>0-32759</code> <span class="tag warning">to verify</span><br><small>missing line: error</small><br></td>
+      <td><small>Range of line numbers:</small> <code>0-32759</code> <small>(Altair BASIC 1.0)</small> <span class="tag warning">to verify</span><br><small>Range of line numbers:</small> <code>0-65529</code> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small> <span class="tag warning">to verify</span><br><small>missing line: error</small><br></td>
       <td>Line number written in digits.</td>
     </tr>
     </tbody>
@@ -84,16 +87,20 @@
 
 <h2>Tables</h2>
 <ul class="entry-tables">
-  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#program">Program in memory</a>      <small>— action FLOW_GOTO</small></li>
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#program">Program in memory</a> <small>(Altair BASIC 1.0)</small>, <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Program in memory</a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small>      <small>— action FLOW_GOTO</small></li>
 </ul>
 
 <h2>Errors</h2>
 <table class="entry-errors">
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a> <small>(Altair BASIC 1.0)</small></td>
       <td>The number is above 32759. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>US</code></a></td>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>US</code></a> <small>(Altair BASIC 1.0)</small></td>
+      <td>The line does not exist. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
+      <td>The number is above 32759. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">14 <code>US</code></a> <small>(Altair 8K BASIC 2.0 2.0 (8K))</small></td>
       <td>The line does not exist. <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
@@ -108,20 +115,30 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Jump over a line <span class="tag warning">to verify</span></h3>  <pre>10 GOTO 30
+20 PRINT &#34;NO&#34;
+30 PRINT &#34;YES&#34;</pre>
+<pre class="output" title="Expected result">YES</pre><figcaption>Written from the disassembly, not run yet.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>The search starts from the current line when the target is after it, otherwise from the start.</p></div>
 
 <h2>Sources</h2>
 <ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 9 / 65</a>
+<a class="next" rel="next" href="../entries/IF-400051.html" title="Next entry (→)"><span>IF</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
-<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">7 / 40</a>
+<a class="prev" rel="prev" href="../entries/GOSUB-400010.html" title="Previous entry (←)">‹ <span>GOSUB</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0 · 7 / 40</a>
 <a class="next" rel="next" href="../entries/IF-400008.html" title="Next entry (→)"><span>IF</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

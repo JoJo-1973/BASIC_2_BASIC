@@ -1,0 +1,3 @@
+10 LET S = 3
+20 PRINT "ROOTS =" S
+30 END
