@@ -526,6 +526,15 @@ INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 253, 'TES
 INSERT INTO character_code (layer_id, code, evidence, kind) VALUES (1, 254, 'TESTED', 'TOKEN');
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 255, 'TESTED', 'UNUSED', 15, 'Printed as ''?'' (entered in K mode by the key Z)');
 
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'PROGRAM_START', 'START', NULL, NULL, NULL, 16424, 'First byte of the first line.', 'The program follows the 40 ($28) system variables; the start is fixed.', 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'VARS', 'END', 16392, 2, 'LITTLE', NULL, 'First byte after the last program line (= start of the variables).', 'No end marker in the program: the end is the start of the variables.', 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'CH_ADD', 'CURRENT', 16422, 2, 'LITTLE', NULL, 'Address of the next character to be interpreted.', NULL, 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'PPC', 'CURRENT', 16386, 2, 'LITTLE', NULL, 'Line number (not an address) of the current line.', NULL, 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'VARIABLES', 'VARS', 'START', 16392, 2, 'LITTLE', NULL, 'First byte of the variables area.', 'Numbers, strings, arrays and loop variables are in the same area, one after the other.', 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'VARIABLES', 'E_LINE', 'END', 16394, 2, 'LITTLE', NULL, 'First byte after the end marker $80 (= start of the edit line).', NULL, 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'OTHER', 'D_FILE', 'START', 16396, 2, 'LITTLE', NULL, 'Start of the display file.', NULL, 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'OTHER', 'DF_EA', 'OTHER', 16398, 2, 'LITTLE', NULL, 'Start of the lower screen.', NULL, 'INFERRED');
+INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'OTHER', 'DF_END', 'END', 16400, 2, 'LITTLE', NULL, 'End of the display file.', NULL, 'INFERRED');
 INSERT INTO memory_area (layer_id, area, prologue, epilogue, notes, evidence) VALUES (1, 'PROGRAM', '', '$00, $00', NULL, 'MANUAL');
 INSERT INTO memory_area (layer_id, area, prologue, epilogue, notes, evidence) VALUES (1, 'VARIABLES', '', '$80', NULL, 'MANUAL');
 INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_order, description, evidence) VALUES (1, 1, 'Line number', 0, 2, 'BIG', NULL, 'MANUAL');
@@ -533,6 +542,7 @@ INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_o
 INSERT INTO program_layout_field (layer_id, position, name, offset, size, byte_order, description, evidence) VALUES (1, 3, 'NEWLINE', NULL, 1, NULL, '$76.', 'MANUAL');
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'CHARACTER_CODES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'PARTIAL', 'The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.' FROM table_kind WHERE code = 'KEYBOARD_CODES';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing [2].' FROM table_kind WHERE code = 'CONTROL_STRUCTURES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).' FROM table_kind WHERE code = 'ERRORS';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'OPERATOR_PRECEDENCE';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).' FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
@@ -546,7 +556,7 @@ INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (1, 'Sinclair ZX80 Operating Manual - A Course in BASIC Programming', 'Hugo Davenport', 'Science of Cambridge Ltd', 1980, 'MANUAL', NULL, 'Second edition');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (2, 'An Assembly Listing of the ROM of the Sinclair ZX80', 'Geoff Wearmouth', NULL, 2002, 'WEB', NULL, 'Commented disassembly of the 4K ROM');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (3, 'ZX80 character set', 'Wikipedia', NULL, NULL, 'WEB', 'https://en.wikipedia.org/wiki/ZX80_character_set', NULL);
-INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (4, 'ZX80 keyboard layout', 'Grant Searle', NULL, NULL, 'IMAGE', NULL, 'Drawing of the original keyboard legends: data/sources/zx80_keyboard.png');
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (4, 'ZX80 keyboard layout', 'Grant Searle', NULL, NULL, 'IMAGE', NULL, 'Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png');
 
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type.');
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (2, 1, 'STRING', 'String', '$', 4, NULL, NULL, NULL, 'Any length, including empty, limited only by memory. The character with code 1 acts as terminator.');
@@ -585,6 +595,12 @@ INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, var
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (11, 1, 'STATEMENT', 'Statement', 'STATEMENT', NULL, NULL, NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, notes) VALUES (12, 1, 'CONDITION', 'Condition', 'CONDITION', 1, NULL, 'Usually a relational expression, whose terms can also be strings (A$="Y"); its numeric value is read with the truth test: 0 = false, otherwise true.');
 
+INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, variable_kind_id, description, evidence) SELECT 1, id, 'VARIABLES_AREA', 'In the variables area: the loop variable itself.', 7, NULL, NULL, 'OUT_OF_MEMORY', 'NEXT_WITHOUT_FOR', 4, 'There is no loop stack. FOR turns the variable into a loop variable (bit 7 of the letter byte set: pattern 111xxxxx) holding the current value, the limit and the line to go back to. If the letter was already a plain variable, FOR makes room for 4 more bytes. NEXT finds the variable, reports 1 (NEXT without FOR) when bit 7 is not set, adds 1, compares with the limit and goes back to the stored line while the limit is not exceeded. The body always runs at least once.', 'INFERRED' FROM control_structure_kind WHERE code = 'FOR';
+INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 1, 'Value', 1, 2, 'LITTLE', 'Current value of the counter.', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'FOR';
+INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 2, 'Limit', 3, 2, 'LITTLE', 'Limit given after TO.', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'FOR';
+INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 3, 'Line', 5, 2, 'LITTLE', 'Line after the FOR line, where NEXT goes back (PPC+1).', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'FOR';
+INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, variable_kind_id, description, evidence) SELECT 1, id, 'MACHINE_STACK', 'The Z80 stack, below the return address of the command routine.', 2, 'MEMORY', NULL, 'OUT_OF_MEMORY', 'RETURN_WITHOUT_GOSUB', NULL, 'GOSUB pushes the number of the next line (a line holds one statement) and goes to the line; it then checks that 6 bytes are free (TEST-ROOM), otherwise reports 4. RETURN pops the number: if its high byte is $3F (the marker pushed at start-up) it reports 7, otherwise it goes to that line. Only memory limits the depth. CLEAR and RUN do not empty the stack.', 'INFERRED' FROM control_structure_kind WHERE code = 'GOSUB';
+INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 1, 'Return line', 0, 2, 'LITTLE', 'Line number to go back to.', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'GOSUB';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 1, NULL FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
@@ -600,6 +616,14 @@ INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'VARIABLE_TAB_STOPS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '0', 1, '`DIM A(n)` creates the elements A(0) to A(n).' FROM feature_kind WHERE code = 'ARRAY_BASE';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Dynamic', 0, 'Strings of any length, the empty string included; no DIM for strings.' FROM feature_kind WHERE code = 'STRING_STORAGE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, 'The counter always increases by 1.' FROM feature_kind WHERE code = 'FOR_STEP';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Required', 1, 'NEXT without a variable is a syntax error.' FROM feature_kind WHERE code = 'NEXT_VARIABLE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Once, at FOR', 1, 'The limit is stored in the loop variable when FOR runs.' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Limit + 1', 1, NULL FROM feature_kind WHERE code = 'FOR_VALUE_AFTER_LOOP';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, 'NEXT looks only at the variable it names; the nesting of loops is not checked.' FROM feature_kind WHERE code = 'FOR_NESTING_CHECK';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Restarts the loop', 1, 'A second FOR on the same letter rewrites the same variable (value, limit and line).' FROM feature_kind WHERE code = 'FOR_REENTRY';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_NESTING';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_RECURSION';
 
 INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OK', 0, '0/m', 'No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.');
 INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/m', 'NEXT with a variable that is not the counter of an active FOR loop.');
@@ -879,6 +903,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 1, id, 'FUL
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'VARIABLE_NOT_FOUND', 'REMOVE', 'An error while computing n is not reported.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'SUBSCRIPT_OUT_OF_RANGE', 'REMOVE', 'An error while computing n is not reported.', 1, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'OVERFLOW', 'REMOVE', 'An error while computing n is not reported.', 1, 3);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room to add a character to the display file (PRINT-A tests the room for every character).', 1, 4);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (1, NULL, 1, 'List from a line', 'Line 100 becomes the current line. If it does not exist, the listing starts from the next line.', 'LIST 100', 'The program from line 100 onwards.', 1, NULL);
 
 -- RUN
@@ -967,7 +992,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (28, 7, 26, 2, 'KEYWORD', 0, NULL, 16);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (29, 7, 26, 3, 'PARAMETER', 0, NULL, 4, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 7, id, 'FULL', NULL FROM action WHERE code = 'VAR_LET';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (7, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new variable or for a longer string.', 0, 1);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (7, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new variable or for a longer string (BC-SPACES).', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (7, 7, 1, 'Numeric variable', NULL, '10 LET A=5
 20 PRINT A*2', '10', 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (7, 7, 2, 'String variable', NULL, '10 LET N$="ZX80"
@@ -998,6 +1023,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (44, 8, 42, 2, 'PARAMETER', 0, NULL, 5, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 8, id, 'FULL', NULL FROM action WHERE code = 'IO_PRINT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (8, NULL, NULL, 'SCREEN_FULL', 'ADD', 'No more room on the upper part of the screen.', 1, 1);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (8, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room to add a character to the display file (PRINT-A tests the room for every character).', 1, 2);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (8, NULL, 1, 'String and number together', 'Prints a string followed by the value of A, without spaces.', 'PRINT "A=";A', NULL, 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (8, NULL, 2, 'Print zones', 'The comma moves to the next zone (columns 9, 17, 25).', 'PRINT 1,2,3,4', 'Four numbers in the four 8-column zones of the line.', 1, NULL);
 
@@ -1014,7 +1040,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (50, 9, 47, 3, 'PARAMETER', 0, NULL, 6, 8);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 9, id, 'PARTIAL', 'One variable only, no prompt' FROM action WHERE code = 'IO_INPUT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (9, NULL, NULL, 'INPUT_AS_COMMAND', 'ADD', 'Used as a command, outside a program.', 1, 1);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (9, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new variable or for a longer string.', 0, 2);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (9, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the input line, or for a new variable or a longer string.', 1, 2);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (9, NULL, 1, 'Read a number', 'Run the program, type 21 and press NEWLINE.', '10 INPUT N
 20 PRINT N*2', '42', 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (9, NULL, 2, 'Read a string', 'Run the program, type HELLO and press NEWLINE (the quotes appear by themselves).', '10 INPUT A$
@@ -1059,7 +1085,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (60, 12, 59, 1, 'KEYWORD', 0, NULL, 37);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (61, 12, 59, 2, 'PARAMETER', 0, NULL, 10, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 12, id, 'FULL', 'Accepts an expression' FROM action WHERE code = 'FLOW_GOSUB';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (12, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the return address.', 0, 1);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (12, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'Fewer than 6 bytes free after the return address is stacked.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (12, NULL, 1, 'Call a subroutine', NULL, '10 GO SUB 100
 20 STOP
 100 PRINT "SUB"
@@ -1096,7 +1122,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (69, 14, 64, 5, 'KEYWORD', 0, NULL, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (70, 14, 64, 6, 'PARAMETER', 0, NULL, 13, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 14, id, 'PARTIAL', 'Step fixed at 1: there is no STEP' FROM action WHERE code = 'FLOW_FOR';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (14, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new control variable.', 0, 1);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (14, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new control variable (done by LET). The 4 bytes added to a variable that already exists are not tested.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (14, NULL, 1, 'Expressions as limits', 'Start and end can be expressions.', 'FOR I = D*10 TO D*200', NULL, 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (14, NULL, 2, 'Count from 1 to 3', NULL, '10 FOR I=1 TO 3
 20 PRINT I
@@ -1113,6 +1139,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (72, 15, 71, 1, 'KEYWORD', 0, NULL, 30);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (73, 15, 71, 2, 'PARAMETER', 0, NULL, 14, 9);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 15, id, 'FULL', NULL FROM action WHERE code = 'FLOW_NEXT';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (15, NULL, NULL, 'VARIABLE_NOT_FOUND', 'ADD', 'The variable does not exist (LV-FIND).', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, NULL, 1, 'End of the loop', 'After the loop the counter is end+1.', '10 FOR I=1 TO 3
 20 PRINT I
 30 NEXT I
@@ -1148,8 +1175,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (80, 17, 76, 4, 'PARAMETER', 1, NULL, 16, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (81, 17, 76, 5, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 17, id, 'PARTIAL', 'One dimension only, integers only' FROM action WHERE code = 'VAR_DIM';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the array.', 0, 1);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'SUBSCRIPT_OUT_OF_RANGE', 'ADD', 'Negative size.', 1, 2);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the array.', 1, 1);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'SUBSCRIPT_OUT_OF_RANGE', 'ADD', 'Size above 255 or negative (the high byte of the size must be 0).', 1, 2);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, NULL, 1, 'Array with a variable size', 'Creates array A with elements from A(0) to A(B).', 'DIM A(B)', NULL, 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, NULL, 2, 'Use an array', NULL, '10 DIM A(5)
 20 LET A(0)=1
@@ -1260,6 +1287,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (107, 24, 104, 3, 'PARAMETER', 1, NULL, 22, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (108, 24, 104, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 24, id, 'FULL', 'The ZX80''s own character set, not ASCII' FROM action WHERE code = 'STR_CHR';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (24, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, NULL, 1, 'Character from its code', 'In the ZX80 character set A has code 38.', 'PRINT CHR$(38)', 'A', 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, NULL, 2, 'Codes above 255', 'The code is taken modulo 256.', 'PRINT CHR$(256+38)', 'A', 1, NULL);
 
@@ -1374,6 +1402,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (127, 28, 124, 3, 'PARAMETER', 1, NULL, 26, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (128, 28, 124, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 28, id, 'FULL', NULL FROM action WHERE code = 'STR_FROM_NUM';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (28, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, NULL, 1, 'Number to string', 'Gives the string "1234".', 'STR$(1234)', NULL, 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, NULL, 2, 'Negative number', 'The minus sign is part of the string.', 'PRINT STR$(-56)', '-56', 1, NULL);
 
@@ -1415,6 +1444,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (141, 31, 139, 2, 'KEYWORD', 0, NULL, 15);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (142, 31, 139, 3, 'PARAMETER', 0, NULL, 30, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 31, id, 'FULL', NULL FROM action WHERE code = 'OP_POWER';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (31, NULL, NULL, 'OVERFLOW', 'ADD', 'Negative exponent (even 1 ** -1), or a partial product outside the range.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (31, NULL, 1, 'Power', NULL, 'PRINT 2**10', '1024', 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (31, NULL, 2, 'Overflow', '32768 is out of range: report 6, overflow.', '10 PRINT 2**15', '6/10', 1, NULL);
 

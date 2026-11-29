@@ -1,0 +1,300 @@
+Famiglia;Nodo;Livello;Anno;Produttore;Sviluppatore;Stato verifica;Fonte / note
+0;Dartmouth BASIC 1ª edizione;D;1964;Dartmouth College;"John G. Kemeny e Thomas E. Kurtz; implementazione di studenti universitari";verificato 27/11/2026;"Wikipedia Dartmouth BASIC; maggio 1964 (manuale del maggio 1964, letto dalla chat del database)"
+0;Dartmouth BASIC 2ª edizione;D;1964;Dartmouth College;John G. Kemeny e Thomas E. Kurtz;verificato 27/11/2026;"Wikipedia Dartmouth BASIC; ottobre 1964 (manuale del 1 ottobre 1964, letto dalla chat del database)"
+0;Dartmouth BASIC 3ª edizione;D;1966;Dartmouth College;John G. Kemeny e Thomas E. Kurtz;verificato 27/11/2026;"Wikipedia Dartmouth BASIC; database: manuale GE del gennaio 1967 e Kurtz (HOPL 1981); solo GE-235"
+0;Dartmouth BASIC 4ª edizione;D;1968;Dartmouth College;Dartmouth College (Kemeny e Kurtz);verificato 27/11/2026;"Wikipedia Dartmouth BASIC; database: manuale del gennaio 1968 (GE-635); gran parte già dalla primavera 1967 secondo Kurtz"
+0;Card BASIC;x;1964;Dartmouth College;John G. Kemeny e Thomas E. Kurtz;verificato 27/11/2026;"Wikipedia Dartmouth BASIC; parte del rilascio di ottobre 1964; autori e data dal database (manuale del 1 ottobre 1964, capitolo IV, letto dalla chat del database)"
+1;Dartmouth BASIC 5ª edizione;D;1970;Dartmouth College;Kemeny e Kurtz;verificato 27/11/2026;Wikipedia Dartmouth BASIC
+1;Dartmouth BASIC 6ª edizione;D;1971;Dartmouth College;"Kemeny e Kurtz; anche Stephen Garland, John McGeachie, Robert Hargraves";verificato 27/11/2026;Wikipedia Dartmouth BASIC
+1;Dartmouth BASIC 7ª edizione;D;1979;Dartmouth College;Kemeny e Kurtz;da verificare;"Wikipedia Dartmouth BASIC; anno: 1979 nell'albero, «7ª ed. 1980» in una nota precedente della tabella: da verificare"
+1;SBASIC;x;1976;Dartmouth College;Stephen Garland;verificato 27/11/2026;Wikipedia Dartmouth BASIC
+1;True BASIC;D;1983–1985;True BASIC Inc.;Kemeny e Kurtz (fondatori della società);verificato 27/11/2026;"Wikipedia Dartmouth BASIC; anno non indicato"
+2;GE Time-Sharing BASIC / Mark I;D;1965;General Electric;"Dartmouth (Kemeny, Kurtz) come base; GE lo commercializzò nel 1965 su GE-265";verificato 27/11/2026;Wikipedia Dartmouth Time-Sharing System: Mark I sviluppato a Dartmouth, venduto da GE dal 1965
+2;Honeywell DTSS/GCOS BASIC;D;fine anni '60;Honeywell;Honeywell;da verificare;"Wikipedia GE-600: linea ceduta a Honeywell; il DTSS girava su Honeywell 6000; autore del BASIC non nominato"
+2;Honeywell DPS 6 BASIC;D;;Honeywell;Honeywell;da verificare;
+2;Burroughs MCP BASIC;D;anni '70;Burroughs;Burroughs;da verificare;
+2;Wang BASIC 2200;D;1973;Wang Laboratories;Wang Laboratories (autori non indicati);verificato 27/11/2026;Wikipedia Wang BASIC
+2;Wang BASIC-2;D;1976;Wang Laboratories;Wang Laboratories;verificato 27/11/2026;Wikipedia Wang BASIC: BASIC-2 introdotto nel 1976 con la serie 2200VP
+2;SMC Thoroughbred BASIC / RM/BASIC;D;1983 (Thoroughbred/OS);Scientific Management Corp. → Concept Omega → Thoroughbred Software Intl;n.d.;verificato 27/11/2026;ricerca web
+2;TSS/8 BASIC (PDP-8);D;1968;DEC;Programmatore assunto da David H. Ahl (1969), per DEC;verificato 27/11/2026;Wikipedia BASIC-PLUS (cenno a BASIC-8)
+2;BASIC-PLUS;D;1971;DEC;EGH Inc. (Tim Hart, Tom Evans, Tom Griffiths) per DEC;verificato 27/11/2026;"Wikipedia BASIC-PLUS; consegnato gen. 1971 con RSTS-11; basato su BASIC-8 di TSS/8"
+2;BASIC-PLUS-2;D;1976;DEC;EGH Inc. (riscrittura di BASIC-PLUS come compilatore);verificato 27/11/2026;"Wikipedia BASIC-PLUS: compilatore con codice 'threaded' su RSTS/E e RSX-11; anno 1976 da verificare"
+2;VAX BASIC;D;1979;DEC;DEC (port di BASIC-PLUS-2 su VMS);verificato 27/11/2026;Wikipedia BASIC-PLUS e VAX BASIC: BASIC-PLUS-2 portato su VAX-11, oggi VSI BASIC for OpenVMS
+2;DEC BASIC / Compaq BASIC / HP BASIC for OpenVMS;D;;DEC → Compaq → HP;DEC → Compaq (1997/98) → HP (2001/02);verificato 27/11/2026;Wikipedia VAX BASIC
+2;BASIC-11 (PDP-11);D;1976;DEC;Digital Equipment Corporation;verificato 27/11/2026;"Wikipedia BASIC-11: prima uscita settembre 1976; per RSX-11, RT-11, TSX"
+3;HP Time-Shared BASIC;D;1968;Hewlett-Packard;Mike Green (HP);verificato 27/11/2026;"Wikipedia HP Time-Shared BASIC; 1968"
+3;HP 9830A BASIC;D;1972;Hewlett-Packard;Hewlett-Packard (autori non nominati);verificato 27/11/2026;Wikipedia Rocky Mountain BASIC: 9830A del 1972 con BASIC in ROM
+3;Rocky Mountain BASIC / HP BASIC;D;fine anni '70;Hewlett-Packard;Hewlett-Packard (autori non nominati);verificato 27/11/2026;Wikipedia Rocky Mountain BASIC: successori di HP 9830A (9835/9845, 9826, 9836) eseguono RMB
+3;HP Series 80 (Technical BASIC);D;1980;Hewlett-Packard;Hewlett-Packard, divisione Corvallis (autori non nominati);verificato 27/11/2026;Wikipedia HP 9800 series e HP Series 80: HP-85 gennaio 1980
+3;BT-Basic;D;;Hewlett-Packard / Agilent / Keysight;Hewlett-Packard (implementazione RMB per apparecchi di test, 'Board Test BASIC');verificato 27/11/2026;Wikipedia Rocky Mountain BASIC
+3;HP Tiny BASIC;D;1976;Hewlett-Packard;Hewlett-Packard;da verificare;
+3;HP 2647 BASIC;D;1978;Hewlett-Packard;Microsoft (BASIC con comandi di tracciamento in stile HP 9830);verificato 27/11/2026;"Wikipedia HP 9800 series: 'essentially Microsoft BASIC'; Wikipedia HP2640: 2647A del 1978"
+3;HP-75C/D BASIC;D;1982;Hewlett-Packard (Personal Computer Division);n.d.;verificato 27/11/2026;"Wikipedia HP-75 (1982-1986, CPU Capricorn, programmabile in BASIC, nome del BASIC non dato); hpmuseum.net (divisione, 1982); parentela con la serie 80 solo da un post di forum hpmuseum.org ('dialetto simile alla serie 80'): da verificare"
+3;HP-71B BASIC;D;1984;Hewlett-Packard;n.d.;da verificare;"Wikipedia HP-71B / hpmuseum.org: 1984-1989, CPU Saturn, BASIC con IEEE 854, calcolatore palmare; autori e derivazione del BASIC non dichiarati"
+4;Minimal BASIC (ECMA-55 / ANSI X3.60 / ISO 6373);S;1977–1978;ECMA / ANSI / ISO;"ECMA (ECMA-55, 14 dic 1977); ANSI X3.60-1978; ISO 6373:1984 (abbandonato nel 1998)";verificato 27/11/2026;Wikipedia Minimal BASIC
+4;Full BASIC (ECMA-116 / ANSI X3.113 / ISO 10279);S;1986–1987;ECMA / ANSI / ISO;"ECMA-116 (giu 1986); ANSI X3.113 (uscito gen 1987)";verificato 27/11/2026;Wikipedia Minimal BASIC (ISO 10279 non citato dalla pagina)
+4;Decimal BASIC;D;;n.d.;n.d.;da verificare;
+4;Bas (interprete Unix);D;;—;Michael Haardt;verificato 27/11/2026;ricerca web
+5;Tiny BASIC Design Note;S;1975;People's Computer Company (D. Allison);Dennis Allison;verificato 27/11/2026;"Wikipedia Tiny BASIC; 1975"
+5;Tiny BASIC Extended (TBX);D;1976;Dick Whipple e John Arnold;Dick Whipple e John Arnold;verificato 27/11/2026;DDJ gen 1976 (fonte secondaria)
+5;Denver Tiny BASIC;D;1976;Fred Greeb;Fred Greeb;verificato 27/11/2026;ricerca web
+5;MINOL;D;1976;Eric T. Mueller (pubblicazione amatoriale);Eric T. Mueller;verificato 27/11/2026;"Wikipedia Tiny BASIC; 1976"
+5;LLL BASIC;D;1976;Lawrence Livermore Laboratory / Univ. of Idaho;Lawrence Livermore Laboratory / Univ. of Idaho;verificato 27/11/2026;ricerca web
+5;Palo Alto Tiny BASIC;D;1976;Li-Chen Wang;Li-Chen Wang;verificato 27/11/2026;"Wikipedia Tiny BASIC; 1976"
+5;6502 Tiny BASIC (2023);D;2023;n.d.;n.d.;verificato 27/11/2026;"albero (NIBL → 6502 Tiny BASIC, 2023); produttore e autore non indicati"
+5;Level I BASIC (TRS-80);D;1977;Tandy / Radio Shack;"Steve Leininger (prima bozza a National Semiconductor), Don French e David A. Lien; adattamento di Palo Alto Tiny BASIC";verificato 27/11/2026;"Wikipedia Tiny BASIC e TRS-80 Level I BASIC; pubblicato da Tandy; 1977"
+5;Galaksija BASIC;D;1983;Progetto Galaksija (V. Antonić);"Autore del codice non indicato (Voja Antonić ideatore del computer); basato in parte sul codice del Level I BASIC del TRS-80, creduto da Antonić Microsoft BASIC";verificato 27/11/2026;Wikipedia Galaksija
+5;Cromemco 3K Control BASIC;D;;Cromemco;Non indicato dalla fonte;da verificare;Wikipedia Cromemco: non cita queste versioni
+5;Sharp PC-1211 BASIC;D;1980;Sharp;Non indicato dalla fonte;da verificare;Wikipedia Sharp PC-1211: uscito marzo 1980
+5;Bally BASIC / Astro BASIC;D;1978;"Bally Manufacturing (1978); Astrovision (1981)";"Jamie (Jay) Fenton; espansione di Palo Alto Tiny BASIC";verificato 27/11/2026;"Wikipedia Astrocade; Bally Alley"
+5;NIBL;D;1976;National Semiconductor;Mark Alexander e Steve Leininger (National Semiconductor);verificato 27/11/2026;"Wikipedia Tiny BASIC; 1976"
+5;6800 Tiny BASIC;D;1976;Tom Pittman;Tom Pittman;verificato 27/11/2026;"Wikipedia Tiny BASIC; 1976"
+5;Enhanced 6800 Tiny BASIC;D;1980;Robert Hudson;Robert Hudson;da verificare;
+5;MICRO BASIC 1.3;D;1976;Southwest Technical Products (SWTPC);"Robert H. Uiterwyk (Tampa, Florida); manuale di Bill Turner";verificato 27/11/2026;"Wikipedia SWTPC; sorgente nella newsletter SWTPC n.1, giugno 1976 (deramp.com)"
+5;TBI68K;D;1985;Gordon Brandly;Gordon Brandly;verificato 27/11/2026;DDJ feb 1985
+5;Arduino BASIC;D;;n.d.;n.d.;verificato 27/11/2026;"albero (TBI68K → Arduino BASIC → TinyBasic Plus); produttore e autore non indicati"
+5;TinyBasic Plus;D;;n.d.;n.d.;verificato 27/11/2026;"albero (TBI68K → Arduino BASIC → TinyBasic Plus); produttore e autore non indicati"
+5;Half-Byte Tiny Basic;D;;n.d.;n.d.;da verificare;
+5;1802 Tiny BASIC;D;1976;"Tom Pittman / TMSI; versione RCA con monitor UT4";Tom Pittman (scritto nel 1976 prima per l'1802);verificato 27/11/2026;retrotechnology.com (Herb Johnson)
+5;RCA VIP/VP700 Tiny BASIC;D;1977–1978;RCA;Tom Pittman;verificato 27/11/2026;"Wikipedia COSMAC VIP: RCA vendeva il Tiny BASIC su scheda VP-700 a 39 $; retrotechnology"
+5;TMSI Tiny BASIC;D;;TMSI (Tom Pittman);Tom Pittman;verificato 27/11/2026;ricerca web
+5;XYBASIC;D;1977;Stephen A. Ness;Stephen A. Ness;verificato 27/11/2026;"Wikipedia Tiny BASIC; 1977"
+6a;Altair BASIC;D;1975;MITS (distribuzione);Bill Gates, Paul Allen e Monte Davidoff (Micro-Soft);verificato 27/11/2026;"Wikipedia Altair BASIC: versione 2.0 (4K e 8K) uscita il 1 luglio 1975; 'l'inizio della gamma Microsoft BASIC'; la pagina non cita BASIC-80 per nome"
+6a;MBASIC / BASIC-80;D;1977–;Microsoft;Paul Allen e Bill Gates (Microsoft);verificato 27/11/2026;Wikipedia Microsoft BASIC
+6a;Extended BASIC-80;D;;Microsoft;Microsoft;da verificare;
+6a;BASCOM;x;;Microsoft;Microsoft;da verificare;
+6a;NCR Basic Plus 6;D;1977;NCR;n.d.;da verificare;non verificato
+6a;TRS-80 Level II BASIC;D;1978;Tandy / Radio Shack;Microsoft (per Tandy/Radio Shack);verificato 27/11/2026;Wikipedia Microsoft BASIC
+6a;TRS-80 Model III BASIC;v;1980;Tandy / Radio Shack;Microsoft (Level II, adattato per Tandy);da verificare;"deduzione dal Level II; non letto direttamente"
+6a;TRS-80 Model 4 BASIC;v;1983;Tandy / Radio Shack;Microsoft / Tandy;da verificare;
+6a;Colour Genie BASIC;D;1982;EACA;Non indicato esplicitamente (Level II BASIC, collegato a Microsoft BASIC);da verificare;Wikipedia Colour Genie: EACA, Hong Kong, 1982
+6a;Nascom ROM BASIC;D;1978–1979;Nascom;"Microsoft 8K BASIC, diritti acquistati da Nascom; adattamento di Tony Rundle";verificato 27/11/2026;"INMC News (Nascom); Wikipedia Nascom"
+6a;Exidy Sorcerer Standard BASIC;D;1978;Exidy;"Microsoft (Standard BASIC 1978; versioni estese 'enhanced' da Exidy)";verificato 27/11/2026;CHM, Exidy 1981
+6a;Aquarius BASIC / Extended Microsoft BASIC;D;1983;Mattel Electronics (progetto Radofin);Microsoft (sottoinsieme);verificato 27/11/2026;Wikipedia Mattel Aquarius
+6a;USB BASIC / MX BASIC (Aquarius);x;2016–2023;Bruce Abbot (Micro Expander);Autore non indicato (incluso nella ROM del Micro Expander, 2016, Bruce Abbot);verificato 27/11/2026;Wikipedia Mattel Aquarius
+6a;Spectravideo Extended BASIC / SV BASIC;D;1983;Spectravideo;Microsoft (SV-318/328: 'version of Microsoft Extended BASIC');verificato 27/11/2026;Wikipedia Spectravideo
+6a;MSX BASIC 1.0–4.1;D;1983–1991;MSX (ASCII / Microsoft);Microsoft (estensione di MBASIC 4.5);verificato 27/11/2026;Wikipedia MSX BASIC
+6a;N-BASIC (PC-8001);D;1979;NEC;Microsoft (ufficio di Seattle);verificato 27/11/2026;"Wikipedia NEC PC-8001; PC-8001 presentato 9 mag 1979"
+6a;N80 / N80SR BASIC;v;;NEC;NEC (N80-BASIC sul PC-8001mkII);verificato 27/11/2026;Wikipedia NEC PC-8001
+6a;N60 / N66 BASIC;D;;NEC;NEC / Microsoft;da verificare;
+6a;N88 BASIC;D;;NEC;Non indicato esplicitamente;da verificare;"Wikipedia PC-98: Nishi (ASCII) interpellato per riscrivere N88-BASIC per l'8086; NEC PC-8801 uscito nov 1981"
+6a;N82-BASIC (PC-8201);D;;NEC (PC-8201, stessa piattaforma Kyocera);"Microsoft BASIC-80 (versione N82); Bill Gates e Jey Suzuki scrissero gran parte del firmware";verificato 27/11/2026;Wikipedia TRS-80 Model 100
+6a;Epson BASIC (HX-20);D;1982;Epson (Seiko Epson);Microsoft (BASIC esteso da Epson per l'HX-20);verificato 27/11/2026;"Epson Global (PDF 'Microsoft's extended BASIC'); manuale HX-20; Wikipedia: luglio 1982"
+6a;Canon X-07 BASIC;D;1983;Canon;Microsoft;verificato 27/11/2026;Wikipedia Canon X-07
+6a;Kyotronic KC-85 / TRS-80 Model 100 BASIC;D;1983;Kyocera (Kyotronic 85) / Tandy (Model 100);"Microsoft BASIC-80 (versione N82); Bill Gates e Jey Suzuki";verificato 27/11/2026;Wikipedia TRS-80 Model 100
+6a;Olivetti M10 BASIC;D;1983;Olivetti;Microsoft BASIC-80 (stessa piattaforma Kyocera);verificato 27/11/2026;Wikipedia TRS-80 Model 100 (la voce dice solo che l'M10 usa la stessa piattaforma)
+6a;Olivetti M20 BASIC (PCOS);D;1982;Olivetti;Microsoft (BASIC 5.2);verificato 27/11/2026;"Wikipedia Olivetti M20: parte della configurazione PCOS; 1982; la voce non cita 'BASIC-Z8000'"
+6a;BASIC-Z8000;D;1980;Microsoft;Microsoft;da verificare;
+6a;VTech Laser 100/110 BASIC;D;;VTech (Video Technology, Hong Kong);Microsoft BASIC leggermente modificato (VTech);verificato 27/11/2026;"old-computers.com; Wikipedia VTech Laser 200 (clone TRS-80); fonti discordi su Model I o CoCo"
+6a;VTech Laser 200/210/310 (VZ200/VZ300) BASIC;D;1983–1989;VTech (Video Technology, Hong Kong);"Microsoft BASIC (Level II, modificato); estensioni scritte da VTech";verificato 27/11/2026;"Wikipedia VTech Laser 200 (nov 1983, 16 KB ROM); old-computers.com"
+6a;Compucolor BASIC;D;1976–1978;Intelligent Systems Corp. / Compucolor Corp.;n.d.;verificato 27/11/2026;Wikipedia: clone di MS BASIC 8080
+6a;Philips P2000 BASIC;D;;Philips;Microsoft (cartuccia BASIC);verificato 27/11/2026;"Wikipedia Philips P2000; marzo 1980"
+6b;BASIC-86;D;1979;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6b;IBM Cassette/Disk BASIC, BASICA, Cartridge BASIC;D;1981;IBM;Microsoft (su licenza a IBM);verificato 27/11/2026;"Wikipedia BASICA: Cassette, Disk e BASICA 1981; Cartridge BASIC 1984 solo PCjr"
+6b;GW-BASIC;D;1983;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6b;QuickBASIC;D;1985;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6b;BASIC Compiler 6.0 / PDS 7.x;D;;Microsoft;Microsoft;da verificare;
+6b;QBasic;D;1991;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6b;Microsoft BASIC per Macintosh;D;1984;Microsoft;Microsoft;da verificare;
+6b;AmigaBASIC;D;1985;Commodore (sviluppo Microsoft);Microsoft (progettato e scritto);verificato 27/11/2026;"Wikipedia AmigaBASIC: 1985, con AmigaOS 1.1–1.3; v1.2 1988"
+6c;Laser 128 BASIC (compatibile Applesoft);D;1986;VTech;Microsoft (compatibile Applesoft);da verificare;
+6c;6502 BASIC (KIM-1 target);D;1976–1977;MOS Technology;Microsoft (autori originali Marc McDonald e Ric Weiland, secondo Wikipedia Applesoft);verificato 27/11/2026;"Wikipedia Microsoft BASIC e Applesoft; i nomi Gates/Weiland/Davidoff dei file Gemini NON confermati per il 6502"
+6c;OSI BASIC;D;1977;Ohio Scientific;Microsoft;verificato 27/11/2026;Wikipedia Ohio Scientific
+6c;MicroTAN BASIC;D;1980;Tangerine Computer Systems;Microsoft (10K Microsoft Extended BASIC);verificato 27/11/2026;"Wikipedia Microtan 65; repo mist64/msbasic: MicroTAN 1980"
+6c;AIM-65 / SYM-1 BASIC;D;1978;"Rockwell (AIM-65); Synertek (SYM-1)";"Microsoft (AIM 65 8K BASIC); SYM-1 BASIC dalla stessa base 6502";verificato 27/11/2026;"Manuale Rockwell marzo 1979 ('8K BASIC by Microsoft'); repo mist64/msbasic: AIM-65 e SYM-1 BASIC 1978 (SYM-1 solo da fonte secondaria)"
+6c;Applesoft I/II/ROM;D;1977–1979;Apple;"Marc McDonald e Ric Weiland (Microsoft); adattamento Apple (Randy Wigginton e altri)";verificato 27/11/2026;Wikipedia Applesoft BASIC
+6c;Commodore BASIC 1.0;D;1977;Commodore;Microsoft (licenza 1977, trattativa Tramiel–Gates);verificato 27/11/2026;Wikipedia Commodore BASIC
+6c;Commodore BASIC 2.0;D;1978;Commodore;Microsoft;verificato 27/11/2026;Wikipedia Commodore BASIC
+6c;Commodore BASIC 2.1;v;;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 2.2 (C64GS);v;1990;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 4.0;D;1980;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 4+;D;1982;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 3.5;D;1983;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 3.6;D;;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;Wikipedia Commodore BASIC: nessun autore per versione
+6c;Commodore BASIC 7.0;D;1985;Commodore;"Commodore (interno, su base Microsoft); autori individuali non indicati dalla fonte";verificato 27/11/2026;"Wikipedia Commodore BASIC: nessun autore per versione; copyright Microsoft compare dalla V7.0"
+6c;Commodore BASIC 10.0 (C65);D;prototipo;Commodore;Fred Bowen (KERNAL e BASIC 10);verificato 27/11/2026;Dan's MEGA65 Digest apr 2025
+6c;BASIC 65 (MEGA65);D;;MEGA Museum / comunità;Comunità MEGA65 / MEGA Museum (versione estesa di BASIC 10);verificato 27/11/2026;"Manuale BASIC 65 Reference; Paul Gardner-Stephen"
+6c;MAX BASIC / Mini BASIC I;v;1982;Commodore;Non indicato dalla fonte;da verificare;c64-wiki: Mini BASIC I = BASIC V2 ridotto per la MAX Machine, 1982
+6c;Super Expander (VIC-20);x;1981;Commodore;Commodore (creato da CBM);verificato 27/11/2026;Wikipedia Super Expander: VIC-1211, cartuccia, 1981
+6c;Programmer's Aid (VIC-20);x;1982;Commodore;Commodore (autori non nominati);verificato 27/11/2026;"VIC-1212, 1982 (jamesskingdom, secondario; manuale Commodore)"
+6c;Simons' BASIC;x;1983;Commodore;David Simons;verificato 27/11/2026;Wikipedia: scritto da David Simons a 16 anni, 114 nuove parole chiave, distribuito da Commodore su cartuccia
+6c;Super Expander 64;x;1983;Commodore;Commodore (creato da CBM);verificato 27/11/2026;"Wikipedia Super Expander 64: cartuccia Commodore, 1983, autore non nominato (C64-Wiki dà 1984); l'anno 1981 precedente era quello del VIC-20 (errore corretto)"
+6c;SuperBASIC 64 (COMPUTE!);x;1983;COMPUTE! (M. C. Kees);Martin C. Kees;verificato 27/11/2026;"COMPUTE! n. 43, dicembre 1983, p. 198 (atarimagazines.com): 37 nuovi comandi, ROM BASIC copiata nella RAM sottostante, prefisso [ (wedge su STOP); autore Martin C. Kees"
+6c;Simons' BASIC Extension (Simons' Basic 2);x;1983;Commodore;David Simons;verificato 27/11/2026;Wikipedia Simons' BASIC: su disco e cassetta, +91 comandi, richiede la cartuccia Simons' BASIC originale
+6c;Tuned Simons' BASIC (TSB);x;1986;Arndt Dettke (editore);"Arndt Dettke (riscrittura); David Simons (originale)";verificato 27/11/2026;"C64-Wiki TSB: estensione di Simons' BASIC, cartuccia, 1986, oltre 40 nuovi comandi e più di 50 rivisti; non 'Arnd Menge' come nel file Gemini"
+6c;Graphics BASIC (C64);x;1983;HesWare (licenza, 1984);"Ron Gilbert; Tom McFarlane";verificato 27/11/2026;"Wikipedia Graphics BASIC: scritto nel 1983 da Gilbert e McFarlane, licenziato a HesWare che lo vendette nel 1984; oltre 100 comandi"
+6c;UltraBASIC-64;x;;Abacus Software;Roy Wainwright;verificato 27/11/2026;"C64-Wiki UltraBASIC 64: 50 comandi (grafica, tartaruga, suono, sprite); manuale su files.commodore.software senza data; NON è di COMPUTE! come nel file Gemini; anno da verificare"
+6c;Screen Graphics 64;x;1983;Abacus Software;Roy Wainwright;verificato 27/11/2026;C64-Wiki Screen Graphics 64: 24 comandi grafici
+6c;Waterloo Structured BASIC (VIC-20/C64);x;1983;Waterloo Computing Systems Ltd;Università di Waterloo (autori individuali non nominati);verificato 27/11/2026;"Manuale Commodore (files.commodore.software): banner 'COPYRIGHT 1983 WATERLOO COMPUTING SYSTEMS LIMITED', cartuccia VIC-20, EPROM per le serie 2000/4000/8000, «addition to the existing BASIC»; cartuccia C64 al museo UW; il legame col Waterloo BASIC dei mainframe è dichiarato solo come 'la versione sviluppata a Waterloo'"
+6c;Laser BASIC (Ocean, C64);x;1986;Ocean Software;"Ocean (autori della versione C64 non nominati; Spectrum: Kevin Hambleton; compilatore CPC: Vinay Sajip)";verificato 27/11/2026;"Centre for Computing History (C64, cassetta, 1986); spectrumcomputing.co.uk e manuale Laser Compiler CPC; la versione Spectrum/CPC è un'estensione di Sinclair/Amstrad BASIC, non del BASIC V2"
+6c;Final Cartridge III (estensione BASIC);x;1987;;;da verificare;"petcat flag f; C64-Wiki lo elenca tra le estensioni BASIC (1987); produttore e autori da verificare"
+6c;MetaBASIC 64;x;1985;COMPUTE! Publications (COMPUTE!'s Gazette);Kevin Mykytyn;verificato 27/11/2026;"COMPUTE!'s Gazette, aprile 1985 (atarimagazines.com): 32 comandi di debug e test aggiunti al BASIC del C64, anche in uso con un monitor/assemblatore; l'articolo lo definisce uno strumento di sviluppo più che un'estensione del linguaggio; l'elenco AUTO/RENUM/FIND/REPLACE/DELETE/RESAVE del file Gemini non è confermato"
+6c;MetaBASIC 128;x;;COMPUTE! Publications (COMPUTE!'s Gazette);n.d.;verificato 27/11/2026;"Elencato con MetaBASIC 64 nel disco 'Best of Gazette Utilities 1992' (annunci COMPUTE's Gazette 1993); anno e autore della versione 128 da verificare (il «febbraio 1987» del file Gemini non è confermato)"
+6c;VicTree (Skyles);x;1983;Skyles Electric Works;n.d.;verificato 27/11/2026;"COMPUTE! n. 40, settembre 1983 (atarimagazines.com, recensione): cartuccia per VIC-20 e C64 a 89,95 $, aggiunge 42 comandi al BASIC compresi quelli del BASIC 4.0 (non tokenizzati come sul vero BASIC 4.0); NON è un listato di COMPUTE! come nel file Gemini; autori da verificare"
+6c;AtBASIC [petcat -a];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Kipper BASIC [petcat -bk];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Blarg [petcat -blarg];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;BASIC on Bails [petcat -bob];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Basex [petcat -bsx];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Warsaw BASIC [petcat -bwarsaw];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;WS BASIC (e WS BASIC final) [petcat -bws/bwsf];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Drago BASIC v2.2 [petcat -drago];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64) (non confondere con Dragon BASIC)"
+6c;Eve BASIC [petcat -eve];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Expanded BASIC (C64) [petcat -exp64];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Game BASIC (C64) [petcat -game];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64) — omonimo del Game BASIC di Wozniak (nessun legame)"
+6c;BASIC Lightning [petcat -lightning];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Magic BASIC [petcat -magic];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Pegasus BASIC v4.0 [petcat -pegasus];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;REU-BASIC [petcat -reu];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Speech BASIC v2.7 [petcat -speech];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Super BASIC (C64) [petcat -superbas];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Supergrafik 64 [petcat -supergra];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Super Expander Chip [petcat -sxc];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;The Tool 64 [petcat -tt64];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Xbasic [petcat -xbasic];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (C64)"
+6c;Easy BASIC (VIC-20) [petcat -easy];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (VIC-20)"
+6c;Expanded BASIC (VIC-20) [petcat -exp20];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (VIC-20)"
+6c;Mighty BASIC (VIC-20) [petcat -mighty];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (VIC-20) — 'di Craig Bruce' secondo il manuale"
+6c;Turtle BASIC (VIC-20) [petcat -turtle];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare (VIC-20) — 'di Craig Bruce' secondo il manuale"
+6c;BASIC 4.0 extension (C64) [petcat -4e];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare — BASIC 2.0 + comandi BASIC 4.0"
+6c;BASIC 4.0 extension (VIC-20) [petcat -4v];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare — BASIC 2.0 + comandi BASIC 4.0"
+6c;BASIC 5.0 extension (VIC-20) [petcat -5];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare — BASIC 2.0 + estensione 5.0"
+6c;BASIC 7.1 extension (C128) [petcat -71];x;;;;da verificare;"petcat (manuale VICE cap. 16) elenca il dialetto e la piattaforma; autore, anno e produttore da verificare — BASIC 7.0 + estensione 7.1"
+6c;BASIC 8.0 (C128);x;1986;Patech Software (Somerset, NJ);"Louis Wallace e David Darus (Walrusoft); Ken French: driver per stampanti";verificato 27/11/2026;Wikipedia BASIC 8: estensione di BASIC 7.0 per il VDC
+6c;BASIC 7.80;x;;Robert Willie «Hydrophilic»;Robert Willie «Hydrophilic»;da verificare;
+6c;VDC-BASIC;x;;The 8 Bit Theory;n.d. (manutenzione The8BitTheory);da verificare;
+6c;Control80;x;;Jon Mattson;Jon Mattson;da verificare;
+6c;Wedge80;x;2026;Graham (graham-it, itch.io);"Graham (graham-it); nome reale NON confermato";verificato 27/11/2026;itch.io
+6c;Atari Microsoft BASIC I/II;D;1981–1982;Atari;Microsoft (con Atari);verificato 27/11/2026;Wikipedia Microsoft BASIC
+6c;Intellivision Keyboard Component BASIC;D;1982;Mattel;Microsoft (cartuccia 'Microsoft BASIC');verificato 27/11/2026;Wikipedia Intellivision: Keyboard Component test market 1980, uscito fine 1981 (Seattle/New Orleans)
+6c;Oric-1 BASIC v1.0;D;1982;Tangerine / Oric Products International;n.d. (Paul Kaufman citato per il software della macchina);da verificare;"Wikipedia Oric-1: 'Tangerine/Microsoft Extended Basic v1.0', non dice chi lo scrisse; derivazione Microsoft solo da rivista dell'epoca"
+6c;Oric Atmos BASIC v1.1;v;1984;Oric Products International;n.d.;verificato 27/11/2026;"Wikipedia Oric-1: ROM 1.1 con Atmos 1984; Linux Format: 1983 (discordanza)"
+6c;Pravetz 8D BASIC;v;1985-1991;Pravetz (Bulgaria);ROM patchata per alfabeto latino e cirillico;verificato 27/11/2026;Wikipedia Oric-1: compatibile con Atmos
+6c;Nova 64 BASIC;v;;Produttore jugoslavo (n.d.);n.d.;da verificare;Wikipedia Oric-1: clone Atmos, BASIC non descritto
+6c;Telestrat Hyper-BASIC;D;1986;Eureka;n.d.;da verificare;"Wikipedia Oric-1: messaggi francesi; derivazione dal BASIC Atmos non dichiarata"
+6c;Stratos/IQ164 BASIC;D;1985;Tangerine / Oric;n.d.;da verificare;"Wikipedia Oric-1: annunciato feb. 1985; BASIC non nominato"
+6c;S.A.M. (Software Automatic Mouth) per C64;x;1983;Don't Ask Software;Mark Barton;verificato 27/11/2026;"Wikipedia Software Automatic Mouth (autore e sviluppatore); COMPUTE! n. 42 nov. 1983 (versione C64); comandi BASIC SAY/PITCH/SPEED/LIGHT da plus4world (conversione da C64)"
+6c;Commodore 364 / V364 BASIC 3.5 con comandi vocali (prototipo);v;1984 (presentato, cancellato);Commodore;n.d. (comandi vocali derivati dal Magic Voice);verificato 27/11/2026;"plus4world (enciclopedia): V364 con sintesi vocale e tastierino numerico; Creative Computing apr. 1984: 364V con Magic Voice e 16K di ROM vocale; plus4world forum/hardware: comandi SAY, RATE, VOC, variabile RDY; chip Toshiba T6721A; ROM da funet (spk3cc4, basic.318006-01); pagetable: V364 cancellato"
+6c;Basotter (C64 + plotter 1520);x;1984-1985;Commodore (Commodore Italiana srl);Giorgio Chiozzi (autore);verificato 27/11/2026;"MCmicrocomputer n. 37, gennaio 1985, pp. 74-79 (T. Pantuso): tool Commodore su disco, estensione del BASIC V2, parole chiave inglesi o italiane, L. 75.000; autore Giorgio Chiozzi secondo RetroMagazine n. 11 (lettera di Alessandro sul Dump Club 64; il MCmicrocomputer non lo nomina)"
+6d;BASIC-68;D;1976;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6d;Altair 680 BASIC;D;1976;MITS;Ric Weiland (Microsoft);verificato 27/11/2026;"readme deramp.com (distribuzione GRT 1978); fonte amatoriale"
+6d;SWTPC 8K BASIC;D;1977;Southwest Technical Products / GRT;Ric Weiland (Altair 680 BASIC), implementato su SWTPC da Mark Chamberlin (Microsoft);verificato 27/11/2026;"readme deramp.com (GRT 1978); fonte amatoriale"
+6d;Microcolor BASIC (MC-10/Alice);D;1983;Tandy / Radio Shack (MC-10, 1983);Microsoft (MC-10: stessa famiglia del Color BASIC);verificato 27/11/2026;"Wikipedia Tandy Color Computer; versione Alice/Matra-Hachette non confermata dalla fonte"
+6d;BASIC-69;D;;Microsoft;Microsoft;verificato 27/11/2026;Wikipedia Microsoft BASIC
+6d;Color BASIC / Extended / Disk / Super Extended;D;1980–1986;Tandy / Radio Shack;"Microsoft (BASIC-69; progetto Bill Gates)";verificato 27/11/2026;Wikipedia
+6d;Dragon BASIC;D;1982;Dragon Data;Microsoft (Extended Color BASIC / BASIC-69);verificato 27/11/2026;Wikipedia, Register
+6d;Fujitsu F-BASIC V1–V3;D;;Fujitsu;Microsoft e Fujitsu (copyright condiviso);verificato 27/11/2026;Wikipedia FM-7
+6d;Thomson BASIC 1.0 / 128 / 512;D;1982–1986;Thomson;Microsoft (implementazione di BASIC-69);verificato 27/11/2026;"Wikipedia Microsoft BASIC 1.0: standard BASIC dei Thomson; 1982; BASIC 512 del 1986"
+7;Game BASIC (bozza);D;1975;Steve Wozniak;Steve Wozniak (nome di sviluppo di Integer BASIC);verificato 27/11/2026;Wikipedia Integer BASIC
+7;Apple I BASIC;D;1976;Apple;Steve Wozniak;verificato 27/11/2026;"Wikipedia Integer BASIC; versioni A-D, Huston e patch di Nelson nelle righe seguenti (chat Apple I, 27/11/2026)"
+7;Apple I BASIC A, B;v;1976;Apple;Steve Wozniak;da verificare;"W. Sander, apple1notes.com e Applefritter 22/05/2017: A senza INPUT, B con INPUT; nessuna copia nota"
+7;Apple I BASIC C;v;1976;Apple;Steve Wozniak;verificato 27/11/2026;"Disassemblato 01_a1_basic_c_incomplete; confronto byte per byte (chat Apple I; emulatore non indipendente: comportamento INFERITO); anno dedotto; INP, OUT...TO, SIGN al posto di PEEK, POKE, SGN"
+7;Apple I BASIC D;v;1976;Apple;Steve Wozniak;verificato 27/11/2026;"Preliminary Apple BASIC Users Manual, ott. 1976; disassemblati di E. Smith e W. Gayler; Basic D di W. Sander"
+7;Apple I BASIC Huston;v;1977-1978;Apple (copia interna, fratelli Huston);da verificare (autore dell'operatore ^);verificato 27/11/2026;"W. Sander, Applefritter 22/05/2017; disassemblato 05; D + 69 byte, ^ funzionante"
+7;Apple I BASIC, patch di Nelson;x;1980;nessuno (privato);Larry Nelson (attribuzione da deduzione di forum);verificato 27/11/2026;"C. Howell, Applefritter 21/05/2017 (lettere di Nelson 1980-81); byte: D + 68 byte, HIMEM=/LOMEM= non cancellano il programma; è la versione 'Pagetable' di M. Steil, NON una C"
+7;Integer BASIC;D;1977;Apple;Steve Wozniak;verificato 27/11/2026;Wikipedia Integer BASIC: 1976 su Apple I come 'Apple BASIC', Integer BASIC dal 1977 su Apple II
+7;MacBASIC;D;1985;Apple Computer;Donn Denman, Marianne Hsiung, Larry Kenyon, Bryan Stearns;verificato 27/11/2026;Wikipedia
+7;Apple Business BASIC;D;1981;Apple Computer;Donn Denman;verificato 27/11/2026;"Wikipedia | radice indipendente: appartenenza a ""Business BASIC"" solo per genere, non per discendenza"
+7;GS-BASIC;D;1986;Apple;Taylor Pohlman e John Arkley (direzione sviluppo);verificato 27/11/2026;callapple.org
+8;Atari BASIC (Rev. A/B/C);D;1979–1983;Atari Inc.;Shepardson Microsystems (Paul Laughton, Kathleen O'Brien);verificato 27/11/2026;Wikipedia Atari BASIC
+8;BASIC A+;D;1982;Optimized Systems Software (Cupertino);"Team di Shepardson Microsystems (Atari BASIC); singoli autori non nominati";verificato 27/11/2026;Wikipedia BASIC XL
+8;BASIC XL;D;1983;Optimized Systems Software;"Come BASIC A+ (che sostituisce); autori non nominati";verificato 27/11/2026;Wikipedia BASIC XL
+8;BASIC XE;D;1985;Optimized Systems Software;"Estensione di BASIC XL; autori non nominati";verificato 27/11/2026;Wikipedia BASIC XL
+8;Turbo-BASIC XL;D;1985;Happy Computer (rivista, listato da digitare);Frank Ostrowski;verificato 27/11/2026;"Wikipedia Turbo-BASIC XL; pubblicato su Happy Computer, dicembre 1985"
+8;Cromemco 16K Extended / 32K Structured BASIC;D;;Cromemco;Shepardson Microsystems (Cromemco 16K Structured BASIC, in via di completamento a settembre 1978);verificato 27/11/2026;Wikipedia BASIC interpreter
+8;CP/A Business BASIC;D;;Shepardson Microsystems;Shepardson Microsystems;da verificare;
+9;TI BASIC (TI-99/4, 99/4A);D;1979–1981;Texas Instruments;"Texas Instruments (sviluppato internamente; la tradizione 'Microsoft/Wallace e Greenberg' è smentita)";verificato 27/11/2026;Wikipedia TI BASIC e Microsoft BASIC (testimonianza H. Schuurman: BASIC del 99/4 sviluppato in-house)
+9;TI Extended BASIC;D;1981;Texas Instruments;Non indicato dalla fonte;da verificare;Wikipedia TI Extended BASIC: cartuccia ROM, 1981
+9;TI-99/2 BASIC;D;1983;Texas Instruments;Texas Instruments;da verificare;
+9;TI-99/8 Extended BASIC II;D;1983;Texas Instruments;Non indicato dalla fonte;da verificare;"Ninerpedia: Extended BASIC II nelle ROM di sistema; mai commercializzato (prototipi)"
+9;Tomy BASIC;D;1982–1983;Tomy;Tomy;da verificare;"Wikipedia Tomy Tutor: Pyuta 1982 Giappone, Tutor 1983 USA/UK; BASIC in stile TI; autore non nominato"
+9;GBASIC (Tomy);D;1982–1983;Tomy;Tomy;da verificare;"Wikipedia Tomy Tutor/1000bit: GBASIC su ROM nei primi modelli; autore non nominato"
+10;Sinclair 4K BASIC (ZX80);D;1980;"Science of Cambridge Ltd (dal nov. 1980 Sinclair Computers; dal mar. 1981 Sinclair Research)";John Grant (Nine Tiles), giugno–luglio 1979;verificato 27/11/2026;"Wikipedia Sinclair BASIC; produttore dal database (manuale di Davenport 1980, editore Science of Cambridge Ltd); date di rinomina da Wikipedia Sinclair Research (la voce si contraddice sul ZX80)"
+10;Sinclair 8K BASIC (ZX81);D;1981;Sinclair Research;Steve Vickers (Nine Tiles): aggiunge la virgola mobile;verificato 27/11/2026;Wikipedia Sinclair BASIC
+10;Sinclair 48 BASIC;D;1982;Sinclair Research;Steve Vickers e John Grant (Nine Tiles);verificato 27/11/2026;Wikipedia Sinclair BASIC
+10;Sinclair 128 / +3 BASIC;D;1985–1987;Sinclair Research / Amstrad;Sinclair Research / Amstrad;da verificare;
+10;SuperBASIC (QL);D;1984;Sinclair Research;Jan Jones;verificato 27/11/2026;Wikipedia Sinclair QL
+10;Timex T/S 2000 BASIC / BASIC64 / Extended;D;;Timex;"Sinclair (base) ed estensioni Timex; autori non nominati";verificato 27/11/2026;"Wikipedia Timex Sinclair 2068; 1983"
+10;Beta BASIC;x;1983;BetaSoft (A. Wright);Andrew Wright;verificato 27/11/2026;"Wikipedia Beta BASIC; BetaSoft; 1983, ultima v4.0 nel 1987"
+10;Mega BASIC;x;1984;Your Spectrum (rivista);Mike Leaman;verificato 27/11/2026;"Wikipedia YS MegaBasic; 1984 (v4.0 1985); rivista Your Spectrum"
+10;Laser BASIC;x;1986;Ocean Software (collana IQ);Oasis Software (Kevin Hambleton);verificato 27/11/2026;Crash 25 / Computing History
+10;SAM BASIC;D;1989;MGT / SAM Computers;Andrew Wright;verificato 27/11/2026;"Wikipedia SAM Coupé; 1989; largamente compatibile con Beta BASIC"
+10;NextBASIC;D;2017;Spectrum Next;Garry Lancaster (autore anche di NextZXOS);verificato 27/11/2026;"Wikipedia ZX Spectrum Next; estende Sinclair BASIC"
+11;Acorn System BASIC;D;;Acorn;n.d.;da verificare;albero: antenato dell'Atom BASIC, solo menzione
+11;Atom BASIC;D;1979–1980;Acorn;Acorn (Sophie Wilson);verificato 27/11/2026;Wikipedia BBC BASIC: Wilson ha sviluppato i BASIC di Acorn
+11;Atom BASIC Floating Point Extension;x;1980;Acorn Computers;n.d.;da verificare;"Wikipedia Acorn Atom/Acorn System BASIC: ROM opzionale con FP; theoddys.com: 4K, FP a 9 cifre; produttore Acorn non dichiarato esplicitamente per questa ROM"
+11;BBC BASIC I–VI;D;1981–1991;Acorn;Acorn Computers (Sophie Wilson);verificato 27/11/2026;Wikipedia BBC BASIC
+11;BBC BASIC Z80;D;1983;R. T. Russell (Torch);R. T. Russell;verificato 27/11/2026;Wikipedia BBC BASIC
+11;BBC BASIC for Windows / SDL;D;2001–2019;R. T. Russell;R. T. Russell;verificato 27/11/2026;"Wikipedia BBC BASIC; 2001"
+11b;Mallard BASIC;D;c. 1983;Mallard Software;Locomotive Software;verificato 27/11/2026;"Wikipedia Mallard BASIC; Lightning BASIC di Geoffrey Childs"
+11b;Locomotive BASIC (Amstrad BASIC 1.0/1.1);D;1984;Locomotive Software / Amstrad;Locomotive Software (autori non indicati);verificato 27/11/2026;"Wikipedia Locomotive BASIC; 1984; BASIC-2 'discendente di Mallard'"
+11b;Locomotive BASIC-2;D;;Locomotive Software;Locomotive Software;verificato 27/11/2026;"Wikipedia Locomotive BASIC; per Amstrad PC1512/1640 (GEM)"
+12;Basic Four BASIC;D;1972;MAI;"MAI (MAI Systems); autori non indicati";verificato 27/11/2026;"Wikipedia Business BASIC; 1972"
+12;Open BASIC;D;1990;n.d.;n.d.;verificato 27/11/2026;albero (Basic Four → Open BASIC, 1990)
+12;Data General Nova BASIC;D;1970;Data General;Data General;verificato 27/11/2026;Wikipedia Data General Extended BASIC: uscita 1970, per Nova
+12;Data General Business Basic;D;1975;Data General;Data General (basato sul Business BASIC di MAI Basic Four);verificato 27/11/2026;"Wikipedia Data General Business Basic: infobox 'Influenced by MAI Basic Four'; anno non indicato nei risultati letti"
+12;B32 Business Basic;D;;Data General;n.d.;verificato 27/11/2026;albero (Data General Business Basic → B32 Business Basic, Eclipse MV, Unix, DOS)
+12;Point 4 IRIS BASIC;D;;Point 4;Point 4 (autori non indicati);verificato 27/11/2026;Wikipedia Business BASIC
+12;UniBASIC;D;;n.d.;n.d.;da verificare;albero: «derivative of it» (Wikipedia Business BASIC) con ✔?
+13;BASIC-E;D;1976;Gordon Eubanks;"Gordon Eubanks (tesi alla Naval Postgraduate School; su un compilatore di Gary Kildall del 1974)";verificato 27/11/2026;"Wikipedia CBASIC; 1976"
+13;CBASIC / CBASIC-2;D;1977–1981;Compiler Systems / Digital Research;Gordon Eubanks (commissionato da Seymour Rubinstein per IMSAI);verificato 27/11/2026;"Wikipedia CBASIC; 1976–77; Compiler Systems → Digital Research 1981"
+13;CB80 / CB86;D;1981–1983;Digital Research;Gordon Eubanks (Compiler Systems), poi Digital Research;verificato 27/11/2026;Wikipedia CBASIC
+13;S-BASIC (Topaz);D;1980;Topaz Programming / Micro-Ap;"Topaz Programming (distribuito da Micro-Ap; Kaypro)";verificato 27/11/2026;Wikipedia S-BASIC
+13;Tarbell BASIC;D;1978;Tarbell Electronics;Tom Dilatush (Real Time Microsystems);verificato 27/11/2026;ricerca web 27/11
+13;North Star BASIC;D;;North Star Computers;Charles A. Grant e Mark Greenberg (North Star Computers);verificato 27/11/2026;"Wikipedia North Star BASIC (autori); manuale 1977; anno di rilascio non dichiarato"
+13;SCELBAL;D;1976;SCELBI Computer Consulting;"Mark Arnold; Nat Wadsworth co-autore del manuale 1976";verificato 27/11/2026;Wikipedia SCELBAL
+13;Benton Harbor BASIC;D;1978;Heathkit;"Gordon Letwin (Wintek) per Heathkit; ispirato a Dartmouth BASIC";verificato 27/11/2026;"Wikipedia Benton Harbor BASIC; 1978, Heathkit H8, HDOS"
+13;Extended Benton Harbor BASIC;D;;Heathkit;"Gordon Letwin (Wintek) per Heathkit; aggiunge variabili stringa";verificato 27/11/2026;"Wikipedia Benton Harbor BASIC; HDOS manuali"
+13;BaZic;v;;n.d.;n.d.;da verificare;Wikipedia North Star BASIC: riscrittura con istruzioni Z80, autore non nominato
+13;S.A.I.L.B.O.A.T.;D;;n.d.;n.d.;da verificare;"Wikipedia North Star BASIC: BASIC ottimizzato per Z80 e x86 MS-DOS; autore non nominato | solo influenzato da North Star (non discendente): radice indipendente"
+13;Megabasic (omonimo, discendente di North Star);D;;n.d.;n.d.;da verificare;"Wikipedia North Star BASIC: elencato come influenzato; da non confondere con YS MegaBasic | solo influenzato da North Star (non discendente): radice indipendente"
+14;Hu-BASIC;D;1980;Hudson Soft;Hudson Soft;verificato 27/11/2026;"Retronauts: Hu-BASIC da cui Family BASIC; per Sharp MZ-80 (Wikipedia Family BASIC)"
+14;Sharp X1 BASIC (Hu-BASIC);D;1982;Sharp;n.d.;verificato 27/11/2026;albero: Hu-BASIC caricato da nastro sull'X1, scelto da Sharp mentre gli sviluppatori X1 non volevano lavorare con Microsoft (Retronauts)
+14;Family BASIC / NS-HuBASIC;D;1984;Nintendo;"Nintendo, in collaborazione con Sharp e Hudson Soft; basato su Hu-BASIC per Sharp MZ-80";verificato 27/11/2026;"Wikipedia Family BASIC; 21 giugno 1984"
+14;Sharp S-BASIC (MZ-700);D;;Sharp;Sharp (BASIC 1Z-013B del MZ-700);verificato 27/11/2026;"manuale MZ-700; pixiv: S-BASIC Sharp, Hu-BASIC Hudson"
+14;Sord M5 BASIC-I / BASIC-G / BASIC-F;D;1983;Sord;Non indicato dalla fonte;da verificare;"Wikipedia Sord M5: BASIC-I intero 16 bit, BASIC-G grafica e suono, BASIC-F virgola mobile; uscita nov 1982"
+14;Sord CBASIC (M23);D;;Sord;Sord;da verificare;
+15;Casio FX-700P / PB-100 BASIC;D;1981–1982;Casio;"Casio (linguaggio 'Casio BASIC' non standard); autori non indicati";da verificare;"FX-702P 1981 (Wikipedia); PB-100 ago 1982 (Casio); venduto 1983 come TRS-80 PC-4 (ithistory); database: lo stesso BASIC gira su FX-700P, PB-100 e TRS-80 PC-4 (service manual controllato dall'editor), con differenze di memoria e tasti; unione dei due nodi decisa dall'utente il 27/11/2026; appartenenza di FX-702P, FX-710P e PB-110/120/200/300/400 non verificata; autori non nominati"
+15;Casio PB-500 / FX-730P / FX-750P BASIC;D;;Casio;"Casio (linguaggio 'Casio BASIC' non standard); autori non indicati";da verificare;Wikipedia Casio BASIC
+15;Casio PB-700 BASIC;D;;Casio;"Casio (linguaggio 'Casio BASIC' non standard); autori non indicati";da verificare;Wikipedia Casio BASIC
+15;Casio PB-1000 / PB-2000C BASIC;D;;Casio;"Casio (linguaggio 'Casio BASIC' non standard); autori non indicati";da verificare;"PB-1000: 'JIS Standard BASIC' secondo manuale Casio (mvcsys.de); autori non nominati"
+15;Casio FX-850P / FX-880P / VX-4 BASIC;D;;Casio;"Casio (linguaggio 'Casio BASIC' non standard); autori non indicati";da verificare;"FX-850P/PB-1000: 'JIS Standard BASIC' secondo manuale Casio (mvcsys.de); autori non nominati"
+16;Hitachi Basic Master L1/L2/L3;D;1978–1980;Hitachi;Non indicato dalla fonte;da verificare;"Museo IPSJ: MB-6880 annunciato sett 1978 (6800, BASIC preinstallato); MB-6890 Level 3 sett 1980 (HD6809), Hitachi"
+16;Canon CX-1 BASIC;D;1981;Canon;Non indicato dalla fonte;da verificare;ithistory.org: CX-1 1981
+16;AlphaBasic;D;1976;Alpha Microsystems;Paul Edelstein, Dick Wilcox, Bob Courier;verificato 27/11/2026;ricerca web
+16;BASIS BBx;D;;Basis International;n.d.;verificato 27/11/2026;"albero (→ PRO/5 → BBj); radice indipendente"
+16;Rexon;D;;n.d.;n.d.;da verificare;albero: solo menzione, affinità Business BASIC
+16;ProvideX;D;;n.d.;n.d.;da verificare;albero: solo menzione, affinità Business BASIC
+16;Quest Super BASIC;D;;Quest Electronics (Roger Pitkin);Ron Cenker ('most likely', secondo emma02);verificato 27/11/2026;"emma02: 'Quest Super BASIC written by Ron Cenker'; Roger Pitkin fondatore Quest"
+16;COMX BASIC;D;1983;COMX World Operations Ltd (Hong Kong);Basato su Quest Super BASIC (Ron Cenker, 'most likely');verificato 27/11/2026;"emma02; COMX-35 prodotto da COMX World Operations Ltd (Hong Kong)"
+16;Pecom BASIC;D;;Elektronska Industrija Niš (Serbia);Basato su Quest Super BASIC (Ron Cenker, 'most likely');verificato 27/11/2026;"emma02; Wikipedia Pecom 64"
+16;Telmac SBASIC;D;1982;Telercas Oy;Basato su Quest Super BASIC (Ron Cenker, 'most likely');verificato 27/11/2026;emma02
+16;RCA BASIC3;D;1981;RCA;RCA;da verificare;
+16;DAI BASIC;D;1980;Data Applications International (Belgio);"DAI (Data Applications International, Belgio); forte influenza Microsoft ma scritto da DAI";verificato 27/11/2026;"Personal Computer World 1980 (Sue Eisenbach, via electrickery.nl); Wikipedia DAI Personal Computer: bytecode precompilato, 1980"
+16;Robotron KC-BASIC;D;1984–1987;"VEB Robotron-Messelektronik Dresden (KC 87); VEB Mikroelektronik Mühlhausen (KC 85/3-4)";VEB Robotron;da verificare;"Wikipedia Robotron KC 87 e KC 85: KC-BASIC in ROM; Z 9001 1984, KC 87 1987; autore non nominato"
+16;NewBrain BASIC;D;1982;Grundy;Non indicato dalla fonte (BASIC ANSI esteso, simile a Microsoft);da verificare;"BASIC ANSI esteso, simile a Microsoft; autore non nominato; progetto Newbury Labs, venduto a Grundy 1981, uscito luglio 1982"
+16;Tektronix 4050 BASIC;D;1975–1982;Tektronix;Non indicato dalla fonte;da verificare;"Wikipedia Tektronix 4050: BASIC esteso in ROM; 4051 1975, 4052 1978"
+16;VTech Laser 500/700/750 BASIC 3.0;D;1985;VTech (Video Technology);Non indicato dalla fonte;da verificare;"Wikipedia VTech Laser: Z80, non compatibile con la famiglia Laser 200; Laser 700 sul mercato 1985 (homecomputermuseum.nl)"
+16;VTech Laser 50 BASIC;D;1984;VTech (Video Technology);Non indicato dalla fonte;da verificare;Wikipedia Laser 50: computer educativo con BASIC, 1984
+16;BASICODE 1–3C;S;1979–1991;NOS (radio olandese);"NOS (programma radio Hobbyscoop; progetto 1980); autori individuali non indicati";verificato 27/11/2026;"Wikipedia BASICODE; v2 1983, v3 1986, v3C 1991"
+16;BASIC Programming (cartuccia Atari 2600);D;1979–1980;Atari, Inc.;Warren Robinett;verificato 27/11/2026;"Wikipedia; atariarchive; atariprotos; data: 1979 annunciata/1980 uscita"
+16;CompuMate BASIC (Spectravideo SV-010, per Atari 2600);D;1983;Spectravideo;Non indicato dalla fonte;da verificare;Wikipedia Spectravideo: descrive il CompuMate con 'very simple programmability', senza autore
+16;Basic Programming Plus (homebrew, mai rilasciato);x;n.d.;—;n.d.;da verificare;post blog AtariAge senza autore né data
+16;SuperCharger Disk Extended BASIC (homebrew);x;2020;—;utente forum 'Mr SQL';da verificare;solo post di forum AtariAge
+16;KONTIKI BASIC / TIKI-BAS (Tiki-100);D;1984;Tiki Data;n.d.;da verificare;djupdal.org/tiki/program: elencati tra i programmi commerciali KP/M e TIKO, senza autori né date
+16;Nanocomputer BAS-Z (SGS-ATES NBZ80);D;1979;SGS-ATES;n.d.;verificato 27/11/2026;"RetroMagazine n. 11 (pp. 18-20): NanoComputer prodotto da SGS-ATES dal 1979, NBZ80-HL con interprete BASIC 8 KB su scheda aggiuntiva e manuale 'Basic Programming Primer' di Mitchell Waite; manuale tecnico SGS-ATES 1979: 'BAS-Z 8 K byte Interprete BASIC', 4 ROM M2316E; autore e derivazione dell'interprete non dichiarati"
+17;EhBASIC;D;;Lee Davison;"Lee Davison (deceduto 2013); secondo Hans Otten deriva dal nucleo Microsoft BASIC, disassemblato ed esteso (forum)";verificato 27/11/2026;"Pagina di Lee Davison (archivio hansotten.nl): nessuna dichiarazione di origine, 'ore di lavoro per quasi tre anni'; post di Hans Otten su forum PAL6502: 'è nel nucleo di Microsoft BASIC', 'disassemblato ed esteso' (fonte singola, da verificare); licenza: uso commerciale solo previo accordo, stringa 'Derived from EhBASIC'; manuale ottobre 2013"
+17;EhBASIC per KIM-1;x;;n.d.;Carl Myerholtz;verificato 27/11/2026;albero: da un post di forum
+17;EhBASIC per Apple 1 / OSI 1P (cc65);x;;n.d.;Jeff Trantor;verificato 27/11/2026;albero
+17;EhBASIC per Replica I;x;;n.d.;n.d.;verificato 27/11/2026;albero: adattamento su Applefritter
+17;EhBASIC Durango·X;x;;n.d.;n.d.;verificato 27/11/2026;albero: nuovi comandi sulla 2.22
+17;EhBASIC 2.22 patchato (Dormann);x;;n.d.;Klaus Dormann;verificato 27/11/2026;albero: repository
+17;EhBASIC patchato con build system (LGB);x;;n.d.;n.d.;verificato 27/11/2026;albero
+17;EhBASIC per Symon;x;;n.d.;Seth Morabito;verificato 27/11/2026;albero: simulatore
+17;EhBASIC per RP6502;x;;n.d.;n.d.;verificato 27/11/2026;albero: Picocomputer
+17;BeEhBasic;x;;n.d.;Ben Eater;verificato 27/11/2026;albero: comandi grafici
+17;EhBASIC per VM65;x;;n.d.;n.d.;verificato 27/11/2026;albero: adattamento per l'emulatore VM65
+17;Commander X16 BASIC;D;2019;Commander X16 (comunità);Non indicato dalla fonte (progetto di David Murray, 'The 8-Bit Guy');da verificare;Wikipedia Commander X16
+17;Altirra BASIC;D;;Avery Lee;Avery Lee: reimplementazione da zero, nessun codice condiviso con Atari BASIC;verificato 27/11/2026;Altirra BASIC Reference Manual
+17;FastBasic;D;;comunità;Autore GitHub 'dmsc' (nome reale non indicato);verificato 27/11/2026;github.com/dmsc/fastbasic
+17;batari Basic (compilatore per Atari 2600);x;2005–2007;—;Fred X. Quimby;verificato 27/11/2026;"Wikipedia; github bAtariBasic; Slashdot 2005"

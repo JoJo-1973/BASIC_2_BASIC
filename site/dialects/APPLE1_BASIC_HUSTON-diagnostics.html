@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Apple I BASIC Huston · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -32,19 +32,19 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">68</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">96</td></tr>
+      <td class="num">124</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">52</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">436</td></tr>
+      <td class="num">449</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">15</td></tr>
+      <td class="num">23</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">30</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">705</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">754</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -222,32 +222,68 @@ PRINT A$(1,1)</code></td></tr>
 <h3>Entries without examples <small>29</small></h3>
 
 <p class="diag-list"><a href="../entries/CLR-300005.html">CLR</a> · <a href="../entries/COLOR-300074.html">COLOR=</a> · <a href="../entries/END-300023.html">END</a> · <a href="../entries/HIMEM-300007.html">HIMEM=</a> · <a href="../entries/HLIN-AT-300075.html">HLIN...AT</a> · <a href="../entries/LOMEM-300008.html">LOMEM=</a> · <a href="../entries/OFF-300047.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a> · <a href="../entries/RETURN-300021.html">RETURN</a> · <a href="../entries/SCR-300004.html">SCR</a> · <a href="../entries/COLOR-300076.html">COLOR</a> · <a href="../entries/HIMEM-300071.html">HIMEM</a> · <a href="../entries/LOMEM-300077.html">LOMEM</a> · <a href="../entries/RND-300027.html">RND</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a> · <a href="../entries/hash-300036.html">#</a> · <a href="../entries/lparen-rparen-300045.html">( )</a> · <a href="../entries/star-300031.html">*</a> · <a href="../entries/plus-300029.html">+</a> · <a href="../entries/minus-300030.html">-</a> · <a href="../entries/lt-300038.html">&lt;</a> · <a href="../entries/lt-eq-300040.html">&lt;=</a> · <a href="../entries/lt-gt-300037.html">&lt;&gt;</a> · <a href="../entries/gt-300039.html">&gt;</a> · <a href="../entries/gt-eq-300041.html">&gt;=</a> · <a href="../entries/NOT-300044.html">NOT</a> · <a href="../entries/OR-300043.html">OR</a> · <a href="../entries/caret-300073.html">^</a></p>
-<h2 id="errors">Errors <small>96</small></h2>
-<h3>Errors of the entries to verify <small>92</small></h3>
+<h2 id="errors">Errors <small>124</small></h2>
+<h3>Errors of the entries to verify <small>121</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
+    <tr><td class="name" rowspan="3"><a href="../entries/AUTO-300006.html">AUTO</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A negative number (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val1</code></small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val2</code></small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CALL-300017.html">CALL</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/COLOR-300074.html">COLOR=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/COLOR-300074.html">COLOR=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">expr</code></small></td>
+        <td>The value is outside 0-255, negative values included (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** DIM ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/DEL-300003.html">DEL</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>The array or string was already dimensioned (also by use, for a string: INFERRED [8]).</td></tr>
+        <td>A negative number (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val1</code></small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val2</code></small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** DIM ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">size</code></small></td>
+        <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** MEM FULL ERR</code></a></td>
         <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The memory left is not enough.</td></tr>
+        <td><small><code class="par">size</code></small></td>
+        <td>The array or string would reach the program (tested: DIM D(2000) with the default memory).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">size</code></small></td>
-        <td>A string size outside 1-255 (the manual; the code gives &gt;255 ERR: INFERRED [8]).</td></tr>
+        <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">size</code></small></td>
+        <td>A string of size 0 (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">size</code></small></td>
+        <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">size</code></small></td>
@@ -259,7 +295,7 @@ PRINT A$(1,1)</code></td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;8 FORS ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>More than 8 loops are active at once.</td></tr>
+        <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">start</code></small></td>
@@ -279,7 +315,7 @@ PRINT A$(1,1)</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;8 GOSUBS ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>More than 8 subroutines are active at once.</td></tr>
+        <td>A ninth subroutine is called while 8 are active.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>expr · <code class="par">expr</code></small></td>
@@ -316,26 +352,34 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">y</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/INPUT-300064.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">line</code> (THEN a line number)</small></td>
+        <td>The line after THEN does not exist (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">line</code> (THEN a line number)</small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/INPUT-300064.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]).</td></tr>
-    <tr><td class="name" rowspan="7"><a href="../entries/LET-300009.html">LET</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small> (Numeric)</small></td>
-        <td>An array subscript smaller than 1 or larger than the dimensioned value.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STR OVFL ERR</code></a></td>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_ARRAY_ELEMENT · <code class="par">item</code></small></td>
+        <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing).</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/LET-300009.html">LET</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STR OVFL ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small> (String)</small></td>
         <td>The source has more characters than the maximum length of the destination.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small> (From a position of a string)</small></td>
-        <td>m is beyond the length plus one (INFERRED [8]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+        <td>m is 0 or beyond the current length plus one (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STR OVFL ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small> (From a position of a string)</small></td>
-        <td>m is outside the dimensioned size.</td></tr>
+        <td>m is the current length plus one but beyond the maximum length, or the characters do not fit (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">subscript</code> (Numeric)</small></td>
@@ -348,23 +392,55 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">m</code> (From a position of a string)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/LIST-300001.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/LIST-300001.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Typed in a program line: direct mode only (INFERRED [8]).</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/LOMEM-300008.html">LOMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (From line to line)</small></td>
+        <td>A negative number (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val1</code> (From line to line)</small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val2</code> (From line to line)</small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/LOMEM-300008.html">LOMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">expr</code></small></td>
+        <td>The value is not below HIMEM (equal fails too); a negative value fails, because it is compared as unsigned (tested on the emulator in C, D and Huston).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/NEXT-300019.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">var</code></small></td>
-        <td>There is no FOR with the variable.</td></tr>
+        <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>var · <code class="par">var</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/PLOT-300049.html">PLOT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="6"><a href="../entries/PLOT-300049.html">PLOT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">x</code></small></td>
+        <td>A value outside 0-255, negative values included (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">y</code></small></td>
+        <td>A value outside 0-255, negative values included (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">y</code></small></td>
+        <td>y is 48 or more (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">x</code></small></td>
+        <td>x is 40 or more (tested on the emulator in C; in D, PLOT 50,10 gave no error: to verify).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">x</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -372,7 +448,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">y</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/POKE-300063.html">POKE</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/POKE-300063.html">POKE</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">value</code></small></td>
+        <td>The value is outside 0-255, negative values included (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>value · <code class="par">value</code></small></td>
         <td></td></tr>
@@ -392,6 +472,18 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>There is no GOSUB to return to.</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/RUN-300002.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">val1</code> (From a line)</small></td>
+        <td>The line does not exist (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">val1</code> (From a line)</small></td>
+        <td>A negative number (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_LITERAL · <code class="par">val1</code> (From a line)</small></td>
+        <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/TAB-300011.html">TAB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
@@ -404,7 +496,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/RND-300027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/RND-300027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small><code class="par">expr</code></small></td>
+        <td>The argument is 0 (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -424,7 +520,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/lparen-rparen-300045.html">( )</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/lparen-rparen-300045.html">( )</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** TOO LONG ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Parentheses nested too deeply: in PRINT, 18 levels in C (17 accepted) and 14 in D and later (13 accepted). The limit comes from the syntax stack, so it depends on the rest of the expression (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -480,7 +580,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">a</code> (Negation)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/slash-300032.html">/</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/slash-300032.html">/</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Division by zero (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
         <td><small>ARITHMETIC (Division)</small></td>
         <td>The result of the operation is outside -32767..32767.</td></tr>
@@ -548,7 +652,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">b</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/MOD-300033.html">MOD</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/MOD-300033.html">MOD</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The divisor is 0 (tested on the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
         <td><small>ARITHMETIC (Remainder)</small></td>
         <td>The result of the operation is outside -32767..32767.</td></tr>
@@ -572,10 +680,18 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">b</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/Substring-300046.html">Substring</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="5"><a href="../entries/Substring-300046.html">Substring</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
+        <td><small>action</small></td>
+        <td><small>STR_SUBSTRING (From a position)</small></td>
+        <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">m</code> (From a position)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
+        <td><small>action</small></td>
+        <td><small>STR_SUBSTRING (Between two positions)</small></td>
+        <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">m</code> (Between two positions)</small></td>
@@ -598,7 +714,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
   </tbody>
 </table>
-<h3>Errors of the dialect that no entry uses <small>4</small></h3>
+<h3>Errors of the dialect that no entry uses <small>3</small></h3>
 
 <table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Code</th><th>Description</th></tr></thead>
@@ -609,9 +725,6 @@ PRINT A$(1,1)</code></td></tr>
   <tr><td class="num"></td>
       <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>STOPPED AT n</code></a></td>
       <td><small>STOPPED</small></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line [1] p. 2. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td></tr>
-  <tr><td class="num"></td>
-      <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** TOO LONG ERR</code></a></td>
-      <td><small>TOO_LONG</small></td><td>The manual [1] p. 14 says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td></tr>
   <tr><td class="num"></td>
       <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** TOO MANY PARENS ERR</code></a></td>
       <td><small>TOO_MANY_PARENS</small></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td></tr>
@@ -726,7 +839,7 @@ PRINT A$(1,1)</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>436</small></h2>
+<h2 id="evidence">Evidence <small>449</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
@@ -747,6 +860,10 @@ PRINT A$(1,1)</code></td></tr>
   <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
 <td class="num"></td><td class="num hot">4</td><td class="num"></td><td class="num"></td>      <td class="num">4</td></tr>
   <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
+<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
+  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
+<td class="num"></td><td class="num hot">11</td><td class="num"></td><td class="num"></td>      <td class="num">11</td></tr>
+  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
 <td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
@@ -961,19 +1078,40 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">program</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">variables</a></li>
 </ul>
+<h3 id="ev-memory_pointer">Memory pointers <small>11 not tested</small></h3>
 
-<h2 id="features">Features <small>15</small></h2>
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">PP</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">HIMEM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">PLINE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">PVERB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">LOMEM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">PV</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">PP</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">RND</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">FOR_COUNT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">GOSUB_COUNT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#program">INPUT_BUFFER</a></li>
+</ul>
+<h3 id="ev-control_structure">Loops and subroutines in memory <small>2 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#control">Counted loop</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#control">Subroutine call</a></li>
+</ul>
+
+<h2 id="features">Features <small>23</small></h2>
 <h3>Missing answers <small>3</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th></tr></thead>
   <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Range of line numbers</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The body of a FOR loop is always executed at least once</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The loop variable can be changed inside the loop</a></td></tr></tbody>
 </table>
-<h3>Answers to verify <small>12</small></h3>
+<h3>Answers to verify <small>20</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Statement separator</a></td><td><code>:</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">LET keyword</a></td><td><code>Optional</code> <small>[1] p. 10 ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small>[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small>[1] p. 5.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small>[1] p. 12: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters [1] p. 11; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Statement separator</a></td><td><code>:</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">LET keyword</a></td><td><code>Optional</code> <small>[1] p. 10 ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small>[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small>[1] p. 5.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small>[1] p. 12: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The variable after NEXT</a></td><td><code>Required</code> <small>[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED [8]).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. The test is made after the addition: FOR I=32767 TO 32767 gives &gt;32767 ERR at the NEXT.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">NEXT must match the innermost open loop</a></td><td><code>Yes</code> <small>A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">FOR on a variable that already is a loop variable</a></td><td><code>Opens a nested loop</code> <small>A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, &gt;8 FORS ERR (emulator).</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters [1] p. 11; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR [1] p. 14 (tested on the emulator).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>A subroutine can call itself while the depth stays within 8 levels (emulator).</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>2</small></h2>
@@ -1017,7 +1155,7 @@ PRINT A$(1,1)</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 </body>
 </html>

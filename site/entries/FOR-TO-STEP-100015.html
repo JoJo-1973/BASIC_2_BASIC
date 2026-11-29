@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FOR...TO...STEP · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -77,6 +77,8 @@
     <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/FOR-400013.html">FOR</a></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -86,15 +88,15 @@
       <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
 <div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200009.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/FOR-TO-14.html">FOR...TO</a> <span class="tag">partial</span> <small>— Step fixed at 1: there is no STEP</small></div></li>
     </ul>
@@ -104,6 +106,7 @@
 <h2>Tables</h2>
 <ul class="entry-tables">
   <li><a href="../dialects/CASIO_FX700P.html#variables">Variables in memory</a>      <small>— action FLOW_FOR</small></li>
+  <li><a href="../dialects/CASIO_FX700P.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_FOR</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -177,6 +180,8 @@ FINE</pre><figcaption>The end value is smaller than the start, but the body runs
 <div class="md"><p>The loop is repeated <code>[(e2-e1)/e3]+1</code> times. Up to 4 nested loops; a loop can be left with a jump but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.</p></div><ul class="feature-notes">
   <li><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
   <li><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/CASIO_FX700P.html#features">FOR has a STEP</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/CASIO_FX700P.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <span class="tag warning">to verify</span></li>
 </ul>
 <h2>Related entries</h2>
 <ul><li>Closed by: <a href="../entries/NEXT-100016.html">NEXT</a></li></ul>
@@ -189,8 +194,8 @@ FINE</pre><figcaption>The end value is smaller than the start, but the body runs
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

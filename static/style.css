@@ -169,6 +169,10 @@ table.glyphs .ascii-ab { display: block; font-family: var(--mono); font-size: 0.
 table.fw-matrix td { font-size: 0.85rem; vertical-align: top; }
 table.fw-matrix td.empty { background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(128,128,128,.12) 4px, rgba(128,128,128,.12) 5px); }
 section.firmware pre.syntax { margin: 0 0 .3rem; }
+table.pointers tr.ptr-fixed td:first-child { border-left: 3px solid var(--accent); }
+table.pointers tr.ptr-mem td:first-child { border-left: 3px solid transparent; }
+table.cardcodes td.cc-char { font-size: 1.1rem; text-align: center; }
+table.control td { vertical-align: top; }
 table.keygrid canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
 table.keygrid .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
 table.keygrid td:hover { outline: 2px solid var(--accent); }

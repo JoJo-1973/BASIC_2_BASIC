@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apple I BASIC Huston · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,8 +30,8 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>64</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#procedures" data-panel>Procedures <small>7</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_HUSTON-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>705</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>7</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_HUSTON-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>754</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -1115,6 +1115,29 @@
 <h3>Variables area in memory</h3>
 <p><strong>Before:</strong> nothing.
 <strong>After:</strong> nothing. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> From LOMEM ($4A/$4B) up to the end-of-variables pointer PV ($CC/$CD), in the order the variables are created while the program runs. Nothing before or after.</p>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>LOMEM</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$004A</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte of the variables area.</td><td>It is the limit set by LOMEM=.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>PV</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00CC</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte after the last variable.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>PP</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00CA</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>The variables cannot grow up to the program.</td><td>A DIM that would reach PP gives MEM FULL ERR.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Numeric variable in memory</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -1256,7 +1279,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>3 not entered yet. 12 to verify.</p><table class="features">
+  <div class="panel-body"><p>3 not entered yet. 20 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1308,6 +1331,30 @@
       <td><em>not entered</em></td>
       <td></td>
 <td class="layer"></td></tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code> <span class="tag warning">to verify</span></td>
+      <td>[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED [8]).</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td>The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator).</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <span class="tag warning">to verify</span></td>
+      <td>Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. The test is made after the addition: FOR I=32767 TO 32767 gives &gt;32767 ERR at the NEXT.</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator).</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Opens a nested loop</code> <span class="tag warning">to verify</span></td>
+      <td>A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, &gt;8 FORS ERR (emulator).</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Keyboard</th></tr>
@@ -1339,6 +1386,17 @@
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Declared</code> <span class="tag warning">to verify</span></td>
       <td>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR [1] p. 14 (tested on the emulator).</td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>A subroutine can call itself while the depth stays within 8 levels (emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
 </table>
@@ -3473,6 +3531,65 @@
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> nothing.
 <strong>After:</strong> nothing. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program is at the top of the user memory: from the pointer PP ($CA/$CB) up to HIMEM ($4C/$4D), lines in ascending order, nothing before or after (the pointers are the limits). It grows downwards. HIMEM is 4096 and LOMEM 2048 after E000R. This is why a program is saved with the monitor as <code>4A.00FFW 800.FFFW</code> [1] p. 2.</p>
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>PP</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00CA</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte of the first program line (the lowest address).</td><td>The program grows downwards from HIMEM; the name in the listing says end of program.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>HIMEM</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$004C</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte above the last program line: the top of the memory used by BASIC.</td><td>It is the limit set by HIMEM=.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>PLINE</code></td>
+    <td>current</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00DC</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Address of the line being executed.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>PVERB</code></td>
+    <td>current</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00E0</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Address of the statement being executed.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>RND</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$004E</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>The last random number (seed of the next).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>FOR_COUNT</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00FB</code> <small>1 byte</small>
+</td>
+    <td>Number of open FOR loops.</td><td>Index of the last frame of the FOR table.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>GOSUB_COUNT</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$00FC</code> <small>1 byte</small>
+</td>
+    <td>Number of active GOSUBs.</td><td>Index of the last frame of the GOSUB table.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>INPUT_BUFFER</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0200</code></td>
+    <td>The line being typed or read by INPUT.</td><td>Fixed: page 2. The buffer size is that of the firmware that reads the line.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Program line</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -3487,9 +3604,63 @@
       <td>end of line</td><td></td><td>$01 after every line.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>fixed table</td>
+      <td>Page 1: ten arrays of 8 bytes, $0120-$016F (frame n is byte n-1 of each array, the high bytes in the array 8 bytes after the low ones). The number of open loops is in the zero-page byte $FB.</td>
+      <td class="num">10</td>
+      <td>8 levels</td>
+      <td>*** &gt;8 FORS ERR</td>
+      <td>*** BAD NEXT ERR</td>
+      <td>There is no loop stack in the 6502 sense: each part of the frame is a byte array indexed by the count of open loops. The loop variable is an ordinary numeric variable: the frame holds its address, not its value. FOR evaluates the start value, the limit and the step once, stores the limit and the step in the frame and opens a new frame even if the same variable already has one (the ninth open loop gives &gt;8 FORS ERR). NEXT looks for the frame of its variable from the innermost outwards and discards the frames above it; if there is none it gives BAD NEXT ERR. The body always runs at least once.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td>fixed table</td>
+      <td>Page 1: four arrays of 8 bytes, $0100-$011F (frame n is byte n-1 of each array, the high bytes 8 bytes after the low ones). The number of active subroutines is in the zero-page byte $FC.</td>
+      <td class="num">4</td>
+      <td>8 levels</td>
+      <td>*** &gt;8 GOSUBS ERR</td>
+      <td>*** BAD RETURN ERR</td>
+      <td>GOSUB saves the line and the statement that follow it and goes to the line; the ninth nested GOSUB gives &gt;8 GOSUBS ERR. RETURN restores the last frame, or gives BAD RETURN ERR when the count is 0. A subroutine can call itself within the 8 levels.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Variable</td><td>little</td><td>Address of the loop variable ($0120 low bytes, $0128 high bytes).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Step</td><td>little</td><td>The step ($0130 and $0138).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">4</td><td class="num">2</td>
+      <td>Line</td><td>little</td><td>Saved pline: the line the loop goes back to ($0140 and $0148).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">6</td><td class="num">2</td>
+      <td>Verb</td><td>little</td><td>Saved pverb: the statement the loop goes back to ($0150 and $0158).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">8</td><td class="num">2</td>
+      <td>Limit</td><td>little</td><td>The limit after TO ($0160 and $0168).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Subroutine call: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Verb</td><td>little</td><td>Saved pverb: the statement to go back to ($0100 and $0108).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Line</td><td>little</td><td>Saved pline: the line to go back to ($0110 and $0118).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 
 </div>
 </dialog>
+
 
 
 
@@ -3632,6 +3803,15 @@
   <tr><td rowspan="1">Firmware commands</td>      <td><code>APPLE1</code></td>
       <td class="st-partial">partial</td>
       <td>The commands needed to load BASIC and to save programs [1] pp. 1-2 and the monitor commands shown in [2]; the other commands of the monitor are not entered.</td></tr>
+  <tr><td rowspan="3">Loops and subroutines in memory</td>      <td><code>APPLE1_C_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>FOR and GOSUB only: the interpreter has no other loops or user functions. From the listing [8] (frames in page 1, counts in $FB and $FC) and tests on the emulator.</td></tr>
+  <tr>      <td><code>APPLE1_D_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>APPLE1_HUSTON_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -3640,8 +3820,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>

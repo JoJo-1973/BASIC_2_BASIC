@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (3rd edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -29,9 +29,9 @@
 <div class="md"><p>The first version called an "edition"; INPUT makes programs interactive. GE-235 only: Dartmouth stopped developing it in 1965, knowing it would move to the GE-635, and it stayed in use until autumn 1967 [9].</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>62</small></a>
-<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_3-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>673</small></a>
+  <a href="#keywords" data-panel>Keywords <small>50</small></a>
+<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>3</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_3-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>529</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -50,12 +50,12 @@
 
 </section>
 
-<h2 id="entries">Entries <small>56</small></h2>
+<h2 id="entries">Entries <small>44</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (32)</option>
+<option value="STATEMENT">Statements (20)</option>
 <option value="FUNCTION">Functions (12)</option>
 <option value="OPERATOR">Operators (12)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -70,165 +70,105 @@
 <h3>Statements</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="CATALOG Lists the saved programs of the user." data-entry="200050">
-    <td class="name"><a href="../entries/CATALOG-200050.html">CATALOG</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Lists the saved programs of the user.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="DATA Numbers for READ, taken in the order of the DATA statements." data-entry="200074">
-    <td class="name"><a href="../entries/DATA-200074.html">DATA</a>
+  <tr data-text="DATA Numbers for READ, taken in the order of the DATA statements." data-entry="200060">
+    <td class="name"><a href="../entries/DATA-200060.html">DATA</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Numbers for READ, taken in the order of the DATA statements.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200013">
-    <td class="name"><a href="../entries/DEF-200013.html">DEF</a>
+  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200008">
+    <td class="name"><a href="../entries/DEF-200008.html">DEF</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Defines a function FNA to FNZ with one argument.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200018">
-    <td class="name"><a href="../entries/DIM-200018.html">DIM</a>
+  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200013">
+    <td class="name"><a href="../entries/DIM-200013.html">DIM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Gives lists and tables more elements than the default.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200008">
-    <td class="name"><a href="../entries/END-200008.html">END</a>
+  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200003">
+    <td class="name"><a href="../entries/END-200003.html">END</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Last statement of every program: it must have the highest number.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200043">
-    <td class="name"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a>
+  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200038">
+    <td class="name"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value.</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="GO TO Jumps to a line." data-entry="200011">
-    <td class="name"><a href="../entries/GO-TO-200011.html">GO TO</a>
+  <tr data-text="GO TO Jumps to a line." data-entry="200006">
+    <td class="name"><a href="../entries/GO-TO-200006.html">GO TO</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Jumps to a line.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200071">
-    <td class="name"><a href="../entries/GOSUB-200071.html">GOSUB</a>
+  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200057">
+    <td class="name"><a href="../entries/GOSUB-200057.html">GOSUB</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Calls a subroutine: RETURN goes back to the statement after the GOSUB.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="HELLO Starts a session: the system asks for the user number, the problem name, the system and whether the program is new or old." data-entry="200001">
-    <td class="name"><a href="../entries/HELLO-200001.html">HELLO</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Starts a session: the system asks for the user number, the problem name, the system and whether the program is new or old.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200012">
-    <td class="name"><a href="../entries/IF-THEN-200012.html">IF...THEN</a>
+  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200007">
+    <td class="name"><a href="../entries/IF-THEN-200007.html">IF...THEN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Jumps to a line if a relation between two formulas is true.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="INPUT Types a question mark and waits for values typed at the Teletype." data-entry="200057">
-    <td class="name"><a href="../entries/INPUT-200057.html">INPUT</a>
+  <tr data-text="INPUT Types a question mark and waits for values typed at the Teletype." data-entry="200043">
+    <td class="name"><a href="../entries/INPUT-200043.html">INPUT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Types a question mark and waits for values typed at the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="LENGTH Tells the length of the program, in characters." data-entry="200055">
-    <td class="name"><a href="../entries/LENGTH-200055.html">LENGTH</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Tells the length of the program, in characters.</td>
-<td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200006">
-    <td class="name"><a href="../entries/LET-200006.html">LET</a>
+  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200001">
+    <td class="name"><a href="../entries/LET-200001.html">LET</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Computes the value of a formula and gives it to a variable.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="LIST Types the current version of the program." data-entry="200052">
-    <td class="name"><a href="../entries/LIST-200052.html">LIST</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span><span class="tag">redefined</span></td>
-    <td>Types the current version of the program.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="MAT Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse." data-entry="200062">
-    <td class="name"><a href="../entries/MAT-200062.html">MAT</a>
+  <tr data-text="MAT Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse." data-entry="200048">
+    <td class="name"><a href="../entries/MAT-200048.html">MAT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="MAT PRINT Prints matrices, one row per line; a list is printed as a column." data-entry="200061">
-    <td class="name"><a href="../entries/MAT-PRINT-200061.html">MAT PRINT</a>
+  <tr data-text="MAT PRINT Prints matrices, one row per line; a list is printed as a column." data-entry="200047">
+    <td class="name"><a href="../entries/MAT-PRINT-200047.html">MAT PRINT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Prints matrices, one row per line; a list is printed as a column.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="MAT READ Reads matrices from the data list, row by row." data-entry="200060">
-    <td class="name"><a href="../entries/MAT-READ-200060.html">MAT READ</a>
+  <tr data-text="MAT READ Reads matrices from the data list, row by row." data-entry="200046">
+    <td class="name"><a href="../entries/MAT-READ-200046.html">MAT READ</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Reads matrices from the data list, row by row.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="NEW Erases the current program and asks for a new problem name." data-entry="200046">
-    <td class="name"><a href="../entries/NEW-200046.html">NEW</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Erases the current program and asks for a new problem name.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200044">
-    <td class="name"><a href="../entries/NEXT-200044.html">NEXT</a>
+  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200039">
+    <td class="name"><a href="../entries/NEXT-200039.html">NEXT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Ends the loop of the FOR with the same variable.</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="OLD Brings back a saved program." data-entry="200047">
-    <td class="name"><a href="../entries/OLD-200047.html">OLD</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Brings back a saved program.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200073">
-    <td class="name"><a href="../entries/PRINT-200073.html">PRINT</a>
+  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200059">
+    <td class="name"><a href="../entries/PRINT-200059.html">PRINT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Types the values of formulas and labels on a line.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200070">
-    <td class="name"><a href="../entries/READ-200070.html">READ</a>
+  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200056">
+    <td class="name"><a href="../entries/READ-200056.html">READ</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Gives the variables the next numbers of the DATA statements.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="REM Remark: does nothing." data-entry="200019">
-    <td class="name"><a href="../entries/REM-200019.html">REM</a>
+  <tr data-text="REM Remark: does nothing." data-entry="200014">
+    <td class="name"><a href="../entries/REM-200014.html">REM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Remark: does nothing.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="RENAME Gives the current program a new problem name without erasing it." data-entry="200049">
-    <td class="name"><a href="../entries/RENAME-200049.html">RENAME</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Gives the current program a new problem name without erasing it.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="RESTORE Starts the data list again: the next READ takes the first number." data-entry="200058">
-    <td class="name"><a href="../entries/RESTORE-200058.html">RESTORE</a>
+  <tr data-text="RESTORE Starts the data list again: the next READ takes the first number." data-entry="200044">
+    <td class="name"><a href="../entries/RESTORE-200044.html">RESTORE</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Starts the data list again: the next READ takes the first number.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200072">
-    <td class="name"><a href="../entries/RETURN-200072.html">RETURN</a>
+  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200058">
+    <td class="name"><a href="../entries/RETURN-200058.html">RETURN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Goes back to the statement after the last GOSUB.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="RUN Compiles and runs the program." data-entry="200002">
-    <td class="name"><a href="../entries/RUN-200002.html">RUN</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Compiles and runs the program.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SAVE Keeps the program on the disk, under its problem name." data-entry="200004">
-    <td class="name"><a href="../entries/SAVE-200004.html">SAVE</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Keeps the program on the disk, under its problem name.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SCRATCH Erases the current program but keeps its problem name." data-entry="200048">
-    <td class="name"><a href="../entries/SCRATCH-200048.html">SCRATCH</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Erases the current program but keeps its problem name.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="STOP Typed, stops whatever is going on; in a program, stops the program." data-entry="200053">
-    <td class="name"><a href="../entries/STOP-200053.html">STOP</a>
-<span class="tag">redefined</span></td>
-    <td>Typed, stops whatever is going on; in a program, stops the program.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="SYSTEM Chooses the language system (BASIC or ALGOL)." data-entry="200056">
-    <td class="name"><a href="../entries/SYSTEM-200056.html">SYSTEM</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Chooses the language system (BASIC or ALGOL).</td>
-<td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="UNSAVE Deletes the saved program from the disk." data-entry="200051">
-    <td class="name"><a href="../entries/UNSAVE-200051.html">UNSAVE</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Deletes the saved program from the disk.</td>
+  <tr data-text="STOP Stops the program." data-entry="200041">
+    <td class="name"><a href="../entries/STOP-200041.html">STOP</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+    <td>Stops the program.</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
   </tbody>
 </table>
@@ -238,63 +178,63 @@
 <h3>Functions</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="ABS Absolute value." data-entry="200027">
-    <td class="name"><a href="../entries/ABS-200027.html">ABS</a>
+  <tr data-text="ABS Absolute value." data-entry="200022">
+    <td class="name"><a href="../entries/ABS-200022.html">ABS</a>
 </td>
     <td>Absolute value.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="ATN Arc tangent, in radians." data-entry="200023">
-    <td class="name"><a href="../entries/ATN-200023.html">ATN</a>
+  <tr data-text="ATN Arc tangent, in radians." data-entry="200018">
+    <td class="name"><a href="../entries/ATN-200018.html">ATN</a>
 </td>
     <td>Arc tangent, in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="COS Cosine; the argument is in radians." data-entry="200021">
-    <td class="name"><a href="../entries/COS-200021.html">COS</a>
+  <tr data-text="COS Cosine; the argument is in radians." data-entry="200016">
+    <td class="name"><a href="../entries/COS-200016.html">COS</a>
 </td>
     <td>Cosine; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="EXP e raised to the argument." data-entry="200069">
-    <td class="name"><a href="../entries/EXP-200069.html">EXP</a>
+  <tr data-text="EXP e raised to the argument." data-entry="200055">
+    <td class="name"><a href="../entries/EXP-200055.html">EXP</a>
 <span class="tag">redefined</span></td>
     <td>e raised to the argument.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="FN Calls a function defined with DEF." data-entry="200030">
-    <td class="name"><a href="../entries/FN-200030.html">FN</a>
+  <tr data-text="FN Calls a function defined with DEF." data-entry="200025">
+    <td class="name"><a href="../entries/FN-200025.html">FN</a>
 </td>
     <td>Calls a function defined with DEF.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="INT Largest integer not greater than the argument." data-entry="200063">
-    <td class="name"><a href="../entries/INT-200063.html">INT</a>
+  <tr data-text="INT Largest integer not greater than the argument." data-entry="200049">
+    <td class="name"><a href="../entries/INT-200049.html">INT</a>
 <span class="tag">redefined</span></td>
     <td>Largest integer not greater than the argument.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="LOG Natural logarithm." data-entry="200068">
-    <td class="name"><a href="../entries/LOG-200068.html">LOG</a>
+  <tr data-text="LOG Natural logarithm." data-entry="200054">
+    <td class="name"><a href="../entries/LOG-200054.html">LOG</a>
 <span class="tag">redefined</span></td>
     <td>Natural logarithm.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="RND Random number between 0 and 1." data-entry="200028">
-    <td class="name"><a href="../entries/RND-200028.html">RND</a>
+  <tr data-text="RND Random number between 0 and 1." data-entry="200023">
+    <td class="name"><a href="../entries/RND-200023.html">RND</a>
 </td>
     <td>Random number between 0 and 1.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SGN Sign of the argument: 1, 0 or -1." data-entry="200059">
-    <td class="name"><a href="../entries/SGN-200059.html">SGN</a>
+  <tr data-text="SGN Sign of the argument: 1, 0 or -1." data-entry="200045">
+    <td class="name"><a href="../entries/SGN-200045.html">SGN</a>
 </td>
     <td>Sign of the argument: 1, 0 or -1.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="SIN Sine; the argument is in radians." data-entry="200020">
-    <td class="name"><a href="../entries/SIN-200020.html">SIN</a>
+  <tr data-text="SIN Sine; the argument is in radians." data-entry="200015">
+    <td class="name"><a href="../entries/SIN-200015.html">SIN</a>
 </td>
     <td>Sine; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200067">
-    <td class="name"><a href="../entries/SQR-200067.html">SQR</a>
+  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200053">
+    <td class="name"><a href="../entries/SQR-200053.html">SQR</a>
 <span class="tag">redefined</span></td>
     <td>Square root of the absolute value of the argument.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200022">
-    <td class="name"><a href="../entries/TAN-200022.html">TAN</a>
+  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200017">
+    <td class="name"><a href="../entries/TAN-200017.html">TAN</a>
 </td>
     <td>Tangent; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -308,28 +248,28 @@
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <tbody>
-  <tr data-text="* Multiplication; it must always be written." data-entry="200033">
-    <td class="name"><a href="../entries/star-200033.html">*</a>
+  <tr data-text="* Multiplication; it must always be written." data-entry="200028">
+    <td class="name"><a href="../entries/star-200028.html">*</a>
 </td>
     <td>Multiplication; it must always be written.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="+ Addition." data-entry="200035">
-    <td class="name"><a href="../entries/plus-200035.html">+</a>
+  <tr data-text="+ Addition." data-entry="200030">
+    <td class="name"><a href="../entries/plus-200030.html">+</a>
 </td>
     <td>Addition.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="- Change of sign and subtraction." data-entry="200064">
-    <td class="name"><a href="../entries/minus-200064.html">-</a>
+  <tr data-text="- Change of sign and subtraction." data-entry="200050">
+    <td class="name"><a href="../entries/minus-200050.html">-</a>
 <span class="tag">redefined</span></td>
     <td>Change of sign and subtraction.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="/ Division." data-entry="200066">
-    <td class="name"><a href="../entries/slash-200066.html">/</a>
+  <tr data-text="/ Division." data-entry="200052">
+    <td class="name"><a href="../entries/slash-200052.html">/</a>
 <span class="tag">redefined</span></td>
     <td>Division.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
-  <tr data-text="↑ Raise to a power." data-entry="200065">
-    <td class="name"><a href="../entries/x-200065.html">↑</a>
+  <tr data-text="↑ Raise to a power." data-entry="200051">
+    <td class="name"><a href="../entries/x-200051.html">↑</a>
 <span class="tag">redefined</span></td>
     <td>Raise to a power.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td>  </tr>
@@ -341,33 +281,33 @@
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <tbody>
-  <tr data-text="&lt; Less than: only in the relation of IF...THEN." data-entry="200041">
-    <td class="name"><a href="../entries/lt-200041.html">&lt;</a>
+  <tr data-text="&lt; Less than: only in the relation of IF...THEN." data-entry="200036">
+    <td class="name"><a href="../entries/lt-200036.html">&lt;</a>
 </td>
     <td>Less than: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="&lt;= Less than or equal: only in the relation of IF...THEN." data-entry="200042">
-    <td class="name"><a href="../entries/lt-eq-200042.html">&lt;=</a>
+  <tr data-text="&lt;= Less than or equal: only in the relation of IF...THEN." data-entry="200037">
+    <td class="name"><a href="../entries/lt-eq-200037.html">&lt;=</a>
 </td>
     <td>Less than or equal: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="&lt;&gt; Not equal: only in the relation of IF...THEN." data-entry="200038">
-    <td class="name"><a href="../entries/lt-gt-200038.html">&lt;&gt;</a>
+  <tr data-text="&lt;&gt; Not equal: only in the relation of IF...THEN." data-entry="200033">
+    <td class="name"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a>
 </td>
     <td>Not equal: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="= Equal: only in the relation of IF...THEN." data-entry="200037">
-    <td class="name"><a href="../entries/eq-200037.html">=</a>
+  <tr data-text="= Equal: only in the relation of IF...THEN." data-entry="200032">
+    <td class="name"><a href="../entries/eq-200032.html">=</a>
 </td>
     <td>Equal: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="&gt; Greater than: only in the relation of IF...THEN." data-entry="200039">
-    <td class="name"><a href="../entries/gt-200039.html">&gt;</a>
+  <tr data-text="&gt; Greater than: only in the relation of IF...THEN." data-entry="200034">
+    <td class="name"><a href="../entries/gt-200034.html">&gt;</a>
 </td>
     <td>Greater than: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="&gt;= Greater than or equal: only in the relation of IF...THEN." data-entry="200040">
-    <td class="name"><a href="../entries/gt-eq-200040.html">&gt;=</a>
+  <tr data-text="&gt;= Greater than or equal: only in the relation of IF...THEN." data-entry="200035">
+    <td class="name"><a href="../entries/gt-eq-200035.html">&gt;=</a>
 </td>
     <td>Greater than or equal: only in the relation of IF...THEN.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -379,8 +319,8 @@
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
   <tbody>
-  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200036">
-    <td class="name"><a href="../entries/lparen-rparen-200036.html">( )</a>
+  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200031">
+    <td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a>
 </td>
     <td>Parentheses: the formula inside is computed first.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -411,190 +351,154 @@
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
 <th>Token</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/star-200036.html">*</a></td>
+  <tr><td><a class="kw" href="../keywords/star-200031.html">*</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-200034.html">+</a></td>
+  <tr><td><a class="kw" href="../keywords/plus-200029.html">+</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-200035.html">-</a></td>
+  <tr><td><a class="kw" href="../keywords/minus-200030.html">-</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-200037.html">/</a></td>
+  <tr><td><a class="kw" href="../keywords/slash-200032.html">/</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/semicolon-200051.html">;</a></td>
+  <tr><td><a class="kw" href="../keywords/semicolon-200041.html">;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-200040.html">&lt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-200035.html">&lt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-eq-200041.html">&lt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-eq-200036.html">&lt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-gt-200044.html">&lt;&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-gt-200039.html">&lt;&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-200039.html">=</a></td>
+  <tr><td><a class="kw" href="../keywords/eq-200034.html">=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-200042.html">&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-200037.html">&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-eq-200043.html">&gt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-eq-200038.html">&gt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-200031.html">ABS</a></td>
+  <tr><td><a class="kw" href="../keywords/ABS-200026.html">ABS</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ATN-200027.html">ATN</a></td>
+  <tr><td><a class="kw" href="../keywords/ATN-200022.html">ATN</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CATALOG-200049.html">CATALOG</a></td>
+  <tr><td><a class="kw" href="../keywords/CON-200047.html">CON</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/COS-200020.html">COS</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DATA-200014.html">DATA</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DEF-200011.html">DEF</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DIM-200017.html">DIM</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/END-200003.html">END</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/EXP-200023.html">EXP</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/FN-200012.html">FN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/FOR-200004.html">FOR</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GO-TO-200008.html">GO TO</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GOSUB-200015.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/IDN-200048.html">IDN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/IF-200009.html">IF</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INPUT-200042.html">INPUT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INT-200028.html">INT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INV-200050.html">INV</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LET-200001.html">LET</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LOG-200024.html">LOG</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/MAT-200045.html">MAT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/NEXT-200007.html">NEXT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/PRINT-200002.html">PRINT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/READ-200013.html">READ</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/REM-200018.html">REM</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RESTORE-200043.html">RESTORE</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RETURN-200016.html">RETURN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RND-200027.html">RND</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SGN-200044.html">SGN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SIN-200019.html">SIN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SQR-200025.html">SQR</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STEP-200006.html">STEP</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STOP-200040.html">STOP</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CON-200057.html">CON</a></td>
+  <tr><td><a class="kw" href="../keywords/TAN-200021.html">TAN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/THEN-200010.html">THEN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TO-200005.html">TO</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TRN-200049.html">TRN</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COS-200025.html">COS</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DATA-200019.html">DATA</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEF-200016.html">DEF</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-200022.html">DIM</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-200008.html">END</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXP-200028.html">EXP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FN-200017.html">FN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-200009.html">FOR</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GO-TO-200013.html">GO TO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-200020.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/HELLO-200001.html">HELLO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IDN-200058.html">IDN</a></td>
+  <tr><td><a class="kw" href="../keywords/ZER-200046.html">ZER</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-200014.html">IF</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPUT-200052.html">INPUT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INT-200033.html">INT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INV-200060.html">INV</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LENGTH-200061.html">LENGTH</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-200006.html">LET</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-200003.html">LIST</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOG-200029.html">LOG</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MAT-200055.html">MAT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEW-200045.html">NEW</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-200012.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OLD-200046.html">OLD</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-200007.html">PRINT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/READ-200018.html">READ</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-200023.html">REM</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RENAME-200048.html">RENAME</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RESTORE-200053.html">RESTORE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-200021.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-200032.html">RND</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-200002.html">RUN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SAVE-200004.html">SAVE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SCRATCH-200047.html">SCRATCH</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SGN-200054.html">SGN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIN-200024.html">SIN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SQR-200030.html">SQR</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-200011.html">STEP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STOP-200005.html">STOP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SYSTEM-200062.html">SYSTEM</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAN-200026.html">TAN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-200015.html">THEN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-200010.html">TO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TRN-200059.html">TRN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/UNSAVE-200050.html">UNSAVE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ZER-200056.html">ZER</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/x-200038.html">↑</a></td>
+  <tr><td><a class="kw" href="../keywords/x-200033.html">↑</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
@@ -609,19 +513,19 @@
   <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
   <tbody>
   <tr><td class="num">1</td>
-      <td><a class="op" href="../entries/x-200065.html">↑</a></td>
+      <td><a class="op" href="../entries/x-200051.html">↑</a></td>
       <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/star-200033.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200066.html">/</a></td>
+      <td><a class="op" href="../entries/star-200028.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200052.html">/</a></td>
       <td class="num">3</td>
       <td>left to right</td></tr>
   <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/plus-200035.html">+</a><span class="sep"> </span><a class="op" href="../entries/minus-200064.html">-</a></td>
+      <td><a class="op" href="../entries/plus-200030.html">+</a><span class="sep"> </span><a class="op" href="../entries/minus-200050.html">-</a></td>
       <td class="num">2</td>
       <td>left to right</td></tr>
   <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/eq-200037.html">=</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-200038.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-200039.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-200040.html">&gt;=</a><span class="sep"> </span><a class="op" href="../entries/lt-200041.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-200042.html">&lt;=</a></td>
+      <td><a class="op" href="../entries/eq-200032.html">=</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-200033.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-200034.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-200035.html">&gt;=</a><span class="sep"> </span><a class="op" href="../entries/lt-200036.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-200037.html">&lt;=</a></td>
       <td class="num">1</td>
       <td></td></tr>
   </tbody>
@@ -667,6 +571,28 @@
       <td>all</td>
       <td><code>B(0,0), M(I,J)</code></td>
       <td>Subscripts from 0 to 10 in each dimension without DIM [2] p. 37.</td></tr>
+  </tbody>
+</table>
+<h3>Variables area in memory</h3>
+
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>vartab</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1ED6</code></td>
+    <td>Symbol table used while compiling; destroyed at run time.</td><td>17326 to 17777 octal; <code>ds</code> (17764) is the part for $ variables (TEACH only).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>vinit</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1FFC</code></td>
+    <td>First location for variables: they are allocated downward from here.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>vavail</code></td>
+    <td>current</td>
+    <td class="nowrap"></td>
+    <td>Next available location, going down: 2 words for a number, 2 per element of a list or table (22 words for a list without DIM, 242 for a table).</td><td>PROGRAM TOO LONG / DIMENSION TOO LARGE when it reaches the object program.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -723,7 +649,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements.</p></div><div class="md"><p>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</p></div><table>
+  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-ABS_RAISED_TO_POWER"><td class="num"></td>
@@ -743,7 +669,7 @@
   <tr id="err-FOR_WITHOUT_NEXT"><td class="num"></td>
       <td class="nowrap"><code>FOR WITHOUT NEXT</code></td><td>From [2].</td></tr>
   <tr id="err-GOSUB_TOO_DEEP"><td class="num"></td>
-      <td class="nowrap"><code>GOSUB NESTED TOO DEEPLY</code></td><td>Too many GOSUB without RETURN [3] p. 36.</td></tr>
+      <td class="nowrap"><code>GOSUB NESTED TOO DEEPLY</code></td><td>Too many GOSUB without RETURN [3] p. 36. DTSS-Win (compiler of February 1965) prints <code>GOSUBS NESTED TOO DEEPLY IN 120</code> after 161 levels.</td></tr>
   <tr id="err-ILLEGAL_CONSTANT"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL CONSTANT</code></td><td>More than nine digits, or a number of the wrong form. From [2].</td></tr>
   <tr id="err-ILLEGAL_FORMULA"><td class="num"></td>
@@ -751,7 +677,7 @@
   <tr id="err-ILLEGAL_INSTRUCTION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL INSTRUCTION</code></td><td>The word after the line number is not a statement. From [2].</td></tr>
   <tr id="err-ILLEGAL_LINE_NUMBER"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits. From [2].</td></tr>
+      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits (the compiler of February 1965 [7] prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From [2].</td></tr>
   <tr id="err-ILLEGAL_RELATION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL RELATION</code></td><td>The relation of an IF...THEN is wrong. From [2].</td></tr>
   <tr id="err-ILLEGAL_VARIABLE"><td class="num"></td>
@@ -765,7 +691,7 @@
   <tr id="err-NEARLY_SINGULAR"><td class="num"></td>
       <td class="nowrap"><code>NEARLY SINGULAR MATRIX</code></td><td>MAT INV of a matrix that has (almost) no inverse [3] p. 37.</td></tr>
   <tr id="err-NOT_MATCH_WITH_FOR"><td class="num"></td>
-      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly. From [2].</td></tr>
+      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly (the listing of February 1965 [7] spells it NOT MATCHED WITH FOR, BA-3 p. 93). From [2].</td></tr>
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
@@ -775,7 +701,7 @@
   <tr id="err-OVERFLOW"><td class="num"></td>
       <td class="nowrap"><code>OVERFLOW</code></td><td>A result of about 5.78960E76 or more [3] p. 37.</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
   <tr id="err-RETURN_BEFORE_GOSUB"><td class="num"></td>
       <td class="nowrap"><code>RETURN BEFORE GOSUB</code></td><td>RETURN with no GOSUB to go back to [3] p. 36.</td></tr>
   <tr id="err-SQR_NEGATIVE"><td class="num"></td>
@@ -783,7 +709,7 @@
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
       <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From [2].</td></tr>
   <tr id="err-TOO_MANY_LOOPS"><td class="num"></td>
-      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2].</td></tr>
+      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td></tr>
   <tr id="err-TOO_MUCH_DATA"><td class="num"></td>
       <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From [2].</td></tr>
   <tr id="err-UNDEFINED_FUNCTION"><td class="num"></td>
@@ -801,7 +727,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>13 to verify.</p><table class="features">
+  <div class="panel-body"><p>17 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -853,6 +779,30 @@
       <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>STEP is optional: 1 when it is omitted [1] pp. 9-10.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT names the variable of its FOR [1] p. 9; it must be "precisely the same one" [3] p. 21, [4] p. 36.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code></td>
+      <td>The formulas "are evaluated once and for all upon entering the FOR statement" [3] p. 21; the same in [4] p. 37. Also checked on DTSS-Win (TESTF2).</td>
+<td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>Value of the last passage</code></td>
+      <td>The variable keeps the value of the last passage through the loop: 9.25 after <code>FOR X4 = 6 TO 9.486 STEP 1/4</code>, 3 after <code>FOR X = 8 TO 3 STEP -1</code>; a loop that is not run leaves the first value minus the step [2] p. 30. Checked on DTSS-Win (compiler of February 1965): 2 after <code>FOR X = 1 TO 2 STEP .5</code>, 3 after <code>FOR I = 1 TO 3</code> (TESTF1). [3] and [4] do not say.</td>
+<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or for crossed loops [2] appendix A (Part II of [1] is missing).</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Opens a nested loop</code></td>
+      <td>Checked on DTSS-Win (compiler of February 1965): <code>FOR I = 1 TO 2</code> with <code>FOR I = 1 TO 3</code> inside it is accepted, with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The manuals do not say.</td>
+<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Keyboard</th></tr>
@@ -885,6 +835,17 @@
       <td><code>None</code> <span class="tag warning">to verify</span></td>
       <td>No string variables: text appears only as labels in PRINT. Strings came with the 4th edition.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>Yes</code></td>
+      <td>A subroutine may call another [3] p. 28, [4] p. 49. Checked on DTSS-Win (compiler of February 1965).</td>
+<td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine correctly all the same (TESTF4: 3 2 1 DONE): the manual forbids what the compiler happens to do.</td>
+<td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -2517,9 +2478,157 @@
 </div>
 </dialog>
 
+<dialog class="panel" id="program" aria-labelledby="program-title">
+  <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body">
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>p</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0FD4</code></td>
+    <td>Start of the object program, compiled upward from here, 3 words per line plus the code of the statement.</td><td><code>ploc</code>. The source text is translated, not kept here.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>uloc</code></td>
+    <td>start</td>
+    <td class="nowrap"></td>
+    <td>Beginning of the source text, moved just below the symbol table (vartab) at start: three 6-bit characters per word.</td><td>Pointer kept in memory; its address is in the constants of BA-3.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>exir</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0B9C</code></td>
+    <td>Slots of the FOR statements: 104 words, 4 per FOR (26).</td><td>Run-time area that starts at 4100 octal, after the 860-word output buffer <code>exo</code>.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>rst</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0CB0</code></td>
+    <td>Bottom of the GOSUB stack (word 0: address of the RETURN BEFORE GOSUB routine).</td><td>Run-time area, after exo, exir, exu (100), temp (22) and ws (50).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>xr21</code></td>
+    <td>current</td>
+    <td class="nowrap"></td>
+    <td>Pointer of the GOSUB stack: index register X1 of group 2, starts at 1.</td><td>A register, not a memory location; it must be preserved during the whole run (BA-1 p. 0).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>exl</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0D52</code></td>
+    <td>End of the GOSUB stack: 162 words after rst; the generated constants start here.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>d</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0E80</code></td>
+    <td>Data region: 256 words (128 numbers) of the DATA numbers, read from the disk 128 words at a time; at most 20 records (1280 numbers).</td><td>Kept at a multiple of 64 words.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>dimx</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0F9E</code></td>
+    <td>Dimension table: one pair of words per array letter (location of the first element; columns and rows).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>top</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1FFF</code></td>
+    <td>Top of lower memory (8K words).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>fixed table</td>
+      <td>Table <code>exir</code> in the run-time area: 104 words, one slot of 4 words reserved for each FOR statement of the program (26 slots).</td>
+      <td class="num">4</td>
+      <td>13 levels</td>
+      <td>TOO MANY LOOPS</td>
+      <td>NEXT WITHOUT FOR</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0, 19-21, 30), the compiler that DTSS-Win runs. The loop variable is an ordinary variable. Each FOR statement gets its own slot, at compile time, where FOR stores the limit and the step; NEXT, compiled in line, adds the step, compares with the limit and branches back. The 27th FOR statement gives TOO MANY LOOPS (no slot left). While compiling, a table of word triples (<code>n</code>, 42 words: the variable, the start of the loop, the slot) holds the open loops: NEXT must name the variable of the innermost one (NOT MATCHED WITH FOR), a 14th loop open at once gives TOO MANY LOOPS, and nothing checks whether the variable is already the variable of an open loop (so TESTF3 is accepted). No stack is used at run time. Tested on DTSS-Win: 13 nested loops run, the 14th gives <code>TOO MANY LOOPS IN 140</code> (TESTF6, TESTF7).</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td>basic stack</td>
+      <td>Stack <code>rst</code> in the run-time area, from <code>rst</code> to <code>exl</code> (the generated constants): 162 words, pointer in index register X1 of group 2 (<code>xr21</code>).</td>
+      <td class="num">1</td>
+      <td>161 levels</td>
+      <td>GOSUB NESTED TOO DEEPLY</td>
+      <td>RETURN BEFORE GOSUB</td>
+      <td>A subroutine may call another [3] p. 28. Too many GOSUB without RETURN: GOSUB NESTED TOO DEEPLY; a RETURN with no GOSUB: RETURN BEFORE GOSUB, both while the program runs [3] p. 36. The depth is not given by [3]: on DTSS-Win (compiler of February 1965) the 162nd nested GOSUB gives <code>GOSUBS NESTED TOO DEEPLY IN 120</code> (TESTF5), so 161 levels. The listing of February 1965 [7] explains it (BA-1 p. 0, BA-2 p. 46, BA-3 p. 105): word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine and the pointer starts at 1; GOSUB pushes the return address unless the pointer has reached 162 (GOSUBS NESTED TOO DEEPLY); RETURN pops a word and jumps to it, so with nothing pushed it jumps to the error routine. Nothing checks whether a subroutine is already active, which is why recursion works on DTSS-Win. A subroutine must be left only by RETURN, and it must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+  <tr id="cs-USER_FUNCTION"><td>Single-line user function</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td></td>
+      <td>DEF FNA to FNZ: up to 26 functions of exactly one argument, on one line, anywhere in the program [1] p. 13, [9]. Where the argument is kept during the call is not documented.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Limit</td><td></td><td>Final value after TO, a floating-point number of two words, computed once by FOR.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Step</td><td></td><td>Value after STEP (1 when omitted), two words, computed once by FOR.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Subroutine call: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">1</td>
+      <td>Return address</td><td></td><td>Location in the object program to go back to.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+</div>
+</dialog>
 
 
 
+
+<dialog class="panel" id="procedures" aria-labelledby="procedures-title">
+  <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<div class="procedure" id="proc-DTSS_OCT1964_CORRECT">
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+<div class="md"><p>The three kinds of correction of [2] p. 21 (changing, inserting and deleting a line):</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: BASIC (1 October 1964), 21.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_CONTINUE_SAVED">
+  <h3>Go on with a saved program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>SAVE</code> <small>monitor</small></li>
+  <li>Later, in a new session:</li>
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD at any time). <small>→ READY.</small></li>
+</ol>
+<div class="md"><p>A program saved in one session is taken up again in a later one [2] p. 20:</p></div><p><small>Source: BASIC (1 October 1964), 20.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_NEW_PROGRAM">
+  <h3>Write and run a new program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name (LINEAR). <small>→ READY.</small></li>
+  <li>Type the program, each line starting with its line number (at most five digits, no spaces, at the very beginning of the line).</li>
+  <li><code>RUN</code> <small>monitor</small> <small>→ A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.</small></li>
+</ol>
+<div class="md"><p>The session of [2] pp. 17-19 (the answers after the dashes are typed by the user):</p></div><p><small>Source: BASIC (1 October 1964), 17-19.</small></p></div>
+</div>
+</dialog>
 
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -2555,7 +2664,7 @@
       <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements.</td></tr>
+      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
   <tr>      <td><code>DARTMOUTH_3ED_layer</code></td>
       <td class="st-complete">complete</td>
       <td>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</td></tr>
@@ -2570,10 +2679,10 @@
       <td>The change of sign now comes after the power (source [5]).</td></tr>
   <tr><td rowspan="3">Variables in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-to_do">to be entered</td>
-      <td>Compiled program: to be taken from the listings [7].</td></tr>
+      <td>Compiled program: to be taken from the listings [7]. The manuals do not describe the memory of the time-sharing system: no memory areas or pointers are entered.</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
-      <td class="st-to_do">to be entered</td>
-      <td>To be taken from the listings [7].</td></tr>
+      <td class="st-partial">partial</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer.</td></tr>
   <tr>      <td><code>DARTMOUTH_3ED_layer</code></td>
       <td class="st-to_do">to be entered</td>
       <td>Not documented.</td></tr>
@@ -2581,8 +2690,8 @@
       <td class="st-to_do">to be entered</td>
       <td>The program is kept as text; its format on the disk is to be taken from the listings [7].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
-      <td class="st-to_do">to be entered</td>
-      <td>To be taken from the listings [7].</td></tr>
+      <td class="st-partial">partial</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0-7; INFERRED): the source is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, STX) followed by the code of the statement. The fields of a line are not entered as rows. The table s2 (BA-3 lines 1284-1360) gives the internal 6-bit codes: digits 0-9, letters A-I 17-25, J-R 33-41, S-Z 50-57; the blank and the tab are deleted (outside quotes, which are copied exactly), carriage return ends the line and starts the compilation, the round brackets become 61 and 62, the codes of the square brackets; question mark, bell, line feed and fill are marked -63 and deleted from the line (bell and line feed "never input"); checked on the scan, where positions 18 and 44 are B and * (the transcription has "a" and "+").</td></tr>
   <tr>      <td><code>DARTMOUTH_3ED_layer</code></td>
       <td class="st-to_do">to be entered</td>
       <td>Not documented.</td></tr>
@@ -2599,18 +2708,27 @@
       <td class="st-not_applicable">does not exist</td>
       <td>No sound.</td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>GE235</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>Two versions of the commands of the time-sharing system: October 1964 [2] pp. 17-21 and 1965 (GE manual [3] appendix C and the Datanet-30 listing [12]). Only the commands that BASIC uses are described; the others are named in the notes of the firmware.</td></tr>
+  <tr><td rowspan="3">Loops and subroutines in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR, GOSUB and DEF FN with their errors and depth, from the manuals ([2] for what Part II of [1] would have said). Compiled program: where the state is kept is not documented (the listings [7] may say).</td></tr>
+  <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR from the compiler listing of February 1965 [7]: a slot of 4 words for each FOR statement, 13 loops open at once at most (tested on DTSS-Win). GOSUB and DEF FN as in the 1st edition.</td></tr>
+  <tr>      <td><code>DARTMOUTH_3ED_layer</code></td>
+      <td class="st-partial">partial</td>
+      <td>GOSUB can now be nested [3] pp. 28, 36: a stack of 161 return addresses, from the listing [7] and tested on DTSS-Win. DEF FN still from the manuals.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 43 of 56 entries have at least one usage example; 41 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 40 of 44 entries have at least one usage example; 38 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>

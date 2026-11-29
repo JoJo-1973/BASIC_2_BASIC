@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General Electric GE-225 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -32,10 +32,73 @@
   <tbody>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC (1st edition)</a>
 <span class="tag solid">default</span></td>
-      <td>other</td><td class="num">42</td><td>Compiler on the time-sharing system.</td></tr>
+      <td>other</td><td class="num">37</td><td>Compiler on the time-sharing system.</td></tr>
   </tbody>
 </table>
 
+<section class="firmware" id="firmware">
+<h2>Firmware: Dartmouth Time-Sharing System (May 1964) <small>operating system</small></h2>
+<div class="md"><p>The time-sharing system that ran the first BASIC, as the manual of May 1964 describes it to the user [1] pp. 16-18. The commands are typed at the Teletype at the start of a line, without a line number, and followed by RETURN; a line that starts with a line number is a line of the program. The manual names only the five commands that a BASIC user needs; HELLO asks for the language system, so the system was not only for BASIC.</p></div><dl class="facts">
+<dt>Parsing</dt><dd>whole line: the line is analyzed completely before anything is executed</dd><dt>Prompt</dt><dd><code>READY. (at the end of the HELLO dialogue)</code></dd></dl>
+
+
+<h3>Commands</h3>
+<table>
+  <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td><td>Start a session</td>
+      <td><pre class="syntax"><span class="lit">HELLO</span></pre>
+          <p class="manual">As written: <code>HELLO</code></p>
+</td>
+      <td><p>Starts the dialogue in which the system asks for the user number, the problem name, the system and whether the program is new or old (the user's answers after the dashes):</p>
+<p><code>USER NO.--446425
+PROBLEM NO.--M36-2
+SYSTEM--BASIC
+TYPE OR OLD--TYPE
+READY.</code></p>
+<p>The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, OLD brings back a saved one. HELLO is typed only to start a new problem, not to correct a program.</p> <small>(BASIC Instruction Manual, May 1964 (First Draft), p. 16-18)</small></td>
+      <td><a href="../actions.html#SESSION_START" class="action-code">SESSION_START</a>, <a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">2</td><td>Run</td>
+      <td><pre class="syntax"><span class="lit">RUN</span></pre>
+          <p class="manual">As written: <code>RUN</code></p>
+</td>
+      <td>Compiles and runs the program. The answers are preceded by the user number and the problem name, and followed by the time used, rounded to the second: <code>TIME: 0 SECS.</code> Errors found while compiling are printed instead of the answers. <small>(BASIC Instruction Manual, May 1964 (First Draft), p. 17)</small></td>
+      <td><a href="../actions.html#PROG_RUN" class="action-code">PROG_RUN</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">3</td><td>List</td>
+      <td><pre class="syntax"><span class="lit">LIST</span></pre>
+          <p class="manual">As written: <code>LIST</code></p>
+</td>
+      <td>Types the current version of the program. <small>(BASIC Instruction Manual, May 1964 (First Draft), p. 18)</small></td>
+      <td><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">4</td><td>Save</td>
+      <td><pre class="syntax"><span class="lit">SAVE</span></pre>
+          <p class="manual">As written: <code>SAVE</code></p>
+</td>
+      <td>Keeps the program on the disk, under its problem name. A saved program stays available for about a month; it is called back with HELLO and the answer OLD. <small>(BASIC Instruction Manual, May 1964 (First Draft), p. 18)</small></td>
+      <td><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">5</td><td>Stop</td>
+      <td><pre class="syntax"><span class="lit">STOP</span></pre>
+          <p class="manual">As written: <code>STOP</code></p>
+</td>
+      <td>Stops whatever is going on, even while the Teletype is typing at full speed. The letters do not show until the typing has stopped, but the command works. <small>(BASIC Instruction Manual, May 1964 (First Draft), p. 18)</small></td>
+      <td><a href="../actions.html#PROG_BREAK" class="action-code">PROG_BREAK</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+
+
+
+<h3>Line editing keys</h3>
+<table>
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody><tr><td><code>$0D</code> <span class="fw-name" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td><td>RETURN: the computer ignores a typed line until this key is pushed, after each line of the program and after each command [1] p. 16.</td></tr><tr><td><code>$5F</code> <span class="fw-name">_</span></td><td>← (SHIFT + O): erases the last character typed; pushed several times, several characters [1] p. 16.</td></tr><tr><td><code>$7D</code> <span class="fw-name">}</span></td><td>ALT MODE (code 125 on the non-parity keyboard): deletes the whole line typed; it is pushed instead of RETURN [1] p. 16.</td></tr></tbody>
+</table>
+
+</section>
 
 
 
@@ -54,13 +117,13 @@
       <td class="st-not_applicable">does not exist</td>
       <td>Output on paper.</td></tr>
   <tr><td>Firmware commands</td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The commands of the time-sharing system in May 1964 [1] pp. 16-18, the only ones the manual names.</td></tr>
   </tbody>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 </body>
 </html>

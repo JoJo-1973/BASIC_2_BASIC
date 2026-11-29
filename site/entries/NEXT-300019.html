@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -68,18 +68,20 @@
     <p><a href="../actions.html#FLOW_NEXT" class="action-code">FLOW_NEXT</a> End of a counted loop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/NEXT-400014.html">NEXT</a> <small>— One variable only</small></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/NEXT-100016.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/NEXT-200010.html">NEXT</a></div></li>
+<div class="eq-item"><a href="../entries/NEXT-200005.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
+<div class="eq-item"><a href="../entries/NEXT-200039.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
+<div class="eq-item"><a href="../entries/NEXT-200039.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
+<div class="eq-item"><a href="../entries/NEXT-200039.html">NEXT</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/NEXT-200044.html">NEXT</a></div></li>
+<div class="eq-item"><a href="../entries/NEXT-200113.html">NEXT</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/NEXT-15.html">NEXT</a></div></li>
     </ul>
@@ -89,6 +91,7 @@
 <h2>Tables</h2>
 <ul class="entry-tables">
   <li><a href="../dialects/APPLE1_BASIC_C.html#variables">Variables in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#variables">Variables in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">Variables in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#variables">Variables in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action FLOW_NEXT</small></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action FLOW_NEXT</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -96,19 +99,19 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC C)</small></td>
-      <td>There is no FOR with the variable. <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator). <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC C)</small></td>
       <td>A NEXT with no corresponding FOR [1] p. 14. <small>Parameter: <code class="par">var</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>There is no FOR with the variable. <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator). <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A NEXT with no corresponding FOR [1] p. 14. <small>Parameter: <code class="par">var</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>There is no FOR with the variable. <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator). <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A NEXT with no corresponding FOR [1] p. 14. <small>Parameter: <code class="par">var</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
-      <td>There is no FOR with the variable. <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator). <small>Parameter: <code class="par">var</code>.</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>BAD_NEXT</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A NEXT with no corresponding FOR [1] p. 14. <small>Parameter: <code class="par">var</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
@@ -130,7 +133,21 @@
 <figcaption>[1] p. 11.
 <small>Source: Preliminary Apple BASIC Users Manual, 11.</small></figcaption></figure>
 
-
+<h2>Notes</h2>
+<ul class="feature-notes">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">The variable after NEXT</a>: <code>Required</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">The variable after NEXT</a>: <code>Required</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The variable after NEXT</a>: <code>Required</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">The variable after NEXT</a>: <code>Required</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">Value of the loop variable after the last iteration</a>: <code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">Value of the loop variable after the last iteration</a>: <code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value of the loop variable after the last iteration</a>: <code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value of the loop variable after the last iteration</a>: <code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">NEXT must match the innermost open loop</a>: <code>Yes</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">NEXT must match the innermost open loop</a>: <code>Yes</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">NEXT must match the innermost open loop</a>: <code>Yes</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">NEXT must match the innermost open loop</a>: <code>Yes</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+</ul>
 <h2>Related entries</h2>
 <ul><li>Opened by: <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></li></ul>
 
@@ -151,8 +168,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

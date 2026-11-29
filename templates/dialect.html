@@ -16,6 +16,22 @@
 <strong>After:</strong> {% if a.epilogue is none %}<em>not entered</em>{% elif a.epilogue == '' %}nothing{% else %}<code>{{ a.epilogue }}</code>{% endif %}.{% if a.evidence %} {{ ev_mark(a.evidence) }}{% endif %}{% if a.notes %} {{ (a.notes)|mdi }}{% endif %}</p>{% endif %}
 {% endmacro %}
 
+{% macro pointer_table(items) %}
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  {% for p in items %}
+  <tr class="{{ 'ptr-mem' if p.address is not none else ('ptr-fixed' if p.fixed_value is not none else 'ptr-unknown') }}">
+    <td><code>{{ p.name }}</code>{% if p.variable_kind %} <small>({{ p.variable_kind.name|lower }})</small>{% endif %}</td>
+    <td>{{ p.kind|lower }}</td>
+    <td class="nowrap">{% if p.address is not none %}<span class="tag" title="A pointer kept in memory">pointer</span> <code>${{ '%04X'|format(p.address) }}</code> <small>{{ p.size }} {{ 'byte' if p.size == 1 else 'bytes' }}{% if p.byte_order %}, {{ p.byte_order|lower }}-endian{% endif %}</small>
+        {% elif p.fixed_value is not none %}<span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>${{ '%04X'|format(p.fixed_value) }}</code>{% endif %}</td>
+    <td>{{ (p.points_to)|mdi }}</td><td>{{ (p.notes)|mdi }}</td><td class="ev-col">{{ ev_mark(p.evidence) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
 {% macro layout_table(fields) %}
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -54,7 +70,9 @@
   {% if charsets %}<a href="#characters" data-panel>Character codes</a>{% endif %}
   {% if screen_grids %}<a href="#screens" data-panel>Screen codes</a>{% endif %}
   {% if key_codes %}<a href="#keys" data-panel>Keyboard codes</a>{% endif %}
-  {% if program_layout %}<a href="#program" data-panel>Program in memory</a>{% endif %}
+  {% if card_codes %}<a href="#cards" data-panel>Card codes</a>{% endif %}
+  {% if program_layout or pointers.PROGRAM or pointers.OTHER or memory_areas.PROGRAM %}<a href="#program" data-panel>Program in memory</a>{% endif %}
+  {% if control_structures %}<a href="#control" data-panel>Loops and subroutines</a>{% endif %}
   {% if musical_notes %}<a href="#notes" data-panel>Musical notes</a>{% endif %}
   {% if procedures %}<a href="#procedures" data-panel>Procedures <small>{{ procedures|length }}</small></a>{% endif %}
   {% for x in custom %}<a href="#custom-{{ x.t.code }}" data-panel>{{ x.t.title }}</a>{% endfor %}
@@ -232,9 +250,10 @@
   {% endfor %}
   </tbody>
 </table>
-{% if memory_areas.VARIABLES or variable_kinds|selectattr("layouts")|list %}
+{% if memory_areas.VARIABLES or pointers.VARIABLES or variable_kinds|selectattr("layouts")|list %}
 <h3>Variables area in memory</h3>
 {{ area_ends(memory_areas.VARIABLES) }}
+{% if pointers.VARIABLES %}{{ pointer_table(pointers.VARIABLES) }}{% endif %}
 {% endif %}
 {% for x in variable_kinds if x.layouts %}
 <h3>{{ x.v.name }} in memory</h3>
@@ -426,11 +445,59 @@
 {% endcall %}
 {% endif %}
 
-{% if program_layout %}
+{% if program_layout or pointers.PROGRAM or pointers.OTHER or memory_areas.PROGRAM %}
 {% call panel("program", "Program in memory") %}
 {{ area_ends(memory_areas.PROGRAM) }}
-<h3>Program line</h3>
-{{ layout_table(program_layout) }}
+{% if pointers.PROGRAM %}<h3>Pointers and boundaries</h3>
+{{ pointer_table(pointers.PROGRAM) }}{% endif %}
+{% if pointers.OTHER %}<h3>Other pointers</h3>
+{{ pointer_table(pointers.OTHER) }}{% endif %}
+{% if program_layout %}<h3>Program line</h3>
+{{ layout_table(program_layout) }}{% endif %}
+{% endcall %}
+{% endif %}
+
+{% if control_structures %}
+{% call panel("control", "Loops and subroutines in memory") %}
+<table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  {% for x in control_structures %}
+  <tr id="cs-{{ x.kind.code }}"><td>{{ x.kind.name }}</td>
+      <td>{% if x.c.storage %}{{ x.c.storage|lower|replace('_', ' ') }}{% else %}<small>not known</small>{% endif %}</td>
+      <td>{{ (x.c.location)|mdi }}{% if x.variable_kind %} <small>({{ x.variable_kind.name|lower }})</small>{% endif %}</td>
+      <td class="num">{{ x.c.frame_size if x.c.frame_size is not none else '' }}</td>
+      <td>{% if x.c.depth_limit == 'FIXED' %}{{ x.c.max_depth }} levels{% elif x.c.depth_limit == 'MEMORY' %}limited by memory{% elif x.c.depth_limit == 'UNLIMITED' %}unlimited{% else %}<small>not known</small>{% endif %}</td>
+      <td>{% if x.overflow %}{{ x.overflow.message or x.overflow.code }}{% endif %}</td>
+      <td>{% if x.underflow %}{{ x.underflow.message or x.underflow.code }}{% endif %}</td>
+      <td>{{ (x.c.description)|mdi }}</td><td class="ev-col">{{ ev_mark(x.c.evidence) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% for x in control_structures if x.fields %}
+<h3>{{ x.kind.name }}: fields of one entry</h3>
+{{ layout_table(x.fields) }}
+{% endfor %}
+{% endcall %}
+{% endif %}
+
+{% if card_codes %}
+{% call panel("cards", "Punched-card codes") %}
+<p class="note">Rows punched in one column of the card (manual's notation), the value the card reader gives to the program, and the software code of the same character.</p>
+<table class="cardcodes">
+  <thead><tr><th>Character</th><th>Name</th><th>Punches</th><th class="num">Value read</th><th class="num">Software code</th>{% if card_codes|selectattr("machine")|list %}<th>Machine</th>{% endif %}<th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  {% for c in card_codes %}
+  <tr><td class="cc-char"><code>{{ c.character }}</code></td><td>{{ c.name or '' }}</td>
+      <td class="nowrap">{% if c.punches %}<code>{{ c.punches }}</code>{% endif %}</td>
+      <td class="num">{{ c.value if c.value is not none else '' }}</td>
+      <td class="num">{% if c.char_code is not none %}{{ c.char_code }} <small>(${{ '%02X'|format(c.char_code) }})</small>{% endif %}</td>
+      {% if card_codes|selectattr("machine")|list %}<td>{{ c.machine.name if c.machine else 'all' }}</td>{% endif %}
+      <td>{{ (c.notes)|mdi }}</td>
+      <td class="ev-col">{{ ev_mark(c.evidence) }}{% if c.evidence == 'INFERRED' %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
 {% endcall %}
 {% endif %}
 

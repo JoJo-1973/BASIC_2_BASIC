@@ -61,7 +61,7 @@ SOURCES = [
     (3, "ZX80 character set", "Wikipedia", None, None, "WEB",
      "https://en.wikipedia.org/wiki/ZX80_character_set", None),
     (4, "ZX80 keyboard layout", "Grant Searle", None, None, "IMAGE", None,
-     "Drawing of the original keyboard legends: data/sources/zx80_keyboard.png"),
+     "Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png"),
 ]
 
 SYS_NOTE_LIST = (" In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, "
@@ -183,6 +183,36 @@ FEATURES = [
     ("VARIABLE_TAB_STOPS", "No", True, None),
     ("ARRAY_BASE", "0", True, "`DIM A(n)` creates the elements A(0) to A(n)."),
     ("STRING_STORAGE", "Dynamic", False, "Strings of any length, the empty string included; no DIM for strings."),
+    ("FOR_STEP", "No", True, "The counter always increases by 1."),
+    ("NEXT_VARIABLE", "Required", True, "NEXT without a variable is a syntax error."),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, "The limit is stored in the loop variable when FOR runs."),
+    ("FOR_VALUE_AFTER_LOOP", "Limit + 1", True, None),
+    ("FOR_NESTING_CHECK", "No", True, "NEXT looks only at the variable it names; the nesting of loops is not checked."),
+    ("FOR_REENTRY", "Restarts the loop", True, "A second FOR on the same letter rewrites the same variable (value, limit and line)."),
+    ("GOSUB_NESTING", "Yes", True, None),
+    ("GOSUB_RECURSION", "Yes", True, None),
+]
+
+# Loops and subroutines in memory (ROM listing [2]: FOR L08C4, NEXT L08F9, GOSUB L0943, RETURN L0965).
+# kind, storage, location, frame_size, depth_limit, max_depth, overflow, underflow, variable_kind, description, fields
+CONTROL_STRUCTURES = [
+    ("FOR", "VARIABLES_AREA", "In the variables area: the loop variable itself.", 7, None, None, "OUT_OF_MEMORY",
+     "NEXT_WITHOUT_FOR", "LOOP_CONTROL",
+     "There is no loop stack. FOR turns the variable into a loop variable (bit 7 of the letter byte set: pattern 111xxxxx) "
+     "holding the current value, the limit and the line to go back to. If the letter was already a plain variable, FOR "
+     "makes room for 4 more bytes. NEXT finds the variable, reports 1 (NEXT without FOR) when bit 7 is not set, adds 1, "
+     "compares with the limit and goes back to the stored line while the limit is not exceeded. The body always runs "
+     "at least once.",
+     [("Value", 1, 2, "LITTLE", "Current value of the counter."),
+      ("Limit", 3, 2, "LITTLE", "Limit given after TO."),
+      ("Line", 5, 2, "LITTLE", "Line after the FOR line, where NEXT goes back (PPC+1).")]),
+    ("GOSUB", "MACHINE_STACK", "The Z80 stack, below the return address of the command routine.", 2, "MEMORY", None,
+     "OUT_OF_MEMORY", "RETURN_WITHOUT_GOSUB", None,
+     "GOSUB pushes the number of the next line (a line holds one statement) and goes to the line; it then checks that 6 "
+     "bytes are free (TEST-ROOM), otherwise reports 4. RETURN pops the number: if its high byte is $3F (the marker "
+     "pushed at start-up) it reports 7, otherwise it goes to that line. Only memory limits the depth. CLEAR and RUN "
+     "do not empty the stack.",
+     [("Return line", 0, 2, "LITTLE", "Line number to go back to.")]),
 ]
 
 ERRORS = [
@@ -232,18 +262,27 @@ def EE(code, cause=None, verified=False, form=None, par=None, remove=False):
 # (error= in the parameters). verified=True only where the data already said so.
 ENTRY_ERRORS = {
     "LIST": [EE(c, "An error while computing n is not reported.", True, par="n", remove=True)
-             for c in ("VARIABLE_NOT_FOUND", "SUBSCRIPT_OUT_OF_RANGE", "OVERFLOW")],
-    "LET": [EE("OUT_OF_MEMORY", "No room for a new variable or for a longer string.")],
-    "PRINT": [EE("SCREEN_FULL", "No more room on the upper part of the screen.", True)],
+             for c in ("VARIABLE_NOT_FOUND", "SUBSCRIPT_OUT_OF_RANGE", "OVERFLOW")] +
+            [EE("OUT_OF_MEMORY", "No room to add a character to the display file (PRINT-A tests the room for every character).", True)],
+    "LET": [EE("OUT_OF_MEMORY", "No room for a new variable or for a longer string (BC-SPACES).", True)],
+    "PRINT": [EE("SCREEN_FULL", "No more room on the upper part of the screen.", True),
+              EE("OUT_OF_MEMORY", "No room to add a character to the display file (PRINT-A tests the room for every character).", True)],
     "INPUT": [EE("INPUT_AS_COMMAND", "Used as a command, outside a program.", True),
-              EE("OUT_OF_MEMORY", "No room for a new variable or for a longer string.")],
-    "GO SUB": [EE("OUT_OF_MEMORY", "No room for the return address.")],
+              EE("OUT_OF_MEMORY", "No room for the input line, or for a new variable or a longer string.", True)],
+    "GO SUB": [EE("OUT_OF_MEMORY", "Fewer than 6 bytes free after the return address is stacked.", True)],
     "RETURN": [EE("RETURN_WITHOUT_GOSUB", "No GO SUB to go back to.", True)],
-    "FOR...TO": [EE("OUT_OF_MEMORY", "No room for a new control variable.")],
+    "FOR...TO": [EE("OUT_OF_MEMORY", "No room for a new control variable (done by LET). The 4 bytes added to a variable that already "
+                    "exists are not tested.", True)],
+    "NEXT": [EE("VARIABLE_NOT_FOUND", "The variable does not exist (LV-FIND).", True)],
     "STOP": [EE("STOP", "Always: it is the report STOP gives.", True)],
-    "DIM": [EE("OUT_OF_MEMORY", "No room for the array."),
-            EE("SUBSCRIPT_OUT_OF_RANGE", "Negative size.", True)],
+    "DIM": [EE("OUT_OF_MEMORY", "No room for the array.", True),
+            EE("SUBSCRIPT_OUT_OF_RANGE", "Size above 255 or negative (the high byte of the size must be 0).", True)],
+    "CHR$": [EE("OUT_OF_MEMORY", "No room in the workspace for the result: the function returns the empty string and the "
+                "report is given when the statement ends.", True)],
+    "STR$": [EE("OUT_OF_MEMORY", "No room in the workspace for the result: the function returns the empty string and the "
+                "report is given when the statement ends.", True)],
     "/": [EE("OVERFLOW", "Division by zero.", True)],
+    "**": [EE("OVERFLOW", "Negative exponent (even 1 ** -1), or a partial product outside the range.", True)],
 }
 
 # Keywords: text, token (hexadecimal code or None), notes
@@ -305,7 +344,7 @@ ABBREVIATIONS = {
 
 
 # ---------------------------------------------------------------------
-# Machine character set (source: image data/sources/zx80_charset.png)
+# Machine character set (source: image data/sources/zx80/zx80_charset.png)
 # 8x8 bitmaps: 8 bytes in hexadecimal, one row per byte, bit 7 = leftmost pixel.
 # The first 64 glyphs are codes 0-63, the other 64 are codes 128-191 (inverse).
 # ---------------------------------------------------------------------
@@ -487,6 +526,24 @@ MEMORY_AREAS = [
     ("PROGRAM", "", "$00, $00", None),
     ("VARIABLES", "", "$80", None),
 ]
+# memory pointers (ROM listing [2], system variables): area, name, kind, address, size, byte order, fixed value,
+# points to, notes
+POINTERS_EVIDENCE = "INFERRED"
+MEMORY_POINTERS = [
+    ("PROGRAM", "PROGRAM_START", "START", None, None, None, 0x4028, "First byte of the first line.",
+     "The program follows the 40 ($28) system variables; the start is fixed."),
+    ("PROGRAM", "VARS", "END", 0x4008, 2, "LITTLE", None, "First byte after the last program line (= start of the variables).",
+     "No end marker in the program: the end is the start of the variables."),
+    ("PROGRAM", "CH_ADD", "CURRENT", 0x4026, 2, "LITTLE", None, "Address of the next character to be interpreted.", None),
+    ("PROGRAM", "PPC", "CURRENT", 0x4002, 2, "LITTLE", None, "Line number (not an address) of the current line.", None),
+    ("VARIABLES", "VARS", "START", 0x4008, 2, "LITTLE", None, "First byte of the variables area.",
+     "Numbers, strings, arrays and loop variables are in the same area, one after the other."),
+    ("VARIABLES", "E_LINE", "END", 0x400A, 2, "LITTLE", None,
+     "First byte after the end marker $80 (= start of the edit line).", None),
+    ("OTHER", "D_FILE", "START", 0x400C, 2, "LITTLE", None, "Start of the display file.", None),
+    ("OTHER", "DF_EA", "OTHER", 0x400E, 2, "LITTLE", None, "Start of the lower screen.", None),
+    ("OTHER", "DF_END", "END", 0x4010, 2, "LITTLE", None, "End of the display file.", None),
+]
 # program line: name, offset, size, byte order, description (None = variable)
 PROGRAM_LAYOUT = [
     ("Line number", 0, 2, "BIG", None),
@@ -539,6 +596,7 @@ LAYER_TABLES = [
                                  "(MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT "
                                  "and the position in the matrix. The unshifted key codes of the other planes and the way a program "
                                  "can read the keys (the routine at $013F, or IN on port $FE) are not entered."),
+    ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing [2]."),
     ("ERRORS", "COMPLETE", "Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command)."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", None),
     ("VARIABLE_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE)."),
@@ -1161,6 +1219,10 @@ def generate():
     for cc in zx80_character_codes():
         w(row("character_code", cc))
     w("")
+    for area, name, kind, addr, size, order, fixed, points, notes in MEMORY_POINTERS:
+        w(row("memory_pointer", dict(layer_id=layer_id, area=area, name=name, kind=kind, address=addr, size=size,
+                                     byte_order=order, fixed_value=fixed, points_to=points, notes=notes,
+                                     evidence=POINTERS_EVIDENCE)))
     for area, prologue, epilogue, notes in MEMORY_AREAS:
         w(row("memory_area", dict(layer_id=layer_id, area=area, prologue=prologue, epilogue=epilogue, notes=notes,
                                   evidence=MEMORY_EVIDENCE)))
@@ -1205,6 +1267,15 @@ def generate():
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
                                      variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes)))
     w("")
+    for (kcode, storage, loc, fsize, dlimit, maxd, ovf, unf, vk, descr, fields) in CONTROL_STRUCTURES:
+        w(f"INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, "
+          f"overflow_error, underflow_error, variable_kind_id, description, evidence) "
+          f"SELECT {layer_id}, id, {q(storage)}, {q(loc)}, {fsize}, {q(dlimit)}, {q(maxd)}, {q(ovf)}, {q(unf)}, "
+          f"{next(v[0] for v in VARIABLE_KINDS if v[1] == vk) if vk else 'NULL'}, {q(descr)}, 'INFERRED' FROM control_structure_kind WHERE code = {q(kcode)};")
+        for k, (fname, off, size, order, fdescr) in enumerate(fields, start=1):
+            w(f"INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) "
+              f"SELECT cs.id, {k}, {q(fname)}, {off}, {size}, {q(order)}, {q(fdescr)}, 'INFERRED' FROM control_structure cs "
+              f"JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = {layer_id} AND sk.code = {q(kcode)};")
     for code, value, verified, notes in FEATURES:
         w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) "
           f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")

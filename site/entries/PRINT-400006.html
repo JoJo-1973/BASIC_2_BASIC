@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRINT · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/ON-400012.html" title="Previous entry (←)">‹ <span>ON</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">14 / 40</a>
+<a class="next" rel="next" href="../entries/READ-400018.html" title="Next entry (→)"><span>READ</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<h1><span class="entry-name">PRINT</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Prints numbers, quoted strings and spaces on the terminal.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+<div class="md"><p><code>,</code> moves to the next zone of 14 columns, <code>;</code> joins the items; items can also follow each other with no separator. A <code>,</code> or <code>;</code> at the end suppresses the new line.</p></div>  <pre class="syntax"><span class="kw">PRINT</span><span class="meta">[</span><span class="meta">&lt;</span><span class="par">item</span> <span class="meta">|</span> <span class="par">text</span> <span class="meta">|</span> <span class="kw">TAB(</span><span class="par">column</span><span class="lit">)</span> <span class="meta">|</span> <span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></pre>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">item</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Numeric expression, printed with a space before and after; a minus sign if negative.</td>
+    </tr>
+    <tr>
+      <td><code class="par">text</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>string literal</td>
+      <td></td>
+      <td>Characters between quotes, printed as they are.</td>
+    </tr>
+    <tr>
+      <td><code class="par">column</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression<br><small>truncated to integer</small></td>
+      <td></td>
+      <td>Column to move to (rounded down); nothing happens if the head is already past it.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> Write to the screen
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/PRINT-100010.html">PRINT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/PRINT-200002.html">PRINT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/PRINT-200042.html">PRINT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/PRINT-200059.html">PRINT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/PRINT-200062.html">PRINT</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/PRINT-200099.html">PRINT</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/PRINT-8.html">PRINT</a></div></li>
+    </ul>
+  </div>
+  <div class="action">
+    <p><a href="../actions.html#IO_POSITION" class="action-code">IO_POSITION</a> Output from a given position
+<small>— TAB( and zones of 14 columns</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/PRINT-100010.html">PRINT</a> <small>— CSR n</small></div><div class="eq-item"><a href="../entries/CSR-100025.html">CSR</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/PRINT-200062.html">PRINT</a> <small>— TAB(n)</small></div><div class="eq-item"><a href="../entries/TAB-200076.html">TAB</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+  <div class="action">
+    <p><a href="../actions.html#IO_FORMAT" class="action-code">IO_FORMAT</a> Format of the displayed numbers
+<span class="tag">partial</span><small>— Fixed: 6 digits, E format outside 0.1-999999</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/SET-100021.html">SET</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
+      <td>A calculation in the expression overflows. <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a></td>
+      <td>A variable or array met for the first time is created and there is no room for it. <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>BS</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>/0</code></a></td>
+      <td>A division by zero in the expression. <small>Parameters: <code class="par">item</code>, <code class="par">column</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/PRINT-400018.html">PRINT</a></td>
+      <td class="tokens"><code>$A2</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/TAB-400022.html">TAB(</a></td>
+      <td class="tokens"><code>$AA</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+
+<h2>Notes</h2>
+<div class="md"><p>Numbers: 6 significant digits, no leading zero (<code>.5</code>), trailing zeros removed; outside 0.1 to 999999 the E format is used (<code>1E6</code>, <code>1E-5</code>: no plus sign) [1] (routine at 0E79H). The terminal line is broken at column 70.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Width of the fixed tabulation zones</a>: <code>14 columns</code> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Variable tab stops</a>: <code>No</code> <span class="tag warning">to verify</span></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/ON-400012.html" title="Previous entry (←)">‹ <span>ON</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">14 / 40</a>
+<a class="next" rel="next" href="../entries/READ-400018.html" title="Next entry (→)"><span>READ</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

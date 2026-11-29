@@ -52,7 +52,8 @@ def category_id(cat):
 def usage_mode(e, explicit=None):
     """entry.usage_mode: an explicit value, else DIRECT for the commands typed at the terminal to manage the
     system (written as COMMAND), PROGRAM for every other statement: in Dartmouth BASIC (a compiler) the line
-    between the two is sharp (decision of the editor, 2026-11-27). STOP is the one exception (key usage)."""
+    between the two is sharp (decision of the editor, 2026-11-27). Since 2026-11-29 the commands of the
+    time-sharing system are no longer entries: they are the firmware of the machines (FIRMWARE_DTSS)."""
     if explicit or e.get("usage"):
         return explicit or e["usage"]
     return {"COMMAND": "DIRECT", "STATEMENT": "PROGRAM"}.get(e["cat"])
@@ -65,12 +66,13 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_DTSSWIN, SRC_HOPL, SRC_TTY33 = (
     ID + k for k in range(1, 11))
 SRC_TTYKB = ID + 11
+SRC_D30 = ID + 12
 SOURCES = [
     (SRC_MAY64, "BASIC Instruction Manual, May 1964 (First Draft)", "John G. Kemeny, Thomas E. Kurtz",
      "Dartmouth College Computation Center", 1964, "MANUAL", "https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf",
      "The first manual, Part I \"For beginners\" only (pages 1-22): 9 statements besides END; Part II (four more "
      "statements, RND, INT, vectors and matrices) is not in the reprint. Facsimile published by T. E. Kurtz in 2000. "
-     "Local copy: data/sources/basicmanual_1964.pdf (scan; the pages cited are the printed ones)."),
+     "Local copy: data/sources/dartmouth/basicmanual_1964.pdf (scan; the pages cited are the printed ones)."),
     (SRC_OCT64, "BASIC (1 October 1964)", "John G. Kemeny, Thomas E. Kurtz", "Dartmouth College Computation Center",
      1964, "MANUAL", "https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf",
      "The 2nd edition manual, 57 pages: 15 statements, error stops (appendix A), limitations (appendix B); "
@@ -82,7 +84,7 @@ SOURCES = [
      "Dartmouth manual is not available: INPUT, RESTORE, MAT, INT as floor, run-time error messages, limitations."),
     (SRC_4ED, "BASIC, 4th Edition (January 1968)", "Dartmouth College", "Dartmouth Publications", 1968, "MANUAL",
      "https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt",
-     "GE-635 version. Read in the text version; local copy of the scan: data/sources/BASIC_4th_Edition_Jan68.pdf."),
+     "GE-635 version. Read in the text version; local copy of the scan: data/sources/dartmouth/BASIC_4th_Edition_Jan68.pdf."),
     (SRC_WIKI, "Dartmouth BASIC", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Dartmouth_BASIC",
      "History of the editions: what each one added."),
     (SRC_KURTZ, "Dartmouth BASIC: summary of language and commands", "Thomas E. Kurtz", "Dartmouth College", 2005,
@@ -92,7 +94,10 @@ SOURCES = [
     (SRC_LISTINGS, "Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)", "transcribed by Thomas E. Kurtz", None, 1965,
      "WEB", "https://dtss.dartmouth.edu/proofed/BASIC/",
      "GE-235 assembly source headed \"telebasic rev. 1, basic and teach combined, 8 feb 65\": between the 2nd and "
-     "the 3rd edition (it already has INPUT)."),
+     "the 3rd edition (it already has INPUT). Local copy: data/sources/dartmouth/BA-1.txt, BA-2.txt, BA-3.txt (the "
+     "\"Page\" numbers cited are those of the transcription). Scan of the printed listing: "
+     "data/sources/dartmouth/BASIC Compiler.pdf (134 pages, from https://dtss.dartmouth.edu/scans/BASIC/; PDF page = "
+     "listing page + 6, e.g. table s2 on PDF pages 125-126) and Basic_Rescans.pdf (4 pages)."),
     (SRC_DTSSWIN, "DTSS-Win simulator", "Thomas E. Kurtz", "Dartmouth College", 2007, "WEB",
      "https://dtss.dartmouth.edu/DTSS-Win.zip",
      "True BASIC simulation of the GE-235 running the original BASIC compiler (BASICCOMPILER.TRU, machine code) "
@@ -101,16 +106,22 @@ SOURCES = [
      1981, "BOOK", "https://doi.org/10.1145/800025.1198404",
      "Kurtz's paper for the ACM HOPL conference of 1978, pp. 515-537: the design of each edition from the 1st to the "
      "6th. It quotes the complete 1st edition manual (June 1964, with Part II: pages 25, 31, 37, 39), the 3rd "
-     "edition manual (1966) and its Supplement (1967). Local copy: data/sources/Kurtz.pdf."),
+     "edition manual (1966) and its Supplement (1967). Local copy: data/sources/dartmouth/Kurtz.pdf."),
     (SRC_TTY33, "Teletype Model 33", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Teletype_Model_33",
      "Typewheel of 64 characters; the keyboard sends 7-bit ASCII but only its upper-case subset: no lower case, no "
      "` { | } ~."),
     (SRC_TTYKB, "33 Keyboard: general description and principles of operation (Section 574-121-100TC, issue 4, "
                 "June 1974)", None, "Teletype Corporation", 1974, "MANUAL", None,
-     "Local copy: data/sources/574-121-100TC - Keyboard Operation.pdf. Figure 3 (the application of ASCII to the "
+     "Local copy: data/sources/dartmouth/574-121-100TC - Keyboard Operation.pdf. Figure 3 (the application of ASCII to the "
      "keyboard: SHIFT and CTRL characters, lockouts, notes 1-7), 5.21-5.28 (how SHIFT and CTRL change the code "
      "elements), figure 12 (typical keyboard). Read by the database chat. The Model 33 typewheel chart "
-     "(data/sources/33-typewheel-chart_orig.jpg) gives the printing characters."),
+     "(data/sources/dartmouth/33-typewheel-chart_orig.jpg) gives the printing characters."),
+    (SRC_D30, "Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)",
+     "Michael D. Busch", "Dartmouth College", 1965, "WEB", None,
+     "Assembly listing of the program of the Datanet-30, the communications computer of the GE-235 that read the "
+     "Teletype lines and recognized the commands (\"Phase four: forty Teletypes\"). Local copy: "
+     "data/sources/dartmouth/D-30 Exec.txt (the line numbers cited are those of the file). Used for the firmware of "
+     "the GE-235: what it states is INFERRED from the code."),
 ]
 
 # ---------------------------------------------------------------------
@@ -145,7 +156,13 @@ LAYERS = [
                "DEF, READ, DATA, DIM, GOSUB, RETURN, REM) and the 10 functions."),
     dict(id=L2, code="DARTMOUTH_2ED_layer", name="Dartmouth BASIC, 2nd edition", kind="LAYER",
          author="John G. Kemeny, Thomas E. Kurtz", year=1964,
-         notes="October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0, more commands."),
+         notes="October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0. The new commands of the time-sharing system (NEW, OLD, CATALOG...) are in the firmware of the GE-235, not in the dialect.\n\n"
+               "Some facts of this layer come from the compiler listing of February 1965 [7], the compiler run by "
+               "DTSS-Win (INFERRED unless tested). It deletes the blanks of a line and chooses the statement by its "
+               "first letter, then checks only part of the word: LET, DATA, DEF, DIM, END, FOR, IF, INPUT, NEXT, "
+               "PRINT, READ, STOP in full, but RETURN only as RET, REM as REM (the rest is the remark), GO TO as GOTO "
+               "and GOSUB as GOSU followed by any one letter (BA-1 pp. 8-12, 22-23). Addresses of the memory "
+               "pointers assume that the listing writes LOC in octal, as it does EQO."),
     dict(id=L3, code="DARTMOUTH_3ED_layer", name="Dartmouth BASIC, 3rd edition", kind="LAYER",
          author="John G. Kemeny, Thomas E. Kurtz", year=1966,
          notes="1966. From the GE manual of January 1967 [3] and Wikipedia [5] (the Dartmouth manual is not "
@@ -350,6 +367,19 @@ FEATURES_1 = [
      "May manual is missing. Subscript 0 came with the 2nd edition."),
     ("STRING_STORAGE", "None", False, "No string variables: text appears only as labels in PRINT. Strings came with "
                                       "the 4th edition."),
+    ("FOR_STEP", "Yes", False, "STEP is optional: 1 when it is omitted [1] pp. 9-10."),
+    ("NEXT_VARIABLE", "Required", False, "NEXT names the variable of its FOR [1] p. 9; it must be \"precisely the same "
+                                         "one\" [3] p. 21, [4] p. 36."),
+    ("FOR_LIMIT_EVALUATED", "Not stated", False, None),
+    ("FOR_VALUE_AFTER_LOOP", "Not stated", False, None),
+    ("FOR_NESTING_CHECK", "Yes", False, "Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or "
+                                        "for crossed loops [2] appendix A (Part II of [1] is missing)."),
+    ("FOR_REENTRY", "Not stated", False, None),
+    ("GOSUB_NESTING", "No", False, "A GOSUB inside a subroutine \"just won't work\" [2] p. 43 (Part II of [1] is "
+                                   "missing). Kurtz [9] writes that GOSUB used a stack; the compiler of February 1965 "
+                                   "(DTSS-Win) nests them."),
+    ("GOSUB_RECURSION", "No", False, "Not even nesting works [2] p. 43. The compiler of February 1965 (DTSS-Win) "
+                                     "runs a recursive subroutine (TESTF4)."),
 ]
 
 ERRORS_1 = [
@@ -367,17 +397,22 @@ ERRORS_1 = [
     ("DIMENSION_TOO_LARGE", "DIMENSION TOO LARGE", "From [2]."),
     ("ILLEGAL_CONSTANT", "ILLEGAL CONSTANT", "More than nine digits, or a number of the wrong form. From [2]."),
     ("ILLEGAL_RELATION", "ILLEGAL RELATION", "The relation of an IF...THEN is wrong. From [2]."),
-    ("ILLEGAL_LINE_NUMBER", "ILLEGAL LINE NUMBER", "A line number of the wrong form or of more than five digits. "
+    ("ILLEGAL_LINE_NUMBER", "ILLEGAL LINE NUMBER", "A line number of the wrong form or of more than five digits (the "
+                                                   "compiler of February 1965 [7] prints ILLEGAL NUMBER, BA-3 p. 91, as "
+                                                   "seen on DTSS-Win). "
                                                    "From [2]."),
     ("ILLEGAL_INSTRUCTION", "ILLEGAL INSTRUCTION", "The word after the line number is not a statement. From [2]."),
     ("ILLEGAL_VARIABLE", "ILLEGAL VARIABLE", "From [2]."),
     ("NO_END", "NO END INSTRUCTION", "From [2]."),
     ("UNDEFINED_FUNCTION", "UNDEFINED FUNCTION", "A function FN is used but never defined with DEF. From [2]."),
-    ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]."),
+    ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]. In the compiler of February 1965 [7]: more than 240 lines, or "
+                                             "the object program reaching the source text (BA-1 pp. 4, 7)."),
     ("TOO_MUCH_DATA", "TOO MUCH DATA", "From [2]."),
     ("TOO_MANY_LABELS", "TOO MANY LABELS", "The labels to print are too long altogether. From [2]."),
-    ("TOO_MANY_LOOPS", "TOO MANY LOOPS", "More than 26 FOR loops. From [2]."),
-    ("NOT_MATCH_WITH_FOR", "NOT MATCH WITH FOR", "NEXT with the wrong variable, or loops not nested properly. "
+    ("TOO_MANY_LOOPS", "TOO MANY LOOPS", "More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it "
+                                         "for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19)."),
+    ("NOT_MATCH_WITH_FOR", "NOT MATCH WITH FOR", "NEXT with the wrong variable, or loops not nested properly (the "
+                                                 "listing of February 1965 [7] spells it NOT MATCHED WITH FOR, BA-3 p. 93). "
                                                  "From [2]."),
     ("FOR_WITHOUT_NEXT", "FOR WITHOUT NEXT", "From [2]."),
     ("CUT_PROGRAM_OR_DIMS", "CUT PROGRAM OR DIMS", "The program and the arrays do not fit together. From [2] (the "
@@ -389,16 +424,15 @@ ERRORS_1 = [
 
 ERROR_RULES_1 = [
     # selector, value, error code, cause, verified
-    ("PARAMETER_KIND", "NUM_EXPR", "ILLEGAL_FORMULA", "The formula is not written correctly.", False),
-    ("PARAMETER_KIND", "NUM_EXPR", "UNDEFINED_FUNCTION", "The formula uses an FN function that is never defined.", False),
-    ("PARAMETER_KIND", "CONDITION", "ILLEGAL_RELATION", "The relation is not one of = < <= > >= <>.", False),
-    ("PARAMETER_KIND", "LIST_ELEMENT", "SUBSCRIPT_ERROR", "The subscript is outside the range of the list.", False),
-    ("PARAMETER_KIND", "TABLE_ELEMENT", "SUBSCRIPT_ERROR", "A subscript is outside the range of the table.", False),
-    ("PARAMETER_KIND", "NUM_LITERAL", "ILLEGAL_CONSTANT", "More than nine digits, or a number of the wrong form.", False),
+    ("PARAMETER_KIND", "NUM_EXPR", "ILLEGAL_FORMULA", "The formula is not written correctly.", True),
+    ("PARAMETER_KIND", "NUM_EXPR", "UNDEFINED_FUNCTION", "The formula uses an FN function that is never defined.", True),
+    ("PARAMETER_KIND", "CONDITION", "ILLEGAL_RELATION", "The relation is not one of = < <= > >= <>.", True),
+    ("PARAMETER_KIND", "LIST_ELEMENT", "SUBSCRIPT_ERROR", "The subscript is outside the range of the list.", True),
+    ("PARAMETER_KIND", "TABLE_ELEMENT", "SUBSCRIPT_ERROR", "A subscript is outside the range of the table.", True),
+    ("PARAMETER_KIND", "NUM_LITERAL", "ILLEGAL_CONSTANT", "More than nine digits, or a number of the wrong form.", True),
 ]
 
 KEYWORDS_1 = [
-    ("HELLO", None), ("RUN", None), ("LIST", None), ("SAVE", None), ("STOP", None),
     ("LET", None), ("PRINT", None), ("END", None), ("FOR", None), ("TO", None), ("STEP", None), ("NEXT", None),
     ("GO TO", "Spaces do not count: also written GOTO, as in the examples of [1]."),
     ("IF", None), ("THEN", None), ("DEF", None), ("FN", "Followed by one letter: FNA to FNZ."),
@@ -415,28 +449,6 @@ IF_NOTE = ("If the relation is false the program goes on with the next statement
 PRINT_ITEM_1 = C(P("label", "LABEL"), P("formula"), S(P("label", "LABEL"), P("formula")))
 
 ENTRIES_1 = [
-    # ------------------------------------------------------------ commands
-    E("HELLO", "COMMAND", "Starts a session: the system asks for the user number, the problem name, the system and "
-                          "whether the program is new or old.", [
-        F(S(K("HELLO")), {}, [("SESSION_START", "FULL", None)], orig="HELLO")],
-      notes="The dialogue of [1] p. 17 (the user's answers after the dashes):\n\n"
-            "```\nUSER NO.--446425\nPROBLEM NO.--M36-2\nSYSTEM--BASIC\nTYPE OR OLD--TYPE\nREADY.\n```\n\n"
-            "The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, OLD brings back a "
-            "saved one. HELLO is typed only to start a new problem, not to correct a program.", page="16-18"),
-    E("RUN", "COMMAND", "Compiles and runs the program.", [
-        F(S(K("RUN")), {}, [("PROG_RUN", "FULL", None)], orig="RUN")],
-      notes="The answers are preceded by the user number and the problem name, and followed by the time used, "
-            "rounded to the second: `TIME: 0 SECS.` [1] p. 17. Errors found while compiling are printed instead of "
-            "the answers.", page="17"),
-    E("LIST", "COMMAND", "Types the current version of the program.", [
-        F(S(K("LIST")), {}, [("PROG_LIST", "FULL", None)], orig="LIST")], page="18"),
-    E("SAVE", "COMMAND", "Keeps the program on the disk, under its problem name.", [
-        F(S(K("SAVE")), {}, [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")], orig="SAVE")],
-      notes="A saved program stays available for about a month; it is called back with HELLO and the answer OLD "
-            "[1] p. 18.", page="18"),
-    E("STOP", "COMMAND", "Stops whatever is going on, even while the Teletype is typing at full speed.", [
-        F(S(K("STOP")), {}, [("PROG_BREAK", "FULL", None)], orig="STOP", title="Typed")],
-      notes="The letters do not show until the typing has stopped, but the command works [1] p. 18.", page="18"),
     # ---------------------------------------------------------- statements
     E("LET", "STATEMENT", "Computes the value of a formula and gives it to a variable.", [
         F(S(K("LET"), C(P("variable", "NUM_VAR"), P("variable", "LIST_ELEMENT"), P("variable", "TABLE_ELEMENT")),
@@ -456,8 +468,10 @@ ENTRIES_1 = [
       notes="Five values fit on a line, in zones of 15 characters (from [2]); the May manual shows the rule only "
             "by examples. Whether a final comma keeps the next PRINT on the same line is stated only in [2].\n\n"
             "DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: "
-            "`PRINT \"()\"` and `PRINT \"[]\"` both print `[]`. The cause (the internal code of the GE-235 or the "
-            "simulator) is not known.",
+            "`PRINT \"()\"` and `PRINT \"[]\"` both print `[]`. The compiler listing of February 1965 [7] explains it "
+            "(INFERRED): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into "
+            "61 and 62, the codes of the square brackets, so the label keeps square brackets and the Teletype prints "
+            "them.",
       page="7-8"),
     E("END", "STATEMENT", "Last statement of every program: it must have the highest number.", [
         F(S(K("END")), {}, [("FLOW_END", "FULL", None)], orig="END")], page="4"),
@@ -588,13 +602,19 @@ ENTRIES_1 = [
     E("/", "OPERATOR", "Division.", [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], prec=3, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       notes="`A/B/C` is `(A/B)/C` [2] p. 10. Division by zero is not described in [1] or [2]; the compiler of "
-            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message.", page="5"),
+            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The cause is the simulator (INFERRED from the "
+            "listing [7]): the compiler does not test the divisor, it relies on the divide check of the GE-235, "
+            "whose trap routine (BA-3 lines 499-531) prints DIVISION BY ZERO, gives the largest positive number as the "
+            "result and goes on, as [3] p. 36 describes; DTSS-Win evidently does not raise the divide check.", page="5"),
     E("+", "OPERATOR", "Addition.", [
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       page="5"),
     E("( )", "OPERATOR", "Parentheses: the formula inside is computed first.", [
         F(S(L("("), P("f", att=True), L(")", att=True)), {"f": dict(descr="Any formula.")}, [("OP_GROUP", "FULL", None)],
           op="GROUPING")],
+      notes="The compiler of February 1965 [7] translates round and square brackets to the same codes (table s2), so "
+            "square brackets work in formulas too: `LET X = [2+3]*2` gives 10 (checked on DTSS-Win); round brackets "
+            "in a label are printed square.",
       page="6"),
 ]
 
@@ -605,21 +625,42 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("<>", "OP_NE", "Not equal"
         F(binary(_op), {}, [(_action, "FULL", None)], prec=1, op="RELATIONAL")],
         notes="Numbers only: strings came with the 4th edition.", page="12"))
 
+# The links marked [7] come from the compiler listing of February 1965 (BA-1, BA-2; INFERRED, read 2026-11-29): each
+# compile-time message is printed by one routine (leter INCORRECT FORMAT, inst8 ILLEGAL NUMBER, varer ILLEGAL
+# VARIABLE, run8 UNDEFINED NUMBER...), and the branches to it show which statements can give it.
+L7 = " (compiler listing [7])."
 ENTRY_ERRORS_1 = {
-    "LET": [EE("ILLEGAL_VARIABLE", "The name on the left is not a variable.")],
-    "FOR...TO...STEP": [EE("INCORRECT_FORMAT", "The FOR is not written in its form ([1] p. 19, [2])."),
-                        EE("TOO_MANY_LOOPS", "More than 26 FOR statements (from [2])."),
-                        EE("FOR_WITHOUT_NEXT", "No NEXT closes the loop (from [2]).")],
-    "NEXT": [EE("NOT_MATCH_WITH_FOR", "Another variable than the FOR's, or loops crossed (from [2]).")],
-    "IF...THEN": [EE("INCORRECT_FORMAT", "The IF...THEN is not written in its form ([1] p. 19).")],
-    "READ": [EE("NO_DATA", "The program has no DATA statement ([1] p. 19)."),
+    "LET": [EE("ILLEGAL_VARIABLE", "The name on the left is not a variable."),
+            EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7)],
+    "DEF": [EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7),
+            EE("ILLEGAL_VARIABLE", "A name is not a variable" + L7)],
+    "GO TO": [EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7),
+              EE("ILLEGAL_LINE_NUMBER", "The line number has the wrong form or more than five digits" + L7),
+              EE("UNDEFINED_NUMBER", "The line does not exist ([1] p. 19).", verified=True)],
+    "GOSUB": [EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7),
+              EE("ILLEGAL_LINE_NUMBER", "The line number has the wrong form or more than five digits" + L7),
+              EE("UNDEFINED_NUMBER", "The line does not exist" + L7)],
+    "FOR...TO...STEP": [EE("INCORRECT_FORMAT", "The FOR is not written in its form ([1] p. 19, [2]).", verified=True),
+                        EE("TOO_MANY_LOOPS", "More than 26 FOR statements (from [2]).", verified=True),
+                        EE("FOR_WITHOUT_NEXT", "No NEXT closes the loop (from [2]).", verified=True)],
+    "NEXT": [EE("NOT_MATCH_WITH_FOR", "Another variable than the FOR's, or loops crossed (from [2]).", verified=True),
+             EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7)],
+    "IF...THEN": [EE("INCORRECT_FORMAT", "The IF...THEN is not written in its form ([1] p. 19).", verified=True),
+                  EE("ILLEGAL_LINE_NUMBER", "The line number after THEN has the wrong form" + L7),
+                  EE("UNDEFINED_NUMBER", "The line after THEN does not exist ([1] p. 19).", verified=True)],
+    "READ": [EE("NO_DATA", "The program has no DATA statement ([1] p. 19).", verified=True),
              EE("ILLEGAL_VARIABLE", "An item of the list is not a variable.")],
-    "DATA": [EE("TOO_MUCH_DATA", "More numbers than the limit (200 in [1] p. 14).")],
-    "RETURN": [EE("ILLEGAL_RETURN", "RETURN before any GOSUB (from [2]).")],
-    "DIM": [EE("DIMENSION_TOO_LARGE", "From [2]."), EE("CUT_PROGRAM_OR_DIMS", "The arrays take too much room (from [2]).")],
-    "END": [EE("END_NOT_LAST", "A statement has a higher number ([1] p. 19)."),
-            EE("NO_END", "The program has no END (from [2]).")],
-    "PRINT": [EE("TOO_MANY_LABELS", "The labels of the program are too long altogether (from [2]).")],
+    "DATA": [EE("TOO_MUCH_DATA", "More numbers than the limit (200 in [1] p. 14).", verified=True)],
+    "RETURN": [EE("ILLEGAL_RETURN", "RETURN before any GOSUB (from [2]).", verified=True)],
+    "DIM": [EE("DIMENSION_TOO_LARGE", "From [2]."), EE("CUT_PROGRAM_OR_DIMS", "The arrays take too much room (from [2]).", verified=True),
+            EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7),
+            EE("ILLEGAL_VARIABLE", "The name of an array is not a letter" + L7),
+            EE("ILLEGAL_LINE_NUMBER", "A size of the wrong form: the compiler reads it with the routine of the line "
+                                      "numbers, so the message is ILLEGAL NUMBER" + L7)],
+    "END": [EE("END_NOT_LAST", "A statement has a higher number ([1] p. 19).", verified=True),
+            EE("NO_END", "The program has no END (from [2]).", verified=True)],
+    "PRINT": [EE("TOO_MANY_LABELS", "The labels of the program are too long altogether (from [2]).", verified=True),
+              EE("INCORRECT_FORMAT", "The statement is not written in its form" + L7)],
 }
 
 EXAMPLES_1 = {
@@ -690,16 +731,15 @@ EXAMPLES_1 = {
     "*": [X("Product", "10 PRINT 6*7\n20 END", "42")],
     "/": [X("Division from the left", "10 PRINT 24/4/2\n20 END", "3")],
     "+": [X("Sum", "10 PRINT 741+852\n20 END", "1593")],
-    "( )": [X("Parentheses", "10 LET X = (7+8)/3\n20 PRINT X\n30 END", "5", manual=True, page="1")],
+    "( )": [X("Parentheses", "10 LET X = (7+8)/3\n20 PRINT X\n30 END", "5", manual=True, page="1"),
+            X("Square brackets", "10 LET X = [2+3]*2\n20 PRINT X\n30 END", "10",
+              "The compiler treats [ ] as ( ). Checked on DTSS-Win (compiler of February 1965).", verified=True)],
     "=": [X("Equal", '10 LET A = 2\n20 IF A = 2 THEN 50\n30 PRINT "NO"\n40 GO TO 99\n50 PRINT "YES"\n99 END', "YES")],
     "<": [X("Less than", '10 IF 1 < 2 THEN 40\n20 PRINT "NO"\n30 GO TO 99\n40 PRINT "YES"\n99 END', "YES")],
-    "HELLO": [X("Start a session", "HELLO", "USER NO.--", "The system goes on with PROBLEM NO., SYSTEM, TYPE OR OLD.",
-                manual=True, page="17")],
 }
 
 REFERENCES_1 = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"),
-                ("READ", "DATA", "SEE_ALSO"), ("DEF", "FN", "SEE_ALSO"), ("GO TO", "IF...THEN", "SEE_ALSO"),
-                ("SAVE", "HELLO", "SEE_ALSO")]
+                ("READ", "DATA", "SEE_ALSO"), ("DEF", "FN", "SEE_ALSO"), ("GO TO", "IF...THEN", "SEE_ALSO")]
 
 OPEN_QUESTIONS_1 = [
     "Part II of the May 1964 manual is missing: GOSUB, RETURN, DIM, REM, RND, INT and the arrays are taken from the "
@@ -710,13 +750,9 @@ OPEN_QUESTIONS_1 = [
     "Errors: the May manual shows only five messages; the others come from the October 1964 manual. The simulator "
     "DTSS-Win runs a compiler of February 1965 that already has 3rd edition behaviours (nested GOSUB, OUT OF DATA, "
     "LOG OF NEGATIVE NUMBER, SQUARE ROOT OF NEGATIVE NUMBER, the sign of (-2)↑3), so it cannot confirm the 1964 "
-    "behaviour. Why does it print 1 for 1/0?",
+    "behaviour.",
     "FOR: the May manual wants a single letter, the October manual any unsubscripted variable (FOR X1): was the "
     "1st edition really stricter? Does a loop whose start is past the end run zero times, as in the October manual?",
-    "Variables and program in memory, internal character code of the GE-235: to be taken from the compiler listings "
-    "BA-1..BA-3 [7].",
-    "DTSS-Win prints the round brackets of a label as square ones (`PRINT \"()\"` gives `[]`): does the GE-235 "
-    "code of a label have no round brackets, or is it the simulator?",
 ]
 
 TABLES_1 = [
@@ -739,9 +775,11 @@ TABLES_1 = [
                           "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Parentheses, then the change of sign (before the power, source [6]), the "
                                         "power, * and /, + and -, left to right at the same level [2] p. 10."),
-    ("VARIABLE_LAYOUT", "TO_DO", "Compiled program: to be taken from the listings [7]."),
+    ("VARIABLE_LAYOUT", "TO_DO", "Compiled program: to be taken from the listings [7]. The manuals do not describe the "
+                                 "memory of the time-sharing system: no memory areas or pointers are entered."),
     ("PROGRAM_LAYOUT", "TO_DO", "The program is kept as text; its format on the disk is to be taken from the listings [7]."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("CONTROL_STRUCTURES", "PARTIAL", 'FOR, GOSUB and DEF FN with their errors and depth, from the manuals ([2] for what Part II of [1] would have said). Compiled program: where the state is kept is not documented (the listings [7] may say).'),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", "**Reconstruction**: the Teletype ASR-33 printed with a type cylinder, so there are no "
@@ -751,7 +789,333 @@ MACHINE_TABLES = [
     ("SCREEN_CODES", "COMPLETE", "No screen: output on paper. These rows only link each printed code (32-95) to the "
                                  "glyph with the same number."),
     ("COLORS", "NOT_APPLICABLE", "Output on paper."),
-    ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor: BASIC is a compiler of the time-sharing system."),
+]
+# FIRMWARE_COMMANDS per machine: the commands of the time-sharing system (FIRMWARE_DTSS)
+MACHINE_FW_STATUS = {
+    GE225: ("PARTIAL", "The commands of the time-sharing system in May 1964 [1] pp. 16-18, the only ones the "
+                       "manual names."),
+    GE235: ("PARTIAL", "Two versions of the commands of the time-sharing system: October 1964 [2] pp. 17-21 and 1965 "
+                       "(GE manual [3] appendix C and the Datanet-30 listing [12]). Only the commands that BASIC uses "
+                       "are described; the others are named in the notes of the firmware."),
+    GE635: ("PARTIAL", "The commands of the time-sharing system of the 4th edition [4] appendix A: only those that BASIC "
+                       "uses; the others are named in the notes of the firmware."),
+}
+
+# ---------------------------------------------------------------------
+# Commands of the time-sharing system, as firmware of the machines
+# ---------------------------------------------------------------------
+# HELLO, RUN, LIST, SAVE, STOP... are not statements of BASIC: they belong to the time-sharing system, which
+# ran other languages too (SYSTEM--BASIC or ALGOL). They are entered as firmware of the machine, one per
+# version of the system (decision of the editor, 2026-11-29). Only the commands that BASIC uses are
+# described; the others are only named in the notes. A line that starts with a digit is a line of the program,
+# any other line is a command. firmware_command id: ID + 100 * n + position (n = number of the firmware).
+FW_MAY64, FW_OCT64, FW_1965, FW_1968 = ID + 1, ID + 2, ID + 3, ID + 4
+S_KEY_STOP = "S typed while the Teletype is typing: stops at once, without RETURN (the STOP command)."
+
+
+def C_(name, syntax, actions, descr, ev, src, page):
+    """One command: actions = [(action code, coverage, notes)]."""
+    return (name, syntax, actions, descr, ev, src, page)
+
+
+FIRMWARE_DTSS = [
+    dict(id=FW_MAY64, machine=GE225, code="DTSS_EXEC_MAY1964", name="Dartmouth Time-Sharing System (May 1964)",
+         error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
+         keys=[(13, "RETURN: the computer ignores a typed line until this key is pushed, after each line of the "
+                    "program and after each command [1] p. 16."),
+               (95, "← (SHIFT + O): erases the last character typed; pushed several times, several characters "
+                    "[1] p. 16."),
+               (125, "ALT MODE (code 125 on the non-parity keyboard): deletes the whole line typed; it is pushed "
+                     "instead of RETURN [1] p. 16.")],
+         notes="The time-sharing system that ran the first BASIC, as the manual of May 1964 describes it to the "
+               "user [1] pp. 16-18. The commands are typed at the Teletype at the start of a line, without a line "
+               "number, and followed by RETURN; a line that starts with a line number is a line of the program. "
+               "The manual names only the five commands that a BASIC user needs; HELLO asks for the language "
+               "system, so the system was not only for BASIC.",
+         commands=[
+             C_("Start a session", "HELLO", [("SESSION_START", "FULL", None),
+                                             ("TAPE_LOAD", "PARTIAL", "The answer OLD to TYPE OR OLD")],
+                "Starts the dialogue in which the system asks for the user number, the problem name, the system "
+                "and whether the program is new or old (the user's answers after the dashes):\n\n"
+                "```\nUSER NO.--446425\nPROBLEM NO.--M36-2\nSYSTEM--BASIC\nTYPE OR OLD--TYPE\nREADY.\n```\n\n"
+                "The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, OLD brings back "
+                "a saved one. HELLO is typed only to start a new problem, not to correct a program.",
+                "MANUAL", SRC_MAY64, "16-18"),
+             C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
+                "Compiles and runs the program. The answers are preceded by the user number and the problem name, "
+                "and followed by the time used, rounded to the second: `TIME: 0 SECS.` Errors found while compiling "
+                "are printed instead of the answers.", "MANUAL", SRC_MAY64, "17"),
+             C_("List", "LIST", [("PROG_LIST", "FULL", None)], "Types the current version of the program.",
+                "MANUAL", SRC_MAY64, "18"),
+             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+                "Keeps the program on the disk, under its problem name. A saved program stays available for about "
+                "a month; it is called back with HELLO and the answer OLD.", "MANUAL", SRC_MAY64, "18"),
+             C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
+                "Stops whatever is going on, even while the Teletype is typing at full speed. The letters do not "
+                "show until the typing has stopped, but the command works.", "MANUAL", SRC_MAY64, "18"),
+         ]),
+    dict(id=FW_OCT64, machine=GE235, code="DTSS_EXEC_OCT1964", name="Dartmouth Time-Sharing System (October 1964)",
+         error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
+         keys=[(ord("S"), S_KEY_STOP),
+               (95, "← (SHIFT + O): the computer ignores the character typed before it; pushed several times, as "
+                    "many characters, but only back to the start of the line [2] p. 16."),
+               (125, "ALT MODE (code 125 on the non-parity keyboard): deletes the whole line typed, at any time before "
+                     "RETURN [2] p. 16.")],
+         notes="The time-sharing system of the manual of October 1964 [2] pp. 17-21. A command is typed at the start "
+               "of a new line and followed by RETURN. The HELLO dialogue now asks NEW OR OLD and the problem name "
+               "after the language system. There is no command to end a session: when finished, the user only "
+               "leaves the machine [2] p. 21.",
+         commands=[
+             C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
+                "Starts the HELLO sequence, which tells the computer who the user is and what he wishes to do "
+                "(the answers after the dashes):\n\n"
+                "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--LINEAR\nREADY.\n```\n\n"
+                "The user number is the six-digit student number, or a letter and five digits given by the "
+                "Computation Center. The problem name is any six letters, digits or characters; for an old program "
+                "it must be typed exactly as when it was saved.", "MANUAL", SRC_OCT64, "17, 19"),
+             C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
+                "Analyzes and runs the program. It first prints a line with the user number, the problem name, the "
+                "date and the time of day; then, if there are no errors of form, the answers; then the computing time "
+                "of the run (`TIME: 1 SECS.`; 0 seconds is less than half a second).", "MANUAL", SRC_OCT64, "18-19"),
+             C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
+                "Stops whatever the computer is doing with the program. While the computer is typing, the letter S "
+                "alone is enough, without RETURN.", "MANUAL", SRC_OCT64, "18"),
+             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+                "Types a complete listing of the program with all the corrections; `LIST-70` starts at line 70 and "
+                "goes on to the end. Typing S stops the listing.", "MANUAL", SRC_OCT64, "18, 20"),
+             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+                "Saves the program; later OLD retrieves exactly what was saved.", "MANUAL", SRC_OCT64, "20"),
+             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
+                "Destroys the saved program, making room for other saved programs. Users are asked to unsave the "
+                "programs they no longer need.", "MANUAL", SRC_OCT64, "20"),
+             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+                "Lists the names of all the programs saved by the user.", "MANUAL", SRC_OCT64, "20"),
+             C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
+                "Starts a new problem at any time: erases the previous program (unless it was saved) and asks for the "
+                "name of the new problem. NEW or OLD is also the answer in the HELLO sequence.",
+                "MANUAL", SRC_OCT64, "20"),
+             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+                "Like NEW, but retrieves the named saved program, which can then be added to. The saved copy stays "
+                "until it is unsaved or replaced by a new version saved under the same name.",
+                "MANUAL", SRC_OCT64, "20"),
+             C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the problem name")],
+                "Erases the previous work like NEW, but keeps the name of the problem instead of asking for a new "
+                "one.", "MANUAL", SRC_OCT64, "20"),
+             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+                "Gives the current work a new problem name without erasing it: useful to save two versions of a "
+                "program.", "MANUAL", SRC_OCT64, "20"),
+         ]),
+    dict(id=FW_1965, machine=GE235, code="DTSS_D30_EXEC_1965",
+         name="Dartmouth Time-Sharing System, Datanet-30 executive (1965)",
+         error_effect="An unknown command is answered `WHAT?` (decoded from the listing [12] lines 2882-2886); a "
+                      "command typed before the HELLO sequence is answered `YOU HAVE FORGOTTEN TO TYPE -HELLO-...` "
+                      "([12] line 3421).",
+         prompt="READY.",
+         keys=[(13, "RETURN: the computer ignores the line being typed until this key is pushed [3] p. 39."),
+               (24, "CTRL + X: deletes the whole line being typed; it also acts as a carriage return [3] p. 39."),
+               (95, "← (SHIFT + O): deletes the character or space before it; typed N times, the N characters before "
+                    "it [3] p. 39 (code 95 is the back arrow of the ASCII of 1963, the underscore later)."),
+               (ord("S"), S_KEY_STOP + " The executive accepts S as a command of its own [12] line 1310.")],
+         notes="The commands of the GE-235 system as in the GE manual [3] appendix C (pp. 39-42, \"Control "
+               "commands\"), which matches the program of the Datanet-30 of October 1965 [12]: the communications "
+               "computer that read the Teletype lines. Details from the listing are INFERRED. The executive "
+               "treats a line whose first character is a digit as a line of the program and any other line as a "
+               "command; it looks the command up by its first three characters in a sorted table (ICLST, lines "
+               "1256-1325, binary search), so a longer word with the same start is accepted, except NEX, refused "
+               "so that NEXT is not taken for NEW (lines 2735-2762). A command that needs the program to be "
+               "stopped (NEW, OLD, RENAME, SCRATCH...) typed during a run only prints the running time, as RUN "
+               "does [3] p. 41.\n\n"
+               "Commands not used by BASIC, named only to say that they exist: EDIT (explains the EDIT commands), "
+               "STATUS and TTY (state of the Teletype) [3] pp. 41-42; and in the table of the listing BOOTSTRAP, "
+               "DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, TAPE, TEST, USERS, WARN and WRF "
+               "(several of them only for the control Teletype of the operators).",
+         commands=[
+             C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
+                "Asks for the user number, the system, NEW OR OLD and the problem name [3] p. 40:\n\n"
+                "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--M36-2\nREADY.\n```\n\n"
+                "From the listing [12] lines 3200-3310: the user number must be a letter and five digits or six "
+                "digits (not 000000), else `ILLEGAL USER NUMBER/RETYPE IT--`; of the system name the first three "
+                "letters are kept, and EDI is refused; HELLO or STOP typed as an answer restarts or abandons the "
+                "sequence.", "MANUAL", SRC_GE67, "39-40"),
+             C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
+                "Begins the computation of a program. Typed during a computation it tells that a program is running "
+                "and how much machine time has elapsed since the run began (`RUNNING TIME ... SECONDS` in the "
+                "listing [12] line 3523).", "MANUAL", SRC_GE67, "41"),
+             C_("Stop", "STOP | S", [("PROG_BREAK", "FULL", None)],
+                "Stops the computation at once. It can be typed even when the Teletype is typing at full speed. The "
+                "executive answers `STOP.` and `READY.` ([12] line 5147); S alone does the same.",
+                "MANUAL", SRC_GE67, "41"),
+             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+                "Types an up-to-date listing of the program; `LIST--xxxxx` (as printed in [3]) starts at line xxxxx "
+                "and goes on to the end.", "MANUAL", SRC_GE67, "41"),
+             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+                "Saves the program intact for later use (OLD retrieves it).", "MANUAL", SRC_GE67, "41"),
+             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
+                "Erases a saved program from memory, to free space for the programs of other users.",
+                "MANUAL", SRC_GE67, "42"),
+             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+                "Types the names of all the programs saved by the user.", "MANUAL", SRC_GE67, "41"),
+             C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
+                "Erases the program being worked on and asks `NEW PROBLEM NAME--`.", "MANUAL", SRC_GE67, "41"),
+             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+                "Erases the program being worked on and asks `OLD PROBLEM NAME--`.", "MANUAL", SRC_GE67, "41"),
+             C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
+                "Destroys the problem being worked on but leaves the user number and the problem name: a clean "
+                "sheet.", "MANUAL", SRC_GE67, "41"),
+             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+                "Changes the problem name of the program being worked on without destroying it.",
+                "MANUAL", SRC_GE67, "41"),
+             C_("Length", "LENGTH", [("PROG_LENGTH", "FULL", None)],
+                "Gives the length of the program to the nearest 200 characters; a program can have at most 6400 "
+                "characters.", "MANUAL", SRC_GE67, "41"),
+             C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
+                "Changes the language system (BASIC, ALGOL...) without the sign-on sequence; it asks "
+                "`ENTER SYSTEM NAME--` ([12] line 3395).", "MANUAL", SRC_GE67, "41"),
+             C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
+                "Disconnects from the computer; if that fails, push CLR [3] p. 40. The executive erases the user "
+                "number and the problem name, types `OFF AT` and the time, and feeds 14 lines of paper ([12] lines "
+                "3341-3370).", "MANUAL", SRC_GE67, "40"),
+         ]),
+    dict(id=FW_1968, machine=GE635, code="DTSS_GE635_1968", name="Dartmouth Time-Sharing System on the GE-635 (1968)",
+         error_effect=None, prompt="READY.",
+         keys=[(ord("S"), S_KEY_STOP + " The S is not printed [4] p. 26."),
+               (0, "CTRL + SHIFT + P (code 0 on the ASR-33 keyboard): \"will always give you a new start\" when in "
+                   "serious trouble [4].")],
+         notes="The commands of the time-sharing system of the 4th edition [4] appendix A (\"Using the time-sharing "
+               "system\", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system "
+               "types a heading (`GE 600-LINE T/S FROM DARTMOUTH`, the Teletype number and the time) before "
+               "USER NUMBER; it no longer asks for the system.\n\n"
+               "Commands not used by BASIC, named only to say that they exist: EDIT (see appendix C of [4]), STATUS "
+               "and TTY (state of the Teletype) [4] pp. 80-81.",
+         commands=[
+             C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
+                "To be typed when a new user takes over on a Teletype that is already connected [4] p. 80. The "
+                "dialogue asks `USER NUMBER--`, `NEW OR OLD--` and `NEW FILE NAME--` (or OLD), then types `READY.`; "
+                "a file name has up to 8 characters.", "MANUAL", SRC_4ED, "24-25, 80"),
+             C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")], "Begins the computation of a program.",
+                "MANUAL", SRC_4ED, "10, 80"),
+             C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
+                "Stops the computation at once, even when the Teletype is typing at full speed; the computer then "
+                "types READY. While it is typing, pressing the S key gives an express stop.", "MANUAL", SRC_4ED,
+                "26, 81"),
+             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+                "Types an up-to-date listing of the program; `LIST-XXXXX` starts at line XXXXX and goes on to the end.",
+                "MANUAL", SRC_4ED, "80"),
+             C_("List without heading", "LISTNH [<line>]", [("PROG_LIST", "PARTIAL", "Without the heading")],
+                "Types a listing without the heading; `LISTNHXXXXX` starts at line XXXXX.", "MANUAL", SRC_4ED, "80"),
+             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+                "Saves the program intact for later use.", "MANUAL", SRC_4ED, "31, 80"),
+             C_("Replace", "REPLACE", [("TAPE_SAVE", "PARTIAL", "Replaces the saved copy")],
+                "Saves the current program, erasing the saved program with the same name.", "MANUAL", SRC_4ED, "80"),
+             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)], "Erases a saved program from memory.",
+                "MANUAL", SRC_4ED, "81"),
+             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+                "Types the names of all the programs saved by the user.", "MANUAL", SRC_4ED, "80"),
+             C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
+                "Erases the program being worked on and asks for a NEW PROBLEM NAME.", "MANUAL", SRC_4ED, "80"),
+             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+                "Erases the program being worked on and asks for an OLD PROBLEM NAME; the name must be exact.",
+                "MANUAL", SRC_4ED, "80"),
+             C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
+                "Destroys the problem being worked on but leaves the user number and the problem name.",
+                "MANUAL", SRC_4ED, "80"),
+             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+                "Changes the problem name of the program being worked on without destroying it.",
+                "MANUAL", SRC_4ED, "80"),
+             C_("Length", "LENGTH", [("PROG_LENGTH", "FULL", None)],
+                "Gives the length of the program by printing the number of characters (section 2.9 of [4]).",
+                "MANUAL", SRC_4ED, "80"),
+             C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
+                "Changes the system (BASIC, ALGOL...).", "MANUAL", SRC_4ED, "81"),
+             C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
+                "Disconnects: the computer types the time and advances the paper.", "MANUAL", SRC_4ED, "26, 78-79"),
+             C_("Paper tape", "TAPE", [("TAPE_LOAD", "PARTIAL", "A program from the paper tape reader of the Teletype")],
+                "Type TAPE and turn on the tape unit: the program is read from punched paper tape.",
+                "MANUAL", SRC_4ED, "81"),
+             C_("Keyboard", "KEY", [], "Returns the control to the keyboard after TAPE.", "MANUAL", SRC_4ED, "81"),
+         ]),
+]
+
+
+FW_LINE_KIND_ID = ID + 5000         # + n: parameter kind LINE_NUMBER of firmware n
+FW_DASH_NOTE = ("The manuals print the dash long (`LIST --XXXXX`), but their example is typed with one hyphen: "
+                "`LIST-70` [2] p. 20.")
+FW_D30_NOTE = "The executive compares only the first three characters of the line with its table [12] lines 2735-2758."
+
+
+def fw_tree(fw_id, syntax):
+    """Syntax tree of a firmware command, from its syntax text: WORD, WORD | WORD, WORD [-<line>], WORD [<line>].
+    Returns (parameters [(name, description)], tree). Nodes: dict(kind, text, name, notes, children)."""
+    def n(kind, *children, **kw):
+        return dict(kind=kind, children=list(children), **kw)
+    d30 = fw_id == FW_1965
+
+    def word(w):
+        note = FW_D30_NOTE if d30 and len(w) > 3 else None
+        if w == "S":
+            note = "S alone (the rest of the line blank): the executive's short form of STOP [12] line 1310."
+        return n("LITERAL", text=w, notes=note)
+    params = []
+    if "|" in syntax:
+        tree = n("SEQUENCE", n("CHOICE", *[word(w.strip()) for w in syntax.split("|")]))
+    elif syntax.endswith("[-<line>]"):
+        params.append(("line", "The first line to list; the listing goes on to the end."))
+        tree = n("SEQUENCE", word(syntax.split()[0]),
+                 n("OPTIONAL", n("SEQUENCE", n("LITERAL", text="-", notes=FW_DASH_NOTE),
+                                 n("PARAMETER", name="line"))))
+    elif syntax.endswith("[<line>]"):
+        params.append(("line", "The first line to list, typed right after the word: `LISTNH100`."))
+        tree = n("SEQUENCE", word(syntax.split()[0]), n("OPTIONAL", n("PARAMETER", name="line")))
+    else:
+        assert syntax.isalpha(), syntax
+        tree = n("SEQUENCE", word(syntax))
+    return params, tree
+
+
+
+
+def fw_command_id(fw_id, name):
+    """Id of the command of a firmware, by its name (ids: ID + 100 * n + position)."""
+    fw = next(f for f in FIRMWARE_DTSS if f["id"] == fw_id)
+    pos = next(k for k, c in enumerate(fw["commands"], start=1) if c[0] == name)
+    return ID + 100 * (fw_id - ID) + pos
+
+
+CORRECT_STEPS = [("TEXT", "Retype a line with the same line number: it replaces the old one.", None, None),
+                 ("TEXT", "Type a line with a new line number: it is put in its place in the program.", None, None),
+                 ("TEXT", "Type a line number alone, then RETURN: that line is deleted.", None, None)]
+# code, name, machine, description, source, page, steps [(kind, text, firmware command id, expected)], actions
+PROCEDURES_DTSS = [
+    dict(code="DTSS_1964_CORRECT", name="Correct a program", machine=GE225, source=SRC_MAY64, page="19-20",
+         description="Corrections are made at the Teletype, before the next RUN, by three rules [1] pp. 19-20:",
+         steps=CORRECT_STEPS, actions=[("PROG_DELETE", "PARTIAL", "One line at a time: its number alone")]),
+    dict(code="DTSS_OCT1964_NEW_PROGRAM", name="Write and run a new program", machine=GE235, source=SRC_OCT64,
+         page="17-19", description="The session of [2] pp. 17-19 (the answers after the dashes are typed by the user):",
+         steps=[("FIRMWARE", "HELLO", fw_command_id(FW_OCT64, "Start a session"), "USER NUMBER--"),
+                ("TEXT", "Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name "
+                         "(LINEAR).", None, "READY."),
+                ("TEXT", "Type the program, each line starting with its line number (at most five digits, no spaces, at "
+                         "the very beginning of the line).", None, None),
+                ("FIRMWARE", "RUN", fw_command_id(FW_OCT64, "Run"),
+                 "A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.")],
+         actions=[]),
+    dict(code="DTSS_OCT1964_CORRECT", name="Correct a program", machine=GE235, source=SRC_OCT64, page="21",
+         description="The three kinds of correction of [2] p. 21 (changing, inserting and deleting a line):",
+         steps=CORRECT_STEPS, actions=[("PROG_DELETE", "PARTIAL", "One line at a time: its number alone")]),
+    dict(code="DTSS_OCT1964_CONTINUE_SAVED", name="Go on with a saved program", machine=GE235, source=SRC_OCT64,
+         page="20", description="A program saved in one session is taken up again in a later one [2] p. 20:",
+         steps=[("FIRMWARE", "SAVE", fw_command_id(FW_OCT64, "Save"), None),
+                ("TEXT", "Later, in a new session:", None, None),
+                ("FIRMWARE", "HELLO", fw_command_id(FW_OCT64, "Start a session"), "USER NUMBER--"),
+                ("TEXT", "Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD "
+                         "at any time).", None, "READY.")],
+         actions=[]),
+    dict(code="DTSS_GE635_PAPER_TAPE", name="Enter a program from paper tape", machine=GE635, source=SRC_4ED,
+         page="81", description="A program punched on paper tape is read by the tape reader of the Teletype [4] p. 81:",
+         steps=[("FIRMWARE", "TAPE", fw_command_id(FW_1968, "Paper tape"), None),
+                ("KEYS", "Turn on the tape unit: the program is read.", None, None),
+                ("FIRMWARE", "KEY", fw_command_id(FW_1968, "Keyboard"), "The control is back to the keyboard.")],
+         actions=[]),
 ]
 
 # =====================================================================
@@ -772,14 +1136,23 @@ FEATURES_2 = [
     ("TAB_ZONE_WIDTH", "15 columns", False, "Five zones of 15 characters on a 75-character line [2] p. 31."),
     ("ARRAY_BASE", "0", True, "Subscripts from 0 to 10 without DIM [2] pp. 36-37. Checked on DTSS-Win (compiler of "
                               "February 1965): `LET A(0) = 1` works."),
+    ("FOR_VALUE_AFTER_LOOP", "Value of the last passage", True,
+     "The variable keeps the value of the last passage through the loop: 9.25 after `FOR X4 = 6 TO 9.486 STEP 1/4`, "
+     "3 after `FOR X = 8 TO 3 STEP -1`; a loop that is not run leaves the first value minus the step [2] p. 30. "
+     "%s: 2 after `FOR X = 1 TO 2 STEP .5`, 3 after `FOR I = 1 TO 3` (TESTF1). [3] and [4] do not say." % "Checked on DTSS-Win (compiler of February 1965)"),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
+     "[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not "
+     "change the number of passages (TESTF2)."),
+    ("FOR_REENTRY", "Opens a nested loop", True,
+     "Checked on DTSS-Win (compiler of February 1965): `FOR I = 1 TO 2` with `FOR I = 1 TO 3` inside it is accepted, "
+     "with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The "
+     "manuals do not say."),
 ]
-KEYWORDS_2 = [("NEW", None), ("OLD", None), ("SCRATCH", None), ("RENAME", None), ("CATALOG", None),
-              ("UNSAVE", None), (";", "Packed output in PRINT.")]
+KEYWORDS_2 = [("STOP", None), (";", "Packed output in PRINT.")]
 
 _print1 = find(ENTRIES_1, "PRINT", "STATEMENT")
 PRINT_SEP_2 = C(L(","), L(";"))
 _for1, _next1 = find(ENTRIES_1, "FOR...TO...STEP", "STATEMENT"), find(ENTRIES_1, "NEXT", "STATEMENT")
-_stop1 = find(ENTRIES_1, "STOP", "COMMAND")
 ENTRIES_2 = [
     redo(_for1, "The loop variable can be any unsubscripted variable (FOR X1).",
          forms=[F(S(K("FOR"), P("v", "NUM_VAR"), K("="), P("f1"), K("TO"), P("f2"), O(S(K("STEP"), P("f3")))),
@@ -796,35 +1169,13 @@ ENTRIES_2 = [
                   [("FLOW_NEXT", "FULL", None)], orig="NEXT <unsubscripted variable>")], page="29, 56", src=None),
     redo(find(ENTRIES_1, "DATA", "STATEMENT"), "Up to 300 numbers.",
          notes="Never executed: it can be anywhere. Up to 300 numbers in all [2] p. 55.", page="27, 56", src=None),
-    E("NEW", "COMMAND", "Erases the current program and asks for a new problem name.", [
-        F(S(K("NEW")), {}, [("PROG_NEW", "FULL", None)], orig="NEW")], page="20"),
-    E("OLD", "COMMAND", "Brings back a saved program.", [
-        F(S(K("OLD")), {}, [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")], orig="OLD")],
-      notes="In the May 1964 manual OLD is only the answer to the question TYPE OR OLD of HELLO; in October HELLO asks "
-            "NEW OR OLD [2] p. 19.", page="20"),
-    E("SCRATCH", "COMMAND", "Erases the current program but keeps its problem name.", [
-        F(S(K("SCRATCH")), {}, [("PROG_NEW", "PARTIAL", "Keeps the name")], orig="SCRATCH")], page="20"),
-    E("RENAME", "COMMAND", "Gives the current program a new problem name without erasing it.", [
-        F(S(K("RENAME")), {}, [("PROG_RENAME", "FULL", None)], orig="RENAME")], page="20"),
-    E("CATALOG", "COMMAND", "Lists the saved programs of the user.", [
-        F(S(K("CATALOG")), {}, [("DISK_DIRECTORY", "FULL", None)], orig="CATALOG")], page="20"),
-    E("UNSAVE", "COMMAND", "Deletes the saved program from the disk.", [
-        F(S(K("UNSAVE")), {}, [("DISK_DELETE", "FULL", None)], orig="UNSAVE")],
-      notes="Users are asked to unsave the programs they no longer need.", page="20"),
-    redo(find(ENTRIES_1, "LIST", "COMMAND"), "Can start from a given line (LIST-n).",
-         forms=[F(S(K("LIST"), O(S(L("-"), P("n", "LINE_NUMBER", att=True)))),
-                  {"n": dict(descr="First line to list.", limit=(1, 99999))},
-                  [("PROG_LIST", "FULL", None)], orig="LIST - XXXXX")],
-         notes="Typing S stops the listing.", page="20", src=None),
-    # STOP was a command in the 1st edition and becomes also a statement: with the category COMMAND gone
-    # (2026-11-27) they are one entry with two forms.
-    redo(_stop1, "Also a statement: STOP in a program stops it [2] p. 45.",
-         descr="Typed, stops whatever is going on; in a program, stops the program.",
-         forms=[dict(copy.deepcopy(_stop1["forms"][0]), title="Typed"),
-                F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None)], orig="STOP", title="In a program")],
-         notes=((_stop1["notes"] + "\n\n") if _stop1["notes"] else "") +
-               "In a program it can replace a GO TO the END line where a program has several ends [2] p. 45.",
-         page="45", src=None, usage="BOTH"),
+    # STOP: a statement from the 2nd edition. The STOP typed at the Teletype is a command of the time-sharing
+    # system (firmware of the machine), not this entry (decision of the editor, 2026-11-29).
+    E("STOP", "STATEMENT", "Stops the program.", [
+        F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None)], orig="STOP")],
+      notes="It can replace a GO TO the END line where a program has several ends [2] p. 45. The command STOP typed "
+            "at the Teletype, which stops whatever is going on, belongs to the time-sharing system (see the firmware "
+            "of the machine).", page="45"),
     redo(_print1, "The semicolon packs the output: the next item starts at the next multiple of three characters.",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(PRINT_SEP_2, PRINT_ITEM_1), min=0), O(PRINT_SEP_2)))),
                   {"label": dict(descr="Text in quotes, typed as it is; it fills whole zones."),
@@ -841,27 +1192,44 @@ ENTRIES_2 = [
          page="31-35", src=None),
 ]
 ENTRY_ERRORS_2 = {}
+CHECKED = "Checked on DTSS-Win (compiler of February 1965)"
 EXAMPLES_2 = {
     "FOR...TO...STEP": [X("A loop run zero times", "10 FOR Z = 2 TO -2\n20 NEXT Z\n30 PRINT Z\n40 END", "1",
                           "Z is the first value minus the step [2] p. 30. Checked on DTSS-Win (compiler of February "
                           "1965).", verified=True)],
 
     "STOP": [X("Two ends", '10 READ X\n20 IF X < 0 THEN 50\n30 PRINT SQR(X)\n40 STOP\n50 PRINT "NEGATIVE"\n'
-                           '60 DATA 16\n99 END', "4", form=2)],
+                           '60 DATA 16\n99 END', "4")],
     "PRINT": [X("Zones and packed output", "10 PRINT 1, 2, 3\n20 PRINT 1; 2; 3\n30 END",
                 " 1             2             3\n 1    2    3", "Comma: zones of 15; semicolon: multiples of 3.")],
-    "LIST": [X("List from a line", "LIST-100", None, "The program from line 100 on.", manual=True, page="18")],
-    "CATALOG": [X("Saved programs", "CATALOG", None)],
 }
 EXAMPLES_2["FOR...TO...STEP"].append(X("Loop variable with a digit", "10 FOR X1 = 1 TO 2\n20 PRINT X1\n30 NEXT X1\n40 END",
                                         "1\n2", "Checked on DTSS-Win (compiler of February 1965).", verified=True))
+EXAMPLES_2["FOR...TO...STEP"].extend([
+    X("Value after the loop", "10 FOR X = 1 TO 2 STEP .5\n20 PRINT X\n30 NEXT X\n40 PRINT \"AFTER\", X\n"
+      "50 FOR I = 1 TO 3\n60 NEXT I\n70 PRINT \"AFTER\", I\n80 END",
+      " 1\n 1.5\n 2\nAFTER           2\nAFTER           3",
+      "The variable keeps the value of the last passage [2] p. 30. %s (TESTF1)." % CHECKED, verified=True),
+    X("Limit computed once", "10 LET N = 3\n20 FOR I = 1 TO N\n30 LET N = 10\n40 PRINT I;\n50 NEXT I\n60 END",
+      " 1     2     3", "Changing N inside the loop changes nothing. %s (TESTF2)." % CHECKED, verified=True),
+    X("A FOR inside a FOR on the same variable", "10 FOR I = 1 TO 2\n20 FOR I = 1 TO 3\n30 PRINT I;\n40 NEXT I\n"
+      "50 NEXT I\n60 END", " 1     2     3",
+      "No error: the inner loop takes the variable to 3, so the outer loop ends after one passage. %s (TESTF3)."
+      % CHECKED, verified=True),
+])
+EXAMPLES_2["FOR...TO...STEP"].extend([
+    X("Thirteen nested loops", "10 FOR A = 1 TO 1\n20 FOR B = 1 TO 1\n30 FOR C = 1 TO 1\n40 FOR D = 1 TO 1\n50 FOR E = 1 TO 1\n60 FOR F = 1 TO 1\n70 FOR G = 1 TO 1\n80 FOR H = 1 TO 1\n90 FOR I = 1 TO 1\n100 FOR J = 1 TO 1\n110 FOR K = 1 TO 1\n120 FOR L = 1 TO 1\n130 FOR M = 1 TO 1\n150 PRINT \"INSIDE\"\n170 NEXT M\n180 NEXT L\n190 NEXT K\n200 NEXT J\n210 NEXT I\n220 NEXT H\n230 NEXT G\n240 NEXT F\n250 NEXT E\n260 NEXT D\n270 NEXT C\n280 NEXT B\n290 NEXT A\n300 END", "INSIDE",
+      "13 loops open at once are accepted. %s (TESTF7)." % CHECKED, verified=True),
+    X("Fourteen nested loops", "10 FOR A = 1 TO 1\n20 FOR B = 1 TO 1\n30 FOR C = 1 TO 1\n40 FOR D = 1 TO 1\n50 FOR E = 1 TO 1\n60 FOR F = 1 TO 1\n70 FOR G = 1 TO 1\n80 FOR H = 1 TO 1\n90 FOR I = 1 TO 1\n100 FOR J = 1 TO 1\n110 FOR K = 1 TO 1\n120 FOR L = 1 TO 1\n130 FOR M = 1 TO 1\n140 FOR N = 1 TO 1\n150 PRINT \"INSIDE\"\n160 NEXT N\n170 NEXT M\n180 NEXT L\n190 NEXT K\n200 NEXT J\n210 NEXT I\n220 NEXT H\n230 NEXT G\n240 NEXT F\n250 NEXT E\n260 NEXT D\n270 NEXT C\n280 NEXT B\n290 NEXT A\n300 END",
+      "TOO  MANY  LOOPS     IN 140\nNOT MATCHED WITH FOR IN 160",
+      "The 14th open loop is refused while compiling (the table of open loops holds 13), and the NEXT of the refused "
+      "loop then fails too; the program does not run. %s (TESTF6)." % CHECKED, verified=True),
+])
 EXAMPLES_2["PRINT"].append(X("Element 0 of a list", "10 DIM A(5)\n20 LET A(0) = 1\n30 PRINT A(0)\n40 END", "1",
                              "Subscripts start at 0 from the 2nd edition. Checked on DTSS-Win (compiler of February "
                              "1965).", verified=True))
-REFERENCES_2 = [("STOP", "END", "SEE_ALSO"), ("SAVE", "UNSAVE", "SEE_ALSO"), ("NEW", "SCRATCH", "SEE_ALSO"),
-                ("OLD", "SAVE", "SEE_ALSO")]
-OPEN_QUESTIONS_2 = ["Card BASIC (chapter IV of the October 1964 manual: PAGE, MAT, relations EQU LSS ...) is not "
-                    "entered: is it worth a dialect of its own?"]
+REFERENCES_2 = [("STOP", "END", "SEE_ALSO")]
+OPEN_QUESTIONS_2 = []
 TABLES_2 = [
     ("CHARACTER_CODES", "COMPLETE", "As in the 1st edition."),
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. No statement "
@@ -872,11 +1240,32 @@ TABLES_2 = [
                            "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of "
                            "Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed "
                            "labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list "
-                           "and table elements."),
+                           "and table elements. Messages about the whole program or line, not tied to one statement: "
+                           "ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE "
+                           "NUMBER, PROGRAM TOO LONG."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 1st edition [2] p. 10."),
-    ("VARIABLE_LAYOUT", "TO_DO", "To be taken from the listings [7]."),
-    ("PROGRAM_LAYOUT", "TO_DO", "To be taken from the listings [7]."),
+    ("VARIABLE_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; "
+     "INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a "
+     "list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension "
+     "table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. "
+     "A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the "
+     "first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the "
+     "other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); "
+     "from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 "
+     "too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is "
+     "in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer."),
+    ("PROGRAM_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-7; INFERRED): the source "
+     "is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at "
+     "most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through "
+     "its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, "
+     "STX) followed by the code of the statement. The fields of a line are not entered as rows. The table s2 (BA-3 lines "
+     "1284-1360) gives the internal 6-bit codes: digits 0-9, letters A-I 17-25, J-R 33-41, S-Z 50-57; the blank and "
+     "the tab are deleted (outside quotes, which are copied exactly), carriage return ends the line and starts the "
+     "compilation, the round brackets become 61 and 62, the codes of the square brackets; question mark, bell, line "
+     "feed and fill are marked -63 and deleted from the line (bell and line feed \"never input\"); checked on the "
+     "scan, where positions 18 and 44 are B and * (the transcription has \"a\" and \"+\")."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("CONTROL_STRUCTURES", "PARTIAL", 'FOR from the compiler listing of February 1965 [7]: a slot of 4 words for each FOR statement, 13 loops open at once at most (tested on DTSS-Win). GOSUB and DEF FN as in the 1st edition.'),
 ]
 
 # =====================================================================
@@ -889,13 +1278,25 @@ PARAMETER_KINDS_3 = [
 FEATURES_3 = [
     ("INTEGER_CONVERSION", "Not stated", False,
      "INT now gives the largest integer not greater than the argument (floor) [3] p. 25."),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
+     "The formulas \"are evaluated once and for all upon entering the FOR statement\" [3] p. 21; the same in [4] p. 37."
+     " Also checked on DTSS-Win (TESTF2)."),
+    ("GOSUB_NESTING", "Yes", True, "A subroutine may call another [3] p. 28, [4] p. 49. Checked on DTSS-Win (compiler "
+                                   "of February 1965)."),
+    ("GOSUB_RECURSION", "No", False,
+     "A GOSUB inside a subroutine must not call a subroutine already entered: \"Recursion is not allowed!\" [3] p. 28 "
+     "(read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a "
+     "recursive subroutine correctly all the same (TESTF4: 3 2 1 DONE): the manual forbids what the compiler "
+     "happens to do."),
 ]
 ERRORS_3 = [
     ("OUT_OF_DATA", "OUT OF DATA", "READ finds no data left: the program stops [3] p. 36.", None),
     ("RETURN_BEFORE_GOSUB", "RETURN BEFORE GOSUB", "RETURN with no GOSUB to go back to [3] p. 36.", None),
     ("ILLEGAL_RETURN", None, None, "REMOVE"),
     ("TOO_MANY_LABELS", None, None, "REMOVE"),
-    ("GOSUB_TOO_DEEP", "GOSUB NESTED TOO DEEPLY", "Too many GOSUB without RETURN [3] p. 36.", None),
+    ("GOSUB_TOO_DEEP", "GOSUB NESTED TOO DEEPLY", "Too many GOSUB without RETURN [3] p. 36. DTSS-Win (compiler of "
+                                                  "February 1965) prints `GOSUBS NESTED TOO DEEPLY IN 120` after 161 "
+                                                  "levels.", None),
     ("DIVISION_BY_ZERO", "DIVISION BY ZERO", "The program goes on with the largest number as the result [3] p. 36.",
      None),
     ("DIMENSION_ERROR", "DIMENSION ERROR", "Dimensions of the matrices of a MAT statement that do not agree [3] p. 36.",
@@ -913,12 +1314,11 @@ ERRORS_3 = [
     ("SQR_NEGATIVE", "SQUARE ROOT OF A NEGATIVE NUMBER", "The root of the absolute value is used [3] p. 37.", None),
 ]
 ERROR_RULES_3 = [
-    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is too large.", False),
-    ("OPERATOR_CLASS", "ARITHMETIC", "UNDERFLOW", "The result is too small: it becomes 0.", False),
+    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is too large.", True),
+    ("OPERATOR_CLASS", "ARITHMETIC", "UNDERFLOW", "The result is too small: it becomes 0.", True),
 ]
 KEYWORDS_3 = [("INPUT", None), ("RESTORE", None), ("SGN", None), ("MAT", "Starts every matrix statement."),
-              ("ZER", None), ("CON", None), ("IDN", None), ("TRN", None), ("INV", None),
-              ("LENGTH", None), ("SYSTEM", None)]
+              ("ZER", None), ("CON", None), ("IDN", None), ("TRN", None), ("INV", None)]
 
 MAT_NOTE_3 = ("The matrices must have a DIM. Their subscript 0 can be used [5]. Eleven MAT statements in [3] "
               "pp. 31-34 (from Card BASIC of the 2nd edition). According to Kurtz [9], in the 3rd edition MAT "
@@ -955,12 +1355,6 @@ MAT_FORMS_3 = [
 
 _minus1 = find(ENTRIES_1, "-", "OPERATOR")
 ENTRIES_3 = [
-    E("LENGTH", "COMMAND", "Tells the length of the program, in characters.", [
-        F(S(K("LENGTH")), {}, [("PROG_LENGTH", "FULL", None)], orig="LENGTH")],
-      notes="From the GE manual [3] appendix C (programs up to 6400 characters).", page="41"),
-    E("SYSTEM", "COMMAND", "Chooses the language system (BASIC or ALGOL).", [
-        F(S(K("SYSTEM")), {}, [("SYSTEM_SELECT", "FULL", None)], orig="SYSTEM")],
-      notes="From the GE manual [3] appendix C.", page="41"),
     E("INPUT", "STATEMENT", "Types a question mark and waits for values typed at the Teletype.", [
         F(S(K("INPUT"), R(P("variable", "ANY_VAR"), sep=",")),
           {"variable": dict(descr="Variables or elements, separated by commas; the values are typed the same way.")},
@@ -1033,20 +1427,21 @@ ENTRIES_3 = [
          notes="Never executed: it can be anywhere. Up to 1280 numbers in all [3] p. 38.", page="20", src=None),
 ]
 ENTRY_ERRORS_3 = {
-    "READ": [EE("OUT_OF_DATA", "No data left: the program stops."), EE("NO_DATA", "The program has no DATA statement.")],
-    "RETURN": [EE("RETURN_BEFORE_GOSUB", "RETURN with no GOSUB to go back to.")],
-    "GOSUB": [EE("GOSUB_TOO_DEEP", "Too many nested GOSUB.")],
-    "/": [EE("DIVISION_BY_ZERO", "The divisor is 0: the program goes on with the largest number.")],
-    "↑": [EE("ZERO_NEGATIVE_POWER", "0 raised to a negative power."),
-          EE("ABS_RAISED_TO_POWER", "A negative base with a non-integer exponent.")],
-    "SQR": [EE("SQR_NEGATIVE", "The argument is negative: the root of its absolute value is used.")],
-    "LOG": [EE("LOG_NEGATIVE", "The argument is negative: the logarithm of its absolute value is used."),
-            EE("LOG_ZERO", "The argument is 0.")],
-    "EXP": [EE("EXP_TOO_LARGE", "The result is out of range.")],
-    "MAT": [EE("DIMENSION_ERROR", "The dimensions of the matrices do not agree."),
-            EE("NEARLY_SINGULAR", "The matrix has no inverse.", form=9)],
+    "READ": [EE("OUT_OF_DATA", "No data left: the program stops.", verified=True), EE("NO_DATA", "The program has no DATA statement.", verified=True)],
+    "RETURN": [EE("RETURN_BEFORE_GOSUB", "RETURN with no GOSUB to go back to.", verified=True)],
+    "GOSUB": [EE("GOSUB_TOO_DEEP", "Too many nested GOSUB.", verified=True)],
+    "/": [EE("DIVISION_BY_ZERO", "The divisor is 0: the program goes on with the largest number.", verified=True)],
+    "↑": [EE("ZERO_NEGATIVE_POWER", "0 raised to a negative power.", verified=True),
+          EE("ABS_RAISED_TO_POWER", "A negative base with a non-integer exponent.", verified=True)],
+    "SQR": [EE("SQR_NEGATIVE", "The argument is negative: the root of its absolute value is used.", verified=True)],
+    "LOG": [EE("LOG_NEGATIVE", "The argument is negative: the logarithm of its absolute value is used.", verified=True),
+            EE("LOG_ZERO", "The argument is 0.", verified=True)],
+    "EXP": [EE("EXP_TOO_LARGE", "The result is out of range.", verified=True)],
+    "MAT": [EE("DIMENSION_ERROR", "The dimensions of the matrices do not agree.", verified=True),
+            EE("NEARLY_SINGULAR", "The matrix has no inverse.", form=9, verified=True)],
     "MAT READ": [EE("OUT_OF_DATA", "No data left.")],
-    "INPUT": [EE("ILLEGAL_VARIABLE", "An item of the list is not a variable.")],
+    "INPUT": [EE("ILLEGAL_VARIABLE", "An item of the list is not a variable."),
+              EE("INCORRECT_FORMAT", "The statement is not written in its form (compiler listing [7]).")],
 }
 EXAMPLES_3 = {
     "INPUT": [X("Ask for two numbers", "10 INPUT A, B\n20 PRINT A+B\n30 END", "?", "Type 2, 3 and RETURN: 5 is printed.")],
@@ -1071,6 +1466,18 @@ EXAMPLES_3["GOSUB"].append(X("Nested subroutines, checked", '10 GOSUB 100\n20 PR
                               '100 PRINT "OUTER"\n110 GOSUB 200\n120 PRINT "BACK IN OUTER"\n130 RETURN\n200 PRINT "INNER"\n'
                               '210 RETURN\n220 END', "OUTER\nINNER\nBACK IN OUTER\nBACK IN MAIN",
                               "Checked on DTSS-Win (compiler of February 1965).", verified=True))
+EXAMPLES_3["GOSUB"].extend([
+    X("A recursive subroutine", "10 LET N = 3\n20 GOSUB 100\n30 PRINT \"DONE\"\n40 STOP\n100 PRINT N;\n"
+      "110 LET N = N - 1\n120 IF N = 0 THEN 140\n130 GOSUB 100\n140 RETURN\n150 END", " 3     2     1    DONE",
+      "[3] p. 28 says \"Recursion is not allowed!\", but the compiler runs it. %s (TESTF4)." % CHECKED, verified=True),
+    X("Depth of GOSUB", "10 LET N = 0\n20 GOSUB 100\n30 STOP\n100 LET N = N + 1\n110 PRINT N;\n120 GOSUB 100\n"
+      "130 RETURN\n140 END",
+      " 1     2     3     4     5     6     7     8     9     10    11\n...\n 155   156   157   158   159   160   161\n"
+      "GOSUBS NESTED TOO DEEPLY IN  120",
+      "A subroutine that calls itself without end: 161 levels, then the error stops the program. The run prints 15 "
+      "lines of numbers: only the first and last are shown, the dots stand for the rest. %s (TESTF5)." % CHECKED,
+      verified=True),
+])
 EXAMPLES_3["READ"] = [X("Out of data", "10 READ A\n20 PRINT A\n30 READ B\n40 PRINT \"AFTER\"\n50 DATA 5\n99 END",
                         "5\n\nOUT OF DATA IN 30", "The program stops: AFTER is not printed. Checked on DTSS-Win "
                         "(compiler of February 1965), with the same lines numbered 50-90.", verified=True)]
@@ -1095,6 +1502,7 @@ TABLES_3 = [
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("CONTROL_STRUCTURES", "PARTIAL", 'GOSUB can now be nested [3] pp. 28, 36: a stack of 161 return addresses, from the listing [7] and tested on DTSS-Win. DEF FN still from the manuals.'),
 ]
 
 # =====================================================================
@@ -1161,7 +1569,8 @@ ERRORS_4 = [
     ("WRONG_ARGUMENTS", "INCORRECT NUMBER OF ARGUMENTS", "[4] p. 70.", None),
     ("WRONG_SUBSCRIPTS", "INCORRECT NUMBER OF SUBSCRIPTS", "[4] p. 70.", None),
     ("FORS_TOO_DEEP", "FORS NESTED TOO DEEPLY", "[4] p. 71.", None),
-    ("ILLEGAL_LINE_REFERENCE", "ILLEGAL LINE REFERENCE", "E.g. a jump into a multi-line DEF [4] p. 71.", None),
+    ("ILLEGAL_LINE_REFERENCE", "ILLEGAL LINE REFERENCE", "A character other than a number where the line number of a "
+                                                         "transfer (e.g. GO TO) should be [4] p. 71.", None),
     ("UNFINISHED_DEF", "UNFINISHED DEF", "A multi-line DEF without FNEND [4] p. 71.", None),
     ("NESTED_DEF", "NESTED DEF", "A DEF inside a multi-line DEF [4] p. 71.", None),
     ("TOO_COMPLICATED", "EXPRESSION TOO COMPLICATED", "[4] p. 71.", None),
@@ -1182,24 +1591,27 @@ ERRORS_4 = [
     ("TOO_MUCH_INPUT", "TOO MUCH INPUT--EXCESS IGNORED", "[4] p. 73.", None),
 ]
 ERROR_RULES_4 = [
-    ("PARAMETER_KIND", "STR_EXPR", "MISMATCHED_STRING", "A number where a string is wanted.", False),
-    ("PARAMETER_KIND", "NUM_EXPR", "MISMATCHED_STRING", "A string where a number is wanted.", False),
-    ("PARAMETER_KIND", "LIST_ELEMENT", "WRONG_SUBSCRIPTS", "Two subscripts for a list.", False),
-    ("PARAMETER_KIND", "TABLE_ELEMENT", "WRONG_SUBSCRIPTS", "One subscript for a table.", False),
+    ("PARAMETER_KIND", "STR_EXPR", "MISMATCHED_STRING", "A number where a string is wanted.", True),
+    ("PARAMETER_KIND", "NUM_EXPR", "MISMATCHED_STRING", "A string where a number is wanted.", True),
+    ("PARAMETER_KIND", "LIST_ELEMENT", "WRONG_SUBSCRIPTS", "Two subscripts for a list.", True),
+    ("PARAMETER_KIND", "TABLE_ELEMENT", "WRONG_SUBSCRIPTS", "One subscript for a table.", True),
+    ("ACTION", "FLOW_FOR", "FORS_TOO_DEEP", "Too many FOR statements before the necessary NEXT statements [4] p. 71.",
+     True),
+    ("PARAMETER_KIND", "LINE_NUMBER", "ILLEGAL_LINE_REFERENCE",
+     "Some character other than a number where the line number of a transfer (e.g. GO TO) should be [4] p. 71.", True),
+    ("ACTION", "FN_CALL", "WRONG_ARGUMENTS",
+     "The function is called with another number of arguments than in its DEF [4] p. 71.", True),
+    ("PARAMETER_KIND", "NUM_EXPR", "TOO_COMPLICATED",
+     "Probably too many parentheses: use two statements instead of one [4] p. 72.", True),
 ]
 KEYWORDS_4 = [("ON", None), ("TAB", None), ("RANDOMIZE", "RANDOM also accepted [4] p. 45."), ("CHANGE", None),
               ("FNEND", None), ("COT", None), ("NUM", None), ("DET", None), ("RESTORE*", None), ("RESTORE$", None),
-              ("'", "Remark to the end of the line."), ("BYE", "GOODBYE is also accepted [4] p. 27."),
-              ("REPLACE", None)]
+              ("'", "Remark to the end of the line.")]
 
 _input3 = find(ENTRIES_3, "INPUT", "STATEMENT")
 PRINT_ITEM_4 = C(P("label", "LABEL"), P("formula"), P("string", "STR_EXPR"), S(K("TAB"), L("(", att=True),
                                                                                 P("n", att=True), L(")", att=True)))
 ENTRIES_4 = [
-    E("BYE", "COMMAND", "Ends the session.", [
-        F(S(K("BYE")), {}, [("SESSION_END", "FULL", None)], orig="BYE")], notes="Also GOODBYE [4] p. 27.", page="27"),
-    E("REPLACE", "COMMAND", "Saves the program in place of the saved copy with the same name.", [
-        F(S(K("REPLACE")), {}, [("TAPE_SAVE", "PARTIAL", "Replaces the saved copy")], orig="REPLACE")], page="78"),
     redo(find(ENTRIES_1, "LET", "STATEMENT"), "Strings, and several variables in one LET.",
          forms=[F(C(S(K("LET"), R(S(C(P("variable", "NUM_VAR"), P("variable", "LIST_ELEMENT"),
                                        P("variable", "TABLE_ELEMENT")), K("="))), P("formula")),
@@ -1325,16 +1737,17 @@ for _op, _action in (("=", "OP_EQ"), ("<>", "OP_NE"), (">", "OP_GT"), (">=", "OP
         notes="Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.", page="12, 65"))
 
 ENTRY_ERRORS_4 = {
-    "ON...GO TO": [EE("ON_OUT_OF_RANGE", "The integer part is below 1 or beyond the number of lines.")],
-    "DEF": [EE("NESTED_DEF", "A DEF inside a function of several lines.", form=2),
-            EE("UNFINISHED_DEF", "No FNEND.", form=2)],
-    "READ": [EE("OUT_OF_DATA", "No data left."), EE("NO_NUMERIC_DATA", "A number is read but DATA holds none."),
-             EE("NO_STRING_DATA", "A string is read but DATA holds none.")],
-    "INPUT": [EE("INPUT_FORMAT", "The values typed are not in the right form."),
-              EE("NOT_ENOUGH_INPUT", "Fewer values than variables."), EE("TOO_MUCH_INPUT", "More values than variables.")],
-    "MAT": [EE("DIMENSION_ERROR", "The dimensions of the matrices do not agree."),
-            EE("ILLEGAL_MAT_MULTIPLE", "The result is also a factor: MAT A = A * B.", form=3),
-            EE("ILLEGAL_MAT_TRANSPOSE", "MAT A = TRN(A).", form=8)],
+    "ON...GO TO": [EE("ON_OUT_OF_RANGE", "The integer part is below 1 or beyond the number of lines.", verified=True)],
+    "DEF": [EE("NESTED_DEF", "A DEF inside a function of several lines.", form=2, verified=True),
+            EE("UNFINISHED_DEF", "No FNEND.", form=2, verified=True)],
+    "READ": [EE("OUT_OF_DATA", "No data left.", verified=True), EE("NO_NUMERIC_DATA", "A number is read but DATA holds none.", verified=True),
+             EE("NO_STRING_DATA", "A string is read but DATA holds none.", verified=True)],
+    "INPUT": [EE("INPUT_FORMAT", "The values typed are not in the right form.", verified=True),
+              EE("NOT_ENOUGH_INPUT", "Fewer values than variables.", verified=True), EE("TOO_MUCH_INPUT", "More values than variables.", verified=True)],
+    "MAT": [EE("DIMENSION_ERROR", "The dimensions of the matrices do not agree.", verified=True),
+            EE("ILLEGAL_MAT_MULTIPLE", "The result is also a factor: MAT A = A * B.", form=3, verified=True),
+            EE("ILLEGAL_MAT_TRANSPOSE", "MAT A = TRN(A).", form=8, verified=True),
+            EE("ILLEGAL_MAT_FUNCTION", "A MAT function other than the legal ones of chapter 2 [4] p. 72.", verified=True)],
     "MAT INPUT": [EE("INPUT_FORMAT", "The values typed are not in the right form.")],
     "CHANGE": [EE("MISMATCHED_STRING", "The two sides are not a string and a list.")],
 }
@@ -1372,7 +1785,6 @@ EXAMPLES_4 = {
     "DET": [X("Determinant", "10 DIM A(2,2), B(2,2)\n20 MAT READ A\n30 MAT B = INV(A)\n40 PRINT DET\n50 DATA 1,2,3,4\n"
                              "60 END", "-2")],
     "MAT INPUT": [X("A list from the keyboard", "10 MAT INPUT V\n20 PRINT NUM\n30 END", "?", "Type 1,2,3: 3 is printed.")],
-    "BYE": [X("End of the session", "BYE", None)],
 }
 REFERENCES_4 = [("ON...GO TO", "GO TO", "SEE_ALSO"), ("RANDOMIZE", "RND", "SEE_ALSO"), ("TAB", "PRINT", "SEE_ALSO"),
                 ("DEF", "FNEND", "OPENS_BLOCK"), ("MAT INPUT", "NUM", "SEE_ALSO"), ("MAT", "DET", "SEE_ALSO"),
@@ -1388,12 +1800,16 @@ TABLES_4 = [
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
                                    "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "Section 2.8 of [4] pp. 70-73: compile-time messages, run-time messages that stop the "
-                           "program or let it go on, input messages. Printed with the line: `OUT OF DATA IN 20`."),
+                           "program or let it go on, input messages. Printed with the line: `OUT OF DATA IN 20`. "
+                           "Messages about the whole program or line, not tied to one statement (so no statement "
+                           "lists them): ILLEGAL INSTRUCTION, ILLEGAL CHARACTER, ILLEGAL LINE NUMBER, TOO MANY "
+                           "CONSTANTS, USELESS LOOP, OUT OF ROOM, TIME UP, SYSTEM ERROR."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 3rd edition [4] p. 12."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented. Size rule of thumb: C/4 + M + S < 8000 (C characters of the "
                                  "program, M array elements, S strings) [4] p. 74."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("CONTROL_STRUCTURES", "PARTIAL", 'FOR and GOSUB with the errors of [4]; adds multi-line DEF (procedure) and ON...GO TO (case). Storage not documented.'),
 ]
 
 # =====================================================================
@@ -1424,13 +1840,7 @@ KEYWORDS_C = [("EQU", None), ("NQU", None), ("LSS", None), ("LQU", None),
               ("PAGE", None), ("MAT", "Starts every matrix statement."),
               ("ZER", None), ("CON", None), ("IDN", None), ("TRN", None), ("INV", None)]
 
-CARD_INF = "Inferred: Card BASIC is run from a deck of cards, and the manual does not describe Teletype commands for it."
-_stop2 = find(ENTRIES_2, "STOP", "COMMAND")
-ENTRIES_C = [redo(_stop2, "Only the statement: on cards nothing is typed at the Teletype (inferred).",
-                  forms=[copy.deepcopy(_stop2["forms"][1])], src=None, usage="PROGRAM")]
-ENTRIES_C += [REMOVE(_c, "COMMAND", CARD_INF) for _c in ("HELLO", "RUN", "LIST", "SAVE", "NEW", "OLD",
-                                                        "SCRATCH", "RENAME", "CATALOG", "UNSAVE")]
-ENTRIES_C += [REMOVE(_op, "OPERATOR", "Relations are written as three-letter words on the cards [2] p. 50.")
+ENTRIES_C = [REMOVE(_op, "OPERATOR", "Relations are written as three-letter words on the cards [2] p. 50.")
               for _op in ("=", "<>", "<", "<=", ">", ">=")]
 for _op, _action, _name, _sym in (("EQU", "OP_EQ", "Equal", "="), ("NQU", "OP_NE", "Not equal", "<>"),
                                   ("LSS", "OP_LT", "Less than", "<"), ("LQU", "OP_LE", "Less than or equal", "<="),
@@ -1474,9 +1884,6 @@ ENTRY_ERRORS_C = {
     "MAT READ": [EE("DIMENSION_TOO_LARGE", "More than the limits of [2] p. 51.")],
 }
 EXAMPLES_C = {
-    "STOP": [X("Two ends", "10 READ X\n20 IF X LSS 0 THEN 50\n30 PRINT SQR(X)\n40 STOP\n50 PRINT 'NEGATIVE'\n"
-                           "99 END\n16", "4", "The 2nd edition example on cards: relation LSS, single quotes, the "
-                           "data deck after END.", form=1)],
     "EQU": [X("Equal", "10 READ A\n20 IF A EQU 2 THEN 50\n30 PRINT 'NO'\n40 STOP\n50 PRINT 'YES'\n60 END\n2", "YES",
               "The last card is the data deck.")],
     "LSS": [X("Less than", "10 IF 1 LSS 2 THEN 40\n20 PRINT 'NO'\n30 STOP\n40 PRINT 'YES'\n50 END", "YES")],
@@ -1491,21 +1898,22 @@ EXAMPLES_C = {
 }
 REFERENCES_C = [("MAT READ", "MAT", "SEE_ALSO"), ("MAT PRINT", "MAT", "SEE_ALSO"), ("PAGE", "PRINT", "SEE_ALSO")]
 OPEN_QUESTIONS_C = [
-    "The examples of the entries inherited from the 1st and 2nd edition are written for the Teletype (double "
-    "quotes, relations as symbols): in Card BASIC they need single quotes and EQU, LSS, ...",
-    "Card BASIC: are the Teletype commands really absent (removed here by inference)? How is the power written on the "
-    "cards (↑ or something else)? Are the other limits (constants, GO TO) those of the Teletype version?",
+    "Card BASIC: how is the power written on the "
+    "cards? The table s2 of the compiler [7] has the up arrow (code 47, 11-8-7 by the zone + row reading), but the "
+    "manual does not say. Are the other limits (constants, GO TO) those of the Teletype version?",
 ]
 TABLES_C = [
     ("CHARACTER_CODES", "TO_DO", "The rows shown are inherited from the Teletype version. On the cards: single quote "
-                                 "for the double quote, multiple punch 5-8 for the semicolon [2] p. 50; card and "
-                                 "printer codes not entered."),
+                                 "for the double quote, multiple punch 5-8 for the semicolon [2] p. 50. The card codes "
+                                 "are in card_code (from the table s2 of the compiler [7], punches INFERRED); the codes "
+                                 "of the printer are not entered (no source)."),
     ("KEYBOARD_CODES", "NOT_APPLICABLE", "No keyboard: punched cards. The keyboard rows of the core are REMOVEd."),
-    ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only."),
+    ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards)."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 2nd edition; relations as three-letter words."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "A deck of cards, one statement per card."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("CONTROL_STRUCTURES", "PARTIAL", 'As in the 2nd edition, whose FOR comes from the listing of the Teletype compiler [7]: the Card BASIC compiler itself is not documented.'),
 ]
 
 
@@ -1515,7 +1923,7 @@ TABLES_C = [
 # The terminals were Teletype ASR-33 (and 35): a 64-character set, codes 32-95 of ASCII-1963, upper case
 # only (94 = up arrow, 95 = back arrow). Printing was mechanical, so there are no original glyphs: these
 # 16x16 bitmaps are a RECONSTRUCTION, rasterized from the TrueType font "TeleType ASR 33 UK" (c) 2015
-# David Bonham (data/sources/teletype.ttf), drawn from photographs of faded Teletype listings. The font's
+# David Bonham (data/sources/dartmouth/teletype.ttf), drawn from photographs of faded Teletype listings. The font's
 # pound sign (its glyph 0x60) is the only glyph of the UK variant: the UK print head printed the pound
 # sign where the US head printed $ (code 36). Rasterization: all glyphs at one scale, the band from the
 # highest to the lowest ink mapped to rows 1-14 (16x16) or 1-21 (24x24), each glyph centred horizontally,
@@ -1933,26 +2341,269 @@ _x['description'] = (_x['description'] or '') + 'Output checked on DTSS-Win (com
 # The layers in order
 # ---------------------------------------------------------------------
 TTY_KEYS = tty_key_rows(L1)
+
+# Loops and subroutines (table CONTROL_STRUCTURES). Dartmouth BASIC is compiled: no manual says where the state of
+# a loop or a call is kept, so storage, location and frames stay empty (to be taken from the listings [7]).
+# (id, kind, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, description,
+#  redefines)
+CS_KIND = {"FOR": 1, "GOSUB": 2, "USER_FUNCTION": 6, "PROCEDURE": 7, "CASE": 10}
+CONTROL_STRUCTURES_1 = [
+    (ID + 4001, "FOR", None, None, None, None, None, "TOO_MANY_LOOPS", "NOT_MATCH_WITH_FOR",
+     "Both checks are made while compiling: no more than 26 FOR statements in a program (TOO MANY LOOPS counts "
+     "statements, not open loops), and loops nested, never crossed, each NEXT with the variable of its FOR (NOT MATCH "
+     "WITH FOR, FOR WITHOUT NEXT) [2] pp. 53-55, from the 2nd edition manual. Where the loop is kept while the program "
+     "runs is not documented.", None),
+    (ID + 4002, "GOSUB", None, None, None, "FIXED", 1, None, "ILLEGAL_RETURN",
+     "One level only: a GOSUB inside a subroutine \"just won't work\", and no error is given for it [2] p. 43. "
+     "RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] appendix A. Taken from the 2nd edition manual "
+     "(Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack for the return address; the compiler of "
+     "February 1965 (DTSS-Win) nests GOSUBs.", None),
+    (ID + 4003, "USER_FUNCTION", None, None, None, None, None, None, None,
+     "DEF FNA to FNZ: up to 26 functions of exactly one argument, on one line, anywhere in the program [1] p. 13, [9]. "
+     "Where the argument is kept during the call is not documented.", None),
+]
+# Memory of the compiler of February 1965 (listing [7], lower memory of 8K words, addresses octal in the listing;
+# fixed_value in decimal, computed from LOC 4100 octal and the BSS sizes, checked by d at a multiple of 64). (area, name, kind, fixed_value, points_to, notes)
+MEMORY_POINTERS_2 = [
+    ("OTHER", "exir", "START", 0o5634, "Slots of the FOR statements: 104 words, 4 per FOR (26).",
+     "Run-time area that starts at 4100 octal, after the 860-word output buffer `exo`."),
+    ("OTHER", "rst", "START", 0o6260, "Bottom of the GOSUB stack (word 0: address of the RETURN BEFORE GOSUB routine).",
+     "Run-time area, after exo, exir, exu (100), temp (22) and ws (50)."),
+    ("OTHER", "xr21", "CURRENT", None, "Pointer of the GOSUB stack: index register X1 of group 2, starts at 1.",
+     "A register, not a memory location; it must be preserved during the whole run (BA-1 p. 0)."),
+    ("OTHER", "exl", "LIMIT", 0o6522, "End of the GOSUB stack: 162 words after rst; the generated constants start here.",
+     None),
+    ("OTHER", "d", "START", 0o7200, "Data region: 256 words (128 numbers) of the DATA numbers, read from the disk "
+     "128 words at a time; at most 20 records (1280 numbers).", "Kept at a multiple of 64 words."),
+    ("OTHER", "dimx", "START", 0o7636, "Dimension table: one pair of words per array letter (location of the first "
+     "element; columns and rows).", None),
+    ("PROGRAM", "p", "START", 0o7724, "Start of the object program, compiled upward from here, 3 words per line plus "
+     "the code of the statement.", "`ploc`. The source text is translated, not kept here."),
+    ("PROGRAM", "uloc", "START", None, "Beginning of the source text, moved just below the symbol table (vartab) at "
+     "start: three 6-bit characters per word.", "Pointer kept in memory; its address is in the constants of BA-3."),
+    ("VARIABLES", "vartab", "OTHER", 0o17326, "Symbol table used while compiling; destroyed at run time.",
+     "17326 to 17777 octal; `ds` (17764) is the part for $ variables (TEACH only)."),
+    ("VARIABLES", "vinit", "START", 0o17774, "First location for variables: they are allocated downward from here.",
+     None),
+    ("VARIABLES", "vavail", "CURRENT", None, "Next available location, going down: 2 words for a number, 2 per element "
+     "of a list or table (22 words for a list without DIM, 242 for a table).",
+     "PROGRAM TOO LONG / DIMENSION TOO LARGE when it reaches the object program."),
+    ("OTHER", "top", "LIMIT", 0o17777, "Top of lower memory (8K words).", None),
+]
+CONTROL_STRUCTURES_2 = [
+    (ID + 4051, "FOR", "FIXED_TABLE", "Table `exir` in the run-time area: 104 words, one slot of 4 words reserved for "
+     "each FOR statement of the program (26 slots).", 4, "FIXED", 13, "TOO_MANY_LOOPS", "NOT_MATCH_WITH_FOR",
+     "From the compiler listing of February 1965 [7] (BA-1 pp. 0, 19-21, 30), the compiler that DTSS-Win runs. The "
+     "loop variable is an ordinary variable. Each FOR statement gets its own slot, at compile time, where FOR stores "
+     "the limit and the step; NEXT, compiled in line, adds the step, compares with the limit and branches back. The "
+     "27th FOR statement gives TOO MANY LOOPS (no slot left). While compiling, a table of word triples (`n`, 42 "
+     "words: the variable, the start of the loop, the slot) holds the open loops: NEXT must name the variable of the "
+     "innermost one (NOT MATCHED WITH FOR), a 14th loop open at once gives TOO MANY LOOPS, and nothing checks whether "
+     "the variable is already the variable of an open loop (so TESTF3 is accepted). No stack is used at run time. "
+     "Tested on DTSS-Win: 13 nested loops run, the 14th gives `TOO MANY LOOPS IN 140` (TESTF6, TESTF7).",
+     ID + 4001, "TESTED",
+     [("Limit", 0, 2, "Final value after TO, a floating-point number of two words, computed once by FOR."),
+      ("Step", 2, 2, "Value after STEP (1 when omitted), two words, computed once by FOR.")]),
+]
+CONTROL_STRUCTURES_3 = [
+    (ID + 4102, "GOSUB", "BASIC_STACK", "Stack `rst` in the run-time area, from `rst` to `exl` (the generated "
+     "constants): 162 words, pointer in index register X1 of group 2 (`xr21`).", 1, "FIXED", 161, "GOSUB_TOO_DEEP",
+     "RETURN_BEFORE_GOSUB",
+     "A subroutine may call another [3] p. 28. Too many GOSUB without RETURN: GOSUB NESTED TOO DEEPLY; a RETURN with "
+     "no GOSUB: RETURN BEFORE GOSUB, both while the program runs [3] p. 36. The depth is not given by [3]: on DTSS-Win "
+     "(compiler of February 1965) the 162nd nested GOSUB gives `GOSUBS NESTED TOO DEEPLY IN 120` (TESTF5), so 161 "
+     "levels. The listing of February 1965 [7] explains it (BA-1 p. 0, BA-2 p. 46, BA-3 p. 105): word 0 of the stack "
+     "holds the address of the RETURN BEFORE GOSUB routine and the pointer starts at 1; GOSUB pushes the return "
+     "address unless the pointer has reached 162 (GOSUBS NESTED TOO DEEPLY); RETURN pops a word and jumps to it, so "
+     "with nothing pushed it jumps to the error routine. Nothing checks whether a subroutine is already active, which "
+     "is why recursion works on DTSS-Win. A subroutine must "
+     "be left only by RETURN, and it must not call a subroutine already entered: \"Recursion is not allowed!\" [3] "
+     "p. 28.", ID + 4002, "TESTED",
+     [("Return address", 0, 1, "Location in the object program to go back to.")]),
+]
+CONTROL_STRUCTURES_4 = [
+    (ID + 4201, "FOR", None, None, None, None, None, "FORS_TOO_DEEP", "NOT_MATCH_WITH_FOR",
+     "The limit of 26 FOR statements is gone. Too many FOR before their NEXT: FORS NESTED TOO DEEPLY [4] p. 71 (the "
+     "depth is not given); NEXT WITHOUT FOR and FOR WITHOUT NEXT [4] p. 71. Loops must be nested and must not cross "
+     "[4] p. 20. Where the loop is kept is not documented.", ID + 4051),
+    (ID + 4202, "GOSUB", None, None, None, None, None, "GOSUB_TOO_DEEP", "RETURN_BEFORE_GOSUB",
+     "A GOSUB may be used inside a subroutine [4] p. 49. GOSUB NESTED TOO DEEPLY (too many GOSUB without RETURN, "
+     "perhaps subroutines left by GO TO or IF-THEN) and RETURN BEFORE GOSUB (a RETURN before a corresponding GOSUB has "
+     "been performed; the GOSUB need not have a lower line number) stop the program [4] p. 73. The depth is not "
+     "given.", ID + 4102),
+    (ID + 4203, "USER_FUNCTION", None, None, None, None, None, None, None,
+     "DEF FNA to FNZ on one line, with zero, one, two or more arguments [4] p. 46; a call with the wrong number: "
+     "INCORRECT NUMBER OF ARGUMENTS [4] p. 70. Where the arguments are kept is not documented.", ID + 4003),
+    (ID + 4204, "PROCEDURE", None, None, None, None, None, None, None,
+     "Multi-line DEF FNx(...) ... FNEND, numeric arguments and value [4] pp. 46-48. Not nested (NESTED DEF), no jump "
+     "into or out of it (ILLEGAL LINE REFERENCE), FNEND required (UNFINISHED DEF), all found while compiling [4] pp. "
+     "71-72. A variable that is not an argument is the program's own: no local variables [4] p. 48. Recursion is not "
+     "addressed. Where the arguments are kept is not documented.", None),
+    (ID + 4205, "CASE", None, None, None, None, None, None, None,
+     "ON ... GO TO (or THEN): the integer part of the formula picks the line; out of range, ON EVALUATED OUT OF RANGE "
+     "stops the program [4] p. 36, [9].", None),
+]
+# ---------------------------------------------------------------------
+# Card BASIC: the examples of the inherited entries rewritten for the cards
+# ---------------------------------------------------------------------
+# An inherited entry whose examples use double quotes, DATA statements or relations written as symbols is
+# REPLACEd in the Card BASIC layer with the same text and the examples in card form (decision of the editor,
+# 2026-11-29): labels between single quotes, relations as three-letter words, the DATA lines moved to the data
+# deck after the END card [2] pp. 50-51. Not verified (DTSS-Win has no card reader). The tests of the limits of
+# the Teletype compiler are left out (the card limits are an open question); where the output has zones or
+# packed items its layout on the printer is not known, so no expected result is given.
+import re as _re
+CARD_SKIP_TITLES = {"Thirteen nested loops", "Fourteen nested loops", "Depth of GOSUB", "Compiling long expressions"}
+CARD_REL = [("<=", "LQU"), (">=", "GQU"), ("<>", "NQU"), ("<", "LSS"), (">", "GRT"), ("=", "EQU")]
+
+
+def card_code(code):
+    """Teletype program -> card deck; None if nothing changes."""
+    lines, data, out = code.split("\n"), [], []
+    for ln in lines:
+        m = _re.match(r"^(\d+)\s+DATA\s+(.*)$", ln)
+        if m:
+            data.append(m.group(2).strip())
+            continue
+        ln = ln.replace('"', "'")
+        m = _re.match(r"^(\d+\s+IF\s+)(.*?)(\s+THEN.*)$", ln)
+        if m:
+            rel = m.group(2)
+            for sym, word in CARD_REL:
+                if sym in rel:
+                    rel = rel.replace(sym, " %s " % word, 1).replace("  ", " ")
+                    break
+            ln = m.group(1) + rel.strip() + m.group(3)
+        out.append(ln)
+    out += data
+    new = "\n".join(out)
+    return None if new == code else new
+
+
+def card_needs(examples):
+    return any(card_code(x["code"]) for x in examples if x["title"] not in CARD_SKIP_TITLES)
+
+
+def card_example(x):
+    code = card_code(x["code"]) or x["code"]
+    zoned = any(_re.search(r"PRINT\b.*[,;]", ln.split("'")[0] + ln.split("'")[-1] if "'" in ln else ln)
+                for ln in code.split("\n"))
+    notes = ["On cards"]
+    if any(_re.match(r"^\d+\s+DATA", ln) for ln in x["code"].split("\n")):
+        notes.append("the DATA lines are the data deck after END")
+    if "↑" in code:
+        notes.append("the power is written ↑ as on the Teletype: how it was punched is not known")
+    descr = "The example of the Teletype version rewritten for the cards (%s)." % "; ".join(notes)
+    if x["verified"]:
+        descr += " The Teletype form was checked on DTSS-Win."
+    return X(x["title"], code, None if zoned else x["expected"], descr, form=x["form"])
+
+
+_card_names = {e["name"] for e in ENTRIES_C}
+for _e1 in ENTRIES_1 + ENTRIES_2:
+    _key = (_e1["name"], _e1["cat"])
+    if _e1["name"] in _card_names or _e1.get("remove"):
+        continue
+    _latest = next((e for e in ENTRIES_2 if (e["name"], e["cat"]) == _key), None) or _e1
+    if _latest is not _e1 and _e1 in ENTRIES_1:
+        continue                          # handled when the loop reaches the 2nd edition version
+    _in2 = _latest in ENTRIES_2
+    _ex = (EXAMPLES_2.get(_e1["name"]) if _in2 else None)
+    if _ex is None:
+        _ex = EXAMPLES_1.get(_e1["name"], [])
+    if not card_needs(_ex):
+        continue
+    ENTRIES_C.append(redo(_latest, "Unchanged on the cards: only the examples are rewritten in card form "
+                                   "(single quotes, relations as words, data deck after END).", src=None))
+    EXAMPLES_C[_e1["name"]] = [card_example(x) for x in _ex if x["title"] not in CARD_SKIP_TITLES]
+    _card_names.add(_e1["name"])
+
+
+# ---------------------------------------------------------------------
+# Card BASIC: card codes (table s2 of the compiler, checked on the scan, 2026-11-29)
+# ---------------------------------------------------------------------
+# The table s2 of the compiler listing [7] (BA-3 lines 1284-1360; scan "BASIC Compiler.pdf", PDF pages 125-126 =
+# listing pages 119-120, read by the Dartmouth chat on 2026-11-29: positions 18 B and 44 * are right on the scan,
+# the transcription has "a" and "+") gives, for each 6-bit code read, the character and its internal code. The
+# punches are INFERRED by the reading of the chat Tassonomia: value = zone (none 0, 12 = 16, 11 = 32, 0 = 48) +
+# row (1-9; 8-2 ... 8-7 = 10 ... 15). Only the semicolon is stated by the manual (5-8 multiple punch, [2] p. 50).
+# The same table serves the Teletype version (the codes come from the Datanet-30), so it is the character code of
+# the GE-235: no source says that it is the code of the card reader. Not entered: the codes that are not
+# characters on a card (bell, carriage return, tab, end of message, space = no punch, line feed, fill).
+CARD_S2 = [  # value, character, name, char_code (ASCII of character_code) or None
+    (0, "0", None), (1, "1", None), (2, "2", None), (3, "3", None), (4, "4", None), (5, "5", None), (6, "6", None),
+    (7, "7", None), (8, "8", None), (9, "9", None), (10, "/", "Slash"), (11, ":", "Colon"), (12, "(", "Left paren"),
+    (13, ";", "Semicolon"), (14, "=", "Equal"), (15, "\\", "Reverse slash"), (16, "+", "Plus"),
+    (17, "A", None), (18, "B", None), (19, "C", None), (20, "D", None), (21, "E", None), (22, "F", None),
+    (23, "G", None), (24, "H", None), (25, "I", None), (27, ".", "Period"), (28, "'", "Quote"),
+    (29, "?", "Question mark"), (30, "<", "Less than"), (32, "-", "Minus"),
+    (33, "J", None), (34, "K", None), (35, "L", None), (36, "M", None), (37, "N", None), (38, "O", None),
+    (39, "P", None), (40, "Q", None), (41, "R", None), (43, "$", "Dollar"), (44, "*", "Asterisk"),
+    (46, ">", "Greater than"), (47, "↑", "Up arrow"), (49, "/", "Slash"),
+    (50, "S", None), (51, "T", None), (52, "U", None), (53, "V", None), (54, "W", None), (55, "X", None),
+    (56, "Y", None), (57, "Z", None), (59, ",", "Comma"), (60, ")", "Right paren"), (61, "[", "Left bracket"),
+    (62, "]", "Right bracket"),
+]
+CARD_ASCII = {"↑": 94, "'": None}
+
+
+def card_punches(v):
+    zone, row = divmod(v, 16)
+    rows = {0: [], 1: ["12"], 2: ["11"], 3: ["0"]}[zone]
+    if row == 0:
+        return "-".join(rows) if rows else "0"
+    if row <= 9:
+        return "-".join(rows + [str(row)])
+    return "-".join(rows + ["8", str(row - 8)])
+
+
+def card_code_rows(layer_id):
+    rows = []
+    for k, (v, ch, name) in enumerate(CARD_S2, start=1):
+        punches = "5-8" if v == 13 else card_punches(v)      # the manual's notation for the one it names
+        notes = []
+        if v == 13:
+            notes.append("The manual calls it a 5-8 multiple punch [2] p. 50.")
+        if v in (12, 60):
+            notes.append("The compiler gives it the internal code %d, that of the square bracket, so round and square "
+                         "brackets are the same character for BASIC." % (61 if v == 12 else 62))
+        if v == 28:
+            notes.append("The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels "
+                         "are between single quotes [2] p. 50; on the Teletype the same code is the double quote.")
+        if v == 29:
+            notes.append("Marked -63 in s2: deleted from the line, like the blanks (the header of s2).")
+        if v in (10, 49):
+            notes.append("s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).")
+        if v == 47:
+            notes.append("The power: s2 has the up arrow, so it can be punched; the manual does not say how.")
+        asc = CARD_ASCII.get(ch, ord(ch) if len(ch) == 1 and ord(ch) < 128 else None)
+        rows.append(dict(id=ID + 6000 + k, layer_id=layer_id, machine_id=GE235, character=ch, name=name,
+                         punches=punches, value=v, char_code=asc,
+                         notes=" ".join(notes) or None, evidence="MANUAL" if v == 13 else "INFERRED"))
+    return rows
+
+
 LAYER_DATA = [
     dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
          parameter_kinds=PARAMETER_KINDS_1, features=FEATURES_1,
          errors=[(c, m, d, None) for c, m, d in ERRORS_1], error_rules=ERROR_RULES_1, keywords=KEYWORDS_1,
          entries=ENTRIES_1, entry_errors=ENTRY_ERRORS_1, examples=EXAMPLES_1, references=REFERENCES_1,
-         open_questions=OPEN_QUESTIONS_1, tables=TABLES_1),
+         open_questions=OPEN_QUESTIONS_1, tables=TABLES_1, control_structures=CONTROL_STRUCTURES_1),
     dict(layer=LAYERS[1], base=L1, src=SRC_OCT64, data_types=[], variable_kinds=VARIABLE_KINDS_2, parameter_kinds=[],
          features=FEATURES_2, errors=[], error_rules=[], keywords=KEYWORDS_2, entries=ENTRIES_2,
          entry_errors=ENTRY_ERRORS_2, examples=EXAMPLES_2, references=REFERENCES_2, open_questions=OPEN_QUESTIONS_2,
-         tables=TABLES_2),
+         tables=TABLES_2, control_structures=CONTROL_STRUCTURES_2, memory_pointers=MEMORY_POINTERS_2),
     dict(layer=LAYERS[2], base=L2, src=SRC_GE67, data_types=DATA_TYPES_3, variable_kinds=[], parameter_kinds=PARAMETER_KINDS_3,
          features=FEATURES_3, errors=ERRORS_3, error_rules=ERROR_RULES_3, keywords=KEYWORDS_3, entries=ENTRIES_3,
          entry_errors=ENTRY_ERRORS_3, examples=EXAMPLES_3, references=REFERENCES_3, open_questions=OPEN_QUESTIONS_3,
-         tables=TABLES_3),
+         tables=TABLES_3, control_structures=CONTROL_STRUCTURES_3),
     dict(layer=LAYERS[3], base=L3, src=SRC_4ED,
          character_codes=list(character_code_rows(L4, ID + 1000, True, redefines=ID)), data_types=DATA_TYPES_4, variable_kinds=VARIABLE_KINDS_4,
          parameter_kinds=PARAMETER_KINDS_4, features=FEATURES_4, errors=ERRORS_4, error_rules=ERROR_RULES_4,
          keywords=KEYWORDS_4, entries=ENTRIES_4, entry_errors=ENTRY_ERRORS_4, examples=EXAMPLES_4,
-         references=REFERENCES_4, open_questions=OPEN_QUESTIONS_4, tables=TABLES_4),
-    dict(layer=LAYERS[4], base=L2, src=SRC_OCT64, key_codes=key_remove_rows(L5, TTY_KEYS, ID + 3500), data_types=[], variable_kinds=VARIABLE_KINDS_C,
+         references=REFERENCES_4, open_questions=OPEN_QUESTIONS_4, tables=TABLES_4,
+         control_structures=CONTROL_STRUCTURES_4),
+    dict(layer=LAYERS[4], base=L2, src=SRC_OCT64, key_codes=key_remove_rows(L5, TTY_KEYS, ID + 3500), card_codes=card_code_rows(L5), data_types=[], variable_kinds=VARIABLE_KINDS_C,
          parameter_kinds=PARAMETER_KINDS_C, features=FEATURES_C, errors=[], error_rules=[], keywords=KEYWORDS_C,
          entries=ENTRIES_C, entry_errors=ENTRY_ERRORS_C, examples=EXAMPLES_C, references=REFERENCES_C,
          open_questions=OPEN_QUESTIONS_C, tables=TABLES_C),
@@ -2008,11 +2659,65 @@ def generate():
                             notes="UK print head: in place of $. Reconstruction from a TrueType font.")))
         for code in range(32, 96):
             w(row("screen_code", dict(machine_id=m["id"], code=code, glyph_code=code)))
-        for kind, status, notes in MACHINE_TABLES:
+        for kind, status, notes in MACHINE_TABLES + [("FIRMWARE_COMMANDS",) + MACHINE_FW_STATUS[m["id"]]]:
             w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
               f"SELECT id, {m['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
+    # the commands of the time-sharing system, as firmware of the machines (after the sources: source_id)
+    fw_pkind, fw_counter = {}, dict(par=ID + 5000, node=ID * 10 + 50000)
+    for fw in FIRMWARE_DTSS:
+        w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"],
+                               kind="OPERATING_SYSTEM", rom_range=None, parse_mode="WHOLE_LINE",
+                               error_effect=fw["error_effect"], prompt=fw["prompt"], input_buffer_size=None,
+                               overflow_effect=None, notes=fw["notes"])))
+        for code, effect in fw["keys"]:
+            w(row("firmware_input_key", dict(firmware_id=fw["id"], code=code, effect=effect)))
+        for pos, (name, syntax, actions, descr, ev, src, page) in enumerate(fw["commands"], start=1):
+            cid = fw["id"] * 100 - ID * 99 + pos          # ID + 100 * n + position, n = number of the firmware
+            w(row("firmware_command", dict(id=cid, firmware_id=fw["id"], position=pos, name=name, syntax=syntax,
+                                           description=descr, evidence=ev, source_id=src, page=page)))
+            for action, coverage, anotes in actions:
+                w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) "
+                  f"SELECT {cid}, id, {q(coverage)}, {q(anotes)} FROM action WHERE code = {q(action)};")
+            params, tree = fw_tree(fw["id"], syntax)
+            par_ids = {}
+            for name, pdescr in params:
+                if not fw_pkind.get(fw["id"]):
+                    fw_pkind[fw["id"]] = FW_LINE_KIND_ID + fw["id"] - ID
+                    w(row("parameter_kind", dict(id=fw_pkind[fw["id"]], firmware_id=fw["id"], code="LINE_NUMBER",
+                                                 name="Line number", nature="LITERAL",
+                                                 type_class_id=TYPE_CLASS["INTEGER"], radix=10,
+                                                 notes="A line of the program, typed in decimal digits.")))
+                fw_counter["par"] += 1
+                par_ids[name] = fw_counter["par"]
+                w(row("parameter", dict(id=fw_counter["par"], firmware_command_id=cid, name=name, conversion="NONE",
+                                        description=pdescr, evidence=ev)))
+
+            def fw_node(nd, parent, position):
+                fw_counter["node"] += 1
+                nid = fw_counter["node"]
+                r = dict(id=nid, firmware_command_id=cid, parent_id=parent, position=position, kind=nd["kind"],
+                         notes=nd.get("notes"))
+                if nd["kind"] == "LITERAL":
+                    r["text"] = nd["text"]
+                elif nd["kind"] == "PARAMETER":
+                    r.update(parameter_id=par_ids[nd["name"]], parameter_kind_id=fw_pkind[fw["id"]])
+                w(row("syntax_node", r))
+                for j, c in enumerate(nd["children"], start=1):
+                    fw_node(c, nid, j)
+            fw_node(tree, None, 1)
+    for k, pr in enumerate(PROCEDURES_DTSS, start=1):
+        pid = ID + k
+        w(row("procedure", dict(id=pid, code=pr["code"], name=pr["name"], dialect_id=None, machine_id=pr["machine"],
+                                detail="STEPS", description=pr["description"], verified=0, source_id=pr["source"],
+                                page=pr["page"])))
+        for pos, (kind, text, fwc, expected) in enumerate(pr["steps"], start=1):
+            w(row("procedure_step", dict(procedure_id=pid, position=pos, kind=kind, text=text,
+                                         firmware_command_id=fwc, entry_id=None, expected_result=expected)))
+        for code, coverage, note in pr["actions"]:
+            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) "
+              f"SELECT {pid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
     w("")
 
     # cumulative state: code -> id of the latest version, over the layers seen so far
@@ -2060,6 +2765,23 @@ def generate():
             w(row("character_code", cc))
         for kc in ld.get("key_codes", []):
             w(row("key_code", kc))
+        for cc in ld.get("card_codes", []):
+            w(row("card_code", cc))
+        for area, mname, kind, fixed, points, mnotes in ld.get("memory_pointers", []):
+            w(row("memory_pointer", dict(layer_id=lid, area=area, name=mname, kind=kind, fixed_value=fixed,
+                                         points_to=points, notes=mnotes, evidence="INFERRED")))
+        for cs in ld.get("control_structures", []):
+            (cid, kind, storage, loc, fsize, dlim, maxd, ovf, unf, descr, old) = cs[:11]
+            ev = cs[11] if len(cs) > 11 else "MANUAL"
+            fields = cs[12] if len(cs) > 12 else []
+            w(row("control_structure", dict(id=cid, layer_id=lid, kind_id=CS_KIND[kind], storage=storage, location=loc,
+                                            frame_size=fsize, depth_limit=dlim, max_depth=maxd, overflow_error=ovf,
+                                            underflow_error=unf, description=descr, evidence=ev,
+                                            operation="REPLACE" if old else "ADD", redefines_id=old)))
+            for k, (fname, off, size, fdescr) in enumerate(fields, 1):
+                w(row("control_structure_field", dict(control_structure_id=cid, position=k, name=fname, offset=off,
+                                                      size=size, description=fdescr,
+                                                      evidence="INFERRED")))
         for kind, status, notes in ld["tables"]:
             w(f"INSERT INTO table_status (table_kind_id, layer_id, status, notes) "
               f"SELECT id, {lid}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")

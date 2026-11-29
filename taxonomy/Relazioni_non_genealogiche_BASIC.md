@@ -1,0 +1,53 @@
+# Relazioni non genealogiche tra dialetti BASIC
+
+Spostate fuori da `Albero_BASIC_definitivo.md` il 27/11/2026: l'albero contiene solo relazioni di ascendenza/discendenza. Qui restano, con il loro stato, perché potranno servire al database come relazioni di altro tipo. Stato: ✔ dichiarato da una fonte letta · ? dubbio o fonte indiretta.
+
+## 1. Conformità a standard
+- TI BASIC ↔ Minimal BASIC (ECMA-55/ANSI X3.60) ✔
+- Sinclair 4K BASIC ↔ Minimal BASIC (conformità incompleta) ✔
+- True BASIC ↔ Full BASIC (ANSI X3.113) ✔
+- Decimal BASIC, Bas (interprete Unix) ↔ standard ANSI/ISO · (non verificati)
+
+## 2. Influenze di sintassi o progetto
+- Dartmouth BASIC → HP Time-Shared BASIC ✔ (da riesaminare: se una fonte lo dà come «basato su», diventa discendenza)
+- HP Time-Shared BASIC → stringhe/sottostringhe in Apple Integer BASIC e Atari BASIC; Wikipedia: sottostringhe usate poi anche in Atari e Sinclair BASIC ✔
+- HP BASIC → Apple Integer BASIC ✔ ?
+- Data General Business Basic → Atari BASIC (infobox «Influenced»; SMI: «based on the concepts and syntax») ✔
+- DEC BASIC-PLUS → Microsoft BASIC (Wikipedia BASIC-PLUS: «patterned very closely on BASIC-PLUS»; la voce non cita l'Altair BASIC né codice ereditato; decisione dell'utente 27/11/2026: solo forte influenza, non discendenza) ✔
+- Microsoft BASIC → DAI BASIC (forte influenza Microsoft, scritto da DAI) ✔
+- Microsoft BASIC → Sord BASIC-F ?
+- Dartmouth BASIC → Heathkit Benton Harbor BASIC («ispirato a Dartmouth») ✔
+- North Star BASIC → Megabasic e S.A.I.L.B.O.A.T. (infobox Wikipedia «Influenced»; non dichiarati come derivati) ✔?
+- HP 9830 → Tektronix 4050 (guida di conversione, influenza non dimostrata) ?
+- TI Extended BASIC ↔ Tomy BASIC: somiglianza di token, sintassi e uso della memoria (la derivazione è un'ipotesi, nell'albero con «?») ✔?
+
+## 3. Compatibilità
+- BBC BASIC ↔ Microsoft BASIC (compatibilità voluta per la BBC) ✔
+- Colour Genie BASIC ↔ TRS-80 Level II («compatibile») ✔
+- VTech Laser 128 BASIC ↔ Applesoft ✔
+- Pravetz 8D ↔ Oric Atmos (hardware e software compatibili) ✔
+- VicTree (VIC-20/C64) ↔ BASIC 4.0 (ne supporta i comandi, ma non tokenizzati come sul vero BASIC 4.0) ✔
+- Commander X16 BASIC ↔ Commodore BASIC V2 (compatibilità 100%) ✔
+- Compucolor BASIC 8001 «clone di Microsoft BASIC» (derivazione non dimostrata, nell'albero con «?») ✔
+- EhBASIC ↔ Microsoft 6502: forum PAL6502 (Hans Otten) dice «disassemblato ed esteso», la pagina di Davison non lo dichiara; se confermato diventa discendenza (nodo nell'albero con riserva 8) ?
+- SuperCharger Disk Extended BASIC ↔ SuperCharger vwBASIC (si dichiara compatibile) ?
+- VTech Laser 500/700 definiti «cloni MSX» da Wikipedia (non confermato) ?
+
+## 4. Stesso hardware o OEM
+- Video Genie I/II ↔ TRS-80 (cloni hardware) ✔
+- VTech Laser/VZ 200 ↔ TRS-80 ✔
+- VTech Laser 128 ↔ Apple II (clone hardware) ✔
+- Dragon 32/64 ↔ TRS-80 Color Computer ?
+- Olivetti Prodest PC 1 (x86, NEC V40) · Prodest PC 128 = Thomson MO6 · Prodest PC 128 S = Acorn Master Compact ✔?
+- Tangerine: MicroTAN BASIC (1980) ↔ Oric-1 (stesso produttore; parentela del BASIC non documentata) ✔?
+
+## 5. Affinità di genere
+- Apple Business BASIC ↔ categoria «Business BASIC»: Wikipedia lo include nel gruppo, ma non lo deriva da Basic/Four o Data General (condivide con l'Applesoft solo convenzioni di editing) ✔
+- AlphaBasic, BASIS BBx, Rexon, ProvideX, Thoroughbred ↔ categoria Business BASIC ✔
+
+## 6. Omonimie (nessun legame)
+- Enhanced 6800 Tiny BASIC (Robert Hudson) ↔ Hudson Soft ✔
+- Laser BASIC (Oasis Software, Spectrum/CPC/C64) ↔ computer VTech Laser ✔
+- Game BASIC (estensione C64 in petcat) ↔ Game BASIC di Wozniak (bozza su carta) ✔
+- Drago BASIC v2.2 (estensione C64) ↔ Dragon BASIC (Dragon 32) ✔
+- Megabasic (discendente di North Star) ↔ YS MegaBasic (Spectrum) ✔

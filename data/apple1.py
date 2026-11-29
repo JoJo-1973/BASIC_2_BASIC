@@ -15,7 +15,7 @@ Sources A and B (W. Sander's testimony, no known copy) are lineage nodes only (d
 Nothing here was tested on a real Apple I. Facts come from: the manual [1], the Apple-1 operation manual [2], the
 disassemblies [3] and a 6502 emulator written in the chat for this analysis [8]; what only the code or the emulator
 says is INFERRED (`ev="INFERRED"`), what the manual says is MANUAL. Examples, errors and features are all to verify.
-See claude/Apple1_BASIC_versions_and_tokens.md for the analysis (tokens $00-$77, layouts, differences).
+The tokens, layouts and differences between versions are in the database tables below (analysis of 27/11/2026).
 
 Tokens: the token of a keyword depends on the context (Apple I: "=" has five tokens, "(" seven, "," fifteen, PRINT
 three): `token.context` says which, and a KEYWORD node of a syntax tree names its token with `ctx=` when the form
@@ -60,7 +60,7 @@ SOURCES = [
      "in data/sources/). It describes version D without Nelson's patch. The pages cited are the printed ones. "
      "Where it disagrees with the code the notes say so (undimensioned string, padding with blanks, error names)."),
     (SRC_OPMAN, "Apple-1 Operation Manual", "Apple Computer Company", "Apple Computer Company", 1976, "MANUAL", None,
-     "Hardware manual with the system monitor listing (WozMon). Local copy: data/sources/apple.applei.1976.102646518.pdf "
+     "Hardware manual with the system monitor listing (WozMon). Local copy: data/sources/apple1/apple.applei.1976.102646518.pdf "
      "(Computer History Museum 102646518; the OCR text is poor)."),
     (SRC_DISASM, "Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s",
      "Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others", None, None, "OTHER", None,
@@ -81,7 +81,7 @@ SOURCES = [
      "Thread \"Apple BASIC\" (2005-06) on the disassembly of Apple I BASIC."),
     (SRC_ANALYSIS, "Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)", "chat \"Apple I\"", None, 2026,
      "OTHER", None,
-     "Project doc claude/Apple1_BASIC_versions_and_tokens.md: byte comparison of the six images, token table $00-$77, "
+     "Analysis of the chat \"Apple I\": byte comparison of the six images, token table $00-$77, "
      "layouts, run-time results obtained with a 6502 emulator written for the purpose (not independent: INFERRED until "
      "checked on POM1, MAME or a Replica 1). Tools: tools/6502/ (on disk)."),
     (SRC_WILLEGAL, "Datanetics Rev B Keyboard (page, schematic and blog)", "M. Willegal", "willegal.net", 2010, "WEB",
@@ -91,15 +91,15 @@ SOURCES = [
      "and repeat circuits and the connector; the blog (category 13) explains that a blank key at X4/Y3 gives the backspace $5F; the page \"The History of Early Apple Keyboards\" (https://www.willegal.net/appleii/early-a2-keyboards.htm) says that the Datanetics Rev B was probably the most common keyboard of the Apple-1, that four blank keys can be wired to any character through the matrix or to the edge connector, and that the clear-screen input of the board is activated by pulling it to +5 V (for instance with a blank key)."),
     (SRC_MM5740, "MM5740/AAE keyboard encoder: contents of the code ROM", "editor of the project (decoded from the National "
      "Semiconductor MOS/LSI data book)", "National Semiconductor", None, "OTHER", None,
-     "Local copy data/sources/MM5740AAE.xlsx: for each of the 9 x 10 matrix positions the outputs B1-B8 without modifier, with "
+     "Local copy data/sources/apple1/MM5740AAE.xlsx: for each of the 9 x 10 matrix positions the outputs B1-B8 without modifier, with "
      "Shift, with Control and with both, decoded by the editor because the data book scan is hard to read."),
     (SRC_CHARSET, "Apple-1 character set: screenshot of a program that prints the 256 codes", "editor of the project", None, None,
      "OTHER", None,
-     "Local copy data/sources/apple1_charset.png (280 x 24 pixels = 3 lines of 40 characters, cells of 7 x 8 pixels, 1 pixel per "
+     "Local copy data/sources/apple1/apple1_charset.png (280 x 24 pixels = 3 lines of 40 characters, cells of 7 x 8 pixels, 1 pixel per "
      "dot). The first cell is the space ($20). Produced with the POM1 emulator (information of the editor), not with a real Apple-1: only the codes that print are used; the shapes of the glyphs in it are obsolete (decision of the editor) and are discarded. The editor states that the Replica 1 uses the same glyphs."),
     (SRC_2513, "Signetics 2513 character generator, version CM2140: glyph page of the datasheet", "Signetics", "Signetics", None,
      "OTHER", None,
-     "Local copy data/sources/apple1_2513_cm2140.png (image supplied by the editor, 401 x 604 pixels): the 64 glyphs in grids of "
+     "Local copy data/sources/apple1/apple1_2513_cm2140.png (image supplied by the editor, 401 x 604 pixels): the 64 glyphs in grids of "
      "5 columns x 8 rows, in the order of the chip ($40-$5F, then $20-$3F). Per the editor the Apple-1 hardware adds a blank column "
      "on each side, which gives cells of 7 x 8 pixels; the top row of every glyph is blank. The editor says that the Apple-1 glyphs "
      "come from this version of the chip and that the other versions of the datasheet show different glyphs: the chip is also made as CM4800, with the glyphs of the Katakana syllabary (not entered: as far as the editor knows no Apple-1 was ever made with it; kept in mind for other machines that use the chip). The editor says that glyphs read from the datasheet are to be treated as tested."),
@@ -112,11 +112,11 @@ SOURCES = [
      "comparison with D) and Howell's (letters). The dump is authoritative for the content of the tape. Image: "
      "02_a1_basic_c_pagetable.asm."),
     (SRC_WOZ, "Apple-1 monitor ROM (WozMon), commented disassembly", None, None, None, "OTHER", None,
-     "Local copy data/sources/apple1-rom.txt: the 256 bytes at $FF00-$FFFF with names for variables and routines and comments "
+     "Local copy data/sources/apple1/apple1-rom.txt: the 256 bytes at $FF00-$FFFF with names for variables and routines and comments "
      "on the commands (author not stated in the file). Assembled with the tools of tools/6502/ (it starts D8 58 A0 7F, as in "
      "the comments) and run in the emulator to check the commands: INFERRED."),
     (SRC_ACI, "The Apple-1 Cassette Interface PROM, disassembled", None, None, None, "OTHER", None,
-     "Local copy data/sources/acidisassemble1.jpg ... acidisassemble4.jpg (images of a web page; author not stated): the 256 "
+     "Local copy data/sources/apple1/acidisassemble1.jpg ... acidisassemble4.jpg (images of a web page; author not stated): the 256 "
      "bytes at $C100-$C1FF with comments on the hardware, on the command parser and on the tape format. Read by eye, not run: "
      "INFERRED."),
 ]
@@ -310,7 +310,7 @@ TOKENS_C = [
     ("OUT", "64", None, "Version C only (POKE in D)."), ("TO", "65", "in OUT", "Version C only: the , of POKE in D."),
     ("COLOR=", "66", None, "Undocumented, no effect."), ("PLOT", "67", None, "Undocumented, no effect."),
     (",", "68", "in PLOT", None),
-    ("HLIN", "69", None, "Undocumented, no effect (RANGE ERR in D)."), (",", "6A", "in HLIN", None),
+    ("HLIN", "69", None, "Undocumented: the arguments are checked, nothing is drawn (erratic in D, a crash in Huston)."), (",", "6A", "in HLIN", None),
     ("AT", "6B", "in HLIN", None),
     ("VLIN", "6C", None, "Undocumented: accepted in C, rejected by the syntax table in D."), (",", "6D", "in VLIN", None),
     ("AT", "6E", "in VLIN", None),
@@ -496,6 +496,81 @@ ERRORS_D = [
 ERROR_RULES_C = [
     ("PARAMETER_KIND", "NUM_EXPR", "GT_32767", "A numeric expression whose value or intermediate result is outside -32767..32767.", False),
     ("OPERATOR_CLASS", "ARITHMETIC", "GT_32767", "The result of the operation is outside -32767..32767.", False),
+]
+
+ERROR_RULES_C += [
+    ("PARAMETER_KIND", "NUM_LITERAL", "GT_32767",
+     "A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.", False),
+    ("PARAMETER_KIND", "NUM_ARRAY_ELEMENT", "RANGE",
+     "A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element "
+     "(tested, in reading and in writing).", False),
+    ("ACTION", "STR_SUBSTRING", "STRING",
+     "The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position "
+     "smaller than the first gives an empty string, with no error (tested).", False),
+]
+
+# Loops and subroutines in memory (listing a1basic.s [8]: FOR, NEXT, GOSUB, RETURN; tests on the emulator).
+# kind, storage, location, frame_size, depth_limit, max_depth, overflow, underflow, variable_kind, description, fields
+CONTROL_STRUCTURES = [
+    ("FOR", "FIXED_TABLE",
+     "Page 1: ten arrays of 8 bytes, $0120-$016F (frame n is byte n-1 of each array, the high bytes in the array 8 bytes after "
+     "the low ones). The number of open loops is in the zero-page byte $FB.", 10, "FIXED", 8, "GT_8_FORS", "BAD_NEXT", None,
+     "There is no loop stack in the 6502 sense: each part of the frame is a byte array indexed by the count of open loops. "
+     "The loop variable is an ordinary numeric variable: the frame holds its address, not its value. FOR evaluates the start "
+     "value, the limit and the step once, stores the limit and the step in the frame and opens a new frame even if the "
+     "same variable already has one (the ninth open loop gives >8 FORS ERR). NEXT looks for the frame of its variable from the "
+     "innermost outwards and discards the frames above it; if there is none it gives BAD NEXT ERR. The body always runs at least once.",
+     [("Variable", 0, 2, "LITTLE", "Address of the loop variable ($0120 low bytes, $0128 high bytes)."),
+      ("Step", 2, 2, "LITTLE", "The step ($0130 and $0138)."),
+      ("Line", 4, 2, "LITTLE", "Saved pline: the line the loop goes back to ($0140 and $0148)."),
+      ("Verb", 6, 2, "LITTLE", "Saved pverb: the statement the loop goes back to ($0150 and $0158)."),
+      ("Limit", 8, 2, "LITTLE", "The limit after TO ($0160 and $0168).")]),
+    ("GOSUB", "FIXED_TABLE",
+     "Page 1: four arrays of 8 bytes, $0100-$011F (frame n is byte n-1 of each array, the high bytes 8 bytes after the low ones). "
+     "The number of active subroutines is in the zero-page byte $FC.", 4, "FIXED", 8, "GT_8_GOSUBS", "BAD_RETURN", None,
+     "GOSUB saves the line and the statement that follow it and goes to the line; the ninth nested GOSUB gives >8 GOSUBS ERR. "
+     "RETURN restores the last frame, or gives BAD RETURN ERR when the count is 0. A subroutine can call itself within the 8 levels.",
+     [("Verb", 0, 2, "LITTLE", "Saved pverb: the statement to go back to ($0100 and $0108)."),
+      ("Line", 2, 2, "LITTLE", "Saved pline: the line to go back to ($0110 and $0118).")]),
+]
+FEATURES_C += [
+    # code, value, verified, notes
+    ("FOR_STEP", "Yes", False, "[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error."),
+    ("NEXT_VARIABLE", "Required", False,
+     "[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat "
+     "the loop (emulator, INFERRED [8])."),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", False,
+     "The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator)."),
+    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit (limit + step: 4 after FOR I=1 TO 3)", False,
+     "Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. "
+     "The test is made after the addition: FOR I=32767 TO 32767 gives >32767 ERR at the NEXT."),
+    ("FOR_NESTING_CHECK", "Yes", False,
+     "A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator)."),
+    ("FOR_REENTRY", "Opens a nested loop", False,
+     "A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, >8 FORS ERR (emulator)."),
+    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels: the ninth gives >8 GOSUBS ERR [1] p. 14 (tested on the emulator)."),
+    ("GOSUB_RECURSION", "Yes", False, "A subroutine can call itself while the depth stays within 8 levels (emulator)."),
+]
+
+# Zero-page pointers of the interpreter (a1basic.s [8]).
+# area, name, kind, address, size, order, fixed value, points to, notes
+POINTERS_EVIDENCE = "INFERRED"
+MEMORY_POINTERS = [
+    ("PROGRAM", "PP", "START", 0xCA, 2, "LITTLE", None, "First byte of the first program line (the lowest address).",
+     "The program grows downwards from HIMEM; the name in the listing says end of program."),
+    ("PROGRAM", "HIMEM", "END", 0x4C, 2, "LITTLE", None, "First byte above the last program line: the top of the memory used by BASIC.",
+     "It is the limit set by HIMEM=."),
+    ("PROGRAM", "PLINE", "CURRENT", 0xDC, 2, "LITTLE", None, "Address of the line being executed.", None),
+    ("PROGRAM", "PVERB", "CURRENT", 0xE0, 2, "LITTLE", None, "Address of the statement being executed.", None),
+    ("VARIABLES", "LOMEM", "START", 0x4A, 2, "LITTLE", None, "First byte of the variables area.", "It is the limit set by LOMEM=."),
+    ("VARIABLES", "PV", "END", 0xCC, 2, "LITTLE", None, "First byte after the last variable.", None),
+    ("VARIABLES", "PP", "LIMIT", 0xCA, 2, "LITTLE", None, "The variables cannot grow up to the program.",
+     "A DIM that would reach PP gives MEM FULL ERR."),
+    ("OTHER", "RND", "OTHER", 0x4E, 2, "LITTLE", None, "The last random number (seed of the next).", None),
+    ("OTHER", "FOR_COUNT", "OTHER", 0xFB, 1, None, None, "Number of open FOR loops.", "Index of the last frame of the FOR table."),
+    ("OTHER", "GOSUB_COUNT", "OTHER", 0xFC, 1, None, None, "Number of active GOSUBs.", "Index of the last frame of the GOSUB table."),
+    ("OTHER", "INPUT_BUFFER", "START", None, None, None, 0x0200, "The line being typed or read by INPUT.",
+     "Fixed: page 2. The buffer size is that of the firmware that reads the line."),
 ]
 
 KEYWORDS_C = []
@@ -856,14 +931,14 @@ ENTRIES_C += [
     _undoc("PLOT", "STATEMENT", UNDOC + " PLOT x,y (tokens $67 and $68): parsed, no effect.",
            S(K("PLOT"), P("x", "NUM_EXPR"), K(",", ctx="in PLOT"), P("y", "NUM_EXPR")), "Version C: no effect",
            par=dict(x=dict(descr="A numeric expression."), y=dict(descr="A numeric expression."))),
-    _undoc("HLIN...AT", "STATEMENT", UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no effect.",
+    _undoc("HLIN...AT", "STATEMENT", UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.",
            S(K("HLIN"), P("x1", "NUM_EXPR"), K(",", ctx="in HLIN"), P("x2", "NUM_EXPR"), K("AT", ctx="in HLIN"),
-             P("y", "NUM_EXPR")), "Version C: no effect",
+             P("y", "NUM_EXPR")), "Version C: the arguments are checked (>256 ERR above 255, RANGE ERR if y is 48 or more), nothing is drawn",
            par=dict(x1=dict(descr="A numeric expression."), x2=dict(descr="A numeric expression."),
                     y=dict(descr="A numeric expression."))),
-    _undoc("VLIN...AT", "STATEMENT", UNDOC + " VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted, no effect.",
+    _undoc("VLIN...AT", "STATEMENT", UNDOC + " VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.",
            S(K("VLIN"), P("y1", "NUM_EXPR"), K(",", ctx="in VLIN"), P("y2", "NUM_EXPR"), K("AT", ctx="in VLIN"),
-             P("x", "NUM_EXPR")), "Version C: accepted, no effect; D, Huston and Nelson reject it",
+             P("x", "NUM_EXPR")), "Version C: accepted, the arguments are checked (>256 ERR above 255, RANGE ERR if x is 48 or more), nothing is drawn; D, Huston and Nelson reject it",
            par=dict(y1=dict(descr="A numeric expression."), y2=dict(descr="A numeric expression."),
                     x=dict(descr="A numeric expression."))),
     _undoc("VTAB", "STATEMENT", UNDOC + " VTAB (token $6F) with a numeric expression: accepted, no effect.",
@@ -901,11 +976,11 @@ ENTRIES_D += [
     _undoc("RNDX", "FUNCTION", UNDOC + " The keyword RNDX (token $33) is in the syntax table, but every use is rejected "
                                "(INPX in C: same token).",
            S(K("RNDX")), "All versions from D: rejected"),
-    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C)."),
+    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted in C)."),
     REMOVE("VTAB", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C)."),
-    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Raises RANGE ERR instead of doing nothing.",
-         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR.",
-         notes="Version D: RANGE ERR (INFERRED [8]; the manual does not describe it.)"),
+    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash.",
+         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
+         notes="Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "The program crashes instead of giving a garbage value.",
          descr=UNDOC + " COLOR without an argument (token $3C) as a function: the program crashes.",
          notes="Version D: the program crashes (INFERRED [8]; the manual does not describe it.)"),
@@ -932,7 +1007,7 @@ ENTRIES_H += [
     redo(find(ENTRIES_C, "COLOR=", "STATEMENT"), "The program crashes instead of doing nothing.",
          descr=UNDOC + " COLOR= (token $66) with a numeric expression: the program crashes.",
          notes="Huston copy: the program crashes (INFERRED [8]; the manual does not describe it.)"),
-    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "The program crashes instead of raising RANGE ERR.",
+    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "The program crashes instead of the erratic errors of D.",
          descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): the program crashes.",
          notes="Huston copy: the program crashes (INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "It returns 0 instead of crashing.",
@@ -961,9 +1036,9 @@ ENTRIES_N += [
     redo(find(ENTRIES_C, "OFF", "STATEMENT"), "Corrupts the program pointers.", implemented=0,
          descr=UNDOC + " OFF (token $0F): the patch overwrites its dead handler and using it corrupts the program pointers.",
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
-    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Back to no effect (D raises RANGE ERR).",
-         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no effect.",
-         notes="Nelson's patch: no effect (INFERRED [8]; the manual does not describe it.)"),
+    redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Back to doing nothing: no argument is checked (D is erratic).",
+         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no error and no effect.",
+         notes="Nelson's patch: no error and no effect, even with values above 255 (emulator, INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "Corrupts the program pointers.",
          descr=UNDOC + " COLOR (token $3C) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
@@ -984,24 +1059,67 @@ ENTRIES_N += [
 ENTRY_ERRORS_C = {
     "GOTO": [EE("BAD_BRANCH", "The line does not exist.", par="expr")],
     "GOSUB": [EE("BAD_BRANCH", "The line does not exist.", par="expr"),
-              EE("GT_8_GOSUBS", "More than 8 subroutines are active at once.")],
+              EE("GT_8_GOSUBS", "A ninth subroutine is called while 8 are active.")],
     "RETURN": [EE("BAD_RETURN", "There is no GOSUB to return to.")],
-    "FOR...TO...STEP": [EE("GT_8_FORS", "More than 8 loops are active at once.")],
-    "NEXT": [EE("BAD_NEXT", "There is no FOR with the variable.", par="var")],
+    "FOR...TO...STEP": [EE("GT_8_FORS", "A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still "
+                                        "open counts as a new loop (tested on the emulator).")],
+    "NEXT": [EE("BAD_NEXT", "The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop "
+                            "(tested on the emulator).", par="var")],
     "END": [EE("NO_END", "The program ran off its last line without executing an END.")],
-    "DIM": [EE("DIM", "The array or string was already dimensioned (also by use, for a string: INFERRED [8])."),
-            EE("MEM_FULL", "The memory left is not enough."),
-            EE("RANGE", "A string size outside 1-255 (the manual; the code gives >255 ERR: INFERRED [8]).", par="size")],
-    "LET": [EE("RANGE", "An array subscript smaller than 1 or larger than the dimensioned value.", form=1),
-            EE("STR_OVFL", "The source has more characters than the maximum length of the destination.", form=2),
-            EE("STRING", "m is beyond the length plus one (INFERRED [8]).", form=3),
-            EE("RANGE", "m is outside the dimensioned size.", form=3)],
+    "IF...THEN": [EE("BAD_BRANCH", "The line after THEN does not exist (tested on the emulator).", form=2, par="line")],
+    "RUN": [EE("BAD_BRANCH", "The line does not exist (tested on the emulator).", form=2, par="val1"),
+            EE("SYNTAX", "A negative number (tested on the emulator).", form=2, par="val1")],
+    "LIST": [EE("SYNTAX", "Typed in a program line: direct mode only (INFERRED [8])."),
+             EE("SYNTAX", "A negative number (tested on the emulator).", form=2)],
+    "DEL": [EE("SYNTAX", "A negative number (tested on the emulator).")],
+    "AUTO": [EE("SYNTAX", "A negative number (tested on the emulator).")],
+    "LOMEM=": [EE("RANGE", "The value is not below HIMEM (equal fails too); a negative value fails, because it is compared "
+                           "as unsigned (tested on the emulator in C, D and Huston).", par="expr")],
+    "DIM": [EE("DIM", "The array or string already exists and is not the last variable created. The last one created can be "
+                      "dimensioned again, with no error, for an array and for a string (tested on the emulator).", par="size"),
+            EE("MEM_FULL", "The array or string would reach the program (tested: DIM D(2000) with the default memory).", par="size"),
+            EE("RANGE", "A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).",
+               par="size"),
+            EE("STRING", "A string of size 0 (tested on the emulator).", par="size"),
+            EE("GT_255", "A string of size above 255 (tested on the emulator: >256 ERR in C, >255 ERR from D).", par="size")],
+    "LET": [EE("STR_OVFL", "The source has more characters than the maximum length of the destination.", form=2),
+            EE("STRING", "m is 0 or beyond the current length plus one (tested on the emulator).", form=3),
+            EE("STR_OVFL", "m is the current length plus one but beyond the maximum length, or the characters do not fit "
+                           "(tested on the emulator).", form=3)],
     "INPUT": [EE("SYNTAX", "Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]).")],
-    "LIST": [EE("SYNTAX", "Typed in a program line: direct mode only (INFERRED [8]).")],
+    "COLOR=": [EE("GT_255", "The value is outside 0-255, negative values included (tested on the emulator).", par="expr")],
+    "PLOT": [EE("GT_255", "A value outside 0-255, negative values included (tested on the emulator).", par="x"),
+             EE("GT_255", "A value outside 0-255, negative values included (tested on the emulator).", par="y"),
+             EE("RANGE", "y is 48 or more (tested on the emulator).", par="y"),
+             EE("RANGE", "x is 40 or more (tested on the emulator in C; in D, PLOT 50,10 gave no error: to verify).", par="x")],
+    "HLIN...AT": [EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="x1"),
+                  EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="x2"),
+                  EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="y"),
+                  EE("RANGE", "y is 48 or more (tested on the emulator).", par="y")],
+    "VLIN...AT": [EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="y1"),
+                  EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="y2"),
+                  EE("GT_255", "A value above 255 (tested on the emulator: >256 ERR in C).", par="x"),
+                  EE("RANGE", "x is 48 or more (tested on the emulator).", par="x")],
+    "/": [EE("GT_32767", "Division by zero (tested on the emulator).")],
+    "MOD": [EE("GT_32767", "The divisor is 0 (tested on the emulator).")],
+    "RND": [EE("GT_32767", "The argument is 0 (tested on the emulator).", par="expr")],
+    "( )": [EE("TOO_LONG", "Parentheses nested too deeply: in PRINT, 18 levels in C (17 accepted) and 14 in D and later (13 "
+                           "accepted). The limit comes from the syntax stack, so it depends on the rest of the expression "
+                           "(tested on the emulator).")],
     "OUT": [],
 }
 ENTRY_ERRORS_D = {
-    "POKE": [],
+    "HLIN...AT": [EE("RANGE", "Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and "
+                              "program lines crash (tested on the emulator).", par="y"),
+                  EE("GT_255", "A value above 255, in direct mode (tested on the emulator).", par="x2")],
+    "POKE": [EE("GT_255", "The value is outside 0-255, negative values included (tested on the emulator).", par="value")],
+}
+ENTRY_ERRORS_H = {
+    "HLIN...AT": [],   # the program crashes: no error is raised (tested on the emulator)
+}
+ENTRY_ERRORS_N = {
+    "HLIN...AT": [],   # no argument is checked (tested on the emulator)
+    "LOMEM=": [],   # no RANGE ERR: the patched routine does not compare with HIMEM (tested on the emulator)
 }
 EXAMPLES_C = {
     "LET": [X("Numeric assignment", "A = 100\nPRINT A", "100", "[1] p. 3: A = 100 assigns A = 100.", manual=True, page="3", form=1),
@@ -1099,6 +1217,8 @@ TABLES_C = [
                                         "(and ^ in the Huston copy), all left to right (INFERRED [8])."),
     ("VARIABLE_LAYOUT", "COMPLETE", "Chained records from LOMEM to PV (INFERRED [8])."),
     ("PROGRAM_LAYOUT", "COMPLETE", "Length, line number, tokens, $01 (INFERRED [8])."),
+    ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only: the interpreter has no other loops or user functions. From the listing "
+                                       "[8] (frames in page 1, counts in $FB and $FC) and tests on the emulator."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
 ]
 MACHINE_TABLES = {
@@ -1619,10 +1739,10 @@ LAYER_DATA = [
            parameter_kinds=PARAMETER_KINDS_C, features=FEATURES_C, errors=ERRORS_C, error_rules=ERROR_RULES_C,
            keywords=KEYWORDS_C, entries=ENTRIES_C, entry_errors=ENTRY_ERRORS_C, examples=EXAMPLES_C, references=REFERENCES_C,
            open_questions=OPEN_QUESTIONS_C, tables=TABLES_C, core=True),
-    _layer(LAYERS[1], L_C, src=SRC_MANUAL, errors=ERRORS_D, keywords=KEYWORDS_D, entries=ENTRIES_D, examples=EXAMPLES_D,
+    _layer(LAYERS[1], L_C, src=SRC_MANUAL, errors=ERRORS_D, keywords=KEYWORDS_D, entries=ENTRIES_D, entry_errors=ENTRY_ERRORS_D, examples=EXAMPLES_D,
            references=REFERENCES_D, open_questions=OPEN_QUESTIONS_D),
-    _layer(LAYERS[2], L_D, src=SRC_HUSTON, entries=ENTRIES_H, open_questions=OPEN_QUESTIONS_H),
-    _layer(LAYERS[3], L_D, src=SRC_HOWELL, entries=ENTRIES_N, open_questions=OPEN_QUESTIONS_N),
+    _layer(LAYERS[2], L_D, src=SRC_HUSTON, entries=ENTRIES_H, entry_errors=ENTRY_ERRORS_H, open_questions=OPEN_QUESTIONS_H),
+    _layer(LAYERS[3], L_D, src=SRC_HOWELL, entries=ENTRIES_N, entry_errors=ENTRY_ERRORS_N, open_questions=OPEN_QUESTIONS_N),
 ]
 
 
@@ -1756,6 +1876,20 @@ def generate():
             for k, (fname, offset, size, order, descr) in enumerate(PROGRAM_LAYOUT, start=1):
                 w(row("program_layout_field", dict(layer_id=lid, position=k, name=fname, offset=offset, size=size,
                                                    byte_order=order, description=descr, evidence=PROGRAM_LAYOUT_EVIDENCE)))
+            for area, name, kind, addr, size, order, fixed, points, notes in MEMORY_POINTERS:
+                w(row("memory_pointer", dict(layer_id=lid, area=area, name=name, kind=kind, address=addr, size=size,
+                                             byte_order=order, fixed_value=fixed, points_to=points, notes=notes,
+                                             evidence=POINTERS_EVIDENCE)))
+            for (kcode, storage, loc, fsize, dlimit, maxd, ovf, unf, vk, descr, fields) in CONTROL_STRUCTURES:
+                w(f"INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, "
+                  f"overflow_error, underflow_error, variable_kind_id, description, evidence) "
+                  f"SELECT {lid}, id, {q(storage)}, {q(loc)}, {fsize}, {q(dlimit)}, {q(maxd)}, {q(ovf)}, {q(unf)}, NULL, "
+                  f"{q(descr)}, 'INFERRED' FROM control_structure_kind WHERE code = {q(kcode)};")
+                for k, (fname, off, size, order, fdescr) in enumerate(fields, start=1):
+                    w(f"INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, "
+                      f"description, evidence) SELECT cs.id, {k}, {q(fname)}, {off}, {size}, {q(order)}, {q(fdescr)}, 'INFERRED' "
+                      f"FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id "
+                      f"WHERE cs.layer_id = {lid} AND sk.code = {q(kcode)};")
         for code, name, nature, cls, vkind, notes in ld["parameter_kinds"]:
             counter["pk"] += 1
             old = pkind_id.get(code)

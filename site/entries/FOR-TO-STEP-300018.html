@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FOR...TO...STEP · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -86,18 +86,20 @@
     <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/FOR-400013.html">FOR</a></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200009.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/FOR-TO-14.html">FOR...TO</a> <span class="tag">partial</span> <small>— Step fixed at 1: there is no STEP</small></div></li>
     </ul>
@@ -107,6 +109,7 @@
 <h2>Tables</h2>
 <ul class="entry-tables">
   <li><a href="../dialects/APPLE1_BASIC_C.html#variables">Variables in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#variables">Variables in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">Variables in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#variables">Variables in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action FLOW_FOR</small></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#control">Loops and subroutines in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action FLOW_FOR</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -114,19 +117,19 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_8_FORS</code></a> <small>(Apple I BASIC C)</small></td>
-      <td>More than 8 loops are active at once. <span class="tag warning">to verify</span></td></tr>
+      <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">start</code>, <code class="par">limit</code>, <code class="par">step</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_8_FORS</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>More than 8 loops are active at once. <span class="tag warning">to verify</span></td></tr>
+      <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">start</code>, <code class="par">limit</code>, <code class="par">step</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_8_FORS</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>More than 8 loops are active at once. <span class="tag warning">to verify</span></td></tr>
+      <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">start</code>, <code class="par">limit</code>, <code class="par">step</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_8_FORS</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
-      <td>More than 8 loops are active at once. <span class="tag warning">to verify</span></td></tr>
+      <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">start</code>, <code class="par">limit</code>, <code class="par">step</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
@@ -167,7 +170,20 @@ RUN</pre>
 3</pre></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>At most 8 nested loops (&gt;8 FORS ERR). A program is interrupted only at the end of a line, so <code>10 FOR I=1 TO 10 STEP0: NEXT I</code> cannot be interrupted [1] p. 3.</p></div>
+<div class="md"><p>At most 8 nested loops (&gt;8 FORS ERR). A program is interrupted only at the end of a line, so <code>10 FOR I=1 TO 10 STEP0: NEXT I</code> cannot be interrupted [1] p. 3.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_C.html#features">FOR on a variable that already is a loop variable</a>: <code>Opens a nested loop</code> <small>(Apple I BASIC C)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_D.html#features">FOR on a variable that already is a loop variable</a>: <code>Opens a nested loop</code> <small>(Apple I BASIC D)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">FOR on a variable that already is a loop variable</a>: <code>Opens a nested loop</code> <small>(Apple I BASIC Huston)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/APPLE1_BASIC_NELSON.html#features">FOR on a variable that already is a loop variable</a>: <code>Opens a nested loop</code> <small>(Apple I BASIC, Nelson&#39;s patch)</small> <span class="tag warning">to verify</span></li>
+</ul>
 <h2>Related entries</h2>
 <ul><li>Closed by: <a href="../entries/NEXT-300019.html">NEXT</a></li></ul>
 
@@ -188,8 +204,8 @@ RUN</pre>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

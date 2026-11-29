@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,8 +30,8 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>48</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#procedures" data-panel>Procedures <small>1</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>227</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>1</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>233</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -808,6 +808,23 @@
 <h3>Variables area in memory</h3>
 <p><strong>Before:</strong> nothing.
 <strong>After:</strong> <code>$80</code>. <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>VARS</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$4008</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte of the variables area.</td><td>Numbers, strings, arrays and loop variables are in the same area, one after the other.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>E_LINE</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$400A</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte after the end marker $80 (= start of the edit line).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Numeric variable in memory</h3>
 <h4>Name of one character</h4><table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -1007,6 +1024,30 @@
       <td><code>Yes</code></td>
       <td></td>
 </tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>No</code></td>
+      <td>The counter always increases by 1.</td>
+</tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code></td>
+      <td>NEXT without a variable is a syntax error.</td>
+</tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code></td>
+      <td>The limit is stored in the loop variable when FOR runs.</td>
+</tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>Limit + 1</code></td>
+      <td></td>
+</tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>No</code></td>
+      <td>NEXT looks only at the variable it names; the nesting of loops is not checked.</td>
+</tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Restarts the loop</code></td>
+      <td>A second FOR on the same letter rewrites the same variable (value, limit and line).</td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Keyboard</th></tr>
@@ -1038,6 +1079,17 @@
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Dynamic</code> <span class="tag warning">to verify</span></td>
       <td>Strings of any length, the empty string included; no DIM for strings.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>Yes</code></td>
+      <td></td>
+</tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>Yes</code></td>
+      <td></td>
 </tr>
   </tbody>
 </table>
@@ -2651,6 +2703,59 @@
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> nothing.
 <strong>After:</strong> <code>$00, $00</code>. <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>PROGRAM_START</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$4028</code></td>
+    <td>First byte of the first line.</td><td>The program follows the 40 ($28) system variables; the start is fixed.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>VARS</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$4008</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte after the last program line (= start of the variables).</td><td>No end marker in the program: the end is the start of the variables.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>CH_ADD</code></td>
+    <td>current</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$4026</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Address of the next character to be interpreted.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>PPC</code></td>
+    <td>current</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$4002</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Line number (not an address) of the current line.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>D_FILE</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$400C</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Start of the display file.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>DF_EA</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$400E</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Start of the lower screen.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>DF_END</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$4010</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>End of the display file.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Program line</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -2663,9 +2768,57 @@
       <td>NEWLINE</td><td></td><td>$76.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   </tbody>
 </table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>variables area</td>
+      <td>In the variables area: the loop variable itself. <small>(loop control variable)</small></td>
+      <td class="num">7</td>
+      <td><small>not known</small></td>
+      <td>4/m</td>
+      <td>1/m</td>
+      <td>There is no loop stack. FOR turns the variable into a loop variable (bit 7 of the letter byte set: pattern 111xxxxx) holding the current value, the limit and the line to go back to. If the letter was already a plain variable, FOR makes room for 4 more bytes. NEXT finds the variable, reports 1 (NEXT without FOR) when bit 7 is not set, adds 1, compares with the limit and goes back to the stored line while the limit is not exceeded. The body always runs at least once.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td>machine stack</td>
+      <td>The Z80 stack, below the return address of the command routine.</td>
+      <td class="num">2</td>
+      <td>limited by memory</td>
+      <td>4/m</td>
+      <td>7/m</td>
+      <td>GOSUB pushes the number of the next line (a line holds one statement) and goes to the line; it then checks that 6 bytes are free (TEST-ROOM), otherwise reports 4. RETURN pops the number: if its high byte is $3F (the marker pushed at start-up) it reports 7, otherwise it goes to that line. Only memory limits the depth. CLEAR and RUN do not empty the stack.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td><td class="num">2</td>
+      <td>Value</td><td>little</td><td>Current value of the counter.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">3</td><td class="num">2</td>
+      <td>Limit</td><td>little</td><td>Limit given after TO.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">5</td><td class="num">2</td>
+      <td>Line</td><td>little</td><td>Line after the FOR line, where NEXT goes back (PPC+1).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Subroutine call: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Return line</td><td>little</td><td>Line number to go back to.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 
 </div>
 </dialog>
+
 
 
 
@@ -2805,6 +2958,9 @@ This writes the machine code over the REM text. <small>→ No report is printed 
   <tr><td rowspan="1">Firmware commands</td>      <td><code>ZX80</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No monitor: the ROM starts BASIC at power-on.</td></tr>
+  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ZX80_4K_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing [2].</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -2813,8 +2969,8 @@ This writes the machine code over the REM text. <small>→ No report is printed 
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+; =====================================================================
+;  Altair BASIC 1.0 (MITS / Micro-Soft, 1975) - 8080 disassembly
+;  Source: "BASIC Ver 1-0.tap" (deramp.com paper tape image, 4508 bytes)
+; ---------------------------------------------------------------------
+;  Tape layout: 27 NUL leader bytes, sync byte 6AH, then a raw memory
+;  dump of 4480 bytes (1180H) loaded at 0000H. No checksum loader.
+;  Per the accompanying PDF, this image is PATCHED, not the original:
+;   - JMP at 0000H restored to the cold-start entry (the tape was saved
+;     after cold start, when it already pointed to warm start);
+;   - console I/O patched for the 88-SIO rev 1 (original: rev 0);
+;   - the ESC after "BYTES FREE" replaced with NUL.
+;
+;  Produced by a static recursive-descent trace (own script, 8080 Intel
+;  mnemonics). Columns: hex address, octal address, bytes, label, code.
+;  Label names other than Lxxxx are WORKING NAMES inferred from the
+;  dispatch tables and the code, not from an original MITS listing.
+;
+;  Observations confirmed by the code:
+;   - RST 1 = syntax check: compares A with the byte after the RST,
+;     jumps to SNERR (0561H) if different.
+;   - RST 6 = floating-point operation; the 2 bytes after the RST are
+;     the address of the routine (FADD/FSUB/FMUL/FDIV...).
+;   - RST 7 = pushes the word at (HL), HL+=2; returns through the
+;     self-modifying JMP at 0042H (its operand on tape is a leftover).
+;   - Tokens are 80H + 2*index in the reserved word table (checked on
+;     the inline bytes of RST 1: '=' B4H, TO ACH, STEP B0H, THEN AEH,
+;     GOTO 90H).
+;   - Two console-output routines: ECHO (01A8H), used by INCHR to echo
+;     typed characters, and OUTCHR (03D4H), which also counts the column
+;     (TTYCOL) and breaks the line at 70.
+;   - Floating point is NOT Microsoft Binary Format: 4 bytes = exponent
+;     (signed byte) followed by a 24-bit two's complement mantissa, most
+;     significant byte first; value = mantissa/2^23 * 2^exponent.
+;     Example: 01H,40H,00H,00H = 1.0. All constants decode to the
+;     expected values (LN 2, SQR 2, PI/2, ...).
+;   - Self-modifying code: 0043H, 09AAH, 09B9H, 09C6H (JMP operands used
+;     as return addresses), 0ACEH (ADC/SBB opcode), 0E33H, 0B83H, 0D61H.
+;   - RAM names (TXTTAB, VARTAB, ...) follow later Microsoft conventions
+;     and are working names. Memory layout, stack frames, error codes
+;     and the 2SIO variant: see BASIC_Ver_1-0_memory_map.md.
+; =====================================================================
+;

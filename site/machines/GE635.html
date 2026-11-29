@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General Electric GE-635 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -32,10 +32,170 @@
   <tbody>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th edition)</a>
 <span class="tag solid">default</span></td>
-      <td>other</td><td class="num">68</td><td>Compiler on the time-sharing system.</td></tr>
+      <td>other</td><td class="num">54</td><td>Compiler on the time-sharing system.</td></tr>
   </tbody>
 </table>
 
+<section class="firmware" id="firmware">
+<h2>Firmware: Dartmouth Time-Sharing System on the GE-635 (1968) <small>operating system</small></h2>
+<div class="md"><p>The commands of the time-sharing system of the 4th edition [4] appendix A ("Using the time-sharing system", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system types a heading (<code>GE 600-LINE T/S FROM DARTMOUTH</code>, the Teletype number and the time) before USER NUMBER; it no longer asks for the system.</p>
+<p>Commands not used by BASIC, named only to say that they exist: EDIT (see appendix C of [4]), STATUS and TTY (state of the Teletype) [4] pp. 80-81.</p></div><dl class="facts">
+<dt>Parsing</dt><dd>whole line: the line is analyzed completely before anything is executed</dd><dt>Prompt</dt><dd><code>READY.</code></dd></dl>
+
+
+<h3>Commands</h3>
+<table>
+  <thead><tr><th class="num">#</th><th>Command</th><th>Syntax</th><th>Description</th><th>Actions</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td><td>Start a session</td>
+      <td><pre class="syntax"><span class="lit">HELLO</span></pre>
+          <p class="manual">As written: <code>HELLO</code></p>
+</td>
+      <td>To be typed when a new user takes over on a Teletype that is already connected [4] p. 80. The dialogue asks <code>USER NUMBER--</code>, <code>NEW OR OLD--</code> and <code>NEW FILE NAME--</code> (or OLD), then types <code>READY.</code>; a file name has up to 8 characters. <small>(BASIC, 4th Edition (January 1968), p. 24-25, 80)</small></td>
+      <td><a href="../actions.html#SESSION_START" class="action-code">SESSION_START</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">2</td><td>Run</td>
+      <td><pre class="syntax"><span class="lit">RUN</span></pre>
+          <p class="manual">As written: <code>RUN</code></p>
+</td>
+      <td>Begins the computation of a program. <small>(BASIC, 4th Edition (January 1968), p. 10, 80)</small></td>
+      <td><a href="../actions.html#PROG_RUN" class="action-code">PROG_RUN</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">3</td><td>Stop</td>
+      <td><pre class="syntax"><span class="lit">STOP</span></pre>
+          <p class="manual">As written: <code>STOP</code></p>
+</td>
+      <td>Stops the computation at once, even when the Teletype is typing at full speed; the computer then types READY. While it is typing, pressing the S key gives an express stop. <small>(BASIC, 4th Edition (January 1968), p. 26, 81)</small></td>
+      <td><a href="../actions.html#PROG_BREAK" class="action-code">PROG_BREAK</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">4</td><td>List</td>
+      <td><pre class="syntax"><span class="lit">LIST</span> <span class="meta">[</span><span class="lit">-</span> <span class="par">line</span><span class="meta">]</span></pre>
+          <p class="manual">As written: <code>LIST [-&lt;line&gt;]</code></p>
+<div class="md note"><p>The manuals print the dash long (<code>LIST --XXXXX</code>), but their example is typed with one hyphen: <code>LIST-70</code> [2] p. 20.</p></div></td>
+      <td>Types an up-to-date listing of the program; <code>LIST-XXXXX</code> starts at line XXXXX and goes on to the end. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">5</td><td>List without heading</td>
+      <td><pre class="syntax"><span class="lit">LISTNH</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></pre>
+          <p class="manual">As written: <code>LISTNH [&lt;line&gt;]</code></p>
+</td>
+      <td>Types a listing without the heading; <code>LISTNHXXXXX</code> starts at line XXXXX. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">6</td><td>Save</td>
+      <td><pre class="syntax"><span class="lit">SAVE</span></pre>
+          <p class="manual">As written: <code>SAVE</code></p>
+</td>
+      <td>Saves the program intact for later use. <small>(BASIC, 4th Edition (January 1968), p. 31, 80)</small></td>
+      <td><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">7</td><td>Replace</td>
+      <td><pre class="syntax"><span class="lit">REPLACE</span></pre>
+          <p class="manual">As written: <code>REPLACE</code></p>
+</td>
+      <td>Saves the current program, erasing the saved program with the same name. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">8</td><td>Unsave</td>
+      <td><pre class="syntax"><span class="lit">UNSAVE</span></pre>
+          <p class="manual">As written: <code>UNSAVE</code></p>
+</td>
+      <td>Erases a saved program from memory. <small>(BASIC, 4th Edition (January 1968), p. 81)</small></td>
+      <td><a href="../actions.html#DISK_DELETE" class="action-code">DISK_DELETE</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">9</td><td>Catalog</td>
+      <td><pre class="syntax"><span class="lit">CATALOG</span></pre>
+          <p class="manual">As written: <code>CATALOG</code></p>
+</td>
+      <td>Types the names of all the programs saved by the user. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#DISK_DIRECTORY" class="action-code">DISK_DIRECTORY</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">10</td><td>New problem</td>
+      <td><pre class="syntax"><span class="lit">NEW</span></pre>
+          <p class="manual">As written: <code>NEW</code></p>
+</td>
+      <td>Erases the program being worked on and asks for a NEW PROBLEM NAME. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_NEW" class="action-code">PROG_NEW</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">11</td><td>Old problem</td>
+      <td><pre class="syntax"><span class="lit">OLD</span></pre>
+          <p class="manual">As written: <code>OLD</code></p>
+</td>
+      <td>Erases the program being worked on and asks for an OLD PROBLEM NAME; the name must be exact. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">12</td><td>Scratch</td>
+      <td><pre class="syntax"><span class="lit">SCRATCH</span></pre>
+          <p class="manual">As written: <code>SCRATCH</code></p>
+</td>
+      <td>Destroys the problem being worked on but leaves the user number and the problem name. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_NEW" class="action-code">PROG_NEW</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">13</td><td>Rename</td>
+      <td><pre class="syntax"><span class="lit">RENAME</span></pre>
+          <p class="manual">As written: <code>RENAME</code></p>
+</td>
+      <td>Changes the problem name of the program being worked on without destroying it. <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_RENAME" class="action-code">PROG_RENAME</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">14</td><td>Length</td>
+      <td><pre class="syntax"><span class="lit">LENGTH</span></pre>
+          <p class="manual">As written: <code>LENGTH</code></p>
+</td>
+      <td>Gives the length of the program by printing the number of characters (section 2.9 of [4]). <small>(BASIC, 4th Edition (January 1968), p. 80)</small></td>
+      <td><a href="../actions.html#PROG_LENGTH" class="action-code">PROG_LENGTH</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">15</td><td>Change system</td>
+      <td><pre class="syntax"><span class="lit">SYSTEM</span></pre>
+          <p class="manual">As written: <code>SYSTEM</code></p>
+</td>
+      <td>Changes the system (BASIC, ALGOL...). <small>(BASIC, 4th Edition (January 1968), p. 81)</small></td>
+      <td><a href="../actions.html#SYSTEM_SELECT" class="action-code">SYSTEM_SELECT</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">16</td><td>End the session</td>
+      <td><pre class="syntax"><span class="meta">&lt;</span><span class="lit">GOODBYE</span> <span class="meta">|</span> <span class="lit">BYE</span><span class="meta">&gt;</span></pre>
+          <p class="manual">As written: <code>GOODBYE | BYE</code></p>
+</td>
+      <td>Disconnects: the computer types the time and advances the paper. <small>(BASIC, 4th Edition (January 1968), p. 26, 78-79)</small></td>
+      <td><a href="../actions.html#SESSION_END" class="action-code">SESSION_END</a></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">17</td><td>Paper tape</td>
+      <td><pre class="syntax"><span class="lit">TAPE</span></pre>
+          <p class="manual">As written: <code>TAPE</code></p>
+</td>
+      <td>Type TAPE and turn on the tape unit: the program is read from punched paper tape. <small>(BASIC, 4th Edition (January 1968), p. 81)</small></td>
+      <td><a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a> <span class="tag">partial</span></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="num">18</td><td>Keyboard</td>
+      <td><pre class="syntax"><span class="lit">KEY</span></pre>
+          <p class="manual">As written: <code>KEY</code></p>
+</td>
+      <td>Returns the control to the keyboard after TAPE. <small>(BASIC, 4th Edition (January 1968), p. 81)</small></td>
+      <td></td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Value types</h3>
+<table>
+  <thead><tr><th>Type</th><th>Nature</th><th>Base</th><th>Digits</th><th>Marks</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Line number <small><code>LINE_NUMBER</code></small></td><td>literal</td>
+      <td>decimal</td>
+      <td></td>
+      <td></td>
+      <td>A line of the program, typed in decimal digits.</td></tr>
+  </tbody>
+</table>
+
+
+<h3>Line editing keys</h3>
+<table>
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody><tr><td><code>$00</code> <span class="fw-name" title="ASCII control code NUL: Null">NUL</span></td><td>CTRL + SHIFT + P (code 0 on the ASR-33 keyboard): "will always give you a new start" when in serious trouble [4].</td></tr><tr><td><code>$53</code> <span class="fw-name">S</span></td><td>S typed while the Teletype is typing: stops at once, without RETURN (the STOP command). The S is not printed [4] p. 26.</td></tr></tbody>
+</table>
+
+</section>
 
 
 
@@ -54,13 +214,13 @@
       <td class="st-not_applicable">does not exist</td>
       <td>Output on paper.</td></tr>
   <tr><td>Firmware commands</td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The commands of the time-sharing system of the 4th edition [4] appendix A: only those that BASIC uses; the others are named in the notes of the firmware.</td></tr>
   </tbody>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 </body>
 </html>

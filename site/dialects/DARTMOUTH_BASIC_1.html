@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (1st edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -29,9 +29,9 @@
 <div class="md"><p>The original BASIC, compiled (compile and go) on the Dartmouth Time-Sharing System and used from Teletype terminals. Only numbers: strings can be printed as labels, not stored.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>44</small></a>
-<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>521</small></a>
+  <a href="#keywords" data-panel>Keywords <small>39</small></a>
+<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>4</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>435</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -49,12 +49,12 @@
 
 </section>
 
-<h2 id="entries">Entries <small>42</small></h2>
+<h2 id="entries">Entries <small>37</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (19)</option>
+<option value="STATEMENT">Statements (14)</option>
 <option value="FUNCTION">Functions (11)</option>
 <option value="OPERATOR">Operators (12)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -69,100 +69,75 @@
 <h3>Statements</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="DATA Numbers for READ, taken in the order of the DATA statements." data-entry="200015">
-    <td class="name"><a href="../entries/DATA-200015.html">DATA</a>
+  <tr data-text="DATA Numbers for READ, taken in the order of the DATA statements." data-entry="200010">
+    <td class="name"><a href="../entries/DATA-200010.html">DATA</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Numbers for READ, taken in the order of the DATA statements.</td>
   </tr>
-  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200013">
-    <td class="name"><a href="../entries/DEF-200013.html">DEF</a>
+  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200008">
+    <td class="name"><a href="../entries/DEF-200008.html">DEF</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Defines a function FNA to FNZ with one argument.</td>
   </tr>
-  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200018">
-    <td class="name"><a href="../entries/DIM-200018.html">DIM</a>
+  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200013">
+    <td class="name"><a href="../entries/DIM-200013.html">DIM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Gives lists and tables more elements than the default.</td>
   </tr>
-  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200008">
-    <td class="name"><a href="../entries/END-200008.html">END</a>
+  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200003">
+    <td class="name"><a href="../entries/END-200003.html">END</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Last statement of every program: it must have the highest number.</td>
   </tr>
-  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200009">
-    <td class="name"><a href="../entries/FOR-TO-STEP-200009.html">FOR...TO...STEP</a>
+  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200004">
+    <td class="name"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value.</td>
   </tr>
-  <tr data-text="GO TO Jumps to a line." data-entry="200011">
-    <td class="name"><a href="../entries/GO-TO-200011.html">GO TO</a>
+  <tr data-text="GO TO Jumps to a line." data-entry="200006">
+    <td class="name"><a href="../entries/GO-TO-200006.html">GO TO</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Jumps to a line.</td>
   </tr>
-  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200016">
-    <td class="name"><a href="../entries/GOSUB-200016.html">GOSUB</a>
+  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200011">
+    <td class="name"><a href="../entries/GOSUB-200011.html">GOSUB</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Calls a subroutine: RETURN goes back to the statement after the GOSUB.</td>
   </tr>
-  <tr data-text="HELLO Starts a session: the system asks for the user number, the problem name, the system and whether the program is new or old." data-entry="200001">
-    <td class="name"><a href="../entries/HELLO-200001.html">HELLO</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Starts a session: the system asks for the user number, the problem name, the system and whether the program is new or old.</td>
-  </tr>
-  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200012">
-    <td class="name"><a href="../entries/IF-THEN-200012.html">IF...THEN</a>
+  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200007">
+    <td class="name"><a href="../entries/IF-THEN-200007.html">IF...THEN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Jumps to a line if a relation between two formulas is true.</td>
   </tr>
-  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200006">
-    <td class="name"><a href="../entries/LET-200006.html">LET</a>
+  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200001">
+    <td class="name"><a href="../entries/LET-200001.html">LET</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Computes the value of a formula and gives it to a variable.</td>
   </tr>
-  <tr data-text="LIST Types the current version of the program." data-entry="200003">
-    <td class="name"><a href="../entries/LIST-200003.html">LIST</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Types the current version of the program.</td>
-  </tr>
-  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200010">
-    <td class="name"><a href="../entries/NEXT-200010.html">NEXT</a>
+  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200005">
+    <td class="name"><a href="../entries/NEXT-200005.html">NEXT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Ends the loop of the FOR with the same variable.</td>
   </tr>
-  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200007">
-    <td class="name"><a href="../entries/PRINT-200007.html">PRINT</a>
+  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200002">
+    <td class="name"><a href="../entries/PRINT-200002.html">PRINT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Types the values of formulas and labels on a line.</td>
   </tr>
-  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200014">
-    <td class="name"><a href="../entries/READ-200014.html">READ</a>
+  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200009">
+    <td class="name"><a href="../entries/READ-200009.html">READ</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Gives the variables the next numbers of the DATA statements.</td>
   </tr>
-  <tr data-text="REM Remark: does nothing." data-entry="200019">
-    <td class="name"><a href="../entries/REM-200019.html">REM</a>
+  <tr data-text="REM Remark: does nothing." data-entry="200014">
+    <td class="name"><a href="../entries/REM-200014.html">REM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Remark: does nothing.</td>
   </tr>
-  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200017">
-    <td class="name"><a href="../entries/RETURN-200017.html">RETURN</a>
+  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200012">
+    <td class="name"><a href="../entries/RETURN-200012.html">RETURN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Goes back to the statement after the last GOSUB.</td>
-  </tr>
-  <tr data-text="RUN Compiles and runs the program." data-entry="200002">
-    <td class="name"><a href="../entries/RUN-200002.html">RUN</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Compiles and runs the program.</td>
-  </tr>
-  <tr data-text="SAVE Keeps the program on the disk, under its problem name." data-entry="200004">
-    <td class="name"><a href="../entries/SAVE-200004.html">SAVE</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Keeps the program on the disk, under its problem name.</td>
-  </tr>
-  <tr data-text="STOP Stops whatever is going on, even while the Teletype is typing at full speed." data-entry="200005">
-    <td class="name"><a href="../entries/STOP-200005.html">STOP</a>
-<span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Stops whatever is going on, even while the Teletype is typing at full speed.</td>
   </tr>
   </tbody>
 </table>
@@ -172,58 +147,58 @@
 <h3>Functions</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="ABS Absolute value." data-entry="200027">
-    <td class="name"><a href="../entries/ABS-200027.html">ABS</a>
+  <tr data-text="ABS Absolute value." data-entry="200022">
+    <td class="name"><a href="../entries/ABS-200022.html">ABS</a>
 </td>
     <td>Absolute value.</td>
   </tr>
-  <tr data-text="ATN Arc tangent, in radians." data-entry="200023">
-    <td class="name"><a href="../entries/ATN-200023.html">ATN</a>
+  <tr data-text="ATN Arc tangent, in radians." data-entry="200018">
+    <td class="name"><a href="../entries/ATN-200018.html">ATN</a>
 </td>
     <td>Arc tangent, in radians.</td>
   </tr>
-  <tr data-text="COS Cosine; the argument is in radians." data-entry="200021">
-    <td class="name"><a href="../entries/COS-200021.html">COS</a>
+  <tr data-text="COS Cosine; the argument is in radians." data-entry="200016">
+    <td class="name"><a href="../entries/COS-200016.html">COS</a>
 </td>
     <td>Cosine; the argument is in radians.</td>
   </tr>
-  <tr data-text="EXP e raised to the argument." data-entry="200024">
-    <td class="name"><a href="../entries/EXP-200024.html">EXP</a>
+  <tr data-text="EXP e raised to the argument." data-entry="200019">
+    <td class="name"><a href="../entries/EXP-200019.html">EXP</a>
 </td>
     <td>e raised to the argument.</td>
   </tr>
-  <tr data-text="FN Calls a function defined with DEF." data-entry="200030">
-    <td class="name"><a href="../entries/FN-200030.html">FN</a>
+  <tr data-text="FN Calls a function defined with DEF." data-entry="200025">
+    <td class="name"><a href="../entries/FN-200025.html">FN</a>
 </td>
     <td>Calls a function defined with DEF.</td>
   </tr>
-  <tr data-text="INT Integer part, truncated towards zero." data-entry="200029">
-    <td class="name"><a href="../entries/INT-200029.html">INT</a>
+  <tr data-text="INT Integer part, truncated towards zero." data-entry="200024">
+    <td class="name"><a href="../entries/INT-200024.html">INT</a>
 </td>
     <td>Integer part, truncated towards zero.</td>
   </tr>
-  <tr data-text="LOG Natural logarithm." data-entry="200025">
-    <td class="name"><a href="../entries/LOG-200025.html">LOG</a>
+  <tr data-text="LOG Natural logarithm." data-entry="200020">
+    <td class="name"><a href="../entries/LOG-200020.html">LOG</a>
 </td>
     <td>Natural logarithm.</td>
   </tr>
-  <tr data-text="RND Random number between 0 and 1." data-entry="200028">
-    <td class="name"><a href="../entries/RND-200028.html">RND</a>
+  <tr data-text="RND Random number between 0 and 1." data-entry="200023">
+    <td class="name"><a href="../entries/RND-200023.html">RND</a>
 </td>
     <td>Random number between 0 and 1.</td>
   </tr>
-  <tr data-text="SIN Sine; the argument is in radians." data-entry="200020">
-    <td class="name"><a href="../entries/SIN-200020.html">SIN</a>
+  <tr data-text="SIN Sine; the argument is in radians." data-entry="200015">
+    <td class="name"><a href="../entries/SIN-200015.html">SIN</a>
 </td>
     <td>Sine; the argument is in radians.</td>
   </tr>
-  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200026">
-    <td class="name"><a href="../entries/SQR-200026.html">SQR</a>
+  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200021">
+    <td class="name"><a href="../entries/SQR-200021.html">SQR</a>
 </td>
     <td>Square root of the absolute value of the argument.</td>
   </tr>
-  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200022">
-    <td class="name"><a href="../entries/TAN-200022.html">TAN</a>
+  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200017">
+    <td class="name"><a href="../entries/TAN-200017.html">TAN</a>
 </td>
     <td>Tangent; the argument is in radians.</td>
   </tr>
@@ -237,28 +212,28 @@
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <tbody>
-  <tr data-text="* Multiplication; it must always be written." data-entry="200033">
-    <td class="name"><a href="../entries/star-200033.html">*</a>
+  <tr data-text="* Multiplication; it must always be written." data-entry="200028">
+    <td class="name"><a href="../entries/star-200028.html">*</a>
 </td>
     <td>Multiplication; it must always be written.</td>
   </tr>
-  <tr data-text="+ Addition." data-entry="200035">
-    <td class="name"><a href="../entries/plus-200035.html">+</a>
+  <tr data-text="+ Addition." data-entry="200030">
+    <td class="name"><a href="../entries/plus-200030.html">+</a>
 </td>
     <td>Addition.</td>
   </tr>
-  <tr data-text="- Change of sign and subtraction." data-entry="200032">
-    <td class="name"><a href="../entries/minus-200032.html">-</a>
+  <tr data-text="- Change of sign and subtraction." data-entry="200027">
+    <td class="name"><a href="../entries/minus-200027.html">-</a>
 </td>
     <td>Change of sign and subtraction.</td>
   </tr>
-  <tr data-text="/ Division." data-entry="200034">
-    <td class="name"><a href="../entries/slash-200034.html">/</a>
+  <tr data-text="/ Division." data-entry="200029">
+    <td class="name"><a href="../entries/slash-200029.html">/</a>
 </td>
     <td>Division.</td>
   </tr>
-  <tr data-text="↑ Raise to a power, of the absolute value of the base." data-entry="200031">
-    <td class="name"><a href="../entries/x-200031.html">↑</a>
+  <tr data-text="↑ Raise to a power, of the absolute value of the base." data-entry="200026">
+    <td class="name"><a href="../entries/x-200026.html">↑</a>
 </td>
     <td>Raise to a power, of the absolute value of the base.</td>
   </tr>
@@ -270,33 +245,33 @@
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <tbody>
-  <tr data-text="&lt; Less than: only in the relation of IF...THEN." data-entry="200041">
-    <td class="name"><a href="../entries/lt-200041.html">&lt;</a>
+  <tr data-text="&lt; Less than: only in the relation of IF...THEN." data-entry="200036">
+    <td class="name"><a href="../entries/lt-200036.html">&lt;</a>
 </td>
     <td>Less than: only in the relation of IF...THEN.</td>
   </tr>
-  <tr data-text="&lt;= Less than or equal: only in the relation of IF...THEN." data-entry="200042">
-    <td class="name"><a href="../entries/lt-eq-200042.html">&lt;=</a>
+  <tr data-text="&lt;= Less than or equal: only in the relation of IF...THEN." data-entry="200037">
+    <td class="name"><a href="../entries/lt-eq-200037.html">&lt;=</a>
 </td>
     <td>Less than or equal: only in the relation of IF...THEN.</td>
   </tr>
-  <tr data-text="&lt;&gt; Not equal: only in the relation of IF...THEN." data-entry="200038">
-    <td class="name"><a href="../entries/lt-gt-200038.html">&lt;&gt;</a>
+  <tr data-text="&lt;&gt; Not equal: only in the relation of IF...THEN." data-entry="200033">
+    <td class="name"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a>
 </td>
     <td>Not equal: only in the relation of IF...THEN.</td>
   </tr>
-  <tr data-text="= Equal: only in the relation of IF...THEN." data-entry="200037">
-    <td class="name"><a href="../entries/eq-200037.html">=</a>
+  <tr data-text="= Equal: only in the relation of IF...THEN." data-entry="200032">
+    <td class="name"><a href="../entries/eq-200032.html">=</a>
 </td>
     <td>Equal: only in the relation of IF...THEN.</td>
   </tr>
-  <tr data-text="&gt; Greater than: only in the relation of IF...THEN." data-entry="200039">
-    <td class="name"><a href="../entries/gt-200039.html">&gt;</a>
+  <tr data-text="&gt; Greater than: only in the relation of IF...THEN." data-entry="200034">
+    <td class="name"><a href="../entries/gt-200034.html">&gt;</a>
 </td>
     <td>Greater than: only in the relation of IF...THEN.</td>
   </tr>
-  <tr data-text="&gt;= Greater than or equal: only in the relation of IF...THEN." data-entry="200040">
-    <td class="name"><a href="../entries/gt-eq-200040.html">&gt;=</a>
+  <tr data-text="&gt;= Greater than or equal: only in the relation of IF...THEN." data-entry="200035">
+    <td class="name"><a href="../entries/gt-eq-200035.html">&gt;=</a>
 </td>
     <td>Greater than or equal: only in the relation of IF...THEN.</td>
   </tr>
@@ -308,8 +283,8 @@
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
   <tbody>
-  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200036">
-    <td class="name"><a href="../entries/lparen-rparen-200036.html">( )</a>
+  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200031">
+    <td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a>
 </td>
     <td>Parentheses: the formula inside is computed first.</td>
   </tr>
@@ -336,136 +311,121 @@
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
 <th>Token General Electric GE-225</th><th>Token General Electric GE-235</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/star-200036.html">*</a></td>
+  <tr><td><a class="kw" href="../keywords/star-200031.html">*</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-200034.html">+</a></td>
+  <tr><td><a class="kw" href="../keywords/plus-200029.html">+</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-200035.html">-</a></td>
+  <tr><td><a class="kw" href="../keywords/minus-200030.html">-</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-200037.html">/</a></td>
+  <tr><td><a class="kw" href="../keywords/slash-200032.html">/</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-200040.html">&lt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-200035.html">&lt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-eq-200041.html">&lt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-eq-200036.html">&lt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-gt-200044.html">&lt;&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-gt-200039.html">&lt;&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-200039.html">=</a></td>
+  <tr><td><a class="kw" href="../keywords/eq-200034.html">=</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-200042.html">&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-200037.html">&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-eq-200043.html">&gt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-eq-200038.html">&gt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-200031.html">ABS</a></td>
+  <tr><td><a class="kw" href="../keywords/ABS-200026.html">ABS</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/ATN-200027.html">ATN</a></td>
+  <tr><td><a class="kw" href="../keywords/ATN-200022.html">ATN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/COS-200025.html">COS</a></td>
+  <tr><td><a class="kw" href="../keywords/COS-200020.html">COS</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/DATA-200019.html">DATA</a></td>
+  <tr><td><a class="kw" href="../keywords/DATA-200014.html">DATA</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEF-200016.html">DEF</a></td>
+  <tr><td><a class="kw" href="../keywords/DEF-200011.html">DEF</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-200022.html">DIM</a></td>
+  <tr><td><a class="kw" href="../keywords/DIM-200017.html">DIM</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-200008.html">END</a></td>
+  <tr><td><a class="kw" href="../keywords/END-200003.html">END</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXP-200028.html">EXP</a></td>
+  <tr><td><a class="kw" href="../keywords/EXP-200023.html">EXP</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/FN-200017.html">FN</a></td>
+  <tr><td><a class="kw" href="../keywords/FN-200012.html">FN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-200009.html">FOR</a></td>
+  <tr><td><a class="kw" href="../keywords/FOR-200004.html">FOR</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/GO-TO-200013.html">GO TO</a></td>
+  <tr><td><a class="kw" href="../keywords/GO-TO-200008.html">GO TO</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-200020.html">GOSUB</a></td>
+  <tr><td><a class="kw" href="../keywords/GOSUB-200015.html">GOSUB</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/HELLO-200001.html">HELLO</a></td>
+  <tr><td><a class="kw" href="../keywords/IF-200009.html">IF</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-200014.html">IF</a></td>
+  <tr><td><a class="kw" href="../keywords/INT-200028.html">INT</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/INT-200033.html">INT</a></td>
+  <tr><td><a class="kw" href="../keywords/LET-200001.html">LET</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-200006.html">LET</a></td>
+  <tr><td><a class="kw" href="../keywords/LOG-200024.html">LOG</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-200003.html">LIST</a></td>
+  <tr><td><a class="kw" href="../keywords/NEXT-200007.html">NEXT</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOG-200029.html">LOG</a></td>
+  <tr><td><a class="kw" href="../keywords/PRINT-200002.html">PRINT</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-200012.html">NEXT</a></td>
+  <tr><td><a class="kw" href="../keywords/READ-200013.html">READ</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-200007.html">PRINT</a></td>
+  <tr><td><a class="kw" href="../keywords/REM-200018.html">REM</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/READ-200018.html">READ</a></td>
+  <tr><td><a class="kw" href="../keywords/RETURN-200016.html">RETURN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-200023.html">REM</a></td>
+  <tr><td><a class="kw" href="../keywords/RND-200027.html">RND</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-200021.html">RETURN</a></td>
+  <tr><td><a class="kw" href="../keywords/SIN-200019.html">SIN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-200032.html">RND</a></td>
+  <tr><td><a class="kw" href="../keywords/SQR-200025.html">SQR</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-200002.html">RUN</a></td>
+  <tr><td><a class="kw" href="../keywords/STEP-200006.html">STEP</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/SAVE-200004.html">SAVE</a></td>
+  <tr><td><a class="kw" href="../keywords/TAN-200021.html">TAN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIN-200024.html">SIN</a></td>
+  <tr><td><a class="kw" href="../keywords/THEN-200010.html">THEN</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/SQR-200030.html">SQR</a></td>
+  <tr><td><a class="kw" href="../keywords/TO-200005.html">TO</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-200011.html">STEP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/STOP-200005.html">STOP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAN-200026.html">TAN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-200015.html">THEN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-200010.html">TO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/x-200038.html">↑</a></td>
+  <tr><td><a class="kw" href="../keywords/x-200033.html">↑</a></td>
       <td></td>
 <td class="tokens"></td><td class="tokens"></td></tr>
   </tbody>
@@ -480,23 +440,23 @@
   <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
   <tbody>
   <tr><td class="num">1</td>
-      <td><a class="op" href="../entries/minus-200032.html">-</a> <small>change of sign</small></td>
+      <td><a class="op" href="../entries/minus-200027.html">-</a> <small>change of sign</small></td>
       <td class="num">5</td>
       <td></td></tr>
   <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/x-200031.html">↑</a></td>
+      <td><a class="op" href="../entries/x-200026.html">↑</a></td>
       <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-200033.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200034.html">/</a></td>
+      <td><a class="op" href="../entries/star-200028.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200029.html">/</a></td>
       <td class="num">3</td>
       <td>left to right</td></tr>
   <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/minus-200032.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-200035.html">+</a></td>
+      <td><a class="op" href="../entries/minus-200027.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-200030.html">+</a></td>
       <td class="num">2</td>
       <td>left to right</td></tr>
   <tr><td class="num">5</td>
-      <td><a class="op" href="../entries/eq-200037.html">=</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-200038.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-200039.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-200040.html">&gt;=</a><span class="sep"> </span><a class="op" href="../entries/lt-200041.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-200042.html">&lt;=</a></td>
+      <td><a class="op" href="../entries/eq-200032.html">=</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-200033.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-200034.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-200035.html">&gt;=</a><span class="sep"> </span><a class="op" href="../entries/lt-200036.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-200037.html">&lt;=</a></td>
       <td class="num">1</td>
       <td></td></tr>
   </tbody>
@@ -613,7 +573,7 @@
   <tr id="err-ILLEGAL_INSTRUCTION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL INSTRUCTION</code></td><td>The word after the line number is not a statement. From [2].</td></tr>
   <tr id="err-ILLEGAL_LINE_NUMBER"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits. From [2].</td></tr>
+      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits (the compiler of February 1965 [7] prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From [2].</td></tr>
   <tr id="err-ILLEGAL_RELATION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL RELATION</code></td><td>The relation of an IF...THEN is wrong. From [2].</td></tr>
   <tr id="err-ILLEGAL_RETURN"><td class="num"></td>
@@ -623,19 +583,19 @@
   <tr id="err-INCORRECT_FORMAT"><td class="num"></td>
       <td class="nowrap"><code>INCORRECT FORMAT</code></td><td>The form of the statement is wrong, especially IF...THEN and FOR. Shown in [1] p. 19.</td></tr>
   <tr id="err-NOT_MATCH_WITH_FOR"><td class="num"></td>
-      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly. From [2].</td></tr>
+      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly (the listing of February 1965 [7] spells it NOT MATCHED WITH FOR, BA-3 p. 93). From [2].</td></tr>
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
       <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2].</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
       <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From [2].</td></tr>
   <tr id="err-TOO_MANY_LABELS"><td class="num"></td>
       <td class="nowrap"><code>TOO MANY LABELS</code></td><td>The labels to print are too long altogether. From [2].</td></tr>
   <tr id="err-TOO_MANY_LOOPS"><td class="num"></td>
-      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2].</td></tr>
+      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td></tr>
   <tr id="err-TOO_MUCH_DATA"><td class="num"></td>
       <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From [2].</td></tr>
   <tr id="err-UNDEFINED_FUNCTION"><td class="num"></td>
@@ -649,7 +609,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>15 to verify.</p><table class="features">
+  <div class="panel-body"><p>23 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -701,6 +661,30 @@
       <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
       <td></td>
 </tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>STEP is optional: 1 when it is omitted [1] pp. 9-10.</td>
+</tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT names the variable of its FOR [1] p. 9; it must be "precisely the same one" [3] p. 21, [4] p. 36.</td>
+</tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or for crossed loops [2] appendix A (Part II of [1] is missing).</td>
+</tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Keyboard</th></tr>
@@ -732,6 +716,17 @@
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>None</code> <span class="tag warning">to verify</span></td>
       <td>No string variables: text appears only as labels in PRINT. Strings came with the 4th edition.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A GOSUB inside a subroutine "just won't work" [2] p. 43 (Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack; the compiler of February 1965 (DTSS-Win) nests them.</td>
+</tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>Not even nesting works [2] p. 43. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine (TESTF4).</td>
 </tr>
   </tbody>
 </table>
@@ -3760,8 +3755,82 @@
 </dialog>
 
 
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td><small>not known</small></td>
+      <td>TOO MANY LOOPS</td>
+      <td>NEXT WITHOUT FOR</td>
+      <td>Both checks are made while compiling: no more than 26 FOR statements in a program (TOO MANY LOOPS counts statements, not open loops), and loops nested, never crossed, each NEXT with the variable of its FOR (NOT MATCH WITH FOR, FOR WITHOUT NEXT) [2] pp. 53-55, from the 2nd edition manual. Where the loop is kept while the program runs is not documented.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td>1 levels</td>
+      <td></td>
+      <td>ILLEGAL RETURN</td>
+      <td>One level only: a GOSUB inside a subroutine "just won't work", and no error is given for it [2] p. 43. RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] appendix A. Taken from the 2nd edition manual (Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack for the return address; the compiler of February 1965 (DTSS-Win) nests GOSUBs.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr id="cs-USER_FUNCTION"><td>Single-line user function</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td></td>
+      <td>DEF FNA to FNZ: up to 26 functions of exactly one argument, on one line, anywhere in the program [1] p. 13, [9]. Where the argument is kept during the call is not documented.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
 
 
+
+
+<dialog class="panel" id="procedures" aria-labelledby="procedures-title">
+  <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<div class="procedure" id="proc-DTSS_1964_CORRECT">
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-225</small></h3>
+<ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+<div class="md"><p>Corrections are made at the Teletype, before the next RUN, by three rules [1] pp. 19-20:</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: BASIC Instruction Manual, May 1964 (First Draft), 19-20.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_CORRECT">
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+<div class="md"><p>The three kinds of correction of [2] p. 21 (changing, inserting and deleting a line):</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: BASIC (1 October 1964), 21.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_CONTINUE_SAVED">
+  <h3>Go on with a saved program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>SAVE</code> <small>monitor</small></li>
+  <li>Later, in a new session:</li>
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD at any time). <small>→ READY.</small></li>
+</ol>
+<div class="md"><p>A program saved in one session is taken up again in a later one [2] p. 20:</p></div><p><small>Source: BASIC (1 October 1964), 20.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_NEW_PROGRAM">
+  <h3>Write and run a new program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name (LINEAR). <small>→ READY.</small></li>
+  <li>Type the program, each line starting with its line number (at most five digits, no spaces, at the very beginning of the line).</li>
+  <li><code>RUN</code> <small>monitor</small> <small>→ A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.</small></li>
+</ol>
+<div class="md"><p>The session of [2] pp. 17-19 (the answers after the dashes are typed by the user):</p></div><p><small>Source: BASIC (1 October 1964), 17-19.</small></p></div>
+</div>
+</dialog>
 
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -3794,7 +3863,7 @@
       <td>Parentheses, then the change of sign (before the power, source [6]), the power, * and /, + and -, left to right at the same level [2] p. 10.</td></tr>
   <tr><td rowspan="1">Variables in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-to_do">to be entered</td>
-      <td>Compiled program: to be taken from the listings [7].</td></tr>
+      <td>Compiled program: to be taken from the listings [7]. The manuals do not describe the memory of the time-sharing system: no memory areas or pointers are entered.</td></tr>
   <tr><td rowspan="1">Program in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-to_do">to be entered</td>
       <td>The program is kept as text; its format on the disk is to be taken from the listings [7].</td></tr>
@@ -3808,21 +3877,24 @@
       <td class="st-not_applicable">does not exist</td>
       <td>No sound.</td></tr>
   <tr><td rowspan="2">Firmware commands</td>      <td><code>GE225</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The commands of the time-sharing system in May 1964 [1] pp. 16-18, the only ones the manual names.</td></tr>
   <tr>      <td><code>GE235</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>Two versions of the commands of the time-sharing system: October 1964 [2] pp. 17-21 and 1965 (GE manual [3] appendix C and the Datanet-30 listing [12]). Only the commands that BASIC uses are described; the others are named in the notes of the firmware.</td></tr>
+  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR, GOSUB and DEF FN with their errors and depth, from the manuals ([2] for what Part II of [1] would have said). Compiled program: where the state is kept is not documented (the listings [7] may say).</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 34 of 42 entries have at least one usage example; 33 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 33 of 37 entries have at least one usage example; 32 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>
