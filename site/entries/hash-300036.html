@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title># · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -77,6 +77,8 @@
     <p><a href="../actions.html#OP_NE" class="action-code">OP_NE</a> Not equal (numbers)
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
       <li><span class="dia">Altair BASIC 1.0</span>
 <div class="eq-item"><a href="../entries/lt-400038.html">&lt;</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400040.html">&gt;</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
@@ -128,6 +130,8 @@
     <p><a href="../actions.html#OP_STR_NE" class="action-code">OP_STR_NE</a> Not equal (strings)
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
@@ -166,6 +170,18 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Numbers not equal <span class="tag warning">to verify</span></h3>  <pre>PRINT 3#4</pre>
+<pre class="output" title="Expected result">1</pre><figcaption>Same as &lt;&gt; [1] p. 5.
+<small>Form: Between numbers.</small></figcaption></figure>
+<figure class="example">
+<h3>Strings not equal <span class="tag warning">to verify</span></h3>  <pre>DIM A$(3),B$(3)
+A$=&#34;X&#34;
+B$=&#34;Y&#34;
+IF A$#B$ THEN PRINT 9</pre>
+<pre class="output" title="Expected result">9</pre><figcaption>Strings are compared only with = and # (&lt;&gt; is rejected).
+<small>Form: Between strings.</small></figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>An alias of &lt;&gt;: another token ($17 against $1B) with the same handler and precedence. Between strings # ($3A) is the only way: &lt;&gt; is a syntax error there [1] p. 8.</p></div>
@@ -189,8 +205,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

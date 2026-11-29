@@ -167,7 +167,8 @@ DATA_TYPES = [
 # All verified by the editor on 2026-11-21.
 FEATURES = [
     ("LINE_NUMBERS", "1-9999", True,
-     "Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine)."),
+     "Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine). "
+     "A number above 9999 (e.g. `10000 PRINT 1`) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED)."),
     ("MULTIPLE_STATEMENTS", "No", True, None),
     ("STATEMENT_SEPARATOR", "None", True, None),
     ("LET", "Mandatory", True, "Every statement starts with a keyword."),
@@ -699,12 +700,15 @@ LINE_NO = dict(descr="Line number (also an expression). Beyond the end of the pr
 
 ENTRIES = [
     # ------------------------------------------------------------ commands
-    E("LIST", "COMMAND", "Lists the program from a given line, which becomes the current line.", [
+    E("LIST", "COMMAND", "Makes a line the current line and lists the program on the upper screen.", [
         F(S(K("LIST"), O(P("n"))),
-          {"n": dict(descr="Line to start from; without an argument it is 0. An error while computing n is not reported.",
-                     missing_line="NEXT_LINE")},
+          {"n": dict(descr="The line that becomes the current line, shown with an inverse > after its number in the listing; without an "
+                           "argument it is 0. If there is no such line, no line is marked. An error while computing n is not reported.")},
           [("PROG_LIST", "FULL", None)], orig="LIST n")],
-      notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_LIST),
+      notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_LIST+
+            " LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen (S_TOP), "
+            "unless the current line comes before it; if the current line does not appear on the screen, the top line moves down "
+            "one line at a time until it does (AUTO-LIST in the ROM listing [2]; INFERRED on our emulator for short programs)."),
     E("RUN", "COMMAND", "Runs the program: same as CLEAR followed by GO TO n.", [
         F(S(K("RUN"), O(P("n"))),
           {"n": dict(descr="Starting line; without an argument it is 1.", missing_line="NEXT_LINE")},
@@ -911,8 +915,9 @@ def X(title, code, expected=None, description=None, form=None, manual=False, ver
 EXAMPLES = {
     # ------------------------------------------------------------ commands
     "LIST": [
-        X("List from a line", "LIST 100", "The program from line 100 onwards.",
-          "Line 100 becomes the current line. If it does not exist, the listing starts from the next line.", verified=True),
+        X("Make a line current", "10 PRINT 1\n20 PRINT 2\n30 PRINT 3\nLIST 20", "All three lines are listed; line 20 is marked with > after its number.",
+          "LIST 20 makes line 20 the current line. The listing starts at the top of the program, not at line 20. With LIST 15 "
+          "(no such line) the same listing appears with no line marked.", verified=True),
     ],
     "RUN": [
         X("Run the program", "RUN", None, "Clears the variables and runs the program from the first line.", verified=True),
@@ -920,10 +925,11 @@ EXAMPLES = {
     ],
     "NEW": [
         X("Erase everything", "NEW", "An empty screen.", "Program and variables are erased, as at power-on.", verified=True),
-        X("NEW in a program", '10 PRINT "NOW YOU SEE ME..."\n20 NEW\n30 PRINT "AND NOW YOU DON\'T"',
+        X("NEW in a program", '10 PRINT "NOW YOU SEE ME..."\n20 NEW\n30 PRINT "AND NOW YOU DONT"',
           "A blank screen with only the cursor; no program is left.",
           "Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and "
-          "clears the screen, and the run stops, so line 30 never runs. Program written by the editor.", verified=True),
+          "clears the screen, and the run stops, so line 30 never runs. Program written by the editor. The text of line 30 has no "
+          "apostrophe because the ZX80 character set does not have one.", verified=True),
     ],
     "CONTINUE": [
         X("CONTINUE in a program", '10 PRINT "LINE1"\n20 PRINT "LINE2"\n30 CONTINUE\n40 PRINT "LINE3"',
@@ -987,7 +993,9 @@ EXAMPLES = {
     "NEXT": [
         X("End of the loop", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I\n40 PRINT I", "1\n2\n3\n4",
           "After the loop the counter is end+1.", verified=True),
-        X("NEXT without FOR", "10 NEXT I", "1/10", "Report 1: I is not the counter of an active FOR loop.", verified=True),
+        X("NEXT without FOR", "10 LET I=1\n20 NEXT I", "1/20",
+          "Report 1: I exists but is not the counter of an active FOR loop. If I did not exist at all the report would be 2 "
+          "(variable not found).", verified=True),
     ],
     "STOP": [
         X("Stop the program", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A\n9/20", "CONTINUE would print B.", verified=True),
@@ -1005,8 +1013,9 @@ EXAMPLES = {
         X("Clear the screen", '10 PRINT "HELLO"\n20 CLS', "An empty screen.", "HELLO is printed and then cleared.", verified=True),
     ],
     "POKE": [
-        X("Write and read back a byte", "10 POKE A,123\n20 PRINT PEEK(A)", "123",
-          "A must be the address of a free memory location: it depends on the memory fitted and on the program.", verified=True),
+        X("Write and read back a byte", "10 LET A=17000\n20 POKE A,123\n30 PRINT PEEK(A)", "123",
+          "A must be the address of a free memory location: 17000 is free with a short program and a small screen, but it "
+          "depends on the memory fitted and on the program.", verified=True),
     ],
     "RANDOMISE": [
         X("Same numbers every time", "10 RANDOMISE 1\n20 PRINT RND(100)", "The same number every time the program is run.", verified=True),
@@ -1058,8 +1067,10 @@ EXAMPLES = {
         X("Empty string", 'PRINT TL$("")', "An empty line.", "The result is the empty string.", verified=True),
     ],
     "USR": [
-        X("Call machine code", "PRINT USR(A)", "The value of the HL register when the routine returns.",
-          "A is the address of a machine code routine ending with RET; if the routine does not change HL, the result is A.", verified=True),
+        X("Call machine code", "10 POKE 17000,33\n20 POKE 17001,100\n30 POKE 17002,0\n40 POKE 17003,201\n50 PRINT USR(17000)", "100",
+          "The routine at address 17000 is LD HL,100 followed by RET (bytes 33, 100, 0, 201): USR returns the value of the HL "
+          "register when the routine returns. If the routine does not change HL, the result is the address. 17000 is free with a "
+          "short program, but it depends on the memory fitted. USR with an address of 0 restarts the machine.", verified=True),
     ],
     # ----------------------------------------------------------- operators
     "**": [

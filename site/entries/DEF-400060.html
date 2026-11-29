@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEF · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/DATA-400058.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">4 / 65</a>
+<a class="next" rel="next" href="../entries/DIM-400056.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
+<h1><span class="entry-name">DEF</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Defines a one-line function of one numeric parameter.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd><code>ALTAIR_BASIC_2_0_8K_layer</code> — Altair 8K BASIC 2.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">name</span><span class="lit">(</span><span class="par">parameter</span><span class="lit">)</span> <span class="kw">=</span> <span class="par">expression</span></pre>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">name</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>function name</td>
+      <td></td>
+      <td>One letter, optionally a second letter or digit.</td>
+    </tr>
+    <tr>
+      <td><code class="par">parameter</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric variable name</td>
+      <td></td>
+      <td>Numeric variable that stands for the argument.</td>
+    </tr>
+    <tr>
+      <td><code class="par">expression</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Numeric expression, evaluated at each call.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#FN_DEFINE" class="action-code">FN_DEFINE</a> Define a function
+<small>— One numeric parameter</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/DEF-200071.html">DEF</a> <small>(One line)</small></div><div class="eq-item"><a href="../entries/DEF-200071.html">DEF</a> <small>(Several lines)</small> <small>— Several lines, ended by FNEND</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Casio FX-700P BASIC, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#control">Loops and subroutines in memory</a>      <small>— action FN_DEFINE</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
+      <td>The name does not start with a letter. <small>Parameter: <code class="par">parameter</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">8 <code>FC</code></a></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">10 <code>OV</code></a></td>
+      <td>A calculation in the expression overflows. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
+      <td>A new variable is created and there is no room for it. <small>Parameter: <code class="par">parameter</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
+      <td>A variable or array met for the first time is created and there is no room. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">16 <code>BS</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">20 <code>/0</code></a></td>
+      <td>A division by zero in the expression. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">22 <code>ID</code></a></td>
+      <td>DEF in direct mode. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a></td>
+      <td>A string where a number is needed. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">30 <code>ST</code></a></td>
+      <td>More than three temporary strings in the expression. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DEF-400067.html">DEF</a></td>
+      <td class="tokens"><code>$96</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/FN-400075.html">FN</a></td>
+      <td class="tokens"><code>$9E</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/eq-400087.html">=</a></td>
+      <td class="tokens"><code>$AA</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>A function of one parameter <span class="tag warning">to verify</span></h3>  <pre>10 DEF FNA(X)=X*X+1
+20 PRINT FNA(3)</pre>
+<pre class="output" title="Expected result"> 10 </pre><figcaption>Written from the disassembly of 2.0, not run yet.
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>ID in direct mode. See the control structure USER_FUNCTION.</p></div>
+<h2>Related entries</h2>
+<ul><li>See also: <a href="../entries/FN-400084.html">FN</a></li></ul>
+
+<h2>Sources</h2>
+<ul><li>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/DATA-400058.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">4 / 65</a>
+<a class="next" rel="next" href="../entries/DIM-400056.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

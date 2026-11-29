@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth Card BASIC October 1964 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -649,7 +649,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</p></div><table>
+  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-CUT_PROGRAM_OR_DIMS"><td class="num"></td>
@@ -681,7 +681,7 @@
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
       <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
@@ -2341,356 +2341,223 @@
 </div>
 </dialog>
 
+
 <dialog class="panel" id="cards" aria-labelledby="cards-title">
   <header><h2 id="cards-title">Punched-card codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">Rows punched in one column of the card (manual's notation), the value the card reader gives to the program, and the software code of the same character.</p>
-<table class="cardcodes">
-  <thead><tr><th>Character</th><th>Name</th><th>Punches</th><th class="num">Value read</th><th class="num">Software code</th><th>Machine</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <div class="panel-body"><p class="note">One cell per value the card reader gives to the program: the character, the rows punched in the column (manual's notation) and the software code of the character. Hover over a cell for the rest.</p>
+<h3>General Electric GE-235</h3><div class="scroll">
+<table class="cardgrid">
+  <thead><tr><th></th><th>+0</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th><th>+5</th><th>+6</th><th>+7</th><th>+8</th><th>+9</th><th>+10</th><th>+11</th><th>+12</th><th>+13</th><th>+14</th><th>+15</th></tr></thead>
   <tbody>
-  <tr><td class="cc-char"><code>0</code></td><td></td>
-      <td class="nowrap"><code>0</code></td>
-      <td class="num">0</td>
-      <td class="num">48 <small>($30)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>1</code></td><td></td>
-      <td class="nowrap"><code>1</code></td>
-      <td class="num">1</td>
-      <td class="num">49 <small>($31)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>2</code></td><td></td>
-      <td class="nowrap"><code>2</code></td>
-      <td class="num">2</td>
-      <td class="num">50 <small>($32)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>3</code></td><td></td>
-      <td class="nowrap"><code>3</code></td>
-      <td class="num">3</td>
-      <td class="num">51 <small>($33)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>4</code></td><td></td>
-      <td class="nowrap"><code>4</code></td>
-      <td class="num">4</td>
-      <td class="num">52 <small>($34)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>5</code></td><td></td>
-      <td class="nowrap"><code>5</code></td>
-      <td class="num">5</td>
-      <td class="num">53 <small>($35)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>6</code></td><td></td>
-      <td class="nowrap"><code>6</code></td>
-      <td class="num">6</td>
-      <td class="num">54 <small>($36)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>7</code></td><td></td>
-      <td class="nowrap"><code>7</code></td>
-      <td class="num">7</td>
-      <td class="num">55 <small>($37)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>8</code></td><td></td>
-      <td class="nowrap"><code>8</code></td>
-      <td class="num">8</td>
-      <td class="num">56 <small>($38)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>9</code></td><td></td>
-      <td class="nowrap"><code>9</code></td>
-      <td class="num">9</td>
-      <td class="num">57 <small>($39)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>/</code></td><td>Slash</td>
-      <td class="nowrap"><code>8-2</code></td>
-      <td class="num">10</td>
-      <td class="num">47 <small>($2F)</small></td>
-<td>General Electric GE-235</td>      <td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>:</code></td><td>Colon</td>
-      <td class="nowrap"><code>8-3</code></td>
-      <td class="num">11</td>
-      <td class="num">58 <small>($3A)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>(</code></td><td>Left paren</td>
-      <td class="nowrap"><code>8-4</code></td>
-      <td class="num">12</td>
-      <td class="num">40 <small>($28)</small></td>
-<td>General Electric GE-235</td>      <td>The compiler gives it the internal code 61, that of the square bracket, so round and square brackets are the same character for BASIC.</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>;</code></td><td>Semicolon</td>
-      <td class="nowrap"><code>5-8</code></td>
-      <td class="num">13</td>
-      <td class="num">59 <small>($3B)</small></td>
-<td>General Electric GE-235</td>      <td>The manual calls it a 5-8 multiple punch [2] p. 50.</td>
-      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
-  <tr><td class="cc-char"><code>=</code></td><td>Equal</td>
-      <td class="nowrap"><code>8-6</code></td>
-      <td class="num">14</td>
-      <td class="num">61 <small>($3D)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>\</code></td><td>Reverse slash</td>
-      <td class="nowrap"><code>8-7</code></td>
-      <td class="num">15</td>
-      <td class="num">92 <small>($5C)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>+</code></td><td>Plus</td>
-      <td class="nowrap"><code>12</code></td>
-      <td class="num">16</td>
-      <td class="num">43 <small>($2B)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>A</code></td><td></td>
-      <td class="nowrap"><code>12-1</code></td>
-      <td class="num">17</td>
-      <td class="num">65 <small>($41)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>B</code></td><td></td>
-      <td class="nowrap"><code>12-2</code></td>
-      <td class="num">18</td>
-      <td class="num">66 <small>($42)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>C</code></td><td></td>
-      <td class="nowrap"><code>12-3</code></td>
-      <td class="num">19</td>
-      <td class="num">67 <small>($43)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>D</code></td><td></td>
-      <td class="nowrap"><code>12-4</code></td>
-      <td class="num">20</td>
-      <td class="num">68 <small>($44)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>E</code></td><td></td>
-      <td class="nowrap"><code>12-5</code></td>
-      <td class="num">21</td>
-      <td class="num">69 <small>($45)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>F</code></td><td></td>
-      <td class="nowrap"><code>12-6</code></td>
-      <td class="num">22</td>
-      <td class="num">70 <small>($46)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>G</code></td><td></td>
-      <td class="nowrap"><code>12-7</code></td>
-      <td class="num">23</td>
-      <td class="num">71 <small>($47)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>H</code></td><td></td>
-      <td class="nowrap"><code>12-8</code></td>
-      <td class="num">24</td>
-      <td class="num">72 <small>($48)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>I</code></td><td></td>
-      <td class="nowrap"><code>12-9</code></td>
-      <td class="num">25</td>
-      <td class="num">73 <small>($49)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>.</code></td><td>Period</td>
-      <td class="nowrap"><code>12-8-3</code></td>
-      <td class="num">27</td>
-      <td class="num">46 <small>($2E)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>&#39;</code></td><td>Quote</td>
-      <td class="nowrap"><code>12-8-4</code></td>
-      <td class="num">28</td>
-      <td class="num"></td>
-<td>General Electric GE-235</td>      <td>The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels are between single quotes [2] p. 50; on the Teletype the same code is the double quote.</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>?</code></td><td>Question mark</td>
-      <td class="nowrap"><code>12-8-5</code></td>
-      <td class="num">29</td>
-      <td class="num">63 <small>($3F)</small></td>
-<td>General Electric GE-235</td>      <td>Marked -63 in s2: deleted from the line, like the blanks (the header of s2).</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>&lt;</code></td><td>Less than</td>
-      <td class="nowrap"><code>12-8-6</code></td>
-      <td class="num">30</td>
-      <td class="num">60 <small>($3C)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>-</code></td><td>Minus</td>
-      <td class="nowrap"><code>11</code></td>
-      <td class="num">32</td>
-      <td class="num">45 <small>($2D)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>J</code></td><td></td>
-      <td class="nowrap"><code>11-1</code></td>
-      <td class="num">33</td>
-      <td class="num">74 <small>($4A)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>K</code></td><td></td>
-      <td class="nowrap"><code>11-2</code></td>
-      <td class="num">34</td>
-      <td class="num">75 <small>($4B)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>L</code></td><td></td>
-      <td class="nowrap"><code>11-3</code></td>
-      <td class="num">35</td>
-      <td class="num">76 <small>($4C)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>M</code></td><td></td>
-      <td class="nowrap"><code>11-4</code></td>
-      <td class="num">36</td>
-      <td class="num">77 <small>($4D)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>N</code></td><td></td>
-      <td class="nowrap"><code>11-5</code></td>
-      <td class="num">37</td>
-      <td class="num">78 <small>($4E)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>O</code></td><td></td>
-      <td class="nowrap"><code>11-6</code></td>
-      <td class="num">38</td>
-      <td class="num">79 <small>($4F)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>P</code></td><td></td>
-      <td class="nowrap"><code>11-7</code></td>
-      <td class="num">39</td>
-      <td class="num">80 <small>($50)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>Q</code></td><td></td>
-      <td class="nowrap"><code>11-8</code></td>
-      <td class="num">40</td>
-      <td class="num">81 <small>($51)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>R</code></td><td></td>
-      <td class="nowrap"><code>11-9</code></td>
-      <td class="num">41</td>
-      <td class="num">82 <small>($52)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>$</code></td><td>Dollar</td>
-      <td class="nowrap"><code>11-8-3</code></td>
-      <td class="num">43</td>
-      <td class="num">36 <small>($24)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>*</code></td><td>Asterisk</td>
-      <td class="nowrap"><code>11-8-4</code></td>
-      <td class="num">44</td>
-      <td class="num">42 <small>($2A)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>&gt;</code></td><td>Greater than</td>
-      <td class="nowrap"><code>11-8-6</code></td>
-      <td class="num">46</td>
-      <td class="num">62 <small>($3E)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>↑</code></td><td>Up arrow</td>
-      <td class="nowrap"><code>11-8-7</code></td>
-      <td class="num">47</td>
-      <td class="num">94 <small>($5E)</small></td>
-<td>General Electric GE-235</td>      <td>The power: s2 has the up arrow, so it can be punched; the manual does not say how.</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>/</code></td><td>Slash</td>
-      <td class="nowrap"><code>0-1</code></td>
-      <td class="num">49</td>
-      <td class="num">47 <small>($2F)</small></td>
-<td>General Electric GE-235</td>      <td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>S</code></td><td></td>
-      <td class="nowrap"><code>0-2</code></td>
-      <td class="num">50</td>
-      <td class="num">83 <small>($53)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>T</code></td><td></td>
-      <td class="nowrap"><code>0-3</code></td>
-      <td class="num">51</td>
-      <td class="num">84 <small>($54)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>U</code></td><td></td>
-      <td class="nowrap"><code>0-4</code></td>
-      <td class="num">52</td>
-      <td class="num">85 <small>($55)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>V</code></td><td></td>
-      <td class="nowrap"><code>0-5</code></td>
-      <td class="num">53</td>
-      <td class="num">86 <small>($56)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>W</code></td><td></td>
-      <td class="nowrap"><code>0-6</code></td>
-      <td class="num">54</td>
-      <td class="num">87 <small>($57)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>X</code></td><td></td>
-      <td class="nowrap"><code>0-7</code></td>
-      <td class="num">55</td>
-      <td class="num">88 <small>($58)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>Y</code></td><td></td>
-      <td class="nowrap"><code>0-8</code></td>
-      <td class="num">56</td>
-      <td class="num">89 <small>($59)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>Z</code></td><td></td>
-      <td class="nowrap"><code>0-9</code></td>
-      <td class="num">57</td>
-      <td class="num">90 <small>($5A)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>,</code></td><td>Comma</td>
-      <td class="nowrap"><code>0-8-3</code></td>
-      <td class="num">59</td>
-      <td class="num">44 <small>($2C)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>)</code></td><td>Right paren</td>
-      <td class="nowrap"><code>0-8-4</code></td>
-      <td class="num">60</td>
-      <td class="num">41 <small>($29)</small></td>
-<td>General Electric GE-235</td>      <td>The compiler gives it the internal code 62, that of the square bracket, so round and square brackets are the same character for BASIC.</td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>[</code></td><td>Left bracket</td>
-      <td class="nowrap"><code>0-8-5</code></td>
-      <td class="num">61</td>
-      <td class="num">91 <small>($5B)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td class="cc-char"><code>]</code></td><td>Right bracket</td>
-      <td class="nowrap"><code>0-8-6</code></td>
-      <td class="num">62</td>
-      <td class="num">93 <small>($5D)</small></td>
-<td>General Electric GE-235</td>      <td></td>
-      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><th>0</th>
+    <td class=" ev-inferred"
+title="0 — punches 0 — value 0 — software code 48 ($30) — to verify">
+<span class="cc-char">0</span><span class="cc-punch">0</span><span class="code-num">48</span>    </td>
+    <td class=" ev-inferred"
+title="1 — punches 1 — value 1 — software code 49 ($31) — to verify">
+<span class="cc-char">1</span><span class="cc-punch">1</span><span class="code-num">49</span>    </td>
+    <td class=" ev-inferred"
+title="2 — punches 2 — value 2 — software code 50 ($32) — to verify">
+<span class="cc-char">2</span><span class="cc-punch">2</span><span class="code-num">50</span>    </td>
+    <td class=" ev-inferred"
+title="3 — punches 3 — value 3 — software code 51 ($33) — to verify">
+<span class="cc-char">3</span><span class="cc-punch">3</span><span class="code-num">51</span>    </td>
+    <td class=" ev-inferred"
+title="4 — punches 4 — value 4 — software code 52 ($34) — to verify">
+<span class="cc-char">4</span><span class="cc-punch">4</span><span class="code-num">52</span>    </td>
+    <td class=" ev-inferred"
+title="5 — punches 5 — value 5 — software code 53 ($35) — to verify">
+<span class="cc-char">5</span><span class="cc-punch">5</span><span class="code-num">53</span>    </td>
+    <td class=" ev-inferred"
+title="6 — punches 6 — value 6 — software code 54 ($36) — to verify">
+<span class="cc-char">6</span><span class="cc-punch">6</span><span class="code-num">54</span>    </td>
+    <td class=" ev-inferred"
+title="7 — punches 7 — value 7 — software code 55 ($37) — to verify">
+<span class="cc-char">7</span><span class="cc-punch">7</span><span class="code-num">55</span>    </td>
+    <td class=" ev-inferred"
+title="8 — punches 8 — value 8 — software code 56 ($38) — to verify">
+<span class="cc-char">8</span><span class="cc-punch">8</span><span class="code-num">56</span>    </td>
+    <td class=" ev-inferred"
+title="9 — punches 9 — value 9 — software code 57 ($39) — to verify">
+<span class="cc-char">9</span><span class="cc-punch">9</span><span class="code-num">57</span>    </td>
+    <td class=" ev-inferred"
+title="/ (Slash) — punches 8-2 — value 10 — software code 47 ($2F) — to verify — s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).">
+<span class="cc-char">/</span><span class="cc-punch">8-2</span><span class="code-num">47</span>    </td>
+    <td class=" ev-inferred"
+title=": (Colon) — punches 8-3 — value 11 — software code 58 ($3A) — to verify">
+<span class="cc-char">:</span><span class="cc-punch">8-3</span><span class="code-num">58</span>    </td>
+    <td class=" ev-inferred"
+title="( (Left paren) — punches 8-4 — value 12 — software code 40 ($28) — to verify — The compiler gives it the internal code 61, that of the square bracket, so round and square brackets are the same character for BASIC.">
+<span class="cc-char">(</span><span class="cc-punch">8-4</span><span class="code-num">40</span>    </td>
+    <td class=" ev-manual"
+title="; (Semicolon) — punches 5-8 — value 13 — software code 59 ($3B) — from the manual, not tested — The manual calls it a 5-8 multiple punch [2] p. 50.">
+<span class="cc-char">;</span><span class="cc-punch">5-8</span><span class="code-num">59</span>    </td>
+    <td class=" ev-inferred"
+title="= (Equal) — punches 8-6 — value 14 — software code 61 ($3D) — to verify">
+<span class="cc-char">=</span><span class="cc-punch">8-6</span><span class="code-num">61</span>    </td>
+    <td class=" ev-inferred"
+title="\ (Reverse slash) — punches 8-7 — value 15 — software code 92 ($5C) — to verify">
+<span class="cc-char">\</span><span class="cc-punch">8-7</span><span class="code-num">92</span>    </td>
+  </tr>
+  <tr><th>16</th>
+    <td class=" ev-inferred"
+title="+ (Plus) — punches 12 — value 16 — software code 43 ($2B) — to verify">
+<span class="cc-char">+</span><span class="cc-punch">12</span><span class="code-num">43</span>    </td>
+    <td class=" ev-inferred"
+title="A — punches 12-1 — value 17 — software code 65 ($41) — to verify">
+<span class="cc-char">A</span><span class="cc-punch">12-1</span><span class="code-num">65</span>    </td>
+    <td class=" ev-inferred"
+title="B — punches 12-2 — value 18 — software code 66 ($42) — to verify">
+<span class="cc-char">B</span><span class="cc-punch">12-2</span><span class="code-num">66</span>    </td>
+    <td class=" ev-inferred"
+title="C — punches 12-3 — value 19 — software code 67 ($43) — to verify">
+<span class="cc-char">C</span><span class="cc-punch">12-3</span><span class="code-num">67</span>    </td>
+    <td class=" ev-inferred"
+title="D — punches 12-4 — value 20 — software code 68 ($44) — to verify">
+<span class="cc-char">D</span><span class="cc-punch">12-4</span><span class="code-num">68</span>    </td>
+    <td class=" ev-inferred"
+title="E — punches 12-5 — value 21 — software code 69 ($45) — to verify">
+<span class="cc-char">E</span><span class="cc-punch">12-5</span><span class="code-num">69</span>    </td>
+    <td class=" ev-inferred"
+title="F — punches 12-6 — value 22 — software code 70 ($46) — to verify">
+<span class="cc-char">F</span><span class="cc-punch">12-6</span><span class="code-num">70</span>    </td>
+    <td class=" ev-inferred"
+title="G — punches 12-7 — value 23 — software code 71 ($47) — to verify">
+<span class="cc-char">G</span><span class="cc-punch">12-7</span><span class="code-num">71</span>    </td>
+    <td class=" ev-inferred"
+title="H — punches 12-8 — value 24 — software code 72 ($48) — to verify">
+<span class="cc-char">H</span><span class="cc-punch">12-8</span><span class="code-num">72</span>    </td>
+    <td class=" ev-inferred"
+title="I — punches 12-9 — value 25 — software code 73 ($49) — to verify">
+<span class="cc-char">I</span><span class="cc-punch">12-9</span><span class="code-num">73</span>    </td>
+    <td class="g-unused"
+title="26: not assigned">
+<span class="code-num">26</span>    </td>
+    <td class=" ev-inferred"
+title=". (Period) — punches 12-8-3 — value 27 — software code 46 ($2E) — to verify">
+<span class="cc-char">.</span><span class="cc-punch">12-8-3</span><span class="code-num">46</span>    </td>
+    <td class=" ev-inferred"
+title="&#39; (Quote) — punches 12-8-4 — value 28 — to verify — The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels are between single quotes [2] p. 50; on the Teletype the same code is the double quote.">
+<span class="cc-char">&#39;</span><span class="cc-punch">12-8-4</span><span class="code-num">–</span>    </td>
+    <td class=" ev-inferred"
+title="? (Question mark) — punches 12-8-5 — value 29 — software code 63 ($3F) — to verify — Marked -63 in s2: deleted from the line, like the blanks (the header of s2).">
+<span class="cc-char">?</span><span class="cc-punch">12-8-5</span><span class="code-num">63</span>    </td>
+    <td class=" ev-inferred"
+title="&lt; (Less than) — punches 12-8-6 — value 30 — software code 60 ($3C) — to verify">
+<span class="cc-char">&lt;</span><span class="cc-punch">12-8-6</span><span class="code-num">60</span>    </td>
+    <td class="g-unused"
+title="31: not assigned">
+<span class="code-num">31</span>    </td>
+  </tr>
+  <tr><th>32</th>
+    <td class=" ev-inferred"
+title="- (Minus) — punches 11 — value 32 — software code 45 ($2D) — to verify">
+<span class="cc-char">-</span><span class="cc-punch">11</span><span class="code-num">45</span>    </td>
+    <td class=" ev-inferred"
+title="J — punches 11-1 — value 33 — software code 74 ($4A) — to verify">
+<span class="cc-char">J</span><span class="cc-punch">11-1</span><span class="code-num">74</span>    </td>
+    <td class=" ev-inferred"
+title="K — punches 11-2 — value 34 — software code 75 ($4B) — to verify">
+<span class="cc-char">K</span><span class="cc-punch">11-2</span><span class="code-num">75</span>    </td>
+    <td class=" ev-inferred"
+title="L — punches 11-3 — value 35 — software code 76 ($4C) — to verify">
+<span class="cc-char">L</span><span class="cc-punch">11-3</span><span class="code-num">76</span>    </td>
+    <td class=" ev-inferred"
+title="M — punches 11-4 — value 36 — software code 77 ($4D) — to verify">
+<span class="cc-char">M</span><span class="cc-punch">11-4</span><span class="code-num">77</span>    </td>
+    <td class=" ev-inferred"
+title="N — punches 11-5 — value 37 — software code 78 ($4E) — to verify">
+<span class="cc-char">N</span><span class="cc-punch">11-5</span><span class="code-num">78</span>    </td>
+    <td class=" ev-inferred"
+title="O — punches 11-6 — value 38 — software code 79 ($4F) — to verify">
+<span class="cc-char">O</span><span class="cc-punch">11-6</span><span class="code-num">79</span>    </td>
+    <td class=" ev-inferred"
+title="P — punches 11-7 — value 39 — software code 80 ($50) — to verify">
+<span class="cc-char">P</span><span class="cc-punch">11-7</span><span class="code-num">80</span>    </td>
+    <td class=" ev-inferred"
+title="Q — punches 11-8 — value 40 — software code 81 ($51) — to verify">
+<span class="cc-char">Q</span><span class="cc-punch">11-8</span><span class="code-num">81</span>    </td>
+    <td class=" ev-inferred"
+title="R — punches 11-9 — value 41 — software code 82 ($52) — to verify">
+<span class="cc-char">R</span><span class="cc-punch">11-9</span><span class="code-num">82</span>    </td>
+    <td class="g-unused"
+title="42: not assigned">
+<span class="code-num">42</span>    </td>
+    <td class=" ev-inferred"
+title="$ (Dollar) — punches 11-8-3 — value 43 — software code 36 ($24) — to verify">
+<span class="cc-char">$</span><span class="cc-punch">11-8-3</span><span class="code-num">36</span>    </td>
+    <td class=" ev-inferred"
+title="* (Asterisk) — punches 11-8-4 — value 44 — software code 42 ($2A) — to verify">
+<span class="cc-char">*</span><span class="cc-punch">11-8-4</span><span class="code-num">42</span>    </td>
+    <td class="g-unused"
+title="45: not assigned">
+<span class="code-num">45</span>    </td>
+    <td class=" ev-inferred"
+title="&gt; (Greater than) — punches 11-8-6 — value 46 — software code 62 ($3E) — to verify">
+<span class="cc-char">&gt;</span><span class="cc-punch">11-8-6</span><span class="code-num">62</span>    </td>
+    <td class=" ev-inferred"
+title="↑ (Up arrow) — punches 11-8-7 — value 47 — software code 94 ($5E) — to verify — The power: s2 has the up arrow, so it can be punched; the manual does not say how.">
+<span class="cc-char">↑</span><span class="cc-punch">11-8-7</span><span class="code-num">94</span>    </td>
+  </tr>
+  <tr><th>48</th>
+    <td class="g-unused"
+title="48: not assigned">
+<span class="code-num">48</span>    </td>
+    <td class=" ev-inferred"
+title="/ (Slash) — punches 0-1 — value 49 — software code 47 ($2F) — to verify — s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).">
+<span class="cc-char">/</span><span class="cc-punch">0-1</span><span class="code-num">47</span>    </td>
+    <td class=" ev-inferred"
+title="S — punches 0-2 — value 50 — software code 83 ($53) — to verify">
+<span class="cc-char">S</span><span class="cc-punch">0-2</span><span class="code-num">83</span>    </td>
+    <td class=" ev-inferred"
+title="T — punches 0-3 — value 51 — software code 84 ($54) — to verify">
+<span class="cc-char">T</span><span class="cc-punch">0-3</span><span class="code-num">84</span>    </td>
+    <td class=" ev-inferred"
+title="U — punches 0-4 — value 52 — software code 85 ($55) — to verify">
+<span class="cc-char">U</span><span class="cc-punch">0-4</span><span class="code-num">85</span>    </td>
+    <td class=" ev-inferred"
+title="V — punches 0-5 — value 53 — software code 86 ($56) — to verify">
+<span class="cc-char">V</span><span class="cc-punch">0-5</span><span class="code-num">86</span>    </td>
+    <td class=" ev-inferred"
+title="W — punches 0-6 — value 54 — software code 87 ($57) — to verify">
+<span class="cc-char">W</span><span class="cc-punch">0-6</span><span class="code-num">87</span>    </td>
+    <td class=" ev-inferred"
+title="X — punches 0-7 — value 55 — software code 88 ($58) — to verify">
+<span class="cc-char">X</span><span class="cc-punch">0-7</span><span class="code-num">88</span>    </td>
+    <td class=" ev-inferred"
+title="Y — punches 0-8 — value 56 — software code 89 ($59) — to verify">
+<span class="cc-char">Y</span><span class="cc-punch">0-8</span><span class="code-num">89</span>    </td>
+    <td class=" ev-inferred"
+title="Z — punches 0-9 — value 57 — software code 90 ($5A) — to verify">
+<span class="cc-char">Z</span><span class="cc-punch">0-9</span><span class="code-num">90</span>    </td>
+    <td class="g-unused"
+title="58: not assigned">
+<span class="code-num">58</span>    </td>
+    <td class=" ev-inferred"
+title=", (Comma) — punches 0-8-3 — value 59 — software code 44 ($2C) — to verify">
+<span class="cc-char">,</span><span class="cc-punch">0-8-3</span><span class="code-num">44</span>    </td>
+    <td class=" ev-inferred"
+title=") (Right paren) — punches 0-8-4 — value 60 — software code 41 ($29) — to verify — The compiler gives it the internal code 62, that of the square bracket, so round and square brackets are the same character for BASIC.">
+<span class="cc-char">)</span><span class="cc-punch">0-8-4</span><span class="code-num">41</span>    </td>
+    <td class=" ev-inferred"
+title="[ (Left bracket) — punches 0-8-5 — value 61 — software code 91 ($5B) — to verify">
+<span class="cc-char">[</span><span class="cc-punch">0-8-5</span><span class="code-num">91</span>    </td>
+    <td class=" ev-inferred"
+title="] (Right bracket) — punches 0-8-6 — value 62 — software code 93 ($5D) — to verify">
+<span class="cc-char">]</span><span class="cc-punch">0-8-6</span><span class="code-num">93</span>    </td>
+    <td class="g-unused"
+title="63: not assigned">
+<span class="code-num">63</span>    </td>
+  </tr>
   </tbody>
 </table>
+</div>
+<p class="note legend"><span class="g-unused swatch-g"></span> value not assigned ·
+  <span class="swatch-g corner-manual"></span> from the manual, not tested ·
+  <span class="swatch-g corner-inferred"></span> inferred, to verify · in a cell: character, punches, software code</p>
+<h4>Notes</h4>
+<table><thead><tr><th>Character</th><th>Punches</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>/</code> <small>Slash</small></td><td>8-2</td><td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /). <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>(</code> <small>Left paren</small></td><td>8-4</td><td>The compiler gives it the internal code 61, that of the square bracket, so round and square brackets are the same character for BASIC. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>;</code> <small>Semicolon</small></td><td>5-8</td><td>The manual calls it a 5-8 multiple punch [2] p. 50. <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td><code>&#39;</code> <small>Quote</small></td><td>12-8-4</td><td>The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels are between single quotes [2] p. 50; on the Teletype the same code is the double quote. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>?</code> <small>Question mark</small></td><td>12-8-5</td><td>Marked -63 in s2: deleted from the line, like the blanks (the header of s2). <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>↑</code> <small>Up arrow</small></td><td>11-8-7</td><td>The power: s2 has the up arrow, so it can be punched; the manual does not say how. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>/</code> <small>Slash</small></td><td>0-1</td><td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /). <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td><code>)</code> <small>Right paren</small></td><td>0-8-4</td><td>The compiler gives it the internal code 62, that of the square bracket, so round and square brackets are the same character for BASIC. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody></table>
 </div>
 </dialog>
 
@@ -2738,7 +2605,7 @@
       <td><strong>Reconstruction</strong>: the Teletype ASR-33 printed with a type cylinder, so there are no original bitmaps. The 64 glyphs (US print head, with the UK variant that has the pound sign in place of $) are rasterized from the TrueType font "TeleType ASR 33 UK" (© 2015 David Bonham), drawn from photographs of Teletype listings.</td></tr>
   <tr><td rowspan="3">Character codes</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-complete">complete</td>
-      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
+      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: <code>10 pRINT 5</code> is compiled as <code>10 RINT 5</code> and gives ILLEGAL INSTRUCTION IN 10, <code>10 print 1+12</code> becomes line 101 with the statement <code>+12</code> (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
       <td>As in the 1st edition.</td></tr>
@@ -2762,7 +2629,7 @@
       <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
+      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
   <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
       <td class="st-complete">complete</td>
       <td>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</td></tr>
@@ -2820,13 +2687,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 37 of 41 entries have at least one usage example; 44 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 41 of 41 entries have at least one usage example; 48 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
-<script src="../static/dialect.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/dialect.js?v=1795994191"></script>
 </body>
 </html>

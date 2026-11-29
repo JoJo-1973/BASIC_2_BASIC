@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (3rd edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -649,7 +649,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</p></div><table>
+  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-ABS_RAISED_TO_POWER"><td class="num"></td>
@@ -695,7 +695,7 @@
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td></tr>
   <tr id="err-OUT_OF_DATA"><td class="num"></td>
       <td class="nowrap"><code>OUT OF DATA</code></td><td>READ finds no data left: the program stops [3] p. 36.</td></tr>
   <tr id="err-OVERFLOW"><td class="num"></td>
@@ -2598,6 +2598,7 @@
 
 
 
+
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
@@ -2640,7 +2641,7 @@
       <td><strong>Reconstruction</strong>: the Teletype ASR-33 printed with a type cylinder, so there are no original bitmaps. The 64 glyphs (US print head, with the UK variant that has the pound sign in place of $) are rasterized from the TrueType font "TeleType ASR 33 UK" (© 2015 David Bonham), drawn from photographs of Teletype listings.</td></tr>
   <tr><td rowspan="3">Character codes</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-complete">complete</td>
-      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
+      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: <code>10 pRINT 5</code> is compiled as <code>10 RINT 5</code> and gives ILLEGAL INSTRUCTION IN 10, <code>10 print 1+12</code> becomes line 101 with the statement <code>+12</code> (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
       <td>As in the 1st edition.</td></tr>
@@ -2664,7 +2665,7 @@
       <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
+      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
   <tr>      <td><code>DARTMOUTH_3ED_layer</code></td>
       <td class="st-complete">complete</td>
       <td>From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time errors only print a message and the program goes on.</td></tr>
@@ -2722,13 +2723,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 40 of 44 entries have at least one usage example; 38 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 44 of 44 entries have at least one usage example; 42 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
-<script src="../static/dialect.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/dialect.js?v=1795994191"></script>
 </body>
 </html>

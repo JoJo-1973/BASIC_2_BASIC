@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -119,10 +119,10 @@
 </td>
     <td>Assigns a value to a variable.</td>
   </tr>
-  <tr data-text="LIST Lists the program from a given line, which becomes the current line." data-entry="1">
+  <tr data-text="LIST Makes a line the current line and lists the program on the upper screen." data-entry="1">
     <td class="name"><a href="../entries/LIST-1.html">LIST</a>
 </td>
-    <td>Lists the program from a given line, which becomes the current line.</td>
+    <td>Makes a line the current line and lists the program on the upper screen.</td>
   </tr>
   <tr data-text="LOAD Loads from tape system variables, program and variables saved with SAVE." data-entry="6">
     <td class="name"><a href="../entries/LOAD-6.html">LOAD</a>
@@ -977,7 +977,7 @@
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td><code>1-9999</code></td>
-      <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints 1 and ends with report 0/-2; tested on the machine).</td>
+      <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints 1 and ends with report 0/-2; tested on the machine). A number above 9999 (e.g. <code>10000 PRINT 1</code>) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>No</code></td>
@@ -2822,6 +2822,7 @@
 
 
 
+
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
@@ -2969,8 +2970,8 @@ This writes the machine code over the REM text. <small>→ No report is printed 
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
-<script src="../static/dialect.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/dialect.js?v=1795994191"></script>
 </body>
 </html>

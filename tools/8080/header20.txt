@@ -1,0 +1,45 @@
+; =====================================================================
+;  Altair 8K BASIC 2.0 (MITS / Micro-Soft, 1975) - 8080 disassembly
+;  Source: "8K BASIC Ver 2-0.tap" (deramp.com paper tape image, 6950 bytes;
+;  readme "8K BASIC Ver 2-0.txt": tape of Dave Williams)
+; ---------------------------------------------------------------------
+;  Tape layout (MITS checksum format): leader of 7DH bytes, the checksum
+;  loader, then @NREC@ data records "3CH, count (0 = 256), address low,
+;  address high, data, checksum" (checksum = sum of the address bytes and
+;  the data, modulo 256: all verified), zeros, end record 78H.
+;  Image: 0000H-@TOP@H (@LEN@ bytes), contiguous. Unlike the 1.0 tape this is a
+;  clean image, not a snapshot taken after cold start: RAM is zero.
+;
+;  Produced by a static recursive-descent trace (tools/8080/mklst20.py,
+;  Intel mnemonics). Columns: hex address, octal address, bytes, label,
+;  code. Label and RAM names other than Lxxxx are WORKING NAMES inferred
+;  from the code (several borrowed from later Microsoft BASICs), not
+;  names from a MITS listing.
+;
+;  Observations confirmed by the code:
+;   - RST 1 = syntax check (byte after the RST = expected character or
+;     token; mismatch -> SN at 02CCH). RST 2 = CHRGET. RST 3 = output a
+;     character. RST 4 = compare HL with DE. RST 5 = push the word at
+;     (HL), HL+=2 (through the self-modifying JMP at 0040H). RST 6 =
+;     floating-point operation, the 2 bytes after it are the routine.
+;   - CALL GETSTK (02A7H) is followed by one byte: the stack room needed.
+;   - 68 reserved words; token = 80H + index (TO 9CH, = A3H, GOTO 88H,
+;     THEN 9FH, FN 9EH, STEP A1H in the syntax checks).
+;   - Error number in E = offset in the code table at 01A2H: NF 00, SN 02,
+;     RG 04, OD 06, FC 08, OV 0A, OM 0C, US 0E, BS 10, DD 12, /0 14,
+;     ID 16, TM 18, OS 1A, LS 1C, ST 1E, CN 20, UF 22. FC, TM and NF are
+;     entered at 02CFH, 02D2H, 02D5H, inside the LXI B instructions at
+;     02CEH-02D6H (the usual skip trick).
+;   - Floating point: 4 bytes = exponent (excess 80H, 00H = zero), then a
+;     24-bit two's complement mantissa, most significant byte first;
+;     value = mantissa/2^23 * 2^(exponent-80H). Not MBF. Same layout as
+;     1.0 except the exponent, which in 1.0 is a signed byte.
+;   - Self-modifying code: 0041H (RST 5), 1093H (POPF), 10A4H (PUSHF),
+;     0FFAH (port of OUT/WAIT/INP), 1602H (EXP), 0309H (set at cold start),
+;     0002H (RST 0 becomes a jump to READY after cold start), and the
+;     console status tests at 04DCH, 04E7H, 05D2H, patched at cold start
+;     when bit 6 of the front-panel switches (IN 0FFH) is set.
+;  Memory layout, strings, stack frames and errors: see
+;  BASIC_8K_Ver_2-0_memory_map.md.
+; =====================================================================
+;

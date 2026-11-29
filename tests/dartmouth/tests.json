@@ -1,0 +1,1904 @@
+[
+ {
+  "id": "E1 LET: ILLEGAL_VARIABLE",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET 5 = 3",
+   "20 END"
+  ],
+  "title": "LET: ILLEGAL VARIABLE",
+  "description": "The name on the left is not a variable. [inferred from the listing]",
+  "source": "ENTRY_ERRORS_1 LET ILLEGAL_VARIABLE (verified 0)",
+  "screen": [
+   "ILLEGAL VARIABLE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 LET: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A 5",
+   "20 END"
+  ],
+  "title": "LET: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] no = after the variable",
+  "source": "ENTRY_ERRORS_1 LET INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DEF: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(X) 5",
+   "20 END"
+  ],
+  "title": "DEF: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] no = in the DEF",
+  "source": "ENTRY_ERRORS_1 DEF INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DEF: ILLEGAL_VARIABLE",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(5) = 1",
+   "20 END"
+  ],
+  "title": "DEF: ILLEGAL VARIABLE",
+  "description": "A name is not a variable (compiler listing [7]). [inferred from the listing] the argument is not a variable",
+  "source": "ENTRY_ERRORS_1 DEF ILLEGAL_VARIABLE (verified 0)",
+  "screen": [
+   "ILLEGAL VARIABLE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GO TO: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GO TO A",
+   "20 END"
+  ],
+  "title": "GO TO: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] a letter instead of a line number",
+  "source": "ENTRY_ERRORS_1 GO TO INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GO TO: ILLEGAL_LINE_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GO TO 123456",
+   "20 END"
+  ],
+  "title": "GO TO: ILLEGAL LINE NUMBER",
+  "description": "The line number has the wrong form or more than five digits (compiler listing [7]). [inferred from the listing] six digits; DTSS-Win prints ILLEGAL NUMBER",
+  "source": "ENTRY_ERRORS_1 GO TO ILLEGAL_LINE_NUMBER (verified 0)",
+  "screen": [
+   "ILLEGAL NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GO TO: UNDEFINED_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GO TO 99",
+   "20 END"
+  ],
+  "title": "GO TO: UNDEFINED NUMBER",
+  "description": "The line does not exist ([1] p. 19). [manual] already seen on DTSS-Win (line number to confirm)",
+  "source": "ENTRY_ERRORS_1 GO TO UNDEFINED_NUMBER (verified 1)",
+  "screen": [
+   "UNDEFINED NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GOSUB: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GOSUB A",
+   "20 END"
+  ],
+  "title": "GOSUB: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] a letter instead of a line number",
+  "source": "ENTRY_ERRORS_1 GOSUB INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GOSUB: ILLEGAL_LINE_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GOSUB 123456",
+   "20 END"
+  ],
+  "title": "GOSUB: ILLEGAL LINE NUMBER",
+  "description": "The line number has the wrong form or more than five digits (compiler listing [7]). [inferred from the listing] six digits; DTSS-Win prints ILLEGAL NUMBER",
+  "source": "ENTRY_ERRORS_1 GOSUB ILLEGAL_LINE_NUMBER (verified 0)",
+  "screen": [
+   "ILLEGAL NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 GOSUB: UNDEFINED_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GOSUB 99",
+   "20 END"
+  ],
+  "title": "GOSUB: UNDEFINED NUMBER",
+  "description": "The line does not exist (compiler listing [7]). [inferred from the listing]",
+  "source": "ENTRY_ERRORS_1 GOSUB UNDEFINED_NUMBER (verified 0)",
+  "screen": [
+   "UNDEFINED NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 FOR...TO...STEP: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I = 1",
+   "20 NEXT I",
+   "30 END"
+  ],
+  "title": "FOR...TO...STEP: INCORRECT FORMAT",
+  "description": "The FOR is not written in its form ([1] p. 19, [2]). [manual] no TO",
+  "source": "ENTRY_ERRORS_1 FOR...TO...STEP INCORRECT_FORMAT (verified 1)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 FOR...TO...STEP: TOO_MANY_LOOPS",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 1",
+   "20 NEXT I",
+   "30 FOR I = 1 TO 1",
+   "40 NEXT I",
+   "50 FOR I = 1 TO 1",
+   "60 NEXT I",
+   "70 FOR I = 1 TO 1",
+   "80 NEXT I",
+   "90 FOR I = 1 TO 1",
+   "100 NEXT I",
+   "110 FOR I = 1 TO 1",
+   "120 NEXT I",
+   "130 FOR I = 1 TO 1",
+   "140 NEXT I",
+   "150 FOR I = 1 TO 1",
+   "160 NEXT I",
+   "170 FOR I = 1 TO 1",
+   "180 NEXT I",
+   "190 FOR I = 1 TO 1",
+   "200 NEXT I",
+   "210 FOR I = 1 TO 1",
+   "220 NEXT I",
+   "230 FOR I = 1 TO 1",
+   "240 NEXT I",
+   "250 FOR I = 1 TO 1",
+   "260 NEXT I",
+   "270 FOR I = 1 TO 1",
+   "280 NEXT I",
+   "290 FOR I = 1 TO 1",
+   "300 NEXT I",
+   "310 FOR I = 1 TO 1",
+   "320 NEXT I",
+   "330 FOR I = 1 TO 1",
+   "340 NEXT I",
+   "350 FOR I = 1 TO 1",
+   "360 NEXT I",
+   "370 FOR I = 1 TO 1",
+   "380 NEXT I",
+   "390 FOR I = 1 TO 1",
+   "400 NEXT I",
+   "410 FOR I = 1 TO 1",
+   "420 NEXT I",
+   "430 FOR I = 1 TO 1",
+   "440 NEXT I",
+   "450 FOR I = 1 TO 1",
+   "460 NEXT I",
+   "470 FOR I = 1 TO 1",
+   "480 NEXT I",
+   "490 FOR I = 1 TO 1",
+   "500 NEXT I",
+   "510 FOR I = 1 TO 1",
+   "520 NEXT I",
+   "530 FOR I = 1 TO 1",
+   "540 NEXT I",
+   "550 END"
+  ],
+  "title": "FOR...TO...STEP: TOO MANY LOOPS",
+  "description": "More than 26 FOR statements (from [2]). [manual] 27 FOR statements one after the other, each closed: the 27th (line 530) is over the limit of 26 (listing [7]); the line number is inferred",
+  "source": "ENTRY_ERRORS_1 FOR...TO...STEP TOO_MANY_LOOPS (verified 1)",
+  "screen": [
+   "TOO MANY LOOPS IN 530"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 FOR...TO...STEP: FOR_WITHOUT_NEXT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 3",
+   "20 PRINT I",
+   "30 END"
+  ],
+  "title": "FOR...TO...STEP: FOR WITHOUT NEXT",
+  "description": "No NEXT closes the loop (from [2]). [manual] the line in the message (10 or 30) is to find out",
+  "source": "ENTRY_ERRORS_1 FOR...TO...STEP FOR_WITHOUT_NEXT (verified 1)",
+  "screen": [
+   "FOR WITHOUT NEXT IN 30"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 NEXT: NOT_MATCH_WITH_FOR",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 2",
+   "20 NEXT J",
+   "30 END"
+  ],
+  "title": "NEXT: NOT MATCH WITH FOR",
+  "description": "Another variable than the FOR's, or loops crossed (from [2]). [manual] DTSS-Win spells it NOT MATCHED WITH FOR (TESTF6)",
+  "source": "ENTRY_ERRORS_1 NEXT NOT_MATCH_WITH_FOR (verified 1)",
+  "screen": [
+   "NOT MATCHED WITH FOR IN 20"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 NEXT: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 2",
+   "20 NEXT 5",
+   "30 END"
+  ],
+  "title": "NEXT: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] NEXT with no variable name",
+  "source": "ENTRY_ERRORS_1 NEXT INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 20"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 IF...THEN: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 IF 1 = 1 20",
+   "20 END"
+  ],
+  "title": "IF...THEN: INCORRECT FORMAT",
+  "description": "The IF...THEN is not written in its form ([1] p. 19). [manual] no THEN",
+  "source": "ENTRY_ERRORS_1 IF...THEN INCORRECT_FORMAT (verified 1)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 IF...THEN: ILLEGAL_LINE_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 IF 1 = 1 THEN 123456",
+   "20 END"
+  ],
+  "title": "IF...THEN: ILLEGAL LINE NUMBER",
+  "description": "The line number after THEN has the wrong form (compiler listing [7]). [inferred from the listing] six digits; DTSS-Win prints ILLEGAL NUMBER",
+  "source": "ENTRY_ERRORS_1 IF...THEN ILLEGAL_LINE_NUMBER (verified 0)",
+  "screen": [
+   "ILLEGAL NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 IF...THEN: UNDEFINED_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 IF 1 = 1 THEN 99",
+   "20 END"
+  ],
+  "title": "IF...THEN: UNDEFINED NUMBER",
+  "description": "The line after THEN does not exist ([1] p. 19). [manual]",
+  "source": "ENTRY_ERRORS_1 IF...THEN UNDEFINED_NUMBER (verified 1)",
+  "screen": [
+   "UNDEFINED NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 READ: NO_DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ A",
+   "20 END"
+  ],
+  "title": "READ: NO DATA",
+  "description": "The program has no DATA statement ([1] p. 19). [manual] the line in the message is to find out",
+  "source": "ENTRY_ERRORS_1 READ NO_DATA (verified 1)",
+  "screen": [
+   "NO DATA IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 READ: ILLEGAL_VARIABLE",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ 5",
+   "20 DATA 1",
+   "30 END"
+  ],
+  "title": "READ: ILLEGAL VARIABLE",
+  "description": "An item of the list is not a variable. [inferred from the listing]",
+  "source": "ENTRY_ERRORS_1 READ ILLEGAL_VARIABLE (verified 0)",
+  "screen": [
+   "ILLEGAL VARIABLE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DATA: TOO_MUCH_DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ A",
+   "20 DATA 1,2,3,4,5,6,7,8,9,10",
+   "30 DATA 1,2,3,4,5,6,7,8,9,10",
+   "40 DATA 1,2,3,4,5,6,7,8,9,10",
+   "50 DATA 1,2,3,4,5,6,7,8,9,10",
+   "60 DATA 1,2,3,4,5,6,7,8,9,10",
+   "70 DATA 1,2,3,4,5,6,7,8,9,10",
+   "80 DATA 1,2,3,4,5,6,7,8,9,10",
+   "90 DATA 1,2,3,4,5,6,7,8,9,10",
+   "100 DATA 1,2,3,4,5,6,7,8,9,10",
+   "110 DATA 1,2,3,4,5,6,7,8,9,10",
+   "120 DATA 1,2,3,4,5,6,7,8,9,10",
+   "130 DATA 1,2,3,4,5,6,7,8,9,10",
+   "140 DATA 1,2,3,4,5,6,7,8,9,10",
+   "150 DATA 1,2,3,4,5,6,7,8,9,10",
+   "160 DATA 1,2,3,4,5,6,7,8,9,10",
+   "170 DATA 1,2,3,4,5,6,7,8,9,10",
+   "180 DATA 1,2,3,4,5,6,7,8,9,10",
+   "190 DATA 1,2,3,4,5,6,7,8,9,10",
+   "200 DATA 1,2,3,4,5,6,7,8,9,10",
+   "210 DATA 1,2,3,4,5,6,7,8,9,10",
+   "220 DATA 1,2,3,4,5,6,7,8,9,10",
+   "230 END"
+  ],
+  "title": "DATA: TOO MUCH DATA",
+  "description": "More numbers than the limit (200 in [1] p. 14). [manual] 210 numbers in 21 DATA statements, over the limit of 200 ([1] p. 14); the line number is inferred (the DATA that passes 200)",
+  "source": "ENTRY_ERRORS_1 DATA TOO_MUCH_DATA (verified 1)",
+  "screen": [
+   "TOO MUCH DATA IN 220"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 RETURN: ILLEGAL_RETURN",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 RETURN",
+   "20 END"
+  ],
+  "title": "RETURN: ILLEGAL RETURN",
+  "description": "RETURN before any GOSUB (from [2]). [manual] a run-time message, with its own format",
+  "source": "ENTRY_ERRORS_1 RETURN ILLEGAL_RETURN (verified 1)",
+  "screen": [
+   "ILLEGAL RETURN IN 10"
+  ]
+ },
+ {
+  "id": "E1 DIM: DIMENSION_TOO_LARGE",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(5000)",
+   "20 END"
+  ],
+  "title": "DIM: DIMENSION TOO LARGE",
+  "description": "The arrays take more than the memory (routine varer2, BA-2) [inferred from the listing]. About 1500 elements for lists and tables together ([2] p. 55): 5000 is well over. The line number is inferred.",
+  "source": "ENTRY_ERRORS_1 DIM DIMENSION_TOO_LARGE (verified 0)",
+  "screen": [
+   "DIMENSION TOO LARGE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DIM: size 1000",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1000)",
+   "20 END"
+  ],
+  "title": "DIM: size 1000 (measure)",
+  "description": "Observation, to find the limit of DIMENSION TOO LARGE (about 1500 elements, [2] p. 55): write what DTSS-Win prints, nothing at all means the size is accepted.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 DIM: size 1400",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1400)",
+   "20 END"
+  ],
+  "title": "DIM: size 1400 (measure)",
+  "description": "Observation, to find the limit of DIMENSION TOO LARGE (about 1500 elements, [2] p. 55): write what DTSS-Win prints, nothing at all means the size is accepted.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 DIM: size 1500",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1500)",
+   "20 END"
+  ],
+  "title": "DIM: size 1500 (measure)",
+  "description": "Observation, to find the limit of DIMENSION TOO LARGE (about 1500 elements, [2] p. 55): write what DTSS-Win prints, nothing at all means the size is accepted.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 DIM: size 1600",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1600)",
+   "20 END"
+  ],
+  "title": "DIM: size 1600 (measure)",
+  "description": "Observation, to find the limit of DIMENSION TOO LARGE (about 1500 elements, [2] p. 55): write what DTSS-Win prints, nothing at all means the size is accepted.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 DIM: size 2000",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2000)",
+   "20 END"
+  ],
+  "title": "DIM: size 2000 (measure)",
+  "description": "Observation, to find the limit of DIMENSION TOO LARGE (about 1500 elements, [2] p. 55): write what DTSS-Win prints, nothing at all means the size is accepted.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 DIM: CUT_PROGRAM_OR_DIMS",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1400)",
+   "20 LET X = 1",
+   "30 LET X = 1",
+   "40 LET X = 1",
+   "50 LET X = 1",
+   "60 LET X = 1",
+   "70 LET X = 1",
+   "80 LET X = 1",
+   "90 LET X = 1",
+   "100 LET X = 1",
+   "110 LET X = 1",
+   "120 LET X = 1",
+   "130 LET X = 1",
+   "140 LET X = 1",
+   "150 LET X = 1",
+   "160 LET X = 1",
+   "170 LET X = 1",
+   "180 LET X = 1",
+   "190 LET X = 1",
+   "200 LET X = 1",
+   "210 LET X = 1",
+   "220 LET X = 1",
+   "230 LET X = 1",
+   "240 LET X = 1",
+   "250 LET X = 1",
+   "260 LET X = 1",
+   "270 LET X = 1",
+   "280 LET X = 1",
+   "290 LET X = 1",
+   "300 LET X = 1",
+   "310 LET X = 1",
+   "320 LET X = 1",
+   "330 LET X = 1",
+   "340 LET X = 1",
+   "350 LET X = 1",
+   "360 LET X = 1",
+   "370 LET X = 1",
+   "380 LET X = 1",
+   "390 LET X = 1",
+   "400 LET X = 1",
+   "410 LET X = 1",
+   "420 LET X = 1",
+   "430 LET X = 1",
+   "440 LET X = 1",
+   "450 LET X = 1",
+   "460 LET X = 1",
+   "470 LET X = 1",
+   "480 LET X = 1",
+   "490 LET X = 1",
+   "500 LET X = 1",
+   "510 LET X = 1",
+   "520 LET X = 1",
+   "530 LET X = 1",
+   "540 LET X = 1",
+   "550 LET X = 1",
+   "560 LET X = 1",
+   "570 LET X = 1",
+   "580 LET X = 1",
+   "590 LET X = 1",
+   "600 LET X = 1",
+   "610 LET X = 1",
+   "620 LET X = 1",
+   "630 LET X = 1",
+   "640 LET X = 1",
+   "650 LET X = 1",
+   "660 LET X = 1",
+   "670 LET X = 1",
+   "680 LET X = 1",
+   "690 LET X = 1",
+   "700 LET X = 1",
+   "710 LET X = 1",
+   "720 LET X = 1",
+   "730 LET X = 1",
+   "740 LET X = 1",
+   "750 LET X = 1",
+   "760 LET X = 1",
+   "770 LET X = 1",
+   "780 LET X = 1",
+   "790 LET X = 1",
+   "800 LET X = 1",
+   "810 LET X = 1",
+   "820 LET X = 1",
+   "830 LET X = 1",
+   "840 LET X = 1",
+   "850 LET X = 1",
+   "860 LET X = 1",
+   "870 LET X = 1",
+   "880 LET X = 1",
+   "890 LET X = 1",
+   "900 LET X = 1",
+   "910 LET X = 1",
+   "920 LET X = 1",
+   "930 LET X = 1",
+   "940 LET X = 1",
+   "950 LET X = 1",
+   "960 LET X = 1",
+   "970 LET X = 1",
+   "980 LET X = 1",
+   "990 LET X = 1",
+   "1000 LET X = 1",
+   "1010 LET X = 1",
+   "1020 LET X = 1",
+   "1030 LET X = 1",
+   "1040 LET X = 1",
+   "1050 LET X = 1",
+   "1060 LET X = 1",
+   "1070 LET X = 1",
+   "1080 LET X = 1",
+   "1090 LET X = 1",
+   "1100 LET X = 1",
+   "1110 LET X = 1",
+   "1120 LET X = 1",
+   "1130 LET X = 1",
+   "1140 LET X = 1",
+   "1150 LET X = 1",
+   "1160 LET X = 1",
+   "1170 LET X = 1",
+   "1180 LET X = 1",
+   "1190 LET X = 1",
+   "1200 LET X = 1",
+   "1210 LET X = 1",
+   "1220 LET X = 1",
+   "1230 LET X = 1",
+   "1240 LET X = 1",
+   "1250 LET X = 1",
+   "1260 LET X = 1",
+   "1270 LET X = 1",
+   "1280 LET X = 1",
+   "1290 LET X = 1",
+   "1300 LET X = 1",
+   "1310 LET X = 1",
+   "1320 LET X = 1",
+   "1330 LET X = 1",
+   "1340 LET X = 1",
+   "1350 LET X = 1",
+   "1360 LET X = 1",
+   "1370 LET X = 1",
+   "1380 LET X = 1",
+   "1390 LET X = 1",
+   "1400 LET X = 1",
+   "1410 LET X = 1",
+   "1420 LET X = 1",
+   "1430 LET X = 1",
+   "1440 LET X = 1",
+   "1450 LET X = 1",
+   "1460 LET X = 1",
+   "1470 LET X = 1",
+   "1480 LET X = 1",
+   "1490 LET X = 1",
+   "1500 LET X = 1",
+   "1510 LET X = 1",
+   "1520 LET X = 1",
+   "1530 LET X = 1",
+   "1540 LET X = 1",
+   "1550 LET X = 1",
+   "1560 LET X = 1",
+   "1570 LET X = 1",
+   "1580 LET X = 1",
+   "1590 LET X = 1",
+   "1600 LET X = 1",
+   "1610 LET X = 1",
+   "1620 LET X = 1",
+   "1630 LET X = 1",
+   "1640 LET X = 1",
+   "1650 LET X = 1",
+   "1660 LET X = 1",
+   "1670 LET X = 1",
+   "1680 LET X = 1",
+   "1690 LET X = 1",
+   "1700 LET X = 1",
+   "1710 LET X = 1",
+   "1720 LET X = 1",
+   "1730 LET X = 1",
+   "1740 LET X = 1",
+   "1750 LET X = 1",
+   "1760 LET X = 1",
+   "1770 LET X = 1",
+   "1780 LET X = 1",
+   "1790 LET X = 1",
+   "1800 LET X = 1",
+   "1810 LET X = 1",
+   "1820 LET X = 1",
+   "1830 LET X = 1",
+   "1840 LET X = 1",
+   "1850 LET X = 1",
+   "1860 LET X = 1",
+   "1870 LET X = 1",
+   "1880 LET X = 1",
+   "1890 LET X = 1",
+   "1900 LET X = 1",
+   "1910 LET X = 1",
+   "1920 LET X = 1",
+   "1930 LET X = 1",
+   "1940 LET X = 1",
+   "1950 LET X = 1",
+   "1960 LET X = 1",
+   "1970 LET X = 1",
+   "1980 LET X = 1",
+   "1990 LET X = 1",
+   "2000 LET X = 1",
+   "2010 END"
+  ],
+  "title": "DIM: CUT PROGRAM OR DIMS",
+  "description": "The program and the arrays do not fit together (memory error, no numeric limit known) [manual]. Observation: an array of 1400 elements and 199 LET lines; write what DTSS-Win prints (maybe nothing, maybe DIMENSION TOO LARGE).",
+  "source": "ENTRY_ERRORS_1 DIM CUT_PROGRAM_OR_DIMS (verified 1)"
+ },
+ {
+  "id": "E1 DIM: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A 5",
+   "20 END"
+  ],
+  "title": "DIM: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing]",
+  "source": "ENTRY_ERRORS_1 DIM INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DIM: ILLEGAL_VARIABLE",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM 5(3)",
+   "20 END"
+  ],
+  "title": "DIM: ILLEGAL VARIABLE",
+  "description": "The name of an array is not a letter (compiler listing [7]). [inferred from the listing] the name of the array is not a letter",
+  "source": "ENTRY_ERRORS_1 DIM ILLEGAL_VARIABLE (verified 0)",
+  "screen": [
+   "ILLEGAL VARIABLE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 DIM: ILLEGAL_LINE_NUMBER",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(X)",
+   "20 END"
+  ],
+  "title": "DIM: ILLEGAL LINE NUMBER",
+  "description": "A size of the wrong form: the compiler reads it with the routine of the line numbers, so the message is ILLEGAL NUMBER (compiler listing [7]). [inferred from the listing] a size of the wrong form: the routine of the line numbers gives ILLEGAL NUMBER",
+  "source": "ENTRY_ERRORS_1 DIM ILLEGAL_LINE_NUMBER (verified 0)",
+  "screen": [
+   "ILLEGAL NUMBER IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 END: END_NOT_LAST",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 END",
+   "20 PRINT 1"
+  ],
+  "title": "END: END NOT LAST",
+  "description": "A statement has a higher number ([1] p. 19). [manual] a statement after the END",
+  "source": "ENTRY_ERRORS_1 END END_NOT_LAST (verified 1)",
+  "screen": [
+   "END IS NOT LAST IN 20"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E1 END: NO_END",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 5"
+  ],
+  "title": "END: NO END",
+  "description": "The program has no END (from [2]). [manual] DTSS-Win prints ten ILLEGAL NUMBER instead of NO END INSTRUCTION (log of 29/11/2026): the reader turns them into this line",
+  "source": "ENTRY_ERRORS_1 END NO_END (verified 1)",
+  "screen": [
+   "[END MISSING: ILLEGAL NUMBER repeated]"
+  ],
+  "no_end": true
+ },
+ {
+  "id": "E1 PRINT: TOO_MANY_LABELS",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"X\"",
+   "20 PRINT \"X\"",
+   "30 PRINT \"X\"",
+   "40 PRINT \"X\"",
+   "50 PRINT \"X\"",
+   "60 PRINT \"X\"",
+   "70 PRINT \"X\"",
+   "80 PRINT \"X\"",
+   "90 PRINT \"X\"",
+   "100 PRINT \"X\"",
+   "110 PRINT \"X\"",
+   "120 PRINT \"X\"",
+   "130 PRINT \"X\"",
+   "140 PRINT \"X\"",
+   "150 PRINT \"X\"",
+   "160 PRINT \"X\"",
+   "170 PRINT \"X\"",
+   "180 PRINT \"X\"",
+   "190 PRINT \"X\"",
+   "200 PRINT \"X\"",
+   "210 PRINT \"X\"",
+   "220 PRINT \"X\"",
+   "230 PRINT \"X\"",
+   "240 PRINT \"X\"",
+   "250 PRINT \"X\"",
+   "260 PRINT \"X\"",
+   "270 PRINT \"X\"",
+   "280 PRINT \"X\"",
+   "290 PRINT \"X\"",
+   "300 PRINT \"X\"",
+   "310 PRINT \"X\"",
+   "320 PRINT \"X\"",
+   "330 PRINT \"X\"",
+   "340 PRINT \"X\"",
+   "350 PRINT \"X\"",
+   "360 PRINT \"X\"",
+   "370 PRINT \"X\"",
+   "380 PRINT \"X\"",
+   "390 PRINT \"X\"",
+   "400 PRINT \"X\"",
+   "410 PRINT \"X\"",
+   "420 PRINT \"X\"",
+   "430 PRINT \"X\"",
+   "440 PRINT \"X\"",
+   "450 PRINT \"X\"",
+   "460 PRINT \"X\"",
+   "470 PRINT \"X\"",
+   "480 PRINT \"X\"",
+   "490 PRINT \"X\"",
+   "500 PRINT \"X\"",
+   "510 PRINT \"X\"",
+   "520 PRINT \"X\"",
+   "530 PRINT \"X\"",
+   "540 PRINT \"X\"",
+   "550 PRINT \"X\"",
+   "560 PRINT \"X\"",
+   "570 PRINT \"X\"",
+   "580 PRINT \"X\"",
+   "590 PRINT \"X\"",
+   "600 PRINT \"X\"",
+   "610 PRINT \"X\"",
+   "620 PRINT \"X\"",
+   "630 PRINT \"X\"",
+   "640 PRINT \"X\"",
+   "650 PRINT \"X\"",
+   "660 PRINT \"X\"",
+   "670 PRINT \"X\"",
+   "680 PRINT \"X\"",
+   "690 PRINT \"X\"",
+   "700 PRINT \"X\"",
+   "710 PRINT \"X\"",
+   "720 PRINT \"X\"",
+   "730 PRINT \"X\"",
+   "740 PRINT \"X\"",
+   "750 PRINT \"X\"",
+   "760 PRINT \"X\"",
+   "770 PRINT \"X\"",
+   "780 PRINT \"X\"",
+   "790 PRINT \"X\"",
+   "800 PRINT \"X\"",
+   "810 PRINT \"X\"",
+   "820 PRINT \"X\"",
+   "830 PRINT \"X\"",
+   "840 PRINT \"X\"",
+   "850 PRINT \"X\"",
+   "860 PRINT \"X\"",
+   "870 PRINT \"X\"",
+   "880 PRINT \"X\"",
+   "890 PRINT \"X\"",
+   "900 PRINT \"X\"",
+   "910 PRINT \"X\"",
+   "920 PRINT \"X\"",
+   "930 PRINT \"X\"",
+   "940 PRINT \"X\"",
+   "950 PRINT \"X\"",
+   "960 PRINT \"X\"",
+   "970 PRINT \"X\"",
+   "980 PRINT \"X\"",
+   "990 PRINT \"X\"",
+   "1000 PRINT \"X\"",
+   "1010 PRINT \"X\"",
+   "1020 PRINT \"X\"",
+   "1030 PRINT \"X\"",
+   "1040 PRINT \"X\"",
+   "1050 PRINT \"X\"",
+   "1060 PRINT \"X\"",
+   "1070 PRINT \"X\"",
+   "1080 PRINT \"X\"",
+   "1090 PRINT \"X\"",
+   "1100 PRINT \"X\"",
+   "1110 PRINT \"X\"",
+   "1120 PRINT \"X\"",
+   "1130 PRINT \"X\"",
+   "1140 PRINT \"X\"",
+   "1150 PRINT \"X\"",
+   "1160 PRINT \"X\"",
+   "1170 PRINT \"X\"",
+   "1180 PRINT \"X\"",
+   "1190 PRINT \"X\"",
+   "1200 PRINT \"X\"",
+   "1210 PRINT \"X\"",
+   "1220 PRINT \"X\"",
+   "1230 PRINT \"X\"",
+   "1240 PRINT \"X\"",
+   "1250 PRINT \"X\"",
+   "1260 PRINT \"X\"",
+   "1270 PRINT \"X\"",
+   "1280 PRINT \"X\"",
+   "1290 PRINT \"X\"",
+   "1300 PRINT \"X\"",
+   "1310 PRINT \"X\"",
+   "1320 PRINT \"X\"",
+   "1330 PRINT \"X\"",
+   "1340 PRINT \"X\"",
+   "1350 PRINT \"X\"",
+   "1360 PRINT \"X\"",
+   "1370 PRINT \"X\"",
+   "1380 PRINT \"X\"",
+   "1390 PRINT \"X\"",
+   "1400 PRINT \"X\"",
+   "1410 PRINT \"X\"",
+   "1420 PRINT \"X\"",
+   "1430 PRINT \"X\"",
+   "1440 PRINT \"X\"",
+   "1450 PRINT \"X\"",
+   "1460 PRINT \"X\"",
+   "1470 PRINT \"X\"",
+   "1480 PRINT \"X\"",
+   "1490 PRINT \"X\"",
+   "1500 PRINT \"X\"",
+   "1510 PRINT \"X\"",
+   "1520 PRINT \"X\"",
+   "1530 PRINT \"X\"",
+   "1540 PRINT \"X\"",
+   "1550 PRINT \"X\"",
+   "1560 PRINT \"X\"",
+   "1570 PRINT \"X\"",
+   "1580 PRINT \"X\"",
+   "1590 PRINT \"X\"",
+   "1600 PRINT \"X\"",
+   "1610 PRINT \"X\"",
+   "1620 PRINT \"X\"",
+   "1630 PRINT \"X\"",
+   "1640 PRINT \"X\"",
+   "1650 PRINT \"X\"",
+   "1660 PRINT \"X\"",
+   "1670 PRINT \"X\"",
+   "1680 PRINT \"X\"",
+   "1690 PRINT \"X\"",
+   "1700 PRINT \"X\"",
+   "1710 PRINT \"X\"",
+   "1720 PRINT \"X\"",
+   "1730 PRINT \"X\"",
+   "1740 PRINT \"X\"",
+   "1750 PRINT \"X\"",
+   "1760 PRINT \"X\"",
+   "1770 PRINT \"X\"",
+   "1780 PRINT \"X\"",
+   "1790 PRINT \"X\"",
+   "1800 PRINT \"X\"",
+   "1810 END"
+  ],
+  "title": "PRINT: TOO MANY LABELS",
+  "description": "Too many constants and labels to print: about 175, labels under 600 characters in all ([2] p. 55) [manual]. Observation: 180 PRINT \"X\" lines (180 labels of 1 character, under the 240 lines of a program); write what DTSS-Win prints.",
+  "source": "ENTRY_ERRORS_1 PRINT TOO_MANY_LABELS (verified 1)"
+ },
+ {
+  "id": "E1 PRINT: labels 150",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"X\"",
+   "20 PRINT \"X\"",
+   "30 PRINT \"X\"",
+   "40 PRINT \"X\"",
+   "50 PRINT \"X\"",
+   "60 PRINT \"X\"",
+   "70 PRINT \"X\"",
+   "80 PRINT \"X\"",
+   "90 PRINT \"X\"",
+   "100 PRINT \"X\"",
+   "110 PRINT \"X\"",
+   "120 PRINT \"X\"",
+   "130 PRINT \"X\"",
+   "140 PRINT \"X\"",
+   "150 PRINT \"X\"",
+   "160 PRINT \"X\"",
+   "170 PRINT \"X\"",
+   "180 PRINT \"X\"",
+   "190 PRINT \"X\"",
+   "200 PRINT \"X\"",
+   "210 PRINT \"X\"",
+   "220 PRINT \"X\"",
+   "230 PRINT \"X\"",
+   "240 PRINT \"X\"",
+   "250 PRINT \"X\"",
+   "260 PRINT \"X\"",
+   "270 PRINT \"X\"",
+   "280 PRINT \"X\"",
+   "290 PRINT \"X\"",
+   "300 PRINT \"X\"",
+   "310 PRINT \"X\"",
+   "320 PRINT \"X\"",
+   "330 PRINT \"X\"",
+   "340 PRINT \"X\"",
+   "350 PRINT \"X\"",
+   "360 PRINT \"X\"",
+   "370 PRINT \"X\"",
+   "380 PRINT \"X\"",
+   "390 PRINT \"X\"",
+   "400 PRINT \"X\"",
+   "410 PRINT \"X\"",
+   "420 PRINT \"X\"",
+   "430 PRINT \"X\"",
+   "440 PRINT \"X\"",
+   "450 PRINT \"X\"",
+   "460 PRINT \"X\"",
+   "470 PRINT \"X\"",
+   "480 PRINT \"X\"",
+   "490 PRINT \"X\"",
+   "500 PRINT \"X\"",
+   "510 PRINT \"X\"",
+   "520 PRINT \"X\"",
+   "530 PRINT \"X\"",
+   "540 PRINT \"X\"",
+   "550 PRINT \"X\"",
+   "560 PRINT \"X\"",
+   "570 PRINT \"X\"",
+   "580 PRINT \"X\"",
+   "590 PRINT \"X\"",
+   "600 PRINT \"X\"",
+   "610 PRINT \"X\"",
+   "620 PRINT \"X\"",
+   "630 PRINT \"X\"",
+   "640 PRINT \"X\"",
+   "650 PRINT \"X\"",
+   "660 PRINT \"X\"",
+   "670 PRINT \"X\"",
+   "680 PRINT \"X\"",
+   "690 PRINT \"X\"",
+   "700 PRINT \"X\"",
+   "710 PRINT \"X\"",
+   "720 PRINT \"X\"",
+   "730 PRINT \"X\"",
+   "740 PRINT \"X\"",
+   "750 PRINT \"X\"",
+   "760 PRINT \"X\"",
+   "770 PRINT \"X\"",
+   "780 PRINT \"X\"",
+   "790 PRINT \"X\"",
+   "800 PRINT \"X\"",
+   "810 PRINT \"X\"",
+   "820 PRINT \"X\"",
+   "830 PRINT \"X\"",
+   "840 PRINT \"X\"",
+   "850 PRINT \"X\"",
+   "860 PRINT \"X\"",
+   "870 PRINT \"X\"",
+   "880 PRINT \"X\"",
+   "890 PRINT \"X\"",
+   "900 PRINT \"X\"",
+   "910 PRINT \"X\"",
+   "920 PRINT \"X\"",
+   "930 PRINT \"X\"",
+   "940 PRINT \"X\"",
+   "950 PRINT \"X\"",
+   "960 PRINT \"X\"",
+   "970 PRINT \"X\"",
+   "980 PRINT \"X\"",
+   "990 PRINT \"X\"",
+   "1000 PRINT \"X\"",
+   "1010 PRINT \"X\"",
+   "1020 PRINT \"X\"",
+   "1030 PRINT \"X\"",
+   "1040 PRINT \"X\"",
+   "1050 PRINT \"X\"",
+   "1060 PRINT \"X\"",
+   "1070 PRINT \"X\"",
+   "1080 PRINT \"X\"",
+   "1090 PRINT \"X\"",
+   "1100 PRINT \"X\"",
+   "1110 PRINT \"X\"",
+   "1120 PRINT \"X\"",
+   "1130 PRINT \"X\"",
+   "1140 PRINT \"X\"",
+   "1150 PRINT \"X\"",
+   "1160 PRINT \"X\"",
+   "1170 PRINT \"X\"",
+   "1180 PRINT \"X\"",
+   "1190 PRINT \"X\"",
+   "1200 PRINT \"X\"",
+   "1210 PRINT \"X\"",
+   "1220 PRINT \"X\"",
+   "1230 PRINT \"X\"",
+   "1240 PRINT \"X\"",
+   "1250 PRINT \"X\"",
+   "1260 PRINT \"X\"",
+   "1270 PRINT \"X\"",
+   "1280 PRINT \"X\"",
+   "1290 PRINT \"X\"",
+   "1300 PRINT \"X\"",
+   "1310 PRINT \"X\"",
+   "1320 PRINT \"X\"",
+   "1330 PRINT \"X\"",
+   "1340 PRINT \"X\"",
+   "1350 PRINT \"X\"",
+   "1360 PRINT \"X\"",
+   "1370 PRINT \"X\"",
+   "1380 PRINT \"X\"",
+   "1390 PRINT \"X\"",
+   "1400 PRINT \"X\"",
+   "1410 PRINT \"X\"",
+   "1420 PRINT \"X\"",
+   "1430 PRINT \"X\"",
+   "1440 PRINT \"X\"",
+   "1450 PRINT \"X\"",
+   "1460 PRINT \"X\"",
+   "1470 PRINT \"X\"",
+   "1480 PRINT \"X\"",
+   "1490 PRINT \"X\"",
+   "1500 PRINT \"X\"",
+   "1510 END"
+  ],
+  "title": "PRINT: 150 labels (measure)",
+  "description": "Observation, to find the limit of TOO MANY LABELS (about 175 constants and labels, [2] p. 55): 150 labels of 1 character; write what DTSS-Win prints.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 PRINT: labels 170",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"X\"",
+   "20 PRINT \"X\"",
+   "30 PRINT \"X\"",
+   "40 PRINT \"X\"",
+   "50 PRINT \"X\"",
+   "60 PRINT \"X\"",
+   "70 PRINT \"X\"",
+   "80 PRINT \"X\"",
+   "90 PRINT \"X\"",
+   "100 PRINT \"X\"",
+   "110 PRINT \"X\"",
+   "120 PRINT \"X\"",
+   "130 PRINT \"X\"",
+   "140 PRINT \"X\"",
+   "150 PRINT \"X\"",
+   "160 PRINT \"X\"",
+   "170 PRINT \"X\"",
+   "180 PRINT \"X\"",
+   "190 PRINT \"X\"",
+   "200 PRINT \"X\"",
+   "210 PRINT \"X\"",
+   "220 PRINT \"X\"",
+   "230 PRINT \"X\"",
+   "240 PRINT \"X\"",
+   "250 PRINT \"X\"",
+   "260 PRINT \"X\"",
+   "270 PRINT \"X\"",
+   "280 PRINT \"X\"",
+   "290 PRINT \"X\"",
+   "300 PRINT \"X\"",
+   "310 PRINT \"X\"",
+   "320 PRINT \"X\"",
+   "330 PRINT \"X\"",
+   "340 PRINT \"X\"",
+   "350 PRINT \"X\"",
+   "360 PRINT \"X\"",
+   "370 PRINT \"X\"",
+   "380 PRINT \"X\"",
+   "390 PRINT \"X\"",
+   "400 PRINT \"X\"",
+   "410 PRINT \"X\"",
+   "420 PRINT \"X\"",
+   "430 PRINT \"X\"",
+   "440 PRINT \"X\"",
+   "450 PRINT \"X\"",
+   "460 PRINT \"X\"",
+   "470 PRINT \"X\"",
+   "480 PRINT \"X\"",
+   "490 PRINT \"X\"",
+   "500 PRINT \"X\"",
+   "510 PRINT \"X\"",
+   "520 PRINT \"X\"",
+   "530 PRINT \"X\"",
+   "540 PRINT \"X\"",
+   "550 PRINT \"X\"",
+   "560 PRINT \"X\"",
+   "570 PRINT \"X\"",
+   "580 PRINT \"X\"",
+   "590 PRINT \"X\"",
+   "600 PRINT \"X\"",
+   "610 PRINT \"X\"",
+   "620 PRINT \"X\"",
+   "630 PRINT \"X\"",
+   "640 PRINT \"X\"",
+   "650 PRINT \"X\"",
+   "660 PRINT \"X\"",
+   "670 PRINT \"X\"",
+   "680 PRINT \"X\"",
+   "690 PRINT \"X\"",
+   "700 PRINT \"X\"",
+   "710 PRINT \"X\"",
+   "720 PRINT \"X\"",
+   "730 PRINT \"X\"",
+   "740 PRINT \"X\"",
+   "750 PRINT \"X\"",
+   "760 PRINT \"X\"",
+   "770 PRINT \"X\"",
+   "780 PRINT \"X\"",
+   "790 PRINT \"X\"",
+   "800 PRINT \"X\"",
+   "810 PRINT \"X\"",
+   "820 PRINT \"X\"",
+   "830 PRINT \"X\"",
+   "840 PRINT \"X\"",
+   "850 PRINT \"X\"",
+   "860 PRINT \"X\"",
+   "870 PRINT \"X\"",
+   "880 PRINT \"X\"",
+   "890 PRINT \"X\"",
+   "900 PRINT \"X\"",
+   "910 PRINT \"X\"",
+   "920 PRINT \"X\"",
+   "930 PRINT \"X\"",
+   "940 PRINT \"X\"",
+   "950 PRINT \"X\"",
+   "960 PRINT \"X\"",
+   "970 PRINT \"X\"",
+   "980 PRINT \"X\"",
+   "990 PRINT \"X\"",
+   "1000 PRINT \"X\"",
+   "1010 PRINT \"X\"",
+   "1020 PRINT \"X\"",
+   "1030 PRINT \"X\"",
+   "1040 PRINT \"X\"",
+   "1050 PRINT \"X\"",
+   "1060 PRINT \"X\"",
+   "1070 PRINT \"X\"",
+   "1080 PRINT \"X\"",
+   "1090 PRINT \"X\"",
+   "1100 PRINT \"X\"",
+   "1110 PRINT \"X\"",
+   "1120 PRINT \"X\"",
+   "1130 PRINT \"X\"",
+   "1140 PRINT \"X\"",
+   "1150 PRINT \"X\"",
+   "1160 PRINT \"X\"",
+   "1170 PRINT \"X\"",
+   "1180 PRINT \"X\"",
+   "1190 PRINT \"X\"",
+   "1200 PRINT \"X\"",
+   "1210 PRINT \"X\"",
+   "1220 PRINT \"X\"",
+   "1230 PRINT \"X\"",
+   "1240 PRINT \"X\"",
+   "1250 PRINT \"X\"",
+   "1260 PRINT \"X\"",
+   "1270 PRINT \"X\"",
+   "1280 PRINT \"X\"",
+   "1290 PRINT \"X\"",
+   "1300 PRINT \"X\"",
+   "1310 PRINT \"X\"",
+   "1320 PRINT \"X\"",
+   "1330 PRINT \"X\"",
+   "1340 PRINT \"X\"",
+   "1350 PRINT \"X\"",
+   "1360 PRINT \"X\"",
+   "1370 PRINT \"X\"",
+   "1380 PRINT \"X\"",
+   "1390 PRINT \"X\"",
+   "1400 PRINT \"X\"",
+   "1410 PRINT \"X\"",
+   "1420 PRINT \"X\"",
+   "1430 PRINT \"X\"",
+   "1440 PRINT \"X\"",
+   "1450 PRINT \"X\"",
+   "1460 PRINT \"X\"",
+   "1470 PRINT \"X\"",
+   "1480 PRINT \"X\"",
+   "1490 PRINT \"X\"",
+   "1500 PRINT \"X\"",
+   "1510 PRINT \"X\"",
+   "1520 PRINT \"X\"",
+   "1530 PRINT \"X\"",
+   "1540 PRINT \"X\"",
+   "1550 PRINT \"X\"",
+   "1560 PRINT \"X\"",
+   "1570 PRINT \"X\"",
+   "1580 PRINT \"X\"",
+   "1590 PRINT \"X\"",
+   "1600 PRINT \"X\"",
+   "1610 PRINT \"X\"",
+   "1620 PRINT \"X\"",
+   "1630 PRINT \"X\"",
+   "1640 PRINT \"X\"",
+   "1650 PRINT \"X\"",
+   "1660 PRINT \"X\"",
+   "1670 PRINT \"X\"",
+   "1680 PRINT \"X\"",
+   "1690 PRINT \"X\"",
+   "1700 PRINT \"X\"",
+   "1710 END"
+  ],
+  "title": "PRINT: 170 labels (measure)",
+  "description": "Observation, to find the limit of TOO MANY LABELS (about 175 constants and labels, [2] p. 55): 170 labels of 1 character; write what DTSS-Win prints.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 PRINT: labels 230",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"X\"",
+   "20 PRINT \"X\"",
+   "30 PRINT \"X\"",
+   "40 PRINT \"X\"",
+   "50 PRINT \"X\"",
+   "60 PRINT \"X\"",
+   "70 PRINT \"X\"",
+   "80 PRINT \"X\"",
+   "90 PRINT \"X\"",
+   "100 PRINT \"X\"",
+   "110 PRINT \"X\"",
+   "120 PRINT \"X\"",
+   "130 PRINT \"X\"",
+   "140 PRINT \"X\"",
+   "150 PRINT \"X\"",
+   "160 PRINT \"X\"",
+   "170 PRINT \"X\"",
+   "180 PRINT \"X\"",
+   "190 PRINT \"X\"",
+   "200 PRINT \"X\"",
+   "210 PRINT \"X\"",
+   "220 PRINT \"X\"",
+   "230 PRINT \"X\"",
+   "240 PRINT \"X\"",
+   "250 PRINT \"X\"",
+   "260 PRINT \"X\"",
+   "270 PRINT \"X\"",
+   "280 PRINT \"X\"",
+   "290 PRINT \"X\"",
+   "300 PRINT \"X\"",
+   "310 PRINT \"X\"",
+   "320 PRINT \"X\"",
+   "330 PRINT \"X\"",
+   "340 PRINT \"X\"",
+   "350 PRINT \"X\"",
+   "360 PRINT \"X\"",
+   "370 PRINT \"X\"",
+   "380 PRINT \"X\"",
+   "390 PRINT \"X\"",
+   "400 PRINT \"X\"",
+   "410 PRINT \"X\"",
+   "420 PRINT \"X\"",
+   "430 PRINT \"X\"",
+   "440 PRINT \"X\"",
+   "450 PRINT \"X\"",
+   "460 PRINT \"X\"",
+   "470 PRINT \"X\"",
+   "480 PRINT \"X\"",
+   "490 PRINT \"X\"",
+   "500 PRINT \"X\"",
+   "510 PRINT \"X\"",
+   "520 PRINT \"X\"",
+   "530 PRINT \"X\"",
+   "540 PRINT \"X\"",
+   "550 PRINT \"X\"",
+   "560 PRINT \"X\"",
+   "570 PRINT \"X\"",
+   "580 PRINT \"X\"",
+   "590 PRINT \"X\"",
+   "600 PRINT \"X\"",
+   "610 PRINT \"X\"",
+   "620 PRINT \"X\"",
+   "630 PRINT \"X\"",
+   "640 PRINT \"X\"",
+   "650 PRINT \"X\"",
+   "660 PRINT \"X\"",
+   "670 PRINT \"X\"",
+   "680 PRINT \"X\"",
+   "690 PRINT \"X\"",
+   "700 PRINT \"X\"",
+   "710 PRINT \"X\"",
+   "720 PRINT \"X\"",
+   "730 PRINT \"X\"",
+   "740 PRINT \"X\"",
+   "750 PRINT \"X\"",
+   "760 PRINT \"X\"",
+   "770 PRINT \"X\"",
+   "780 PRINT \"X\"",
+   "790 PRINT \"X\"",
+   "800 PRINT \"X\"",
+   "810 PRINT \"X\"",
+   "820 PRINT \"X\"",
+   "830 PRINT \"X\"",
+   "840 PRINT \"X\"",
+   "850 PRINT \"X\"",
+   "860 PRINT \"X\"",
+   "870 PRINT \"X\"",
+   "880 PRINT \"X\"",
+   "890 PRINT \"X\"",
+   "900 PRINT \"X\"",
+   "910 PRINT \"X\"",
+   "920 PRINT \"X\"",
+   "930 PRINT \"X\"",
+   "940 PRINT \"X\"",
+   "950 PRINT \"X\"",
+   "960 PRINT \"X\"",
+   "970 PRINT \"X\"",
+   "980 PRINT \"X\"",
+   "990 PRINT \"X\"",
+   "1000 PRINT \"X\"",
+   "1010 PRINT \"X\"",
+   "1020 PRINT \"X\"",
+   "1030 PRINT \"X\"",
+   "1040 PRINT \"X\"",
+   "1050 PRINT \"X\"",
+   "1060 PRINT \"X\"",
+   "1070 PRINT \"X\"",
+   "1080 PRINT \"X\"",
+   "1090 PRINT \"X\"",
+   "1100 PRINT \"X\"",
+   "1110 PRINT \"X\"",
+   "1120 PRINT \"X\"",
+   "1130 PRINT \"X\"",
+   "1140 PRINT \"X\"",
+   "1150 PRINT \"X\"",
+   "1160 PRINT \"X\"",
+   "1170 PRINT \"X\"",
+   "1180 PRINT \"X\"",
+   "1190 PRINT \"X\"",
+   "1200 PRINT \"X\"",
+   "1210 PRINT \"X\"",
+   "1220 PRINT \"X\"",
+   "1230 PRINT \"X\"",
+   "1240 PRINT \"X\"",
+   "1250 PRINT \"X\"",
+   "1260 PRINT \"X\"",
+   "1270 PRINT \"X\"",
+   "1280 PRINT \"X\"",
+   "1290 PRINT \"X\"",
+   "1300 PRINT \"X\"",
+   "1310 PRINT \"X\"",
+   "1320 PRINT \"X\"",
+   "1330 PRINT \"X\"",
+   "1340 PRINT \"X\"",
+   "1350 PRINT \"X\"",
+   "1360 PRINT \"X\"",
+   "1370 PRINT \"X\"",
+   "1380 PRINT \"X\"",
+   "1390 PRINT \"X\"",
+   "1400 PRINT \"X\"",
+   "1410 PRINT \"X\"",
+   "1420 PRINT \"X\"",
+   "1430 PRINT \"X\"",
+   "1440 PRINT \"X\"",
+   "1450 PRINT \"X\"",
+   "1460 PRINT \"X\"",
+   "1470 PRINT \"X\"",
+   "1480 PRINT \"X\"",
+   "1490 PRINT \"X\"",
+   "1500 PRINT \"X\"",
+   "1510 PRINT \"X\"",
+   "1520 PRINT \"X\"",
+   "1530 PRINT \"X\"",
+   "1540 PRINT \"X\"",
+   "1550 PRINT \"X\"",
+   "1560 PRINT \"X\"",
+   "1570 PRINT \"X\"",
+   "1580 PRINT \"X\"",
+   "1590 PRINT \"X\"",
+   "1600 PRINT \"X\"",
+   "1610 PRINT \"X\"",
+   "1620 PRINT \"X\"",
+   "1630 PRINT \"X\"",
+   "1640 PRINT \"X\"",
+   "1650 PRINT \"X\"",
+   "1660 PRINT \"X\"",
+   "1670 PRINT \"X\"",
+   "1680 PRINT \"X\"",
+   "1690 PRINT \"X\"",
+   "1700 PRINT \"X\"",
+   "1710 PRINT \"X\"",
+   "1720 PRINT \"X\"",
+   "1730 PRINT \"X\"",
+   "1740 PRINT \"X\"",
+   "1750 PRINT \"X\"",
+   "1760 PRINT \"X\"",
+   "1770 PRINT \"X\"",
+   "1780 PRINT \"X\"",
+   "1790 PRINT \"X\"",
+   "1800 PRINT \"X\"",
+   "1810 PRINT \"X\"",
+   "1820 PRINT \"X\"",
+   "1830 PRINT \"X\"",
+   "1840 PRINT \"X\"",
+   "1850 PRINT \"X\"",
+   "1860 PRINT \"X\"",
+   "1870 PRINT \"X\"",
+   "1880 PRINT \"X\"",
+   "1890 PRINT \"X\"",
+   "1900 PRINT \"X\"",
+   "1910 PRINT \"X\"",
+   "1920 PRINT \"X\"",
+   "1930 PRINT \"X\"",
+   "1940 PRINT \"X\"",
+   "1950 PRINT \"X\"",
+   "1960 PRINT \"X\"",
+   "1970 PRINT \"X\"",
+   "1980 PRINT \"X\"",
+   "1990 PRINT \"X\"",
+   "2000 PRINT \"X\"",
+   "2010 PRINT \"X\"",
+   "2020 PRINT \"X\"",
+   "2030 PRINT \"X\"",
+   "2040 PRINT \"X\"",
+   "2050 PRINT \"X\"",
+   "2060 PRINT \"X\"",
+   "2070 PRINT \"X\"",
+   "2080 PRINT \"X\"",
+   "2090 PRINT \"X\"",
+   "2100 PRINT \"X\"",
+   "2110 PRINT \"X\"",
+   "2120 PRINT \"X\"",
+   "2130 PRINT \"X\"",
+   "2140 PRINT \"X\"",
+   "2150 PRINT \"X\"",
+   "2160 PRINT \"X\"",
+   "2170 PRINT \"X\"",
+   "2180 PRINT \"X\"",
+   "2190 PRINT \"X\"",
+   "2200 PRINT \"X\"",
+   "2210 PRINT \"X\"",
+   "2220 PRINT \"X\"",
+   "2230 PRINT \"X\"",
+   "2240 PRINT \"X\"",
+   "2250 PRINT \"X\"",
+   "2260 PRINT \"X\"",
+   "2270 PRINT \"X\"",
+   "2280 PRINT \"X\"",
+   "2290 PRINT \"X\"",
+   "2300 PRINT \"X\"",
+   "2310 END"
+  ],
+  "title": "PRINT: 230 labels (measure)",
+  "description": "Observation, to find the limit of TOO MANY LABELS (about 175 constants and labels, [2] p. 55): 230 labels of 1 character; write what DTSS-Win prints.",
+  "source": "measure: manual [2] p. 55 (limits), notes of the Dartmouth chat"
+ },
+ {
+  "id": "E1 PRINT: INCORRECT_FORMAT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1 2",
+   "20 END"
+  ],
+  "title": "PRINT: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] two numbers with no separator (could be ILLEGAL FORMULA instead)",
+  "source": "ENTRY_ERRORS_1 PRINT INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E3 READ: OUT_OF_DATA",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DATA 1",
+   "20 READ A",
+   "30 READ B",
+   "40 PRINT \"AFTER\"",
+   "50 END"
+  ],
+  "title": "READ: OUT OF DATA",
+  "description": "No data left: the program stops. [manual] AFTER is not printed (checked on DTSS-Win for a similar program)",
+  "source": "ENTRY_ERRORS_3 READ OUT_OF_DATA (verified 1)",
+  "screen": [
+   "OUT OF DATA IN 30"
+  ]
+ },
+ {
+  "id": "E3 READ: NO_DATA",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 READ A",
+   "20 END"
+  ],
+  "title": "READ: NO DATA",
+  "description": "The program has no DATA statement. [manual] the line in the message is to find out",
+  "source": "ENTRY_ERRORS_3 READ NO_DATA (verified 1)",
+  "screen": [
+   "NO DATA IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E3 RETURN: RETURN_BEFORE_GOSUB",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 RETURN",
+   "20 END"
+  ],
+  "title": "RETURN: RETURN BEFORE GOSUB",
+  "description": "RETURN with no GOSUB to go back to. [manual]",
+  "source": "ENTRY_ERRORS_3 RETURN RETURN_BEFORE_GOSUB (verified 1)",
+  "screen": [
+   "RETURN BEFORE GOSUB IN 10"
+  ]
+ },
+ {
+  "id": "E3 GOSUB: GOSUB_TOO_DEEP",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GOSUB 120",
+   "20 END",
+   "120 GOSUB 120",
+   "130 RETURN"
+  ],
+  "title": "GOSUB: GOSUB TOO DEEP",
+  "description": "Too many nested GOSUB. [manual] after 161 levels (TESTF5)",
+  "source": "ENTRY_ERRORS_3 GOSUB GOSUB_TOO_DEEP (verified 1)",
+  "screen": [
+   "GOSUBS NESTED TOO DEEPLY IN 120"
+  ]
+ },
+ {
+  "id": "E3 /: DIVISION_BY_ZERO",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1/0",
+   "20 END"
+  ],
+  "title": "/: DIVISION BY ZERO",
+  "description": "The divisor is 0: the program goes on with the largest number. [manual] observation: DTSS-Win prints 1 with no message (the divide check is not raised by the simulator)",
+  "source": "ENTRY_ERRORS_3 / DIVISION_BY_ZERO (verified 1)"
+ },
+ {
+  "id": "E3 ↑: ZERO_NEGATIVE_POWER",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET X = -1",
+   "20 PRINT 0↑X",
+   "30 END"
+  ],
+  "title": "↑: ZERO NEGATIVE POWER",
+  "description": "0 raised to a negative power. [manual] then the run goes on: the value printed is not asserted",
+  "source": "ENTRY_ERRORS_3 ↑ ZERO_NEGATIVE_POWER (verified 1)",
+  "screen": [
+   "ZERO TO A NEGATIVE POWER IN 20",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 ↑: ABS_RAISED_TO_POWER",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET X = -8",
+   "20 PRINT X↑.5",
+   "30 END"
+  ],
+  "title": "↑: ABS RAISED TO POWER",
+  "description": "A negative base with a non-integer exponent. [manual] then the run goes on",
+  "source": "ENTRY_ERRORS_3 ↑ ABS_RAISED_TO_POWER (verified 1)",
+  "screen": [
+   "ABSOLUTE VALUE RAISED TO POWER IN 20",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 SQR: SQR_NEGATIVE",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT SQR(-4)",
+   "20 END"
+  ],
+  "title": "SQR: SQR NEGATIVE",
+  "description": "The argument is negative: the root of its absolute value is used. [manual] same as the example SQR #1 (DTSS-Win text)",
+  "source": "ENTRY_ERRORS_3 SQR SQR_NEGATIVE (verified 1)",
+  "screen": [
+   "SQUARE ROOT OF NEGATIVE NUMBER IN 10",
+   "2"
+  ]
+ },
+ {
+  "id": "E3 LOG: LOG_NEGATIVE",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT LOG(-1)",
+   "20 END"
+  ],
+  "title": "LOG: LOG NEGATIVE",
+  "description": "The argument is negative: the logarithm of its absolute value is used. [manual] from the example of data/dartmouth.py (checked on DTSS-Win)",
+  "source": "ENTRY_ERRORS_3 LOG LOG_NEGATIVE (verified 1)",
+  "screen": [
+   "LOG OF NEGATIVE NUMBER IN 10",
+   "0"
+  ]
+ },
+ {
+  "id": "E3 LOG: LOG_ZERO",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT LOG(0)",
+   "20 END"
+  ],
+  "title": "LOG: LOG ZERO",
+  "description": "The argument is 0. [manual] then the run goes on",
+  "source": "ENTRY_ERRORS_3 LOG LOG_ZERO (verified 1)",
+  "screen": [
+   "LOG OF ZERO IN 10",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 EXP: EXP_TOO_LARGE",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT EXP(1000)",
+   "20 END"
+  ],
+  "title": "EXP: EXP TOO LARGE",
+  "description": "The result is out of range. [manual] then the run goes on",
+  "source": "ENTRY_ERRORS_3 EXP EXP_TOO_LARGE (verified 1)",
+  "screen": [
+   "EXP TOO LARGE IN 10",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 MAT: DIMENSION_ERROR",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2,2),B(3,3),C(2,2)",
+   "20 MAT C = A+B",
+   "30 END"
+  ],
+  "title": "MAT: DIMENSION ERROR",
+  "description": "The dimensions of the matrices do not agree. [manual] matrices that do not agree",
+  "source": "ENTRY_ERRORS_3 MAT DIMENSION_ERROR (verified 1)",
+  "screen": [
+   "DIMENSION ERROR IN 20",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 MAT: NEARLY_SINGULAR",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2,2),B(2,2)",
+   "20 DATA 1,2,2,4",
+   "30 MAT READ A",
+   "40 MAT B = INV(A)",
+   "50 END"
+  ],
+  "title": "MAT: NEARLY SINGULAR",
+  "description": "The matrix has no inverse. [manual] a matrix with no inverse",
+  "source": "ENTRY_ERRORS_3 MAT NEARLY_SINGULAR (verified 1)",
+  "screen": [
+   "NEARLY SINGULAR MATRIX IN 40",
+   "..."
+  ]
+ },
+ {
+  "id": "E3 MAT READ: OUT_OF_DATA",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2,2)",
+   "20 DATA 1,2,3",
+   "30 MAT READ A",
+   "40 END"
+  ],
+  "title": "MAT READ: OUT OF DATA",
+  "description": "No data left. [inferred from the listing]",
+  "source": "ENTRY_ERRORS_3 MAT READ OUT_OF_DATA (verified 0)",
+  "screen": [
+   "OUT OF DATA IN 30"
+  ]
+ },
+ {
+  "id": "E3 INPUT: ILLEGAL_VARIABLE",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 INPUT 5",
+   "20 END"
+  ],
+  "title": "INPUT: ILLEGAL VARIABLE",
+  "description": "An item of the list is not a variable. [inferred from the listing]",
+  "source": "ENTRY_ERRORS_3 INPUT ILLEGAL_VARIABLE (verified 0)",
+  "screen": [
+   "ILLEGAL VARIABLE IN 10"
+  ],
+  "errors": true
+ },
+ {
+  "id": "E3 INPUT: INCORRECT_FORMAT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 INPUT",
+   "20 END"
+  ],
+  "title": "INPUT: INCORRECT FORMAT",
+  "description": "The statement is not written in its form (compiler listing [7]). [inferred from the listing] no list",
+  "source": "ENTRY_ERRORS_3 INPUT INCORRECT_FORMAT (verified 0)",
+  "screen": [
+   "INCORRECT FORMAT IN 10"
+  ],
+  "errors": true
+ }
+]

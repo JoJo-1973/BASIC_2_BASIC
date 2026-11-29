@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -67,6 +67,8 @@
     <p><a href="../actions.html#OP_GT" class="action-code">OP_GT</a> Greater than (numbers)
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Numbers)</small></div></li>
       <li><span class="dia">Altair BASIC 1.0</span>
 <div class="eq-item"><a href="../entries/gt-400040.html">&gt;</a> <small>(In IF)</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
@@ -119,6 +121,15 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Greater than <span class="tag warning">to verify</span></h3>  <pre>10 IF 3 GRT 2 THEN 40
+20 PRINT &#39;NO&#39;
+30 STOP
+40 PRINT &#39;YES&#39;
+50 END</pre>
+<pre class="output" title="Expected result">YES</pre><figcaption>Same as <code>IF 3 &gt; 2</code> on the Teletype. Written by Claude from the rule of the relation, not run yet.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>Card equivalent of &gt;: the key-punch has fewer symbols [2] p. 50.</p></div>
@@ -131,8 +142,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

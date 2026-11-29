@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (1st edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -587,7 +587,7 @@
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
       <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
@@ -3792,6 +3792,7 @@
 
 
 
+
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
@@ -3845,7 +3846,7 @@
       <td><strong>Reconstruction</strong>: the Teletype ASR-33 printed with a type cylinder, so there are no original bitmaps. The 64 glyphs (US print head, with the UK variant that has the pound sign in place of $) are rasterized from the TrueType font "TeleType ASR 33 UK" (© 2015 David Bonham), drawn from photographs of Teletype listings.</td></tr>
   <tr><td rowspan="1">Character codes</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-complete">complete</td>
-      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
+      <td>The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: <code>10 pRINT 5</code> is compiled as <code>10 RINT 5</code> and gives ILLEGAL INSTRUCTION IN 10, <code>10 print 1+12</code> becomes line 101 with the statement <code>+12</code> (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes (ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL and RUB-OUT are punched on tape (information supplied by the editor). The table of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of the GE-235 is not entered. DTSS-Win keeps statements typed in lower case in the listing but rejects them at RUN (<code>ILLEGAL INSTRUCTION IN 10</code>); it prints ( and [ of a label alike, as [.</td></tr>
   <tr><td rowspan="2">Screen codes</td>      <td><code>GE225</code></td>
       <td class="st-complete">complete</td>
       <td>No screen: output on paper. These rows only link each printed code (32-95) to the glyph with the same number.</td></tr>
@@ -3888,13 +3889,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 33 of 37 entries have at least one usage example; 32 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 37 of 37 entries have at least one usage example; 36 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
-<script src="../static/dialect.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/dialect.js?v=1795994191"></script>
 </body>
 </html>

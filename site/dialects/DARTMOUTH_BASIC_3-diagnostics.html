@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Dartmouth BASIC (3rd edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -71,7 +71,7 @@
 </div>
 
 <h2 id="examples">Examples <small>42</small></h2>
-<h3>Examples to verify <small>38</small></h3>
+<h3>Examples to verify <small>42</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -302,6 +302,20 @@ END</code></td></tr>
 30 GO TO 99
 40 PRINT &#34;YES&#34;
 99 END</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-eq-200037.html">&lt;=</a></td>
+      <td>Less than or equal</td>
+      <td><code class="diag-code">10 IF 2 &lt;= 2 THEN 40
+20 PRINT &#34;NO&#34;
+30 GO TO 99
+40 PRINT &#34;YES&#34;
+99 END</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a></td>
+      <td>Not equal</td>
+      <td><code class="diag-code">10 IF 1 &lt;&gt; 2 THEN 40
+20 PRINT &#34;NO&#34;
+30 GO TO 99
+40 PRINT &#34;YES&#34;
+99 END</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-200032.html">=</a></td>
       <td>Equal</td>
       <td><code class="diag-code">10 LET A = 2
@@ -310,15 +324,29 @@ END</code></td></tr>
 40 GO TO 99
 50 PRINT &#34;YES&#34;
 99 END</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-200034.html">&gt;</a></td>
+      <td>Greater than</td>
+      <td><code class="diag-code">10 IF 3 &gt; 2 THEN 40
+20 PRINT &#34;NO&#34;
+30 GO TO 99
+40 PRINT &#34;YES&#34;
+99 END</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-eq-200035.html">&gt;=</a></td>
+      <td>Greater than or equal</td>
+      <td><code class="diag-code">10 IF 2 &gt;= 2 THEN 40
+20 PRINT &#34;NO&#34;
+30 GO TO 99
+40 PRINT &#34;YES&#34;
+99 END</code></td></tr>
   <tr><td class="name"><a href="../entries/x-200051.html">↑</a></td>
       <td>Negative base, integer exponent</td>
       <td><code class="diag-code">10 PRINT (-3)↑3
 20 END</code></td></tr>
   </tbody>
 </table>
-<h3>Entries without examples <small>4</small></h3>
+<h3>Entries without examples <small>0</small></h3>
+<p class="nothing">Nothing left</p>
 
-<p class="diag-list"><a href="../entries/lt-eq-200037.html">&lt;=</a> · <a href="../entries/lt-gt-200033.html">&lt;&gt;</a> · <a href="../entries/gt-200034.html">&gt;</a> · <a href="../entries/gt-eq-200035.html">&gt;=</a></p>
 <h2 id="errors">Errors <small>21</small></h2>
 <h3>Errors of the entries to verify <small>19</small></h3>
 
@@ -752,7 +780,7 @@ END</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 </body>
 </html>

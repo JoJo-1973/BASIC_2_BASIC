@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>- · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,8 +31,12 @@
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
+  <dd>replaced by <a href="../entries/minus-400086.html">-</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
+<div class="box">
+<p>Redefined in a later layer: <a href="../entries/minus-400086.html">-</a> — The change of sign has precedence 7DH: below the power, above * and /.</p></div>
 
 <section class="form">
   <h2>Change of sign</h2>
@@ -58,6 +62,8 @@
     <p><a href="../actions.html#OP_NEG" class="action-code">OP_NEG</a> Change of sign
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/minus-400086.html">-</a> <small>(Change of sign)</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/minus-300030.html">-</a> <small>(Negation)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -113,6 +119,8 @@
     <p><a href="../actions.html#OP_SUB" class="action-code">OP_SUB</a> Subtraction
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/minus-400086.html">-</a> <small>(Subtraction)</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/minus-300030.html">-</a> <small>(Subtraction)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -175,6 +183,16 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Change of sign <span class="tag warning">to verify</span></h3>  <pre>A=5
+PRINT -A</pre>
+<pre class="output" title="Expected result"> -5 </pre><figcaption>Written from the disassembly, not run yet.
+<small>Form: Change of sign.</small></figcaption></figure>
+<figure class="example">
+<h3>Subtraction <span class="tag warning">to verify</span></h3>  <pre>PRINT 10-4</pre>
+<pre class="output" title="Expected result"> 6 </pre><figcaption>Written from the disassembly, not run yet.
+<small>Form: Subtraction.</small></figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>The change of sign applies to the operand that follows, before any binary operator.</p></div>
@@ -187,8 +205,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OFF · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -50,6 +50,11 @@
 
 
 
+  <h3>Effect</h3>
+  <div class="action">
+    <p><span class="action-code">SYS_NO_EFFECT</span> Token accepted with no effect, or rejected
+<small>— Accepted, no useful effect: it is refused while AUTO is on</small></p>
+  </div>
 </section>
 
 
@@ -64,6 +69,11 @@
   </tbody>
 </table>
 
+<h2>Examples</h2>
+<figure class="example">
+<h3>Leave AUTO <span class="tag warning">to verify</span></h3>  <pre>OFF</pre>
+<figcaption>Undocumented keyword (not in the manual). Accepted but useless: it is rejected while AUTO is on.
+</figcaption></figure>
 
 <h2>Notes</h2>
 <div class="md"><p>Version C: accepted, no useful effect. It looks like an attempt to turn AUTO off: it is refused while AUTO is on (INFERRED [8]; the manual does not describe it.)</p></div>
@@ -82,8 +92,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

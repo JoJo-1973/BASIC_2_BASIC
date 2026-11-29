@@ -15,6 +15,9 @@ chat: correct them there, not here. Files and tables:
     lineage_group_member.csv  lineage_group_member
     lineage_reserve.csv       lineage_reserve
     lineage_reserve_node.csv  lineage_reserve_node
+    sources.csv               source (rows with ids 500000+; optional)
+    lineage_node_source.csv   lineage_node_source (optional)
+    lineage_edge_source.csv   lineage_edge_source (optional)
 
 Ids are assigned here in file order (these tables are written by this generator
 only, so they need no id blocks). A node linked to a documented dialect gets its
@@ -29,10 +32,12 @@ import sys
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(FOLDER, "sources", "lineage")
+SOURCE_ID = 500000                 # id of the first source row written by this generator
 TARGET = os.path.join(FOLDER, "lineage.sql")
 
 STATUS = {"VERIFIED", "UNVERIFIED", "DOUBT"}
 LEVEL = {"DIALECT", "VERSION", "EXTENSION", "STANDARD"}
+FACT = {"EXISTENCE", "YEAR", "AUTHOR", "PRODUCER", "OTHER"}
 PARTY_KIND = {"P_": "PERSON", "O_": "ORGANIZATION"}
 
 
@@ -53,6 +58,11 @@ def read(name):
         rows = list(csv.DictReader(f, delimiter=";"))
     # empty cells become None, text is trimmed
     return [{k.strip(): (v.strip() or None) if isinstance(v, str) else None for k, v in r.items()} for r in rows]
+
+
+def read_optional(name):
+    """Like read(), but a missing file means no rows (the source files are optional)."""
+    return read(name) if os.path.exists(os.path.join(SOURCE, name)) else []
 
 
 def integer(v, what):
@@ -225,6 +235,48 @@ def generate():
         n += 1
     counts["reserves"] = len(reserve.ids)
     counts["reserve nodes"] = n
+    # structured sources per fact (C9): sources.csv rows get ids SOURCE_ID+1... in file order,
+    # unless existing_source_id names a source already in the database (no new row)
+    src = {}
+    n = 0
+    for r in read_optional("sources.csv"):
+        code = r["code"]
+        if not code:
+            raise ValueError("sources.csv: empty code")
+        if code in src:
+            raise ValueError(f"sources.csv: duplicate code {code}")
+        existing = integer(r.get("existing_source_id"), f"source {code} existing_source_id")
+        if existing is not None:
+            src[code] = existing
+            continue
+        n += 1
+        src[code] = SOURCE_ID + n
+        w(row("source", dict(id=src[code], title=r["title"], author=r.get("author"), publisher=r.get("publisher"),
+                             year=integer(r.get("year"), f"source {code} year"), kind=r.get("kind"),
+                             url=r.get("url"), notes=r.get("notes"))))
+    counts["new sources"] = n
+
+    def source(code, what):
+        if code not in src:
+            raise ValueError(f"{what}: unknown source code {code}")
+        return src[code]
+
+    n = 0
+    for r in read_optional("lineage_node_source.csv"):
+        fact = check(r["fact"], FACT, "lineage_node_source fact")
+        if fact == "OTHER" and not r["notes"]:
+            raise ValueError(f"lineage_node_source {r['node_code']}: fact OTHER needs a note saying which fact")
+        w(row("lineage_node_source", dict(node_id=node[r["node_code"]], source_id=source(r["source_code"], "lineage_node_source"),
+                                          fact=fact, page=r.get("page"), notes=r.get("notes"))))
+        n += 1
+    counts["node sources"] = n
+    n = 0
+    for r in read_optional("lineage_edge_source.csv"):
+        w(row("lineage_edge_source", dict(parent_id=node[r["parent_code"]], child_id=node[r["child_code"]],
+                                          source_id=source(r["source_code"], "lineage_edge_source"),
+                                          page=r.get("page"), notes=r.get("notes"))))
+        n += 1
+    counts["edge sources"] = n
     w("")
     w("COMMIT;")
     return out, counts

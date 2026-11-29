@@ -21,6 +21,15 @@ Files (project docs, all under `claude/tools/z80/`; save them in ONE folder, the
 - `zx80_keys.py`  example machine: ZX80 keyboard model (`io_in`) and the check of the INKEY routine against the ROM key table.
   Run: `python zx80_keys.py <path to Sinclair-ZX80.asm>`.
 - `zx80_inkey.asm`  the 80-byte INKEY routine for the ZX80 (see the procedure `ZX80_INKEY` in the database).
+- `zx80_tokenize.py` / `zx80_runner.py`  ZX80 machine layer for running BASIC on the **real ROM**: the tokenizer turns a line into
+  ROM codes (`10 PRINT "HI";A+B` -> f4 01 2d 2e 01 d7 26 dd 27); the runner types it through the ROM editor (EDC-2), enters it
+  (ED-ENTER) and reads the display file and ERR_NR from memory. KEYBOARD ($013F) is stubbed (it would execute the display file).
+  Calibrated: `RANDOMISE 5 / RND(100)`, `RND(-10)` and `RANDOMISE -5 / RND(100)` match the sequences verified on a reference
+  emulator. Not done: key presses (INPUT), 1K RAM, timing. Run `python zx80_runner.py <Sinclair-ZX80.asm> --demo`.
+  Examples and test files are run by the common driver `tools/testsuite/suite.py` (see `tests/PROCEDURE.md`).
+  The suite backend `tools/testsuite/backends/zx80.py` adds, on top of this layer (29/11/2026): answers to INPUT typed at
+  EDC-2 (characters, not the key matrix) and a 1K machine (RAM mirrored over $4000-$7FFF, RAM-READ finds the top at $4400;
+  `DIM A(255)` + `DIM B(255)` gives 4/20 there, 0/20 on the default 16K). INFERRED, not yet compared with a reference emulator.
 
 ## Recipe for a new Z80 machine
 1. Assemble the disassembly (or load a ROM image) into `{addr: byte}`; check the labels of the listing against their addresses.

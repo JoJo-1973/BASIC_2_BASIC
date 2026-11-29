@@ -256,6 +256,14 @@ class SiteData:
             self.form_actions[r["form_id"]].append(r)
             self.action_forms[r["action_id"]].append(r)
 
+        # note of an action of a form for one dialect (last layer wins); fallback form_action.notes
+        self.fa_notes = {}
+        try:
+            for r in q("SELECT * FROM v_dialect_form_action_note"):
+                self.fa_notes[(r["dialect_id"], r["form_id"], r["action_id"])] = r["notes"]
+        except sqlite3.OperationalError:          # database without the table
+            pass
+
         self.tokens = defaultdict(list)
         for r in q("SELECT * FROM token ORDER BY machine_id IS NOT NULL, machine_id, hex_value"):
             self.tokens[r["keyword_id"]].append(r)
@@ -324,6 +332,17 @@ class SiteData:
         except sqlite3.OperationalError:          # database without procedures or firmware: entries only
             self.procedures, self.firmwares, self.firmware_commands = {}, {}, {}
             self.cover = []
+            no_effect = {a["id"] for a in self.actions.values() if a["code"] == "SYS_NO_EFFECT"}
+            for r in q("SELECT * FROM form_action"):
+                if r["action_id"] in no_effect:          # a token with no effect is never an equivalence
+                    continue
+                f = self.forms[r["form_id"]]
+                for did in self.entry_dialects[f["entry_id"]]:
+                    self.cover.append({"dialect_id": did, "machine_id": None, "action_id": r["action_id"],
+                                       "kind": "ENTRY", "entry_id": f["entry_id"], "form_id": f["id"],
+                                       "procedure_id": None, "firmware_command_id": None,
+                                       "coverage": r["coverage"], "notes": r["notes"],
+                                       "verified": None, "evidence": None})
         # what a firmware has besides its commands (each table only if the database has it)
         self.fw_ignored, self.fw_keys, self.fw_states = defaultdict(list), defaultdict(list), defaultdict(list)
         self.fw_command_states = defaultdict(dict)                 # command id -> state id -> row
@@ -353,14 +372,6 @@ class SiteData:
             self.has_command_trees = bool(q("SELECT 1 FROM pragma_table_info('syntax_node') WHERE name = 'firmware_command_id'"))
         except sqlite3.OperationalError:
             pass
-            for r in q("SELECT * FROM form_action"):
-                f = self.forms[r["form_id"]]
-                for did in self.entry_dialects[f["entry_id"]]:
-                    self.cover.append({"dialect_id": did, "machine_id": None, "action_id": r["action_id"],
-                                       "kind": "ENTRY", "entry_id": f["entry_id"], "form_id": f["id"],
-                                       "procedure_id": None, "firmware_command_id": None,
-                                       "coverage": r["coverage"], "notes": r["notes"],
-                                       "verified": None, "evidence": None})
         # standard names of the ASCII control codes (only for machines with char_encoding ASCII or ASCII_BIT7)
         try:
             self.ascii_control = {}
@@ -416,6 +427,10 @@ class SiteData:
     def active(self, view, column, dialect_id):
         return [r[column] for r in self.q(f"SELECT {column} FROM {view} WHERE dialect_id = ?",
                                           dialect_id)]
+
+    def action_note(self, dialect_id, fa):
+        """The note of a form action for a dialect: its layer's own, else the general one."""
+        return self.fa_notes.get((dialect_id, fa["form_id"], fa["action_id"]), fa["notes"])
 
     def layered(self, table, keys, dialect_id):
         """Rows of a layered table as the dialect sees them (the last layer wins, REMOVE deletes), like the
@@ -608,7 +623,13 @@ def entry_context(d, e):
                 items.sort(key=lambda q: COVER_ORDER[q["kind"]])
             uncovered = [x for x in d.dialects.values()
                          if x["id"] not in equivalents and x["id"] not in d.entry_dialects[e["id"]]]
+            if d.actions[fa["action_id"]]["code"] == "SYS_NO_EFFECT":      # never an equivalence
+                equivalents, uncovered = {}, []
+            # notes that differ by dialect (layer): shown under the general one
+            dnotes = [(d.dialects[x], d.fa_notes[(x, fa["form_id"], fa["action_id"])]) for x in d.entry_dialects[e["id"]]
+                      if (x, fa["form_id"], fa["action_id"]) in d.fa_notes]
             actions.append({
+                "dnotes": dnotes,
                 "action": d.actions[fa["action_id"]], "coverage": fa["coverage"], "notes": fa["notes"],
                 "equivalents": [(d.dialects[k], equivalents[k]) for k in d.dialects if k in equivalents],
                 "uncovered": uncovered,
@@ -865,6 +886,34 @@ def dialect_context(d, dia):
             "WHERE x.dialect_id = ? ORDER BY c.machine_id, c.id", did)]
     except sqlite3.OperationalError:
         card_codes = []
+    # card codes as a grid by value read (16 per row), one grid per machine; no value: listed apart
+    card_grids = []
+    for mid in dict.fromkeys(c["machine_id"] for c in card_codes):
+        rows = [c for c in card_codes if c["machine_id"] == mid]
+        placed = {}
+        for c in rows:
+            if c["value"] is not None:
+                placed.setdefault(c["value"], []).append(c)
+        worst = {"INFERRED": 0, "MANUAL": 1, "TESTED": 2}
+        cells = {v: {"value": v, "items": it,
+                     "evidence": min((x["evidence"] for x in it if x["evidence"]), key=lambda e: worst[e], default=None)
+                     if any(x["evidence"] for x in it) else None} for v, it in placed.items()}
+        top = (max(placed) // 16 + 1) if placed else 0
+        card_grids.append({"machine": d.machines.get(mid),
+                           "rows": [{"base": r * 16, "cells": [cells.get(r * 16 + i) or {"value": r * 16 + i, "items": []}
+                                                                for i in range(16)]} for r in range(top)],
+                           "unplaced": [c for c in rows if c["value"] is None],
+                           "notes": [c for c in rows if c["notes"]]})
+    # tokens that exist but do nothing or are rejected (action SYS_NO_EFFECT), with what happens
+    no_effect = []
+    for r in d.dialect_entries[did]:
+        e = d.entries[r["entry_id"]]
+        for f in d.entry_forms[e["id"]]:
+            for fa in d.form_actions[f["id"]]:
+                if d.actions[fa["action_id"]]["code"] == "SYS_NO_EFFECT":
+                    no_effect.append({"e": e, "f": f, "syntax": syntax_html(d.form_syntax(f["id"])[0]),
+                                      "notes": d.action_note(did, fa), "multi": len(d.entry_forms[e["id"]]) > 1})
+    no_effect.sort(key=lambda x: (x["e"]["name"].upper(), x["f"]["position"]))
     program_layout = d.q("SELECT p.* FROM v_dialect_program_layout x JOIN program_layout_field p ON p.id = x.field_id "
                          "WHERE x.dialect_id = ? ORDER BY p.position", did)
     key_codes = d.q("SELECT k.*, kw.text AS keyword_text FROM v_dialect_key_code x JOIN key_code k ON k.id = x.key_code_id "
@@ -1058,7 +1107,7 @@ def dialect_context(d, dia):
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
-            "key_codes": key_codes, "card_codes": card_codes, "musical_notes": musical_notes,
+            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "no_effect": no_effect, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "types": types, "errors": errors,
             "features": features, "features_missing": features_missing,
             "features_to_verify": features_to_verify, "errors_notes": errors_notes, "constructs": constructs, "operators": operators,
@@ -1457,7 +1506,8 @@ def translator_data(d):
             "e": f["entry_id"], "t": f["title"],
             "s": str(syntax_html(raw)) if raw else None,
             "o": f["original_syntax"],
-            "a": [[x["action_id"], x["coverage"], x["notes"]] for x in d.form_actions[f["id"]]],
+            "a": [[x["action_id"], x["coverage"], x["notes"]] for x in d.form_actions[f["id"]]
+                  if d.actions[x["action_id"]]["code"] != "SYS_NO_EFFECT"],
         }
     entries = {e["id"]: {"n": e["name"], "c": d.categories[e["category_id"]]["name"], "u": entry_url(e),
                          "f": [f["id"] for f in d.entry_forms[e["id"]] if f["id"] in forms]}

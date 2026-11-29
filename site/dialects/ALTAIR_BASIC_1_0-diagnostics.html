@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Altair BASIC 1.0 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795974311">
+<link rel="stylesheet" href="../static/style.css?v=1795994191">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,7 +30,7 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">40</td></tr>
+      <td class="num">47</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">294</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
@@ -44,7 +44,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">68</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">723</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">730</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>2</small></h2>
@@ -58,12 +58,206 @@
   <p class="note">Altair BASIC 1.0</p>
 </div>
 
-<h2 id="examples">Examples <small>40</small></h2>
-<h3>Examples to verify <small>0</small></h3>
-<p class="nothing">Nothing left</p>
-<h3>Entries without examples <small>40</small></h3>
+<h2 id="examples">Examples <small>47</small></h2>
+<h3>Examples to verify <small>47</small></h3>
 
-<p class="diag-list"><a href="../entries/CLEAR-400004.html">CLEAR</a> · <a href="../entries/DATA-400019.html">DATA</a> · <a href="../entries/DIM-400017.html">DIM</a> · <a href="../entries/END-400015.html">END</a> · <a href="../entries/FOR-400013.html">FOR</a> · <a href="../entries/GOSUB-400010.html">GOSUB</a> · <a href="../entries/GOTO-400009.html">GOTO</a> · <a href="../entries/IF-400008.html">IF</a> · <a href="../entries/INPUT-400007.html">INPUT</a> · <a href="../entries/LET-400005.html">LET</a> · <a href="../entries/LIST-400002.html">LIST</a> · <a href="../entries/NEXT-400014.html">NEXT</a> · <a href="../entries/ON-400012.html">ON</a> · <a href="../entries/PRINT-400006.html">PRINT</a> · <a href="../entries/READ-400018.html">READ</a> · <a href="../entries/REM-400021.html">REM</a> · <a href="../entries/RESTORE-400020.html">RESTORE</a> · <a href="../entries/RETURN-400011.html">RETURN</a> · <a href="../entries/RUN-400001.html">RUN</a> · <a href="../entries/SCRATCH-400003.html">SCRATCH</a> · <a href="../entries/STOP-400016.html">STOP</a> · <a href="../entries/ABS-400024.html">ABS</a> · <a href="../entries/ATN-400031.html">ATN</a> · <a href="../entries/COS-400029.html">COS</a> · <a href="../entries/EXP-400026.html">EXP</a> · <a href="../entries/INT-400023.html">INT</a> · <a href="../entries/LOG-400025.html">LOG</a> · <a href="../entries/RND-400027.html">RND</a> · <a href="../entries/SGN-400022.html">SGN</a> · <a href="../entries/SIN-400030.html">SIN</a> · <a href="../entries/USR-400028.html">USR</a> · <a href="../entries/lparen-rparen-400037.html">( )</a> · <a href="../entries/star-400035.html">*</a> · <a href="../entries/plus-400034.html">+</a> · <a href="../entries/minus-400033.html">-</a> · <a href="../entries/slash-400036.html">/</a> · <a href="../entries/lt-400038.html">&lt;</a> · <a href="../entries/eq-400039.html">=</a> · <a href="../entries/gt-400040.html">&gt;</a> · <a href="../entries/caret-400032.html">^</a></p>
+<table>
+  <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
+  <tbody>
+  <tr><td class="name"><a href="../entries/CLEAR-400004.html">CLEAR</a></td>
+      <td>Clear the variables</td>
+      <td><code class="diag-code">A=5
+CLEAR
+PRINT A</code></td></tr>
+  <tr><td class="name"><a href="../entries/DATA-400019.html">DATA</a></td>
+      <td>Out of data</td>
+      <td><code class="diag-code">10 READ A,B
+20 DATA 1</code></td></tr>
+  <tr><td class="name"><a href="../entries/DIM-400017.html">DIM</a></td>
+      <td>Array of 21 elements</td>
+      <td><code class="diag-code">10 DIM A(20)
+20 A(20)=5
+30 PRINT A(20)</code></td></tr>
+  <tr><td class="name"><a href="../entries/END-400015.html">END</a></td>
+      <td>End of the program</td>
+      <td><code class="diag-code">10 PRINT 1
+20 END
+30 PRINT 2</code></td></tr>
+  <tr><td class="name"><a href="../entries/FOR-400013.html">FOR</a></td>
+      <td>Count with a step</td>
+      <td><code class="diag-code">10 FOR I=1 TO 7 STEP 3
+20 PRINT I;
+30 NEXT I</code></td></tr>
+  <tr><td class="name"><a href="../entries/GOSUB-400010.html">GOSUB</a></td>
+      <td>Call a subroutine</td>
+      <td><code class="diag-code">10 GOSUB 100
+20 PRINT &#34;BACK&#34;
+30 END
+100 PRINT &#34;SUB&#34;
+110 RETURN</code></td></tr>
+  <tr><td class="name"><a href="../entries/GOTO-400009.html">GOTO</a></td>
+      <td>Jump over a line</td>
+      <td><code class="diag-code">10 GOTO 30
+20 PRINT &#34;NO&#34;
+30 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/IF-400008.html">IF</a></td>
+      <td>Relation combined from two signs</td>
+      <td><code class="diag-code">10 A=3
+20 IF A&gt;=3 THEN 40
+30 PRINT &#34;NO&#34;
+40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/IF-400008.html">IF</a></td>
+      <td>A false IF skips only up to the colon</td>
+      <td><code class="diag-code">10 IF 1=2 THEN PRINT &#34;A&#34;: PRINT &#34;B&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/INPUT-400007.html">INPUT</a></td>
+      <td>Two values on one line</td>
+      <td><code class="diag-code">10 INPUT A,B
+20 PRINT A+B
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/LET-400005.html">LET</a></td>
+      <td>Assignment with and without LET</td>
+      <td><code class="diag-code">10 LET A=2
+20 B=A*3
+30 PRINT A;B</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-400002.html">LIST</a></td>
+      <td>List from a line</td>
+      <td><code class="diag-code">10 PRINT 1
+20 PRINT 2
+LIST 20</code></td></tr>
+  <tr><td class="name"><a href="../entries/NEXT-400014.html">NEXT</a></td>
+      <td>Value after the loop</td>
+      <td><code class="diag-code">10 FOR I=1 TO 3
+20 NEXT
+30 PRINT I</code></td></tr>
+  <tr><td class="name"><a href="../entries/ON-400012.html">ON</a></td>
+      <td>Choose a line</td>
+      <td><code class="diag-code">10 N=2
+20 ON N GOTO 100,200
+100 PRINT &#34;ONE&#34;
+110 END
+200 PRINT &#34;TWO&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/PRINT-400006.html">PRINT</a></td>
+      <td>Numbers, text, zones and TAB</td>
+      <td><code class="diag-code">10 PRINT &#34;A=&#34;;5
+20 PRINT 1,2
+30 PRINT TAB(5);&#34;X&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/READ-400018.html">READ</a></td>
+      <td>Read values from DATA</td>
+      <td><code class="diag-code">10 READ A,B
+20 PRINT A*B
+30 DATA 6,7</code></td></tr>
+  <tr><td class="name"><a href="../entries/REM-400021.html">REM</a></td>
+      <td>A comment ends at the colon</td>
+      <td><code class="diag-code">10 REM NOTE: PRINT 1</code></td></tr>
+  <tr><td class="name"><a href="../entries/RESTORE-400020.html">RESTORE</a></td>
+      <td>Read the same DATA twice</td>
+      <td><code class="diag-code">10 READ A
+20 RESTORE
+30 READ B
+40 PRINT A;B
+50 DATA 9</code></td></tr>
+  <tr><td class="name"><a href="../entries/RETURN-400011.html">RETURN</a></td>
+      <td>RETURN without GOSUB</td>
+      <td><code class="diag-code">10 RETURN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-400001.html">RUN</a></td>
+      <td>Run from the start <small>(From the start)</small></td>
+      <td><code class="diag-code">10 PRINT 1
+20 PRINT 2
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-400001.html">RUN</a></td>
+      <td>Run from a line <small>(From a line)</small></td>
+      <td><code class="diag-code">10 PRINT 1
+20 PRINT 2
+RUN 20</code></td></tr>
+  <tr><td class="name"><a href="../entries/SCRATCH-400003.html">SCRATCH</a></td>
+      <td>Erase the program</td>
+      <td><code class="diag-code">10 PRINT 1
+SCRATCH
+LIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/STOP-400016.html">STOP</a></td>
+      <td>Stop with no message</td>
+      <td><code class="diag-code">10 PRINT 1
+20 STOP
+30 PRINT 2</code></td></tr>
+  <tr><td class="name"><a href="../entries/ABS-400024.html">ABS</a></td>
+      <td>Absolute value</td>
+      <td><code class="diag-code">PRINT ABS(-7)</code></td></tr>
+  <tr><td class="name"><a href="../entries/ATN-400031.html">ATN</a></td>
+      <td>Arctangent of 0</td>
+      <td><code class="diag-code">PRINT ATN(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/COS-400029.html">COS</a></td>
+      <td>Cosine of 0</td>
+      <td><code class="diag-code">PRINT COS(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/EXP-400026.html">EXP</a></td>
+      <td>e to the power 0</td>
+      <td><code class="diag-code">PRINT EXP(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/INT-400023.html">INT</a></td>
+      <td>Rounding down</td>
+      <td><code class="diag-code">PRINT INT(2.7);INT(-1.5)</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOG-400025.html">LOG</a></td>
+      <td>Natural logarithm</td>
+      <td><code class="diag-code">PRINT LOG(1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/LOG-400025.html">LOG</a></td>
+      <td>Logarithm of zero</td>
+      <td><code class="diag-code">PRINT LOG(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/RND-400027.html">RND</a></td>
+      <td>A random number</td>
+      <td><code class="diag-code">PRINT RND(1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/SGN-400022.html">SGN</a></td>
+      <td>Sign of three numbers</td>
+      <td><code class="diag-code">PRINT SGN(-3);SGN(0);SGN(5)</code></td></tr>
+  <tr><td class="name"><a href="../entries/SIN-400030.html">SIN</a></td>
+      <td>Sine of 0</td>
+      <td><code class="diag-code">PRINT SIN(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-400028.html">USR</a></td>
+      <td>USR without a routine</td>
+      <td><code class="diag-code">PRINT USR(0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a></td>
+      <td>Parentheses first</td>
+      <td><code class="diag-code">PRINT (2+3)*4</code></td></tr>
+  <tr><td class="name"><a href="../entries/star-400035.html">*</a></td>
+      <td>Multiplication</td>
+      <td><code class="diag-code">PRINT 6*7</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-400034.html">+</a></td>
+      <td>Unary plus <small>(Unary plus)</small></td>
+      <td><code class="diag-code">PRINT +5</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-400034.html">+</a></td>
+      <td>Addition <small>(Addition)</small></td>
+      <td><code class="diag-code">PRINT 2+3</code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-400033.html">-</a></td>
+      <td>Change of sign <small>(Change of sign)</small></td>
+      <td><code class="diag-code">A=5
+PRINT -A</code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-400033.html">-</a></td>
+      <td>Subtraction <small>(Subtraction)</small></td>
+      <td><code class="diag-code">PRINT 10-4</code></td></tr>
+  <tr><td class="name"><a href="../entries/slash-400036.html">/</a></td>
+      <td>Division</td>
+      <td><code class="diag-code">PRINT 7/2</code></td></tr>
+  <tr><td class="name"><a href="../entries/slash-400036.html">/</a></td>
+      <td>Division by zero</td>
+      <td><code class="diag-code">PRINT 1/0</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-400038.html">&lt;</a></td>
+      <td>Less than and not equal</td>
+      <td><code class="diag-code">10 IF 2&lt;3 THEN PRINT &#34;LT&#34;
+20 IF 2&lt;&gt;3 THEN PRINT &#34;NE&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-400039.html">=</a></td>
+      <td>Equal</td>
+      <td><code class="diag-code">10 IF 4=4 THEN PRINT &#34;EQ&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-400040.html">&gt;</a></td>
+      <td>Greater than</td>
+      <td><code class="diag-code">10 IF 5&gt;2 THEN PRINT &#34;GT&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/caret-400032.html">^</a></td>
+      <td>Power, left to right</td>
+      <td><code class="diag-code">PRINT 2^3</code></td></tr>
+  <tr><td class="name"><a href="../entries/caret-400032.html">^</a></td>
+      <td>Unary minus before the power</td>
+      <td><code class="diag-code">PRINT -2^2</code></td></tr>
+  </tbody>
+</table>
+<h3>Entries without examples <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+
 <h2 id="errors">Errors <small>294</small></h2>
 <h3>Errors of the entries to verify <small>294</small></h3>
 
@@ -1548,7 +1742,7 @@
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795974311"></script>
-<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/search_index.js?v=1795994191"></script>
+<script src="../static/search.js?v=1795994191"></script>
 </body>
 </html>

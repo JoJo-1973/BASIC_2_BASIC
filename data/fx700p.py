@@ -1146,6 +1146,9 @@ OPEN_QUESTIONS = [
     "FOR: body executed at least once? loop variable changeable inside? at most 4 nested loops (manual, source [7])? "
     "Error of NEXT without FOR and RETURN without GOSUB (7 in the manual, 2 in PokecomGO2)?",
     "Order of the change of sign against the power (`-2↑2`: 4 in PokecomGO2, not tested on the real machine).",
+    "A memory holds a number or a string (nibble 15 tells which; error 6 if read the other way, manual). Piatek writes that zero "
+    "is 8 bytes $00, \"also the empty string\": after A$=\"\" does reading A give 0 with no error, and after A=0 does reading A$ "
+    "give the empty string? Not stated by the manual; to test on the real machine.",
 ]
 
 
