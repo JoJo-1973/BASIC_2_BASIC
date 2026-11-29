@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POKE · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -76,7 +76,7 @@
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/POKE-20.html">POKE</a></div></li>
     </ul>
-<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 
@@ -85,13 +85,19 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
@@ -141,8 +147,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

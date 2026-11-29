@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HLIN...AT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -26,7 +26,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
 <h1><span class="entry-name">HLIN...AT</span> <span class="category">Statement</span> <span class="tag unimpl">not implemented</span></h1>
-<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>Undocumented keyword (not in the manual). HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no effect.</p></div>
+<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>Undocumented keyword (not in the manual). HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no error and no effect.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>APPLE1_NELSON_layer</code> — Apple I BASIC, Nelson&#39;s patch</dd>
@@ -35,7 +35,7 @@
 
 <div class="box">
 <p>Redefines <a href="../entries/HLIN-AT-300069.html">HLIN...AT</a> of the previous layer.
-<br><strong>Differences:</strong> Back to no effect (D raises RANGE ERR).</p></div>
+<br><strong>Differences:</strong> Back to doing nothing: no argument is checked (D is erratic).</p></div>
 
 <section class="form">
   <h2>Syntax</h2>
@@ -96,7 +96,7 @@
 
 
 <h2>Notes</h2>
-<div class="md"><p>Nelson's patch: no effect (INFERRED [8]; the manual does not describe it.)</p></div>
+<div class="md"><p>Nelson's patch: no error and no effect, even with values above 255 (emulator, INFERRED [8]; the manual does not describe it.)</p></div>
 
 <h2>Sources</h2>
 <ul><li><a href="https://www.applefritter.com/content/apple-i-basic-versions-larry-nelsons-and-achim-breidenbachs-copy-it-seems-have-early-patch-l">Apple I BASIC versions: Larry Nelson&#39;s and Achim Breidenbach&#39;s copy, it seems, have an early patch</a>, C. Howell and others (2017)</li></ul>
@@ -106,8 +106,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

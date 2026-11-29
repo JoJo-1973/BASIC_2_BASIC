@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -32,11 +32,11 @@
   <tr class="done"><td><a href="#examples">Examples</a></td>
       <td class="num"><span class="nothing">Nothing left</span></td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">7</td></tr>
+      <td class="num">2</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">25</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">116</td></tr>
+      <td class="num">127</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">1</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -44,7 +44,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">76</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">227</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">233</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -60,32 +60,12 @@
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>7</small></h2>
-<h3>Errors of the entries to verify <small>6</small></h3>
+<h2 id="errors">Errors <small>2</small></h2>
+<h3>Errors of the entries to verify <small>1</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
-    <tr><td class="name" rowspan="1"><a href="../entries/DIM-17.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No room for the array.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/FOR-TO-14.html">FOR...TO</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No room for a new control variable.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/GO-SUB-12.html">GO SUB</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No room for the return address.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/INPUT-9.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No room for a new variable or for a longer string.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/LET-7.html">LET</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>4/m</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No room for a new variable or for a longer string.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/NEXT-15.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">1 <code>1/m</code></a></td>
         <td><small>parameter</small></td>
         <td><small>a · <code class="par">a</code></small></td>
@@ -156,7 +136,7 @@
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>116</small></h2>
+<h2 id="evidence">Evidence <small>127</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
@@ -178,6 +158,10 @@
 <td class="num">3</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">3</td></tr>
   <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
 <td class="num">2</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
+  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
+<td class="num"></td><td class="num hot">9</td><td class="num"></td><td class="num"></td>      <td class="num">9</td></tr>
+  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
+<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
 <h3 id="ev-parameter">Parameters <small>55 not tested</small></h3>
@@ -322,6 +306,25 @@
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">program</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#variables">variables</a></li>
 </ul>
+<h3 id="ev-memory_pointer">Memory pointers <small>9 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">PROGRAM_START</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">VARS</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">CH_ADD</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">PPC</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">VARS</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">E_LINE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">D_FILE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">DF_EA</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#program">DF_END</a></li>
+</ul>
+<h3 id="ev-control_structure">Loops and subroutines in memory <small>2 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#control">Counted loop</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#control">Subroutine call</a></li>
+</ul>
 
 <h2 id="features">Features <small>1</small></h2>
 <h3>Missing answers <small>0</small></h3>
@@ -373,7 +376,7 @@
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 </body>
 </html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIM · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/DATA-400019.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">3 / 40</a>
+<a class="next" rel="next" href="../entries/END-400015.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<h1><span class="entry-name">DIM</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Creates arrays with subscripts from 0 to n.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DIM</span> <span class="par">array</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span><span class="meta">[</span>,<span class="par">array</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span><span class="meta">]</span><span class="meta">...</span></pre>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">array</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>array name</td>
+      <td></td>
+      <td>Array name.</td>
+    </tr>
+    <tr>
+      <td><code class="par">n</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression<br><small>truncated to integer</small></td>
+      <td></td>
+      <td>Highest subscript, rounded down: n+1 elements.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
+<span class="tag">partial</span><small>— One dimension only</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/DIM-17.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only, integers only</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Variables in memory</a>      <small>— action VAR_DIM</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
+      <td>A calculation in the expression overflows. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a></td>
+      <td>No room for the array. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a></td>
+      <td>A variable or array met for the first time is created and there is no room for it. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>BS</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">10 <code>DD</code></a></td>
+      <td>The array already exists. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>/0</code></a></td>
+      <td>A division by zero in the expression. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DIM-400006.html">DIM</a></td>
+      <td class="tokens"><code>$8A</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+
+<h2>Notes</h2>
+<ul class="feature-notes">
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Lowest array subscript</a>: <code>0</code> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#features">How string variables are stored</a>: <code>None</code> <span class="tag warning">to verify</span></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/DATA-400019.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">3 / 40</a>
+<a class="next" rel="next" href="../entries/END-400015.html" title="Next entry (→)"><span>END</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

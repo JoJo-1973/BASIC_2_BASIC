@@ -227,6 +227,34 @@ CREATE TABLE memory_area (
     UNIQUE (layer_id, area)
 ) STRICT;
 
+-- Pointers and boundaries of the memory areas: where the program text starts and ends, where each
+-- variables area starts and ends, current-line and edit pointers, stacks. Two cases:
+--   - a pointer kept in memory (a system variable): `address` = where it lives, `size` and `byte_order` = how it is
+--     read; `points_to` says what it holds (an address, a line number...);
+--   - a fixed boundary (no pointer): `fixed_value` = the address itself, `address` NULL.
+-- `variable_kind_id` links a pointer to the area of one type of variable (numeric, string, array, function).
+CREATE TABLE memory_pointer (
+    id               INTEGER PRIMARY KEY,
+    layer_id         INTEGER NOT NULL REFERENCES layer(id),
+    area             TEXT    NOT NULL CHECK (area IN ('PROGRAM','VARIABLES','OTHER')),
+    name             TEXT    NOT NULL,                -- 'VARS', 'E_LINE', 'TXTTAB'
+    kind             TEXT    NOT NULL CHECK (kind IN ('START','END','CURRENT','LIMIT','OTHER')),
+    address          INTEGER,                         -- where the pointer is stored
+    size             INTEGER CHECK (size > 0),        -- bytes (or nibbles on a 4-bit machine: say so in notes)
+    byte_order       TEXT    CHECK (byte_order IN ('BIG','LITTLE')),
+    fixed_value      INTEGER,                         -- a boundary that is a constant address
+    points_to        TEXT,                            -- what it holds / what it marks (Markdown)
+    variable_kind_id INTEGER REFERENCES variable_kind(id),
+    notes            TEXT,
+    evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    operation        TEXT    NOT NULL DEFAULT 'ADD'
+                     CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id     INTEGER REFERENCES memory_pointer(id),
+    CHECK (address IS NULL OR fixed_value IS NULL),
+    CHECK (address IS NULL OR size IS NOT NULL),
+    UNIQUE (layer_id, area, name)
+) STRICT;
+
 -- ---------------------------------------------------------------------
 -- 4. LEXICAL LEVEL: KEYWORDS, TOKENS, ABBREVIATIONS
 -- ---------------------------------------------------------------------
@@ -431,6 +459,39 @@ CREATE TABLE key_code (
     CHECK (hw_code IS NULL OR hw_x IS NULL)
 ) STRICT;
 
+
+-- Punched-card codes (DIALECT scope, follows the layers): the code of a character on a punched card, for dialects
+-- whose programs are read from cards (Dartmouth Card BASIC on the GE-235). Like key_code for the keyboard:
+-- `punches` is the hardware side (rows punched in one column, written with the manual's notation: '12-1', '5-8',
+-- '0'), `value` is the number the card reader gives to the program, `char_code` the software code (character_code)
+-- of the same character. NULL where the source does not state it.
+CREATE TABLE card_code (
+    id            INTEGER PRIMARY KEY,
+    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    machine_id    INTEGER REFERENCES machine(id),     -- the machine with that card reader; NULL = all machines
+    character     TEXT    NOT NULL,                   -- the character: 'A', ';', '(' (name in `name` if not printable)
+    name          TEXT,
+    punches       TEXT,                               -- '5-8', '12-1'
+    value         INTEGER CHECK (value >= 0),         -- value read by the card reader
+    char_code     INTEGER CHECK (char_code >= 0),
+    notes         TEXT,
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    operation     TEXT    NOT NULL DEFAULT 'ADD'
+                  CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id  INTEGER REFERENCES card_code(id)
+) STRICT;
+CREATE UNIQUE INDEX ux_card_code ON card_code(layer_id, COALESCE(machine_id, 0), character, COALESCE(punches, ''));
+
+-- Card codes of each dialect: key (machine, character, punches); the last layer wins, REMOVE deletes.
+CREATE VIEW v_dialect_card_code AS
+WITH candidates AS (
+    SELECT dl.dialect_id, c.id AS card_code_id, c.layer_id, c.machine_id, c.character, c.punches, c.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, COALESCE(c.machine_id, 0), c.character, COALESCE(c.punches, '')
+                              ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN card_code c ON c.layer_id = dl.layer_id
+)
+SELECT dialect_id, card_code_id, layer_id, machine_id, character, punches FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
 -- Musical notes (DIALECT scope): the value written in the sound statement
 -- for each note (e.g. ZX Spectrum BEEP: semitones from middle C). When the
 -- statement wants a frequency (C64) the formula goes in table_status.notes.
@@ -636,6 +697,59 @@ CREATE TABLE construct (
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES construct(id),
     UNIQUE (layer_id, code)
+) STRICT;
+
+-- Loops and subroutines in memory (DIALECT scope, follows the layers): how a dialect keeps the state of
+-- its control structures while the program runs (FOR/NEXT, GOSUB/RETURN, WHILE, DO, ...).
+-- control_structure_kind is the vocabulary (data/base.sql); control_structure is the answer of a dialect,
+-- one row per kind the dialect has; the dialect that does not have a kind has no row.
+CREATE TABLE control_structure_kind (
+    id           INTEGER PRIMARY KEY,
+    code         TEXT    NOT NULL UNIQUE,             -- 'FOR', 'GOSUB'
+    name         TEXT    NOT NULL,
+    description  TEXT,
+    position     INTEGER NOT NULL
+) STRICT;
+
+CREATE TABLE control_structure (
+    id             INTEGER PRIMARY KEY,
+    layer_id       INTEGER NOT NULL REFERENCES layer(id),
+    kind_id        INTEGER NOT NULL REFERENCES control_structure_kind(id),
+    -- where the state is kept. MACHINE_STACK = the CPU stack shared with the interpreter; BASIC_STACK = a stack
+    -- of its own (a separate area); FIXED_TABLE = a table of a fixed number of entries; VARIABLES_AREA = in the
+    -- variables (ZX80 FOR: the loop variable holds limit and line); PROGRAM_AREA = in the program text;
+    -- NONE = no run-time state is kept (nothing to store); NULL = not known (e.g. a compiler whose internals are not
+    -- documented).
+    storage        TEXT    CHECK (storage IN ('MACHINE_STACK','BASIC_STACK','FIXED_TABLE','VARIABLES_AREA','PROGRAM_AREA','NONE')),
+    location       TEXT,                              -- address or description of where (Markdown)
+    frame_size     INTEGER CHECK (frame_size > 0),    -- bytes of one entry; NULL = variable or not known
+    -- nesting: FIXED (max_depth levels), MEMORY (only memory limits it), UNLIMITED (no limit at all), NULL = not known
+    depth_limit    TEXT    CHECK (depth_limit IN ('FIXED','MEMORY','UNLIMITED')),
+    max_depth      INTEGER CHECK (max_depth > 0),
+    overflow_error TEXT,                              -- error.code given when the structure cannot be opened (full, no memory)
+    underflow_error TEXT,                             -- error.code when it is closed with nothing open (NEXT without FOR)
+    variable_kind_id INTEGER REFERENCES variable_kind(id),   -- the frame is a variable: its fields are in variable_layout_field
+    description    TEXT,                              -- Markdown
+    evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    operation      TEXT    NOT NULL DEFAULT 'ADD'
+                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id   INTEGER REFERENCES control_structure(id),
+    CHECK ((depth_limit = 'FIXED') = (max_depth IS NOT NULL)),
+    UNIQUE (layer_id, kind_id)
+) STRICT;
+
+-- The fields of one entry (frame), in order, as for variables and program lines.
+CREATE TABLE control_structure_field (
+    id                   INTEGER PRIMARY KEY,
+    control_structure_id INTEGER NOT NULL REFERENCES control_structure(id) ON DELETE CASCADE,
+    position             INTEGER NOT NULL,
+    name                 TEXT    NOT NULL,
+    offset               INTEGER,                     -- bytes from the start of the entry (NULL = variable)
+    size                 INTEGER,                     -- bytes (NULL = variable)
+    byte_order           TEXT    CHECK (byte_order IN ('BIG','LITTLE')),
+    description          TEXT,
+    evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    UNIQUE (control_structure_id, position)
 ) STRICT;
 
 -- ---------------------------------------------------------------------
@@ -1521,6 +1635,28 @@ WITH candidates AS (
     JOIN memory_area m ON m.layer_id = dl.layer_id
 )
 SELECT dialect_id, memory_area_id, layer_id, area FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Pointers of the memory areas in each dialect: key (area, name); the last layer wins, REMOVE deletes.
+CREATE VIEW v_dialect_memory_pointer AS
+WITH candidates AS (
+    SELECT dl.dialect_id, m.id AS memory_pointer_id, m.layer_id, m.area, m.name, m.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, m.area, m.name
+                              ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN memory_pointer m ON m.layer_id = dl.layer_id
+)
+SELECT dialect_id, memory_pointer_id, layer_id, area, name FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Loops and subroutines in memory in each dialect: key (kind_id); the last layer wins, REMOVE deletes.
+CREATE VIEW v_dialect_control_structure AS
+WITH candidates AS (
+    SELECT dl.dialect_id, c.id AS control_structure_id, c.layer_id, c.kind_id, c.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, c.kind_id
+                              ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN control_structure c ON c.layer_id = dl.layer_id
+)
+SELECT dialect_id, control_structure_id, layer_id, kind_id FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
 
 -- What each character code shows on each machine that hosts the dialect,
 -- in each of its character sets: character code -> screen code -> glyph.

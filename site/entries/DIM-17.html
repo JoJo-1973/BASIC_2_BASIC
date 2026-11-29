@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -65,6 +65,8 @@
     <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
 <span class="tag">partial</span><small>— One dimension only, integers only</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/DIM-400017.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -74,15 +76,15 @@
       <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
 <div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/DIM-200018.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
 </section>
@@ -99,11 +101,11 @@
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
       <td>A variable in the expression is not defined. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
-      <td>Negative size.</td></tr>
+      <td>Size above 255 or negative (the high byte of the size must be 0).</td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
       <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
-      <td>No room for the array. <span class="tag warning">to verify</span></td></tr>
+      <td>No room for the array.</td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
       <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   </tbody>
@@ -155,8 +157,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

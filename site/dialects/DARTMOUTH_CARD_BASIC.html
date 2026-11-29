@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth Card BASIC October 1964 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -29,9 +29,9 @@
 <div class="md"><p>A parallel version of the 2nd edition for decks of punched cards: longer programs, no limit on the data, faster output on the high-speed printer, matrix statements [2] p. 50.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>64</small></a>
-<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_CARD_BASIC-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>611</small></a>
+  <a href="#keywords" data-panel>Keywords <small>54</small></a>
+<a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#cards" data-panel>Card codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>3</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_CARD_BASIC-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>591</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -69,95 +69,95 @@
 <h3>Statements</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200013">
-    <td class="name"><a href="../entries/DEF-200013.html">DEF</a>
+  <tr data-text="DEF Defines a function FNA to FNZ with one argument." data-entry="200008">
+    <td class="name"><a href="../entries/DEF-200008.html">DEF</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Defines a function FNA to FNZ with one argument.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200018">
-    <td class="name"><a href="../entries/DIM-200018.html">DIM</a>
+  <tr data-text="DIM Gives lists and tables more elements than the default." data-entry="200013">
+    <td class="name"><a href="../entries/DIM-200013.html">DIM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Gives lists and tables more elements than the default.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200008">
-    <td class="name"><a href="../entries/END-200008.html">END</a>
+  <tr data-text="END Last statement of every program: it must have the highest number." data-entry="200003">
+    <td class="name"><a href="../entries/END-200003.html">END</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Last statement of every program: it must have the highest number.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200043">
-    <td class="name"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a>
+  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value." data-entry="200112">
+    <td class="name"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="GO TO Jumps to a line." data-entry="200011">
-    <td class="name"><a href="../entries/GO-TO-200011.html">GO TO</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="GO TO Jumps to a line." data-entry="200106">
+    <td class="name"><a href="../entries/GO-TO-200106.html">GO TO</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Jumps to a line.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200016">
-    <td class="name"><a href="../entries/GOSUB-200016.html">GOSUB</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="GOSUB Calls a subroutine: RETURN goes back to the statement after the GOSUB." data-entry="200108">
+    <td class="name"><a href="../entries/GOSUB-200108.html">GOSUB</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Calls a subroutine: RETURN goes back to the statement after the GOSUB.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200012">
-    <td class="name"><a href="../entries/IF-THEN-200012.html">IF...THEN</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="IF...THEN Jumps to a line if a relation between two formulas is true." data-entry="200107">
+    <td class="name"><a href="../entries/IF-THEN-200107.html">IF...THEN</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Jumps to a line if a relation between two formulas is true.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200006">
-    <td class="name"><a href="../entries/LET-200006.html">LET</a>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="LET Computes the value of a formula and gives it to a variable." data-entry="200001">
+    <td class="name"><a href="../entries/LET-200001.html">LET</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Computes the value of a formula and gives it to a variable.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="MAT Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse." data-entry="200132">
-    <td class="name"><a href="../entries/MAT-200132.html">MAT</a>
+  <tr data-text="MAT Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse." data-entry="200105">
+    <td class="name"><a href="../entries/MAT-200105.html">MAT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="MAT PRINT Prints one matrix; vectors are printed as rows." data-entry="200131">
-    <td class="name"><a href="../entries/MAT-PRINT-200131.html">MAT PRINT</a>
+  <tr data-text="MAT PRINT Prints one matrix; vectors are printed as rows." data-entry="200104">
+    <td class="name"><a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Prints one matrix; vectors are printed as rows.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="MAT READ Reads one matrix of the dimensions shown from the data." data-entry="200130">
-    <td class="name"><a href="../entries/MAT-READ-200130.html">MAT READ</a>
+  <tr data-text="MAT READ Reads one matrix of the dimensions shown from the data." data-entry="200103">
+    <td class="name"><a href="../entries/MAT-READ-200103.html">MAT READ</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Reads one matrix of the dimensions shown from the data.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200044">
-    <td class="name"><a href="../entries/NEXT-200044.html">NEXT</a>
+  <tr data-text="NEXT Ends the loop of the FOR with the same variable." data-entry="200113">
+    <td class="name"><a href="../entries/NEXT-200113.html">NEXT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Ends the loop of the FOR with the same variable.</td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td>  </tr>
-  <tr data-text="PAGE Starts a new page of the printed output." data-entry="200129">
-    <td class="name"><a href="../entries/PAGE-200129.html">PAGE</a>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="PAGE Starts a new page of the printed output." data-entry="200102">
+    <td class="name"><a href="../entries/PAGE-200102.html">PAGE</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Starts a new page of the printed output.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200126">
-    <td class="name"><a href="../entries/PRINT-200126.html">PRINT</a>
+  <tr data-text="PRINT Types the values of formulas and labels on a line." data-entry="200099">
+    <td class="name"><a href="../entries/PRINT-200099.html">PRINT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Types the values of formulas and labels on a line.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200128">
-    <td class="name"><a href="../entries/READ-200128.html">READ</a>
+  <tr data-text="READ Gives the variables the next numbers of the DATA statements." data-entry="200101">
+    <td class="name"><a href="../entries/READ-200101.html">READ</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
     <td>Gives the variables the next numbers of the DATA statements.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="REM Remark: does nothing." data-entry="200019">
-    <td class="name"><a href="../entries/REM-200019.html">REM</a>
+  <tr data-text="REM Remark: does nothing." data-entry="200014">
+    <td class="name"><a href="../entries/REM-200014.html">REM</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Remark: does nothing.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200017">
-    <td class="name"><a href="../entries/RETURN-200017.html">RETURN</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Goes back to the statement after the last GOSUB.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="STOP Typed, stops whatever is going on; in a program, stops the program." data-entry="200103">
-    <td class="name"><a href="../entries/STOP-200103.html">STOP</a>
+  <tr data-text="RETURN Goes back to the statement after the last GOSUB." data-entry="200109">
+    <td class="name"><a href="../entries/RETURN-200109.html">RETURN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
-    <td>Typed, stops whatever is going on; in a program, stops the program.</td>
+    <td>Goes back to the statement after the last GOSUB.</td>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="STOP Stops the program." data-entry="200114">
+    <td class="name"><a href="../entries/STOP-200114.html">STOP</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span><span class="tag">redefined</span></td>
+    <td>Stops the program.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
   </tbody>
 </table>
@@ -167,58 +167,58 @@
 <h3>Functions</h3>
   <table class="entries">
   <tbody>
-  <tr data-text="ABS Absolute value." data-entry="200027">
-    <td class="name"><a href="../entries/ABS-200027.html">ABS</a>
+  <tr data-text="ABS Absolute value." data-entry="200022">
+    <td class="name"><a href="../entries/ABS-200022.html">ABS</a>
 </td>
     <td>Absolute value.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="ATN Arc tangent, in radians." data-entry="200023">
-    <td class="name"><a href="../entries/ATN-200023.html">ATN</a>
+  <tr data-text="ATN Arc tangent, in radians." data-entry="200018">
+    <td class="name"><a href="../entries/ATN-200018.html">ATN</a>
 </td>
     <td>Arc tangent, in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="COS Cosine; the argument is in radians." data-entry="200021">
-    <td class="name"><a href="../entries/COS-200021.html">COS</a>
+  <tr data-text="COS Cosine; the argument is in radians." data-entry="200016">
+    <td class="name"><a href="../entries/COS-200016.html">COS</a>
 </td>
     <td>Cosine; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="EXP e raised to the argument." data-entry="200024">
-    <td class="name"><a href="../entries/EXP-200024.html">EXP</a>
+  <tr data-text="EXP e raised to the argument." data-entry="200019">
+    <td class="name"><a href="../entries/EXP-200019.html">EXP</a>
 </td>
     <td>e raised to the argument.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="FN Calls a function defined with DEF." data-entry="200030">
-    <td class="name"><a href="../entries/FN-200030.html">FN</a>
-</td>
+  <tr data-text="FN Calls a function defined with DEF." data-entry="200111">
+    <td class="name"><a href="../entries/FN-200111.html">FN</a>
+<span class="tag">redefined</span></td>
     <td>Calls a function defined with DEF.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="INT Integer part, truncated towards zero." data-entry="200029">
-    <td class="name"><a href="../entries/INT-200029.html">INT</a>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="INT Integer part, truncated towards zero." data-entry="200024">
+    <td class="name"><a href="../entries/INT-200024.html">INT</a>
 </td>
     <td>Integer part, truncated towards zero.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="LOG Natural logarithm." data-entry="200025">
-    <td class="name"><a href="../entries/LOG-200025.html">LOG</a>
-</td>
+  <tr data-text="LOG Natural logarithm." data-entry="200110">
+    <td class="name"><a href="../entries/LOG-200110.html">LOG</a>
+<span class="tag">redefined</span></td>
     <td>Natural logarithm.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="RND Random number between 0 and 1." data-entry="200028">
-    <td class="name"><a href="../entries/RND-200028.html">RND</a>
+<td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
+  <tr data-text="RND Random number between 0 and 1." data-entry="200023">
+    <td class="name"><a href="../entries/RND-200023.html">RND</a>
 </td>
     <td>Random number between 0 and 1.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SIN Sine; the argument is in radians." data-entry="200020">
-    <td class="name"><a href="../entries/SIN-200020.html">SIN</a>
+  <tr data-text="SIN Sine; the argument is in radians." data-entry="200015">
+    <td class="name"><a href="../entries/SIN-200015.html">SIN</a>
 </td>
     <td>Sine; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200026">
-    <td class="name"><a href="../entries/SQR-200026.html">SQR</a>
+  <tr data-text="SQR Square root of the absolute value of the argument." data-entry="200021">
+    <td class="name"><a href="../entries/SQR-200021.html">SQR</a>
 </td>
     <td>Square root of the absolute value of the argument.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200022">
-    <td class="name"><a href="../entries/TAN-200022.html">TAN</a>
+  <tr data-text="TAN Tangent; the argument is in radians." data-entry="200017">
+    <td class="name"><a href="../entries/TAN-200017.html">TAN</a>
 </td>
     <td>Tangent; the argument is in radians.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -232,28 +232,28 @@
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <tbody>
-  <tr data-text="* Multiplication; it must always be written." data-entry="200033">
-    <td class="name"><a href="../entries/star-200033.html">*</a>
+  <tr data-text="* Multiplication; it must always be written." data-entry="200028">
+    <td class="name"><a href="../entries/star-200028.html">*</a>
 </td>
     <td>Multiplication; it must always be written.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="+ Addition." data-entry="200035">
-    <td class="name"><a href="../entries/plus-200035.html">+</a>
+  <tr data-text="+ Addition." data-entry="200030">
+    <td class="name"><a href="../entries/plus-200030.html">+</a>
 </td>
     <td>Addition.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="- Change of sign and subtraction." data-entry="200032">
-    <td class="name"><a href="../entries/minus-200032.html">-</a>
+  <tr data-text="- Change of sign and subtraction." data-entry="200027">
+    <td class="name"><a href="../entries/minus-200027.html">-</a>
 </td>
     <td>Change of sign and subtraction.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="/ Division." data-entry="200034">
-    <td class="name"><a href="../entries/slash-200034.html">/</a>
+  <tr data-text="/ Division." data-entry="200029">
+    <td class="name"><a href="../entries/slash-200029.html">/</a>
 </td>
     <td>Division.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  <tr data-text="↑ Raise to a power, of the absolute value of the base." data-entry="200031">
-    <td class="name"><a href="../entries/x-200031.html">↑</a>
+  <tr data-text="↑ Raise to a power, of the absolute value of the base." data-entry="200026">
+    <td class="name"><a href="../entries/x-200026.html">↑</a>
 </td>
     <td>Raise to a power, of the absolute value of the base.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -265,33 +265,33 @@
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <tbody>
-  <tr data-text="EQU Equal: only in the relation of IF...THEN; written = on the Teletype." data-entry="200120">
-    <td class="name"><a href="../entries/EQU-200120.html">EQU</a>
+  <tr data-text="EQU Equal: only in the relation of IF...THEN; written = on the Teletype." data-entry="200093">
+    <td class="name"><a href="../entries/EQU-200093.html">EQU</a>
 </td>
     <td>Equal: only in the relation of IF...THEN; written = on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="GQU Greater than or equal: only in the relation of IF...THEN; written &gt;= on the Teletype." data-entry="200125">
-    <td class="name"><a href="../entries/GQU-200125.html">GQU</a>
+  <tr data-text="GQU Greater than or equal: only in the relation of IF...THEN; written &gt;= on the Teletype." data-entry="200098">
+    <td class="name"><a href="../entries/GQU-200098.html">GQU</a>
 </td>
     <td>Greater than or equal: only in the relation of IF...THEN; written &gt;= on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="GRT Greater than: only in the relation of IF...THEN; written &gt; on the Teletype." data-entry="200124">
-    <td class="name"><a href="../entries/GRT-200124.html">GRT</a>
+  <tr data-text="GRT Greater than: only in the relation of IF...THEN; written &gt; on the Teletype." data-entry="200097">
+    <td class="name"><a href="../entries/GRT-200097.html">GRT</a>
 </td>
     <td>Greater than: only in the relation of IF...THEN; written &gt; on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="LQU Less than or equal: only in the relation of IF...THEN; written &lt;= on the Teletype." data-entry="200123">
-    <td class="name"><a href="../entries/LQU-200123.html">LQU</a>
+  <tr data-text="LQU Less than or equal: only in the relation of IF...THEN; written &lt;= on the Teletype." data-entry="200096">
+    <td class="name"><a href="../entries/LQU-200096.html">LQU</a>
 </td>
     <td>Less than or equal: only in the relation of IF...THEN; written &lt;= on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="LSS Less than: only in the relation of IF...THEN; written &lt; on the Teletype." data-entry="200122">
-    <td class="name"><a href="../entries/LSS-200122.html">LSS</a>
+  <tr data-text="LSS Less than: only in the relation of IF...THEN; written &lt; on the Teletype." data-entry="200095">
+    <td class="name"><a href="../entries/LSS-200095.html">LSS</a>
 </td>
     <td>Less than: only in the relation of IF...THEN; written &lt; on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
-  <tr data-text="NQU Not equal: only in the relation of IF...THEN; written &lt;&gt; on the Teletype." data-entry="200121">
-    <td class="name"><a href="../entries/NQU-200121.html">NQU</a>
+  <tr data-text="NQU Not equal: only in the relation of IF...THEN; written &lt;&gt; on the Teletype." data-entry="200094">
+    <td class="name"><a href="../entries/NQU-200094.html">NQU</a>
 </td>
     <td>Not equal: only in the relation of IF...THEN; written &lt;&gt; on the Teletype.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td>  </tr>
@@ -303,8 +303,8 @@
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
   <tbody>
-  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200036">
-    <td class="name"><a href="../entries/lparen-rparen-200036.html">( )</a>
+  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200031">
+    <td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a>
 </td>
     <td>Parentheses: the formula inside is computed first.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
@@ -335,196 +335,166 @@
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
 <th>Token</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/star-200036.html">*</a></td>
+  <tr><td><a class="kw" href="../keywords/star-200031.html">*</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-200034.html">+</a></td>
+  <tr><td><a class="kw" href="../keywords/plus-200029.html">+</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-200035.html">-</a></td>
+  <tr><td><a class="kw" href="../keywords/minus-200030.html">-</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-200037.html">/</a></td>
+  <tr><td><a class="kw" href="../keywords/slash-200032.html">/</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/semicolon-200051.html">;</a></td>
+  <tr><td><a class="kw" href="../keywords/semicolon-200041.html">;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-200040.html">&lt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-200035.html">&lt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-eq-200041.html">&lt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-eq-200036.html">&lt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-gt-200044.html">&lt;&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/lt-gt-200039.html">&lt;&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-200039.html">=</a></td>
+  <tr><td><a class="kw" href="../keywords/eq-200034.html">=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-200042.html">&gt;</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-200037.html">&gt;</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-eq-200043.html">&gt;=</a></td>
+  <tr><td><a class="kw" href="../keywords/gt-eq-200038.html">&gt;=</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-200031.html">ABS</a></td>
+  <tr><td><a class="kw" href="../keywords/ABS-200026.html">ABS</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ATN-200027.html">ATN</a></td>
+  <tr><td><a class="kw" href="../keywords/ATN-200022.html">ATN</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CATALOG-200049.html">CATALOG</a></td>
+  <tr><td><a class="kw" href="../keywords/CON-200071.html">CON</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/COS-200020.html">COS</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DATA-200014.html">DATA</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DEF-200011.html">DEF</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DIM-200017.html">DIM</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/END-200003.html">END</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/EQU-200062.html">EQU</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/EXP-200023.html">EXP</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/FN-200012.html">FN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/FOR-200004.html">FOR</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GO-TO-200008.html">GO TO</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GOSUB-200015.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GQU-200067.html">GQU</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GRT-200066.html">GRT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/IDN-200072.html">IDN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/IF-200009.html">IF</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INT-200028.html">INT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INV-200074.html">INV</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LET-200001.html">LET</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LOG-200024.html">LOG</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LQU-200065.html">LQU</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LSS-200064.html">LSS</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/MAT-200069.html">MAT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/NEXT-200007.html">NEXT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/NQU-200063.html">NQU</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/PAGE-200068.html">PAGE</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/PRINT-200002.html">PRINT</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/READ-200013.html">READ</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/REM-200018.html">REM</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RETURN-200016.html">RETURN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RND-200027.html">RND</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SIN-200019.html">SIN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SQR-200025.html">SQR</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STEP-200006.html">STEP</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STOP-200040.html">STOP</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CON-200085.html">CON</a></td>
+  <tr><td><a class="kw" href="../keywords/TAN-200021.html">TAN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/THEN-200010.html">THEN</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TO-200005.html">TO</a></td>
+      <td></td>
+<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TRN-200073.html">TRN</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COS-200025.html">COS</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DATA-200019.html">DATA</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEF-200016.html">DEF</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-200022.html">DIM</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-200008.html">END</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EQU-200076.html">EQU</a></td>
+  <tr><td><a class="kw" href="../keywords/ZER-200070.html">ZER</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXP-200028.html">EXP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FN-200017.html">FN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-200009.html">FOR</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GO-TO-200013.html">GO TO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-200020.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GQU-200081.html">GQU</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GRT-200080.html">GRT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/HELLO-200001.html">HELLO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IDN-200086.html">IDN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-200014.html">IF</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INT-200033.html">INT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INV-200088.html">INV</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-200006.html">LET</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-200003.html">LIST</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOG-200029.html">LOG</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LQU-200079.html">LQU</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LSS-200078.html">LSS</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MAT-200083.html">MAT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEW-200045.html">NEW</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-200012.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NQU-200077.html">NQU</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OLD-200046.html">OLD</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PAGE-200082.html">PAGE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-200007.html">PRINT</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/READ-200018.html">READ</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-200023.html">REM</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RENAME-200048.html">RENAME</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-200021.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-200032.html">RND</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-200002.html">RUN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SAVE-200004.html">SAVE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SCRATCH-200047.html">SCRATCH</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIN-200024.html">SIN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SQR-200030.html">SQR</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-200011.html">STEP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STOP-200005.html">STOP</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAN-200026.html">TAN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-200015.html">THEN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-200010.html">TO</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TRN-200087.html">TRN</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/UNSAVE-200050.html">UNSAVE</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ZER-200084.html">ZER</a></td>
-      <td></td>
-<td class="tokens"></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/x-200038.html">↑</a></td>
+  <tr><td><a class="kw" href="../keywords/x-200033.html">↑</a></td>
       <td></td>
 <td class="tokens"></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
@@ -539,23 +509,23 @@
   <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
   <tbody>
   <tr><td class="num">1</td>
-      <td><a class="op" href="../entries/minus-200032.html">-</a> <small>change of sign</small></td>
+      <td><a class="op" href="../entries/minus-200027.html">-</a> <small>change of sign</small></td>
       <td class="num">5</td>
       <td></td></tr>
   <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/x-200031.html">↑</a></td>
+      <td><a class="op" href="../entries/x-200026.html">↑</a></td>
       <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-200033.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200034.html">/</a></td>
+      <td><a class="op" href="../entries/star-200028.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200029.html">/</a></td>
       <td class="num">3</td>
       <td>left to right</td></tr>
   <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/minus-200032.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-200035.html">+</a></td>
+      <td><a class="op" href="../entries/minus-200027.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-200030.html">+</a></td>
       <td class="num">2</td>
       <td>left to right</td></tr>
   <tr><td class="num">5</td>
-      <td><a class="op" href="../entries/EQU-200120.html">EQU</a><span class="sep"> </span><a class="op" href="../entries/NQU-200121.html">NQU</a><span class="sep"> </span><a class="op" href="../entries/LSS-200122.html">LSS</a><span class="sep"> </span><a class="op" href="../entries/LQU-200123.html">LQU</a><span class="sep"> </span><a class="op" href="../entries/GRT-200124.html">GRT</a><span class="sep"> </span><a class="op" href="../entries/GQU-200125.html">GQU</a></td>
+      <td><a class="op" href="../entries/EQU-200093.html">EQU</a><span class="sep"> </span><a class="op" href="../entries/NQU-200094.html">NQU</a><span class="sep"> </span><a class="op" href="../entries/LSS-200095.html">LSS</a><span class="sep"> </span><a class="op" href="../entries/LQU-200096.html">LQU</a><span class="sep"> </span><a class="op" href="../entries/GRT-200097.html">GRT</a><span class="sep"> </span><a class="op" href="../entries/GQU-200098.html">GQU</a></td>
       <td class="num">1</td>
       <td></td></tr>
   </tbody>
@@ -601,6 +571,28 @@
       <td>all</td>
       <td><code>B(1,1), M(I,J)</code></td>
       <td>No dimension above 500; at most 4000 elements in all lists and tables. Matrices start with element 1, not 0 [2] p. 51.</td></tr>
+  </tbody>
+</table>
+<h3>Variables area in memory</h3>
+
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>vartab</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1ED6</code></td>
+    <td>Symbol table used while compiling; destroyed at run time.</td><td>17326 to 17777 octal; <code>ds</code> (17764) is the part for $ variables (TEACH only).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>vinit</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1FFC</code></td>
+    <td>First location for variables: they are allocated downward from here.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>vavail</code></td>
+    <td>current</td>
+    <td class="nowrap"></td>
+    <td>Next available location, going down: 2 words for a number, 2 per element of a list or table (22 words for a list without DIM, 242 for a table).</td><td>PROGRAM TOO LONG / DIMENSION TOO LARGE when it reaches the object program.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -657,7 +649,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements.</p></div><div class="md"><p>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only.</p></div><table>
+  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</p></div><div class="md"><p>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</p></div><div class="md"><p>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-CUT_PROGRAM_OR_DIMS"><td class="num"></td>
@@ -675,7 +667,7 @@
   <tr id="err-ILLEGAL_INSTRUCTION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL INSTRUCTION</code></td><td>The word after the line number is not a statement. From [2].</td></tr>
   <tr id="err-ILLEGAL_LINE_NUMBER"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits. From [2].</td></tr>
+      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits (the compiler of February 1965 [7] prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From [2].</td></tr>
   <tr id="err-ILLEGAL_RELATION"><td class="num"></td>
       <td class="nowrap"><code>ILLEGAL RELATION</code></td><td>The relation of an IF...THEN is wrong. From [2].</td></tr>
   <tr id="err-ILLEGAL_RETURN"><td class="num"></td>
@@ -685,19 +677,19 @@
   <tr id="err-INCORRECT_FORMAT"><td class="num"></td>
       <td class="nowrap"><code>INCORRECT FORMAT</code></td><td>The form of the statement is wrong, especially IF...THEN and FOR. Shown in [1] p. 19.</td></tr>
   <tr id="err-NOT_MATCH_WITH_FOR"><td class="num"></td>
-      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly. From [2].</td></tr>
+      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly (the listing of February 1965 [7] spells it NOT MATCHED WITH FOR, BA-3 p. 93). From [2].</td></tr>
   <tr id="err-NO_DATA"><td class="num"></td>
       <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in [1] p. 19.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
       <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2].</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
       <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From [2].</td></tr>
   <tr id="err-TOO_MANY_LABELS"><td class="num"></td>
       <td class="nowrap"><code>TOO MANY LABELS</code></td><td>The labels to print are too long altogether. From [2].</td></tr>
   <tr id="err-TOO_MANY_LOOPS"><td class="num"></td>
-      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2].</td></tr>
+      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td></tr>
   <tr id="err-TOO_MUCH_DATA"><td class="num"></td>
       <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From [2].</td></tr>
   <tr id="err-UNDEFINED_FUNCTION"><td class="num"></td>
@@ -711,7 +703,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>14 to verify.</p><table class="features">
+  <div class="panel-body"><p>19 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -763,6 +755,30 @@
       <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>STEP is optional: 1 when it is omitted [1] pp. 9-10.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT names the variable of its FOR [1] p. 9; it must be "precisely the same one" [3] p. 21, [4] p. 36.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code></td>
+      <td>[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside <code>FOR I = 1 TO N</code> does not change the number of passages (TESTF2).</td>
+<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>Value of the last passage</code></td>
+      <td>The variable keeps the value of the last passage through the loop: 9.25 after <code>FOR X4 = 6 TO 9.486 STEP 1/4</code>, 3 after <code>FOR X = 8 TO 3 STEP -1</code>; a loop that is not run leaves the first value minus the step [2] p. 30. Checked on DTSS-Win (compiler of February 1965): 2 after <code>FOR X = 1 TO 2 STEP .5</code>, 3 after <code>FOR I = 1 TO 3</code> (TESTF1). [3] and [4] do not say.</td>
+<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or for crossed loops [2] appendix A (Part II of [1] is missing).</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Opens a nested loop</code></td>
+      <td>Checked on DTSS-Win (compiler of February 1965): <code>FOR I = 1 TO 2</code> with <code>FOR I = 1 TO 3</code> inside it is accepted, with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The manuals do not say.</td>
+<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Keyboard</th></tr>
@@ -794,6 +810,17 @@
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>None</code> <span class="tag warning">to verify</span></td>
       <td>No string variables: text appears only as labels in PRINT. Strings came with the 4th edition.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A GOSUB inside a subroutine "just won't work" [2] p. 43 (Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack; the compiler of February 1965 (DTSS-Win) nests them.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>Not even nesting works [2] p. 43. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine (TESTF4).</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
 </table>
@@ -2206,9 +2233,500 @@
 </div>
 </dialog>
 
+<dialog class="panel" id="program" aria-labelledby="program-title">
+  <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body">
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>p</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0FD4</code></td>
+    <td>Start of the object program, compiled upward from here, 3 words per line plus the code of the statement.</td><td><code>ploc</code>. The source text is translated, not kept here.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>uloc</code></td>
+    <td>start</td>
+    <td class="nowrap"></td>
+    <td>Beginning of the source text, moved just below the symbol table (vartab) at start: three 6-bit characters per word.</td><td>Pointer kept in memory; its address is in the constants of BA-3.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>exir</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0B9C</code></td>
+    <td>Slots of the FOR statements: 104 words, 4 per FOR (26).</td><td>Run-time area that starts at 4100 octal, after the 860-word output buffer <code>exo</code>.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>rst</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0CB0</code></td>
+    <td>Bottom of the GOSUB stack (word 0: address of the RETURN BEFORE GOSUB routine).</td><td>Run-time area, after exo, exir, exu (100), temp (22) and ws (50).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-unknown">
+    <td><code>xr21</code></td>
+    <td>current</td>
+    <td class="nowrap"></td>
+    <td>Pointer of the GOSUB stack: index register X1 of group 2, starts at 1.</td><td>A register, not a memory location; it must be preserved during the whole run (BA-1 p. 0).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>exl</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0D52</code></td>
+    <td>End of the GOSUB stack: 162 words after rst; the generated constants start here.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>d</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0E80</code></td>
+    <td>Data region: 256 words (128 numbers) of the DATA numbers, read from the disk 128 words at a time; at most 20 records (1280 numbers).</td><td>Kept at a multiple of 64 words.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>dimx</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0F9E</code></td>
+    <td>Dimension table: one pair of words per array letter (location of the first element; columns and rows).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>top</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$1FFF</code></td>
+    <td>Top of lower memory (8K words).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>fixed table</td>
+      <td>Table <code>exir</code> in the run-time area: 104 words, one slot of 4 words reserved for each FOR statement of the program (26 slots).</td>
+      <td class="num">4</td>
+      <td>13 levels</td>
+      <td>TOO MANY LOOPS</td>
+      <td>NEXT WITHOUT FOR</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0, 19-21, 30), the compiler that DTSS-Win runs. The loop variable is an ordinary variable. Each FOR statement gets its own slot, at compile time, where FOR stores the limit and the step; NEXT, compiled in line, adds the step, compares with the limit and branches back. The 27th FOR statement gives TOO MANY LOOPS (no slot left). While compiling, a table of word triples (<code>n</code>, 42 words: the variable, the start of the loop, the slot) holds the open loops: NEXT must name the variable of the innermost one (NOT MATCHED WITH FOR), a 14th loop open at once gives TOO MANY LOOPS, and nothing checks whether the variable is already the variable of an open loop (so TESTF3 is accepted). No stack is used at run time. Tested on DTSS-Win: 13 nested loops run, the 14th gives <code>TOO MANY LOOPS IN 140</code> (TESTF6, TESTF7).</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td>1 levels</td>
+      <td></td>
+      <td>ILLEGAL RETURN</td>
+      <td>One level only: a GOSUB inside a subroutine "just won't work", and no error is given for it [2] p. 43. RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] appendix A. Taken from the 2nd edition manual (Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack for the return address; the compiler of February 1965 (DTSS-Win) nests GOSUBs.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr id="cs-USER_FUNCTION"><td>Single-line user function</td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td class="num"></td>
+      <td><small>not known</small></td>
+      <td></td>
+      <td></td>
+      <td>DEF FNA to FNZ: up to 26 functions of exactly one argument, on one line, anywhere in the program [1] p. 13, [9]. Where the argument is kept during the call is not documented.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Limit</td><td></td><td>Final value after TO, a floating-point number of two words, computed once by FOR.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Step</td><td></td><td>Value after STEP (1 when omitted), two words, computed once by FOR.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+</div>
+</dialog>
+
+<dialog class="panel" id="cards" aria-labelledby="cards-title">
+  <header><h2 id="cards-title">Punched-card codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">Rows punched in one column of the card (manual's notation), the value the card reader gives to the program, and the software code of the same character.</p>
+<table class="cardcodes">
+  <thead><tr><th>Character</th><th>Name</th><th>Punches</th><th class="num">Value read</th><th class="num">Software code</th><th>Machine</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="cc-char"><code>0</code></td><td></td>
+      <td class="nowrap"><code>0</code></td>
+      <td class="num">0</td>
+      <td class="num">48 <small>($30)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>1</code></td><td></td>
+      <td class="nowrap"><code>1</code></td>
+      <td class="num">1</td>
+      <td class="num">49 <small>($31)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>2</code></td><td></td>
+      <td class="nowrap"><code>2</code></td>
+      <td class="num">2</td>
+      <td class="num">50 <small>($32)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>3</code></td><td></td>
+      <td class="nowrap"><code>3</code></td>
+      <td class="num">3</td>
+      <td class="num">51 <small>($33)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>4</code></td><td></td>
+      <td class="nowrap"><code>4</code></td>
+      <td class="num">4</td>
+      <td class="num">52 <small>($34)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>5</code></td><td></td>
+      <td class="nowrap"><code>5</code></td>
+      <td class="num">5</td>
+      <td class="num">53 <small>($35)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>6</code></td><td></td>
+      <td class="nowrap"><code>6</code></td>
+      <td class="num">6</td>
+      <td class="num">54 <small>($36)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>7</code></td><td></td>
+      <td class="nowrap"><code>7</code></td>
+      <td class="num">7</td>
+      <td class="num">55 <small>($37)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>8</code></td><td></td>
+      <td class="nowrap"><code>8</code></td>
+      <td class="num">8</td>
+      <td class="num">56 <small>($38)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>9</code></td><td></td>
+      <td class="nowrap"><code>9</code></td>
+      <td class="num">9</td>
+      <td class="num">57 <small>($39)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>/</code></td><td>Slash</td>
+      <td class="nowrap"><code>8-2</code></td>
+      <td class="num">10</td>
+      <td class="num">47 <small>($2F)</small></td>
+<td>General Electric GE-235</td>      <td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>:</code></td><td>Colon</td>
+      <td class="nowrap"><code>8-3</code></td>
+      <td class="num">11</td>
+      <td class="num">58 <small>($3A)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>(</code></td><td>Left paren</td>
+      <td class="nowrap"><code>8-4</code></td>
+      <td class="num">12</td>
+      <td class="num">40 <small>($28)</small></td>
+<td>General Electric GE-235</td>      <td>The compiler gives it the internal code 61, that of the square bracket, so round and square brackets are the same character for BASIC.</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>;</code></td><td>Semicolon</td>
+      <td class="nowrap"><code>5-8</code></td>
+      <td class="num">13</td>
+      <td class="num">59 <small>($3B)</small></td>
+<td>General Electric GE-235</td>      <td>The manual calls it a 5-8 multiple punch [2] p. 50.</td>
+      <td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
+  <tr><td class="cc-char"><code>=</code></td><td>Equal</td>
+      <td class="nowrap"><code>8-6</code></td>
+      <td class="num">14</td>
+      <td class="num">61 <small>($3D)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>\</code></td><td>Reverse slash</td>
+      <td class="nowrap"><code>8-7</code></td>
+      <td class="num">15</td>
+      <td class="num">92 <small>($5C)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>+</code></td><td>Plus</td>
+      <td class="nowrap"><code>12</code></td>
+      <td class="num">16</td>
+      <td class="num">43 <small>($2B)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>A</code></td><td></td>
+      <td class="nowrap"><code>12-1</code></td>
+      <td class="num">17</td>
+      <td class="num">65 <small>($41)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>B</code></td><td></td>
+      <td class="nowrap"><code>12-2</code></td>
+      <td class="num">18</td>
+      <td class="num">66 <small>($42)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>C</code></td><td></td>
+      <td class="nowrap"><code>12-3</code></td>
+      <td class="num">19</td>
+      <td class="num">67 <small>($43)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>D</code></td><td></td>
+      <td class="nowrap"><code>12-4</code></td>
+      <td class="num">20</td>
+      <td class="num">68 <small>($44)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>E</code></td><td></td>
+      <td class="nowrap"><code>12-5</code></td>
+      <td class="num">21</td>
+      <td class="num">69 <small>($45)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>F</code></td><td></td>
+      <td class="nowrap"><code>12-6</code></td>
+      <td class="num">22</td>
+      <td class="num">70 <small>($46)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>G</code></td><td></td>
+      <td class="nowrap"><code>12-7</code></td>
+      <td class="num">23</td>
+      <td class="num">71 <small>($47)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>H</code></td><td></td>
+      <td class="nowrap"><code>12-8</code></td>
+      <td class="num">24</td>
+      <td class="num">72 <small>($48)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>I</code></td><td></td>
+      <td class="nowrap"><code>12-9</code></td>
+      <td class="num">25</td>
+      <td class="num">73 <small>($49)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>.</code></td><td>Period</td>
+      <td class="nowrap"><code>12-8-3</code></td>
+      <td class="num">27</td>
+      <td class="num">46 <small>($2E)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>&#39;</code></td><td>Quote</td>
+      <td class="nowrap"><code>12-8-4</code></td>
+      <td class="num">28</td>
+      <td class="num"></td>
+<td>General Electric GE-235</td>      <td>The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels are between single quotes [2] p. 50; on the Teletype the same code is the double quote.</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>?</code></td><td>Question mark</td>
+      <td class="nowrap"><code>12-8-5</code></td>
+      <td class="num">29</td>
+      <td class="num">63 <small>($3F)</small></td>
+<td>General Electric GE-235</td>      <td>Marked -63 in s2: deleted from the line, like the blanks (the header of s2).</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>&lt;</code></td><td>Less than</td>
+      <td class="nowrap"><code>12-8-6</code></td>
+      <td class="num">30</td>
+      <td class="num">60 <small>($3C)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>-</code></td><td>Minus</td>
+      <td class="nowrap"><code>11</code></td>
+      <td class="num">32</td>
+      <td class="num">45 <small>($2D)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>J</code></td><td></td>
+      <td class="nowrap"><code>11-1</code></td>
+      <td class="num">33</td>
+      <td class="num">74 <small>($4A)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>K</code></td><td></td>
+      <td class="nowrap"><code>11-2</code></td>
+      <td class="num">34</td>
+      <td class="num">75 <small>($4B)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>L</code></td><td></td>
+      <td class="nowrap"><code>11-3</code></td>
+      <td class="num">35</td>
+      <td class="num">76 <small>($4C)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>M</code></td><td></td>
+      <td class="nowrap"><code>11-4</code></td>
+      <td class="num">36</td>
+      <td class="num">77 <small>($4D)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>N</code></td><td></td>
+      <td class="nowrap"><code>11-5</code></td>
+      <td class="num">37</td>
+      <td class="num">78 <small>($4E)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>O</code></td><td></td>
+      <td class="nowrap"><code>11-6</code></td>
+      <td class="num">38</td>
+      <td class="num">79 <small>($4F)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>P</code></td><td></td>
+      <td class="nowrap"><code>11-7</code></td>
+      <td class="num">39</td>
+      <td class="num">80 <small>($50)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>Q</code></td><td></td>
+      <td class="nowrap"><code>11-8</code></td>
+      <td class="num">40</td>
+      <td class="num">81 <small>($51)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>R</code></td><td></td>
+      <td class="nowrap"><code>11-9</code></td>
+      <td class="num">41</td>
+      <td class="num">82 <small>($52)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>$</code></td><td>Dollar</td>
+      <td class="nowrap"><code>11-8-3</code></td>
+      <td class="num">43</td>
+      <td class="num">36 <small>($24)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>*</code></td><td>Asterisk</td>
+      <td class="nowrap"><code>11-8-4</code></td>
+      <td class="num">44</td>
+      <td class="num">42 <small>($2A)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>&gt;</code></td><td>Greater than</td>
+      <td class="nowrap"><code>11-8-6</code></td>
+      <td class="num">46</td>
+      <td class="num">62 <small>($3E)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>↑</code></td><td>Up arrow</td>
+      <td class="nowrap"><code>11-8-7</code></td>
+      <td class="num">47</td>
+      <td class="num">94 <small>($5E)</small></td>
+<td>General Electric GE-235</td>      <td>The power: s2 has the up arrow, so it can be punched; the manual does not say how.</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>/</code></td><td>Slash</td>
+      <td class="nowrap"><code>0-1</code></td>
+      <td class="num">49</td>
+      <td class="num">47 <small>($2F)</small></td>
+<td>General Electric GE-235</td>      <td>s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>S</code></td><td></td>
+      <td class="nowrap"><code>0-2</code></td>
+      <td class="num">50</td>
+      <td class="num">83 <small>($53)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>T</code></td><td></td>
+      <td class="nowrap"><code>0-3</code></td>
+      <td class="num">51</td>
+      <td class="num">84 <small>($54)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>U</code></td><td></td>
+      <td class="nowrap"><code>0-4</code></td>
+      <td class="num">52</td>
+      <td class="num">85 <small>($55)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>V</code></td><td></td>
+      <td class="nowrap"><code>0-5</code></td>
+      <td class="num">53</td>
+      <td class="num">86 <small>($56)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>W</code></td><td></td>
+      <td class="nowrap"><code>0-6</code></td>
+      <td class="num">54</td>
+      <td class="num">87 <small>($57)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>X</code></td><td></td>
+      <td class="nowrap"><code>0-7</code></td>
+      <td class="num">55</td>
+      <td class="num">88 <small>($58)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>Y</code></td><td></td>
+      <td class="nowrap"><code>0-8</code></td>
+      <td class="num">56</td>
+      <td class="num">89 <small>($59)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>Z</code></td><td></td>
+      <td class="nowrap"><code>0-9</code></td>
+      <td class="num">57</td>
+      <td class="num">90 <small>($5A)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>,</code></td><td>Comma</td>
+      <td class="nowrap"><code>0-8-3</code></td>
+      <td class="num">59</td>
+      <td class="num">44 <small>($2C)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>)</code></td><td>Right paren</td>
+      <td class="nowrap"><code>0-8-4</code></td>
+      <td class="num">60</td>
+      <td class="num">41 <small>($29)</small></td>
+<td>General Electric GE-235</td>      <td>The compiler gives it the internal code 62, that of the square bracket, so round and square brackets are the same character for BASIC.</td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>[</code></td><td>Left bracket</td>
+      <td class="nowrap"><code>0-8-5</code></td>
+      <td class="num">61</td>
+      <td class="num">91 <small>($5B)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td class="cc-char"><code>]</code></td><td>Right bracket</td>
+      <td class="nowrap"><code>0-8-6</code></td>
+      <td class="num">62</td>
+      <td class="num">93 <small>($5D)</small></td>
+<td>General Electric GE-235</td>      <td></td>
+      <td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
 
 
 
+<dialog class="panel" id="procedures" aria-labelledby="procedures-title">
+  <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<div class="procedure" id="proc-DTSS_OCT1964_CORRECT">
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+<div class="md"><p>The three kinds of correction of [2] p. 21 (changing, inserting and deleting a line):</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: BASIC (1 October 1964), 21.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_CONTINUE_SAVED">
+  <h3>Go on with a saved program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>SAVE</code> <small>monitor</small></li>
+  <li>Later, in a new session:</li>
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD at any time). <small>→ READY.</small></li>
+</ol>
+<div class="md"><p>A program saved in one session is taken up again in a later one [2] p. 20:</p></div><p><small>Source: BASIC (1 October 1964), 20.</small></p></div>
+<div class="procedure" id="proc-DTSS_OCT1964_NEW_PROGRAM">
+  <h3>Write and run a new program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
+<ol class="steps">
+  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
+  <li>Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name (LINEAR). <small>→ READY.</small></li>
+  <li>Type the program, each line starting with its line number (at most five digits, no spaces, at the very beginning of the line).</li>
+  <li><code>RUN</code> <small>monitor</small> <small>→ A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.</small></li>
+</ol>
+<div class="md"><p>The session of [2] pp. 17-19 (the answers after the dashes are typed by the user):</p></div><p><small>Source: BASIC (1 October 1964), 17-19.</small></p></div>
+</div>
+</dialog>
 
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -2226,7 +2744,7 @@
       <td>As in the 1st edition.</td></tr>
   <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
       <td class="st-to_do">to be entered</td>
-      <td>The rows shown are inherited from the Teletype version. On the cards: single quote for the double quote, multiple punch 5-8 for the semicolon [2] p. 50; card and printer codes not entered.</td></tr>
+      <td>The rows shown are inherited from the Teletype version. On the cards: single quote for the double quote, multiple punch 5-8 for the semicolon [2] p. 50. The card codes are in card_code (from the table s2 of the compiler [7], punches INFERRED); the codes of the printer are not entered (no source).</td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>GE235</code></td>
       <td class="st-complete">complete</td>
       <td>No screen: output on paper. These rows only link each printed code (32-95) to the glyph with the same number.</td></tr>
@@ -2244,10 +2762,10 @@
       <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> [1] p. 19 (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from [2].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements.</td></tr>
+      <td>Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> [2] p. 24. The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG.</td></tr>
   <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only.</td></tr>
+      <td>The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</td></tr>
   <tr><td rowspan="3">Operator precedence</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-complete">complete</td>
       <td>Parentheses, then the change of sign (before the power, source [6]), the power, * and /, + and -, left to right at the same level [2] p. 10.</td></tr>
@@ -2259,10 +2777,10 @@
       <td>As in the 2nd edition; relations as three-letter words.</td></tr>
   <tr><td rowspan="3">Variables in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-to_do">to be entered</td>
-      <td>Compiled program: to be taken from the listings [7].</td></tr>
+      <td>Compiled program: to be taken from the listings [7]. The manuals do not describe the memory of the time-sharing system: no memory areas or pointers are entered.</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
-      <td class="st-to_do">to be entered</td>
-      <td>To be taken from the listings [7].</td></tr>
+      <td class="st-partial">partial</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer.</td></tr>
   <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
       <td class="st-to_do">to be entered</td>
       <td>Not documented.</td></tr>
@@ -2270,8 +2788,8 @@
       <td class="st-to_do">to be entered</td>
       <td>The program is kept as text; its format on the disk is to be taken from the listings [7].</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
-      <td class="st-to_do">to be entered</td>
-      <td>To be taken from the listings [7].</td></tr>
+      <td class="st-partial">partial</td>
+      <td>From the compiler listing of February 1965 [7] (BA-1 pp. 0-7; INFERRED): the source is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, STX) followed by the code of the statement. The fields of a line are not entered as rows. The table s2 (BA-3 lines 1284-1360) gives the internal 6-bit codes: digits 0-9, letters A-I 17-25, J-R 33-41, S-Z 50-57; the blank and the tab are deleted (outside quotes, which are copied exactly), carriage return ends the line and starts the compilation, the round brackets become 61 and 62, the codes of the square brackets; question mark, bell, line feed and fill are marked -63 and deleted from the line (bell and line feed "never input"); checked on the scan, where positions 18 and 44 are B and * (the transcription has "a" and "+").</td></tr>
   <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
       <td class="st-to_do">to be entered</td>
       <td>A deck of cards, one statement per card.</td></tr>
@@ -2288,18 +2806,27 @@
       <td class="st-not_applicable">does not exist</td>
       <td>No sound.</td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>GE235</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: BASIC is a compiler of the time-sharing system.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>Two versions of the commands of the time-sharing system: October 1964 [2] pp. 17-21 and 1965 (GE manual [3] appendix C and the Datanet-30 listing [12]). Only the commands that BASIC uses are described; the others are named in the notes of the firmware.</td></tr>
+  <tr><td rowspan="3">Loops and subroutines in memory</td>      <td><code>DARTMOUTH_1ED_core</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR, GOSUB and DEF FN with their errors and depth, from the manuals ([2] for what Part II of [1] would have said). Compiled program: where the state is kept is not documented (the listings [7] may say).</td></tr>
+  <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR from the compiler listing of February 1965 [7]: a slot of 4 words for each FOR statement, 13 loops open at once at most (tested on DTSS-Win). GOSUB and DEF FN as in the 1st edition.</td></tr>
+  <tr>      <td><code>DARTMOUTH_CARD_layer</code></td>
+      <td class="st-partial">partial</td>
+      <td>As in the 2nd edition, whose FOR comes from the listing of the Teletype compiler [7]: the Card BASIC compiler itself is not documented.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 37 of 41 entries have at least one usage example; 33 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 37 of 41 entries have at least one usage example; 44 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>

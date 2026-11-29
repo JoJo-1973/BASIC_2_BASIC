@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEL · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -73,10 +73,67 @@
   <div class="action">
     <p><a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> Erase program lines
 </p>
-<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+    <ul class="equivalents">
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/DARTMOUTH_BASIC_1.html#procedures">Correct a program</a> <small>(General Electric GE-225)</small> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— One line at a time: its number alone</small><ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+</div><div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/DARTMOUTH_BASIC_1.html#procedures">Correct a program</a> <small>(General Electric GE-235)</small> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— One line at a time: its number alone</small><ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+</div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/DARTMOUTH_BASIC_2.html#procedures">Correct a program</a> <small>(General Electric GE-235)</small> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— One line at a time: its number alone</small><ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+</div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/DARTMOUTH_BASIC_3.html#procedures">Correct a program</a> <small>(General Electric GE-235)</small> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— One line at a time: its number alone</small><ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+</div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/DARTMOUTH_CARD_BASIC.html#procedures">Correct a program</a> <small>(General Electric GE-235)</small> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— One line at a time: its number alone</small><ol class="steps">
+  <li>Retype a line with the same line number: it replaces the old one.</li>
+  <li>Type a line with a new line number: it is put in its place in the program.</li>
+  <li>Type a line number alone, then RETURN: that line is deleted.</li>
+</ol>
+</div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Casio FX-700P BASIC, Dartmouth BASIC (4th edition), Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 
 
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A negative number (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR. <small>Parameters: <code class="par">val1</code>, <code class="par">val2</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A negative number (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR. <small>Parameters: <code class="par">val1</code>, <code class="par">val2</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>A negative number (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
+      <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR. <small>Parameters: <code class="par">val1</code>, <code class="par">val2</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A negative number (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR. <small>Parameters: <code class="par">val1</code>, <code class="par">val2</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
 
 <h2>Keywords</h2>
 <table>
@@ -118,8 +175,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

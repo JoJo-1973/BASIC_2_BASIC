@@ -24,7 +24,7 @@ Sources: [1] Casio, "FX-700P Instruction Manual" (scan, 72 pages);
 FX-700P - hardware"; [5] P. Piatek, bas2fx70.c (converts an ASCII BASIC
 program to the FX-700P tape image: keyword tokens, ASCII -> Casio character
 table, line format); [6] image of the 128 glyphs, 5x7 pixels, 16x8 grid
-(data/sources/fx700p_charset.png); [7] P. Piatek, "Casio FX-700P - data
+(data/sources/fx700p/fx700p_charset.png); [7] P. Piatek, "Casio FX-700P - data
 formats" (memory map, variables, program lines, file formats).
 """
 
@@ -95,7 +95,7 @@ SOURCES = [
      "C source of a converter from ASCII BASIC to the FX-700P tape image: keyword tokens, table from ASCII to "
      "the Casio character codes, format of a program line and of the tape file."),
     (ID + 6, "FX-700P character set (image)", None, None, None, "WEB", None,
-     "The 128 glyphs, 5x7 pixels, in a 16x8 grid for the codes 0-127 (data/sources/fx700p_charset.png)."),
+     "The 128 glyphs, 5x7 pixels, in a 16x8 grid for the codes 0-127 (data/sources/fx700p/fx700p_charset.png)."),
     (ID + 7, "Casio FX-700P - data formats", "Piotr Piatek", None, None, "WEB",
      "https://mk.bs0dd.net/piotr433/formats.htm",
      "Memory map, numeric and string variables, program lines, FOR and GOSUB stacks, tape file formats."),
@@ -149,6 +149,32 @@ FEATURES = [
     ("ARRAY_BASE", "0", False, "There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual)."),
     ("STRING_STORAGE", "Fixed", False,
      "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual)."),
+    ("FOR_STEP", "Yes", False, "FOR ... TO ... STEP (manual)."),
+    ("NEXT_VARIABLE", "Required", False, "NEXT is followed by the variable of the loop (manual)."),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", False,
+     "The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once."),
+    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places)."),
+    ("GOSUB_RECURSION", "Yes", False, "Follows from the stack: a subroutine can call itself within the 8 levels. Not tested."),
+]
+
+# Loops and subroutines in memory (source [7], the FX-700P data formats; words are 4-bit, sizes in nibbles).
+# kind, storage, location, frame size, depth limit, max depth, overflow error, underflow error, variable kind,
+# description, fields (name, offset, size, byte order, description)
+CONTROL_STRUCTURES = [
+    ("FOR", "FIXED_TABLE", "$0140-$01BF (128 nibbles).", 32, "FIXED", 4, "NESTING", "NESTING", None,
+     "A table of 4 entries of 32 nibbles, with no stack pointer: FOR scans the table for the first free entry "
+     "(status F) and fills it; the entry is marked free again when the loop ends. Sizes are in nibbles.",
+     [("TO value", 0, 13, None, "The limit, in the format of a number: 2 nibbles last two exponent digits, 1 nibble "
+                                "first exponent digit and sign, 10 nibbles mantissa."),
+      ("Control variable", 13, 2, None, "Index of the memory: 00 = A, 10 = B, and so on."),
+      ("Status", 15, 1, None, "F = free, 2 = occupied."),
+      ("STEP value", 16, 13, None, "The step, in the same format as the TO value."),
+      ("Resume address", 29, 3, None, "Address of the first character after the FOR statement, where NEXT resumes the loop.")]),
+    ("GOSUB", "FIXED_TABLE", "$01C0-$01DF (32 nibbles).", 4, "FIXED", 8, "NESTING", "NESTING", None,
+     "A table of 8 entries of 4 nibbles, with no stack pointer like the FOR table. RETURN frees the top entry by "
+     "marking it F. Sizes are in nibbles.",
+     [("Return address", 0, 3, None, "Address of the first character after the GOSUB statement."),
+      ("Status", 3, 1, None, "F = free, 3 = occupied.")]),
 ]
 
 # Errors (p. 65): code, number, description. There is no error 8.
@@ -308,6 +334,17 @@ MEMORY_AREAS = [
     ("VARIABLES", "", "",
      "The memories occupy the end of the RAM, 16 nibbles each, going down: A at $0FF0, B at $0FE0, ..., Z at "
      "$0E60, then the expanded memories. The exclusive $ is apart, at $01E0-$021F."),
+]
+
+# Fixed boundaries (source [7]; nibble addresses; no pointers are documented).
+POINTERS_EVIDENCE = "INFERRED"
+MEMORY_POINTERS = [
+    ("PROGRAM", "PROGRAM_START", "START", 0x0220, "Start of the area of the programs P0-P9."),
+    ("PROGRAM", "PROGRAM_END", "END", 0x0E5F, "Last nibble of the program area; the memories expanded with DEFM take room from this end."),
+    ("VARIABLES", "STRING_START", "START", 0x01E0, "Start of the exclusive string variable $ (up to $021F)."),
+    ("VARIABLES", "STRING_END", "END", 0x021F, "Last nibble of $."),
+    ("VARIABLES", "MEMORY_Z", "OTHER", 0x0E60, "Memory Z; the memories A-Z are 16 nibbles each and go down from A at $0FF0."),
+    ("VARIABLES", "MEMORY_A", "START", 0x0FF0, "Memory A, at the end of the RAM."),
 ]
 
 # Variables in memory (source [7]): kind -> [(name, offset, size, description)]
@@ -570,6 +607,8 @@ LAYER_TABLES = [
     ("PROGRAM_LAYOUT", "COMPLETE", "From source [7], confirmed by bas2fx70 [5] and by the step counts of p. 22. "
                                    "The end of each program area ($E0) is assumed."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The command list has no sound command."),
+    ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only, from the table layouts of source [7]. The order of the fields "
+                                       "in the FOR entry and the details of how NEXT finds its entry are not stated."),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", "128 glyphs of 5x7 dots for the codes 0-127, from the image [6]; 14 of them are blank."),
@@ -1157,6 +1196,9 @@ def generate():
     for cc in fx700p_character_codes():
         w(row("character_code", cc))
     w("")
+    for area, name, kind, fixed, points in MEMORY_POINTERS:
+        w(row("memory_pointer", dict(layer_id=layer_id, area=area, name=name, kind=kind, fixed_value=fixed,
+                                     points_to=points, evidence=POINTERS_EVIDENCE)))
     for area, prologue, epilogue, notes in MEMORY_AREAS:
         w(row("memory_area", dict(layer_id=layer_id, area=area, prologue=prologue, epilogue=epilogue, notes=notes,
                                   evidence=MEMORY_AREAS_EVIDENCE)))
@@ -1199,6 +1241,15 @@ def generate():
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
                                      variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes)))
     w("")
+    for (kcode, storage, loc, fsize, dlimit, maxd, ovf, unf, vk, descr, fields) in CONTROL_STRUCTURES:
+        w(f"INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, "
+          f"overflow_error, underflow_error, variable_kind_id, description, evidence) "
+          f"SELECT {layer_id}, id, {q(storage)}, {q(loc)}, {fsize}, {q(dlimit)}, {q(maxd)}, {q(ovf)}, {q(unf)}, "
+          f"NULL, {q(descr)}, 'INFERRED' FROM control_structure_kind WHERE code = {q(kcode)};")
+        for k, (fname, off, size, order, fdescr) in enumerate(fields, start=1):
+            w(f"INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) "
+              f"SELECT cs.id, {k}, {q(fname)}, {off}, {size}, {q(order)}, {q(fdescr)}, 'INFERRED' FROM control_structure cs "
+              f"JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = {layer_id} AND sk.code = {q(kcode)};")
     for code, value, verified, notes in FEATURES:
         w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) "
           f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")

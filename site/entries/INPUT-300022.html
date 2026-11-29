@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INPUT · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -73,6 +73,8 @@
     <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
 </p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/INPUT-400007.html">INPUT</a> <span class="tag">partial</span> <small>— No prompt text</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
 <div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
       <li><span class="dia">Apple I BASIC Huston</span>
@@ -82,9 +84,9 @@
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/INPUT-100009.html">INPUT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/INPUT-200057.html">INPUT</a></div></li>
+<div class="eq-item"><a href="../entries/INPUT-200043.html">INPUT</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/INPUT-200079.html">INPUT</a></div></li>
+<div class="eq-item"><a href="../entries/INPUT-200063.html">INPUT</a></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span> <small>— One variable only, no prompt</small></div></li>
     </ul>
@@ -102,6 +104,8 @@
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>SYNTAX</code></a></td>
       <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>RANGE</code></a></td>
+      <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing). <small>Parameter: <code class="par">item</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -139,8 +143,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FOR...TO · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -71,6 +71,8 @@
     <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
 <span class="tag">partial</span><small>— Step fixed at 1: there is no STEP</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/FOR-400013.html">FOR</a></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -82,15 +84,15 @@
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200009.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200043.html">FOR...TO...STEP</a></div></li>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></div></li>
     </ul>
   </div>
 </section>
@@ -98,6 +100,7 @@
 <h2>Tables</h2>
 <ul class="entry-tables">
   <li><a href="../dialects/SINCLAIR_ZX80_4K.html#variables">Variables in memory</a>      <small>— action FLOW_FOR</small></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_FOR</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -109,7 +112,7 @@
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
       <td>An array element in the expression has a subscript out of range. <small>Parameters: <code class="par">start</code>, <code class="par">end</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
-      <td>No room for a new control variable. <span class="tag warning">to verify</span></td></tr>
+      <td>No room for a new control variable (done by LET). The 4 bytes added to a variable that already exists are not tested.</td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
       <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameters: <code class="par">start</code>, <code class="par">end</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   </tbody>
@@ -148,6 +151,9 @@
 <div class="md"><p>At the end of the loop the counter is end+1. NEXT is matched dynamically. Since the line to return to is not kept on a stack, FOR loops that are not nested can be written without causing errors.</p></div><ul class="feature-notes">
   <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code></li>
   <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">FOR has a STEP</a>: <code>No</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">FOR on a variable that already is a loop variable</a>: <code>Restarts the loop</code></li>
 </ul>
 <h2>Related entries</h2>
 <ul><li>Closed by: <a href="../entries/NEXT-15.html">NEXT</a></li></ul>
@@ -160,8 +166,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

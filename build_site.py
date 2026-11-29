@@ -417,6 +417,30 @@ class SiteData:
         return [r[column] for r in self.q(f"SELECT {column} FROM {view} WHERE dialect_id = ?",
                                           dialect_id)]
 
+    def layered(self, table, keys, dialect_id):
+        """Rows of a layered table as the dialect sees them (the last layer wins, REMOVE deletes), like the
+        v_dialect_* views; [] if the database does not have the table."""
+        try:
+            rows = self.q("SELECT t.*, dl.position AS _pos FROM dialect_layer dl JOIN %s t ON t.layer_id = dl.layer_id "
+                          "WHERE dl.dialect_id = ? ORDER BY dl.position, t.id" % table, dialect_id)
+        except sqlite3.OperationalError:
+            return []
+        won = {}
+        for r in rows:
+            won[tuple(r[k] for k in keys)] = r
+        return [r for r in won.values() if r["operation"] != "REMOVE"]
+
+    def table_exists(self, name):
+        return bool(self.q("SELECT 1 FROM sqlite_master WHERE name = ?", name))
+
+    def error_label(self, code):
+        if not code:
+            return None
+        if not hasattr(self, "_errors_by_code"):
+            self._errors_by_code = {r["code"]: r for r in self.q("SELECT * FROM error")}
+        e = self._errors_by_code.get(code)
+        return {"code": code, "message": e["message"] if e else None, "number": e["number"] if e else None}
+
     def dialect_machines(self, dialect_id):
         return [r for r in self.machine_dialect if r["dialect_id"] == dialect_id]
 
@@ -693,7 +717,8 @@ def entry_errors(d, e):
 # panel of the dialect page that shows each table kind (None: the "All tables" panel)
 TABLE_PANELS = {"GLYPHS": "characters", "CHARACTER_CODES": "characters", "SCREEN_CODES": "screens",
                 "KEYBOARD_CODES": "keys", "ERRORS": "errors", "OPERATOR_PRECEDENCE": "operators",
-                "VARIABLE_LAYOUT": "variables", "PROGRAM_LAYOUT": "program", "MUSICAL_NOTES": "notes"}
+                "VARIABLE_LAYOUT": "variables", "PROGRAM_LAYOUT": "program", "MUSICAL_NOTES": "notes",
+                "CONTROL_STRUCTURES": "control"}
 RULE_TEXT = {"PARAMETER": "parameter {}", "ACTION": "action {}", "OPERATOR": "operator", "MANUAL": "{}"}
 
 
@@ -818,6 +843,28 @@ def dialect_context(d, dia):
             "WHERE x.dialect_id = ?", did)}
     except sqlite3.OperationalError:          # database without the memory_area table
         memory_areas = {}
+    # memory pointers and boundaries (area PROGRAM / VARIABLES / OTHER)
+    pointers = {"PROGRAM": [], "VARIABLES": [], "OTHER": []}
+    for r in sorted(d.layered("memory_pointer", ("area", "name"), did), key=lambda r: r["id"]):
+        pointers[r["area"]].append(dict(r, variable_kind=d.variable_kinds.get(r["variable_kind_id"]),
+                                        layer=d.layers.get(r["layer_id"])))
+    # loops and subroutines in memory
+    control_kinds = {r["id"]: r for r in d.q("SELECT * FROM control_structure_kind")} if d.table_exists("control_structure_kind") else {}
+    control_structures = []
+    for r in sorted(d.layered("control_structure", ("kind_id",), did),
+                    key=lambda r: (control_kinds[r["kind_id"]]["position"], r["id"])):
+        control_structures.append({
+            "c": r, "kind": control_kinds[r["kind_id"]], "layer": d.layers.get(r["layer_id"]),
+            "variable_kind": d.variable_kinds.get(r["variable_kind_id"]),
+            "overflow": d.error_label(r["overflow_error"]), "underflow": d.error_label(r["underflow_error"]),
+            "fields": d.q("SELECT * FROM control_structure_field WHERE control_structure_id = ? ORDER BY position", r["id"])})
+    # punched-card codes (only if the database has them)
+    try:
+        card_codes = [dict(r, machine=d.machines.get(r["machine_id"])) for r in d.q(
+            "SELECT c.* FROM v_dialect_card_code x JOIN card_code c ON c.id = x.card_code_id "
+            "WHERE x.dialect_id = ? ORDER BY c.machine_id, c.id", did)]
+    except sqlite3.OperationalError:
+        card_codes = []
     program_layout = d.q("SELECT p.* FROM v_dialect_program_layout x JOIN program_layout_field p ON p.id = x.field_id "
                          "WHERE x.dialect_id = ? ORDER BY p.position", did)
     key_codes = d.q("SELECT k.*, kw.text AS keyword_text FROM v_dialect_key_code x JOIN key_code k ON k.id = x.key_code_id "
@@ -1008,9 +1055,10 @@ def dialect_context(d, dia):
 
     return {"dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
             "tables": tables, "custom": custom, "program_layout": program_layout, "memory_areas": memory_areas,
+            "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
-            "key_codes": key_codes, "musical_notes": musical_notes,
+            "key_codes": key_codes, "card_codes": card_codes, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "types": types, "errors": errors,
             "features": features, "features_missing": features_missing,
             "features_to_verify": features_to_verify, "errors_notes": errors_notes, "constructs": constructs, "operators": operators,
@@ -1163,6 +1211,23 @@ def diagnostics_context(d, dia):
         evidence.append(_evidence_group("memory_area", "Memory areas (before and after)", [
             {"ev": a.get("evidence"), "url": dia_url + ("#program" if a["area"] == "PROGRAM" else "#variables"),
              "text": a["area"].lower()} for a in areas]))
+
+    for table, label, panel in (("memory_pointer", "Memory pointers", "#program"),
+                                ("control_structure", "Loops and subroutines in memory", "#control")):
+        rows = d.layered(table, ("area", "name") if table == "memory_pointer" else ("kind_id",), did)
+        if rows:
+            evidence.append(_evidence_group(table, label, [
+                {"ev": r.get("evidence"), "url": dia_url + panel,
+                 "text": r["name"] if table == "memory_pointer" else
+                         next((k["name"] for k in d.q("SELECT name FROM control_structure_kind WHERE id = ?", r["kind_id"])), "")}
+                for r in rows]))
+
+    cards = safe("SELECT c.* FROM v_dialect_card_code x JOIN card_code c ON c.id = x.card_code_id "
+                 "WHERE x.dialect_id = ? ORDER BY c.id", did)
+    if cards:
+        evidence.append(_evidence_group("card_code", "Card codes", [
+            {"ev": c.get("evidence"), "url": dia_url + "#cards",
+             "text": c["name"] or c["character"]} for c in cards]))
 
     # 6. features
     feature_rows = safe("SELECT * FROM v_dialect_feature_all WHERE dialect_id = ? ORDER BY section_position, position", did)

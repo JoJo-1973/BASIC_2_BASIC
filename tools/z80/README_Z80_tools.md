@@ -9,7 +9,7 @@ Files (project docs, all under `claude/tools/z80/`; save them in ONE folder, the
 - `asm_z80.py`  mini assembler (documented set, TASM/zmac-like syntax). `assemble(path)` / `assemble_text(text)` ->
   `(mem{addr: byte}, symbols{NAME: value})`; `to_bytes(mem, start, end)`. Two passes, expressions with labels,
   `ORG/EQU/DEFB/DEFW/DEFS`. Verified: it assembles the whole Wearmouth ZX80 ROM listing
-  (`data/sources/Sinclair-ZX80.asm`) to 4096 bytes in which **all 341 `Lxxxx` labels fall at their own address**
+  (`data/sources/zx80/Sinclair-ZX80.asm`) to 4096 bytes in which **all 341 `Lxxxx` labels fall at their own address**
   (so every instruction has the right length). Limits: no macros, no local labels, no IXH/IXL operands.
 - `emu_z80.py`  generic CPU. `Z80(pc, rom_ranges, io_in, io_out, stop_at)`; `load()`, `run(max_steps)` (returns
   `stop:XXXX` / `halt` / `timeout`), `step()`, `interrupt()`, `nmi()`. Documented instruction set (main, CB, ED, DD/FD

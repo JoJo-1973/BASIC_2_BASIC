@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostics · Altair BASIC 1.0 · BASIC 2 BASIC</title>
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+</header>
+<main>
+<p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a> ›</p>
+<h1>Diagnostics <span class="category">Altair BASIC 1.0</span></h1>
+<p class="subtitle">What is still incomplete or not proven in this dialect.</p>
+
+<table class="diag-summary">
+  <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
+  <tbody>
+  <tr class=""><td><a href="#open-questions">Open questions</a></td>
+      <td class="num">2</td></tr>
+  <tr class=""><td><a href="#examples">Examples</a></td>
+      <td class="num">40</td></tr>
+  <tr class=""><td><a href="#errors">Errors</a></td>
+      <td class="num">294</td></tr>
+  <tr class=""><td><a href="#syntax">Syntax</a></td>
+      <td class="num">43</td></tr>
+  <tr class=""><td><a href="#evidence">Evidence</a></td>
+      <td class="num">252</td></tr>
+  <tr class=""><td><a href="#features">Features</a></td>
+      <td class="num">23</td></tr>
+  <tr class=""><td><a href="#tables">Tables</a></td>
+      <td class="num">1</td></tr>
+  <tr class=""><td><a href="#gaps">Gaps</a></td>
+      <td class="num">68</td></tr>
+  </tbody>
+  <tfoot><tr><th>Total</th><th class="num">723</th></tr></tfoot>
+</table>
+
+<h2 id="open-questions">Open questions <small>2</small></h2>
+
+<div class="diag-item">
+  <div class="md"><p>Test on an emulator (with the 88-SIO rev 1 or 2SIO patched tape): line 0, INPUT with too many values, the exact limits of the E format, RND distribution, USR argument passing.</p></div>
+  <p class="note">Altair BASIC 1.0</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>No manual of version 1.0 has been found: the 1975 manual in data/sources/altair describes later versions.</p></div>
+  <p class="note">Altair BASIC 1.0</p>
+</div>
+
+<h2 id="examples">Examples <small>40</small></h2>
+<h3>Examples to verify <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without examples <small>40</small></h3>
+
+<p class="diag-list"><a href="../entries/CLEAR-400004.html">CLEAR</a> · <a href="../entries/DATA-400019.html">DATA</a> · <a href="../entries/DIM-400017.html">DIM</a> · <a href="../entries/END-400015.html">END</a> · <a href="../entries/FOR-400013.html">FOR</a> · <a href="../entries/GOSUB-400010.html">GOSUB</a> · <a href="../entries/GOTO-400009.html">GOTO</a> · <a href="../entries/IF-400008.html">IF</a> · <a href="../entries/INPUT-400007.html">INPUT</a> · <a href="../entries/LET-400005.html">LET</a> · <a href="../entries/LIST-400002.html">LIST</a> · <a href="../entries/NEXT-400014.html">NEXT</a> · <a href="../entries/ON-400012.html">ON</a> · <a href="../entries/PRINT-400006.html">PRINT</a> · <a href="../entries/READ-400018.html">READ</a> · <a href="../entries/REM-400021.html">REM</a> · <a href="../entries/RESTORE-400020.html">RESTORE</a> · <a href="../entries/RETURN-400011.html">RETURN</a> · <a href="../entries/RUN-400001.html">RUN</a> · <a href="../entries/SCRATCH-400003.html">SCRATCH</a> · <a href="../entries/STOP-400016.html">STOP</a> · <a href="../entries/ABS-400024.html">ABS</a> · <a href="../entries/ATN-400031.html">ATN</a> · <a href="../entries/COS-400029.html">COS</a> · <a href="../entries/EXP-400026.html">EXP</a> · <a href="../entries/INT-400023.html">INT</a> · <a href="../entries/LOG-400025.html">LOG</a> · <a href="../entries/RND-400027.html">RND</a> · <a href="../entries/SGN-400022.html">SGN</a> · <a href="../entries/SIN-400030.html">SIN</a> · <a href="../entries/USR-400028.html">USR</a> · <a href="../entries/lparen-rparen-400037.html">( )</a> · <a href="../entries/star-400035.html">*</a> · <a href="../entries/plus-400034.html">+</a> · <a href="../entries/minus-400033.html">-</a> · <a href="../entries/slash-400036.html">/</a> · <a href="../entries/lt-400038.html">&lt;</a> · <a href="../entries/eq-400039.html">=</a> · <a href="../entries/gt-400040.html">&gt;</a> · <a href="../entries/caret-400032.html">^</a></p>
+<h2 id="errors">Errors <small>294</small></h2>
+<h3>Errors of the entries to verify <small>294</small></h3>
+
+<table>
+  <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><td class="name" rowspan="1"><a href="../entries/CLEAR-400004.html">CLEAR</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Anything after the keyword.</td></tr>
+    <tr><td class="name" rowspan="8"><a href="../entries/DIM-400017.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">10 <code>?DD ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The array already exists.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No room for the array.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="21"><a href="../entries/FOR-400013.html">FOR</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The stack has grown over the sentinel at STREND (reported before the next statement).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>The name does not start with a letter.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>A new variable is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/GOSUB-400010.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>?US ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The line does not exist.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The stack has grown over the sentinel at STREND (reported before the next statement).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code></small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/GOTO-400009.html">GOTO</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>?US ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The line does not exist.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code></small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr><td class="name" rowspan="15"><a href="../entries/IF-400008.html">IF</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No relational operator between the two expressions.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>?US ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>THEN is followed by a line that does not exist.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code></small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="5"><a href="../entries/INPUT-400007.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No room for a new variable.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>The name does not start with a letter.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>The array is created (11 elements) the first time and there is no room.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>A new variable is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>Subscript below 0 or above the last element.</td></tr>
+    <tr><td class="name" rowspan="11"><a href="../entries/LET-400005.html">LET</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No room for a new variable.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>The name does not start with a letter.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>The array is created (11 elements) the first time and there is no room.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>A new variable is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>Subscript below 0 or above the last element.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/LIST-400002.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The argument is not a line number.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code></small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr><td class="name" rowspan="4"><a href="../entries/NEXT-400014.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">12 <code>?NF ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The frame on top of the stack is not a FOR frame.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">9 <code>?FN ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The variable named is not the one of the FOR frame on top of the stack.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>The name does not start with a letter.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>A new variable is created and there is no room for it.</td></tr>
+    <tr><td class="name" rowspan="8"><a href="../entries/ON-400012.html">ON</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>?US ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The selected line does not exist.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code></small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">index</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="12"><a href="../entries/PRINT-400006.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">item</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">column</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="5"><a href="../entries/READ-400018.html">READ</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">3 <code>?OD ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No more DATA items.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>The name does not start with a letter.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>The array is created (11 elements) the first time and there is no room.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_VAR · <code class="par">variable</code></small></td>
+        <td>A new variable is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>ARRAY_ELEMENT · <code class="par">variable</code></small></td>
+        <td>Subscript below 0 or above the last element.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/RETURN-400011.html">RETURN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">2 <code>?RG ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The frame on top of the stack is not a GOSUB frame.</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/RUN-400001.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">13 <code>?NP ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (From the start)</small></td>
+        <td>No line number and no program in memory.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">7 <code>?US ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (From a line)</small></td>
+        <td>The line given does not exist.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>LINE_NUMBER · <code class="par">n</code> (From a line)</small></td>
+        <td>The number is above 32759.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/SCRATCH-400003.html">SCRATCH</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Anything after the keyword.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/ABS-400024.html">ABS</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/ATN-400031.html">ATN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>ATN was removed at cold start (answer other than Y to WANT SIN-COS-ATN?).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/COS-400029.html">COS</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>COS was removed at cold start (answer other than Y or A to WANT SIN-COS-ATN?).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/EXP-400026.html">EXP</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The result is too large.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/INT-400023.html">INT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/LOG-400025.html">LOG</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The argument is 0 or negative.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/RND-400027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/SGN-400022.html">SGN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/SIN-400030.html">SIN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>SIN was removed at cold start (answer other than Y or A to WANT SIN-COS-ATN?).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="7"><a href="../entries/USR-400028.html">USR</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Always, unless the program has patched the jump at 004BH (by default it jumps to the FC error).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">x</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="6"><a href="../entries/lparen-rparen-400037.html">( )</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="14"><a href="../entries/star-400035.html">*</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The product is too large.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="20"><a href="../entries/plus-400034.html">+</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC (Unary plus)</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC (Addition)</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="20"><a href="../entries/minus-400033.html">-</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC (Change of sign)</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC (Subtraction)</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="15"><a href="../entries/slash-400036.html">/</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The divisor is 0.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The quotient is too large.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="12"><a href="../entries/lt-400038.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="12"><a href="../entries/eq-400039.html">=</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="12"><a href="../entries/gt-400040.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code> (In IF)</small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr><td class="name" rowspan="15"><a href="../entries/caret-400032.html">^</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Negative base with a non-integer exponent (the power is computed as EXP(y*LOG(x))).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The result is too large.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>?SN ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>?FC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>operator_class</small></td>
+        <td><small>ARITHMETIC</small></td>
+        <td>The result overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>?OV ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A calculation in the expression overflows.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>?OC ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A variable or array met for the first time is created and there is no room for it.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>?BS ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>An array element in the expression has a subscript out of range.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>?/0 ERROR IN n</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td>A division by zero in the expression.</td></tr>
+  </tbody>
+</table>
+<h3>Errors of the dialect that no entry uses <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+
+<h2 id="syntax">Syntax <small>43</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Forms without the manual's syntax <small>43</small></h3>
+
+<table>
+  <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
+  <tbody>
+  <tr><td class="name"><a href="../entries/CLEAR-400004.html">CLEAR</a></td><td><code class="syntax"><span class="kw">CLEAR</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/DATA-400019.html">DATA</a></td><td><code class="syntax"><span class="kw">DATA</span><span class="par">value</span><span class="meta">[</span>,<span class="par">value</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/DIM-400017.html">DIM</a></td><td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span><span class="meta">[</span>,<span class="par">array</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/END-400015.html">END</a></td><td><code class="syntax"><span class="kw">END</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/FOR-400013.html">FOR</a></td><td><code class="syntax"><span class="kw">FOR</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">step</span><span class="meta">]</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/GOSUB-400010.html">GOSUB</a></td><td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">n</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/GOTO-400009.html">GOTO</a></td><td><code class="syntax"><span class="kw">GOTO</span> <span class="par">n</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/IF-400008.html">IF</a></td><td><code class="syntax"><span class="kw">IF</span> <span class="par">a</span> <span class="meta">&lt;</span><span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">=</span> <span class="meta">|</span> <span class="kw">&gt;</span><span class="meta">&gt;</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">=</span> <span class="meta">|</span> <span class="kw">&gt;</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="par">b</span> <span class="kw">THEN</span> <span class="meta">&lt;</span><span class="par">n</span> <span class="meta">|</span> <span class="par">statement</span><span class="meta">&gt;</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/INPUT-400007.html">INPUT</a></td><td><code class="syntax"><span class="kw">INPUT</span><span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/LET-400005.html">LET</a></td><td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">expression</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-400002.html">LIST</a></td><td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/NEXT-400014.html">NEXT</a></td><td><code class="syntax"><span class="kw">NEXT</span> <span class="meta">[</span><span class="par">variable</span><span class="meta">]</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/ON-400012.html">ON</a></td><td><code class="syntax"><span class="kw">ON</span> <span class="par">index</span> <span class="kw">GOTO</span> <span class="par">n</span><span class="meta">[</span>,<span class="par">n</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/PRINT-400006.html">PRINT</a></td><td><code class="syntax"><span class="kw">PRINT</span><span class="meta">[</span><span class="meta">&lt;</span><span class="par">item</span> <span class="meta">|</span> <span class="par">text</span> <span class="meta">|</span> <span class="kw">TAB(</span><span class="par">column</span><span class="lit">)</span> <span class="meta">|</span> <span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/READ-400018.html">READ</a></td><td><code class="syntax"><span class="kw">READ</span><span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/REM-400021.html">REM</a></td><td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/RESTORE-400020.html">RESTORE</a></td><td><code class="syntax"><span class="kw">RESTORE</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/RETURN-400011.html">RETURN</a></td><td><code class="syntax"><span class="kw">RETURN</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-400001.html">RUN</a> <small>(From the start)</small></td><td><code class="syntax"><span class="kw">RUN</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-400001.html">RUN</a> <small>(From a line)</small></td><td><code class="syntax"><span class="kw">RUN</span> <span class="par">n</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/SCRATCH-400003.html">SCRATCH</a></td><td><code class="syntax"><span class="kw">SCRATCH</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/STOP-400016.html">STOP</a></td><td><code class="syntax"><span class="kw">STOP</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/ABS-400024.html">ABS</a></td><td><code class="syntax"><span class="kw">ABS</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/ATN-400031.html">ATN</a></td><td><code class="syntax"><span class="kw">ATN</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/COS-400029.html">COS</a></td><td><code class="syntax"><span class="kw">COS</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/EXP-400026.html">EXP</a></td><td><code class="syntax"><span class="kw">EXP</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/INT-400023.html">INT</a></td><td><code class="syntax"><span class="kw">INT</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/LOG-400025.html">LOG</a></td><td><code class="syntax"><span class="kw">LOG</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/RND-400027.html">RND</a></td><td><code class="syntax"><span class="kw">RND</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/SGN-400022.html">SGN</a></td><td><code class="syntax"><span class="kw">SGN</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/SIN-400030.html">SIN</a></td><td><code class="syntax"><span class="kw">SIN</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-400028.html">USR</a></td><td><code class="syntax"><span class="kw">USR</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">e</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/star-400035.html">*</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-400034.html">+</a> <small>(Unary plus)</small></td><td><code class="syntax"><span class="kw">+</span><span class="par">a</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-400034.html">+</a> <small>(Addition)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-400033.html">-</a> <small>(Change of sign)</small></td><td><code class="syntax"><span class="kw">-</span><span class="par">a</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-400033.html">-</a> <small>(Subtraction)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/slash-400036.html">/</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">/</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-400038.html">&lt;</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-400039.html">=</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-400040.html">&gt;</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/caret-400032.html">^</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="evidence">Evidence <small>252</small></h2>
+<p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
+
+<table class="diag-evidence">
+  <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
+  <tbody>
+  <tr><td><a href="#ev-parameter">Parameters</a></td>
+<td class="num"></td><td class="num hot">29</td><td class="num">26</td><td class="num"></td>      <td class="num">55</td></tr>
+  <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
+<td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
+  <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
+<td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
+  <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
+<td class="num"></td><td class="num hot">43</td><td class="num"></td><td class="num"></td>      <td class="num">43</td></tr>
+  <tr><td><a href="#ev-character_code">Character codes</a></td>
+<td class="num"></td><td class="num hot">128</td><td class="num"></td><td class="num"></td>      <td class="num">128</td></tr>
+  <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
+<td class="num"></td><td class="num hot">8</td><td class="num"></td><td class="num"></td>      <td class="num">8</td></tr>
+  <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
+<td class="num"></td><td class="num hot">4</td><td class="num"></td><td class="num"></td>      <td class="num">4</td></tr>
+  <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
+<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
+  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
+<td class="num"></td><td class="num hot">10</td><td class="num"></td><td class="num"></td>      <td class="num">10</td></tr>
+  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
+<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
+  </tbody>
+</table>
+<h3 id="ev-parameter">Parameters <small>55 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DATA-400019.html">DATA · value</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400017.html">DIM · array</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400017.html">DIM · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-400013.html">FOR · variable</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-400013.html">FOR · start</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-400013.html">FOR · limit</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-400013.html">FOR · step</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOSUB-400010.html">GOSUB · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOTO-400009.html">GOTO · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-400008.html">IF · a</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-400008.html">IF · b</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-400008.html">IF · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-400008.html">IF · statement</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INPUT-400007.html">INPUT · variable</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400005.html">LET · variable</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400005.html">LET · expression</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LIST-400002.html">LIST · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NEXT-400014.html">NEXT · variable</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-400012.html">ON · index</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-400012.html">ON · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400006.html">PRINT · item</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400006.html">PRINT · text</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400006.html">PRINT · column</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/READ-400018.html">READ · variable</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/REM-400021.html">REM · text</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From a line) · n</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOG-400025.html">LOG · x</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RND-400027.html">RND · x</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lparen-rparen-400037.html">( ) · e</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/ABS-400024.html">ABS · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/ATN-400031.html">ATN · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/COS-400029.html">COS · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/EXP-400026.html">EXP · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INT-400023.html">INT · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SGN-400022.html">SGN · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SIN-400030.html">SIN · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/USR-400028.html">USR · x</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-400035.html">* · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-400035.html">* · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-400034.html">+ (Unary plus) · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-400034.html">+ (Addition) · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-400034.html">+ (Addition) · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-400033.html">- (Change of sign) · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-400033.html">- (Subtraction) · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-400033.html">- (Subtraction) · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-400036.html">/ · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-400036.html">/ · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-400038.html">&lt; · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-400038.html">&lt; · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-400039.html">= · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-400039.html">= · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-400040.html">&gt; · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-400040.html">&gt; · b</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/caret-400032.html">^ · a</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/caret-400032.html">^ · b</a></li>
+</ul>
+<h3 id="ev-parameter_limit">Parameter limits <small>0 not tested</small></h3>
+<p class="nothing">Nothing left</p>
+<h3 id="ev-allowed_value">Allowed values <small>0 not tested</small></h3>
+<p class="nothing">Nothing left</p>
+<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>43 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CLEAR-400004.html">CLEAR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DATA-400019.html">DATA</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400017.html">DIM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/END-400015.html">END</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-400013.html">FOR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOSUB-400010.html">GOSUB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOTO-400009.html">GOTO</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-400008.html">IF</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INPUT-400007.html">INPUT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400005.html">LET</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LIST-400002.html">LIST</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NEXT-400014.html">NEXT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-400012.html">ON</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400006.html">PRINT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/READ-400018.html">READ</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/REM-400021.html">REM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RESTORE-400020.html">RESTORE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RETURN-400011.html">RETURN</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From the start)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From a line)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SCRATCH-400003.html">SCRATCH</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/STOP-400016.html">STOP</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ABS-400024.html">ABS</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ATN-400031.html">ATN</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COS-400029.html">COS → [-1, 1]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/EXP-400026.html">EXP</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INT-400023.html">INT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOG-400025.html">LOG</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RND-400027.html">RND → [0, 1]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SGN-400022.html">SGN → [-1, 1]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SIN-400030.html">SIN → [-1, 1]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/USR-400028.html">USR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lparen-rparen-400037.html">( )</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/star-400035.html">*</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400034.html">+ (Unary plus)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400034.html">+ (Addition)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400033.html">- (Change of sign)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400033.html">- (Subtraction)</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/slash-400036.html">/</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400038.html">&lt;</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400039.html">=</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400040.html">&gt;</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/caret-400032.html">^</a></li>
+</ul>
+<h3 id="ev-character_code">Character codes <small>128 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#characters">0-127</a></li>
+</ul>
+<h3 id="ev-variable_layout_field">Variables in memory <small>8 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric variable · Second character</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric variable · First character</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric variable · Exponent</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric variable · Mantissa</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric array · Second character</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric array · First character</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric array · Size</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric array · Elements</a></li>
+</ul>
+<h3 id="ev-program_layout_field">Program in memory <small>4 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">Link</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">Line number</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">Line text</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">Terminator</a></li>
+</ul>
+<h3 id="ev-memory_area">Memory areas (before and after) <small>2 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">program</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#variables">variables</a></li>
+</ul>
+<h3 id="ev-memory_pointer">Memory pointers <small>10 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">TXTTAB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">VARTAB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">CURLIN</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">LINPTR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">TXTPTR_SAVE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">DATPTR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">VARTAB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">ARYTAB</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">STREND</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#program">MEMTOP</a></li>
+</ul>
+<h3 id="ev-control_structure">Loops and subroutines in memory <small>2 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#control">Counted loop</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_1_0.html#control">Subroutine call</a></li>
+</ul>
+
+<h2 id="features">Features <small>23</small></h2>
+<h3>Missing answers <small>1</small></h3>
+
+<table>
+  <thead><tr><th>Section</th><th>Feature</th></tr></thead>
+  <tbody><tr><td><small>Truth values</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">How a value used as a condition is read</a></td></tr></tbody>
+</table>
+<h3>Answers to verify <small>22</small></h3>
+
+<table>
+  <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Range of line numbers</a></td><td><code>0-32759</code> <small>The parser of line numbers gives SN above 32759 (3275 * 10 + 9). Whether line 0 behaves like the others (CURLIN = 0 also means direct mode) is da verificare.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Multiple statements per line</a></td><td><code>Yes</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Statement separator</a></td><td><code>:</code> <small>CHRGET (RST 2) treats <code>:</code> like the end of the line.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">LET keyword</a></td><td><code>Optional</code> <small>A statement that does not start with a token is an assignment.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Relational operators exist only in IF: a comparison has no value of its own.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Relational operators exist only in IF.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Conversion of non-integer values to integers</a></td><td><code>Rounding down (floor)</code> <small>INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>FOR does not test the limit: the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>The frame keeps the address of the variable; NEXT adds the step to its current value.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>Also negative. STEP 0: the loop ends only when the variable equals the limit.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>NEXT without a variable closes the innermost loop.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>Limit and step are stored as values in the frame.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Value of the loop variable after the last iteration</a></td><td><code>First value past the limit</code> <small>The step is added and stored before the comparison: FOR I=1 TO 10 leaves I = 11.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">NEXT must match the innermost open loop</a></td><td><code>Yes</code> <small>NEXT looks only at the frame on top of the stack: NF if it is not a FOR frame, FN if its variable is not the one named; inner loops are not closed.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">FOR on a variable that already is a loop variable</a></td><td><code>Opens a nested loop</code> <small>FOR does not look for an open loop on the same variable: it always pushes a new frame.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Width of the fixed tabulation zones</a></td><td><code>14 columns</code> <small>Comma in PRINT; the terminal line is broken at column 70.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Variable tab stops</a></td><td><code>No</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Lowest array subscript</a></td><td><code>0</code> <small>DIM A(n) creates A(0) to A(n).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">How string variables are stored</a></td><td><code>None</code> <small>No string variables: strings exist only as literals in PRINT.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Only memory limits the depth.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>No check.</small></td></tr></tbody>
+</table>
+
+<h2 id="tables">Tables <small>1</small></h2>
+<h3>To do or partial <small>1</small></h3>
+
+<table>
+  <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody><tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#tables">Loops and subroutines in memory</a></td><td>Altair BASIC 1.0</td>
+      <td><span class="tag warning">partial</span></td><td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not tested on an emulator and not checked against a manual.</td></tr></tbody>
+</table>
+<h3>Tables without any state <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+
+<h2 id="gaps">Gaps <small>68</small></h2>
+<h3>Parameters without description <small>26</small></h3>
+
+<p class="diag-list"><a href="../entries/ABS-400024.html">ABS</a> <code class="par">x</code> · <a href="../entries/ATN-400031.html">ATN</a> <code class="par">x</code> · <a href="../entries/COS-400029.html">COS</a> <code class="par">x</code> · <a href="../entries/EXP-400026.html">EXP</a> <code class="par">x</code> · <a href="../entries/INT-400023.html">INT</a> <code class="par">x</code> · <a href="../entries/SGN-400022.html">SGN</a> <code class="par">x</code> · <a href="../entries/SIN-400030.html">SIN</a> <code class="par">x</code> · <a href="../entries/USR-400028.html">USR</a> <code class="par">x</code> · <a href="../entries/star-400035.html">*</a> <code class="par">a</code> · <a href="../entries/star-400035.html">*</a> <code class="par">b</code> · <a href="../entries/plus-400034.html">+</a> <small>(Unary plus)</small> <code class="par">a</code> · <a href="../entries/plus-400034.html">+</a> <small>(Addition)</small> <code class="par">a</code> · <a href="../entries/plus-400034.html">+</a> <small>(Addition)</small> <code class="par">b</code> · <a href="../entries/minus-400033.html">-</a> <small>(Change of sign)</small> <code class="par">a</code> · <a href="../entries/minus-400033.html">-</a> <small>(Subtraction)</small> <code class="par">a</code> · <a href="../entries/minus-400033.html">-</a> <small>(Subtraction)</small> <code class="par">b</code> · <a href="../entries/slash-400036.html">/</a> <code class="par">a</code> · <a href="../entries/slash-400036.html">/</a> <code class="par">b</code> · <a href="../entries/lt-400038.html">&lt;</a> <code class="par">a</code> · <a href="../entries/lt-400038.html">&lt;</a> <code class="par">b</code> · <a href="../entries/eq-400039.html">=</a> <code class="par">a</code> · <a href="../entries/eq-400039.html">=</a> <code class="par">b</code> · <a href="../entries/gt-400040.html">&gt;</a> <code class="par">a</code> · <a href="../entries/gt-400040.html">&gt;</a> <code class="par">b</code> · <a href="../entries/caret-400032.html">^</a> <code class="par">a</code> · <a href="../entries/caret-400032.html">^</a> <code class="par">b</code></p><h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>40</small></h3>
+
+<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
+<ul><li>Statements <small>21</small>: <a href="../entries/CLEAR-400004.html">CLEAR</a> · <a href="../entries/DATA-400019.html">DATA</a> · <a href="../entries/DIM-400017.html">DIM</a> · <a href="../entries/END-400015.html">END</a> · <a href="../entries/FOR-400013.html">FOR</a> · <a href="../entries/GOSUB-400010.html">GOSUB</a> · <a href="../entries/GOTO-400009.html">GOTO</a> · <a href="../entries/IF-400008.html">IF</a> · <a href="../entries/INPUT-400007.html">INPUT</a> · <a href="../entries/LET-400005.html">LET</a> · <a href="../entries/LIST-400002.html">LIST</a> · <a href="../entries/NEXT-400014.html">NEXT</a> · <a href="../entries/ON-400012.html">ON</a> · <a href="../entries/PRINT-400006.html">PRINT</a> · <a href="../entries/READ-400018.html">READ</a> · <a href="../entries/REM-400021.html">REM</a> · <a href="../entries/RESTORE-400020.html">RESTORE</a> · <a href="../entries/RETURN-400011.html">RETURN</a> · <a href="../entries/RUN-400001.html">RUN</a> · <a href="../entries/SCRATCH-400003.html">SCRATCH</a> · <a href="../entries/STOP-400016.html">STOP</a></li><li>Functions <small>10</small>: <a href="../entries/ABS-400024.html">ABS</a> · <a href="../entries/ATN-400031.html">ATN</a> · <a href="../entries/COS-400029.html">COS</a> · <a href="../entries/EXP-400026.html">EXP</a> · <a href="../entries/INT-400023.html">INT</a> · <a href="../entries/LOG-400025.html">LOG</a> · <a href="../entries/RND-400027.html">RND</a> · <a href="../entries/SGN-400022.html">SGN</a> · <a href="../entries/SIN-400030.html">SIN</a> · <a href="../entries/USR-400028.html">USR</a></li><li>Operators <small>9</small>: <a href="../entries/lparen-rparen-400037.html">( )</a> · <a href="../entries/star-400035.html">*</a> · <a href="../entries/plus-400034.html">+</a> · <a href="../entries/minus-400033.html">-</a> · <a href="../entries/slash-400036.html">/</a> · <a href="../entries/lt-400038.html">&lt;</a> · <a href="../entries/eq-400039.html">=</a> · <a href="../entries/gt-400040.html">&gt;</a> · <a href="../entries/caret-400032.html">^</a></li></ul><h3>Procedures to verify <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware commands without evidence <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware commands without syntax tree <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware value types without description <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware states without lifetime <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Firmware without parsing mode <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Keywords without token <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Variable types without name length <small>2</small></h3>
+
+<ul><li><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Numeric array</a>: <small>max_name_length not entered</small></li></ul><h3>Memory areas without prologue or epilogue <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+</body>
+</html>

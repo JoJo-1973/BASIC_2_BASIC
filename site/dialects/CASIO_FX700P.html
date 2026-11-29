@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,8 +30,8 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>58</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#program" data-panel>Program in memory</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>889</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>905</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -1773,6 +1773,31 @@
 <h3>Variables area in memory</h3>
 <p><strong>Before:</strong> nothing.
 <strong>After:</strong> nothing. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The memories occupy the end of the RAM, 16 nibbles each, going down: A at $0FF0, B at $0FE0, ..., Z at $0E60, then the expanded memories. The exclusive $ is apart, at $01E0-$021F.</p>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>STRING_START</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$01E0</code></td>
+    <td>Start of the exclusive string variable $ (up to $021F).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>STRING_END</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$021F</code></td>
+    <td>Last nibble of $.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>MEMORY_Z</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0E60</code></td>
+    <td>Memory Z; the memories A-Z are 16 nibbles each and go down from A at $0FF0.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>MEMORY_A</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0FF0</code></td>
+    <td>Memory A, at the end of the RAM.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Numeric variable in memory</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -1916,7 +1941,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>15 to verify.</p><table class="features">
+  <div class="panel-body"><p>3 not entered yet. 20 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1968,6 +1993,30 @@
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
       <td>From the PokecomGO2 simulator (source [9]): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</td>
 </tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>FOR ... TO ... STEP (manual).</td>
+</tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Required</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT is followed by the variable of the loop (manual).</td>
+</tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td>The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once.</td>
+</tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><em>not entered</em></td>
+      <td></td>
+</tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><em>not entered</em></td>
+      <td></td>
+</tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><em>not entered</em></td>
+      <td></td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Keyboard</th></tr>
@@ -1999,6 +2048,17 @@
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Fixed</code> <span class="tag warning">to verify</span></td>
       <td>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual).</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places).</td>
+</tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Follows from the stack: a subroutine can call itself within the 8 levels. Not tested.</td>
 </tr>
   </tbody>
 </table>
@@ -6218,6 +6278,22 @@
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> nothing.
 <strong>After:</strong> <code>$E0 after each program area (assumed from the SAVE A files)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The programs P0-P9 occupy $0220-$0E5F (3136 nibbles = 1568 steps). Memories expanded with DEFM take their room from the end of this area, 8 steps each.</p>
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>PROGRAM_START</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0220</code></td>
+    <td>Start of the area of the programs P0-P9.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>PROGRAM_END</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0E5F</code></td>
+    <td>Last nibble of the program area; the memories expanded with DEFM take room from this end.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Program line</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -6230,9 +6306,63 @@
       <td>End of line</td><td></td><td>$FF, written when EXE stores the line.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   </tbody>
 </table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>fixed table</td>
+      <td>$0140-$01BF (128 nibbles).</td>
+      <td class="num">32</td>
+      <td>4 levels</td>
+      <td>ERR7</td>
+      <td>ERR7</td>
+      <td>A table of 4 entries of 32 nibbles, with no stack pointer: FOR scans the table for the first free entry (status F) and fills it; the entry is marked free again when the loop ends. Sizes are in nibbles.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td>fixed table</td>
+      <td>$01C0-$01DF (32 nibbles).</td>
+      <td class="num">4</td>
+      <td>8 levels</td>
+      <td>ERR7</td>
+      <td>ERR7</td>
+      <td>A table of 8 entries of 4 nibbles, with no stack pointer like the FOR table. RETURN frees the top entry by marking it F. Sizes are in nibbles.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">13</td>
+      <td>TO value</td><td></td><td>The limit, in the format of a number: 2 nibbles last two exponent digits, 1 nibble first exponent digit and sign, 10 nibbles mantissa.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">13</td><td class="num">2</td>
+      <td>Control variable</td><td></td><td>Index of the memory: 00 = A, 10 = B, and so on.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">15</td><td class="num">1</td>
+      <td>Status</td><td></td><td>F = free, 2 = occupied.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">16</td><td class="num">13</td>
+      <td>STEP value</td><td></td><td>The step, in the same format as the TO value.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">29</td><td class="num">3</td>
+      <td>Resume address</td><td></td><td>Address of the first character after the FOR statement, where NEXT resumes the loop.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Subroutine call: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">3</td>
+      <td>Return address</td><td></td><td>Address of the first character after the GOSUB statement.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">3</td><td class="num">1</td>
+      <td>Status</td><td></td><td>F = free, 3 = occupied.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 
 </div>
 </dialog>
+
 
 
 
@@ -6299,6 +6429,9 @@
   <tr>      <td><code>TRS80_PC4</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No monitor: the machine runs BASIC only.</td></tr>
+  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>FX700P_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>FOR and GOSUB only, from the table layouts of source [7]. The order of the fields in the FOR entry and the details of how NEXT finds its entry are not stated.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -6307,8 +6440,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
-<script src="../static/dialect.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
+<script src="../static/dialect.js?v=1795974311"></script>
 </body>
 </html>

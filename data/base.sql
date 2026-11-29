@@ -49,7 +49,8 @@ INSERT INTO table_kind (id, code, name, scope, position, description) VALUES
  (9,'PROGRAM_LAYOUT','Program in memory','DIALECT',8,'Fields of a program line (table program_layout_field)'),
  (1,'COLORS','Color codes and attributes','MACHINE',9,'Tables color and attribute'),
  (10,'MUSICAL_NOTES','Musical notes','DIALECT',10,'Value of each note in the sound statements (table musical_note)'),
- (11,'FIRMWARE_COMMANDS','Firmware commands','MACHINE',11,'Commands of the monitor or loader of the machine (tables firmware, firmware_command)');
+ (11,'FIRMWARE_COMMANDS','Firmware commands','MACHINE',11,'Commands of the monitor or loader of the machine (tables firmware, firmware_command)'),
+ (12,'CONTROL_STRUCTURES','Loops and subroutines in memory','DIALECT',12,'How the state of FOR, GOSUB and the other control structures is kept (tables control_structure, control_structure_field)');
 
 INSERT INTO action_group (id, code, name) VALUES
  (1,'GRAPHICS','Graphics'),
@@ -226,7 +227,8 @@ INSERT INTO feature_section (id, code, name, position) VALUES
  (5,'KEYBOARD','Keyboard',5),
  (6,'OUTPUT','Screen output',6),
  (7,'ARRAYS','Arrays',7),
- (8,'STRINGS','Strings',8);
+ (8,'STRINGS','Strings',8),
+ (9,'SUBROUTINES','Subroutines',9);
 
 INSERT INTO feature_kind (id, code, section_id, position, name, answers, description) VALUES
  (1,'LINE_NUMBERS',1,1,'Range of line numbers','e.g. 1-9999, 0-63999',NULL),
@@ -243,6 +245,14 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (12,'TAB_ZONE_WIDTH',6,1,'Width of the fixed tabulation zones','e.g. 8 columns, 10 columns','The separator that moves to the next zone is described in the PRINT entry.'),
  (13,'VARIABLE_TAB_STOPS',6,2,'Variable tab stops','No / Yes','Tab stops that can be set and changed (e.g. with control codes), alongside the fixed zones.'),
  (14,'ARRAY_BASE',7,1,'Lowest array subscript','0 / 1 / Configurable','The subscript of the first element of an array. Configurable: a statement chooses it (e.g. OPTION BASE 0 or 1).'),
+ (16,'FOR_STEP',4,3,'FOR has a STEP','Yes / No','Whether the increment can be given (and negative). No: it is always +1.'),
+ (17,'NEXT_VARIABLE',4,4,'The variable after NEXT','Required / Optional','Whether NEXT must name the loop variable.'),
+ (18,'FOR_LIMIT_EVALUATED',4,5,'When the limit (and the step) are evaluated','Once, at FOR / At each NEXT','Once: the value is saved when the loop starts, so changing the variables used in it has no effect.'),
+ (19,'FOR_VALUE_AFTER_LOOP',4,6,'Value of the loop variable after the last iteration','e.g. limit + 1',NULL),
+ (20,'FOR_NESTING_CHECK',4,7,'NEXT must match the innermost open loop','Yes / No','Yes: a NEXT for an outer loop closes the inner ones or gives an error. No: NEXT looks only at its own variable.'),
+ (21,'FOR_REENTRY',4,8,'FOR on a variable that already is a loop variable','Restarts the loop / Opens a nested loop / Error','What happens when a second FOR uses the variable of a loop that is still open.'),
+ (22,'GOSUB_NESTING',9,1,'Nested subroutine calls','Yes / No','Whether a subroutine can call another; the depth is in the table Loops and subroutines in memory.'),
+ (23,'GOSUB_RECURSION',9,2,'A subroutine can call itself','Yes / No',NULL),
  (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.');
 
 -- Rules that link actions to the tables an entry uses (view v_entry_table_kind).
@@ -257,7 +267,9 @@ SELECT a.id, k.id FROM action a JOIN table_kind k ON
   OR (a.code IN ('VAR_LET', 'IO_INPUT', 'FLOW_FOR', 'FLOW_NEXT', 'VAR_DIM', 'VAR_CLEAR', 'DATA_READ')
       AND k.code = 'VARIABLE_LAYOUT')
   OR (a.code IN ('FLOW_GOTO', 'FLOW_GOSUB', 'FLOW_ON_GOTO', 'PROG_RUN', 'PROG_LIST', 'FLOW_CONTINUE', 'FLOW_RETURN',
-                 'TAPE_SAVE', 'TAPE_LOAD') AND k.code = 'PROGRAM_LAYOUT');
+                 'TAPE_SAVE', 'TAPE_LOAD') AND k.code = 'PROGRAM_LAYOUT')
+  OR (a.code IN ('FLOW_FOR', 'FLOW_NEXT', 'FLOW_GOSUB', 'FLOW_RETURN', 'FN_DEFINE', 'FN_CALL', 'FN_END')
+      AND k.code = 'CONTROL_STRUCTURES');
 
 -- Notes derived from the dialect features (view v_entry_feature_note).
 INSERT INTO feature_note_rule (feature_kind_id, selector, selector_value, target)
@@ -287,6 +299,14 @@ FROM feature_kind k JOIN (
     UNION ALL SELECT 'ARRAY_BASE', 'ACTION', 'VAR_LET', 'NOTE'
     UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_DIM', 'NOTE'
     UNION ALL SELECT 'STRING_STORAGE', 'ACTION', 'VAR_LET', 'NOTE'
+    UNION ALL SELECT 'FOR_STEP', 'ACTION', 'FLOW_FOR', 'NOTE'
+    UNION ALL SELECT 'NEXT_VARIABLE', 'ACTION', 'FLOW_NEXT', 'NOTE'
+    UNION ALL SELECT 'FOR_LIMIT_EVALUATED', 'ACTION', 'FLOW_FOR', 'NOTE'
+    UNION ALL SELECT 'FOR_VALUE_AFTER_LOOP', 'ACTION', 'FLOW_NEXT', 'NOTE'
+    UNION ALL SELECT 'FOR_NESTING_CHECK', 'ACTION', 'FLOW_NEXT', 'NOTE'
+    UNION ALL SELECT 'FOR_REENTRY', 'ACTION', 'FLOW_FOR', 'NOTE'
+    UNION ALL SELECT 'GOSUB_NESTING', 'ACTION', 'FLOW_GOSUB', 'NOTE'
+    UNION ALL SELECT 'GOSUB_RECURSION', 'ACTION', 'FLOW_GOSUB', 'NOTE'
 ) r ON r.code = k.code;
 
 
@@ -329,3 +349,16 @@ INSERT INTO ascii_control (code, abbreviation, name, aliases) VALUES
     (30, 'RS', 'Record Separator', NULL),
     (31, 'US', 'Unit Separator', NULL),
     (127, 'DEL', 'Delete', 'RUBOUT (Teletype)');
+
+-- Control structures: the kinds a dialect can have (table control_structure_kind).
+INSERT INTO control_structure_kind (id, code, name, description, position) VALUES
+ (1,'FOR','Counted loop','FOR ... NEXT: loop variable, limit, step, return line.',1),
+ (2,'GOSUB','Subroutine call','GOSUB ... RETURN: the return address of each open call.',2),
+ (3,'WHILE','Loop with a test at the start','WHILE ... WEND.',3),
+ (4,'DO','Loop with a test at either end','DO ... LOOP (WHILE or UNTIL at the start or at the end).',4),
+ (5,'REPEAT','Loop with a test at the end','REPEAT ... UNTIL.',5),
+ (6,'USER_FUNCTION','Single-line user function','DEF FN: the call of a function defined in one line, with its parameter.',6),
+ (7,'PROCEDURE','Procedure or multi-line function','DEF PROC / DEF FN ... FNEND: parameters, local variables, return.',7),
+ (8,'ON_ERROR','Error handler','ON ERROR GOTO / GOSUB / RESUME: the handler in force and the place to resume.',8),
+ (9,'BLOCK','Multi-line conditional block','BEGIN ... BEND (Commodore BASIC 7.0), IF ... ENDIF and similar: the statements of a THEN or ELSE part spread over several lines, and what happens to them when the test is false.',9),
+ (10,'CASE','Multi-way choice','CASE ... WHEN ... OTHERWISE ... ENDCASE (BBC BASIC), ON ... GOTO and similar: how the value is compared with the alternatives, whether more than one branch can run, and the block of each branch.',10);

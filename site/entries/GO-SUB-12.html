@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GO SUB · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -59,6 +59,8 @@
     <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
 <small>— Accepts an expression</small></p>
     <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
       <li><span class="dia">Apple I BASIC D</span>
@@ -70,15 +72,15 @@
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Line)</small> <small>— Accepts an expression</small></div><div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small> <span class="tag">partial</span> <small>— Subroutine at the start of program area P0-P9</small></div></li>
       <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200016.html">GOSUB</a></div></li>
+<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
       <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200016.html">GOSUB</a></div></li>
+<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
       <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200071.html">GOSUB</a></div></li>
+<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
       <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200071.html">GOSUB</a></div></li>
+<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/GOSUB-200016.html">GOSUB</a></div></li>
+<div class="eq-item"><a href="../entries/GOSUB-200108.html">GOSUB</a></div></li>
     </ul>
   </div>
 </section>
@@ -86,6 +88,7 @@
 <h2>Tables</h2>
 <ul class="entry-tables">
   <li><a href="../dialects/SINCLAIR_ZX80_4K.html#program">Program in memory</a>      <small>— action FLOW_GOSUB</small></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_GOSUB</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -97,7 +100,7 @@
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
       <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
-      <td>No room for the return address. <span class="tag warning">to verify</span></td></tr>
+      <td>Fewer than 6 bytes free after the return address is stacked.</td></tr>
   <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
       <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   </tbody>
@@ -123,7 +126,10 @@
 9/20</pre></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Subroutines can call themselves.</p></div>
+<div class="md"><p>Subroutines can call themselves.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Nested subroutine calls</a>: <code>Yes</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">A subroutine can call itself</a>: <code>Yes</code></li>
+</ul>
 <h2>Related entries</h2>
 <ul><li>Closed by: <a href="../entries/RETURN-13.html">RETURN</a></li></ul>
 
@@ -135,8 +141,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

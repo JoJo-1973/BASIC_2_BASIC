@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Casio FX-700P BASIC · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795908320">
+<link rel="stylesheet" href="../static/style.css?v=1795974311">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -36,15 +36,15 @@
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">47</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">471</td></tr>
+      <td class="num">479</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">15</td></tr>
+      <td class="num">23</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">87</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">889</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">905</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -1220,7 +1220,7 @@ TAN 45</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>471</small></h2>
+<h2 id="evidence">Evidence <small>479</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
@@ -1241,6 +1241,10 @@ TAN 45</code></td></tr>
   <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
 <td class="num">3</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">3</td></tr>
   <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
+<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
+  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
+<td class="num"></td><td class="num hot">6</td><td class="num"></td><td class="num"></td>      <td class="num">6</td></tr>
+  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
 <td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
@@ -1493,15 +1497,35 @@ TAN 45</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">program</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#variables">variables</a></li>
 </ul>
+<h3 id="ev-memory_pointer">Memory pointers <small>6 not tested</small></h3>
 
-<h2 id="features">Features <small>15</small></h2>
-<h3>Missing answers <small>0</small></h3>
-<p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>15</small></h3>
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">PROGRAM_START</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">PROGRAM_END</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">STRING_START</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">STRING_END</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">MEMORY_Z</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">MEMORY_A</a></li>
+</ul>
+<h3 id="ev-control_structure">Loops and subroutines in memory <small>2 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#control">Counted loop</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#control">Subroutine call</a></li>
+</ul>
+
+<h2 id="features">Features <small>23</small></h2>
+<h3>Missing answers <small>3</small></h3>
+
+<table>
+  <thead><tr><th>Section</th><th>Feature</th></tr></thead>
+  <tbody><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value of the loop variable after the last iteration</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">NEXT must match the innermost open loop</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">FOR on a variable that already is a loop variable</a></td></tr></tbody>
+</table>
+<h3>Answers to verify <small>20</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Range of line numbers</a></td><td><code>1-9999</code> <small>A line with the same number as an existing one replaces it.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Statement separator</a></td><td><code>:</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">LET keyword</a></td><td><code>Absent</code> <small>There is no LET keyword: an assignment is written <code>variable = expression</code>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How a value used as a condition is read</a></td><td><code>Comparison only</code> <small>IF needs a comparison; a number alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (the decimal part is cut off)</code> <small>Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Modal keyboard for entering keywords</a></td><td><code>Both</code> <small>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Width of the fixed tabulation zones</a></td><td><code>None</code> <small>No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>CSR n (0-11) inside PRINT shows the next item from position n.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Lowest array subscript</a></td><td><code>0</code> <small>There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How string variables are stored</a></td><td><code>Fixed</code> <small>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual).</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Range of line numbers</a></td><td><code>1-9999</code> <small>A line with the same number as an existing one replaces it.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Statement separator</a></td><td><code>:</code></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/CASIO_FX700P.html#features">LET keyword</a></td><td><code>Absent</code> <small>There is no LET keyword: an assignment is written <code>variable = expression</code>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a></td><td><code>None</code> <small>Comparisons can only be written in IF: they produce no value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How a value used as a condition is read</a></td><td><code>Comparison only</code> <small>IF needs a comparison; a number alone is not a condition.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (the decimal part is cut off)</code> <small>Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>From the PokecomGO2 simulator (source [9]): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR ... TO ... STEP (manual).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">The variable after NEXT</a></td><td><code>Required</code> <small>NEXT is followed by the variable of the loop (manual).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/CASIO_FX700P.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Modal keyboard for entering keywords</a></td><td><code>Both</code> <small>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Width of the fixed tabulation zones</a></td><td><code>None</code> <small>No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>CSR n (0-11) inside PRINT shows the next item from position n.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Lowest array subscript</a></td><td><code>0</code> <small>There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/CASIO_FX700P.html#features">How string variables are stored</a></td><td><code>Fixed</code> <small>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/CASIO_FX700P.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/CASIO_FX700P.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>Follows from the stack: a subroutine can call itself within the 8 levels. Not tested.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>6</small></h2>
@@ -1548,7 +1572,7 @@ TAN 45</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795908320"></script>
-<script src="../static/search.js?v=1795908320"></script>
+<script src="../static/search_index.js?v=1795974311"></script>
+<script src="../static/search.js?v=1795974311"></script>
 </body>
 </html>

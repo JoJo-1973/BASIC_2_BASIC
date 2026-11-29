@@ -1,7 +1,7 @@
 """zx80_keys.py - example machine for emu_z80/asm_z80: the keyboard of the Sinclair ZX80.
 
 Usage:  python zx80_keys.py path/to/Sinclair-ZX80.asm [zx80_inkey.asm]
-        (the ROM listing is data/sources/Sinclair-ZX80.asm of the project; zx80_inkey.asm is the INKEY routine)
+        (the ROM listing is data/sources/zx80/Sinclair-ZX80.asm of the project; zx80_inkey.asm is the INKEY routine)
 
 What it shows (the pattern to follow for a new Z80 machine):
 1. assemble the ROM listing (``asm_z80.assemble``): 4096 bytes, all 341 ``Lxxxx`` labels fall at their own address;
