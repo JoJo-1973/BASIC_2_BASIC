@@ -17,7 +17,7 @@ Contract: see tools/testsuite/backends/zx80.py and tests/PROCEDURE.md ("Paste ex
 - expectations: the `expected` text of the example (INFERRED: written from the manuals, not from DTSS-Win); an example with
   no `expected`, or that needs INPUT, is an observation. A line `...` in the expected text stands for any number of lines.
 - reading the log (format of data/sources/dartmouth/DTSS-Win_LOG_sample.txt, md5 46d55860): a block starts at the line
-  `OLD PROGRAM NAME--Tnnn` (OLD prints no READY.); in it, the output of the run is what follows the heading of the line after
+  `OLD PROGRAM NAME--Tnnn` (the name typed at the question) or `OLD Tnnn` (the name typed with the command; OLD prints no READY.); in it, the output of the run is what follows the heading of the line after
   `run` (`Tnnn  hh:mm   MON dd, yyyy`) up to the line `TIME n SECS.`. The echo of the commands (`old`, `list`, `run`, in lower
   case too), the listing, the heading, blank lines and the lines `READY` are dropped; blanks are compared collapsed (the
   lines of the log have trailing blanks and the messages double spaces). Errors are lines of the output ("TOO  MANY  LOOPS     IN 140"): they are
@@ -33,7 +33,7 @@ Contract: see tools/testsuite/backends/zx80.py and tests/PROCEDURE.md ("Paste ex
 """
 import re
 
-NAME_RE = re.compile(r"^\s*OLD PROGRAM NAME--\s*(T\d{3})\s*$", re.I)
+NAME_RE = re.compile(r"^\s*OLD(?:\s+PROGRAM\s+NAME--\s*|\s+)(T\d{3})\s*$", re.I)    # "OLD PROGRAM NAME--T001" or "OLD T001"
 HEAD_RE = re.compile(r"^\s*(T\d{3})\s+\d{1,2}:\d\d\s+[A-Z]{3}\s+\d{1,2},\s*\d{4}\s*$", re.I)
 NO_END_SEEN = "[END MISSING: ILLEGAL NUMBER repeated]"
 END_RE = re.compile(r"^\s*TIME\s+\d+\s+SECS\.?\s*$", re.I)
@@ -85,7 +85,7 @@ class Backend:
                 skipped.append((c["id"], "same program as %s" % names[c["id"]]))
             else:
                 c = dict(c, file=names[c["id"]])
-                if re.search(r"\bINPUT\b", "\n".join(c["lines"])):
+                if re.search(r"\bINPUT\b", "\n".join(c["lines"])) and not c.get("errors"):
                     c["hand"] = True
                     c.pop("screen", None)
                 out.append(c)
@@ -122,7 +122,7 @@ class Backend:
         line feed ("IN " / "01"): those messages (and the stray digits after them) are not part of the output."""
         res, k, seen = [], 0, False
         while k < len(out):
-            if re.match(r"^\s*ILLEGAL NUMBER\s+IN\s*$", out[k]):
+            if re.match(r"^\s*ILLEGAL\s+NUMBER\s+IN\s*$", out[k]):
                 seen = True
                 k += 2 if k + 1 < len(out) and re.match(r"^\s*\d+\s*$", out[k + 1]) else 1
                 continue
@@ -176,6 +176,15 @@ class Backend:
                     out = out[:len(exp)]           # an error case: only the first message(s), the rest is repetition (max 10)
                 found[c["id"] if c else name] = (out, exp, c["id"] if c else name)
         return found
+
+    @staticmethod
+    def not_testable(c):
+        """Reason, or None. The examples of edition 3 (ids `3: ...`) use features that the compiler of February 1965 that
+        DTSS-Win runs does not have (RESTORE, MAT, SGN, INT as floor, minus after a power): when their result differs from the
+        expected one it is NOT TESTABLE here, not a FAIL (a result that matches is still a PASS)."""
+        if str(c["id"]).startswith("3: "):
+            return "edition 3 feature, not run by the February 1965 compiler of DTSS-Win"
+        return None
 
     @staticmethod
     def _expected(c):
