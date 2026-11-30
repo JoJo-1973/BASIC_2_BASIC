@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General Electric GE-235 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1795994191">
+<link rel="stylesheet" href="../static/style.css?v=1796081135">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,7 +48,9 @@
 <section class="firmware" id="firmware">
 <h2>Firmware: Dartmouth Time-Sharing System, Datanet-30 executive (1965) <small>operating system</small></h2>
 <div class="md"><p>The commands of the GE-235 system as in the GE manual [3] appendix C (pp. 39-42, "Control commands"), which matches the program of the Datanet-30 of October 1965 [12]: the communications computer that read the Teletype lines. Details from the listing are INFERRED. The executive treats a line whose first character is a digit as a line of the program and any other line as a command; it looks the command up by its first three characters in a sorted table (ICLST, lines 1256-1325, binary search), so a longer word with the same start is accepted, except NEX, refused so that NEXT is not taken for NEW (lines 2735-2762). A command that needs the program to be stopped (NEW, OLD, RENAME, SCRATCH...) typed during a run only prints the running time, as RUN does [3] p. 41.</p>
-<p>Commands not used by BASIC, named only to say that they exist: EDIT (explains the EDIT commands), STATUS and TTY (state of the Teletype) [3] pp. 41-42; and in the table of the listing BOOTSTRAP, DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, TAPE, TEST, USERS, WARN and WRF (several of them only for the control Teletype of the operators).</p></div><dl class="facts">
+<p>Commands not used by BASIC, named only to say that they exist: EDIT (explains the EDIT commands), STATUS and TTY (state of the Teletype) [3] pp. 41-42; and in the table of the listing BOOTSTRAP, DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, TAPE, TEST, USERS, WARN and WRF (several of them only for the control Teletype of the operators).</p>
+<p>DTSS-Win [8] does not run this executive: its compiler is the original, but its commands are those of a shell of its own ([13] and tests typed on DTSS-Win on 2026-11-30, TESTED). The differences: the commands are abbreviated to three letters (<code>OL</code> is answered <code>WHAT?</code>); NEW, OLD and RENAME may be followed by the program name on the same line (<code>OLD T001</code>), otherwise the prompt is <code>NEW PROGRAM NAME--</code> or <code>OLD PROGRAM NAME--</code> (the listing has PROBLEM), and an empty answer repeats the prompt; OLD of a name that is not saved gives <code>PROGRAM NOT SAVED--name</code>; SAVE refuses a name already saved (<code>PROGRAM ALREADY SAVED, USE REPLACE</code>) and REPLACE overwrites it without a message; UNSAVE name deletes a saved program; LIST of an empty program prints <code>NO PROGRAM.</code> (as the listing [12] line 2358); CAT (CATALOG, which ignores arguments) prints <code>SAVED PROGRAMS, USER NUMBER 999999</code>, the date and the time, then the names in five columns, in alphabetical order; SYSTEM BASIC or SYSTEM ALGOL changes the language and keeps the program in memory; HELLO is ignored; BYE and GOODBYE print <code>OFF AT</code> and the date (the listing [12] prints the time) for a fraction of a second and close the simulator, so the text does not stay in the log; a line with nothing but RETURN prints a blank line and <code>WHAT?</code>. LENGTH and SCRATCH are not recognized (<code>WHAT?</code>), and LISTNH is the same as LIST, with its arguments ignored. The simulator adds REPLACE, TEST (the TEACH system), SPEED n and the library programs, whose names end in ***.</p>
+<p>Read in DTSS.EXE on 2026-12-01 (not tests): the file is the True BASIC Gold 5.5 runtime with the compiled program of the simulator appended, and the strings of that program are in clear. The shell knows 16 words, each taken by its first three letters: HEL, NEW, OLD, LIS, RUN, REN, SAV, REP, SYS, TES, CAT, STO, UNS, BYE, GOO, SPE. This is why LISTNH is read as LIST, and why LENGTH and SCRATCH (LEN, SCR) give <code>WHAT?</code>. Other messages: <code>NO SUCH PROGRAM.</code>, <code>PLEASE SPECIFY A SYSTEM.</code>, <code>PROGRAM NOT YET SAVED, USE SAVE</code> (RENAME of an unsaved program), <code>TEACH TEST ONLY WITH BASIC.</code>, <code>NO TEST PROGRAM FOR name</code>; the end of the session prints <code>OFF AT:</code> with the date (a table of month names JAN..DEC is in the program); CAT adds <code>TIME:</code> to its heading; the default user number is 999999. The compiler is read from BASICCompiler.tru and the TEACH programs from the folder TEACH. The simulator can write a trace of the registers (A, Q, index groups) to a file LoggingFile.tru; how to turn it on is not known.</p></div><dl class="facts">
 <dt>Parsing</dt><dd>whole line: the line is analyzed completely before anything is executed</dd><dt>Prompt</dt><dd><code>READY.</code></dd></dl>
 <p><strong>On an error:</strong></p><div class="md"><p>An unknown command is answered <code>WHAT?</code> (decoded from the listing [12] lines 2882-2886); a command typed before the HELLO sequence is answered <code>YOU HAVE FORGOTTEN TO TYPE -HELLO-...</code> ([12] line 3421).</p></div>
 
@@ -323,7 +325,7 @@ READY.</code></p>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1795994191"></script>
-<script src="../static/search.js?v=1795994191"></script>
+<script src="../static/search_index.js?v=1796081135"></script>
+<script src="../static/search.js?v=1796081135"></script>
 </body>
 </html>

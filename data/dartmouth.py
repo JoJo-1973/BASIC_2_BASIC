@@ -67,6 +67,7 @@ SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_
     ID + k for k in range(1, 11))
 SRC_TTYKB = ID + 11
 SRC_D30 = ID + 12
+SRC_DTSSCMD = ID + 13
 SOURCES = [
     (SRC_MAY64, "BASIC Instruction Manual, May 1964 (First Draft)", "John G. Kemeny, Thomas E. Kurtz",
      "Dartmouth College Computation Center", 1964, "MANUAL", "https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf",
@@ -101,7 +102,8 @@ SOURCES = [
     (SRC_DTSSWIN, "DTSS-Win simulator", "Thomas E. Kurtz", "Dartmouth College", 2007, "WEB",
      "https://dtss.dartmouth.edu/DTSS-Win.zip",
      "True BASIC simulation of the GE-235 running the original BASIC compiler (BASICCOMPILER.TRU, machine code) "
-     "and Algol. Local copy kept by the editor."),
+     "and Algol. DTSS.EXE is the True BASIC Gold 5.5 runtime with the compiled program of the simulator as an overlay (checked on 2026-12-01). Local copy kept by the editor. The compiler is the original; the commands (OLD, NEW, SAVE...) are those "
+     "of a shell of its own, described in [13] and tested on 2026-11-30."),
     (SRC_HOPL, "BASIC (in History of Programming Languages, ed. R. L. Wexelblat)", "Thomas E. Kurtz", "Academic Press",
      1981, "BOOK", "https://doi.org/10.1145/800025.1198404",
      "Kurtz's paper for the ACM HOPL conference of 1978, pp. 515-537: the design of each edition from the 1st to the "
@@ -122,6 +124,12 @@ SOURCES = [
      "Teletype lines and recognized the commands (\"Phase four: forty Teletypes\"). Local copy: "
      "data/sources/dartmouth/D-30 Exec.txt (the line numbers cited are those of the file). Used for the firmware of "
      "the GE-235: what it states is INFERRED from the code."),
+    (SRC_DTSSCMD, "DTSS Commands: the Original-Original Version", "Thomas E. Kurtz", "Dartmouth College", 2007, "WEB",
+     "https://dtss.dartmouth.edu/DTSS-Win.zip",
+     "Three-page guide to the commands of the DTSS-Win simulator [8] (HELLO, NEW, OLD, SAVE, REPLACE, RENAME, CAT, "
+     "LIST, RUN, TEST, STOP, UNSAVE, SYSTEM, BYE, GOODBYE, SPEED), the program library (names ending in ***) and the "
+     "TEACH system. It describes the simulator, not the firmware of the 1960s. Local copy: data/sources/dartmouth/DTSS-Win_Commands.pdf (the "
+     "file that comes with DTSS-Win)."),
 ]
 
 # ---------------------------------------------------------------------
@@ -671,7 +679,10 @@ EXAMPLES_1 = {
               X("Label followed by a value", '10 LET S = 3\n20 PRINT "ROOTS =" S\n30 END', "ROOTS = 3",
                 "No separator is needed between a label and a formula (as in [1] p. 21).")],
     "END": [X("The shortest program", "LET X = (7+8)/3\nPRINT X\nEND", "5",
-              "The first program of the manual, written without line numbers in the preface.", manual=True, page="1")],
+              "The first program of the manual, written without line numbers in the preface. DTSS-Win rejects it: without line "
+              "numbers the compiler prints ILLEGAL NUMBER (test suite, 2026-11-30).", manual=True, page="1"),
+            X("The same with line numbers", "10 LET X = (7+8)/3\n20 PRINT X\n30 END", "5",
+              "Written by Claude from the program of the manual, with the line numbers the compiler needs.")],
     "FOR...TO...STEP": [X("Sum of 100 fifth powers", '10 PRINT "SUM OF 100 FIFTH POWERS."\n20 LET S = 0\n'
                                                      '30 FOR N = 1 TO 100\n40 LET S = S + N↑5\n50 NEXT N\n60 PRINT S\n99 END',
                           None, manual=True, page="9"),
@@ -680,7 +691,8 @@ EXAMPLES_1 = {
     "NEXT": [X("Table of exponentials", '10 PRINT "X", "EXP(X)"\n20 FOR X = 0 TO 20\n30 PRINT X, EXP(X)\n'
                                         '40 NEXT X\n50 END', None, manual=True, page="9")],
     "GO TO": [X("Back to an earlier line", "10 READ X\n20 PRINT X, X↑2\n30 GO TO 10\n40 DATA 1, 2, 3\n99 END",
-                "1             1\n2             4\n3             9", "The program stops when the data are used up.")],
+                "1             1\n2             4\n3             9\nOUT OF DATA IN 10", "The program stops when the data are used "
+                "up; the compiler of February 1965 (DTSS-Win, test suite of 2026-11-30) also prints OUT OF DATA IN 10.")],
     "IF...THEN": [X("Largest value of the sine", "10 LET X0 = 0\n20 LET M = SIN(0)\n30 FOR N = 1 TO 300\n"
                                                   "40 LET X = N/100\n50 IF SIN(X) <= M THEN 100\n60 LET X0 = X\n"
                                                   "70 LET M = SIN(X)\n100 NEXT N\n110 PRINT X0, M\n999 END",
@@ -703,7 +715,8 @@ EXAMPLES_1 = {
     "REM": [X("A remark", "10 REM SQUARES\n20 PRINT 3↑2\n30 END", "9")],
     "SIN": [X("Sine of 30 degrees", "10 PRINT SIN(3.14159265/6)\n20 END", ".5")],
     "COS": [X("Cosine of 0", "10 PRINT COS(0)\n20 END", "1")],
-    "TAN": [X("Tangent", "10 PRINT TAN(.785398)\n20 END", "1")],
+    "TAN": [X("Tangent", "10 PRINT TAN(.785398)\n20 END", "1.",
+              "The value is just under 1, so it is printed as 1. (DTSS-Win, test suite of 2026-11-30).")],
     "ATN": [X("Arc tangent", "10 PRINT 4*ATN(1)\n20 END", "3.14159")],
     "EXP": [X("The number e", "10 PRINT EXP(1)\n20 END", "2.71828")],
     "LOG": [X("Average of 100 logarithms", '10 PRINT "AVERAGE OF 100 LOGS"\n20 LET S = 0\n30 FOR N = 1 TO 100\n'
@@ -936,7 +949,33 @@ FIRMWARE_DTSS = [
                "Commands not used by BASIC, named only to say that they exist: EDIT (explains the EDIT commands), "
                "STATUS and TTY (state of the Teletype) [3] pp. 41-42; and in the table of the listing BOOTSTRAP, "
                "DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, TAPE, TEST, USERS, WARN and WRF "
-               "(several of them only for the control Teletype of the operators).",
+               "(several of them only for the control Teletype of the operators).\n\n"
+               "DTSS-Win [8] does not run this executive: its compiler is the original, but its commands are those of "
+               "a shell of its own ([13] and tests typed on DTSS-Win on 2026-11-30, TESTED). The differences: the "
+               "commands are abbreviated to three letters (`OL` is answered `WHAT?`); NEW, OLD and RENAME may be "
+               "followed by the program name on the same line (`OLD T001`), otherwise the prompt is `NEW PROGRAM "
+               "NAME--` or `OLD PROGRAM NAME--` (the listing has PROBLEM), and an empty answer repeats the prompt; "
+               "OLD of a name that is not saved gives `PROGRAM NOT SAVED--name`; SAVE refuses a name already saved "
+               "(`PROGRAM ALREADY SAVED, USE REPLACE`) and REPLACE overwrites it without a message; UNSAVE name "
+               "deletes a saved program; LIST of an empty program prints `NO PROGRAM.` (as the listing [12] line "
+               "2358); CAT (CATALOG, which ignores arguments) prints `SAVED PROGRAMS, USER NUMBER 999999`, the date "
+               "and the time, then the names in five columns, in alphabetical order; SYSTEM BASIC or SYSTEM ALGOL "
+               "changes the language and keeps the program in memory; HELLO is ignored; BYE and GOODBYE print `OFF AT` "
+               "and the date (the listing [12] prints the time) for a fraction of a second and close the "
+               "simulator, so the text does not stay in the log; a line with nothing but RETURN prints a blank line and `WHAT?`. "
+               "LENGTH and SCRATCH are not recognized (`WHAT?`), and LISTNH is the same as LIST, with its arguments "
+               "ignored. The simulator adds REPLACE, TEST (the TEACH system), SPEED n and the library programs, "
+               "whose names end in ***.\n\n"
+               "Read in DTSS.EXE on 2026-12-01 (not tests): the file is the True BASIC Gold 5.5 runtime with the compiled "
+               "program of the simulator appended, and the strings of that program are in clear. The shell knows 16 words, "
+               "each taken by its first three letters: HEL, NEW, OLD, LIS, RUN, REN, SAV, REP, SYS, TES, CAT, STO, UNS, BYE, "
+               "GOO, SPE. This is why LISTNH is read as LIST, and why LENGTH and SCRATCH (LEN, SCR) give `WHAT?`. "
+               "Other messages: `NO SUCH PROGRAM.`, `PLEASE SPECIFY A SYSTEM.`, `PROGRAM NOT YET SAVED, USE SAVE` "
+               "(RENAME of an unsaved program), `TEACH TEST ONLY WITH BASIC.`, `NO TEST PROGRAM FOR name`; the end of the "
+               "session prints `OFF AT:` with the date (a table of month names JAN..DEC is in the program); CAT adds `TIME:` "
+               "to its heading; the default user number is 999999. The compiler is read from BASICCompiler.tru and the "
+               "TEACH programs from the folder TEACH. The simulator can write a trace of the registers (A, Q, index "
+               "groups) to a file LoggingFile.tru; how to turn it on is not known.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "Asks for the user number, the system, NEW OR OLD and the problem name [3] p. 40:\n\n"
@@ -1245,7 +1284,23 @@ TABLES_2 = [
     ("ERRORS", "COMPLETE", "Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not "
                            "run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of "
                            "February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: "
-                           "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Limits behind them, appendix B p. 55: about two feet of "
+                           "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): `UNDEFINED NUMBER 99` prints the missing "
+                           "number, with no `IN line`; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints "
+                           "`RETURN BEFORE GOSUB IN 10`; `GO TO A` and `GOSUB A` give ILLEGAL NUMBER IN 10; `NEXT 5` gives ILLEGAL VARIABLE; "
+                           "`DIM 5(3)` gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; `PRINT 1 2` prints 12 (the blank is deleted); "
+                           "a line after END gives no END IS NOT LAST; `EXP(1000)` prints 0 with no message; 21 DATA lines of ten numbers give NO END "
+                           "INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and \"CUT PROGRAM OR DIMS.\"; 230 "
+                           "PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program "
+                           "prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. "
+                           "Read in the listing [7] and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): "
+                           "the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through "
+                           "the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; "
+                           "END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); "
+                           "limits found in the code, not yet measured: GOSUB depth = exl - rst = 162 return addresses (routine push, BA-3); nested FOR loops 13 or 14 "
+                           "(table n of 42 words, 3 per loop, check bxh 39,3 in for); numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241); "
+                           "DATA 40 disk records of 256 words (about 5120 numbers, 2 words each); an array element takes 2 words and the arrays grow down from "
+                           "location 8188 (vinit) until they meet the program (ploc), so DIM is limited to about 4000 elements minus the program. "
+                           "Limits behind them, appendix B p. 55: about two feet of "
                            "Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed "
                            "labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list "
                            "and table elements. Messages about the whole program or line, not tied to one statement: "
