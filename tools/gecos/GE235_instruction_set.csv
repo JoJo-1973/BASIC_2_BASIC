@@ -1,0 +1,153 @@
+octal_code;mnemonic;operand;address_modif;type;optional;word_time;manual_ref;description
+0000000;LDA;Y;X;TRANS;;2;VIII-29;Load A-Register
+0100000;ADD;Y;X;ARITH;*;2;VIII-16;Decimal Add to A
+0100000;ADD;Y;X;ARITH;;2;VIII-4;Add to A
+0200000;SUB;Y;X;ARITH;*;2;VIII-17;Decimal Subtract From A
+0200000;SUB;Y;X;ARITH;;2;VIII-4;Subtract From A
+0200000;WEF;;T;MAG;;6;MAG;Write Mag Tape End Of File (TT00000)
+0200000;WTD;M,N;T;MAG;;6;MAG;Write Mag Tape Decimal (TTNNNNN)
+0300000;STA;Y;X;TRANS;;2;VIII-30;Store Contents of A
+0300000;WTB;M,N;T;MAG;;6;MAG;Write Mag Tape Binary (TTNNNNN)
+0400000;BXL;K;X;ADMOD;;2;VIII-65;Branch If Index Word Is Low
+0400000;RTD;M,N;T;MAG;;6;MAG;Read Mag Tape Decimal (TTNNNNN)
+0420000;RSD;M;K=1;DOC;;6;DOC;Read Single Document, Sorter 1
+0440000;RDC;M;K=1;DOC;;6;DOC;Read Document and Feed Next Document, Sorter 1
+0460000;PKT;X;K=1;DOC;;6;DOC;Pocket Select, Sorter 1
+0500000;BXH;K;X;ADMOD;;2;VIII-64;Branch If Index Word Is High Or Equal
+0500000;HLT;M;K=1;DOC;;6;DOC;Halt Continuous Feeding, Sorter 1
+0500000;RTB;M,N;T;MAG;;6;MAG;Read Mag Tape Binary (TTNNNNN)
+0520000;ERB;K (K=1);;DOC;;6;DOC;Document Handler 1, End Read Busy (0000000)
+0600000;LDX;Y;X;ADMOD;;3;VIII-66;Load Index Word
+0600000;SLW;N;;PRINT;;6;PRINT;Slew Printer Paper Specified (N) Number of Lines
+0700000;SPB;Y;X;ITAB;;2;VIII-55;Store P Register and Branch
+0X00000;SLT;K;;PRINT;;6;PRINT;Slew Printer Paper To Format Tape (0X00000 / XX00000)
+1000000;DLD;Y;X;TRANS;;3;VIII-29;Double Length Load
+1000000;RRM;C,Y;;DN15;;6;DN15;Read DATANET-15 Remote Message
+1020000;RSD;M;K=2;DOC;;6;DOC;Read Single Document, Sorter 2
+1040000;RDC;M;K=2;DOC;;6;DOC;Read Document and Feed Next Document, Sorter 2
+1060000;PKT;X;K=2;DOC;;6;DOC;Pocket Select, Sorter 2
+1100000;DAD;Y;X;ARITH;*;3;VIII-17;Decimal Double Length Add
+1100000;DAD;Y;X;ARITH;;3;VIII-5;Double Length Add
+1100000;HLT;M;K=2;DOC;;6;DOC;Halt Continuous Feeding, Sorter 2
+1120000;ERB;K (K=2);;DOC;;6;DOC;Document Handler 2, End Read Busy (0000000)
+1200000;DSU;Y;X;ARITH;*;3;VIII-18;Decimal Double Length Subtract
+1200000;DSU;Y;X;ARITH;;3;VIII-6;Double Length Subtract
+1200000;RRF;N,M;K;DSU;;6;DSU;Read Disc Storage Unit File K (00MMMMM)
+1200000;RRT;C,Y;;DN15;;6;DN15;Read DATANET-15 Remote Perforated Tape
+1201000;RRD;N,M;K;DSU;;6;DSU;Read Disc Storage Unit K and Release Arm (00MMMMM)
+1202000;RAW;N (zero);K;DSU;;6;DSU;Read Disc Storage Unit After Write Check (0000000)
+1300000;DST;Y;X;TRANS;;3;VIII-31;Double Length Store
+1300000;ERT;K;T;MAG;;6;MAG;Erase Mag Tape, K Units (HHOKKKK)
+1400000;INX;K;X;ADMOD;;3;VIII-63;Increment Index Word
+1400000;RBD;M,N;T;MAG;;6;MAG;Read Backward Decimal (TTNNNNN)
+1400000;SCN;O;;DN15;;2;DN15;Start Scanning Channels
+1500000;MPY;Y;X;ARITH;;5-7;VIII-8;Multiply
+1500000;RBB;M,N;T;MAG;;6;MAG;Read Backward Binary (TTNNNNN)
+1600000;DVD;Y;X;ARITH;;7-11;VIII-9;Divide
+1600000;BKW;;T;MAG;;6;MAG;Backspace and Position Write Head (TT00000)
+1700000;STX;Y;X;ADMOD;;3;;Store Index Word
+2000000;EXT;Y;X;TRANS;;2;VIII-34;Extract Into A
+2000000;RWD;;T;MAG;;6;MAG;Rewind Mag Tape (TT00000)
+2000000;WPL;Y;N;PRINT;;6;PRINT;Write Print Line (0100000)
+2000000;WRM;C+S,Y;;DN15;;6;DN15;Write DATANET-15 Remote Message
+2100000;CAB;Y;;OPTNL;*;2-3;VIII-60;Compare and Branch
+2100000;WRT;C,Y;;DN15;;6;DN15;Write DATANET-15 Remote Tape
+2200000;DCB;Y;;OPTNL;*;2-5;VIII-60;Double Length Compare and Branch
+2300000;ORY;Y;X;TRANS;;2;VIII-32;OR A Into Y
+2300000;WTS;M,N;T;MAG;;6;MAG;Write Mag Tape Special Binary (TTNNNNN)
+2400000;MOV;Y;;OPTNL;*;4+2N;VIII-35;Move A Block of Data
+2500000;PRF;K (DSU Address);;DSU;;6;DSU;Position Arm of Disc Storage Unit (MMMMMMM)
+2500000;RTS;M,N;T;MAG;;6;MAG;Read Mag Tape Special Binary (TTNNNNN)
+2500004;HCR;;;CDRD;;2;CDRD;Halt Card Reader
+2500005;OFF;;;CONSL;;2;IX-5;Turn Off Typewriter, Perforated Tape Punch, Perforated Tape Reader
+2500006;RPT;;;PAPTP;;2;PAPTP;Read Perforated Tape
+2500006;TYP;;;TYPE;;2;IX-5;Type
+2500006;WPT;;;PAPTP;;2;PAPTP;Punch Perforated Tape
+2500007;TON;;;TYPE;;2;IX-4;Turn On Typewriter
+2500011;RCS;;;CONSL;;2;IX-8;Read Console Switches
+2500013;KON;;;TYPE;;2;IX-4;Turn Typewriter Keyboard On
+2500014;RON;;;PAPTP;;2;PAPTP;Turn On Perforated Tape Reader
+2500015;PON;;;PAPTP;;2;PAPTP;Turn On Perforated Tape Punch
+2500016;HPT;;;PAPTP;;2;PAPTP;Halt Perforated Tape Reader
+2500111;OGA;;;TRANS;;2;VIII-33;OR G Into A-Register
+2500114;SNR;;;OPTNL;*;2;PRINT;Set N-Register To Receive
+2500115;SNT;;;OPTNL;*;2;PRINT;Set N-Register To Transmit
+2500116;TOP;;;PRINT;;2;PRINT;Turn On N-Register Printer Power
+2500P20;SEL;P;;SEL;;4-6;IX-1;Select Priority Control Address
+2504001;LAQ;;;TRANS;;2;VIII-36;Load A-Register From Q-Register
+2504002;LDZ;;;TRANS;;2;VIII-42;Load Zero Into A-Register
+2504004;LQA;;;TRANS;;2;VIII-37;Load Q-Register From A-Register
+2504005;XAQ;;;TRANS;;2;VIII-38;Exchange A and Q-Registers
+2504006;MAQ;;;TRANS;;2;VIII-37;Move A-Register To Q-Register
+2504010;WAI;;;ITAB;;2;VIII-61;Who Am I?
+2504012;NOP;;;ITAB;;2;VIII-45;No Operation
+2504022;LDO;;;TRANS;;2;VIII-42;Load One Into A-Register
+2504032;ADO;;;ARITH;*;2;VIII-19;Decimal Add One to A-Register
+2504032;ADO;;;ARITH;;2;VIII-7;Add One to A-Register
+2504040;CHS;;;ARITH;;2;VIII-44;Change Sign of A-Register
+2504102;LMO;;;TRANS;;2;VIII-43;Load Minus One Into A-Register
+2504112;SBO;;;ARITH;*;2;VIII-20;Decimal Subtract One From A
+2504112;SBO;;;ARITH;;2;VIII-8;Subtract One From A
+2504202;LAC;;;CLOCK;*;2;VIII-38;Load A-Register From C-Register
+2504210;LCA;;;CLOCK;*;2;VIII-39;Load C-Register From A-Register
+2504502;CPL;;;ARITH;;2;VIII-43;Complement A-Register
+2504522;NEG;;;ARITH;;2;VIII-44;Negate A-Register
+2506003;SXG;Y;;ADMOD;*;2;VIII-67;Select Index Register Group (2506YY3)
+2506011;SET;DECMODE;;OPTNL;*;2;VIII-15;Set Decimal Mode
+2506012;SET;BINMODE;;OPTNL;*;2;VIII-16;Set Binary Mode (G-6 prints BIMODE, the alphabetical list BINMODE)
+2506015;SET;PST;;API;;2;IX-10;Set Priority Start
+2506016;SET;PBK;;API;;2;IX-10;Set Priority Break
+250YY00;RCD;Y;;CDRD;;2;CDRD;Read Punched Card Decimal
+250YY01;RCB;;;CDRD;;2;CDRD;Read Punched Card Binary
+250YY02;WCD;Y;;CDPUN;;2;CDPUN;Punch Card Decimal
+250YY03;WCB;Y;;CDPUN;;2;CDPUN;Punch Card Binary
+250YY10;RCF;Y;;CDRD;;2;CDRD;Read Punched Card Full
+250YY12;RCM;Y;;CDRD;;2;CDRD;Read Punched Card Mixed Modes, Alphanumeric and Binary
+250YY17;WCF;Y;;CDPUN;;2;CDPUN;Punch Card Full
+2510000;SRA;K;;SHIFT;;2-5;VIII-46;Shift Right A-Register
+2510040;SCA;K;;SHIFT;;2-5;VIII-49;Shift Circular A
+2510100;SNA;K;;SHIFT;;2-5;VIII-51;Shift N and A Right
+2510400;SAN;K;;SHIFT;;2-5;VIII-50;Shift A and N Right
+2511000;SRD;K;;SHIFT;;2-5;VIII-48;Shift Right Double A-Register
+2511100;NAQ;K;;SHIFT;;2-5;VIII-52;Shift N, A and Q Right
+2511200;SCD;K;;SHIFT;;2-5;VIII-50;Shift Circular Double A
+2511400;ANQ;K;;SHIFT;;2-5;VIII-51;Shift A Into N and Q
+2512000;SLA;K;;SHIFT;;2-5;VIII-47;Shift Left A-Register
+2512200;SLD;K;;SHIFT;;2-5;VIII-49;Shift Left Double A-Register
+2513000;NOR;K;;SHIFT;;3-6;VIII-52;Normalize A-Register
+2513200;DNO;K;;SHIFT;;3-6;VIII-54;Double Length Normalize
+2514000;BOD;;;ITAB;;2;VIII-57;Branch On Odd
+2514001;BMI;;;ITAB;;2;VIII-57;Branch on Minus
+2514002;BZE;;;ITAB;;2;VIII-58;Branch on Zero
+2514003;BOV;;;ITAB;;2;VIII-57;Branch on Overflow
+2514004;BPE;;;ITAB;;2;VIII-58;Branch on Parity Error
+2514005;BNR;;;CONSL;;2;IX-5;Branch on N-Register Ready
+2514006;BCR;;;CDRD;;2;CDRD;Branch on Card Reader Ready
+2514007;BPR;;;CDPUN;;2;CDPUN;Branch on Card Punch Ready
+2600000;BRU;Y;X;ITAB;;1;VIII-55;Branch Unconditionally
+2700000;STO;Y;X;TRANS;;2;VIII-32;Store Operand Address
+3000000;FLD;Y;;AAU;;3;AAU;Floating Point Load
+30YYYYY;WFL;Y,X;N;PRINT;;6;PRINT;Print Format Line (WPL) (01XXXXX)
+3100000;FAD;Y;;AAU;;4-6;AAU;Floating Point Add - Normalized / 4-5 Unnormalized / 3 Double Precision Fixed Point Add
+3100001;SET;TRPMODE;;AAU;;1;AAU;Set AAU Trapping Mode On
+3100002;MAQ;A;;AAU;;1;AAU;Move AX to QX
+3100004;ROV;;;AAU;;1;AAU;Reset AAU Overflow Hold
+3100005;NOX;;;AAU;;2;AAU;Normalize AX and QX
+3100010;SET;NFLPOINT;;AAU;;1;AAU;Set AAU Normalized Floating Point Mode
+3200000;FSU;Y;;AAU;;4-6;AAU;Floating Point Subtract - Normalized / 4-5 Unnormalized / 3 Double Precision Fixed Point Subtract
+3200001;SET;NTPMODE;;AAU;;1;AAU;Set AAU Trapping Mode Off
+3200002;LQA;A;;AAU;;1;AAU;Load QX From AX
+3200004;RUN;;;AAU;;1;AAU;Reset AAU Underflow Hold
+3200005;CAX;;;AAU;;1;AAU;Clear AX-Register
+3200010;SET;UFLPOINT;;AAU;;1;AAU;Set AAU Unnormalized Floating Point Mode
+3300000;FST;Y;;AAU;;3;AAU;Floating Point Store
+3500000;FMP;Y;;AAU;;5-9;AAU;Floating Point Multiply - Normalized / Unnormalized / 5-10 Double Precision Fixed Point Multiply
+3500000;RBS;M,N;T;MAG;;6;MAG;Read Backward Special Binary (TTNNNNN)
+3500002;XAQA;A;;AAU;;1;AAU;Exchange AX and QX (the alphabetical list prints XAQ A)
+3500004;RIN;;;AAU;;1;AAU;Reset AAU Indicators
+3500005;CQX;;;AAU;;1;AAU;Clear QX-Register
+3500010;SET;FIXPOINT;;AAU;;1;AAU;Set AAU Fixed Point Mode
+3600000;FDV;Y;;AAU;;12-13;AAU;Floating Point Divide - Normalized / Unnormalized / 16-17 Double Precision Fixed Point Divide
+3600002;LAQ;A;;AAU;;1;AAU;Load AX From QX
+3700000;WRF;N,M;K;DSU;;6;DSU;Write Disc Storage File K (00MMMMM)
+3701000;WRD;N,M;K;DSU;;6;DSU;Write Disc Storage File K and Release Arm (00MMMMM)

@@ -68,6 +68,7 @@ SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_
 SRC_TTYKB = ID + 11
 SRC_D30 = ID + 12
 SRC_DTSSCMD = ID + 13
+SRC_GE235 = ID + 14
 SOURCES = [
     (SRC_MAY64, "BASIC Instruction Manual, May 1964 (First Draft)", "John G. Kemeny, Thomas E. Kurtz",
      "Dartmouth College Computation Center", 1964, "MANUAL", "https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf",
@@ -98,7 +99,11 @@ SOURCES = [
      "the 3rd edition (it already has INPUT). Local copy: data/sources/dartmouth/BA-1.txt, BA-2.txt, BA-3.txt (the "
      "\"Page\" numbers cited are those of the transcription). Scan of the printed listing: "
      "data/sources/dartmouth/BASIC Compiler.pdf (134 pages, from https://dtss.dartmouth.edu/scans/BASIC/; PDF page = "
-     "listing page + 6, e.g. table s2 on PDF pages 125-126) and Basic_Rescans.pdf (4 pages)."),
+     "listing page + 6, e.g. table s2 on PDF pages 125-126) and Basic_Rescans.pdf (4 pages). "
+     "In the lineage tree (taxonomy chat, 2026-12-01) this compiler is the node \"Telebasic rev. 1\" (code DARTMOUTH_TELEBASIC_REV_1, level VERSION, "
+     "between the 2nd and the 3rd edition, placement inferred from functions and date, reservation 21: Kurtz says work on the 3rd edition stopped in 1965, "
+     "so it may be an unfinished state of the 3rd edition rather than its ancestor). The TEACH difference is only a note, not a separate node. "
+     "No dialect row exists for it in this database."),
     (SRC_DTSSWIN, "DTSS-Win simulator", "Thomas E. Kurtz", "Dartmouth College", 2007, "WEB",
      "https://dtss.dartmouth.edu/DTSS-Win.zip",
      "True BASIC simulation of the GE-235 running the original BASIC compiler (BASICCOMPILER.TRU, machine code) "
@@ -130,6 +135,10 @@ SOURCES = [
      "LIST, RUN, TEST, STOP, UNSAVE, SYSTEM, BYE, GOODBYE, SPEED), the program library (names ending in ***) and the "
      "TEACH system. It describes the simulator, not the firmware of the 1960s. Local copy: data/sources/dartmouth/DTSS-Win_Commands.pdf (the "
      "file that comes with DTSS-Win)."),
+    (SRC_GE235, "GE-235 Central Processor Reference Manual (CPB-374, March 1964)", None, "General Electric", 1964,
+     "MANUAL", None,
+     "Scan of 350 pages. Appendix E-1 (PDF page 317) lists the characters of the GE-235 with their Hollerith "
+     "punches and their BCD codes in memory (octal). Local copy: data/sources/dartmouth/235 CPU Reference.pdf."),
 ]
 
 # ---------------------------------------------------------------------
@@ -610,10 +619,12 @@ ENTRIES_1 = [
     E("/", "OPERATOR", "Division.", [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], prec=3, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       notes="`A/B/C` is `(A/B)/C` [2] p. 10. Division by zero is not described in [1] or [2]; the compiler of "
-            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The cause is the simulator (INFERRED from the "
-            "listing [7]): the compiler does not test the divisor, it relies on the divide check of the GE-235, "
-            "whose trap routine (BA-3 lines 499-531) prints DIVISION BY ZERO, gives the largest positive number as the "
-            "result and goes on, as [3] p. 36 describes; DTSS-Win evidently does not raise the divide check.", page="5"),
+            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The cause is not a defect of the simulator "
+            "(INFERRED, emulator of the object code, 2026-12-01): the compiler does not test the divisor and the "
+            "floating-point unit of the GE-235, when the divisor is zero, sets the divide check and leaves the dividend "
+            "in the accumulator, hence 1. The trap routine (BA-3 lines 499-531) would print DIVISION BY ZERO, give the "
+            "largest positive number as the result and go on, as [3] p. 36 describes; the run sets the trap mode, but "
+            "DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW).", page="5"),
     E("+", "OPERATOR", "Addition.", [
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       page="5"),
@@ -1235,7 +1246,9 @@ ENTRIES_2 = [
                "numbers below 0.1 as `X.XXXXXE-Y` unless they fit in six decimal places; integers without a "
                "decimal point [2] pp. 31-35. On DTSS-Win (compiler of February 1965) the exponent is printed after a "
                "space (`5.82077 E-9`, `1.71799 E 8`), and a value that rounds to an integer without being one keeps "
-               "the point (`1.`, `-45.`).",
+               "the point (`1.`, `-45.`). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 "
+               "(ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the "
+               "emulator of the GE-235, 2026-12-01; the test chat is asked to confirm it).",
          page="31-35", src=None),
 ]
 ENTRY_ERRORS_2 = {}
@@ -1296,10 +1309,41 @@ TABLES_2 = [
                            "the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through "
                            "the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; "
                            "END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); "
-                           "limits found in the code, not yet measured: GOSUB depth = exl - rst = 162 return addresses (routine push, BA-3); nested FOR loops 13 or 14 "
-                           "(table n of 42 words, 3 per loop, check bxh 39,3 in for); numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241); "
-                           "DATA 40 disk records of 256 words (about 5120 numbers, 2 words each); an array element takes 2 words and the arrays grow down from "
-                           "location 8188 (vinit) until they meet the program (ploc), so DIM is limited to about 4000 elements minus the program. "
+                           "limits found in the object code and the listing (INFERRED, 2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): "
+                           "GOSUB: 162 words of stack (`rst` to `exl`, one word per level, `push` tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); "
+                           "on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); "
+                           "FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots "
+                           "(irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); "
+                           "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers; a constant has at most 16 characters (ILLEGAL CONSTANT); "
+                           "DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is "
+                           "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win accepted 2000 and refused 5000; the limits of each "
+                           "single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. "
+                           "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, "
+                           "which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): "
+                           "RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): "
+                           "INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 .041252 .923870 .050263. "
+                           "Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 "
+                           "(below 0.1 only if it fits in 6 decimals) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
+                           "rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. "
+                           "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives minus infinity; INT truncates toward zero; there is no SGN; "
+                           "0^0 = 1, 0^(-1) gives its message and plus infinity, (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
+                           "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message; OVERFLOW not tried. "
+                           "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). "
+                           "Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
+                           "OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), "
+                           "RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), "
+                           "DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), "
+                           "GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again). Compile time (printed with IN nnn, at most 10, "
+                           "the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, "
+                           "DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION "
+                           "(printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG "
+                           "(about 81 lines or more than 150 constants in the object check), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). "
+                           "Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write "
+                           "it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; "
+                           "no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), "
+                           "so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator (INFERRED). Differences between the object and the listing "
+                           "that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, `bxh exl-rst,1` has K = -162, one more pair in table mstab; "
+                           "every other routine and constant of the zone 1400-3667 behaves as in the listing. "
                            "Limits behind them, appendix B p. 55: about two feet of "
                            "Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed "
                            "labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list "
@@ -2599,7 +2643,10 @@ for _e1 in ENTRIES_1 + ENTRIES_2:
 # punches are INFERRED by the reading of the chat Tassonomia: value = zone (none 0, 12 = 16, 11 = 32, 0 = 48) +
 # row (1-9; 8-2 ... 8-7 = 10 ... 15). Only the semicolon is stated by the manual (5-8 multiple punch, [2] p. 50).
 # The same table serves the Teletype version (the codes come from the Datanet-30), so it is the character code of
-# the GE-235: no source says that it is the code of the card reader. Not entered: the codes that are not
+# the GE-235. Checked on 2026-12-01 against appendix E-1 of the GE-235 manual [14] (PDF page 317): for every one
+# of the 57 values the Hollerith punch that the rule above gives is the punch the manual lists for that BCD
+# memory code, so the punches are no longer inferred. What the manual does not say is that Card BASIC reads
+# the cards through this table (the match of the codes makes it very likely). Not entered: the codes that are not
 # characters on a card (bell, carriage return, tab, end of message, space = no punch, line feed, fill).
 CARD_S2 = [  # value, character, name, char_code (ASCII of character_code) or None
     (0, "0", None), (1, "1", None), (2, "2", None), (3, "3", None), (4, "4", None), (5, "5", None), (6, "6", None),
@@ -2640,17 +2687,28 @@ def card_code_rows(layer_id):
                          "brackets are the same character for BASIC." % (61 if v == 12 else 62))
         if v == 28:
             notes.append("The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels "
-                         "are between single quotes [2] p. 50; on the Teletype the same code is the double quote.")
+                         "are between single quotes [2] p. 50; on the Teletype the same code is the double quote "
+                         "(DTSS-Win maps the double quote to it). The manual [14] shows its own symbol, a currency sign "
+                         "(12-4-8).")
         if v == 29:
             notes.append("Marked -63 in s2: deleted from the line, like the blanks (the header of s2).")
+        notes.append("Punch checked on the GE-235 manual [14], appendix E-1: BCD memory code %02o." % v)
         if v in (10, 49):
-            notes.append("s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /).")
+            notes.append("s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /). The manual [14] gives "
+                         "2-8 (code 10) as the Index action of the console typewriter, with no character on cards or "
+                         "printer, so the slash at 10 is the comment of the listing; DTSS-Win reads the apostrophe there.")
+        if v == 11:
+            notes.append("The manual [14] shows # (3-8) here on the printer; the colon is the Teletype reading of the code.")
+        if v == 12:
+            notes.append("The manual [14] shows @ (4-8) on cards and printer.")
+        if v == 15:
+            notes.append("The manual [14] shows the square root sign (7-8) on the console typewriter.")
         if v == 47:
             notes.append("The power: s2 has the up arrow, so it can be punched; the manual does not say how.")
         asc = CARD_ASCII.get(ch, ord(ch) if len(ch) == 1 and ord(ch) < 128 else None)
         rows.append(dict(id=ID + 6000 + k, layer_id=layer_id, machine_id=GE235, character=ch, name=name,
                          punches=punches, value=v, char_code=asc,
-                         notes=" ".join(notes) or None, evidence="MANUAL" if v == 13 else "INFERRED"))
+                         notes=" ".join(notes) or None, evidence="MANUAL"))
     return rows
 
 

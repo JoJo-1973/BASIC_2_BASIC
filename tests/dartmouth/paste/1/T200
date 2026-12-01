@@ -1,0 +1,4 @@
+10 DIM A(5)
+20 DIM A(5)
+30 PRINT 1
+40 END
