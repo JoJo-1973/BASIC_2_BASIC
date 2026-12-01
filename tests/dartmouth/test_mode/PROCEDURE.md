@@ -21,8 +21,8 @@ Case 11 (infinite loop under TEST):
     OLD PIE        (the file of this folder; the name is already PIE, no REN needed)
     TEST
 
-Note with a stopwatch how many seconds pass between pressing Enter after TEST and the message. If after about two
-minutes nothing appears, type STOP and write "no message, stopped by hand". The session log has no TIME line if STOP is used.
+Note with a stopwatch how many seconds pass between pressing Enter after TEST and the message (hypothesis from the object
+code: 64 seconds). If after about two minutes nothing appears, type STOP and write "no message, stopped by hand". The session log has no TIME line if STOP is used.
 
 ## What to give back
 

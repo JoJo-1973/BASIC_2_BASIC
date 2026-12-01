@@ -15,7 +15,7 @@ Tutto il resto dei file è collocato sotto; i nodi con riserva sono in fondo.
 
 ---
 ## 0. TRONCO — Dartmouth BASIC
-- 1ª ed. (mag. 1964) ✔ → 2ª ed. (ott. 1964) ✔ → 3ª ed. (1966) ✔ → 4ª ed. (gen. 1968) ✔ *(già nel database)*; Card BASIC ✔ x (autori Kemeny e Kurtz, 1 ottobre 1964, dal database)
+- 1ª ed. (mag. 1964) ✔ → 2ª ed. (ott. 1964) ✔ → **Telebasic rev. 1** (compilatore di febbraio 1965, nome dall'intestazione del listato; v, da listato e oggetto del compilatore GE-235 di DTSS-Win; ha INPUT, GOSUB annidati e base negativa, non ha RESTORE, MAT, SGN; collocazione dedotta, riserva 21) → 3ª ed. (1966) ✔ → 4ª ed. (gen. 1968) ✔ *(già nel database)*; Card BASIC ✔ x (autori Kemeny e Kurtz, 1 ottobre 1964, dal database)
 
 ## 1. Famiglia Dartmouth (prosecuzione)
 - 5ª ed. (1970) ✔ → 6ª ed. (1971) ✔ → 7ª ed. (1979; una nota precedente della tabella diceva 1980: anno da verificare) ✔
@@ -208,6 +208,7 @@ Radice: **Altair BASIC** 4K/8K/Extended/Disk (1975, 8080) ✔ → **BASIC-80** �
 20. Apple I BASIC: versioni A e B solo da testimonianza (Sander); autore dell'operatore ^ della Huston e attribuzione a Nelson della patch non dichiarati o da deduzione di forum; fatti ricavati con un emulatore non indipendente (INFERITI fino a verifica su POM1, MAME o Replica 1).
 18. C364: la ROM BASIC 318006-01 non è stata confrontata con quella del Plus/4; la mappatura I/O FD2x e l'assenza di una ROM alta sono solo da forum (plus4world).
 16. Oric: Atmos 1984 (Wikipedia) contro 1983 (Linux Format); derivazione Microsoft solo da fonti indirette; autore del BASIC sconosciuto.
+21. Telebasic rev. 1 (compilatore Dartmouth di febbraio 1965): collocato tra 2ª e 3ª edizione dalle funzioni (INPUT, GOSUB annidati, base negativa; non ha RESTORE, MAT, SGN) e dalla data; nessun documento lo assegna a un'edizione. Kurtz dice che lo sviluppo della 3ª edizione si fermò nel 1965: potrebbe essere uno stato incompleto della 3ª. Listato e oggetto differiscono («Changed for TEACH»); prove da disassemblaggio, INFERITE.
 
 ## Controllo finale sugli esclusi (riconciliazione con i 14 file)
 Eseguito su tutte le righe dei 14 file. Dopo la correzione, ogni dialetto citato nei file ha una collocazione nell'albero. Restano fuori solo:

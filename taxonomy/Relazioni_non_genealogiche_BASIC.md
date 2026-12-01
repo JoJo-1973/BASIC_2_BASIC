@@ -40,6 +40,8 @@ Spostate fuori da `Albero_BASIC_definitivo.md` il 27/11/2026: l'albero contiene 
 - Dragon 32/64 ↔ TRS-80 Color Computer ?
 - Olivetti Prodest PC 1 (x86, NEC V40) · Prodest PC 128 = Thomson MO6 · Prodest PC 128 S = Acorn Master Compact ✔?
 - Tangerine: MicroTAN BASIC (1980) ↔ Oric-1 (stesso produttore; parentela del BASIC non documentata) ✔?
+- Card BASIC ↔ Telebasic rev. 1, compilatore Dartmouth di febbraio 1965 (stessa macchina GE-235 e stessa tabella di traduzione dei caratteri s2; il compilatore delle schede non è stato letto) ?
+- Fuori perimetro: DTSS-Win (simulatore di Kurtz, 2003–2007) e l'Executive del D-30 (firmware imitato dalla shell di DTSS-Win) non sono dialetti BASIC: restano fuori dall'albero e da queste relazioni; stanno nel database come firmware e fonti.
 
 ## 5. Affinità di genere
 - Apple Business BASIC ↔ categoria «Business BASIC»: Wikipedia lo include nel gruppo, ma non lo deriva da Basic/Four o Data General (condivide con l'Applesoft solo convenzioni di editing) ✔

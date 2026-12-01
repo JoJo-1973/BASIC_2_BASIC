@@ -3036,7 +3036,7 @@
    "40 END"
   ],
   "title": "GOSUB depth with a counter",
-  "description": "The last number printed is the maximum depth (hypothesis from the listing: 162 or 163). [observation: expected = what DTSS-Win prints]",
+  "description": "The last number printed is the maximum depth (hypothesis from TESTF5: 161). [observation: expected = what DTSS-Win prints]",
   "source": "message block of BASICCOMPILER.TRU decoded by the Dartmouth chat (request of 30/11/2026); format of the line, flow after the error and trigger TO VERIFY: expected = OBSERVED"
  },
  {
@@ -7101,5 +7101,1285 @@
   "title": "line number 10001",
   "description": "Line number 10001 in a normal program; write the message if there is one. [observation: expected = what DTSS-Win prints]",
   "source": "decoded object code of BASICCOMPILER.TRU (Dartmouth chat, request of 1/12/2026); hypothesis from the listing, expected = OBSERVED"
+ },
+ {
+  "id": "R1 RND: 20 values",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 20",
+   "20 PRINT INT(100*RND(1))+1;",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "RND(1) sequence, 1..100",
+  "description": "Hypothesis (GE-235 emulator): 75 20 5 93 6 23 87 7 59 94 35 84 27 31 51 36 25 55 65 96 (check the layout in the 15-character zones). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "R2 RND: 5 values",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 5",
+   "20 PRINT RND(1)",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "RND(1) values",
+  "description": "Hypothesis (GE-235 emulator): .746478 .196324 .041252 .92387 .050263 (trailing zeros dropped: .92387). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "R3 RND: run twice",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT RND(1)",
+   "20 PRINT RND(1)",
+   "30 END"
+  ],
+  "title": "RND restarts at the seed on every RUN",
+  "description": "Hypothesis (GE-235 emulator): type RUN twice in a row after loading (OLD, RUN, RUN): does the sequence restart from the seed? (GUESS gave 75 then 20) [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F1 FORMAT: integers up to 2^30-1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 999999999",
+   "20 PRINT 1000000000",
+   "30 PRINT 1073741823",
+   "40 END"
+  ],
+  "title": "integers printed whole",
+  "description": "Hypothesis (GE-235 emulator): 999999999, 1000000000, 1073741823. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F2 FORMAT: 2^30",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1073741824",
+   "20 END"
+  ],
+  "title": "first integer printed in E form",
+  "description": "Hypothesis (GE-235 emulator): 1.07374 E 9. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F3 FORMAT: small, decimal",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT .000001",
+   "20 PRINT .0999999",
+   "30 END"
+  ],
+  "title": "small numbers",
+  "description": "Hypothesis (GE-235 emulator): .000001 then the E form for .0999999. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F3 FORMAT: 1E-7",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1E-7",
+   "20 END"
+  ],
+  "title": "1E-7 syntax and print",
+  "description": "Hypothesis (GE-235 emulator): E form; if the syntax is refused note the message. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F4 FORMAT: six digits",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1/3",
+   "20 PRINT 22/7",
+   "30 PRINT 3.14159265",
+   "40 END"
+  ],
+  "title": "six significant digits",
+  "description": "Hypothesis (GE-235 emulator): .333333, 3.14286, 3.14159. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F5 FORMAT: rounding at 10^6",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 999999.5",
+   "20 PRINT 999999.4",
+   "30 END"
+  ],
+  "title": "rounding at the edge",
+  "description": "Hypothesis (GE-235 emulator): 1.00000 E 6 and 999999. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F6 FORMAT: rounding to six digits",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 123456.7",
+   "20 PRINT 100000.4",
+   "30 END"
+  ],
+  "title": "six digits and a point",
+  "description": "Hypothesis (GE-235 emulator): 123457. and 100000. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F6 FORMAT: 9.99999E-2",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 9.99999E-2",
+   "20 END"
+  ],
+  "title": "E notation in a constant",
+  "description": "Hypothesis (GE-235 emulator): 9.99999 E-2. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F7 FORMAT: negatives and zero",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT -45.0000003",
+   "20 PRINT 0",
+   "30 PRINT -0.5",
+   "40 END"
+  ],
+  "title": "sign, zero, leading zero dropped",
+  "description": "Hypothesis (GE-235 emulator): -45. then 0 then -.5. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F8 FORMAT: 1E6",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1E6",
+   "20 END"
+  ],
+  "title": "1E6",
+  "description": "Hypothesis (GE-235 emulator): 1.00000 E 6 (or 1000000 if taken as an integer). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F8 FORMAT: 123456789012",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 123456789012",
+   "20 END"
+  ],
+  "title": "twelve digit integer",
+  "description": "Hypothesis (GE-235 emulator): E form. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "F9 FORMAT: PRINT zones",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1,2,3,4,5,6",
+   "20 END"
+  ],
+  "title": "PRINT zones of 15 characters",
+  "description": "Hypothesis (GE-235 emulator): 5 zones of 15, the sixth goes to a new line: write the exact line. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P1 FUNC: SQR negative",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT SQR(-4)",
+   "20 PRINT SQR(4)",
+   "30 END"
+  ],
+  "title": "SQR of a negative number",
+  "description": "Hypothesis (GE-235 emulator): SQUARE ROOT OF NEGATIVE NUMBER, then 2 (seen already). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P2 FUNC: LOG negative",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT LOG(-2)",
+   "20 PRINT LOG(2)",
+   "30 END"
+  ],
+  "title": "LOG of a negative number",
+  "description": "Hypothesis (GE-235 emulator): LOG OF NEGATIVE NUMBER, then .693147 (seen already). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P3 FUNC: LOG of zero",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT LOG(0)",
+   "20 PRINT 2",
+   "30 END"
+  ],
+  "title": "LOG(0)",
+  "description": "Hypothesis (GE-235 emulator): LOG OF ZERO and a very large negative value: write what is printed. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P4 FUNC: INT",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT INT(-7.8)",
+   "20 PRINT INT(7.8)",
+   "30 PRINT INT(-0.5)",
+   "40 END"
+  ],
+  "title": "INT",
+  "description": "Hypothesis (GE-235 emulator): -7 (seen), 7, 0. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P5 POWER: zero to zero",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X=0",
+   "20 LET Y=2",
+   "30 PRINT X^X",
+   "40 PRINT X^Y",
+   "50 END"
+  ],
+  "title": "0^0 and 0^2",
+  "description": "Hypothesis (GE-235 emulator): 1 and 0. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P6 POWER: zero to negative",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X=0",
+   "20 LET Y=-1",
+   "30 PRINT X^Y",
+   "40 PRINT 2",
+   "50 END"
+  ],
+  "title": "0^-1",
+  "description": "Hypothesis (GE-235 emulator): ZERO TO A NEGATIVE POWER and a large value; the program goes on. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P7 POWER: negative base",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X=-2",
+   "20 LET Y=3",
+   "30 LET Z=2",
+   "40 PRINT X^Y",
+   "50 PRINT X^Z",
+   "60 END"
+  ],
+  "title": "(-2)^3 and (-2)^2",
+  "description": "Hypothesis (GE-235 emulator): -8 and 4. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P8 POWER: negative base, 1/2",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X=-2",
+   "20 LET Y=.5",
+   "30 PRINT X^Y",
+   "40 PRINT 2^Y",
+   "50 END"
+  ],
+  "title": "(-2)^.5",
+  "description": "Hypothesis (GE-235 emulator): ABSOLUTE VALUE RAISED TO POWER, then 1.41421. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P9 POWER: negative exponent",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET Y=-2",
+   "20 PRINT 2^Y",
+   "30 END"
+  ],
+  "title": "2^-2 with a variable",
+  "description": "Hypothesis (GE-235 emulator): .25. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P10 DIV: 1/0, 0/0, 5/0",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1/0",
+   "20 PRINT 0/0",
+   "30 PRINT 5/0",
+   "40 PRINT 2",
+   "50 END"
+  ],
+  "title": "division by zero",
+  "description": "Hypothesis (GE-235 emulator): 1/0 gives 1 with no message (seen); write 0/0 and 5/0. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P11 EXP: range",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT EXP(1000)",
+   "20 PRINT EXP(88)",
+   "30 PRINT EXP(89)",
+   "40 PRINT EXP(-90)",
+   "50 END"
+  ],
+  "title": "EXP at the limits",
+  "description": "Hypothesis (GE-235 emulator): EXP(1000) is 0 with no message (seen); write where it goes to 0 or to an E form with a two-digit exponent. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P12 FUNC: SGN",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT SGN(3)",
+   "20 END"
+  ],
+  "title": "SGN does not exist",
+  "description": "Hypothesis (GE-235 emulator): ILLEGAL INSTRUCTION or UNDEFINED FUNCTION. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P13 FUNC: trigonometry",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT ATN(1)*4",
+   "20 PRINT SIN(1)",
+   "30 PRINT COS(1)",
+   "40 PRINT TAN(.785398)",
+   "50 END"
+  ],
+  "title": "ATN, SIN, COS, TAN",
+  "description": "Hypothesis (GE-235 emulator): 3.14159, .841471, .540302, 1. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P14 OVERFLOW: powers of 10",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X=10",
+   "20 LET Y=38",
+   "30 PRINT X^Y",
+   "40 LET Y=39",
+   "50 PRINT X^Y",
+   "60 LET Y=40",
+   "70 PRINT X^Y",
+   "80 END"
+  ],
+  "title": "10^38, 10^39, 10^40",
+  "description": "Hypothesis (GE-235 emulator): value or message OVERFLOW (not proved by the emulator). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "P14 OVERFLOW: 1E38*10",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1E38*10",
+   "20 END"
+  ],
+  "title": "1E38*10",
+  "description": "Hypothesis (GE-235 emulator): value or message OVERFLOW; if E syntax is refused note the message. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "D1 DIM: A(510,1)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(510,1)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(510,1)",
+  "description": "Hypothesis (GE-235 emulator): fails above 511 (write the message and when: compile or RUN). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "D1 DIM: A(511,1)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(511,1)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(511,1)",
+  "description": "Hypothesis (GE-235 emulator): fails above 511 (write the message and when: compile or RUN). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "D1 DIM: A(512,1)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(512,1)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(512,1)",
+  "description": "Hypothesis (GE-235 emulator): fails above 511 (write the message and when: compile or RUN). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "D2 DIM: twice",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 DIM A(5)",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "DIM A(5) twice",
+  "description": "Hypothesis (GE-235 emulator): write whether it is an error. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU run on a GE-235 emulator by the Dartmouth chat (request of 1/12/2026); expected values INFERRED, not proved on DTSS-Win: expected = OBSERVED"
+ },
+ {
+  "id": "M1 SUBSCRIPT: index 5.7",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 LET I=5.7",
+   "30 LET A(I)=1",
+   "40 PRINT \"FINE\"",
+   "50 END"
+  ],
+  "title": "SUBSCRIPT with a fractional index",
+  "description": "Hypothesis: the index is truncated to 5: accepted, prints FINE. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M12 LOOPS: 26 in sequence",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 1",
+   "20 NEXT I",
+   "30 FOR I=1 TO 1",
+   "40 NEXT I",
+   "50 FOR I=1 TO 1",
+   "60 NEXT I",
+   "70 FOR I=1 TO 1",
+   "80 NEXT I",
+   "90 FOR I=1 TO 1",
+   "100 NEXT I",
+   "110 FOR I=1 TO 1",
+   "120 NEXT I",
+   "130 FOR I=1 TO 1",
+   "140 NEXT I",
+   "150 FOR I=1 TO 1",
+   "160 NEXT I",
+   "170 FOR I=1 TO 1",
+   "180 NEXT I",
+   "190 FOR I=1 TO 1",
+   "200 NEXT I",
+   "210 FOR I=1 TO 1",
+   "220 NEXT I",
+   "230 FOR I=1 TO 1",
+   "240 NEXT I",
+   "250 FOR I=1 TO 1",
+   "260 NEXT I",
+   "270 FOR I=1 TO 1",
+   "280 NEXT I",
+   "290 FOR I=1 TO 1",
+   "300 NEXT I",
+   "310 FOR I=1 TO 1",
+   "320 NEXT I",
+   "330 FOR I=1 TO 1",
+   "340 NEXT I",
+   "350 FOR I=1 TO 1",
+   "360 NEXT I",
+   "370 FOR I=1 TO 1",
+   "380 NEXT I",
+   "390 FOR I=1 TO 1",
+   "400 NEXT I",
+   "410 FOR I=1 TO 1",
+   "420 NEXT I",
+   "430 FOR I=1 TO 1",
+   "440 NEXT I",
+   "450 FOR I=1 TO 1",
+   "460 NEXT I",
+   "470 FOR I=1 TO 1",
+   "480 NEXT I",
+   "490 FOR I=1 TO 1",
+   "500 NEXT I",
+   "510 FOR I=1 TO 1",
+   "520 NEXT I",
+   "530 END"
+  ],
+  "title": "TOO MANY LOOPS: 26 FOR in sequence (not nested)",
+  "description": "Hypothesis: the 27th FOR in sequence is refused, 26 are accepted. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M12 LOOPS: 27 in sequence",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 1",
+   "20 NEXT I",
+   "30 FOR I=1 TO 1",
+   "40 NEXT I",
+   "50 FOR I=1 TO 1",
+   "60 NEXT I",
+   "70 FOR I=1 TO 1",
+   "80 NEXT I",
+   "90 FOR I=1 TO 1",
+   "100 NEXT I",
+   "110 FOR I=1 TO 1",
+   "120 NEXT I",
+   "130 FOR I=1 TO 1",
+   "140 NEXT I",
+   "150 FOR I=1 TO 1",
+   "160 NEXT I",
+   "170 FOR I=1 TO 1",
+   "180 NEXT I",
+   "190 FOR I=1 TO 1",
+   "200 NEXT I",
+   "210 FOR I=1 TO 1",
+   "220 NEXT I",
+   "230 FOR I=1 TO 1",
+   "240 NEXT I",
+   "250 FOR I=1 TO 1",
+   "260 NEXT I",
+   "270 FOR I=1 TO 1",
+   "280 NEXT I",
+   "290 FOR I=1 TO 1",
+   "300 NEXT I",
+   "310 FOR I=1 TO 1",
+   "320 NEXT I",
+   "330 FOR I=1 TO 1",
+   "340 NEXT I",
+   "350 FOR I=1 TO 1",
+   "360 NEXT I",
+   "370 FOR I=1 TO 1",
+   "380 NEXT I",
+   "390 FOR I=1 TO 1",
+   "400 NEXT I",
+   "410 FOR I=1 TO 1",
+   "420 NEXT I",
+   "430 FOR I=1 TO 1",
+   "440 NEXT I",
+   "450 FOR I=1 TO 1",
+   "460 NEXT I",
+   "470 FOR I=1 TO 1",
+   "480 NEXT I",
+   "490 FOR I=1 TO 1",
+   "500 NEXT I",
+   "510 FOR I=1 TO 1",
+   "520 NEXT I",
+   "530 FOR I=1 TO 1",
+   "540 NEXT I",
+   "550 END"
+  ],
+  "title": "TOO MANY LOOPS: 27 FOR in sequence (not nested)",
+  "description": "Hypothesis: the 27th FOR in sequence is refused, 26 are accepted. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M16 CONSTANT: 17 characters in DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ X",
+   "20 PRINT X",
+   "30 DATA 12345678901234567",
+   "40 END"
+  ],
+  "title": "ILLEGAL CONSTANT in DATA",
+  "description": "Hypothesis: a constant of 17 characters gives ILLEGAL CONSTANT. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 FORMAT: LET malformed",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET X 5",
+   "20 END"
+  ],
+  "title": "INCORRECT FORMAT with a malformed LET",
+  "description": "Hypothesis: INCORRECT FORMAT. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 LENGTH: 78 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "5 PRINT 1",
+   "10 PRINT 2",
+   "15 PRINT 3",
+   "20 PRINT 4",
+   "25 PRINT 5",
+   "30 PRINT 6",
+   "35 PRINT 7",
+   "40 PRINT 8",
+   "45 PRINT 9",
+   "50 PRINT 10",
+   "55 PRINT 11",
+   "60 PRINT 12",
+   "65 PRINT 13",
+   "70 PRINT 14",
+   "75 PRINT 15",
+   "80 PRINT 16",
+   "85 PRINT 17",
+   "90 PRINT 18",
+   "95 PRINT 19",
+   "100 PRINT 20",
+   "105 PRINT 21",
+   "110 PRINT 22",
+   "115 PRINT 23",
+   "120 PRINT 24",
+   "125 PRINT 25",
+   "130 PRINT 26",
+   "135 PRINT 27",
+   "140 PRINT 28",
+   "145 PRINT 29",
+   "150 PRINT 30",
+   "155 PRINT 31",
+   "160 PRINT 32",
+   "165 PRINT 33",
+   "170 PRINT 34",
+   "175 PRINT 35",
+   "180 PRINT 36",
+   "185 PRINT 37",
+   "190 PRINT 38",
+   "195 PRINT 39",
+   "200 PRINT 40",
+   "205 PRINT 41",
+   "210 PRINT 42",
+   "215 PRINT 43",
+   "220 PRINT 44",
+   "225 PRINT 45",
+   "230 PRINT 46",
+   "235 PRINT 47",
+   "240 PRINT 48",
+   "245 PRINT 49",
+   "250 PRINT 50",
+   "255 PRINT 51",
+   "260 PRINT 52",
+   "265 PRINT 53",
+   "270 PRINT 54",
+   "275 PRINT 55",
+   "280 PRINT 56",
+   "285 PRINT 57",
+   "290 PRINT 58",
+   "295 PRINT 59",
+   "300 PRINT 60",
+   "305 PRINT 61",
+   "310 PRINT 62",
+   "315 PRINT 63",
+   "320 PRINT 64",
+   "325 PRINT 65",
+   "330 PRINT 66",
+   "335 PRINT 67",
+   "340 PRINT 68",
+   "345 PRINT 69",
+   "350 PRINT 70",
+   "355 PRINT 71",
+   "360 PRINT 72",
+   "365 PRINT 73",
+   "370 PRINT 74",
+   "375 PRINT 75",
+   "380 PRINT 76",
+   "385 PRINT 77",
+   "390 PRINT 78",
+   "395 END"
+  ],
+  "title": "PROGRAM TOO LONG: 78 PRINT lines",
+  "description": "Hypothesis: two conflicting hypotheses: (a) the limit is 240 numbered lines; (b) about 81 lines or 150 constants (test gn >= 81). Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 LENGTH: 80 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "5 PRINT 1",
+   "10 PRINT 2",
+   "15 PRINT 3",
+   "20 PRINT 4",
+   "25 PRINT 5",
+   "30 PRINT 6",
+   "35 PRINT 7",
+   "40 PRINT 8",
+   "45 PRINT 9",
+   "50 PRINT 10",
+   "55 PRINT 11",
+   "60 PRINT 12",
+   "65 PRINT 13",
+   "70 PRINT 14",
+   "75 PRINT 15",
+   "80 PRINT 16",
+   "85 PRINT 17",
+   "90 PRINT 18",
+   "95 PRINT 19",
+   "100 PRINT 20",
+   "105 PRINT 21",
+   "110 PRINT 22",
+   "115 PRINT 23",
+   "120 PRINT 24",
+   "125 PRINT 25",
+   "130 PRINT 26",
+   "135 PRINT 27",
+   "140 PRINT 28",
+   "145 PRINT 29",
+   "150 PRINT 30",
+   "155 PRINT 31",
+   "160 PRINT 32",
+   "165 PRINT 33",
+   "170 PRINT 34",
+   "175 PRINT 35",
+   "180 PRINT 36",
+   "185 PRINT 37",
+   "190 PRINT 38",
+   "195 PRINT 39",
+   "200 PRINT 40",
+   "205 PRINT 41",
+   "210 PRINT 42",
+   "215 PRINT 43",
+   "220 PRINT 44",
+   "225 PRINT 45",
+   "230 PRINT 46",
+   "235 PRINT 47",
+   "240 PRINT 48",
+   "245 PRINT 49",
+   "250 PRINT 50",
+   "255 PRINT 51",
+   "260 PRINT 52",
+   "265 PRINT 53",
+   "270 PRINT 54",
+   "275 PRINT 55",
+   "280 PRINT 56",
+   "285 PRINT 57",
+   "290 PRINT 58",
+   "295 PRINT 59",
+   "300 PRINT 60",
+   "305 PRINT 61",
+   "310 PRINT 62",
+   "315 PRINT 63",
+   "320 PRINT 64",
+   "325 PRINT 65",
+   "330 PRINT 66",
+   "335 PRINT 67",
+   "340 PRINT 68",
+   "345 PRINT 69",
+   "350 PRINT 70",
+   "355 PRINT 71",
+   "360 PRINT 72",
+   "365 PRINT 73",
+   "370 PRINT 74",
+   "375 PRINT 75",
+   "380 PRINT 76",
+   "385 PRINT 77",
+   "390 PRINT 78",
+   "395 PRINT 79",
+   "400 PRINT 80",
+   "405 END"
+  ],
+  "title": "PROGRAM TOO LONG: 80 PRINT lines",
+  "description": "Hypothesis: two conflicting hypotheses: (a) the limit is 240 numbered lines; (b) about 81 lines or 150 constants (test gn >= 81). Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 LENGTH: 81 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "5 PRINT 1",
+   "10 PRINT 2",
+   "15 PRINT 3",
+   "20 PRINT 4",
+   "25 PRINT 5",
+   "30 PRINT 6",
+   "35 PRINT 7",
+   "40 PRINT 8",
+   "45 PRINT 9",
+   "50 PRINT 10",
+   "55 PRINT 11",
+   "60 PRINT 12",
+   "65 PRINT 13",
+   "70 PRINT 14",
+   "75 PRINT 15",
+   "80 PRINT 16",
+   "85 PRINT 17",
+   "90 PRINT 18",
+   "95 PRINT 19",
+   "100 PRINT 20",
+   "105 PRINT 21",
+   "110 PRINT 22",
+   "115 PRINT 23",
+   "120 PRINT 24",
+   "125 PRINT 25",
+   "130 PRINT 26",
+   "135 PRINT 27",
+   "140 PRINT 28",
+   "145 PRINT 29",
+   "150 PRINT 30",
+   "155 PRINT 31",
+   "160 PRINT 32",
+   "165 PRINT 33",
+   "170 PRINT 34",
+   "175 PRINT 35",
+   "180 PRINT 36",
+   "185 PRINT 37",
+   "190 PRINT 38",
+   "195 PRINT 39",
+   "200 PRINT 40",
+   "205 PRINT 41",
+   "210 PRINT 42",
+   "215 PRINT 43",
+   "220 PRINT 44",
+   "225 PRINT 45",
+   "230 PRINT 46",
+   "235 PRINT 47",
+   "240 PRINT 48",
+   "245 PRINT 49",
+   "250 PRINT 50",
+   "255 PRINT 51",
+   "260 PRINT 52",
+   "265 PRINT 53",
+   "270 PRINT 54",
+   "275 PRINT 55",
+   "280 PRINT 56",
+   "285 PRINT 57",
+   "290 PRINT 58",
+   "295 PRINT 59",
+   "300 PRINT 60",
+   "305 PRINT 61",
+   "310 PRINT 62",
+   "315 PRINT 63",
+   "320 PRINT 64",
+   "325 PRINT 65",
+   "330 PRINT 66",
+   "335 PRINT 67",
+   "340 PRINT 68",
+   "345 PRINT 69",
+   "350 PRINT 70",
+   "355 PRINT 71",
+   "360 PRINT 72",
+   "365 PRINT 73",
+   "370 PRINT 74",
+   "375 PRINT 75",
+   "380 PRINT 76",
+   "385 PRINT 77",
+   "390 PRINT 78",
+   "395 PRINT 79",
+   "400 PRINT 80",
+   "405 PRINT 81",
+   "410 END"
+  ],
+  "title": "PROGRAM TOO LONG: 81 PRINT lines",
+  "description": "Hypothesis: two conflicting hypotheses: (a) the limit is 240 numbered lines; (b) about 81 lines or 150 constants (test gn >= 81). Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 LENGTH: 82 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "5 PRINT 1",
+   "10 PRINT 2",
+   "15 PRINT 3",
+   "20 PRINT 4",
+   "25 PRINT 5",
+   "30 PRINT 6",
+   "35 PRINT 7",
+   "40 PRINT 8",
+   "45 PRINT 9",
+   "50 PRINT 10",
+   "55 PRINT 11",
+   "60 PRINT 12",
+   "65 PRINT 13",
+   "70 PRINT 14",
+   "75 PRINT 15",
+   "80 PRINT 16",
+   "85 PRINT 17",
+   "90 PRINT 18",
+   "95 PRINT 19",
+   "100 PRINT 20",
+   "105 PRINT 21",
+   "110 PRINT 22",
+   "115 PRINT 23",
+   "120 PRINT 24",
+   "125 PRINT 25",
+   "130 PRINT 26",
+   "135 PRINT 27",
+   "140 PRINT 28",
+   "145 PRINT 29",
+   "150 PRINT 30",
+   "155 PRINT 31",
+   "160 PRINT 32",
+   "165 PRINT 33",
+   "170 PRINT 34",
+   "175 PRINT 35",
+   "180 PRINT 36",
+   "185 PRINT 37",
+   "190 PRINT 38",
+   "195 PRINT 39",
+   "200 PRINT 40",
+   "205 PRINT 41",
+   "210 PRINT 42",
+   "215 PRINT 43",
+   "220 PRINT 44",
+   "225 PRINT 45",
+   "230 PRINT 46",
+   "235 PRINT 47",
+   "240 PRINT 48",
+   "245 PRINT 49",
+   "250 PRINT 50",
+   "255 PRINT 51",
+   "260 PRINT 52",
+   "265 PRINT 53",
+   "270 PRINT 54",
+   "275 PRINT 55",
+   "280 PRINT 56",
+   "285 PRINT 57",
+   "290 PRINT 58",
+   "295 PRINT 59",
+   "300 PRINT 60",
+   "305 PRINT 61",
+   "310 PRINT 62",
+   "315 PRINT 63",
+   "320 PRINT 64",
+   "325 PRINT 65",
+   "330 PRINT 66",
+   "335 PRINT 67",
+   "340 PRINT 68",
+   "345 PRINT 69",
+   "350 PRINT 70",
+   "355 PRINT 71",
+   "360 PRINT 72",
+   "365 PRINT 73",
+   "370 PRINT 74",
+   "375 PRINT 75",
+   "380 PRINT 76",
+   "385 PRINT 77",
+   "390 PRINT 78",
+   "395 PRINT 79",
+   "400 PRINT 80",
+   "405 PRINT 81",
+   "410 PRINT 82",
+   "415 END"
+  ],
+  "title": "PROGRAM TOO LONG: 82 PRINT lines",
+  "description": "Hypothesis: two conflicting hypotheses: (a) the limit is 240 numbered lines; (b) about 81 lines or 150 constants (test gn >= 81). Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M19 LENGTH: 100 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "5 PRINT 1",
+   "10 PRINT 2",
+   "15 PRINT 3",
+   "20 PRINT 4",
+   "25 PRINT 5",
+   "30 PRINT 6",
+   "35 PRINT 7",
+   "40 PRINT 8",
+   "45 PRINT 9",
+   "50 PRINT 10",
+   "55 PRINT 11",
+   "60 PRINT 12",
+   "65 PRINT 13",
+   "70 PRINT 14",
+   "75 PRINT 15",
+   "80 PRINT 16",
+   "85 PRINT 17",
+   "90 PRINT 18",
+   "95 PRINT 19",
+   "100 PRINT 20",
+   "105 PRINT 21",
+   "110 PRINT 22",
+   "115 PRINT 23",
+   "120 PRINT 24",
+   "125 PRINT 25",
+   "130 PRINT 26",
+   "135 PRINT 27",
+   "140 PRINT 28",
+   "145 PRINT 29",
+   "150 PRINT 30",
+   "155 PRINT 31",
+   "160 PRINT 32",
+   "165 PRINT 33",
+   "170 PRINT 34",
+   "175 PRINT 35",
+   "180 PRINT 36",
+   "185 PRINT 37",
+   "190 PRINT 38",
+   "195 PRINT 39",
+   "200 PRINT 40",
+   "205 PRINT 41",
+   "210 PRINT 42",
+   "215 PRINT 43",
+   "220 PRINT 44",
+   "225 PRINT 45",
+   "230 PRINT 46",
+   "235 PRINT 47",
+   "240 PRINT 48",
+   "245 PRINT 49",
+   "250 PRINT 50",
+   "255 PRINT 51",
+   "260 PRINT 52",
+   "265 PRINT 53",
+   "270 PRINT 54",
+   "275 PRINT 55",
+   "280 PRINT 56",
+   "285 PRINT 57",
+   "290 PRINT 58",
+   "295 PRINT 59",
+   "300 PRINT 60",
+   "305 PRINT 61",
+   "310 PRINT 62",
+   "315 PRINT 63",
+   "320 PRINT 64",
+   "325 PRINT 65",
+   "330 PRINT 66",
+   "335 PRINT 67",
+   "340 PRINT 68",
+   "345 PRINT 69",
+   "350 PRINT 70",
+   "355 PRINT 71",
+   "360 PRINT 72",
+   "365 PRINT 73",
+   "370 PRINT 74",
+   "375 PRINT 75",
+   "380 PRINT 76",
+   "385 PRINT 77",
+   "390 PRINT 78",
+   "395 PRINT 79",
+   "400 PRINT 80",
+   "405 PRINT 81",
+   "410 PRINT 82",
+   "415 PRINT 83",
+   "420 PRINT 84",
+   "425 PRINT 85",
+   "430 PRINT 86",
+   "435 PRINT 87",
+   "440 PRINT 88",
+   "445 PRINT 89",
+   "450 PRINT 90",
+   "455 PRINT 91",
+   "460 PRINT 92",
+   "465 PRINT 93",
+   "470 PRINT 94",
+   "475 PRINT 95",
+   "480 PRINT 96",
+   "485 PRINT 97",
+   "490 PRINT 98",
+   "495 PRINT 99",
+   "500 PRINT 100",
+   "505 END"
+  ],
+  "title": "PROGRAM TOO LONG: 100 PRINT lines",
+  "description": "Hypothesis: two conflicting hypotheses: (a) the limit is 240 numbered lines; (b) about 81 lines or 150 constants (test gn >= 81). Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M20 CONSTANTS: 149 in DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ X",
+   "20 PRINT X",
+   "30 DATA 0,1,2,3,4,5,6,7,8,9",
+   "40 DATA 0,1,2,3,4,5,6,7,8,9",
+   "50 DATA 0,1,2,3,4,5,6,7,8,9",
+   "60 DATA 0,1,2,3,4,5,6,7,8,9",
+   "70 DATA 0,1,2,3,4,5,6,7,8,9",
+   "80 DATA 0,1,2,3,4,5,6,7,8,9",
+   "90 DATA 0,1,2,3,4,5,6,7,8,9",
+   "100 DATA 0,1,2,3,4,5,6,7,8,9",
+   "110 DATA 0,1,2,3,4,5,6,7,8,9",
+   "120 DATA 0,1,2,3,4,5,6,7,8,9",
+   "130 DATA 0,1,2,3,4,5,6,7,8,9",
+   "140 DATA 0,1,2,3,4,5,6,7,8,9",
+   "150 DATA 0,1,2,3,4,5,6,7,8,9",
+   "160 DATA 0,1,2,3,4,5,6,7,8,9",
+   "170 DATA 0,1,2,3,4,5,6,7,8",
+   "180 END"
+  ],
+  "title": "PROGRAM TOO LONG: 149 constants",
+  "description": "Hypothesis: hypothesis (b): about 150 constants. Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M20 CONSTANTS: 150 in DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ X",
+   "20 PRINT X",
+   "30 DATA 0,1,2,3,4,5,6,7,8,9",
+   "40 DATA 0,1,2,3,4,5,6,7,8,9",
+   "50 DATA 0,1,2,3,4,5,6,7,8,9",
+   "60 DATA 0,1,2,3,4,5,6,7,8,9",
+   "70 DATA 0,1,2,3,4,5,6,7,8,9",
+   "80 DATA 0,1,2,3,4,5,6,7,8,9",
+   "90 DATA 0,1,2,3,4,5,6,7,8,9",
+   "100 DATA 0,1,2,3,4,5,6,7,8,9",
+   "110 DATA 0,1,2,3,4,5,6,7,8,9",
+   "120 DATA 0,1,2,3,4,5,6,7,8,9",
+   "130 DATA 0,1,2,3,4,5,6,7,8,9",
+   "140 DATA 0,1,2,3,4,5,6,7,8,9",
+   "150 DATA 0,1,2,3,4,5,6,7,8,9",
+   "160 DATA 0,1,2,3,4,5,6,7,8,9",
+   "170 DATA 0,1,2,3,4,5,6,7,8,9",
+   "180 END"
+  ],
+  "title": "PROGRAM TOO LONG: 150 constants",
+  "description": "Hypothesis: hypothesis (b): about 150 constants. Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M20 CONSTANTS: 151 in DATA",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 READ X",
+   "20 PRINT X",
+   "30 DATA 0,1,2,3,4,5,6,7,8,9",
+   "40 DATA 0,1,2,3,4,5,6,7,8,9",
+   "50 DATA 0,1,2,3,4,5,6,7,8,9",
+   "60 DATA 0,1,2,3,4,5,6,7,8,9",
+   "70 DATA 0,1,2,3,4,5,6,7,8,9",
+   "80 DATA 0,1,2,3,4,5,6,7,8,9",
+   "90 DATA 0,1,2,3,4,5,6,7,8,9",
+   "100 DATA 0,1,2,3,4,5,6,7,8,9",
+   "110 DATA 0,1,2,3,4,5,6,7,8,9",
+   "120 DATA 0,1,2,3,4,5,6,7,8,9",
+   "130 DATA 0,1,2,3,4,5,6,7,8,9",
+   "140 DATA 0,1,2,3,4,5,6,7,8,9",
+   "150 DATA 0,1,2,3,4,5,6,7,8,9",
+   "160 DATA 0,1,2,3,4,5,6,7,8,9",
+   "170 DATA 0,1,2,3,4,5,6,7,8,9",
+   "180 DATA 0",
+   "190 END"
+  ],
+  "title": "PROGRAM TOO LONG: 151 constants",
+  "description": "Hypothesis: hypothesis (b): about 150 constants. Write where the message appears. [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M22 DIM: 2500, 3 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2500)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(2500) in a program of 3 lines",
+  "description": "Hypothesis: theoretical maximum about 2060 elements (2000 accepted, 5000 DIMENSION TOO LARGE). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M22 DIM: 3000, 3 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(3000)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(3000) in a program of 3 lines",
+  "description": "Hypothesis: theoretical maximum about 2060 elements (2000 accepted, 5000 DIMENSION TOO LARGE). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
+ },
+ {
+  "id": "M22 DIM: 4000, 3 lines",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(4000)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(4000) in a program of 3 lines",
+  "description": "Hypothesis: theoretical maximum about 2060 elements (2000 accepted, 5000 DIMENSION TOO LARGE). [observation: expected = what DTSS-Win prints]",
+  "source": "object code of BASICCOMPILER.TRU and GE-235 emulator (Dartmouth chat, consolidated message of 1/12/2026); hypotheses INFERRED, expected = OBSERVED"
  }
 ]
