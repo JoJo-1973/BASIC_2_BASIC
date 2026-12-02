@@ -1,0 +1,14 @@
+SCR
+CLR
+PRINT "== ERR11"
+PLOT 10,50
+SCR
+CLR
+PRINT "== ERR14"
+PRINT (((((((((((((1)))))))))))))
+PRINT ((((((((((((((1))))))))))))))
+SCR
+CLR
+PRINT "== ERR15"
+PRINT "A"="A"
+RUN -1

@@ -1,0 +1,43 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR14"
+== ERR14
+
+>PRINT (((((((((((((1)))))))))))))
+1
+
+>PRINT ((((((((((((((1))))))))))))))
+*** TOO LONG ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR15"
+== ERR15
+
+>PRINT "A"="A"
+*** SYNTAX ERR
+>RUN -1
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== CRA2"
+== CRA2
+
+>PRINT 2^3
+8
+
+>PRINT 2*3^2
+18
+
+>PRINT -2^2
+4
+
+>PRINT 2^3^2
+64
+
+>

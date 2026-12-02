@@ -12,6 +12,11 @@ Sources (all in data/sources/dartmouth):
 ASSUMPTIONS (INFERRED, not stated in the manual pages read)
   A1  memory-reference operands without index tag address bank 0 (13 bits); branches without tag keep the
       bank bits of P; branches/operands with an index tag use (Y + index word bits 5-19) mod 2^15.
+  A7  MOV: bits 5-19 of the instruction are a 15-bit source address (no index tag): `mov lab11` in upper code reads the upper bank,
+      run-time `ylab` builds a mov with address bits in the tag field (seen: 2430066).
+  A8  clock (LAC): steps // 14000 ticks of 1/6 s (the compiler divides by 6 for seconds, adding 3 to round; limit tref = 6*64 ticks = 64 s).
+      AAU trap (manual p. 47-48): P saved in word 0o211, branch to 0o205 (overflow), 0o206 (underflow), 0o207 (divide check),
+      index group 34 (words 0o210-0o213) while in the routine, restored by the SET TRPMODE that ends it; flag bits 0-4 of 0o211 not stored.
   A2  SPB stores P (address of the SPB itself, 15 bits) into bits 5-19 of the index word; BRU 1,X returns
       to the next instruction.
   A3  BXL/BXH: the assembler stores K as the 2's complement of the operand (bxl 6 -> 0o17772, seen in the object);
@@ -87,6 +92,13 @@ class Machine:
         self.ill = False
         self.ovfa = self.unfa = False   # AAU overflow / underflow indicators
         self.steps = 0
+        self.clock_div = 14000    # instructions per clock tick (1/6 s); ~84000 instr/s, INFERRED
+        self.trap_enabled = True  # False: SET TRPMODE is ignored (DTSS-Win behaviour, observed)
+        self.in_trap = False
+        self.exit_pending = False
+        self.mov_overlap_safe = set()   # source addresses whose overlapping upward MOV is done as a memmove (DTSS-Win mode)
+        self.saved_group = 0
+        self.deadline = None      # time.time() limit
         self.stops = set()
         self.warn = {}
         self.trace = None
@@ -148,11 +160,32 @@ class Machine:
             self.steps += 1
             if self.steps > maxsteps:
                 raise Halt('step limit at P=%o' % self.P)
+            if self.deadline and not (self.steps & 0x3FFF):
+                import time as _t
+                if _t.time() > self.deadline:
+                    raise Halt('wall-clock timeout at P=%o' % self.P)
 
     def skip(self, n):
         self.P = (self.P + n) & 0o77777
 
     def step(self):
+        pre = (self.ovh, self.unh, self.dck)
+        ep = self.exit_pending
+        self._step()
+        if ep:
+            self.exit_pending = False; self.in_trap = False; self.group = self.saved_group
+        if self.trap and not self.in_trap:
+            vec = None
+            if self.dck and not pre[2]: vec = 0o207
+            elif self.ovh and not pre[0]: vec = 0o205
+            elif self.unh and not pre[1]: vec = 0o206
+            if vec:                                           # AAU trap (manual 235aau p. 47-48)
+                fl = (0 << 4) | (int(bool(self.ovf)) << 0)    # KON/TON/carry/decmode not emulated, bit 4 = CPU overflow
+                self.wr(0o211, ((int(bool(self.ovf)) << 15) & 0) | (self.P & 0o77777))
+                self.in_trap = True; self.saved_group = self.group; self.group = 34
+                self.P = vec
+
+    def _step(self):
         P = self.P
         w = self.rd(P)
         if self.trace:
@@ -253,9 +286,11 @@ class Machine:
         elif op == 0o24:                                                          # MOV
             n = (-s20(self.Q)) & M20
             n = n if n < (1 << 19) else 0
-            src, dst = y, self.A & 0o77777
+            dst = self.A & 0o77777
+            src = w & 0o77777               # MOV: bits 5-19 are a 15-bit address (no index tag); `mov lab11` reads the upper bank
             self.wr(self.xw(0), (self.xr(0) & ~0o77777) | P)
-            for i in range(n):
+            rng = range(n - 1, -1, -1) if (src in self.mov_overlap_safe and dst - src > 1 and dst < src + n) else range(n)
+            for i in rng:                       # ascending copy: overlapping MOV propagates (the compiler zero-fills with it)
                 self.wr(dst + i, self.rd(src + i))
             self.A = 0
         elif op == 0o27:                                                          # STO
@@ -284,7 +319,7 @@ class Machine:
             elif wx == 0o2504040: self.A = self.A ^ SIGN                          # CHS
             elif wx == 0o2504102: self.A = M20                                    # LMO
             elif wx == 0o2504112: self.addA(-1)                                   # SBO
-            elif wx == 0o2504202: self.A = 0; self.warnonce('LAC (clock) read as 0')
+            elif wx == 0o2504202: self.A = (self.steps // self.clock_div) & M20          # LAC: clock in 1/6 s ticks (INFERRED, see A8)
             elif wx == 0o2504522: self.addA(-s20(self.A) * 2) if False else self.setA(-s20(self.A))   # NEG
             elif (w & 0o7777007) == 0o2506003:                                    # SXG
                 self.group = (w >> 4) & 0o37
@@ -404,7 +439,10 @@ class Machine:
 
     def aau_ctl(self, w):
         w &= ~(3 << 13)
-        if w == 0o3100001: self.trap = True
+        if w == 0o3100001:
+            self.trap = self.trap_enabled
+            if self.in_trap:                                  # exit from the trap routine (manual p. 48): takes effect after the next instruction (bru 0,1 uses group 34)
+                self.exit_pending = True
         elif w == 0o3200001: self.trap = False
         elif w == 0o3100010: self.amode = 'N'
         elif w == 0o3200010: self.amode = 'U'

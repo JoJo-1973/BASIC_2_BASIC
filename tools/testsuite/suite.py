@@ -352,6 +352,14 @@ def cmd_paste_compare(dialect, rest):
         raise SystemExit("--compare TRANSCRIPT... --machine V")
     cases = paste_source(dialect, backend)
     sel, _ = backend.paste_cases(cases, machine)
+    import glob                                 # PowerShell does not expand *.transcript for us
+    expanded = []
+    for f in files:
+        hits = sorted(glob.glob(f)) if any(ch in f for ch in "*?[") else [f]
+        expanded += hits
+    files = expanded
+    if not files:
+        raise SystemExit("no transcript file found")
     texts = [(f, open(f, encoding="utf-8", errors="replace").read()) for f in files]
     found = backend.paste_compare(sel, machine, texts)
     known = {c["id"] for c in sel}

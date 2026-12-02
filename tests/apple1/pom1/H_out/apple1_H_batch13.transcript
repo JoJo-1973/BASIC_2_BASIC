@@ -1,0 +1,67 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR2"
+== ERR2
+
+>GOTO 99
+*** BAD BRANCH ERR
+>RUN 99
+*** BAD BRANCH ERR
+>LIST 40000
+*** >32767 ERR
+>LIST -1
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR3"
+== ERR3
+
+>DIM A(0)
+*** RANGE ERR
+>DIM A(3)
+
+>A(4)=1
+*** RANGE ERR
+>A(0)=1
+*** RANGE ERR
+>PRINT A(4)
+*** RANGE ERR
+>PRINT A(-1)
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR5"
+== ERR5
+
+>DIM A$(0)
+*** STRING ERR
+>DIM A$(256)
+*** >255 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR6"
+== ERR6
+
+>DIM A$(5)
+
+>DIM A$(5)
+
+>DIM B$(5)
+
+>DIM A$(5)
+*** DIM ERR
+>DIM C(5)
+
+>DIM D(5)
+
+>DIM C(5)
+*** DIM ERR
+>

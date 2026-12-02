@@ -1,0 +1,58 @@
+SCR
+
+>CLR
+
+>PRINT "== STR3"
+== STR3
+
+>DIM A$(3),B$(3)
+
+>A$="X"
+
+>B$="Y"
+
+>IF A$#B$ THEN PRINT 9
+9
+
+>IF A$=B$ THEN PRINT 8
+
+>SCR
+
+>CLR
+
+>PRINT "== CLR1"
+== CLR1
+
+>A=5
+
+>CLR
+
+>PRINT A
+0
+
+>SCR
+
+>CLR
+
+>PRINT "== SCR1"
+== SCR1
+
+>10 PRINT 1
+>SCR
+
+>LIST
+
+>SCR
+
+>CLR
+
+>PRINT "== END1"
+== END1
+
+>10 PRINT 1
+>20 END
+>30 PRINT 2
+>RUN
+1
+
+>

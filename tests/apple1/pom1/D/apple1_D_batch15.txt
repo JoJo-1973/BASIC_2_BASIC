@@ -1,0 +1,19 @@
+SCR
+CLR
+PRINT "== ERR9"
+POKE 0,256
+POKE 0,-1
+SCR
+CLR
+PRINT "== ERR10B"
+COLOR=256
+COLOR=-1
+SCR
+CLR
+PRINT "== ERR11"
+PLOT 10,50
+SCR
+CLR
+PRINT "== ERR14"
+PRINT (((((((((((((1)))))))))))))
+PRINT ((((((((((((((1))))))))))))))

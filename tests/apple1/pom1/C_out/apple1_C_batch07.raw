@@ -1,0 +1,86 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== SGN2"
+== SGN2
+
+>PRINT SIGN(-9)
+-1
+
+>PRINT SIGN(0)
+0
+
+>PRINT SIGN(4)
+1
+
+>SCR
+
+>CLR
+
+>PRINT "== MEM2"
+== MEM2
+
+>OUT 55 TO 4
+
+>PRINT INP(4)
+55
+
+>SCR
+
+>CLR
+
+>PRINT "== STR1"
+== STR1
+
+>DIM A$(7)
+
+>A$="ABCDEFG"
+
+>PRINT A$
+ABCDEFG
+
+>PRINT A$(5)
+EFG
+
+>PRINT A$(2,6)
+BCDEF
+
+>PRINT A$(1,1)
+A
+
+>SCR
+
+>CLR
+
+>PRINT "== STR2"
+== STR2
+
+>DIM A$(10),B$(20)
+
+>A$="AB"
+
+>B$="CD"
+
+>B$(LEN(B$)+1)=A$
+
+>PRINT B$
+CDAB
+
+>

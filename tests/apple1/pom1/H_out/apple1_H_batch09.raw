@@ -1,0 +1,72 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== END3"
+== END3
+
+>10 PRINT 1
+>RUN
+1
+*** END ERR
+>SCR
+
+>CLR
+
+>PRINT "== IF1"
+== IF1
+
+>10 A=1:B=1:C=0
+>20 IF A=B THEN C=7
+>30 IF (A=B AND C=7) THEN 50
+>40 PRINT 0
+>50 PRINT C
+>60 END
+>RUN
+7
+
+>SCR
+
+>CLR
+
+>PRINT "== IF2"
+== IF2
+
+>10 A=3
+>20 IF NOT (A>4) THEN PRINT 1
+>30 END
+>RUN
+1
+
+>SCR
+
+>CLR
+
+>PRINT "== GOT1"
+== GOT1
+
+>10 A=60:B=80
+>20 GOTO (A+B/2)
+>30 PRINT 0
+>100 PRINT 1
+>110 END
+>RUN
+1
+
+>

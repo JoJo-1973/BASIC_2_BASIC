@@ -1,0 +1,17 @@
+SCR
+CLR
+PRINT "== ERR14"
+PRINT (((((((((((((1)))))))))))))
+PRINT ((((((((((((((1))))))))))))))
+SCR
+CLR
+PRINT "== ERR15"
+PRINT "A"="A"
+RUN -1
+SCR
+CLR
+PRINT "== CRA2"
+PRINT 2^3
+PRINT 2*3^2
+PRINT -2^2
+PRINT 2^3^2

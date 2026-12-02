@@ -1,0 +1,42 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR10"
+== ERR10
+
+>COLOR=256
+*** >256 ERR
+>COLOR=-1
+*** >256 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR11"
+== ERR11
+
+>PLOT 10,50
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR12"
+== ERR12
+
+>PLOT 50,10
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR13"
+== ERR13
+
+>PRINT (((((((((((((((((1)))))))))))))))))
+1
+
+>PRINT ((((((((((((((((((1))))))))))))))))))
+*** TOO LONG ERR
+>

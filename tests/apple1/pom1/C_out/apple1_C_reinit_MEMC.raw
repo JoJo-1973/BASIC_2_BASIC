@@ -1,0 +1,29 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== MEMC"
+== MEMC
+
+>10 PRINT 1
+>LOMEM= 2100
+
+>LIST
+
+>

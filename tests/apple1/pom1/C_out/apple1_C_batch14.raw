@@ -1,0 +1,81 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR4"
+== ERR4
+
+>DIM A$(0)
+*** STRING ERR
+>DIM A$(256)
+*** >256 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR6"
+== ERR6
+
+>DIM A$(5)
+
+>DIM A$(5)
+
+>DIM B$(5)
+
+>DIM A$(5)
+*** DIM ERR
+>DIM C(5)
+
+>DIM D(5)
+
+>DIM C(5)
+*** DIM ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR7"
+== ERR7
+
+>DIM A$(5)
+
+>A$="HELLOW"
+*** STR OVFL ERR
+>A$="HELLO"
+
+>PRINT A$(0)
+*** STRING ERR
+>PRINT A$(6)
+*** STRING ERR
+>PRINT A$(2,7)
+*** STRING ERR
+>A$(7)="X"
+*** STRING ERR
+>A$(6)="X"
+*** STR OVFL ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR8"
+== ERR8
+
+>DIM D(2000)
+*** MEM FULL ERR
+>

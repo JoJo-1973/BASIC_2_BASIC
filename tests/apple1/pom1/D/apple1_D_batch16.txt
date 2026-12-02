@@ -1,0 +1,5 @@
+SCR
+CLR
+PRINT "== ERR15"
+PRINT "A"="A"
+RUN -1

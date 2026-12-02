@@ -50,3 +50,17 @@ The machine's `verified` flags in the database change only when the user decides
     > 1                    <- expected output ("> " prefix); prompts, echoes and blank lines are ignored
 
 Ids are A-Z0-9 only. A test with different results per dialect is split into two tests.
+
+## Automatic run through the Terminal Card (POM1 1.9.8, 1/12/2026) - NOT YET TRIED on POM1
+
+The Terminal Card of POM1 listens on TCP port 6502 (panel "P-LAB Terminal Card", "Listening on port 6502"): it sends what the Apple 1
+prints and injects typed keys. `tools/6502/pom1_tcp.py` uses it instead of the paste and the hand-copied screen:
+
+    python tools/testsuite/suite.py apple1 --export tests/apple1/pom1 --machine D --batch 4
+    (POM1: load the BASIC image of the version once with File > Load Memory, open the Terminal Card)
+    python tools/6502/pom1_tcp.py tests/apple1/pom1/D --out tests/apple1/pom1/D_out
+    python tools/testsuite/suite.py apple1 --compare tests/apple1/pom1/D_out/*.transcript --machine D
+
+Per file it sends Ctrl-R (reset) and `E000R`, types the lines (output must go quiet after each, longer after RUN) and writes
+`.transcript` (read by `--compare`) and `.raw`. `python tools/6502/pom1_tcp.py --selftest` checks the mechanics on a fake server.
+The first real run is a check of the script itself: try one file (`--only batch01`), compare the transcript with the screen.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Dartmouth BASIC (4th edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796115171">
+<link rel="stylesheet" href="../static/style.css?v=1796170080">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,9 +30,9 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">56</td></tr>
+      <td class="num">31</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">25</td></tr>
+      <td class="num">13</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">44</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
@@ -44,7 +44,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">144</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">642</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">605</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -74,8 +74,8 @@
   <p class="note">Dartmouth BASIC, 1st edition</p>
 </div>
 
-<h2 id="examples">Examples <small>56</small></h2>
-<h3>Examples to verify <small>56</small></h3>
+<h2 id="examples">Examples <small>31</small></h2>
+<h3>Examples to verify <small>31</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -123,24 +123,11 @@
 20 DEF FNA = 3.1416*R↑2
 30 PRINT FNA
 40 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/DIM-200013.html">DIM</a></td>
-      <td>A longer list</td>
-      <td><code class="diag-code">10 DIM A(20)
-20 FOR I = 1 TO 20
-30 LET A(I) = I*I
-40 NEXT I
-50 PRINT A(20)
-60 END</code></td></tr>
   <tr><td class="name"><a href="../entries/END-200003.html">END</a></td>
       <td>The shortest program</td>
       <td><code class="diag-code">LET X = (7+8)/3
 PRINT X
 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/END-200003.html">END</a></td>
-      <td>The same with line numbers</td>
-      <td><code class="diag-code">10 LET X = (7+8)/3
-20 PRINT X
-30 END</code></td></tr>
   <tr><td class="name"><a href="../entries/FNEND-200072.html">FNEND</a></td>
       <td>End of a function</td>
       <td><code class="diag-code">10 DEF FNS(X)
@@ -148,22 +135,6 @@ END</code></td></tr>
 30 FNEND
 40 PRINT FNS(3)
 50 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/GO-TO-200006.html">GO TO</a></td>
-      <td>Back to an earlier line</td>
-      <td><code class="diag-code">10 READ X
-20 PRINT X, X↑2
-30 GO TO 10
-40 DATA 1, 2, 3
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/GOSUB-200057.html">GOSUB</a></td>
-      <td>Nested subroutines</td>
-      <td><code class="diag-code">10 GOSUB 100
-20 STOP
-100 GOSUB 200
-110 RETURN
-200 PRINT &#34;DEEP&#34;
-210 RETURN
-999 END</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-200067.html">IF...THEN</a></td>
       <td>Strings</td>
       <td><code class="diag-code">10 INPUT A$
@@ -252,11 +223,6 @@ END</code></td></tr>
 20 PRINT A$; N
 30 DATA &#34;TEN&#34;, 10
 40 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/REM-200014.html">REM</a></td>
-      <td>A remark</td>
-      <td><code class="diag-code">10 REM SQUARES
-20 PRINT 3↑2
-30 END</code></td></tr>
   <tr><td class="name"><a href="../entries/RESTORE-200066.html">RESTORE</a></td>
       <td>Only the strings <small>(Strings)</small></td>
       <td><code class="diag-code">10 READ A$, B$, N
@@ -265,35 +231,6 @@ END</code></td></tr>
 40 PRINT C$; N
 50 DATA &#34;X&#34;, &#34;Y&#34;, 5
 60 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/RETURN-200058.html">RETURN</a></td>
-      <td>Two calls</td>
-      <td><code class="diag-code">10 GOSUB 100
-20 GOSUB 100
-30 GO TO 999
-100 PRINT &#34;HELLO&#34;
-110 RETURN
-999 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/STOP-200041.html">STOP</a></td>
-      <td>Two ends</td>
-      <td><code class="diag-code">10 READ X
-20 IF X &lt; 0 THEN 50
-30 PRINT SQR(X)
-40 STOP
-50 PRINT &#34;NEGATIVE&#34;
-60 DATA 16
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/ABS-200022.html">ABS</a></td>
-      <td>Absolute value</td>
-      <td><code class="diag-code">10 PRINT ABS(-3.5)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/ATN-200018.html">ATN</a></td>
-      <td>Arc tangent</td>
-      <td><code class="diag-code">10 PRINT 4*ATN(1)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/COS-200016.html">COS</a></td>
-      <td>Cosine of 0</td>
-      <td><code class="diag-code">10 PRINT COS(0)
-20 END</code></td></tr>
   <tr><td class="name"><a href="../entries/COT-200075.html">COT</a></td>
       <td>Cotangent</td>
       <td><code class="diag-code">10 PRINT COT(.785398)
@@ -306,27 +243,6 @@ END</code></td></tr>
 40 PRINT DET
 50 DATA 1,2,3,4
 60 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/EXP-200055.html">EXP</a></td>
-      <td>The number e</td>
-      <td><code class="diag-code">10 PRINT EXP(1)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/FN-200025.html">FN</a></td>
-      <td>Root of a function</td>
-      <td><code class="diag-code">10 PRINT &#34;ROOT OF FUNCTION.&#34;
-30 DEF FNF(Z) = Z↑5 + Z↑3 - 1
-40 LET X = 0
-50 LET D = .5
-60 LET Y = FNF(X)
-70 IF Y = 0 THEN 200
-80 IF Y &gt; 0 THEN 150
-90 LET X = X + D
-100 GO TO 160
-150 LET X = X - D
-160 IF D &lt; .0001 THEN 200
-170 LET D = D/2
-180 GO TO 60
-200 PRINT &#34;ROOT =&#34; X
-999 END</code></td></tr>
   <tr><td class="name"><a href="../entries/INT-200049.html">INT</a></td>
       <td>Floor</td>
       <td><code class="diag-code">10 PRINT INT(7.8), INT(-2.35)
@@ -350,34 +266,9 @@ END</code></td></tr>
       <td>Signs</td>
       <td><code class="diag-code">10 PRINT SGN(-5), SGN(0), SGN(3)
 20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/SIN-200015.html">SIN</a></td>
-      <td>Sine of 30 degrees</td>
-      <td><code class="diag-code">10 PRINT SIN(3.14159265/6)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/SQR-200053.html">SQR</a></td>
-      <td>Root of a negative number</td>
-      <td><code class="diag-code">10 PRINT SQR(-4)
-20 END</code></td></tr>
   <tr><td class="name"><a href="../entries/TAB-200076.html">TAB</a></td>
       <td>Column 20</td>
       <td><code class="diag-code">10 PRINT TAB(20); &#34;*&#34;
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/TAN-200017.html">TAN</a></td>
-      <td>Tangent</td>
-      <td><code class="diag-code">10 PRINT TAN(.785398)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a></td>
-      <td>Parentheses</td>
-      <td><code class="diag-code">10 LET X = (7+8)/3
-20 PRINT X
-30 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/star-200028.html">*</a></td>
-      <td>Product</td>
-      <td><code class="diag-code">10 PRINT 6*7
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-200030.html">+</a></td>
-      <td>Sum</td>
-      <td><code class="diag-code">10 PRINT 741+852
 20 END</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-200050.html">-</a></td>
       <td>Minus after the power <small>(Change of sign)</small></td>
@@ -388,60 +279,13 @@ END</code></td></tr>
       <td>Division by zero</td>
       <td><code class="diag-code">10 PRINT 1/0
 20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-200085.html">&lt;</a></td>
-      <td>Less than</td>
-      <td><code class="diag-code">10 IF 1 &lt; 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-eq-200086.html">&lt;=</a></td>
-      <td>Less than or equal</td>
-      <td><code class="diag-code">10 IF 2 &lt;= 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-gt-200082.html">&lt;&gt;</a></td>
-      <td>Not equal</td>
-      <td><code class="diag-code">10 IF 1 &lt;&gt; 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/eq-200081.html">=</a></td>
-      <td>Equal</td>
-      <td><code class="diag-code">10 LET A = 2
-20 IF A = 2 THEN 50
-30 PRINT &#34;NO&#34;
-40 GO TO 99
-50 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/gt-200083.html">&gt;</a></td>
-      <td>Greater than</td>
-      <td><code class="diag-code">10 IF 3 &gt; 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/gt-eq-200084.html">&gt;=</a></td>
-      <td>Greater than or equal</td>
-      <td><code class="diag-code">10 IF 2 &gt;= 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/x-200051.html">↑</a></td>
-      <td>Negative base, integer exponent</td>
-      <td><code class="diag-code">10 PRINT (-3)↑3
-20 END</code></td></tr>
   </tbody>
 </table>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>25</small></h2>
-<h3>Errors of the entries to verify <small>18</small></h3>
+<h2 id="errors">Errors <small>13</small></h2>
+<h3>Errors of the entries to verify <small>6</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -450,31 +294,7 @@ END</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The two sides are not a string and a list.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/DIM-200013.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>DIMENSION TOO LARGE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>From [2].</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL VARIABLE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The name of an array is not a letter (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>A size of the wrong form: the compiler reads it with the routine of the line numbers, so the message is ILLEGAL NUMBER (compiler listing [7]).</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/GO-TO-200006.html">GO TO</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line number has the wrong form or more than five digits (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED LINE NUMBER</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/GO-TO-200006.html">GO TO</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED LINE NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
@@ -482,42 +302,18 @@ END</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/IF-THEN-200067.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line number after THEN has the wrong form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED LINE NUMBER</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/IF-THEN-200067.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED LINE NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/LET-200061.html">LET</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL VARIABLE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The name on the left is not a variable.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/MAT-INPUT-200079.html">MAT INPUT</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>INPUT DATA NOT IN CORRECT FORMAT--RETYPE IT</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The values typed are not in the right form.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/MAT-READ-200046.html">MAT READ</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>OUT OF DATA</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>No data left.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-200039.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/ON-GO-TO-200068.html">ON...GO TO</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED LINE NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>lines · <code class="par">lines</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/PRINT-200062.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
   </tbody>
 </table>
 <h3>Errors of the dialect that no entry uses <small>7</small></h3>
@@ -955,7 +751,7 @@ END</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796115171"></script>
-<script src="../static/search.js?v=1796115171"></script>
+<script src="../static/search_index.js?v=1796170080"></script>
+<script src="../static/search.js?v=1796170080"></script>
 </body>
 </html>

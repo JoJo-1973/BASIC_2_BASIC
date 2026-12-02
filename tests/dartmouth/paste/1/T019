@@ -1,2 +1,2 @@
-10 PRINT COS(0)
+10 LET 5 = 3
 20 END

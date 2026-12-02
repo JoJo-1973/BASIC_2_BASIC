@@ -1,0 +1,47 @@
+SCR
+
+>CLR
+
+>PRINT "== INP2"
+== INP2
+
+>10 DIM A$(5)
+>20 INPUT A$
+>30 PRINT A$
+>40 END
+>RUN
+?HELLO
+HELLO
+
+>SCR
+
+>CLR
+
+>PRINT "== UND3"
+== UND3
+
+>PLOT 10,20
+
+>OFF
+
+>SCR
+
+>CLR
+
+>PRINT "== UND4"
+== UND4
+
+>COLOR= 5
+
+>SCR
+
+>CLR
+
+>PRINT "== UND6"
+== UND6
+
+>VTAB 5
+*** SYNTAX ERR
+>VLIN 1,10 AT 5
+*** SYNTAX ERR
+>

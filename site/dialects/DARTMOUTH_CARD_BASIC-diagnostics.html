@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Dartmouth Card BASIC October 1964 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796115171">
+<link rel="stylesheet" href="../static/style.css?v=1796170080">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -30,9 +30,9 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">5</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">49</td></tr>
+      <td class="num">33</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">25</td></tr>
+      <td class="num">9</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">25</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
@@ -44,7 +44,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">120</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">592</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">560</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>5</small></h2>
@@ -70,37 +70,17 @@
   <p class="note">Dartmouth BASIC, 1st edition</p>
 </div>
 
-<h2 id="examples">Examples <small>49</small></h2>
-<h3>Examples to verify <small>49</small></h3>
+<h2 id="examples">Examples <small>33</small></h2>
+<h3>Examples to verify <small>33</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
   <tbody>
-  <tr><td class="name"><a href="../entries/DEF-200008.html">DEF</a></td>
-      <td>Sine in degrees and common logarithm</td>
-      <td><code class="diag-code">10 LET P = 3.14159265
-20 DEF FNS(Z) = SIN(Z*P/180)
-30 DEF FNL(Z) = LOG(Z)/LOG(10)
-40 PRINT FNS(30), FNL(100)
-50 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/DIM-200013.html">DIM</a></td>
-      <td>A longer list</td>
-      <td><code class="diag-code">10 DIM A(20)
-20 FOR I = 1 TO 20
-30 LET A(I) = I*I
-40 NEXT I
-50 PRINT A(20)
-60 END</code></td></tr>
   <tr><td class="name"><a href="../entries/END-200003.html">END</a></td>
       <td>The shortest program</td>
       <td><code class="diag-code">LET X = (7+8)/3
 PRINT X
 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/END-200003.html">END</a></td>
-      <td>The same with line numbers</td>
-      <td><code class="diag-code">10 LET X = (7+8)/3
-20 PRINT X
-30 END</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></td>
       <td>A loop run zero times</td>
       <td><code class="diag-code">10 FOR Z = 2 TO -2
@@ -196,12 +176,6 @@ END</code></td></tr>
 50 PRINT &#39;ONE&#39;
 60 NEXT I
 70 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/LET-200001.html">LET</a></td>
-      <td>Increase a variable</td>
-      <td><code class="diag-code">10 LET X = 2
-20 LET X = X + 2
-30 PRINT X
-40 END</code></td></tr>
   <tr><td class="name"><a href="../entries/MAT-200105.html">MAT</a></td>
       <td>Inverse <small>(Inverse)</small></td>
       <td><code class="diag-code">10 DIM A(2,2), B(2,2)
@@ -255,11 +229,6 @@ END</code></td></tr>
 20 PRINT A + B
 30 END
 3, 4</code></td></tr>
-  <tr><td class="name"><a href="../entries/REM-200014.html">REM</a></td>
-      <td>A remark</td>
-      <td><code class="diag-code">10 REM SQUARES
-20 PRINT 3↑2
-30 END</code></td></tr>
   <tr><td class="name"><a href="../entries/RETURN-200109.html">RETURN</a></td>
       <td>Two calls</td>
       <td><code class="diag-code">10 GOSUB 100
@@ -300,22 +269,6 @@ END</code></td></tr>
 50 PRINT &#39;NEGATIVE&#39;
 99 END
 16</code></td></tr>
-  <tr><td class="name"><a href="../entries/ABS-200022.html">ABS</a></td>
-      <td>Absolute value</td>
-      <td><code class="diag-code">10 PRINT ABS(-3.5)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/ATN-200018.html">ATN</a></td>
-      <td>Arc tangent</td>
-      <td><code class="diag-code">10 PRINT 4*ATN(1)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/COS-200016.html">COS</a></td>
-      <td>Cosine of 0</td>
-      <td><code class="diag-code">10 PRINT COS(0)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/EXP-200019.html">EXP</a></td>
-      <td>The number e</td>
-      <td><code class="diag-code">10 PRINT EXP(1)
-20 END</code></td></tr>
   <tr><td class="name"><a href="../entries/FN-200111.html">FN</a></td>
       <td>Root of a function</td>
       <td><code class="diag-code">10 PRINT &#39;ROOT OF FUNCTION.&#39;
@@ -356,35 +309,6 @@ END</code></td></tr>
 20 PRINT RND(0),
 30 NEXT I
 40 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/SIN-200015.html">SIN</a></td>
-      <td>Sine of 30 degrees</td>
-      <td><code class="diag-code">10 PRINT SIN(3.14159265/6)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/SQR-200021.html">SQR</a></td>
-      <td>Root of a negative number</td>
-      <td><code class="diag-code">10 PRINT SQR(-4)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/TAN-200017.html">TAN</a></td>
-      <td>Tangent</td>
-      <td><code class="diag-code">10 PRINT TAN(.785398)
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a></td>
-      <td>Parentheses</td>
-      <td><code class="diag-code">10 LET X = (7+8)/3
-20 PRINT X
-30 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/star-200028.html">*</a></td>
-      <td>Product</td>
-      <td><code class="diag-code">10 PRINT 6*7
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-200030.html">+</a></td>
-      <td>Sum</td>
-      <td><code class="diag-code">10 PRINT 741+852
-20 END</code></td></tr>
-  <tr><td class="name"><a href="../entries/slash-200029.html">/</a></td>
-      <td>Division from the left</td>
-      <td><code class="diag-code">10 PRINT 24/4/2
-20 END</code></td></tr>
   <tr><td class="name"><a href="../entries/EQU-200093.html">EQU</a></td>
       <td>Equal</td>
       <td><code class="diag-code">10 READ A
@@ -438,92 +362,28 @@ END</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>25</small></h2>
-<h3>Errors of the entries to verify <small>22</small></h3>
+<h2 id="errors">Errors <small>9</small></h2>
+<h3>Errors of the entries to verify <small>6</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
-    <tr><td class="name" rowspan="2"><a href="../entries/DEF-200008.html">DEF</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL VARIABLE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>A name is not a variable (compiler listing [7]).</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/DIM-200013.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>DIMENSION TOO LARGE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>From [2].</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL VARIABLE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The name of an array is not a letter (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>A size of the wrong form: the compiler reads it with the routine of the line numbers, so the message is ILLEGAL NUMBER (compiler listing [7]).</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/GO-TO-200106.html">GO TO</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line number has the wrong form or more than five digits (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/GO-TO-200106.html">GO TO</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/GOSUB-200108.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line number has the wrong form or more than five digits (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line does not exist (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/GOSUB-200108.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL LINE NUMBER</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The line number after THEN has the wrong form (compiler listing [7]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED NUMBER</code></a></td>
         <td><small>parameter</small></td>
         <td><small>n · <code class="par">n</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/LET-200001.html">LET</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL VARIABLE</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The name on the left is not a variable.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/MAT-READ-200103.html">MAT READ</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>DIMENSION TOO LARGE</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>More than the limits of [2] p. 51.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-200113.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/PRINT-200099.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT FORMAT</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The statement is not written in its form (compiler listing [7]).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/READ-200101.html">READ</a></td>        <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>NO DATA</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -544,10 +404,10 @@ END</code></td></tr>
       <td><small>ILLEGAL_INSTRUCTION</small></td><td>The word after the line number is not a statement. From [2].</td></tr>
   <tr><td class="num"></td>
       <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>PROGRAM TOO LONG</code></a></td>
-      <td><small>PROGRAM_TOO_LONG</small></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
+      <td><small>PROGRAM_TOO_LONG</small></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length.</td></tr>
   <tr><td class="num"></td>
       <td class="nowrap"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>TOO MUCH DATA</code></a></td>
-      <td><small>TOO_MUCH_DATA</small></td><td>From [2].</td></tr>
+      <td><small>TOO_MUCH_DATA</small></td><td>From [2]. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01).</td></tr>
   </tbody>
 </table>
 
@@ -937,7 +797,7 @@ END</code></td></tr>
 <p class="nothing">Nothing left</p>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796115171"></script>
-<script src="../static/search.js?v=1796115171"></script>
+<script src="../static/search_index.js?v=1796170080"></script>
+<script src="../static/search.js?v=1796170080"></script>
 </body>
 </html>

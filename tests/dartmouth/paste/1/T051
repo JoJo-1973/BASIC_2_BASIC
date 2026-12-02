@@ -1,2 +1,2 @@
-10 LET 5 = 3
-20 END
+10 END
+20 PRINT 1

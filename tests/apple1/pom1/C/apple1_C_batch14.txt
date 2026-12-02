@@ -1,0 +1,30 @@
+SCR
+CLR
+PRINT "== ERR4"
+DIM A$(0)
+DIM A$(256)
+SCR
+CLR
+PRINT "== ERR6"
+DIM A$(5)
+DIM A$(5)
+DIM B$(5)
+DIM A$(5)
+DIM C(5)
+DIM D(5)
+DIM C(5)
+SCR
+CLR
+PRINT "== ERR7"
+DIM A$(5)
+A$="HELLOW"
+A$="HELLO"
+PRINT A$(0)
+PRINT A$(6)
+PRINT A$(2,7)
+A$(7)="X"
+A$(6)="X"
+SCR
+CLR
+PRINT "== ERR8"
+DIM D(2000)

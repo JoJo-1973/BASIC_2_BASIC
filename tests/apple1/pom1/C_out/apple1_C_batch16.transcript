@@ -1,0 +1,12 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR15"
+== ERR15
+
+>PRINT "A"="A"
+*** SYNTAX ERR
+>RUN -1
+*** SYNTAX ERR
+>

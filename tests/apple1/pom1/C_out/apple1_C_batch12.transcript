@@ -1,0 +1,43 @@
+SCR
+
+>CLR
+
+>PRINT "== UND7"
+== UND7
+
+>HLIN 1,10 AT 5
+
+>SCR
+
+>CLR
+
+>PRINT "== UND8"
+== UND8
+
+>PRINT INPX
+*** SYNTAX ERR
+>PRINT RNDX
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== UND10"
+== UND10
+
+>HLIN 1,5 AT 50
+*** RANGE ERR
+>HLIN 1,300 AT 5
+*** >256 ERR
+>VLIN 1,5 AT 50
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== MEME"
+== MEME
+
+>LOMEM= 8000
+*** RANGE ERR
+>

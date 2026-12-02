@@ -1,0 +1,33 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR11"
+== ERR11
+
+>PLOT 10,50
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR14"
+== ERR14
+
+>PRINT (((((((((((((1)))))))))))))
+1
+
+>PRINT ((((((((((((((1))))))))))))))
+*** TOO LONG ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR15"
+== ERR15
+
+>PRINT "A"="A"
+*** SYNTAX ERR
+>RUN -1
+*** SYNTAX ERR
+>
