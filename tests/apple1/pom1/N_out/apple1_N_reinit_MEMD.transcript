@@ -1,0 +1,19 @@
+SCR
+
+>CLR
+
+>PRINT "== MEMD"
+== MEMD
+
+>10 PRINT 1
+>A=5
+
+>LOMEM= 2100
+
+>LIST
+   10 PRINT 1
+
+>PRINT A
+0
+
+>

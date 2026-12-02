@@ -1,0 +1,58 @@
+SCR
+
+>CLR
+
+>PRINT "== GOS4"
+== GOS4
+
+>10 RETURN
+>RUN
+*** BAD RETURN ERR
+STOPPED AT 10
+>SCR
+
+>CLR
+
+>PRINT "== GOS5"
+== GOS5
+
+>10 GOSUB 99
+>RUN
+*** BAD BRANCH ERR
+STOPPED AT 10
+>SCR
+
+>CLR
+
+>PRINT "== ARI1"
+== ARI1
+
+>PRINT 2+3
+5
+
+>PRINT 7-9
+-2
+
+>PRINT 6*7
+42
+
+>SCR
+
+>CLR
+
+>PRINT "== ARI2"
+== ARI2
+
+>PRINT 7/2
+3
+
+>PRINT 17 MOD 5
+2
+
+>PRINT -(3)
+-3
+
+>PRINT +5
+5
+
+>

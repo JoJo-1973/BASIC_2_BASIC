@@ -1,0 +1,78 @@
+SCR
+
+>CLR
+
+>PRINT "== REL1"
+== REL1
+
+>PRINT 2<3
+1
+
+>PRINT 3<=3
+1
+
+>PRINT 4>5
+0
+
+>PRINT 4>=4
+1
+
+>PRINT 3<>3
+0
+
+>PRINT 3#4
+1
+
+>PRINT 3=3
+1
+
+>SCR
+
+>CLR
+
+>PRINT "== LOG1"
+== LOG1
+
+>PRINT 3 AND 4
+1
+
+>PRINT 0 OR 5
+1
+
+>PRINT 0 OR 0
+0
+
+>PRINT NOT 0
+1
+
+>PRINT NOT 7
+0
+
+>SCR
+
+>CLR
+
+>PRINT "== PAR1"
+== PAR1
+
+>PRINT (2+3)*4
+20
+
+>SCR
+
+>CLR
+
+>PRINT "== FUN1"
+== FUN1
+
+>PRINT ABS(-5)
+5
+
+>DIM A$(10)
+
+>A$="ABC"
+
+>PRINT LEN(A$)
+3
+
+>

@@ -1,0 +1,14 @@
+SCR
+
+>CLR
+
+>PRINT "== MEMB"
+== MEMB
+
+>10 PRINT 1
+>HIMEM= 3500
+
+>LIST
+   10 PRINT 1
+
+>

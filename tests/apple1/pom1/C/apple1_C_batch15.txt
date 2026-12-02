@@ -1,0 +1,18 @@
+SCR
+CLR
+PRINT "== ERR10"
+COLOR=256
+COLOR=-1
+SCR
+CLR
+PRINT "== ERR11"
+PLOT 10,50
+SCR
+CLR
+PRINT "== ERR12"
+PLOT 50,10
+SCR
+CLR
+PRINT "== ERR13"
+PRINT (((((((((((((((((1)))))))))))))))))
+PRINT ((((((((((((((((((1))))))))))))))))))

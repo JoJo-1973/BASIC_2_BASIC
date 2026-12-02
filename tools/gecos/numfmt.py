@@ -9,9 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TRU = os.path.join(HERE, '../../data/sources/dartmouth/BASICCOMPILER.TRU')
 
 
-def symbols():
+def symbols(path=None):
     sym = {}
-    for l in open(os.path.join(HERE, 'BASICCOMPILER.sym')):
+    for l in open(path or os.path.join(HERE, 'BASICCOMPILER.sym')):
         p = l.split()
         if len(p) >= 2:
             try: sym[p[0]] = int(p[1], 8)
@@ -19,9 +19,9 @@ def symbols():
     return sym
 
 
-def new():
-    m = E.load(TRU)
-    return m, symbols()
+def new(tru=None, sym=None):
+    m = E.load(tru or TRU)
+    return m, symbols(sym)
 
 
 RET = 0o17000          # sentinel return address (not in the object)

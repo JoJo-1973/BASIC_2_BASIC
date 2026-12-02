@@ -1,0 +1,64 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== UND7"
+== UND7
+
+>HLIN 1,10 AT 5
+
+
+*** SD CARD OS 1.3
+
+
+>SCR
+SC???I/O ERROR
+>CLR
+CL???I/O ERROR
+>PRINT "== UND8"
+PRINT???I/O ERROR
+>PRINT INPX
+PRINT???I/O ERROR
+>PRINT RNDX
+PRINT???I/O ERROR
+>SCR
+SC???I/O ERROR
+>CLR
+CL???I/O ERROR
+>PRINT "== MEMF"
+PRINT???I/O ERROR
+>HIMEM= 40000
+HIMEM???I/O ERROR
+>SCR
+SC???I/O ERROR
+>CLR
+CL???I/O ERROR
+>PRINT "== ERR1"
+PRINT???I/O ERROR
+>PRINT 32768
+PRINT???I/O ERROR
+>PRINT 5/0
+PRINT???I/O ERROR
+>PRINT 5 MOD 0
+PRINT???I/O ERROR
+>PRINT RND(0)
+PRINT???I/O ERROR
+>PRINT 99999
+PRINT???I/O ERROR
+>

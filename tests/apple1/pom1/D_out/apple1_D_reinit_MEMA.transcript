@@ -1,0 +1,13 @@
+SCR
+
+>CLR
+
+>PRINT "== MEMA"
+== MEMA
+
+>10 PRINT 1
+>HIMEM= 3500
+
+>LIST
+
+>

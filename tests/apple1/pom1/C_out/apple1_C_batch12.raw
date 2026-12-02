@@ -1,0 +1,59 @@
+
+POM1 - P-LAB Terminal Card
+
+  Ctrl-R / ESC R  Warm reset
+  Ctrl-H / ESC H  Hard reset (clear RAM, reload ROMs)
+  Ctrl-L / ESC L  Clear screen
+  Ctrl-O / ESC O  Toggle uppercase output
+  Ctrl-I / ESC I  Toggle uppercase input
+  Ctrl-T / ESC T  Toggle 8-bit raw mode
+  Ctrl-K / ESC K  Suspend/resume key injection (hand over to local kbd)
+
+
+[WARM RESET]
+
+>E000R
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== UND7"
+== UND7
+
+>HLIN 1,10 AT 5
+
+>SCR
+
+>CLR
+
+>PRINT "== UND8"
+== UND8
+
+>PRINT INPX
+*** SYNTAX ERR
+>PRINT RNDX
+*** SYNTAX ERR
+>SCR
+
+>CLR
+
+>PRINT "== UND10"
+== UND10
+
+>HLIN 1,5 AT 50
+*** RANGE ERR
+>HLIN 1,300 AT 5
+*** >256 ERR
+>VLIN 1,5 AT 50
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== MEME"
+== MEME
+
+>LOMEM= 8000
+*** RANGE ERR
+>

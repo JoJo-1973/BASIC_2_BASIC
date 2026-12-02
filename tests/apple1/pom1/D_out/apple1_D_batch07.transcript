@@ -1,0 +1,70 @@
+SCR
+
+>CLR
+
+>PRINT "== SGN1"
+== SGN1
+
+>PRINT SGN(-9)
+-1
+
+>PRINT SGN(0)
+0
+
+>PRINT SGN(4)
+1
+
+>SCR
+
+>CLR
+
+>PRINT "== MEM1"
+== MEM1
+
+>POKE 4,55
+
+>PRINT PEEK(4)
+55
+
+>SCR
+
+>CLR
+
+>PRINT "== STR1"
+== STR1
+
+>DIM A$(7)
+
+>A$="ABCDEFG"
+
+>PRINT A$
+ABCDEFG
+
+>PRINT A$(5)
+EFG
+
+>PRINT A$(2,6)
+BCDEF
+
+>PRINT A$(1,1)
+A
+
+>SCR
+
+>CLR
+
+>PRINT "== STR2"
+== STR2
+
+>DIM A$(10),B$(20)
+
+>A$="AB"
+
+>B$="CD"
+
+>B$(LEN(B$)+1)=A$
+
+>PRINT B$
+CDAB
+
+>

@@ -1,0 +1,53 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR7"
+== ERR7
+
+>DIM A$(5)
+
+>A$="HELLOW"
+*** STR OVFL ERR
+>A$="HELLO"
+
+>PRINT A$(0)
+*** STRING ERR
+>PRINT A$(6)
+*** STRING ERR
+>PRINT A$(2,7)
+*** STRING ERR
+>A$(7)="X"
+*** STRING ERR
+>A$(6)="X"
+*** STR OVFL ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR8"
+== ERR8
+
+>DIM D(2000)
+*** MEM FULL ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR9"
+== ERR9
+
+>POKE 0,256
+*** >255 ERR
+>POKE 0,-1
+*** >255 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR11H"
+== ERR11H
+
+>PLOT 10,50
+*** >32767 ERR
+>

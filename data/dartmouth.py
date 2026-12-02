@@ -423,8 +423,11 @@ ERRORS_1 = [
     ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
     ("UNDEFINED_FUNCTION", "UNDEFINED FUNCTION", "A function FN is used but never defined with DEF. From [2]."),
     ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]. In the compiler of February 1965 [7]: more than 240 lines, or "
-                                             "the object program reaching the source text (BA-1 pp. 4, 7)."),
-    ("TOO_MUCH_DATA", "TOO MUCH DATA", "From [2]."),
+                                             "the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): "
+                                             "up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants "
+                                             "the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length."),
+    ("TOO_MUCH_DATA", "TOO MUCH DATA", "From [2]. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, "
+     "distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01)."),
     ("TOO_MANY_LABELS", "TOO MANY LABELS", "The labels to print are too long altogether. From [2]."),
     ("TOO_MANY_LOOPS", "TOO MANY LOOPS", "More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it "
                                          "for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19)."),
@@ -1248,7 +1251,10 @@ ENTRIES_2 = [
                "space (`5.82077 E-9`, `1.71799 E 8`), and a value that rounds to an integer without being one keeps "
                "the point (`1.`, `-45.`). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 "
                "(ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the "
-               "emulator of the GE-235, 2026-12-01; the test chat is asked to confirm it).",
+               "emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; "
+               "a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on `OVERFLOW IN 0`, "
+               "so the 2^30 - 1 limit holds only for computed values; `PRINT 1E6` gives 1000000, `PRINT 1E-7` gives `1.00000 E-7`; "
+               "the values of RND below 0.1 print in E form (`4.12519 E-2`, `5.02632 E-2`), so a number below 0.1 is not printed in plain form here.",
          page="31-35", src=None),
 ]
 ENTRY_ERRORS_2 = {}
@@ -1314,30 +1320,30 @@ TABLES_2 = [
                            "on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); "
                            "FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots "
                            "(irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); "
-                           "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers; a constant has at most 16 characters (ILLEGAL CONSTANT); "
+                           "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); "
                            "DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is "
                            "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win accepted 2000 and refused 5000; the limits of each "
                            "single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. "
                            "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, "
                            "which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): "
                            "RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): "
-                           "INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 .041252 .923870 .050263. "
+                           "INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). "
                            "Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 "
-                           "(below 0.1 only if it fits in 6 decimals) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
+                           "(DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
                            "rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. "
-                           "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives minus infinity; INT truncates toward zero; there is no SGN; "
-                           "0^0 = 1, 0^(-1) gives its message and plus infinity, (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
-                           "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message; OVERFLOW not tried. "
+                           "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN; "
+                           "0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
+                           "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message; OVERFLOW: see the final tests. "
                            "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). "
                            "Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
                            "OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), "
                            "RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), "
                            "DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), "
-                           "GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again). Compile time (printed with IN nnn, at most 10, "
+                           "GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, "
                            "the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, "
                            "DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION "
                            "(printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG "
-                           "(about 81 lines or more than 150 constants in the object check), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). "
+                           "(DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). "
                            "Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write "
                            "it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; "
                            "no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), "
@@ -1349,7 +1355,16 @@ TABLES_2 = [
                            "labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list "
                            "and table elements. Messages about the whole program or line, not tied to one statement: "
                            "ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE "
-                           "NUMBER, PROGRAM TOO LONG."),
+                           "NUMBER, PROGRAM TOO LONG. "
+                           "Final tests of 2026-12-01 (OBSERVED on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 OBSERVED; not verified by the user): "
+                           "PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) "
+                           "and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong "
+                           "or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, "
+                           "so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE "
+                           "and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 "
+                           "(the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; "
+                           "LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; "
+                           "with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (INFERRED, emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 1st edition [2] p. 10."),
     ("VARIABLE_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; "
      "INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a "
@@ -3083,6 +3098,41 @@ def generate():
         w("")
     w("COMMIT;")
     return "\n".join(out) + "\n"
+
+
+# ---- verified by the user on 2026-12-01 ---------------------------------------------------------------------------
+# The user set verified = 1 for every example and error row whose test on DTSS-Win (compiler of February 1965, tests
+# T001-T267, tests/dartmouth/CHECKLIST.md) gave PASS, i.e. the observed output equals the expected one. Not marked: the 2 FAIL
+# (END #1, the power of a negative number: the expected value stays the manual's, the difference is in the note), the 8 NOT
+# TESTABLE (3rd edition features the compiler lacks) and every OBSERVED case (the measure series DIM size n / PRINT labels n are
+# observations, not rows of the data). Ids as in tools/testsuite/suite.py.
+_VERIFIED_EXAMPLES_20261201 = ['1: ( ) #1', '1: * #1', '1: + #1', '1: / #1', '1: < #1', '1: <= #1', '1: <> #1', '1: = #1', '1: > #1', '1: >= #1', '1: ABS #1', '1: ATN #1', '1: COS #1', '1: DATA #1', '1: DEF #1', '1: DIM #1', '1: END #2', '1: EXP #1', '1: FN #1', '1: GO TO #1', '1: GOSUB #1', '1: LET #1', '1: PRINT #1', '1: PRINT #2', '1: REM #1', '1: RETURN #1', '1: SIN #1', '1: SQR #1', '1: TAN #1', '2: PRINT #1', '2: STOP #1', '3: GOSUB #1', '3: ↑ #1']
+_VERIFIED_ERRORS_20261201 = ['E1 LET: ILLEGAL_VARIABLE', 'E1 LET: INCORRECT_FORMAT', 'E1 DEF: INCORRECT_FORMAT', 'E1 DEF: ILLEGAL_VARIABLE', 'E1 GO TO: INCORRECT_FORMAT', 'E1 GO TO: ILLEGAL_LINE_NUMBER', 'E1 GO TO: UNDEFINED_NUMBER', 'E1 GOSUB: INCORRECT_FORMAT', 'E1 GOSUB: ILLEGAL_LINE_NUMBER', 'E1 GOSUB: UNDEFINED_NUMBER', 'E1 FOR...TO...STEP: INCORRECT_FORMAT', 'E1 FOR...TO...STEP: TOO_MANY_LOOPS', 'E1 FOR...TO...STEP: FOR_WITHOUT_NEXT', 'E1 NEXT: NOT_MATCH_WITH_FOR', 'E1 NEXT: INCORRECT_FORMAT', 'E1 IF...THEN: INCORRECT_FORMAT', 'E1 IF...THEN: ILLEGAL_LINE_NUMBER', 'E1 IF...THEN: UNDEFINED_NUMBER', 'E1 READ: NO_DATA', 'E1 READ: ILLEGAL_VARIABLE', 'E1 DATA: TOO_MUCH_DATA', 'E1 RETURN: ILLEGAL_RETURN', 'E1 DIM: DIMENSION_TOO_LARGE', 'E1 DIM: CUT_PROGRAM_OR_DIMS', 'E1 DIM: INCORRECT_FORMAT', 'E1 DIM: ILLEGAL_VARIABLE', 'E1 DIM: ILLEGAL_LINE_NUMBER', 'E1 END: END_NOT_LAST', 'E1 END: NO_END', 'E1 PRINT: TOO_MANY_LABELS', 'E1 PRINT: INCORRECT_FORMAT', 'E3 READ: OUT_OF_DATA', 'E3 GOSUB: GOSUB_TOO_DEEP', 'E3 ↑: ZERO_NEGATIVE_POWER', 'E3 ↑: ABS_RAISED_TO_POWER', 'E3 LOG: LOG_NEGATIVE', 'E3 LOG: LOG_ZERO', 'E3 EXP: EXP_TOO_LARGE', 'E3 MAT: DIMENSION_ERROR', 'E3 MAT: NEARLY_SINGULAR', 'E3 MAT READ: OUT_OF_DATA', 'E3 INPUT: ILLEGAL_VARIABLE', 'E3 INPUT: INCORRECT_FORMAT']
+
+
+def _apply_verified_20261201():
+    import re as _re
+    layers = {"1": ("EXAMPLES_1", "ENTRIES_1"), "2": ("EXAMPLES_2", "ENTRIES_2"), "3": ("EXAMPLES_3", "ENTRIES_3")}
+    g = globals()
+    for m, (ev, nv) in layers.items():
+        merged = {}
+        for e in g.get(nv) or []:
+            if e and e.get("remove"):
+                merged.pop(e["name"], None)
+        merged.update(g[ev])
+        for entry, items in merged.items():
+            for k, ex in enumerate(items, start=1):
+                if "%s: %s #%d" % (m, entry, k) in _VERIFIED_EXAMPLES_20261201:
+                    ex["verified"] = True
+    for ident in _VERIFIED_ERRORS_20261201:
+        mm = _re.match(r"^E(\d) (.+): (\w+)$", ident)
+        table = g["ENTRY_ERRORS_1"] if mm.group(1) == "1" else g["ENTRY_ERRORS_3"]
+        for e in table.get(mm.group(2), []):
+            if e["code"] == mm.group(3):
+                e["verified"] = True
+
+
+_apply_verified_20261201()
 
 
 if __name__ == "__main__":

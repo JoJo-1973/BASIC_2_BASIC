@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (1st edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796115171">
+<link rel="stylesheet" href="../static/style.css?v=1796170080">
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -31,7 +31,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>39</small></a>
 <a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>4</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>436</small></a>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>390</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -589,7 +589,7 @@
   <tr id="err-NO_END"><td class="num"></td>
       <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td></tr>
   <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7).</td></tr>
+      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From [2]. In the compiler of February 1965 [7]: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length.</td></tr>
   <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
       <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From [2].</td></tr>
   <tr id="err-TOO_MANY_LABELS"><td class="num"></td>
@@ -597,7 +597,7 @@
   <tr id="err-TOO_MANY_LOOPS"><td class="num"></td>
       <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td></tr>
   <tr id="err-TOO_MUCH_DATA"><td class="num"></td>
-      <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From [2].</td></tr>
+      <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From [2]. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01).</td></tr>
   <tr id="err-UNDEFINED_FUNCTION"><td class="num"></td>
       <td class="nowrap"><code>UNDEFINED FUNCTION</code></td><td>A function FN is used but never defined with DEF. From [2].</td></tr>
   <tr id="err-UNDEFINED_NUMBER"><td class="num"></td>
@@ -3889,13 +3889,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 37 of 37 entries have at least one usage example; 37 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 37 of 37 entries have at least one usage example; 8 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796115171"></script>
-<script src="../static/search.js?v=1796115171"></script>
-<script src="../static/dialect.js?v=1796115171"></script>
+<script src="../static/search_index.js?v=1796170080"></script>
+<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/dialect.js?v=1796170080"></script>
 </body>
 </html>

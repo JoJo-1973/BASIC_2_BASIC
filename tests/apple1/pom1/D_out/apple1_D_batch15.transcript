@@ -1,0 +1,44 @@
+SCR
+
+>CLR
+
+>PRINT "== ERR9"
+== ERR9
+
+>POKE 0,256
+*** >255 ERR
+>POKE 0,-1
+*** >255 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR10B"
+== ERR10B
+
+>COLOR=256
+*** >255 ERR
+>COLOR=-1
+*** >255 ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR11"
+== ERR11
+
+>PLOT 10,50
+*** RANGE ERR
+>SCR
+
+>CLR
+
+>PRINT "== ERR14"
+== ERR14
+
+>PRINT (((((((((((((1)))))))))))))
+1
+
+>PRINT ((((((((((((((1))))))))))))))
+*** TOO LONG ERR
+>

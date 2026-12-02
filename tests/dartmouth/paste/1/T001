@@ -1,4 +1,3 @@
-10 LET X = 2
-20 LET X = X + 2
-30 PRINT X
-40 END
+LET X = (7+8)/3
+PRINT X
+END

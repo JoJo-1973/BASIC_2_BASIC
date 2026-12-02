@@ -1,0 +1,13 @@
+SCR
+
+>CLR
+
+>PRINT "== MEMC"
+== MEMC
+
+>10 PRINT 1
+>LOMEM= 2100
+
+>LIST
+
+>
