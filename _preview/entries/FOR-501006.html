@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOR · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 21 / 94</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 22 / 95</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 33 / 123</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">FOR</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive. FOR/NEXT cannot be executed directly.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">FOR</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">step</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>FOR var = expr1 TO expr2 [STEP expr3]</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric variable name</td>
+      <td><small>otherwise <a href="../dialects/COMX35_BASIC_V100.html#errors">error 12</a> <code>ERR CODE 12</code> (COMX-35 BASIC V1.00)</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">error 12</a> <code>ERR CODE 12</code> (COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small><br><small>otherwise <a href="../dialects/COMX35_FM_BASIC_V200.html#errors">error 12</a> <code>ERR CODE 12</code> (F&amp;M BASIC V2.00)</small></td>
+      <td>The loop variable.</td>
+    </tr>
+    <tr>
+      <td><code class="par">start</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Initial value.</td>
+    </tr>
+    <tr>
+      <td><code class="par">limit</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Final value.</td>
+    </tr>
+    <tr>
+      <td><code class="par">step</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Increment; 1 when STEP is omitted.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/FOR-400054.html">FOR</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/FOR-400013.html">FOR</a></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/FOR-TO-14.html">FOR...TO</a> <span class="tag">partial</span> <small>— Step fixed at 1: there is no STEP</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#variables">Variables in memory</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— action FLOW_FOR</small></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#control">Loops and subroutines in memory</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#control">Loops and subroutines in memory</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#control">Loops and subroutines in memory</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— action FLOW_FOR</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">11 <code>E11</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>The FOR/NEXT stack overflows, or FOR/NEXT is executed directly. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">12 <code>E12</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Syntax error in FOR. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">12 <code>E12</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Syntax error in FOR <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">11 <code>E11</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>The FOR/NEXT stack overflows, or FOR/NEXT is executed directly. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">12 <code>E12</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Syntax error in FOR. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">12 <code>E12</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Syntax error in FOR <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">11 <code>E11</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>The FOR/NEXT stack overflows, or FOR/NEXT is executed directly. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">12 <code>E12</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Syntax error in FOR. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">12 <code>E12</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Syntax error in FOR <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/FOR-500416.html">FOR</a></td>
+      <td class="tokens"><code>$8F</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/eq-500476.html">=</a></td>
+      <td class="tokens"><code>$CC</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/TO-500465.html">TO</a></td>
+      <td class="tokens"><code>$C1</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/STEP-500464.html">STEP</a></td>
+      <td class="tokens"><code>$C0</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Count to three <span class="tag warning">to verify</span></h3>  <pre>10 FOR I=1 TO 3
+20 PRINT I
+30 NEXT I</pre>
+<pre class="output" title="Expected result">Prints 1, 2 and 3, one per line (spacing of the numbers not checked)</pre><figcaption>Written for this entry, not from the manual.
+</figcaption></figure>
+
+<h2>Notes</h2>
+<ul class="feature-notes">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">FOR has a STEP</a>: <code>Yes</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">FOR on a variable that already is a loop variable</a>: <code>A new frame is pushed; the old one stays</code> <small>(COMX-35 BASIC V1.00)</small></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">FOR on a variable that already is a loop variable</a>: <code>A new frame is pushed; the old one stays</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">FOR on a variable that already is a loop variable</a>: <code>A new frame is pushed; the old one stays</code> <small>(F&amp;M BASIC V2.00)</small></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 21 / 94</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 22 / 95</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/FIXED-501028.html" title="Previous entry (←)">‹ <span>FIXED</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 33 / 123</a>
+<a class="next" rel="next" href="../entries/FORMAT-501018.html" title="Next entry (→)"><span>FORMAT</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

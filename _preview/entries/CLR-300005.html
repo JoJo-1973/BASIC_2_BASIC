@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLR · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 3 / 57</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300075.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">CLR</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Sets all variables to zero, cancels any pending FORs and GOSUBs and undimensions every array and string variable.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">CLR</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 9):
+    <code>CLR</code>
+</p>
+
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_CLEAR" class="action-code">VAR_CLEAR</a> Clear all variables
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/CLEAR-400044.html">CLEAR</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/CLEAR-400004.html">CLEAR</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/VAC-100019.html">VAC</a></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/CLEAR-18.html">CLEAR</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#variables">Variables in memory</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#variables">Variables in memory</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#variables">Variables in memory</a> <small>(Apple I BASIC Huston)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#variables">Variables in memory</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— action VAR_CLEAR</small></li>
+</ul>
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/CLR-300007.html">CLR</a></td>
+      <td class="tokens"><code>$0C</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Variables to zero <span class="tag warning">to verify</span></h3>  <pre>A=5
+CLR
+PRINT A</pre>
+<pre class="output" title="Expected result">0</pre><figcaption>[1] p. 9: CLR sets all the variables to zero.
+</figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 9</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 3 / 57</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300075.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/CALL-300017.html" title="Previous entry (←)">‹ <span>CALL</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 3 / 55</a>
+<a class="next" rel="next" href="../entries/COLOR-300048.html" title="Next entry (→)"><span>COLOR=</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

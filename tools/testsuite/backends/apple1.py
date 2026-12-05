@@ -102,7 +102,7 @@ class Backend:
 
     def paste_cases(self, cases, machine):
         """(exported, left_out): the cases of the version with a screen expected and no special status are pasted; a case
-        that crashes our emulator (status CRASH) or has no expectation is left out, with the reason."""
+        that crashes our emulator (status CRASH) or has no expectation is left out, with the reason; "observe": true pastes it anyway (the result is only an observation)."""
         out, skipped = [], []
         for c in cases:
             if machine not in (c.get("machines") or [c.get("machine")] or []):
@@ -111,7 +111,7 @@ class Backend:
                 skipped.append((c["id"], "depends on another case"))
             elif c.get("status"):
                 skipped.append((c["id"], "status %s on our emulator: not run on POM1" % c["status"]))
-            elif "screen" not in c:
+            elif "screen" not in c and not c.get("observe"):
                 skipped.append((c["id"], "observation, no expected result"))
             else:
                 out.append(c)
@@ -149,7 +149,7 @@ class Backend:
                 elif cur is not None:
                     blocks[cur].append(line)
             for tid, lines in blocks.items():
-                found[tid] = (normalise("\n".join(lines)), want[tid]["screen"] if tid in want else None, tid)
+                found[tid] = (normalise("\n".join(lines)), want[tid].get("screen") if tid in want else None, tid)
         return found
 
     def export_program(self, lines, machine=None):

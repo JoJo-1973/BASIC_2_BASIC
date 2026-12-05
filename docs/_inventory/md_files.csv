@@ -1,0 +1,88 @@
+﻿percorso;byte;righe;titolo;proprietario_proposto;destinazione_proposta;azione_proposta;stato;n_decisioni;n_aperti;md5
+PROJECT.md;229814;749;BASIC 2 BASIC — Database design decisions;Documentazione;PROJECT.md -> thin + docs/;riorganizzare;in corso;90;34;21888ad83e026787ff5d21613940f87a
+README.md;2245;50;BASIC 2 BASIC;Documentazione;rules (README del repository);resta, indicizzare;attivo;1;0;55bffa844892db13edf6648be138bfdd
+data/sources/altair/BASIC_8K_Ver_2-0_memory_map.md;14142;297;Altair 8K BASIC 2.0: memory layout and language;altair;systems/altair (analisi, link);resta, linkare dal dossier;attivo;0;2;b2e652d33d18a5e3a656eee802f7643f
+data/sources/altair/BASIC_Ver_1-0_memory_map.md;11516;242;Altair BASIC 1.0 — memory layout;altair;systems/altair (analisi, link);resta, linkare dal dossier;attivo;0;0;03a3325b9ee54d042e6c246bb428aad4
+data/sources/comx35/COMX_80col_analysis.md;1979;12;COMX-35 80-column board: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;8f2adffda3097d490bfc83cb8abd31df
+data/sources/comx35/COMX_BASIC_V1.00_analysis.md;13106;149;COMX-35 BASIC V1.00 — first analysis (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;a1916c385f1054d27673f444dd6ca674
+data/sources/comx35/COMX_BASIC_V1.00_dispatch_and_video.md;18573;185;COMX BASIC V1.00 — token dispatch table, video chip colours, new sources (2026-1;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;522667ebcb7c781e1be5b7b1457ae24b
+data/sources/comx35/COMX_BASIC_V1.00_errors_by_statement.md;4084;57;COMX BASIC V1.00: ROM errors per statement against the manual (appendix A.1);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;e6c4cbc86ae68c9f3ab89cc35130db2b
+data/sources/comx35/COMX_BASIC_V1.00_syntax_draft.md;19969;156;COMX BASIC V1.00: syntax draft from the Introduction manual ver2 (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;a2c8aa8d13eb07570b766f5970dacbd1
+data/sources/comx35/COMX_CTONE_test_results.md;6147;43;CTONE test (Emma emulator, 2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;2;0;7ece7b124260a85edc178313a739dd72
+data/sources/comx35/COMX_DOS_commands_analysis.md;10647;64;COMX-35 DOS commands — first reading of the DOS Technical Manual (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;4;ed4605a55a08aba5a2d44088f9c33a30
+data/sources/comx35/COMX_FH_BASIC_notes.md;5274;41;F&M BASIC V2.00 per COMX-35 (FMBasicManual.pdf, 4 pagine, olandese);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;654f7a2bbde775f70921e6dd264061e2
+data/sources/comx35/COMX_FM_BASIC_analysis.md;2689;12;F&M BASIC V2.00 for the COMX-35: analysis of the program image (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;835758e73db1c3d9ddfc9796a8a10937
+data/sources/comx35/COMX_PL80_service_manual_notes.md;1480;6;COMX PL-80 service manual: notes (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;935fd822ced3b34dbf8a0fc8225b05d1
+data/sources/comx35/COMX_Superboard_firmware_analysis.md;3492;27;COMX-35 Superboard V1.2: analysis of the firmware images (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;508f7ae3f59481709827b20a8f8f5d51
+data/sources/comx35/COMX_Superboard_notes.md;3215;22;COMX-35 Superboard V1.2: notes on the manual (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;3a960310f5e72ddbac7a33a49a4f17f3
+data/sources/comx35/COMX_card_api_analysis.md;13067;105;COMX-35 expansion cards: how BASIC reaches the ROM of a card (CARD and CALL) - a;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;4;00c5da3ff3726ac4da0b8f979f5f8bf5
+data/sources/comx35/COMX_charsets.md;22204;243;COMX-35 character sets (40 and 80 columns) — extraction from the ROMs (2026-12-0;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;3;0;63528481026b94ed2bad51542b9bfc01
+data/sources/comx35/COMX_database_insertion_plan.md;6372;53;COMX-35 BASIC V1.00: plan for the first database insertion (2026-12-04);comx35;systems/comx35 (piani/proposte: verificare se eseguiti);assorbire, poi decidere;da_verificare;7;2;bf225c613274987916892580df5444ff
+data/sources/comx35/COMX_expansion_box_analysis.md;2141;11;COMX-35 expansion box: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;4325daa9b4433ff9650602b2562cb672
+data/sources/comx35/COMX_memory_tests_results.md;5114;38;COMX BASIC V1.00 - memory dumps taken with PEEK in Emma (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;a121fc003e65a46b94e6a1d1249cec93
+data/sources/comx35/COMX_new_manuals_inventory.md;1143;13;Manuali nuovi in sources/comx35 (04/12/2026): inventario iniziale;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;5ef1f7b70db465e772ebcd9afb99daac
+data/sources/comx35/COMX_palette_schema_proposal.md;5597;81;"Proposal for the ""Organizzazione del database"" chat: colour and palettes";comx35;systems/comx35 (piani/proposte: verificare se eseguiti);assorbire, poi decidere;da_verificare;1;0;5f4b66feeeb6c0c74412a7cb9e17e685
+data/sources/comx35/COMX_printer_interface_analysis.md;1277;9;COMX-35 printer interface card: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;0331bec28c4c7bab477c83564c08afd3
+data/sources/comx35/COMX_request_to_interfaccia_web.md;2635;12;"Request to the ""Interfaccia web"" chat: COMX-35 character sets and colour";comx35;systems/comx35 (decisioni da assorbire);archive dopo assorbimento (con conferma utente);da_assorbire;1;0;543449161ae6601c9c66b764effcb115
+data/sources/comx35/COMX_request_to_organizzazione_2.md;3415;12;"Request 2 to the ""Organizzazione del database"" chat";comx35;systems/comx35 (decisioni da assorbire);archive dopo assorbimento (con conferma utente);da_assorbire;1;0;06565123417f6ef71f63c0517bce347c
+data/sources/comx35/COMX_request_to_organizzazione_3.md;3884;46;"Request 3 to the ""Organizzazione del database"" chat: variable typing and DEFINT,";comx35;systems/comx35 (decisioni da assorbire);archive dopo assorbimento (con conferma utente);da_assorbire;0;0;d42e5b1242bf0a37bbeeeb8472588401
+data/sources/comx35/COMX_request_to_organizzazione_4.md;3334;41;Proposta per Organizzazione: costanti numeriche con prefisso di base (COMX BASIC;comx35;systems/comx35 (decisioni da assorbire);archive dopo assorbimento (con conferma utente);da_assorbire;1;0;b528a74f2161b64acc4309d0854b74af
+data/sources/comx35/COMX_request_to_organizzazione_5.md;3615;30;Richiesta per Organizzazione: azioni mancanti per il COMX BASIC V1.00;comx35;systems/comx35 (decisioni da assorbire);archive dopo assorbimento (con conferma utente);da_assorbire;0;0;fb4e4cbc05dc3f936d1dcc33d6375c8e
+data/sources/comx35/COMX_rollout_plan.md;5463;65;Rollout plan: machines and BASIC dialects into the database (2026-12-04);comx35;systems/comx35 (piani/proposte: verificare se eseguiti);assorbire, poi decidere;da_verificare;2;2;a55a217b33d8523a910fc4326b065b52
+data/sources/comx35/COMX_rom_images_inventory.md;2713;23;Immagini ROM e programmi COMX in Emma_02/data/Comx (inventario, 2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;1;0;45ea09f43ebfc0695e962321aba74045
+data/sources/comx35/COMX_rs232_FM_printer_FM_expansion_identification.md;8725;72;COMX-35: identification of rs232.bin, f&m.printer.1.2.bin, f&m.expansion.3.1.bin;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;1;2;94267aec6d5b71189b285924fdc966a2
+data/sources/comx35/COMX_thermal_printer_card_analysis.md;2028;9;COMX-35 thermal printer card firmware: analysis of thermal.bin (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;ce150beb9f9706c401fe739afda3840e
+data/sources/comx35/COMX_web_sources_notes.md;2699;22;"Notes from the comx35.com pages (read 2026-12-04; secondary source)";comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;c991990edeaa0d4650236d2a7f28c595
+data/sources/dartmouth/D30_vs_DTSSWin.md;2922;52;D-30 Executive (Phase Four, 5 Oct 1965) vs DTSS-Win shell;dartmouth;systems/dartmouth (analisi, link);resta, linkare dal dossier;attivo;0;0;fb7fcb2cf418bfb215ae8df21b0b355e
+data/sources/lineage/README.md;5977;61;Lineage export (phase 0);Tassonomia;schema/lineage (link);resta, linkare;attivo;2;0;a64a39ce14b4316b12e6c491bf66ce70
+docs/DECISIONS.md;1731;28;Decision log;Documentazione;docs/;resta;attivo;4;0;3631e80b882b5ff8f1ab142e5ab17954
+docs/INDEX.md;11311;101;Index of the .md files;Documentazione;docs/;resta;attivo;3;2;1fb9498beb584054b3ffb7b2cc945fba
+docs/OPEN_QUESTIONS.md;2234;24;Open questions (to verify which are still open);Documentazione;docs/;resta;attivo;0;4;ab465bca6321305a264611b983dce8b4
+docs/STYLE_SITE.md;4801;60;"Style rules of the site (owner: chat ""Interfaccia web"")";Interfaccia web;docs/site/;migra in docs/site/;attivo;3;0;9b63c3b76538f806bfec3e3a030728b2
+docs/TEMPLATE_DOSSIER.md;2073;56;<Title>;Documentazione;docs/;resta;attivo;5;2;dd965d979a31cdf1764bef4fdce877db
+docs/_inbox/replies_2026-12-06.md;7009;110;"Replies of the other chats to ""Documentazione"" (verbatim, as passed by the user ";Documentazione;docs/;resta;attivo;5;1;ac637afab5abbb3e0a2a6259a833a05c
+docs/rules/data-and-dialects.md;12784;52;Data and dialects (mixed: to split into rules, id blocks, per-system notes);Documentazione;docs/;resta;attivo;4;2;2949a28cf9e01e58c5720075e03a04be
+docs/rules/extraction-checklist.md;6614;37;Checklist: what to extract when a dump or disassembly is known;Documentazione;docs/;resta;attivo;2;3;3aaadaf970757fb892736e1724e7c9fc
+docs/rules/files.md;6278;54;Files: shared-file protocol and file conventions;Documentazione;docs/;resta;attivo;0;0;4c51f6168f15a0b21ad1d765516a4d36
+docs/rules/project-intro.md;1370;25;Project introduction (preamble of PROJECT.md);Documentazione;docs/;resta;attivo;4;0;7438065da97806c38db8eae9130231e1
+docs/rules/project-rules.md;6011;57;Project rules: repository, language, schema rules, web interface, goals;Documentazione;docs/;resta;attivo;7;2;5fe5d6cd3934bcf26eaf38d037fc74bf
+docs/schema/control-structures-misc.md;3696;28;Control structures, SYS_NO_EFFECT, ASCII control names;Documentazione;docs/;resta;attivo;0;1;4bd0a06ebe62a66a522285bb670aaadc
+docs/schema/firmware.md;13976;67;Firmware, procedures and firmware access;Documentazione;docs/;resta;attivo;6;0;e20d75cfcc07c07548731a7accaa7137
+docs/schema/fixed-tables.md;8623;62;Tables that always exist;Documentazione;docs/;resta;attivo;4;0;82fdeb3350a9b0c9f62eedcbabfb2454
+docs/schema/glyphs-unicode-colours.md;10557;37;Character sets, glyphs, Unicode and colours;Documentazione;docs/;resta;attivo;5;6;5989eb877703cd1b73c34ff60e294b9c
+docs/schema/hardware-modules.md;5683;28;Hardware modules, dependencies and dialects as families;Documentazione;docs/;resta;attivo;2;0;5fe4694d55e37b0d065b7f24bcfa2996
+docs/schema/levels-and-dialects.md;1804;25;Layers: dialects as stacks of layers;Documentazione;docs/;resta;attivo;0;0;fc6257e44f02faeb1dfe74e1a3400278
+docs/schema/lexicon-and-syntax.md;28714;41;Lexicon and syntax;Documentazione;docs/;resta;attivo;14;4;135530f84cbc051aabd1cbcfffe34508
+docs/schema/lineage.md;7370;36;Lineage and sources of the lineage facts;Documentazione;docs/;resta;attivo;3;0;01469de2eabfa54a31b59786ffb7a400
+docs/schema/machine-page.md;3640;21;Machine page: basic facts, colours, palettes, musical notes;Documentazione;docs/;resta;attivo;1;0;e344302e4ba2b6375dc042ca43219b59
+docs/schema/syntax-forms-types-tree.md;12102;82;Syntax forms and actions, types and parameters, syntax tree;Documentazione;docs/;resta;attivo;9;0;c16390888f792858d25e2353ce6fe92b
+docs/schema/typical-queries.md;1373;45;Typical queries;Documentazione;docs/;resta;attivo;0;0;628f80955b7b4d85e95eff6b1f91d19b
+docs/site/design-rules.md;12912;61;Site design: redesign, style rules, colour in character sets, favicon, themes;Documentazione;docs/;resta;attivo;7;0;21fadff8da09c4e11951a4797aa0ca54
+docs/site/generator-status.md;8492;44;Site generator status;Documentazione;docs/;resta;attivo;4;1;a0048f872cda44f5ef02483e44e8f763
+docs/site/machine-page.md;12117;71;Site: machine page, actions page, firmware of expansion cards;Documentazione;docs/;resta;attivo;4;1;228bfd173f00bdf5978031b4ea5638ef
+docs/systems/altair.md;5528;24;Altair BASIC;Documentazione;docs/;resta;attivo;2;2;5faa64429e1ad1d8f66cbeed2739105d
+docs/systems/apple1.md;9525;37;Apple I BASIC;Documentazione;docs/;resta;attivo;1;0;84bff71f40beb93c44d16d7602167915
+docs/systems/dartmouth-punched-cards.md;2702;23;Dartmouth: punched-card codes;Documentazione;docs/;resta;attivo;3;0;e7d01cc5280fb67afde22295a306e9c7
+docs/systems/dartmouth-verification.md;8287;46;Dartmouth: compiler reply, test chat T001-T267, verified = 1;Documentazione;docs/;resta;attivo;0;1;473b0a73bfc3728174e7c3e82c4cf44a
+docs/systems/dartmouth.md;39805;39;Dartmouth BASIC (editions 1-4, Card BASIC);Documentazione;docs/;resta;attivo;8;7;22b9be777fd26b009bc754a39b199304
+docs/systems/fx700p.md;6597;23;Casio FX-700P;Documentazione;docs/;resta;attivo;0;2;20d3c1046c95830444e44148d5a0c5b1
+docs/systems/zx80.md;3389;22;ZX80;Documentazione;docs/;resta;attivo;0;0;7b18f2f156bc85ac93600bf6e1731df1
+taxonomy/Albero_BASIC_definitivo.md;47187;224;Albero genealogico del BASIC — versione definitiva (famiglie);Tassonomia;fuori ambito (proprietario: Tassonomia);resta, indicizzare;attivo;6;3;6a14a2e8084bac6adf54817ee56d3998
+taxonomy/Relazioni_non_genealogiche_BASIC.md;5679;63;Relazioni non genealogiche tra dialetti BASIC;Tassonomia;fuori ambito (proprietario: Tassonomia);resta, indicizzare;attivo;1;0;714b32e4d65ee7df5a053975ece7bf9f
+tests/PROCEDURE.md;22267;118;Test suites for the dialects: one procedure;da_decidere;rules + systems (misto);integrare in fase 0/3;da_verificare;0;1;33a1ffd113f99f8ded3dbc7e573775f1
+tests/apple1/README.md;5458;79;Apple I BASIC test suite;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;a67695016dca487e13d707c18f176b0e
+tests/apple1/pom1/C_report.md;5006;73;Checklist: apple1 C;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;ae9e03794f5ac3ac74c9b16f5c2dbcaa
+tests/apple1/pom1/D_report.md;4958;73;Checklist: apple1 D;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;36f0bc2fa0412be167dbc904a3e4a4ff
+tests/apple1/pom1/H_report.md;4785;71;Checklist: apple1 H;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;587caa1794b0978b01cfbdb9d162b2bb
+tests/apple1/pom1/INDEX.md;1608;29;Paste export: apple1;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;b5a3e71b849f189344ae9717ea331a9e
+tests/apple1/pom1/N_report.md;4842;71;Checklist: apple1 N;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;36364cc7c29077015e3497fa83d626e5
+tests/dartmouth/CHECKLIST.md;32439;253;Checklist: dartmouth;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;5d5657ab50a51fb892af4fc4d80dbe67
+tests/dartmouth/EMULATOR_COMPARE.md;12300;111;GE-235 emulator (run_basic.py) against DTSS-Win: suite of 236 tests;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;48d58af6fd2de9538e627ad786a71d3b
+tests/dartmouth/paste/INDEX.md;76434;1271;Paste export: dartmouth;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;93ddc97f90f2a2d412a75866bf52b607
+tests/dartmouth/test_mode/PROCEDURE.md;2893;59;Dartmouth: PROGRAM OVER TIME LIMIT. TEST ABORTED (TEACH mode);dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;2baec53d2fb08b7c8ca045207bad1ff1
+tests/fx700p/sheet/SHEET.md;50794;2109;fx700p: sheet to do by hand;fx700p;systems/fx700p;resta, linkare dal dossier;attivo;0;2;f2648369119ca62c83ac1225114de096
+tests/zx80/reference/CHECKLIST.md;8171;49;Comparison with a reference emulator: zx80;zx80;systems/zx80;resta, linkare dal dossier;attivo;0;0;e10e8cba9ece88dbaddda39613e6d051
+tools/6502/README_6502_tools.md;2827;39;6502 tools (assembler + emulator) — reusable for any 6502 machine;strumenti;rules (README degli strumenti);resta, indicizzare;attivo;0;2;4b535c1e42042afa5a68ba99257309fa
+tools/gecos/GUIDA_run_basic.md;9767;204;run_basic.py — guida per l'utente;strumenti;rules (README degli strumenti);resta, indicizzare;attivo;0;0;09953e0ac065013fc5eb0703c88da507
+tools/gecos/README_GE235_tools.md;12435;81;GE-235 tools (`tools/gecos/`);strumenti;rules (README degli strumenti);resta, indicizzare;attivo;0;0;c07d6d9d91c88f675f76bd7344d05129
+tools/z80/README_Z80_tools.md;4289;47;Z80 tools (assembler + emulator) — reusable for any Z80 machine;strumenti;rules (README degli strumenti);resta, indicizzare;attivo;0;0;7fc36893c1ba50ecea5764b323a32170

@@ -71,10 +71,39 @@ SOURCES = [
 # ---------------------------------------------------------------------
 MACHINE = dict(id=ID + 1, code="ALTAIR_8800", name="MITS Altair 8800", manufacturer="MITS", year=None,
                cpu="Intel 8080", char_encoding="ASCII",
+               video_kind="TELEPRINTER", video_graphics="TEXT_ONLY", video_provided="EXPANSION",
                notes="No video output of its own: input and output go through a Teletype ASR-33 (stated by the editor, "
                      "2026-11-29) on the 88-SIO serial board (88-2SIO in a patched copy of the tape). The tape is loaded "
                      "with a boot loader entered from the front panel (readme [2]). "
                      "Year of the machine not stated by the sources read (da verificare).")
+# Hardware modules (schema: hardware_module, machine_hardware_module). Only the two serial boards for now: they change
+# the console I/O, not the language, so there is no layer. Peripherals, memories, cassette and disk boards will come with
+# the versions that use them. Descriptions come from the disassemblies (INFERRED).
+MODULES = [
+    dict(id=ID + 1, code="ALTAIR_88_SIO", name="MITS 88-SIO serial interface board", kind="CARD", hardware_id=None,
+         description="Serial board of the console. The 1.0 tape reads and writes it on ports 00H (status) and 01H (data): "
+                     "transmit ready is bit 80H and receive ready is bit 01H, both tested active low. The 8K 2.0 tape "
+                     "reads the front-panel switches (`IN 0FFH`) at cold start: with bit 6 set the status tests become "
+                     "bit 20H (input ready) and bit 02H (output ready), active high. The readme mentions rev 0 and rev 1 "
+                     "of the board; which revision each setting matches is not stated by the code.",
+         evidence="INFERRED", source_id=SRC_MAP, page=None,
+         notes="Source: memory maps of 1.0 and 8K 2.0 (sections on the console and on cold start). The 1.0 tape of the "
+               "archive is patched for rev 1 by its curator."),
+    dict(id=ID + 2, code="ALTAIR_88_2SIO", name="MITS 88-2SIO dual serial interface board", kind="CARD", hardware_id=None,
+         description="Serial board with a 6850 ACIA. The variant of the 1.0 tape made for it uses ports 10H (control and "
+                     "status) and 11H (data); transmit ready is bit 02H and receive ready is bit 01H, tested active "
+                     "high. At cold start the routine at 113AH writes 03H (reset) and then 11H (serial mode) to port 10H.",
+         evidence="INFERRED", source_id=SRC_MAP, page=None,
+         notes="Source: memory map of 1.0, section 8. The 2SIO tape is a variant of the archive's curator, not a MITS "
+               "version; the readme of the main tape says it does not support the 88-2SIO."),
+]
+MACHINE_MODULES = [
+    dict(machine_id=MACHINE["id"], hardware_module_id=ID + 1, connection="BUS", port="S-100 bus", slot=None,
+         connects_to_id=None, notes=None),
+    dict(machine_id=MACHINE["id"], hardware_module_id=ID + 2, connection="BUS", port="S-100 bus", slot=None,
+         connects_to_id=None, notes=None),
+]
+
 DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC 1.0", version="1.0",
                author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                notes="The first BASIC for the Altair, announced in the April 1975 issue of \"Computer Notes\" (readme [2]); "
@@ -201,11 +230,26 @@ PROGRAM_LAYOUT = [
 FEATURES = [
     ("LINE_NUMBERS", "0-32759", False, "The parser of line numbers gives SN above 32759 (3275 * 10 + 9). Whether line 0 behaves "
                                        "like the others (CURLIN = 0 also means direct mode) is da verificare."),
+    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, "FLOAT32 is the only numeric type and has no suffix."),
+    ("TYPE_DECLARATION", "None", False,
+     "No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where "
+     "the type is fixed by the name alone (a trailing `$` gives a string); DEF there only defines FN functions."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False,
+     "One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode."),
     ("MULTIPLE_STATEMENTS", "Yes", False, None),
     ("STATEMENT_SEPARATOR", ":", False, "CHRGET (RST 2) treats `:` like the end of the line."),
     ("LET", "Optional", False, "A statement that does not start with a token is an assignment."),
     ("TRUE_VALUE", "None", False, "Relational operators exist only in IF: a comparison has no value of its own."),
     ("FALSE_VALUE", "None", False, "Relational operators exist only in IF."),
+    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False,
+     "`<`, `=` and `>` are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs "
+     "their bit masks (01H, 02H, 04H, table at 004EH), so `<=`, `>=` and `<>` are sequences of two tokens. Same loop in 8K "
+     "2.0 (FRMEVL, 09A9H). Read from the disassembly, not tested."),
+    ("RELATIONAL_REVERSED", "Yes", False,
+     "`=<`, `=>` and `><` give the same masks as the normal forms, because the order does not matter. Spaces between the "
+     "characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters "
+     "(`<<` is `<`) and `<=>`, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly, not "
+     "tested."),
     ("INTEGER_CONVERSION", "Rounding down (floor)", False,
      "INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON "
      "index."),
@@ -870,6 +914,10 @@ def generate():
     w(row("machine", MACHINE))
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
+    for m in MODULES:
+        w(row("hardware_module", m))
+    for mm in MACHINE_MODULES:
+        w(row("machine_hardware_module", mm))
     for spec in LAYER_SPECS:
         w(row("layer", spec["layer"]))
     for k, (d, layers) in enumerate(DIALECTS):

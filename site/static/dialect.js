@@ -74,18 +74,42 @@
   window.addEventListener("hashchange", function () { open(location.hash.slice(1), false); });
 
   // ---------------------------------------------------------------- glyphs
-  document.querySelectorAll("table.glyphs, table.keygrid[data-width]").forEach(function (t) {
-    // one scale for both axes, so the glyph keeps its shape (8x8 -> 3, 5x7 -> 3, 8x16 -> 2)
+  // draws (or redraws) the glyphs of a table. Colour in the row bits (row_bits character sets): the index is in
+  // color-hi..color-lo of the row byte, the dots in dot-hi..dot-lo (the leftmost pixel is dot-hi), palette = RGB by
+  // index; the cell is as wide as the dot bits. data-limit = number of rows to draw (NTSC shows 8 of 9).
+  function draw(t) {
     var w = +t.dataset.width, h = +t.dataset.height;
-    var scale = Math.max(1, Math.round(24 / Math.max(w, h)));
+    var rb = t.dataset.colorHi !== undefined, dotHi, dotLo, cHi, cLo, pal;
+    if (rb) {
+      dotHi = +t.dataset.dotHi; dotLo = +t.dataset.dotLo; cHi = +t.dataset.colorHi; cLo = +t.dataset.colorLo;
+      try { pal = JSON.parse(t.dataset.palette); } catch (e) { rb = false; }
+    }
     var rowBytes = Math.ceil(w / 8);
+    if (rb) w = Math.min(w, dotHi - dotLo + 1);
+    var shown = t.dataset.limit ? Math.min(h, +t.dataset.limit) : h;
+    // one scale for both axes, so the glyph keeps its shape (8x8 -> 3, 5x7 -> 3, 8x16 -> 2); not changed by the options
+    var scale = Math.max(1, Math.round(24 / Math.max(w, h)));
     t.querySelectorAll("canvas[data-b]").forEach(function (cv) {
       var hex = cv.dataset.b, inv = cv.dataset.inverse === "1";   // inverted by the hardware
-      cv.width = w * scale; cv.height = h * scale;
+      cv.width = w * scale; cv.height = shown * scale;
       cv.style.width = cv.width + "px"; cv.style.height = cv.height + "px";
       var ctx = cv.getContext("2d");
-      ctx.fillStyle = getComputedStyle(cv).color;
-      for (var y = 0; y < h; y++) {
+      var plain = getComputedStyle(cv).color;
+      if (rb || cv.dataset.color) {                       // coloured glyphs: a neutral grey, so that white and black both show
+        ctx.fillStyle = "#808080";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+      ctx.fillStyle = cv.dataset.color || plain;          // fixed colour of the glyph (glyph character sets)
+      for (var y = 0; y < shown; y++) {
+        if (rb) {
+          var byte = parseInt(hex.substr(y * 2, 2), 16);
+          var idx = (byte >> cLo) & ((1 << (cHi - cLo + 1)) - 1);
+          ctx.fillStyle = (pal && pal[idx]) || plain;
+          for (var px = 0; px < w && dotHi - px >= dotLo; px++) {
+            if (!!(byte & (1 << (dotHi - px))) !== inv) ctx.fillRect(px * scale, y * scale, scale, scale);
+          }
+          continue;
+        }
         for (var k = 0; k < rowBytes; k++) {
           var b = parseInt(hex.substr((y * rowBytes + k) * 2, 2), 16);
           for (var x = 0; x < 8 && k * 8 + x < w; x++) {
@@ -93,6 +117,30 @@
           }
         }
       }
+    });
+  }
+  document.querySelectorAll("table.glyphs, table.keygrid[data-width]").forEach(draw);
+
+  // options of a character table: only the glyphs that differ from the base set, NTSC rows, palette
+  function table(id) { return document.getElementById(id); }
+  document.querySelectorAll("input[data-only-diff]").forEach(function (box) {
+    box.addEventListener("change", function () { table(box.dataset.onlyDiff).classList.toggle("only-diff", box.checked); });
+  });
+  document.querySelectorAll("input[data-limit-rows]").forEach(function (box) {
+    box.addEventListener("change", function () {
+      var t = table(box.dataset.limitRows);
+      if (box.checked) t.dataset.limit = box.dataset.rows; else delete t.dataset.limit;
+      draw(t);
+    });
+  });
+  document.querySelectorAll("select[data-palette-for]").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      var id = sel.dataset.paletteFor, t = table(id), opt = sel.options[sel.selectedIndex];
+      t.dataset.palette = opt.dataset.rgb;
+      draw(t);
+      document.querySelectorAll('div[data-legend-for="' + id + '"]').forEach(function (d) {
+        d.hidden = d.dataset.paletteId !== sel.value;
+      });
     });
   });
 })();

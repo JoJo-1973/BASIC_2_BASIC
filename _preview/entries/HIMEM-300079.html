@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIMEM= · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/GOTO-300013.html" title="Previous entry (←)">‹ <span>GOTO</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">11 / 55</a>
+<a class="next" rel="next" href="../entries/HLIN-AT-300082.html" title="Next entry (→)"><span>HLIN...AT</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">HIMEM=</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Sets the high memory boundary for user programs (decimal). It initializes to 4096. The current program is moved up to the new limit instead of being destroyed.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_NELSON_layer</code> — Apple I BASIC, Nelson&#39;s patch</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+</dl>
+
+<div class="box">
+<p>Redefines <a href="../entries/HIMEM-300007.html">HIMEM=</a> of the previous layer.
+<br><strong>Differences:</strong> The program is kept: it is moved up to the new limit; a lower value is refused.</p></div>
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">HIMEM=</span> <span class="par">expr</span></pre>
+  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+    <code>HIMEM = (expr)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">expr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>The new upper limit, in decimal.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#MEM_SET_HIMEM" class="action-code">MEM_SET_HIMEM</a> Set the high memory limit
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/HIMEM-300007.html">HIMEM=</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/HIMEM-300007.html">HIMEM=</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/HIMEM-300007.html">HIMEM=</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">expr</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/HIMEM-300010.html">HIMEM=</a></td>
+      <td class="tokens"><code>$10</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Keeps the program <span class="tag warning">to verify</span></h3>  <pre>10 PRINT 1
+HIMEM= 3500
+LIST</pre>
+<pre class="output" title="Expected result">   10 PRINT 1</pre><figcaption>Nelson's patch: the program is moved up and kept (emulator, INFERRED [8]).
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>Nelson's patch (C. Howell [5]); behaviour from the code and the emulator [8] (INFERRED), not tested on a real machine. The patch overwrites the dead handlers of OFF, VTAB, HLIN, VLIN and of the HIMEM, LOMEM and COLOR functions.</p></div>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/GOTO-300013.html" title="Previous entry (←)">‹ <span>GOTO</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">11 / 55</a>
+<a class="next" rel="next" href="../entries/HLIN-AT-300082.html" title="Next entry (→)"><span>HLIN...AT</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

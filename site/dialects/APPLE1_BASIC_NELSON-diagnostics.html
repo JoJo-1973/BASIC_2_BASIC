@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Apple I BASIC, Nelson&#39;s patch · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,8 +21,20 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
 <h1>Diagnostics <span class="category">Apple I BASIC, Nelson&#39;s patch</span></h1>
 <p class="subtitle">What is still incomplete or not proven in this dialect.</p>
@@ -32,19 +47,19 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">75</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">123</td></tr>
+      <td class="num">101</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">52</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">449</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">23</td></tr>
+      <td class="num">20</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">3</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">21</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">752</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">727</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -128,12 +143,12 @@ RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-300013.html">GOTO</a></td>
       <td>A computed line</td>
       <td><code class="diag-code">GOTO (A+B/2)</code></td></tr>
-  <tr><td class="name"><a href="../entries/HIMEM-300078.html">HIMEM=</a></td>
+  <tr><td class="name"><a href="../entries/HIMEM-300079.html">HIMEM=</a></td>
       <td>Keeps the program</td>
       <td><code class="diag-code">10 PRINT 1
 HIMEM= 3500
 LIST</code></td></tr>
-  <tr><td class="name"><a href="../entries/HLIN-AT-300081.html">HLIN...AT</a></td>
+  <tr><td class="name"><a href="../entries/HLIN-AT-300082.html">HLIN...AT</a></td>
       <td>A horizontal line</td>
       <td><code class="diag-code">HLIN 1,10 AT 5</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
@@ -170,7 +185,7 @@ PRINT B$</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a></td>
       <td>A range</td>
       <td><code class="diag-code">LIST 10,50</code></td></tr>
-  <tr><td class="name"><a href="../entries/LOMEM-300079.html">LOMEM=</a></td>
+  <tr><td class="name"><a href="../entries/LOMEM-300080.html">LOMEM=</a></td>
       <td>Keeps the program</td>
       <td><code class="diag-code">10 PRINT 1
 LOMEM= 2100
@@ -178,7 +193,7 @@ LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-300019.html">NEXT</a></td>
       <td>Two loops closed at once</td>
       <td><code class="diag-code">NEXT I,J</code></td></tr>
-  <tr><td class="name"><a href="../entries/OFF-300080.html">OFF</a></td>
+  <tr><td class="name"><a href="../entries/OFF-300081.html">OFF</a></td>
       <td>Corrupts the pointers</td>
       <td><code class="diag-code">OFF</code></td></tr>
   <tr><td class="name"><a href="../entries/PLOT-300049.html">PLOT</a></td>
@@ -233,10 +248,10 @@ LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/ABS-300024.html">ABS</a></td>
       <td>Absolute value</td>
       <td><code class="diag-code">PRINT ABS(-5)</code></td></tr>
-  <tr><td class="name"><a href="../entries/COLOR-300082.html">COLOR</a></td>
+  <tr><td class="name"><a href="../entries/COLOR-300083.html">COLOR</a></td>
       <td>Corrupts the pointers</td>
       <td><code class="diag-code">PRINT COLOR</code></td></tr>
-  <tr><td class="name"><a href="../entries/HIMEM-300083.html">HIMEM</a></td>
+  <tr><td class="name"><a href="../entries/HIMEM-300084.html">HIMEM</a></td>
       <td>Corrupts the pointers</td>
       <td><code class="diag-code">PRINT HIMEM</code></td></tr>
   <tr><td class="name"><a href="../entries/LEN-300028.html">LEN</a></td>
@@ -244,7 +259,7 @@ LIST</code></td></tr>
       <td><code class="diag-code">DIM A$(10)
 A$=&#34;ABC&#34;
 PRINT LEN(A$)</code></td></tr>
-  <tr><td class="name"><a href="../entries/LOMEM-300084.html">LOMEM</a></td>
+  <tr><td class="name"><a href="../entries/LOMEM-300085.html">LOMEM</a></td>
       <td>Corrupts the pointers</td>
       <td><code class="diag-code">PRINT LOMEM</code></td></tr>
   <tr><td class="name"><a href="../entries/PEEK-300061.html">PEEK</a></td>
@@ -351,8 +366,8 @@ PRINT A$(1,1)</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>123</small></h2>
-<h3>Errors of the entries to verify <small>120</small></h3>
+<h2 id="errors">Errors <small>101</small></h2>
+<h3>Errors of the entries to verify <small>98</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -393,39 +408,15 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_LITERAL · <code class="par">val2</code></small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** DIM ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">size</code></small></td>
-        <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** MEM FULL ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">size</code></small></td>
-        <td>The array or string would reach the program (tested: DIM D(2000) with the default memory).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** RANGE ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">size</code></small></td>
         <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** STRING ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">size</code></small></td>
-        <td>A string of size 0 (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">size</code></small></td>
-        <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">size</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/END-300023.html">END</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** END ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The program ran off its last line without executing an END.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;8 FORS ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -437,15 +428,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">step</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/GOSUB-300020.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">expr</code></small></td>
-        <td>The line does not exist.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;8 GOSUBS ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>A ninth subroutine is called while 8 are active.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/GOSUB-300020.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>expr · <code class="par">expr</code></small></td>
         <td></td></tr>
@@ -453,11 +436,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/GOTO-300013.html">GOTO</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">expr</code></small></td>
-        <td>The line does not exist.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/GOTO-300013.html">GOTO</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>expr · <code class="par">expr</code></small></td>
         <td></td></tr>
@@ -465,11 +444,11 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/HIMEM-300078.html">HIMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/HIMEM-300079.html">HIMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/HLIN-AT-300081.html">HLIN...AT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/HLIN-AT-300082.html">HLIN...AT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">x1</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -497,18 +476,10 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_ARRAY_ELEMENT · <code class="par">item</code></small></td>
         <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing).</td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/LET-300009.html">LET</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** STR OVFL ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small> (String)</small></td>
-        <td>The source has more characters than the maximum length of the destination.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** STRING ERR</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/LET-300009.html">LET</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** STRING ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small> (From a position of a string)</small></td>
         <td>m is 0 or beyond the current length plus one (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** STR OVFL ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small> (From a position of a string)</small></td>
-        <td>m is the current length plus one but beyond the maximum length, or the characters do not fit (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">subscript</code> (Numeric)</small></td>
@@ -521,14 +492,10 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">m</code> (From a position of a string)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/LIST-300001.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** SYNTAX ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/LIST-300001.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Typed in a program line: direct mode only (INFERRED [8]).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** SYNTAX ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small> (From line to line)</small></td>
-        <td>A negative number (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_LITERAL · <code class="par">val1</code> (From line to line)</small></td>
@@ -537,19 +504,15 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_LITERAL · <code class="par">val2</code> (From line to line)</small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/LOMEM-300079.html">LOMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/LOMEM-300080.html">LOMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/NEXT-300019.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">var</code></small></td>
-        <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-300019.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>var · <code class="par">var</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="6"><a href="../entries/PLOT-300049.html">PLOT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+    <tr><td class="name" rowspan="5"><a href="../entries/PLOT-300049.html">PLOT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">x</code></small></td>
         <td>A value outside 0-255, negative values included (tested on the emulator).</td></tr>
@@ -557,10 +520,6 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>manual</small></td>
         <td><small><code class="par">y</code></small></td>
         <td>A value outside 0-255, negative values included (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** RANGE ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">y</code></small></td>
-        <td>y is 48 or more (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">x</code></small></td>
@@ -573,11 +532,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">y</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/POKE-300063.html">POKE</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">value</code></small></td>
-        <td>The value is outside 0-255, negative values included (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/POKE-300063.html">POKE</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;255 ERR</code></a></td>
         <td><small>parameter</small></td>
         <td><small>value · <code class="par">value</code></small></td>
         <td></td></tr>
@@ -593,19 +548,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">item</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/RETURN-300021.html">RETURN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD RETURN ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>There is no GOSUB to return to.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/RUN-300002.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">val1</code> (From a line)</small></td>
-        <td>The line does not exist (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** SYNTAX ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">val1</code> (From a line)</small></td>
-        <td>A negative number (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/RUN-300002.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_LITERAL · <code class="par">val1</code> (From a line)</small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
@@ -621,11 +564,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/RND-300027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small><code class="par">expr</code></small></td>
-        <td>The argument is 0 (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/RND-300027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -645,11 +584,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/lparen-rparen-300045.html">( )</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** TOO LONG ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>Parentheses nested too deeply: in PRINT, 18 levels in C (17 accepted) and 14 in D and later (13 accepted). The limit comes from the syntax stack, so it depends on the rest of the expression (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/lparen-rparen-300045.html">( )</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
@@ -705,11 +640,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">a</code> (Negation)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/slash-300032.html">/</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>Division by zero (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/slash-300032.html">/</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
         <td><small>ARITHMETIC (Division)</small></td>
         <td>The result of the operation is outside -32767..32767.</td></tr>
@@ -777,11 +708,7 @@ PRINT A$(1,1)</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">b</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/MOD-300033.html">MOD</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
-        <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>The divisor is 0 (tested on the emulator).</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/MOD-300033.html">MOD</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
         <td><small>ARITHMETIC (Remainder)</small></td>
         <td>The result of the operation is outside -32767..32767.</td></tr>
@@ -870,7 +797,7 @@ PRINT A$(1,1)</code></td></tr>
       <td><code class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var1 (expr1), var2 (expr2) ...</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
       <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">step</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 STEP expr3</code></td></tr>
-  <tr><td class="name"><a href="../entries/HIMEM-300078.html">HIMEM=</a></td>
+  <tr><td class="name"><a href="../entries/HIMEM-300079.html">HIMEM=</a></td>
       <td><code class="syntax"><span class="kw">HIMEM=</span> <span class="par">expr</span></code></td><td><code>HIMEM = (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small></td>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">statement</span></code></td><td><code>IF (expr) THEN statement</code></td></tr>
@@ -888,7 +815,7 @@ PRINT A$(1,1)</code></td></tr>
       <td><code class="syntax"><span class="kw">LIST</span></code></td><td><code>LIST val1, val2</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span> <span class="par">val1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">val2</span><span class="meta">]</span></code></td><td><code>LIST val1, val2</code></td></tr>
-  <tr><td class="name"><a href="../entries/LOMEM-300079.html">LOMEM=</a></td>
+  <tr><td class="name"><a href="../entries/LOMEM-300080.html">LOMEM=</a></td>
       <td><code class="syntax"><span class="kw">LOMEM=</span> <span class="par">expr</span></code></td><td><code>LOMEM = (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-300019.html">NEXT</a></td>
       <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span><span class="meta">[</span>,<span class="par">var</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>NEXT var</code></td></tr>
@@ -950,12 +877,12 @@ PRINT A$(1,1)</code></td></tr>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/COLOR-300048.html">COLOR=</a></td><td><code class="syntax"><span class="kw">COLOR=</span> <span class="par">expr</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/HLIN-AT-300081.html">HLIN...AT</a></td><td><code class="syntax"><span class="kw">HLIN</span> <span class="par">x1</span><span class="kw">,</span> <span class="par">x2</span> <span class="kw">AT</span> <span class="par">y</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/OFF-300080.html">OFF</a></td><td><code class="syntax"><span class="kw">OFF</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/HLIN-AT-300082.html">HLIN...AT</a></td><td><code class="syntax"><span class="kw">HLIN</span> <span class="par">x1</span><span class="kw">,</span> <span class="par">x2</span> <span class="kw">AT</span> <span class="par">y</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/OFF-300081.html">OFF</a></td><td><code class="syntax"><span class="kw">OFF</span></code></td></tr>
   <tr><td class="name"><a href="../entries/PLOT-300049.html">PLOT</a></td><td><code class="syntax"><span class="kw">PLOT</span> <span class="par">x</span><span class="kw">,</span> <span class="par">y</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/COLOR-300082.html">COLOR</a></td><td><code class="syntax"><span class="kw">COLOR</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/HIMEM-300083.html">HIMEM</a></td><td><code class="syntax"><span class="kw">HIMEM</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/LOMEM-300084.html">LOMEM</a></td><td><code class="syntax"><span class="kw">LOMEM</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/COLOR-300083.html">COLOR</a></td><td><code class="syntax"><span class="kw">COLOR</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/HIMEM-300084.html">HIMEM</a></td><td><code class="syntax"><span class="kw">HIMEM</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/LOMEM-300085.html">LOMEM</a></td><td><code class="syntax"><span class="kw">LOMEM</span></code></td></tr>
   <tr><td class="name"><a href="../entries/RNDX-300066.html">RNDX</a></td><td><code class="syntax"><span class="kw">RNDX</span></code></td></tr>
   <tr><td class="name"><a href="../entries/USR-300053.html">USR</a></td><td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a></td><td><code class="syntax"><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td></tr>
@@ -1011,10 +938,10 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · step</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-300020.html">GOSUB · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-300013.html">GOTO · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HIMEM-300078.html">HIMEM= · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300081.html">HLIN...AT · x1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300081.html">HLIN...AT · x2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300081.html">HLIN...AT · y</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HIMEM-300079.html">HIMEM= · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT · x1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT · x2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT · y</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a statement) · condition</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · condition</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · line</a></li>
@@ -1027,7 +954,7 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · m</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOMEM-300079.html">LOMEM= · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOMEM-300080.html">LOMEM= · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-300019.html">NEXT · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PLOT-300049.html">PLOT · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PLOT-300049.html">PLOT · y</a></li>
@@ -1102,12 +1029,12 @@ PRINT A$(1,1)</code></td></tr>
 
 <ul class="diag-ev-list">
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COLOR-300048.html">COLOR=</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/HLIN-AT-300081.html">HLIN...AT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OFF-300080.html">OFF</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OFF-300081.html">OFF</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PLOT-300049.html">PLOT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COLOR-300082.html">COLOR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/HIMEM-300083.html">HIMEM</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOMEM-300084.html">LOMEM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COLOR-300083.html">COLOR</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/HIMEM-300084.html">HIMEM</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOMEM-300085.html">LOMEM</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RNDX-300066.html">RNDX</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/USR-300053.html">USR</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-300029.html">+ (Unary plus) → [-32767, 32767]</a></li>
@@ -1145,7 +1072,7 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GOSUB-300020.html">GOSUB</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GOTO-300013.html">GOTO</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/HIMEM-300078.html">HIMEM=</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/HIMEM-300079.html">HIMEM=</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a statement)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INPUT-300064.html">INPUT</a></li>
@@ -1154,7 +1081,7 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LET-300009.html">LET (From a position of a string)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-300001.html">LIST (Whole program)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-300001.html">LIST (From line to line)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOMEM-300079.html">LOMEM=</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOMEM-300080.html">LOMEM=</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEXT-300019.html">NEXT</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/POKE-300063.html">POKE</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PRINT-300010.html">PRINT</a></li>
@@ -1225,18 +1152,18 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#control">Subroutine call</a></li>
 </ul>
 
-<h2 id="features">Features <small>23</small></h2>
+<h2 id="features">Features <small>20</small></h2>
 <h3>Missing answers <small>3</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th></tr></thead>
   <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Range of line numbers</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">The body of a FOR loop is always executed at least once</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">The loop variable can be changed inside the loop</a></td></tr></tbody>
 </table>
-<h3>Answers to verify <small>20</small></h3>
+<h3>Answers to verify <small>17</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Statement separator</a></td><td><code>:</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">LET keyword</a></td><td><code>Optional</code> <small>[1] p. 10 ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small>[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small>[1] p. 5.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small>[1] p. 12: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">The variable after NEXT</a></td><td><code>Required</code> <small>[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED [8]).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code> <small>Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. The test is made after the addition: FOR I=32767 TO 32767 gives &gt;32767 ERR at the NEXT.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">NEXT must match the innermost open loop</a></td><td><code>Yes</code> <small>A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">FOR on a variable that already is a loop variable</a></td><td><code>Opens a nested loop</code> <small>A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, &gt;8 FORS ERR (emulator).</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters [1] p. 11; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR [1] p. 14 (tested on the emulator).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>A subroutine can call itself while the depth stays within 8 levels (emulator).</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Statement separator</a></td><td><code>:</code> <small>[1] p. 13.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">LET keyword</a></td><td><code>Optional</code> <small>[1] p. 10 ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small>[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8]).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small>[1] p. 5.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small>[1] p. 12: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters [1] p. 11; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($1A), &gt;= ($18) and &lt;&gt; ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED [8]; the same in all four versions, not tested on a real machine).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 [1] p. 4.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Declaring the type of the variables</a></td><td><code>None</code> <small>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string [1] p. 4, 6. No entry of the syntax table is a type declaration (checked in the keyword table [8]).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_NELSON.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>There is one numeric type, the 16-bit integer.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>3</small></h2>
@@ -1260,7 +1187,7 @@ PRINT A$(1,1)</code></td></tr>
 <h3>Entries without usage mode <small>9</small></h3>
 
 <p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
-<ul><li>Statements <small>4</small>: <a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/HLIN-AT-300081.html">HLIN...AT</a> · <a href="../entries/OFF-300080.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a></li><li>Functions <small>5</small>: <a href="../entries/COLOR-300082.html">COLOR</a> · <a href="../entries/HIMEM-300083.html">HIMEM</a> · <a href="../entries/LOMEM-300084.html">LOMEM</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a></li></ul><h3>Procedures to verify <small>7</small></h3>
+<ul><li>Statements <small>4</small>: <a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/HLIN-AT-300082.html">HLIN...AT</a> · <a href="../entries/OFF-300081.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a></li><li>Functions <small>5</small>: <a href="../entries/COLOR-300083.html">COLOR</a> · <a href="../entries/HIMEM-300084.html">HIMEM</a> · <a href="../entries/LOMEM-300085.html">LOMEM</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a></li></ul><h3>Procedures to verify <small>7</small></h3>
 
 <p class="note">Written but not yet checked against a source or a machine (<code>procedure.verified</code> = 0).</p>
 <p class="diag-list"><a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Copy BASIC to another tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Join two strings</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load a BASIC program from tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load BASIC from tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Re-enter BASIC without losing the program</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Resume an interrupted program</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Save a BASIC program on tape</a></p><h3>Firmware commands without evidence <small>0</small></h3>
@@ -1279,9 +1206,66 @@ PRINT A$(1,1)</code></td></tr>
 <p class="nothing">Nothing left</p>
 <h3>Memory areas without prologue or epilogue <small>0</small></h3>
 <p class="nothing">Nothing left</p>
+
+<h2 id="machine-data">Machine data</h2>
+<p class="note">Tables about the machines of this dialect that the machine page does not show.</p>
+<h3>Apple-1</h3>
+<h4>Unicode coverage of the character sets</h4>
+<p class="note">For each glyph: a Unicode code point with the same shape, or reviewed with no equivalent (some have a project private-use code point, not a Unicode character), or a copy in inverse video of another glyph (that one carries the Unicode), or still to do.</p>
+<table>
+  <thead><tr><th>Character set</th><th>Glyphs</th><th>With Unicode</th><th>No equivalent</th><th>of which with a private code point</th><th>Inverse copies</th><th>To do</th></tr></thead>
+  <tbody>
+  <tr><td>Apple-1 display character set</td><td>64</td><td>64</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </tbody>
+</table>
+<h4>Hardware tables</h4>
+<table class="table-status">
+  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Glyphs</td>
+      <td class="st-complete">complete</td>
+      <td>The 64 glyphs of the Signetics 2513 CM2140 [12], 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered.</td></tr>
+  <tr><td>Screen codes</td>
+      <td class="st-complete">complete</td>
+      <td>The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) [11].</td></tr>
+  <tr><td>Color codes and attributes</td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>Black and white video.</td></tr>
+  <tr><td>Firmware commands</td>
+      <td class="st-partial">partial</td>
+      <td>The commands needed to load BASIC and to save programs [1] pp. 1-2 and the monitor commands shown in [2]; the other commands of the monitor are not entered.</td></tr>
+  </tbody>
+</table>
+<h3>Replica 1</h3>
+<h4>Unicode coverage of the character sets</h4>
+<p class="note">For each glyph: a Unicode code point with the same shape, or reviewed with no equivalent (some have a project private-use code point, not a Unicode character), or a copy in inverse video of another glyph (that one carries the Unicode), or still to do.</p>
+<table>
+  <thead><tr><th>Character set</th><th>Glyphs</th><th>With Unicode</th><th>No equivalent</th><th>of which with a private code point</th><th>Inverse copies</th><th>To do</th></tr></thead>
+  <tbody>
+  <tr><td>Replica 1 display character set</td><td>64</td><td>64</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </tbody>
+</table>
+<h4>Hardware tables</h4>
+<table class="table-status">
+  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Glyphs</td>
+      <td class="st-complete">complete</td>
+      <td>Same glyphs as the Apple-1 (statement of the editor); TESTED as for the Apple-1 (datasheet of the chip), not checked on a Replica 1.</td></tr>
+  <tr><td>Screen codes</td>
+      <td class="st-complete">complete</td>
+      <td>Same as the Apple-1 (INFERRED [11]).</td></tr>
+  <tr><td>Color codes and attributes</td>
+      <td class="st-not_applicable">does not exist</td>
+      <td></td></tr>
+  <tr><td>Firmware commands</td>
+      <td class="st-to_do">to be entered</td>
+      <td>Not checked.</td></tr>
+  </tbody>
+</table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
 </body>
 </html>

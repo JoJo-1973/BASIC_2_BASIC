@@ -15,7 +15,7 @@ chat: correct them there, not here. Files and tables:
     lineage_group_member.csv  lineage_group_member
     lineage_reserve.csv       lineage_reserve
     lineage_reserve_node.csv  lineage_reserve_node
-    sources.csv               source (rows with ids 500000+; optional)
+    sources.csv               source (rows with ids 900001+; optional)
     lineage_node_source.csv   lineage_node_source (optional)
     lineage_edge_source.csv   lineage_edge_source (optional)
 
@@ -32,7 +32,7 @@ import sys
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(FOLDER, "sources", "lineage")
-SOURCE_ID = 500000                 # id of the first source row written by this generator
+SOURCE_ID = 900000                 # id of the first source row written by this generator
 TARGET = os.path.join(FOLDER, "lineage.sql")
 
 STATUS = {"VERIFIED", "UNVERIFIED", "DOUBT"}

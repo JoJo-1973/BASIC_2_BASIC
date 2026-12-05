@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LET · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<a class="prev" rel="prev" href="../entries/INPUT-9.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">10 / 42</a>
+<a class="next" rel="next" href="../entries/LIST-1.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
+<h1><span class="entry-name">LET</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Assigns a value to a variable.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">LET</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">expression</span></pre>
+  <p class="manual">In the manual (Sinclair ZX80 Operating Manual - A Course in BASIC Programming, p. Appendix II):
+    <code>LET variable = expression</code>
+</p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric variable name<br><small>or</small> numeric array element<br><small>or</small> string variable name</td>
+      <td></td>
+      <td>Numeric variable, string variable or array element.</td>
+    </tr>
+    <tr>
+      <td><code class="par">expression</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression<br><small>or</small> string expression</td>
+      <td></td>
+      <td>Of the same type as the variable.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_LET" class="action-code">VAR_LET</a> Assignment
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/LET-400048.html">LET</a> <small>— LET can be omitted</small></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/LET-400005.html">LET</a> <small>— LET can be omitted</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-300009.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(String)</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/eq-100008.html">=</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/LET-200001.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200001.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/LET-200001.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/LET-200061.html">LET</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/LET-200001.html">LET</a></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(Numeric)</small></div><div class="eq-item"><a href="../entries/LET-501034.html">LET</a> <small>(String)</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#variables">Variables in memory</a>      <small>— action VAR_LET</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
+      <td>The array has not been dimensioned. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
+      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
+      <td>Subscript out of range, or an error while computing it. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
+      <td>No room for a new variable or for a longer string (BC-SPACES).</td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">expression</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/LET-29.html">LET</a></td>
+      <td class="tokens"><code>$F0</code></td>
+      <td><code>K</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/eq-16.html">=</a></td>
+      <td class="tokens"><code>$E3</code></td>
+      <td><code>SHIFT + L</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Numeric variable</h3>  <pre>10 LET A=5
+20 PRINT A*2</pre>
+<pre class="output" title="Expected result">10</pre><figcaption>
+</figcaption></figure>
+<figure class="example">
+<h3>String variable</h3>  <pre>10 LET N$=&#34;ZX80&#34;
+20 PRINT N$</pre>
+<pre class="output" title="Expected result">ZX80</pre><figcaption>
+</figcaption></figure>
+<figure class="example">
+<h3>Array element</h3>  <pre>10 DIM B(3)
+20 LET B(2)=7
+30 PRINT B(2)</pre>
+<pre class="output" title="Expected result">7</pre><figcaption>
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>An empty string is made only of the name byte and the terminator $01.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">LET keyword</a>: <code>Mandatory</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Lowest array subscript</a>: <code>0</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a>: <code>Dynamic</code> <span class="tag warning">to verify</span></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<a class="prev" rel="prev" href="../entries/INPUT-9.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">10 / 42</a>
+<a class="next" rel="next" href="../entries/LIST-1.html" title="Next entry (→)"><span>LIST</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

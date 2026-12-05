@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITS Altair 8800 · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="medium">
+<p class="breadcrumbs"><a href="../index.html">Machines</a> ›</p>
+<div class="page-head"><h1>MITS Altair 8800</h1>
+  <span class="expander"><button type="button" data-expand="all">Expand all</button> <button type="button" data-expand="none">Collapse all</button></span></div>
+
+<details class="sec" id="info" open data-keep-open>
+<summary><span class="sec-title">BASIC information</span></summary>
+<div class="sec-body">
+<dl class="facts">
+<dt>Manufacturer</dt><dd>MITS</dd><dt>CPU</dt><dd>Intel 8080</dd>  <dt>Video</dt><dd>Printing terminal (teleprinter), text only; on an expansion card or a separate terminal</dd>
+  <dt>Sound</dt><dd><span class="none">Not recorded</span></dd>
+  <dt>Peripherals</dt><dd><span class="none">None recorded</span></dd>
+</dl>
+<div class="readable"><p>No video output of its own: input and output go through a Teletype ASR-33 (stated by the editor, 2026-11-29) on the 88-SIO serial board (88-2SIO in a patched copy of the tape).</p>
+<p>The tape is loaded with a boot loader entered from the front panel (readme [2]). Year of the machine not stated by the sources read (da verificare).</p></div></div>
+</details>
+
+<details class="sec" id="dialects">
+<summary><span class="sec-title">Dialects</span> <small>2</small></summary>
+<div class="sec-body">
+<table>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">64</td><td>Paper tape in the MITS checksum format, loaded by the bootstrap and the checksum loader; the readme also mentions the 88-ACR cassette interface [7].</td>
+      <td><a href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html#machine-data">Machine data</a></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a>
+<span class="tag solid">default</span></td>
+      <td>tape</td><td class="num">40</td><td>Paper tape, a raw memory dump without checksum loader (readme [2]).</td>
+      <td><a href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html#machine-data">Machine data</a></td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<span id="firmware"></span><details class="sec" id="module-ALTAIR_88_2SIO">
+<summary><span class="sec-title">MITS 88-2SIO dual serial interface board</span> <small>S-100 bus · card</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Serial board with a 6850 ACIA. The variant of the 1.0 tape made for it uses ports 10H (control and status) and 11H (data); transmit ready is bit 02H and receive ready is bit 01H, tested active high.</p><details class="plain"><summary>More</summary><div class="readable"><p>At cold start the routine at 113AH writes 03H (reset) and then 11H (serial mode) to port 10H.</p>
+<p>Source: memory map of 1.0, section 8. The 2SIO tape is a variant of the archive's curator, not a MITS version; the readme of the main tape says it does not support the 88-2SIO.</p></div></details></details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
+<details class="sec" id="module-ALTAIR_88_SIO">
+<summary><span class="sec-title">MITS 88-SIO serial interface board</span> <small>S-100 bus · card</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Serial board of the console. The 1.0 tape reads and writes it on ports 00H (status) and 01H (data): transmit ready is bit 80H and receive ready is bit 01H, both tested active low.</p><details class="plain"><summary>More</summary><div class="readable"><p>The 8K 2.0 tape reads the front-panel switches (<code>IN 0FFH</code>) at cold start: with bit 6 set the status tests become bit 20H (input ready) and bit 02H (output ready), active high. The readme mentions rev 0 and rev 1 of the board; which revision each setting matches is not stated by the code.</p>
+<p>Source: memory maps of 1.0 and 8K 2.0 (sections on the console and on cold start). The 1.0 tape of the archive is patched for rev 1 by its curator.</p></div></details></details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
+
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script src="../static/sections.js?v=1796502711"></script>
+</body>
+</html>

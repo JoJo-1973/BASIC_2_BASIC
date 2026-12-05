@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnostics · Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,8 +21,20 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
 <h1>Diagnostics <span class="category">Sinclair ZX80 BASIC 4K ROM</span></h1>
 <p class="subtitle">What is still incomplete or not proven in this dialect.</p>
@@ -38,13 +53,13 @@
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">127</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">1</td></tr>
+      <td class="num">6</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">1</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">76</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">233</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">238</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -326,14 +341,14 @@
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#control">Subroutine call</a></li>
 </ul>
 
-<h2 id="features">Features <small>1</small></h2>
+<h2 id="features">Features <small>6</small></h2>
 <h3>Missing answers <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>1</small></h3>
+<h3>Answers to verify <small>6</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr></tbody>
+  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables [2]).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only numeric type: integers from -32768 to 32767.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>One numeric type.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>1</small></h2>
@@ -374,9 +389,39 @@
 <p class="nothing">Nothing left</p>
 <h3>Memory areas without prologue or epilogue <small>0</small></h3>
 <p class="nothing">Nothing left</p>
+
+<h2 id="machine-data">Machine data</h2>
+<p class="note">Tables about the machines of this dialect that the machine page does not show.</p>
+<h3>Sinclair ZX80</h3>
+<h4>Unicode coverage of the character sets</h4>
+<p class="note">For each glyph: a Unicode code point with the same shape, or reviewed with no equivalent (some have a project private-use code point, not a Unicode character), or a copy in inverse video of another glyph (that one carries the Unicode), or still to do.</p>
+<table>
+  <thead><tr><th>Character set</th><th>Glyphs</th><th>With Unicode</th><th>No equivalent</th><th>of which with a private code point</th><th>Inverse copies</th><th>To do</th></tr></thead>
+  <tbody>
+  <tr><td>ROM character set</td><td>128</td><td>75</td><td>0</td><td>0</td><td>53</td><td>0</td></tr>
+  </tbody>
+</table>
+<h4>Hardware tables</h4>
+<table class="table-status">
+  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Glyphs</td>
+      <td class="st-complete">complete</td>
+      <td></td></tr>
+  <tr><td>Screen codes</td>
+      <td class="st-complete">complete</td>
+      <td></td></tr>
+  <tr><td>Color codes and attributes</td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>Black and white display.</td></tr>
+  <tr><td>Firmware commands</td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the ROM starts BASIC at power-on.</td></tr>
+  </tbody>
+</table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
 </body>
 </html>

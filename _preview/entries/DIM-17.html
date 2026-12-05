@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIM · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<a class="prev" rel="prev" href="../entries/CONTINUE-4.html" title="Previous entry (←)">‹ <span>CONTINUE</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">4 / 42</a>
+<a class="next" rel="next" href="../entries/FOR-TO-14.html" title="Next entry (→)"><span>FOR...TO</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
+<h1><span class="entry-name">DIM</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Creates an array with subscripts from 0 to n.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DIM</span> <span class="par">a</span><span class="kw">(</span><span class="par">n</span><span class="kw">)</span></pre>
+  <p class="manual">In the manual (Sinclair ZX80 Operating Manual - A Course in BASIC Programming, p. Appendix II):
+    <code>DIM a(n)</code>
+</p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric array name</td>
+      <td></td>
+      <td>Array name: a single letter.</td>
+    </tr>
+    <tr>
+      <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Highest subscript: the array has n+1 elements.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
+<span class="tag">partial</span><small>— One dimension only, integers only</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/DIM-400056.html">DIM</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/DIM-400017.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/DIM-501027.html">DIM</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/DIM-501027.html">DIM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/DIM-501027.html">DIM</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#variables">Variables in memory</a>      <small>— action VAR_DIM</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
+      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
+      <td>Size above 255 or negative (the high byte of the size must be 0).</td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
+      <td>No room for the array.</td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DIM-22.html">DIM</a></td>
+      <td class="tokens"><code>$E9</code></td>
+      <td><code>D</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/lparen-7.html">(</a></td>
+      <td class="tokens"><code>$DA</code></td>
+      <td><code>SHIFT + I</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/rparen-6.html">)</a></td>
+      <td class="tokens"><code>$D9</code></td>
+      <td><code>SHIFT + O</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Array with a variable size</h3>  <pre>DIM A(B)</pre>
+<figcaption>Creates array A with elements from A(0) to A(B).
+<small>Source: Sinclair ZX80 Operating Manual - A Course in BASIC Programming.</small></figcaption></figure>
+<figure class="example">
+<h3>Use an array</h3>  <pre>10 DIM A(5)
+20 LET A(0)=1
+30 LET A(5)=6
+40 PRINT A(0)+A(5)</pre>
+<pre class="output" title="Expected result">7</pre></figure>
+<figure class="example">
+<h3>Negative size</h3>  <pre>DIM A(-10)</pre>
+<pre class="output" title="Expected result">3/-2</pre><figcaption>Subscript out of range.
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>If the array already exists, the new space is reserved but the old array is still used.</p></div><ul class="feature-notes">
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Lowest array subscript</a>: <code>0</code></li>
+  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a>: <code>Dynamic</code> <span class="tag warning">to verify</span></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<a class="prev" rel="prev" href="../entries/CONTINUE-4.html" title="Previous entry (←)">‹ <span>CONTINUE</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">4 / 42</a>
+<a class="next" rel="next" href="../entries/FOR-TO-14.html" title="Next entry (→)"><span>FOR...TO</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

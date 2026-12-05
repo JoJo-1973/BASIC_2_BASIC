@@ -6,7 +6,8 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
-INSERT INTO machine (id, code, name, manufacturer, char_encoding, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 'PROPRIETARY', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
+INSERT INTO machine (id, code, name, manufacturer, char_encoding, video_kind, video_graphics, video_provided, sound_kind, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
+INSERT INTO machine_peripheral (machine_id, kind, provided, notes) VALUES (1, 'CASSETTE', 'NATIVE', 'MIC and EAR sockets for a cassette recorder (source [1]).');
 INSERT INTO dialect (id, code, name, version, author, year, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '4K ROM', 'John Grant (Nine Tiles)', 1980, 'Integer-only BASIC.');
 INSERT INTO layer (id, code, name, kind, author, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K ROM)', 'CORE', 'John Grant (Nine Tiles)', 1980);
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (1, 1, 1);
@@ -624,6 +625,11 @@ INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Restarts the loop', 1, 'A second FOR on the same letter rewrites the same variable (value, limit and line).' FROM feature_kind WHERE code = 'FOR_REENTRY';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_NESTING';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_RECURSION';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 0, 'Only =, > and < exist: there is no <=, >= or <> (ROM keyword and operator tables [2]).' FROM feature_kind WHERE code = 'RELATIONAL_COMPOUND';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Not applicable', 0, NULL FROM feature_kind WHERE code = 'RELATIONAL_REVERSED';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '16-bit integer', 0, 'The only numeric type: integers from -32768 to 32767.' FROM feature_kind WHERE code = 'DEFAULT_NUMERIC_TYPE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 0, NULL FROM feature_kind WHERE code = 'TYPE_DECLARATION';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Not applicable', 0, 'One numeric type.' FROM feature_kind WHERE code = 'MIXED_NUMERIC_MODES';
 
 INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'OK', 0, '0/m', 'No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.');
 INSERT INTO error (layer_id, code, number, message, description) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/m', 'NEXT with a variable that is not the counter of an active FOR loop.');

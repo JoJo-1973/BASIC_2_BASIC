@@ -13,7 +13,7 @@
 {% elif q.kind == 'PROCEDURE' %}
 <span class="tag mark" title="Procedure">P</span> <a href="{{ root }}{{ dialect_url(q.dialect) }}#procedures">{{ q.procedure.name }}</a>{% if q.machine %} <small>({{ q.machine.name }})</small>{% endif %}{% if not q.verified %} <span class="tag warning" title="Not yet verified">to verify</span>{% endif %}
 {% else %}
-<span class="tag mark" title="Firmware command">F</span> <a href="{{ root }}{{ machine_url(q.machine) }}#firmware">{{ q.command.name }}</a> <code>{{ q.command.syntax }}</code> <small>{{ q.firmware.name }}{% if q.machine %}, {{ q.machine.name }}{% endif %}</small>{{ ev_mark(q.evidence) }}
+<span class="tag mark" title="Firmware command">F</span> <a href="{{ root }}{{ machine_url(q.machine) }}#fw-{{ q.firmware.code }}">{{ q.command.name }}</a> <code>{{ q.command.syntax }}</code> <small>{{ q.firmware.name }}{% if q.machine %}, {{ q.machine.name }}{% endif %}</small>{{ ev_mark(q.evidence) }}
 {% endif %}
 {% if q.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if q.notes %} <small>— {{ (q.notes)|mdi }}</small>{% endif %}
 {% if q.kind == 'PROCEDURE' %}{% if q.procedure.detail == 'STEPS' and q.steps %}{{ steps(q.steps) }}{% elif q.procedure.description %}<span class="proc-desc">{{ (q.procedure.description)|mdi }}</span>{% endif %}{% endif %}

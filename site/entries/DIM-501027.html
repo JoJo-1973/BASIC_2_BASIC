@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIM · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 11 / 94</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 12 / 95</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW build 200">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200 · 11 / 94</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/DEL-591009.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 20 / 123</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">DIM</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Reserves memory for numeric arrays of one or two dimensions, up to 255 in each. The mode of the array (integer or floating point) is that of its letter. Strings need no DIM. RUN with a line number does not clear the arrays.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">array</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric array name</td>
+      <td><small>otherwise <a href="../dialects/COMX35_BASIC_V100.html#errors">error 3</a> <code>ERR CODE 3</code> (COMX-35 BASIC V1.00)</small><br><small>otherwise <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">error 3</a> <code>ERR CODE 3</code> (COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">error 3</a> <code>ERR CODE 3</code> (COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small><br><small>otherwise <a href="../dialects/COMX35_FM_BASIC_V200.html#errors">error 3</a> <code>ERR CODE 3</code> (F&amp;M BASIC V2.00)</small></td>
+      <td>A letter A-Z.</td>
+    </tr>
+    <tr>
+      <td><code class="par">rows</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td><code>[1, 255]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>First dimension, 1 to 255.</td>
+    </tr>
+    <tr>
+      <td><code class="par">columns</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td><code>[1, 255]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Second dimension, 1 to 255.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#VAR_DIM" class="action-code">VAR_DIM</a> Declare an array
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/DIM-400056.html">DIM</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/DIM-400017.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/DIM-300014.html">DIM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/DIM-200013.html">DIM</a> <span class="tag">partial</span> <small>— Numeric arrays of one or two dimensions</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/DIM-17.html">DIM</a> <span class="tag">partial</span> <small>— One dimension only, integers only</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#variables">Variables in memory</a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#variables">Variables in memory</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— action VAR_DIM</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>E02</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Array out of range or not dimensioned. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">3 <code>E03</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Dimension error (for instance a second DIM). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">3 <code>E03</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>DIMENSION error <small>Parameter: <code class="par">array</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">2 <code>E02</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small></td>
+      <td>Array out of range or not dimensioned. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">3 <code>E03</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small></td>
+      <td>Dimension error (for instance a second DIM). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">3 <code>E03</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small></td>
+      <td>DIMENSION error <small>Parameter: <code class="par">array</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">2 <code>E02</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Array out of range or not dimensioned. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">3 <code>E03</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Dimension error (for instance a second DIM). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">3 <code>E03</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>DIMENSION error <small>Parameter: <code class="par">array</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">2 <code>E02</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Array out of range or not dimensioned. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">3 <code>E03</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Dimension error (for instance a second DIM). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">3 <code>E03</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>DIMENSION error <small>Parameter: <code class="par">array</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DIM-500415.html">DIM</a></td>
+      <td class="tokens"><code>$8E</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/lparen-500480.html">(</a></td>
+      <td class="tokens"><code>$D6</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/comma-500466.html">,</a></td>
+      <td class="tokens"><code>$C2</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/rparen-500468.html">)</a></td>
+      <td class="tokens"><code>$C4</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Array of ten elements <span class="tag warning">to verify</span></h3>  <pre>10 DIM A(10)
+20 LET A(1)=5
+30 PRINT A(1)</pre>
+<pre class="output" title="Expected result">5</pre><figcaption>
+</figcaption></figure>
+
+<h2>Notes</h2>
+<ul class="feature-notes">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">Lowest array subscript</a>: <code>1</code> <small>(COMX-35 BASIC V1.00)</small></li>
+  <li><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Lowest array subscript</a>: <code>1</code> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Lowest array subscript</a>: <code>1</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">Lowest array subscript</a>: <code>1</code> <small>(F&amp;M BASIC V2.00)</small></li>
+  <li><a href="../dialects/COMX35_BASIC_V100.html#features">How string variables are stored</a>: <code>Dynamic records after the arrays</code> <small>(COMX-35 BASIC V1.00)</small></li>
+  <li><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">How string variables are stored</a>: <code>Dynamic records after the arrays</code> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW build 200)</small></li>
+  <li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">How string variables are stored</a>: <code>Dynamic records after the arrays</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></li>
+  <li><a href="../dialects/COMX35_FM_BASIC_V200.html#features">How string variables are stored</a>: <code>Dynamic records after the arrays</code> <small>(F&amp;M BASIC V2.00)</small></li>
+</ul>
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 11 / 94</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 12 / 95</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW build 200">
+<a class="prev" rel="prev" href="../entries/DEG-501025.html" title="Previous entry (←)">‹ <span>DEG</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200 · 11 / 94</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/DEL-591009.html" title="Previous entry (←)">‹ <span>DEL</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 20 / 123</a>
+<a class="next" rel="next" href="../entries/DLOAD-501083.html" title="Next entry (→)"><span>DLOAD</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

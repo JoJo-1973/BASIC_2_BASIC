@@ -40,6 +40,13 @@ Spostate fuori da `Albero_BASIC_definitivo.md` il 27/11/2026: l'albero contiene 
 - Dragon 32/64 ↔ TRS-80 Color Computer ?
 - Olivetti Prodest PC 1 (x86, NEC V40) · Prodest PC 128 = Thomson MO6 · Prodest PC 128 S = Acorn Master Compact ✔?
 - Tangerine: MicroTAN BASIC (1980) ↔ Oric-1 (stesso produttore; parentela del BASIC non documentata) ✔?
+- COMIX-35 ↔ COMX-35 (clone open source con SRAM; nessun BASIC proprio: nessun nodo) ✔
+- Scheda 80 colonne del COMX-35 (ROM v1.0 e v1.1, stesso codice, cambia il generatore di caratteri) ↔ COMX BASIC V1.00 e COMX DOS: stesso hardware e compatibilità; sostituisce ingresso e uscita dei caratteri con due hook (80x24, minuscole, inverso) e ha un modo di digitazione di parole chiave (CNTL-F) non descritto dal manuale; non aggiunge istruzioni, quindi nessun nodo; anno non verificato ✔
+- Superboard (COMX-35) contiene F&M BASIC V2.00 invariato (errori 146 e 160 nel manuale: non è un nuovo dialetto di F&M), il supporto COMX DOS e la ROM della scatola di espansione (CARD al posto di POUT) ✔
+- Scatola di espansione del COMX-35 (ROM $E800–$EFFF, CARD Sn/Tm/Pm/Bm; nessun nodo) ↔ Superboard: stesso hardware di famiglia (scheda in slot 4, id 33) ✔
+- F&M BASIC V2.00 mantiene i valori dei token di COMX BASIC (128–240) (già espresso dall'arco di discendenza) ✔
+- Elf2K, Pico/Elf, SBC1802, Membership Card: Rc/BASIC, RCA BASIC3 V1.1 e un Tiny BASIC sulle stesse schede (relazione registrata tra Rc/BASIC e RCA BASIC3) ✔
+- BASICODE è già nel perimetro come standard (famiglia 16); il file Basicode v8.comx non aggiunge nodi né relazioni finché non è analizzato ?
 - Card BASIC ↔ Telebasic rev. 1, compilatore Dartmouth di febbraio 1965 (stessa macchina GE-235 e stessa tabella di traduzione dei caratteri s2; il compilatore delle schede non è stato letto) ?
 - Fuori perimetro: DTSS-Win (simulatore di Kurtz, 2003–2007) e l'Executive del D-30 (firmware imitato dalla shell di DTSS-Win) non sono dialetti BASIC: restano fuori dall'albero e da queste relazioni; stanno nel database come firmware e fonti.
 

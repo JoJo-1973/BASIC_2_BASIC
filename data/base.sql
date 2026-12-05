@@ -69,7 +69,9 @@ INSERT INTO action_group (id, code, name) VALUES
  (14,'MATRIX','Matrices'),
  (15,'FUNCTIONS','User functions'),
  (16,'SESSION','Session'),
- (17,'SYSTEM','System');
+ (17,'SYSTEM','System'),
+ (18,'TIME','Time and timers'),
+ (19,'SOUND','Sound');
 
 INSERT INTO action (id, code, name, group_id, description) VALUES
  (1,'PLOT_LINE','Draw a line',1,NULL),
@@ -223,7 +225,56 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (209,'MEM_FREE','Free memory',8,'FRE(x): with a numeric argument the free memory, with a string argument the free string space'),
  (210,'SYS_NO_EFFECT','Token accepted with no effect, or rejected',17,'For tokens that exist in the interpreter but do nothing or are refused (undocumented or unimplemented): it gives the form an action without making it equivalent to anything. Never an equivalence: v_equivalence, v_uncovered_action and their procedure/firmware versions leave it out.'),
  (211,'MEM_GET_HIMEM','Read the high memory limit',8,'Function that gives the current upper limit of the memory used by BASIC (counterpart of MEM_SET_HIMEM)'),
- (212,'MEM_GET_LOMEM','Read the low memory limit',8,'Function that gives the current lower limit of the memory used by BASIC (counterpart of MEM_SET_LOMEM)');
+ (212,'MEM_GET_LOMEM','Read the low memory limit',8,'Function that gives the current lower limit of the memory used by BASIC  (counterpart of MEM_SET_LOMEM)'),
+ -- COMX BASIC V1.00
+ (123,'OP_XOR','Exclusive disjunction',12,'Exclusive OR of two values'),
+ (213,'VAR_TYPE_DECLARE','Declare the numeric type of variables',6,'Sets which variable names are integer or floating point (DEFINT and similar)'),
+ (214,'PROG_EDIT','Edit a program line',5,'Brings an existing line back for correction'),
+ (215,'PROG_RENUMBER','Renumber the program',5,'Renumbers the lines and the references to them'),
+ (216,'PROG_TRACE','Trace the execution',5,'Shows each line number as it is executed'),
+ (217,'MEM_PROGRAM_END','Address of the end of the program',8,'First free address after the program'),
+ (218,'MEM_DATA_END','Address of the end of the data',8,'End of the variables and strings area'),
+ (219,'TIME_WAIT','Wait for a given time',18,'Pauses the program for a number of time units'),
+ (220,'TIME_SET_TIMER','Set an alarm timer',18,'Starts a countdown'),
+ (221,'TIME_ON_TIMEOUT','Subroutine called when the timer ends',18,'Line called when the countdown ends'),
+ (222,'SOUND_NOTE','Play a musical note',19,'Note by number, octave and amplitude'),
+ (223,'SOUND_TONE','Play a tone',19,'Tone by frequency step, octave and amplitude'),
+ (224,'SOUND_NOISE','Play noise',19,'Noise with a range and an amplitude'),
+ (225,'SOUND_VOLUME','Set the volume',19,'Volume of the sound statements that follow'),
+ (226,'SCREEN_COLOR','Choose the color of the characters',7,'Color used for what is printed afterwards'),
+ (227,'SCREEN_BACKGROUND','Choose the background color',7,'Selects the screen background'),
+ (228,'SCREEN_COLOR_MODE','Choose the color mode',7,'Whole-screen color effect (e.g. one hue with luminance steps)'),
+ (229,'SCREEN_DEFINE_CHAR','Redefine a character',7,'Replaces the dot pattern of a character'),
+ -- COMX DOS (moved here from comx35_dos.py: generic, not only COMX)
+ (230,'FILE_CREATE','Create a text file',9,'Creates a new text file on the disk and opens it.'),
+ (231,'FILE_OPEN','Open a text file',9,'Opens an existing text file under a work number.'),
+ (232,'FILE_CLOSE','Close a text file',9,'Closes a text file and writes out its buffer.'),
+ (233,'FILE_WRITE','Write arrays to a text file',9,'Writes the elements of arrays to a text file.'),
+ (234,'FILE_READ','Read arrays from a text file',9,'Reads the elements of arrays from a text file.'),
+ (235,'FILE_APPEND','Append to a text file',9,'Opens an existing text file with the pointers at its end.'),
+ (236,'FILE_SET_READ_POINTER','Set the read pointer',9,'Sets the read pointer of a random-access text file.'),
+ (237,'FILE_SET_WRITE_POINTER','Set the write pointer',9,'Sets the write pointer of a random-access text file.'),
+ (238,'FILE_GET_READ_POINTER','Get the read pointer',9,'Puts the read pointer in a variable.'),
+ (239,'FILE_GET_WRITE_POINTER','Get the write pointer',9,'Puts the write pointer in a variable.'),
+ (240,'DISK_SAVE_MEMORY','Save a memory range to disk',9,'Saves a machine-code program or a block of memory.'),
+ (241,'DISK_RESET','Reset the disk system',9,'Initialises the DOS after a reset or an error.'),
+ -- COMX expansion box (CARD command)
+ (242,'SYS_CARD_SELECT','Select an expansion card slot',17,'Makes the card in a given slot (1-4) the current one: printer, RAM, 80-column or disk interface; an empty slot is an error'),
+ (243,'MEM_BANK_SELECT','Select a memory bank',8,'Chooses one of the banks of a bank-switched RAM card'),
+ (244,'SCREEN_80COL_QUIT','Give up the 80-column display',7,'Goes back to the standard (40-column) display'),
+ (245,'MEM_MOVE','Move a block of memory',8,'Copies a block given its origin, its destination and its length'),
+ (246,'MEM_COMPARE','Compare two blocks of memory',8,'Compares two blocks given their addresses and length; the result says whether they match'),
+ -- COMX F&M BASIC
+ (247,'SCREEN_READ_CHAR','Read the character shown at a screen position',7,'Function that gives the code of the character displayed at given coordinates'),
+ (248,'DATA_NEXT_TYPE','Type of the next DATA item',6,'Function that tells whether the next value of the data list is a number, a string or if the list is finished'),
+ (249,'STR_SORT','Sort string arrays',11,'Sorts an array of strings in alphabetical order, optionally rearranging other arrays in the same way'),
+ (250,'SYS_QUIT_BASIC','Leave this BASIC',17,'Leaves the interpreter and goes back to another one or to the monitor of the machine'),
+ (251,'IO_JOYSTICK','Read a joystick',2,'Function that gives the state of a joystick (direction and fire button)'),
+ (252,'SYS_MONITOR','Enter the machine-code monitor',17,'Calls the monitor program of the machine'),
+ (253,'SCREEN_CASE_MODE','Choose how upper and lower case are used',7,'Selects whether letters are typed and shown in upper or lower case, and which of the two is obtained with the shift key'),
+ (254,'IO_FUNCTION_KEYS_ON','Switch the function keys on',2,'Activates the keys that type a whole word each'),
+ (255,'IO_FUNCTION_KEYS_OFF','Switch the function keys off',2,'Deactivates the keys that type a whole word each: they give their normal characters again'),
+ (256,'IO_JOYSTICK_ENABLE','Switch the joysticks on',2,'Activates the joystick interface so that the joystick functions can be read');
 
 COMMIT;
 
@@ -237,7 +288,9 @@ INSERT INTO feature_section (id, code, name, position) VALUES
  (6,'OUTPUT','Screen output',6),
  (7,'ARRAYS','Arrays',7),
  (8,'STRINGS','Strings',8),
- (9,'SUBROUTINES','Subroutines',9);
+ (9,'SUBROUTINES','Subroutines',9),
+ (10,'OPERATORS','Operators',10),
+ (11,'TYPES','Variable types',11);
 
 INSERT INTO feature_kind (id, code, section_id, position, name, answers, description) VALUES
  (1,'LINE_NUMBERS',1,1,'Range of line numbers','e.g. 1-9999, 0-63999',NULL),
@@ -262,6 +315,11 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (21,'FOR_REENTRY',4,8,'FOR on a variable that already is a loop variable','Restarts the loop / Opens a nested loop / Error','What happens when a second FOR uses the variable of a loop that is still open.'),
  (22,'GOSUB_NESTING',9,1,'Nested subroutine calls','Yes / No','Whether a subroutine can call another; the depth is in the table Loops and subroutines in memory.'),
  (23,'GOSUB_RECURSION',9,2,'A subroutine can call itself','Yes / No',NULL),
+ (24,'RELATIONAL_COMPOUND',10,1,'How <=, >= and <> are written','One token each / Sequence of the single tokens / None','One token each: the interpreter has a token for each of them (or one character, e.g. a single key). Sequence of the single tokens: the text is the sequence of the tokens of <, > and =, so the order and the spaces between them depend on the parser (see RELATIONAL_REVERSED). None: the dialect has only the single operators.'),
+ (26,'DEFAULT_NUMERIC_TYPE',11,1,'Type of a simple numeric variable at start','e.g. Floating point / 16-bit integer','The type a variable has when nothing says otherwise: no suffix in the name and no declaration (DEFINT ...). The data types are in the table Data types.'),
+ (27,'TYPE_DECLARATION',11,2,'Declaring the type of the variables','None / By initial letter (DEFxxx) / Other','By initial letter: statements such as DEFINT, DEFSNG, DEFDBL, DEFSTR give a type to the variables whose names start with the given letters (table Type declarations). The suffix of the name, when there is one, always wins.'),
+ (28,'MIXED_NUMERIC_MODES',11,3,'Operations between different numeric types','Automatic conversion / Error / Not applicable','What happens when an expression mixes, for example, an integer and a floating point value. Not applicable: the dialect has one numeric type.'),
+ (25,'RELATIONAL_REVERSED',10,2,'Reversed forms are accepted (=<, =>, ><)','Yes / No / Not applicable','Whether the compound operators can also be written with the characters in the other order. Say in the notes whether spaces between the characters are accepted. Not applicable: each compound operator is a single token or does not exist.'),
  (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.');
 
 -- Rules that link actions to the tables an entry uses (view v_entry_table_kind).

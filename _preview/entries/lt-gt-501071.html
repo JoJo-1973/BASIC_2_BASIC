@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;&gt; · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 90 / 94</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 91 / 95</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 119 / 123</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">&lt;&gt;</span> <span class="category">Operator</span></h1>
+<div class="subtitle md"><p>True when the two values differ. Only used in IF; the result is a condition, not a number.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Numbers</h2>
+  <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;&gt;</span> <span class="par">b</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>expr &lt;&gt; expr</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 2 <small>(<a href="../dialects/COMX35_BASIC_V100.html#operators">precedence table</a>)</small></p>
+  <p class="features"><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_FM_BASIC_V200.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_FM_BASIC_V200.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></p>
+  <p><strong>Returns:</strong> Integer, range <code>[0, 1]</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Left operand.</td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Right operand.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#OP_NE" class="action-code">OP_NE</a> Not equal (numbers)
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/lt-400038.html">&lt;</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400040.html">&gt;</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between numbers)</small></div><div class="eq-item"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between numbers)</small></div><div class="eq-item"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between numbers)</small></div><div class="eq-item"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between numbers)</small></div><div class="eq-item"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/lt-gt-200033.html">&lt;&gt;</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/lt-gt-200082.html">&lt;&gt;</a> <small>(Between numbers)</small></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/NQU-200094.html">NQU</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+<section class="form">
+  <h2>Strings</h2>
+  <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;&gt;</span> <span class="par">b</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>sexpr &lt;&gt; sexpr</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 2 <small>(<a href="../dialects/COMX35_BASIC_V100.html#operators">precedence table</a>)</small></p>
+  <p class="features"><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_FM_BASIC_V200.html#features">Value produced by a true comparison</a>: <code>TRUE</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(COMX-35 BASIC V1.00)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small> <span class="tag warning">to verify</span><br><a href="../dialects/COMX35_FM_BASIC_V200.html#features">Value produced by a false comparison</a>: <code>FALSE</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span></p>
+  <p><strong>Returns:</strong> Integer, range <code>[0, 1]</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string expression</td>
+      <td></td>
+      <td>Left string.</td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string expression</td>
+      <td></td>
+      <td>Right string.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#OP_STR_NE" class="action-code">OP_STR_NE</a> Not equal (strings)
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/gt-400095.html">&gt;</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between strings)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between strings)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between strings)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/hash-300036.html">#</a> <small>(Between strings)</small></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/lt-gt-200082.html">&lt;&gt;</a> <small>(Between strings)</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#operators">Operator precedence</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#operators">Operator precedence</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#operators">Operator precedence</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— operator</small></li>
+</ul>
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/lt-gt-500463.html">&lt;&gt;</a></td>
+      <td class="tokens"><code>$BF</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Numbers <span class="tag warning">to verify</span></h3>  <pre>IF 3&lt;&gt;4 THEN PRINT 1</pre>
+<pre class="output" title="Expected result">1</pre><figcaption>
+<small>Form: Numbers.</small></figcaption></figure>
+<figure class="example">
+<h3>Strings <span class="tag warning">to verify</span></h3>  <pre>LET A$=&#34;X&#34;
+IF A$&lt;&gt;&#34;Y&#34; THEN PRINT 1</pre>
+<pre class="output" title="Expected result">1</pre><figcaption>
+<small>Form: Strings.</small></figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>Strings can be compared only with = and &lt;&gt;.</p></div>
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 90 / 94</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 91 / 95</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/lt-eq-501075.html" title="Previous entry (←)">‹ <span>&lt;=</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 119 / 123</a>
+<a class="next" rel="next" href="../entries/eq-501070.html" title="Next entry (→)"><span>=</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>
