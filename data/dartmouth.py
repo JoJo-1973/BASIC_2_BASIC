@@ -163,6 +163,16 @@ MACHINES = [
                "September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of "
                "spring 1967, was the BASIC of this machine [9]. The 3rd edition stayed on the GE-235."),
 ]
+# Basic facts of the machine page (decision of 2026-12-05): the programs are typed on Teletype terminals (Model 33 and 35),
+# printing terminals on a separate unit (source [5], [9]); the sources say nothing about sound, so sound_kind stays NULL.
+for _m in MACHINES:
+    _m.update(video_kind="TELEPRINTER", video_graphics="TEXT_ONLY", video_provided="EXPANSION")
+# Peripherals (machine_peripheral): machine, kind, provided, notes. Only what the sources say: the high-speed printer of Card BASIC.
+MACHINE_PERIPHERALS = [
+    (GE235, "PRINTER", "EXPANSION",
+     "High-speed printer: the output of Card BASIC, the batch version run from punched cards [2] p. 50. "
+     "The Teletype terminals are the video of the machine, not a peripheral. Disk, paper tape and card reader: not checked."),
+]
 L1, L2, L3, L4, L5 = ID + 1, ID + 2, ID + 3, ID + 4, ID + 5
 LAYERS = [
     dict(id=L1, code="DARTMOUTH_1ED_core", name="Dartmouth BASIC, 1st edition", kind="CORE",
@@ -367,6 +377,31 @@ FEATURES_1 = [
     ("TRUE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
     ("FALSE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
     ("TRUTH_TEST", "Relation only", False, "IF needs a relation between two formulas; a formula alone is not a condition."),
+    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False,
+     "`<=`, `>=` and `<>` are two characters typed one after the other on the Teletype (there is no key for a single "
+     "character) [1] p. 12, [2]. In the compiler of February 1965 [7] (object BASICCOMPILER.TRU run on the emulator of the "
+     "GE-235, INFERRED, 2026-12-04) the relation is read as the characters `<`, `=` and `>` one at a time: `A<=B`, `A>=B` and "
+     "`A<>B` give the right answers (2<=3, 3<=3 true, 4<=3 false, and so on). Blanks are deleted before the compiler reads the "
+     "line, so `< =` is the same as `<=`. Not tried on the 1964 compiler, nor on the compilers of the 3rd and 4th editions "
+     "(to verify)."),
+    ("RELATIONAL_REVERSED", "No", False,
+     "In the compiler of February 1965 [7] (object run on the emulator of the GE-235, INFERRED, 2026-12-04) `=<`, `=>` and `><` "
+     "give ILLEGAL FORMULA IN the line of the IF (not ILLEGAL RELATION), with or without a blank between the characters "
+     "(`= <`, `= >`, `> <` too); `<=`, `>=` and `<>` work, also with a blank in between (`< =`, `> =`, `< >`), because "
+     "blanks are deleted first. The manuals show only `<=`, `>=` and `<>`. Not tried on DTSS-Win itself, nor on the 1964 "
+     "compiler or the compilers of the 3rd and 4th editions (to verify)."),
+    ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
+     "The only numeric type is the floating-point number of the GE-225/235 (data type REAL), for variables, subscripts, "
+     "FOR counters and constants alike [1] p. 5, [2], [6]: the compiler of February 1965 [7] keeps every value as a two-word "
+     "floating-point number (an element of a list takes 2 words; an integer such as 5 is printed without a point only when "
+     "printing). A name is one letter or a letter and a digit with no suffix; in the 4th edition a letter followed by $ names "
+     "a string, which is not a numeric type."),
+    ("TYPE_DECLARATION", "None", False,
+     "No statement gives a type to variables (no DEFINT or the like): the only declaration is DIM, which gives the size of "
+     "a list or table, not a type. Read in the statement list of the manuals [1], [2], [3], [4] and in the table of "
+     "statements of the compiler of February 1965 [7] (DATA, DEF, DIM, END, FOR, GO TO, GOSUB, IF, INPUT, LET, NEXT, PRINT, "
+     "READ, REM, RETURN, STOP). Table type_declaration: no row."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type only: the question does not arise."),
     ("INTEGER_CONVERSION", "Not stated", False,
      "The manuals do not say what happens to a subscript that is not an integer. INT truncates towards zero "
      "(see INT)."),
@@ -645,7 +680,11 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("<>", "OP_NE", "Not equal"
                             ("<=", "OP_LE", "Less than or equal")):
     ENTRIES_1.append(E(_op, "OPERATOR", f"{_name}: only in the relation of IF...THEN.", [
         F(binary(_op), {}, [(_action, "FULL", None)], prec=1, op="RELATIONAL")],
-        notes="Numbers only: strings came with the 4th edition.", page="12"))
+        notes="Numbers only: strings came with the 4th edition."
+              + {"<>": " In the compiler of February 1965 the reversed form `><` gives ILLEGAL FORMULA (INFERRED, emulator).",
+                 ">=": " In the compiler of February 1965 the reversed form `=>` gives ILLEGAL FORMULA (INFERRED, emulator).",
+                 "<=": " In the compiler of February 1965 the reversed form `=<` gives ILLEGAL FORMULA (INFERRED, emulator)."}.get(_op, ""),
+        page="12"))
 
 # The links marked [7] come from the compiler listing of February 1965 (BA-1, BA-2; INFERRED, read 2026-11-29): each
 # compile-time message is printed by one routine (leter INCORRECT FORMAT, inst8 ILLEGAL NUMBER, varer ILLEGAL
@@ -2781,6 +2820,8 @@ def generate():
 
     for m in MACHINES:
         w(row("machine", m))
+    for mid, kind, provided, notes in MACHINE_PERIPHERALS:
+        w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes)))
     for lay in LAYERS:
         w(row("layer", lay))
     for d, stack, machines in DIALECTS:

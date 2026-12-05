@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,8 +21,20 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> ›</p>
 <h1>Altair BASIC 1.0</h1>
@@ -31,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>43</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>730</small></a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>735</small></a>
 </nav>
 
 
@@ -757,6 +772,7 @@
 </table>
 </div>
 <p class="note legend"><span class="g-token swatch-g"></span> byte used as a token ·
+  <span class="swatch-g g-internal"></span> internal token (marker written by the tokenizer, not a keyword) ·
   <span class="swatch-g g-unimpl"></span> token of a command that is not implemented (see its page) ·
   ×n: the byte is used n times, depending on the context (hover for each) · only the rows in use are shown.</p>
 </div>
@@ -956,7 +972,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>1 not entered yet. 22 to verify.</p><table class="features">
+  <div class="panel-body"><p>1 not entered yet. 27 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1074,6 +1090,32 @@
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
       <td>No check.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Operators</th></tr>
+  <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
+      <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
+      <td><code>&lt;</code>, <code>=</code> and <code>&gt;</code> are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs their bit masks (01H, 02H, 04H, table at 004EH), so <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are sequences of two tokens. Same loop in 8K 2.0 (FRMEVL, 09A9H). Read from the disassembly, not tested.</td>
+</tr>
+  <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms, because the order does not matter. Spaces between the characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code>, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly, not tested.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Variable types</th></tr>
+  <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
+      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
+      <td>FLOAT32 is the only numeric type and has no suffix.</td>
+</tr>
+  <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where the type is fixed by the name alone (a trailing <code>$</code> gives a string); DEF there only defines FN functions.</td>
+</tr>
+  <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
+      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode.</td>
 </tr>
   </tbody>
 </table>
@@ -1498,8 +1540,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
-<script src="../static/dialect.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
+<script src="../static/dialect.js?v=1796512068"></script>
 </body>
 </html>

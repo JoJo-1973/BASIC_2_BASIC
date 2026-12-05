@@ -1,0 +1,17 @@
+PROJECT.md md5 21888ad83e026787ff5d21613940f87a, 229814 bytes, 145 paragraphs
+
+destinazione                 par.      byte da_rivedere
+schema                         58     93193          0
+system:dartmouth               12     48733          0
+site                           35     31924          0
+rules_MIXED_split               2     12267          2
+rules                          13     11278          0
+system:apple1                   4      8033          0
+schema_or_rules                10      7069         10
+system:fx700p                   2      6204          0
+system:altair                   2      5137          0
+system:zx80                     2      3014          0
+registry_verify_open            2      1773          2
+rules_PROJECT_thin              3       911          0
+
+.md files: 87 (1035944 bytes)

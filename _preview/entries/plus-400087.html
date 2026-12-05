@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>+ · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/star-400088.html" title="Previous entry (←)">‹ <span>*</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 54 / 65</a>
+<a class="next" rel="next" href="../entries/minus-400086.html" title="Next entry (→)"><span>-</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/gt-400095.html" title="Previous entry (←)">‹ <span>&gt;</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 64 / 65</a>
+<a class="next" rel="next" href="../entries/lparen-rparen-400037.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
+<h1><span class="entry-name">+</span> <span class="category">Operator</span></h1>
+<div class="subtitle md"><p>Unary plus, addition and joining of strings.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd><em>not known</em></dd>
+  <dt>Layer</dt><dd><code>ALTAIR_BASIC_2_0_8K_layer</code> — Altair 8K BASIC 2.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
+</dl>
+
+<div class="box">
+<p>Redefines <a href="../entries/plus-400034.html">+</a> of the previous layer.
+<br><strong>Differences:</strong> Also joins strings (LS if the result is longer than 255).</p></div>
+
+<section class="form">
+  <h2>Unary plus</h2>
+  <pre class="syntax"><span class="kw">+</span><span class="par">a</span></pre>
+
+  <p><strong>Class:</strong> <span title="+, -, *, /, power, change of sign">arithmetic operators</span></p>
+  <p><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#OP_POS" class="action-code">OP_POS</a> Unary plus
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/plus-400034.html">+</a> <small>(Unary plus)</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+<section class="form">
+  <h2>Addition</h2>
+  <pre class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></pre>
+
+  <p><strong>Class:</strong> <span title="+, -, *, /, power, change of sign">arithmetic operators</span> · <strong>Precedence:</strong> 5 <small>(<a href="../dialects/ALTAIR_BASIC_2_0_8K.html#operators">precedence table</a>)</small></p>
+  <p><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#OP_ADD" class="action-code">OP_ADD</a> Addition
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/plus-400034.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/plus-501061.html">+</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/plus-501061.html">+</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/plus-100050.html">+</a> <small>(Addition)</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/plus-200030.html">+</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/plus-200030.html">+</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/plus-200030.html">+</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/plus-200030.html">+</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/plus-200030.html">+</a></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/plus-501061.html">+</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/plus-35.html">+</a></div></li>
+    </ul>
+  </div>
+</section>
+<section class="form">
+  <h2>Joining strings</h2>
+  <pre class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></pre>
+
+  <p><strong>Class:</strong> <span title="Concatenation (+ or &amp;) and slicing (, or TO)">string operators</span> · <strong>Precedence:</strong> 5 <small>(<a href="../dialects/ALTAIR_BASIC_2_0_8K.html#operators">precedence table</a>)</small></p>
+  <p><strong>Returns:</strong> String (<code>$</code>) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code></td>
+      <td>string expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code></td>
+      <td>string expression</td>
+      <td></td>
+      <td></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a> Join two strings
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Join two strings</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— B$ receives the characters of A$ after its own</small><ol class="steps">
+  <li><code>B$(LEN(B$)+1) = A$</code></li>
+</ol>
+</div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/plus-100050.html">+</a> <small>(Joining)</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#operators">Operator precedence</a>      <small>— operator</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">8 <code>FC</code></a></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">10 <code>OV</code></a></td>
+      <td>The result overflows. <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">10 <code>OV</code></a></td>
+      <td>A calculation in the expression overflows. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
+      <td>A variable or array met for the first time is created and there is no room. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">16 <code>BS</code></a></td>
+      <td>An array element in the expression has a subscript out of range. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">20 <code>/0</code></a></td>
+      <td>A division by zero in the expression. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a></td>
+      <td>A string where a number is needed. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Unary plus, Addition.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">24 <code>TM</code></a></td>
+      <td>A number where a string is needed. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Joining strings.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">26 <code>OS</code></a></td>
+      <td>No room in the string space for the joined string. <small>Form: Joining strings.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">26 <code>OS</code></a></td>
+      <td>No room in the string space for the result. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Joining strings.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">28 <code>LS</code></a></td>
+      <td>The joined string is longer than 255 characters. <small>Form: Joining strings.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">28 <code>LS</code></a></td>
+      <td>A result longer than 255 characters. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Joining strings.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">30 <code>ST</code></a></td>
+      <td>More than three temporary strings in the expression. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/plus-400079.html">+</a></td>
+      <td class="tokens"><code>$A2</code> <small>(MITS Altair 8800)</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Unary plus <span class="tag warning">to verify</span></h3>  <pre>PRINT +5</pre>
+<pre class="output" title="Expected result"> 5 </pre><figcaption>Written from the disassembly of 2.0, not run yet.
+<small>Form: Unary plus.</small></figcaption></figure>
+<figure class="example">
+<h3>Addition <span class="tag warning">to verify</span></h3>  <pre>PRINT 2+3</pre>
+<pre class="output" title="Expected result"> 5 </pre><figcaption>Written from the disassembly of 2.0, not run yet.
+<small>Form: Addition.</small></figcaption></figure>
+<figure class="example">
+<h3>Joining strings <span class="tag warning">to verify</span></h3>  <pre>PRINT &#34;AL&#34;+&#34;TAIR&#34;</pre>
+<pre class="output" title="Expected result">ALTAIR</pre><figcaption>Written from the disassembly of 2.0, not run yet.
+<small>Form: Joining strings.</small></figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/star-400088.html" title="Previous entry (←)">‹ <span>*</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 54 / 65</a>
+<a class="next" rel="next" href="../entries/minus-400086.html" title="Next entry (→)"><span>-</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/gt-400095.html" title="Previous entry (←)">‹ <span>&gt;</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K) · 64 / 65</a>
+<a class="next" rel="next" href="../entries/lparen-rparen-400037.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

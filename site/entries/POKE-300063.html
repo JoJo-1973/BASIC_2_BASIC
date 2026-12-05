@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POKE · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,13 +21,25 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
 <a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 21 / 55</a>
 <a class="next" rel="next" href="../entries/PRINT-300010.html" title="Next entry (→)"><span>PRINT</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
-<a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 21 / 55</a>
+<a class="prev" rel="prev" href="../entries/PLOT-300074.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 21 / 55</a>
 <a class="next" rel="next" href="../entries/PRINT-300010.html" title="Next entry (→)"><span>PRINT</span> ›</a></nav>
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
 <a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 21 / 55</a>
@@ -75,6 +90,26 @@
 <div class="eq-item"><a href="../entries/POKE-400061.html">POKE</a> <span class="tag">partial</span> <small>— Addresses up to 32767 only</small></div></li>
       <li><span class="dia">Apple I BASIC C</span>
 <div class="eq-item"><a href="../entries/OUT-300016.html">OUT</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Memory modify</a> <code>CALL (@C10F)</code> <small>Thermal printer interface card firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware, parallel (printer.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Memory modify</a> <code>CALL (@C10F)</code> <small>Thermal printer interface card firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware, parallel (printer.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
+<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Memory modify</a> <code>CALL (@C10F)</code> <small>Thermal printer interface card firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware, parallel (printer.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Memory modify</a> <code>CALL (@C10F)</code> <small>Thermal printer interface card firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware, parallel (printer.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— Interactive.</small></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/POKE-20.html">POKE</a></div></li>
     </ul>
@@ -87,19 +122,19 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
-      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small> <span class="tag warning">to verify</span></td></tr>
+      <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
@@ -141,7 +176,7 @@
 <a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 21 / 55</a>
 <a class="next" rel="next" href="../entries/PRINT-300010.html" title="Next entry (→)"><span>PRINT</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
-<a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 21 / 55</a>
+<a class="prev" rel="prev" href="../entries/PLOT-300074.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 21 / 55</a>
 <a class="next" rel="next" href="../entries/PRINT-300010.html" title="Next entry (→)"><span>PRINT</span> ›</a></nav>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
 <a class="prev" rel="prev" href="../entries/PLOT-300049.html" title="Previous entry (←)">‹ <span>PLOT</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 21 / 55</a>
@@ -149,8 +184,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

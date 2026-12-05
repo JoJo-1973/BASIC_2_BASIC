@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>^ · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 45 / 57</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 43 / 55</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 43 / 55</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<h1><span class="entry-name">^</span> <span class="category">Operator</span></h1>
+<div class="subtitle md"><p>The power operator is accepted by the parser, but the handler of its token ($20) is $0000: using it crashes the program. It works only in the Huston copy.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+  <dt>In Apple I BASIC Huston</dt>
+  <dd>replaced by <a href="../entries/caret-300073.html">^</a> of <code>APPLE1_HUSTON_layer</code></dd>
+</dl>
+
+<div class="box">
+<p>Redefined in a later layer: <a href="../entries/caret-300073.html">^</a> — The operator works: new code at $EEA6 for the token $20.</p></div>
+
+<section class="form">
+  <h2>Power (does not work)</h2>
+  <pre class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></pre>
+
+  <p><strong>Class:</strong> <span title="+, -, *, /, power, change of sign">arithmetic operators</span> · <strong>Precedence:</strong> 7 <small>(<a href="../dialects/APPLE1_BASIC_C.html#operators">precedence table</a>)</small></p>
+  <p><strong>Returns:</strong> Integer, range <code>[-32767, 32767]</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Left operand.</td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Right operand.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#OP_POWER" class="action-code">OP_POWER</a> Raise to a power
+<span class="tag">partial</span><small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/caret-400085.html">^</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/caret-400032.html">^</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/caret-300073.html">^</a> <small>(Power)</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/x-100046.html">↑</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/star-star-31.html">**</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/APPLE1_BASIC_C.html#operators">Operator precedence</a> <small>(Apple I BASIC C)</small>, <a href="../dialects/APPLE1_BASIC_D.html#operators">Operator precedence</a> <small>(Apple I BASIC D)</small>, <a href="../dialects/APPLE1_BASIC_NELSON.html#operators">Operator precedence</a> <small>(Apple I BASIC, Nelson&#39;s patch)</small>      <small>— operator</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>The result of the operation is outside -32767..32767. <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>The result of the operation is outside -32767..32767. <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>The result of the operation is outside -32767..32767. <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/caret-300026.html">^</a></td>
+      <td class="tokens"><code>$20</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>A power <span class="tag warning">to verify</span></h3>  <pre>PRINT 2^3</pre>
+<pre class="output" title="Expected result">The interpreter crashes</pre><figcaption>The operator is parsed but its handler is $0000 (INFERRED [8]); it works only in the Huston copy.
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>Not in the manual. Known from the disassemblies and the emulator [3][8].</p></div>
+
+<h2>Sources</h2>
+<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 45 / 57</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 43 / 55</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
+<a class="prev" rel="prev" href="../entries/MOD-300033.html" title="Previous entry (←)">‹ <span>MOD</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 43 / 55</a>
+<a class="next" rel="next" href="../entries/AND-300042.html" title="Next entry (→)"><span>AND</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

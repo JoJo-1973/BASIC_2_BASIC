@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dartmouth BASIC (3rd edition) · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,8 +21,20 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/GE235.html">General Electric GE-235</a> ›</p>
 <h1>Dartmouth BASIC (3rd edition)</h1>
@@ -31,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>50</small></a>
 <a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>3</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_3-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>485</small></a>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_3-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>490</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -727,7 +742,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>17 to verify.</p><table class="features">
+  <div class="panel-body"><p>22 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -847,6 +862,32 @@
       <td>A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine correctly all the same (TESTF4: 3 2 1 DONE): the manual forbids what the compiler happens to do.</td>
 <td class="layer"><code>DARTMOUTH_3ED_layer</code></td></tr>
   </tbody>
+  <tbody>
+  <tr><th colspan="4">Operators</th></tr>
+  <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
+      <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
+      <td><code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are two characters typed one after the other on the Teletype (there is no key for a single character) [1] p. 12, [2]. In the compiler of February 1965 [7] (object BASICCOMPILER.TRU run on the emulator of the GE-235, INFERRED, 2026-12-04) the relation is read as the characters <code>&lt;</code>, <code>=</code> and <code>&gt;</code> one at a time: <code>A&lt;=B</code>, <code>A&gt;=B</code> and <code>A&lt;&gt;B</code> give the right answers (2&lt;=3, 3&lt;=3 true, 4&lt;=3 false, and so on). Blanks are deleted before the compiler reads the line, so <code>&lt; =</code> is the same as <code>&lt;=</code>. Not tried on the 1964 compiler, nor on the compilers of the 3rd and 4th editions (to verify).</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>In the compiler of February 1965 [7] (object run on the emulator of the GE-235, INFERRED, 2026-12-04) <code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give ILLEGAL FORMULA IN the line of the IF (not ILLEGAL RELATION), with or without a blank between the characters (<code>= &lt;</code>, <code>= &gt;</code>, <code>&gt; &lt;</code> too); <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> work, also with a blank in between (<code>&lt; =</code>, <code>&gt; =</code>, <code>&lt; &gt;</code>), because blanks are deleted first. The manuals show only <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code>. Not tried on DTSS-Win itself, nor on the 1964 compiler or the compilers of the 3rd and 4th editions (to verify).</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">Variable types</th></tr>
+  <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
+      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
+      <td>The only numeric type is the floating-point number of the GE-225/235 (data type REAL), for variables, subscripts, FOR counters and constants alike [1] p. 5, [2], [6]: the compiler of February 1965 [7] keeps every value as a two-word floating-point number (an element of a list takes 2 words; an integer such as 5 is printed without a point only when printing). A name is one letter or a letter and a digit with no suffix; in the 4th edition a letter followed by $ names a string, which is not a numeric type.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>No statement gives a type to variables (no DEFINT or the like): the only declaration is DIM, which gives the size of a list or table, not a type. Read in the statement list of the manuals [1], [2], [3], [4] and in the table of statements of the compiler of February 1965 [7] (DATA, DEF, DIM, END, FOR, GO TO, GOSUB, IF, INPUT, LET, NEXT, PRINT, READ, REM, RETURN, STOP). Table type_declaration: no row.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
+      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>One numeric type only: the question does not arise.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  </tbody>
 </table>
 </div>
 </dialog>
@@ -856,7 +897,7 @@
   <header><h2 id="characters-title">Character codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><h3>Teletype ASR-33, US print head (reconstruction) (us) <small>General Electric GE-235 · 24×24 pixels</small></h3>
 <div class="md note"><p>Reconstruction: the ASR-33 printed with a type cylinder, so these bitmaps are rasterized from the TrueType font "TeleType ASR 33 UK" (c) 2015 David Bonham, drawn from photographs of Teletype listings. 64 glyphs, codes 32-95 of ASCII-1963, no lower case.</p></div><div class="scroll">
-<table class="glyphs" data-width="24" data-height="24">
+<table class="glyphs" id="glyphs-200002" data-width="24" data-height="24">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
   <tr><th>0_</th>
@@ -1279,9 +1320,11 @@
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
   <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   hover over a character for the details.</p>
-<h3>Teletype ASR-33, UK print head (reconstruction) (uk) <small>General Electric GE-235 · 24×24 pixels</small></h3>
-<div class="md note"><p>Variant of the US set: the pound sign in place of $ (code 36); the other glyphs are inherited. Reconstruction from the same font, made for the ICL 2903 emulator, which imitates an ASR-33 with a UK print head.</p></div><div class="scroll">
-<table class="glyphs" data-width="24" data-height="24">
+<h3>Teletype ASR-33, UK print head (reconstruction) (uk) <small>General Electric GE-235 · 24×24 pixels · based on Teletype ASR-33, US print head (reconstruction): 1 different glyph</small></h3>
+<div class="md note"><p>Variant of the US set: the pound sign in place of $ (code 36); the other glyphs are inherited. Reconstruction from the same font, made for the ICL 2903 emulator, which imitates an ASR-33 with a UK print head.</p></div><p class="glyph-options">
+<label><input type="checkbox" data-only-diff="glyphs-200012"> only the glyphs that differ from the base set</label></p>
+<div class="scroll">
+<table class="glyphs" id="glyphs-200012" data-width="24" data-height="24">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
   <tr><th>0_</th>
@@ -1406,7 +1449,7 @@
     <td class="g-printable typed ev-manual" title="35 ($23) — screen code 35 — U+0023 NUMBER SIGN — typed with: SHIFT + 3 — from the manual, not tested">
 <canvas data-b="000000000000000000001CC0001DC000198000398000198000338001FFE0007F8000670003FF8007FF8003FF0001CC0003DC00039C0003FC00033800011000000000000000000000"></canvas>      <span class="code-num">35</span>
     </td>
-    <td class="g-printable typed ev-manual" title="36 ($24) — Pound sign — screen code 36 — U+00A3 POUND SIGN — typed with: SHIFT + 4 — from the manual, not tested">
+    <td class="g-printable own typed ev-manual" title="36 ($24) — Pound sign — screen code 36 — U+00A3 POUND SIGN — typed with: SHIFT + 4 — from the manual, not tested">
 <canvas data-b="00000000000000F80001FE00030F0002030003000003000001800001C00001F00001F80001F80000300000300001F00003F00007780007FBE007FFE001FFC0014F80000000000000"></canvas>      <span class="code-num">36</span>
     </td>
     <td class="g-printable typed ev-manual" title="37 ($25) — screen code 37 — U+0025 PERCENT SIGN — typed with: SHIFT + 5 — from the manual, not tested">
@@ -1703,7 +1746,17 @@
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
   <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
-  hover over a character for the details.</p>
+<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·  hover over a character for the details.</p>
+<h3>Differences between revisions <small>General Electric GE-235 · 1 code</small></h3>
+<div class="scroll">
+<table class="glyphs compare" data-width="24" data-height="24">
+  <thead><tr><th>Code</th><th class="cmp-head">Teletype ASR-33, US print head (reconstruction)</th><th class="cmp-head">Teletype ASR-33, UK print head (reconstruction)</th></tr></thead>
+  <tbody>
+  <tr><th>36 <small>$24</small></th>
+<td class=""><canvas data-b="000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000"></canvas></td><td class="own"><canvas data-b="00000000000000F80001FE00030F0002030003000003000001800001C00001F00001F80001F80000300000300001F00003F00007780007FBE007FFE001FFC0014F80000000000000"></canvas></td>  </tr>
+  </tbody>
+</table>
+</div>
 </div>
 </dialog>
 <dialog class="panel" id="screens" aria-labelledby="screens-title">
@@ -2728,8 +2781,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
-<script src="../static/dialect.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
+<script src="../static/dialect.js?v=1796512068"></script>
 </body>
 </html>

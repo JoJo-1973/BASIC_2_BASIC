@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMX-35 · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="medium">
+<p class="breadcrumbs"><a href="../index.html">Machines</a> ›</p>
+<div class="page-head"><h1>COMX-35</h1>
+  <span class="expander"><button type="button" data-expand="all">Expand all</button> <button type="button" data-expand="none">Collapse all</button></span></div>
+
+<details class="sec" id="info" open data-keep-open>
+<summary><span class="sec-title">BASIC information</span></summary>
+<div class="sec-body">
+<dl class="facts">
+<dt>Manufacturer</dt><dd>COMX World Operations</dd><dt>Year</dt><dd>1983</dd><dt>CPU</dt><dd>RCA CDP1802</dd>  <dt>Video</dt><dd>Colour screen, text only; built in</dd>
+  <dt>Sound</dt><dd>Built in</dd>
+  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(built in)</small> — Tape interface of the main board: PSAVE, PLOAD, DSAVE, DLOAD.</li><li><a href="#module-COMX35_DISK_CONTROLLER_CARD">Disk drive</a> <small>(on an expansion card)</small> — Disk card (COMX DOS) in the expansion box.</li><li><a href="#fw-COMX35_PARALLEL_PRINTER_CARD">Printer</a> <small>(on an expansion card)</small> — Parallel, serial (RS-232C) or thermal printer card in the expansion box.</li><li>Joystick <small>(built in)</small> — Keys 0-F and a built-in joystick read as keyboard codes 136-139.</li><li><a href="#fw-COMX35_80COL_CARD_FIRMWARE">80-column card</a> <small>(on an expansion card)</small> — Second video output with 80 columns.</li><li><a href="#module-COMX35_RAM_CARD">RAM card</a> <small>(on an expansion card)</small> — Bank-switched RAM card of the expansion box.</li><li><a href="#fw-COMX35_THERMAL_PRINTER_CARD">Thermal printer</a> <small>(on an expansion card)</small> — Thermal printer card in the expansion box.</li></ul></dd>
+</dl>
+<div class="readable"><p>One machine for the PAL and NTSC versions (the difference is a note: the NTSC machine uses 8 glyph rows instead of 9, the video mode is chosen by the EF2 line).</p>
+<p>Video: CDP1869/CDP1870 pair; the BASIC is in a 16 KB ROM (banner 'BASIC V1.00' in the first revision). Revisions 1.01-1.04 of the ROM and the 80-column board are described in the layers and glyph tables.</p>
+<p>Not tested on a real machine. No bitmap graphics: the video is text only (video_graphics TEXT_ONLY, user decision 2026-12-05).</p>
+<p>A form of pseudo high resolution is possible by selecting the expanded-size characters, using them to cover part of the screen and redefining their glyphs (a tilemap-like primitive).</p></div></div>
+</details>
+
+<details class="sec" id="dialects">
+<summary><span class="sec-title">Dialects</span> <small>4</small></summary>
+<div class="sec-body">
+<table>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>
+<span class="tag solid">default</span></td>
+      <td>rom</td><td class="num">94</td><td></td>
+      <td><a href="../dialects/COMX35_BASIC_V100-diagnostics.html#machine-data">Machine data</a></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>
+</td>
+      <td>other</td><td class="num">95</td><td></td>
+      <td><a href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html#machine-data">Machine data</a></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a>
+</td>
+      <td>other</td><td class="num">94</td><td></td>
+      <td><a href="../dialects/COMX35_SUPERBOARD_BASIC-diagnostics.html#machine-data">Machine data</a></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a>
+</td>
+      <td>tape</td><td class="num">123</td><td>Loaded from tape or EPROM, started with CALL (@5000).</td>
+      <td><a href="../dialects/COMX35_FM_BASIC_V200-diagnostics.html#machine-data">Machine data</a></td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<span id="firmware"></span><details class="sec" id="module-COMX35_EXPANSION_BOX">
+<summary><span class="sec-title">COMX-35 expansion box</span> <small>expansion connector · expansion unit · 7 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Box with four interface-card slots and a 4 KB EPROM (<code>$E800-$EFFF</code>, also <code>$1600-$17FF</code>, where it replaces a part of the BASIC ROM). Its firmware adds the statement <code>CARD</code> (the word <code>POUT</code> of the BASIC ROM becomes <code>CARD</code>) and routes <code>DOS</code> to the disk controller.</p><dl class="facts">
+<dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a></dd></dl>
+<div class="table-wrap"><table class="small">
+  <thead><tr><th>File offsets</th><th>CPU address</th><th>Contents</th></tr></thead>
+  <tbody><tr><td>$000-$7FF</td><td>$1000-$17FF</td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> POUT becomes CARD (<code>$AD</code>), <code>$1558-$155B</code> handlers of DOS and CARD both become <code>$E817</code></td></tr><tr><td>$800-$FFF</td><td>$E800-$EFFF</td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>)</td></tr></tbody>
+</table></div>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands <small>7</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4"><a href="../entries/CARD-571000.html">CARD S: select a slot</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Sn</code></td>
+      <td>Selects the interface card in slot n (1 to 4) as the current card. With an empty slot the message EMPTY SLOT is shown.</td>
+<td><a href="../actions.html#SYS_CARD_SELECT" class="action-code" title="Select an expansion card slot">SYS_CARD_SELECT</a></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4"><a href="../entries/CARD-571000.html">CARD T: thermal printer card</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Tm</code></td>
+      <td>Searches the thermal printer card in the slots, makes it the current card and runs function m (0 preselection, 1 off with 8 line feeds, 2 text mode, 3 printer and TV display, 4 keyboard input off, 5 memory dump, 6 no line space, 7 self test, 8 screen image).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 5"><a href="../entries/CARD-571000.html">CARD P: standard printer card</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Pm</code></td>
+      <td>Searches the standard printer card and runs function m (0 selection, 1 off, 2 on with control characters suppressed, 3 on, 4 and 5 on with TV display, 6 keyboard input off, 8 memory dump, 10 self test).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 5"><a href="../entries/CARD-571000.html">CARD B: RAM card bank</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Bm</code></td>
+      <td>Searches the RAM card and selects bank m (0 to 3). WHO (<code>$EAD0</code>) tells the current bank.</td>
+<td><a href="../actions.html#MEM_BANK_SELECT" class="action-code" title="Select a memory bank">MEM_BANK_SELECT</a></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 6"><a href="../entries/CARD-571000.html">CARD Q: quit the 80-column display</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Q</code></td>
+      <td>Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done.</td>
+<td><a href="../actions.html#SCREEN_80COL_QUIT" class="action-code" title="Give up the 80-column display">SCREEN_80COL_QUIT</a></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 5"><a href="../entries/CARD-571000.html">CARD M: move a block of memory</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD M</code></td>
+      <td>Moves a block of memory. First poke the source address into <code>$BF45-$BF46</code>, the target into <code>$BF47-$BF48</code> and the length into <code>$BF49-$BF4A</code> (high byte first).</td>
+<td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 6"><a href="../entries/CARD-571000.html">CARD V: compare two blocks of memory</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD V</code></td>
+      <td>Compares two blocks of memory; the addresses and the length are poked into the same locations as for CARD M. The messages are MEMORY MATCH and MEMORY NOT MATCH.</td>
+<td><a href="../actions.html#MEM_COMPARE" class="action-code" title="Compare two blocks of memory">MEM_COMPARE</a></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_PARALLEL_PRINTER_CARD">
+<summary><span class="sec-title">COMX-35 printer interface card (parallel / RS-232C) – Printer interface card firmware, parallel (printer.bin)</span> <small>A slot of COMX-35 expansion box · card · firmware · 14 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>ROM of the printer interface card (card id 1) with the Centronics parallel driver, version <code>V1.00</code> in the ROM (the manual describes V2.00): 2 KB at <code>$C000-$C7FF</code>. No command line: the card is driven by entries of its ROM, from BASIC with <code>CARD Pm</code> (the expansion box ROM) or <code>CALL (@C0x0)</code>, or by the selector <code>CALL (@C040,n)</code>.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$C7FF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<h4>Values</h4>
+<table class="small">
+<thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
+  <tbody><tr><td>Select code</td><td>decimal digits 0-9</td><td>Number n of <code>CALL (@C040,n)</code>: 0 to 10 (the ROM refuses 11 and more).</td></tr></tbody>
+</table>
+<h4>Calls that run no command</h4>
+<table class="small">
+  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
+  <tbody><tr><td><code>CARD P7</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0B0</code>.</td></tr><tr><td><code>CARD P9</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0D0</code>.</td></tr><tr><td><code>CARD P11</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0F0</code>.</td></tr><tr><td><code>CARD P12 to P255</code></td><td>Error <code>SYNTAX ERROR</code> The box accepts m = 0-11 only; a bigger number, or no number, is a syntax error of the box.</td></tr><tr><td><code>CALL (@C040,6)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,8)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,10)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,11 to 65535)</code></td><td>Error <code>&lt;NO-SUCH-COMMAND&gt;</code> PSEL refuses a number whose high byte is not 0 or whose low byte is 11 or more (the ROM message).</td></tr><tr><td><code>CALL (@C0B0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr><tr><td><code>CALL (@C0D0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr><tr><td><code>CALL (@C0F0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands <small>14</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin">Select code (PSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P0</code><br><code>CALL (@C040)</code></td>
+      <td>Entry that runs one of the functions of the table from a number n: <code>CALL (@C040,n)</code> runs the routine at <code>$C050 + 16 x n</code> for n = 0 to 10 (R8 must be below 11, otherwise the message of the ROM).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Printer off (PMODE0) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
+      <td>Switches the printer off; the text goes back to the screen only (manual 1.a).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Printer on, special characters as hex (PMODE1) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value (manual 1.b).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Printer on, special characters sent (PMODE2) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
+      <td>As <code>$C060</code>, but the special characters are sent to the printer too (manual 1.c).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Printer on with TV display (PMODE3) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
+      <td>As <code>$C060</code>, but the text is also shown on the TV (manual 1.d).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Printer on with TV display, special characters sent (PMODE4) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
+      <td>As <code>$C070</code>, with the text also on the TV (manual 1.e).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Keyboard echo off (PMODE5) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) (manual 1.f).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Memory dump (MDUMP) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
+      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines (manual appendix; <code>CALL (@C109)</code> or <code>CALL (@C040,7)</code>).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Self test of the card (PTEST) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet (manual 1.h).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin">Print a character (driver entry $C100) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C100)</code></td>
+      <td>Driver entry for machine code, not in the manual: the character in RF.1 is sent to the printer, and also to the screen through <code>$0010</code> when bit 7 of <code>$41B0</code> is set (the TV flag of PMODE3/4); line feed and carriage return get the special treatment of the card.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin">Read a key and print it (driver entry $C103) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C103)</code></td>
+      <td>Driver entry, not in the manual: reads a key with the ROM routine <code>$000D</code> and sends it to the printer through <code>$C106</code> (the keyboard echo that PMODE5 switches off); a carriage return also sends a line feed unless the settings forbid it.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin">Print a character, printer only (driver entry $C106) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C106)</code></td>
+      <td>Driver entry, not in the manual: sends the character in RF.1 to the printer only (the same routine as <code>$C100</code> without the screen).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Memory copy <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CALL (@C10C)</code></td>
+      <td>Copies 256 bytes at a time from a start address to another address (<code>CALL (@C10C, 12FF, 52FF)</code> in the manual's example); the copy is checked (<code>WRITE FAIL AT</code>, <code>WRITE=</code>, <code>READ=</code>) (manual appendix).</td>
+<td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Look at and change memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CALL (@C10F)</code></td>
+      <td>Shows memory locations (address, contents in hexadecimal) and changes them: <code>MODIFY ADDRESS:</code>; space bar leaves a location, <code>.</code> goes back, <code>ESC</code> ends (manual appendix).</td>
+<td><a href="../actions.html#MEM_POKE" class="action-code" title="Write a byte to memory">MEM_POKE</a> <span class="tag">partial</span></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_SERIAL_PRINTER_CARD">
+<summary><span class="sec-title">COMX-35 printer interface card (parallel / RS-232C) – Printer interface card firmware, serial RS-232C (rs232.bin)</span> <small>A slot of COMX-35 expansion box · card · firmware · 14 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>ROM of the printer interface card (card id 1) with the RS-232C serial driver, <code>SERIAL INTERFACE V1.00</code>: 2 KB at <code>$C000-$C7FF</code>. Same entry table as the parallel ROM; <code>$C0B0</code> is the program of the serial settings.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$C7FF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<h4>Values</h4>
+<table class="small">
+<thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
+  <tbody><tr><td>Select code</td><td>decimal digits 0-9</td><td>Number n of <code>CALL (@C040,n)</code>: 0 to 10 (the ROM refuses 11 and more).</td></tr></tbody>
+</table>
+<h4>Calls that run no command</h4>
+<table class="small">
+  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
+  <tbody><tr><td><code>CARD P8</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0C0</code>.</td></tr><tr><td><code>CARD P9</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0D0</code>.</td></tr><tr><td><code>CARD P11</code></td><td>Not assigned The box calls the <code>DUMMY</code> entry <code>$C0F0</code>.</td></tr><tr><td><code>CARD P12 to P255</code></td><td>Error <code>SYNTAX ERROR</code> The box accepts m = 0-11 only; a bigger number, or no number, is a syntax error of the box.</td></tr><tr><td><code>CALL (@C040,7)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,8)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,10)</code></td><td>Not assigned PSEL jumps to the <code>DUMMY</code> entry.</td></tr><tr><td><code>CALL (@C040,11 to 65535)</code></td><td>Error <code>&lt;NO SUCH COMMAND&gt;</code> PSEL refuses a number whose high byte is not 0 or whose low byte is 11 or more (the ROM message).</td></tr><tr><td><code>CALL (@C0C0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr><tr><td><code>CALL (@C0D0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr><tr><td><code>CALL (@C0F0)</code></td><td>Not assigned <code>DUMMY</code> entry of the ROM table.</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands <small>14</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Select code (PSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P0</code><br><code>CALL (@C040)</code></td>
+      <td>Entry that runs one of the functions of the table from a number n: <code>CALL (@C040,n)</code> runs the routine at <code>$C050 + 16 x n</code> for n = 0 to 10 (R8 must be below 11, otherwise the message of the ROM).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Printer off (PMODE0) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
+      <td>Switches the printer off; the text goes back to the screen only (manual 1.a).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Printer on, special characters as hex (PMODE1) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value (manual 1.b).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Printer on, special characters sent (PMODE2) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
+      <td>As <code>$C060</code>, but the special characters are sent to the printer too (manual 1.c).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Printer on with TV display (PMODE3) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
+      <td>As <code>$C060</code>, but the text is also shown on the TV (manual 1.d).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Printer on with TV display, special characters sent (PMODE4) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
+      <td>As <code>$C070</code>, with the text also on the TV (manual 1.e).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Keyboard echo off (PMODE5) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) (manual 1.f).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.g), 2">Settings of the serial interface (PSET) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C0B0)</code></td>
+      <td>Program that asks the settings of the serial printer on the screen: baud rate (A 1200, B 600, C 300, D 110), data bits (8-5), parity (even, odd, none), suppress line feed (N/Y), stop bits (0-63), pause after CR (0-255); the answers go to RAM <code>$41B0-$41B3</code> (manual 1.g and 5).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Self test of the card (PTEST) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet (manual 1.h).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Print a character (driver entry $C100) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C100)</code></td>
+      <td>Driver entry for machine code, not in the manual: the character in RF.1 is sent to the printer, and also to the screen through <code>$0010</code> when bit 7 of <code>$41B0</code> is set (the TV flag of PMODE3/4); line feed and carriage return get the special treatment of the card.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Read a key and print it (driver entry $C103) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C103)</code></td>
+      <td>Driver entry, not in the manual: reads a key with the ROM routine <code>$000D</code> and sends it to the printer through <code>$C106</code> (the keyboard echo that PMODE5 switches off); a carriage return also sends a line feed unless the settings forbid it.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Print a character, printer only (driver entry $C106) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C106)</code></td>
+      <td>Driver entry, not in the manual: sends the character in RF.1 to the printer only (the same routine as <code>$C100</code> without the screen).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Memory dump (serial ROM) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C109)</code></td>
+      <td>Jump in the table at <code>$C100</code> to <code>$C4C0</code>: the routine takes the range from the registers R8 and RA (the CALL arguments; <code>$C525</code> compares them), prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Memory copy (serial ROM) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C10C)</code></td>
+      <td>Jump in the table at <code>$C100</code> to <code>$C7A5</code>: the routine prints inline prompts <code>S=</code>, <code>D=</code> and <code>Y/N?</code> and, on a mismatch, <code>ERR:</code> with the addresses; it is the memory copy (and compare) of the manual's <code>$C10C</code>, in a shorter form than the parallel ROM (no <code>SOURCE=</code> / <code>DEST=</code> strings).</td>
+<td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_FM_PRINTER_CARD">
+<summary><span class="sec-title">COMX-35 printer interface card (parallel / RS-232C) – Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin)</span> <small>A slot of COMX-35 expansion box · card · firmware · 21 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>F&amp;M variant of the parallel printer card ROM (card id 1): 4 KB. The first 2 KB are <code>printer.bin</code> plus three more entries (<code>TABELSEL</code>, <code>CHARACTER</code>, <code>RECALL</code>); the second 2 KB hold turbo tape routines (<code>PSAVE+</code>, <code>PLOAD+</code>, <code>DSAVE+</code>, <code>DLOAD+</code>) used by the TOS commands of F&amp;M BASIC.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<h4>Values</h4>
+<table class="small">
+<thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
+  <tbody><tr><td>Select code</td><td>decimal digits 0-9</td><td>Number n of <code>CALL (@C040,n)</code>: 0 to 10 (the ROM refuses 11 and more).</td></tr></tbody>
+</table>
+<h4>Calls that run no command</h4>
+<table class="small">
+  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
+  <tbody><tr><td><code>CARD P12 to P255</code></td><td>Error <code>SYNTAX ERROR</code> The box accepts m = 0-11 only; a bigger number, or no number, is a syntax error of the box.</td></tr><tr><td><code>CALL (@C040,11 to 65535)</code></td><td>Error <code>&lt;NO-SUCH-COMMAND&gt;</code> PSEL refuses a number whose high byte is not 0 or whose low byte is 11 or more (the ROM message).</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands <small>21</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Select code (PSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P0</code><br><code>CALL (@C040)</code></td>
+      <td>Entry that runs one of the functions of the table from a number n: <code>CALL (@C040,n)</code> runs the routine at <code>$C050 + 16 x n</code> for n = 0 to 10 (R8 must be below 11, otherwise the message of the ROM).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Printer off (PMODE0) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
+      <td>Switches the printer off; the text goes back to the screen only (manual 1.a).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Printer on, special characters as hex (PMODE1) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value (manual 1.b).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Printer on, special characters sent (PMODE2) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
+      <td>As <code>$C060</code>, but the special characters are sent to the printer too (manual 1.c).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Printer on with TV display (PMODE3) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
+      <td>As <code>$C060</code>, but the text is also shown on the TV (manual 1.d).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Printer on with TV display, special characters sent (PMODE4) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
+      <td>As <code>$C070</code>, with the text also on the TV (manual 1.e).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Keyboard echo off (PMODE5) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) (manual 1.f).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Choice table (TABELSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C030)</code><br><code>CALL (@C0B0)</code></td>
+      <td>F&amp;M menu <code>CHOICE ?</code> with the letters A-K: A PR OFF, B PR ON, C PR ON TV ON, D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT, G RECALL, H TURBO PSAVE, I TURBO PLOAD, J TURBO PSAVE+, K TURBO PLOAD+.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Memory dump (MDUMP) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
+      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines (manual appendix; <code>CALL (@C109)</code> or <code>CALL (@C040,7)</code>).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Character choice (CHARACTER) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P9</code><br><code>CALL (@C040,8)</code><br><code>CALL (@C0D0)</code></td>
+      <td>F&amp;M entry for the three keyboard modes of the menu (D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine <code>$0C80</code>; not traced further.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Self test of the card (PTEST) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet (manual 1.h).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Recall (RECALL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD P11</code><br><code>CALL (@C040,10)</code><br><code>CALL (@C0F0)</code></td>
+      <td>F&amp;M entry that gets back a BASIC program after NEW: it rebuilds the pointers at <code>$4283</code> and <code>$4292-$429A</code> from the program start <code>$4400</code> and writes a new end of program, which is what the BASIC program <code>Recall Basic.txt</code> of the Emma 02 folder does with POKEs.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Print a character (driver entry $C100) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C100)</code></td>
+      <td>Driver entry for machine code, not in the manual: the character in RF.1 is sent to the printer, and also to the screen through <code>$0010</code> when bit 7 of <code>$41B0</code> is set (the TV flag of PMODE3/4); line feed and carriage return get the special treatment of the card.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Read a key and print it (driver entry $C103) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C103)</code></td>
+      <td>Driver entry, not in the manual: reads a key with the ROM routine <code>$000D</code> and sends it to the printer through <code>$C106</code> (the keyboard echo that PMODE5 switches off); a carriage return also sends a line feed unless the settings forbid it.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Print a character, printer only (driver entry $C106) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C106)</code></td>
+      <td>Driver entry, not in the manual: sends the character in RF.1 to the printer only (the same routine as <code>$C100</code> without the screen).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Memory copy <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CALL (@C10C)</code></td>
+      <td>Copies 256 bytes at a time from a start address to another address (<code>CALL (@C10C, 12FF, 52FF)</code> in the manual's example); the copy is checked (<code>WRITE FAIL AT</code>, <code>WRITE=</code>, <code>READ=</code>) (manual appendix).</td>
+<td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Look at and change memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CALL (@C10F)</code></td>
+      <td>Shows memory locations (address, contents in hexadecimal) and changes them: <code>MODIFY ADDRESS:</code>; space bar leaves a location, <code>.</code> goes back, <code>ESC</code> ends (manual appendix).</td>
+<td><a href="../actions.html#MEM_POKE" class="action-code" title="Write a byte to memory">MEM_POKE</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Turbo PSAVE+ (PSAVE+) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C800)</code></td>
+      <td>F&amp;M turbo tape routine (the TOS words of F&amp;M BASIC: <code>TOS PSAVE</code>...): it checks that the next token is the plus sign (<code>$C8</code>), saves the registers (<code>$CFD5</code>) and runs the save at <code>$CDEB</code>; not traced further.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Turbo PLOAD+ (PLOAD+) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C810)</code></td>
+      <td>F&amp;M turbo tape routine; not traced.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Turbo DSAVE+ (DSAVE+) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C820)</code></td>
+      <td>F&amp;M turbo tape routine; not traced.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Turbo DLOAD+ (DLOAD+) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C830)</code></td>
+      <td>F&amp;M turbo tape routine; not traced.</td>
+<td></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_THERMAL_PRINTER_CARD">
+<summary><span class="sec-title">COMX-35 thermal printer interface card</span> <small>A slot of COMX-35 expansion box · card · firmware · 15 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>ROM of the thermal printer interface card (card id 2): 4 KB that appear at <code>$C000-$CFFF</code> when the slot of the card is selected in the expansion box. It has <strong>no command line</strong>: the card is driven by calls to the entry points of its ROM, from BASIC with <code>CARD Tm</code> (the expansion box ROM) or <code>CALL (@C0x0)</code>.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<h4>Values</h4>
+<table class="small">
+<thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
+  <tbody><tr><td>Select code</td><td>decimal digits 0-9</td><td>Number given to PSEL as second argument of CALL: 0, 1, 3, 5, 8, 9 or 11 (INFERRED from the listing).</td></tr></tbody>
+</table>
+<h4>Calls that run no command</h4>
+<table class="small">
+  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
+  <tbody><tr><td><code>CARD T9</code></td><td>Error <code>SYNTAX ERROR</code> m above 8 (or no number) is a syntax error of the box. The syntax shown is the first value: any m from 9 to 255.</td></tr><tr><td><code>CALL (@C040,2)</code></td><td>Error <code>WRONG SELECT CODE</code> Select code that PSEL does not accept.</td></tr><tr><td><code>CALL (@C040,4)</code></td><td>Error <code>WRONG SELECT CODE</code> Select code that PSEL does not accept.</td></tr><tr><td><code>CALL (@C040,6 to 7)</code></td><td>Error <code>WRONG SELECT CODE</code> Select code that PSEL does not accept.</td></tr><tr><td><code>CALL (@C040,10)</code></td><td>Error <code>WRONG SELECT CODE</code> Select code that PSEL does not accept.</td></tr><tr><td><code>CALL (@C040,12 to 255)</code></td><td>Error <code>WRONG SELECT CODE</code> Select code that PSEL does not accept. The upper end of the range was not checked (255 is where a byte ends).</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands <small>15</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Select code (PSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD T0</code><br><code>CALL (@C040)</code></td>
+      <td>Entry that chooses a function from a select code n: 0, 1, 3, 5, 8, 9 and 11 run <code>$C112</code>, <code>$C14D</code>, <code>$C163</code>, <code>$C13D</code>, <code>$C158</code>, <code>$CDE1</code> and <code>$CB05</code> (the list of the entries); another code gives <code>WRONG SELECT CODE</code>.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Printer off with line feed (PMODE0) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
+      <td>Switches the printer off; the ROM list says <code>PRINTER OFF (LF)</code>, the box manual says with 8 line feeds. <code>CARD T1</code> of the expansion box.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Text mode (PMODE1) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
+      <td>Enters the text mode of the thermal printer (ROM list: <code>TEXT (SP)</code>). <code>CARD T2</code>.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Text mode with TV display (PMODE2) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T3</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
+      <td>Switches the printer on and keeps the TV display (ROM list: <code>TEXT (TV,SP)</code>). <code>CARD T3</code>.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Keyboard input off (PMODE3) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T4</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
+      <td>Stops what is typed from reaching the printer (ROM list: <code>KEYBOARD OFF</code>). <code>CARD T4</code>.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Memory dump (PMODE4) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T5</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
+      <td>Dumps memory on the printer in hexadecimal and ASCII; asks for the output (<code>OUTPUT TO SCREEN(S) OR PRINTER(P) :</code>) and the addresses (<code>STARTING ADDR = OR &gt; ENDING ADDR</code> is the error).</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Text without line space (PMODE5) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T6</code><br><code>CALL (@C040,8)</code><br><code>CALL (@C0D0)</code></td>
+      <td>Text mode without the space between the lines (ROM list: <code>TEXT (NO SP)</code>). <code>CARD T6</code>.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Self test (PMODE6) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T7</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
+      <td>Runs the self test of the card and the printer (prints a sheet with serial number, date, tester, ROM check and counter).</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 4">Graphic dump of the screen (PMODE7) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD T8</code><br><code>CALL (@C0F0)</code></td>
+      <td>Prints an image of the screen (ROM list: <code>GRAPHIC DUMP</code>). <code>CARD T8</code>.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">List of the entries (PSEL 11) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C040,11)</code></td>
+      <td>Routine at <code>$CB05</code> that prints the list of the entries of the ROM (the text <code>$CB09</code>...); reached only through PSEL with the select code 11.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Unnamed entry at $C100 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C100)</code></td>
+      <td>Jump in the table at <code>$C100</code> (target <code>$C1D7</code>); the ROM has no text for it and it is not in the list of the entries.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Unnamed entry at $C103 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C103)</code></td>
+      <td>Jump in the table at <code>$C100</code> (target <code>$C2BB</code>); the ROM has no text for it and it is not in the list of the entries.</td>
+<td></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Printer off without line feed <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C106)</code></td>
+      <td>Switches the printer off without the line feed (ROM list: <code>PRINTER OFF (NO LF)</code>); only in the ROM list, not in the manual.</td>
+<td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Memory move <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C10C)</code></td>
+      <td>Copies a block of memory: asks <code>SOURCE=</code> and <code>DEST=</code> and <code>COPY(Y/N) ?</code>; the strings <code>FAIL AT</code>, <code>WR=</code> and <code>RD=</code> suggest that the copy is checked (not traced).</td>
+<td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX-35 thermal printer interface card firmware thermal.bin">Memory modify <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C10F)</code></td>
+      <td>Changes memory: asks <code>MEM ADDR:</code>; <code>CHANGE FAIL: M=</code> suggests that the changed byte is read back (not traced). Only in the ROM list.</td>
+<td><a href="../actions.html#MEM_POKE" class="action-code" title="Write a byte to memory">MEM_POKE</a> <span class="tag">partial</span></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="module-COMX35_DISK_CONTROLLER_CARD">
+<summary><span class="sec-title">COMX-35 disk controller card (DOS)</span> <small>A slot of COMX-35 expansion box · card · 24 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Floppy disk controller whose ROM (<code>fdc.bin</code>, <code>$C000</code>) holds the COMX DOS: it adds the sub-commands of the statement <code>DOS</code>.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a></dd></dl>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands <small>24</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 18; NL p. 6-7"><a href="../entries/DOS-551000.html">CAT: list the disk</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS CAT [/DR]</code></td>
+      <td>Shows the disk name and creation date, the free blocks, the density and sides and then each file: entry number, name, type (BAS, ASM, A&amp;B, FTH, BIN, TEX), size in kilobytes (rounded up) and protection (<code>W</code> write, <code>D</code> delete, <code>D,W</code> both).</td>
+<td><a href="../actions.html#DISK_DIRECTORY" class="action-code" title="Show the disk contents">DISK_DIRECTORY</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 19-20; NL p. 7"><a href="../entries/DOS-551000.html">SAVE a BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
+      <td>Creates the file on the disk, or asks <code>OVERWRITE FILE(Y/N) ?</code> when it exists (ROM text).</td>
+<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE an assembler program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR [/DR]</code></td>
+      <td></td>
+<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE a Forth program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,F [/DR]</code></td>
+      <td></td>
+<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20; NL p. 8"><a href="../entries/DOS-551000.html">SAVE an assembler and BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code></td>
+      <td>Type A&amp;B (<code>B&amp;A</code> in the Dutch manual's catalogue).</td>
+<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a> <span class="tag">partial</span><br><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a> <span class="tag">partial</span></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE a binary file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR,B [/DR]</code></td>
+      <td></td>
+<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">LOAD a program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS LOAD,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
+      <td>Not for text files: the manual says it causes a SYSTEM CRASH.</td>
+<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">RUN a BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS RUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
+      <td><code>RUN</code> here is the BASIC token $83 (the DOS ROM table keeps the token, not the letters).</td>
+<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a><br><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 23"><a href="../entries/DOS-551000.html">URUN an assembler program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
+      <td>Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.</td>
+<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a><br><a href="../actions.html#MEM_CALL" class="action-code" title="Call a machine code routine">MEM_CALL</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">DEL a file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS DEL,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
+      <td>Refused if the file is delete protected (<code>D</code> in the catalogue; error 107).</td>
+<td><a href="../actions.html#DISK_DELETE" class="action-code" title="Delete a saved program">DISK_DELETE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24"><a href="../entries/DOS-551000.html">REN: rename a file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS REN,&lt;&#34;OLD F.N.&#34;&gt; ,&lt;&#34;NEW F.N.&#34;&gt; [/DR]</code></td>
+      <td></td>
+<td><a href="../actions.html#PROG_RENAME" class="action-code" title="Rename the program">PROG_RENAME</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24; NL p. 6"><a href="../entries/DOS-551000.html">NEW: reinitialise the DOS</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS NEW</code></td>
+      <td>Needed before opening a file after a reset, and after an error message from RUN, SAVE or LOAD. <code>NEW</code> is the BASIC token $82.</td>
+<td><a href="../actions.html#DISK_RESET" class="action-code" title="Reset the disk system">DISK_RESET</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24-25"><a href="../entries/DOS-551000.html">CREATE a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS CREATE,*WN,&#34;F.N.&#34; [,/R(N)] [/DR]</code></td>
+      <td><code>,/R(x)</code> makes a random-access file with records of x bytes; without it the file is sequential. The record length is given only here, not when the file is opened again.</td>
+<td><a href="../actions.html#FILE_CREATE" class="action-code" title="Create a text file">FILE_CREATE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 26"><a href="../entries/DOS-551000.html">OPEN a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS OPEN,*WN,&#34;F.N.&#34; [/DR]</code></td>
+      <td>The file must exist (use CREATE for a new one).</td>
+<td><a href="../actions.html#FILE_OPEN" class="action-code" title="Open a text file">FILE_OPEN</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 25"><a href="../entries/DOS-551000.html">CLOSE a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS CLOSE [,*WN]</code></td>
+      <td>A file written with WRITE must be closed or data may be lost.</td>
+<td><a href="../actions.html#FILE_CLOSE" class="action-code" title="Close a text file">FILE_CLOSE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 26-27; NL p. 12"><a href="../entries/DOS-551000.html">WRITE arrays</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS WRITE,*WN,A$(X),B$(X,Y),C(X),...</code></td>
+      <td>At most 8 arrays in one command. Fields end with <code>$0D</code> in a sequential file; in a random-access file each record has the fixed length (longer strings are cut).</td>
+<td><a href="../actions.html#FILE_WRITE" class="action-code" title="Write arrays to a text file">FILE_WRITE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 28"><a href="../entries/DOS-551000.html">WRALT: write alternately</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS WRALT,*WN,A$(X),B$(Y),...</code></td>
+      <td>Only the size of the first array counts: if later arrays are shorter the file may be damaged.</td>
+<td><a href="../actions.html#FILE_WRITE" class="action-code" title="Write arrays to a text file">FILE_WRITE</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 31; NL p. 12"><a href="../entries/DOS-551000.html">READ arrays</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS READ,*WN,A$(X),B$(X+Y),...</code></td>
+      <td><code>READ</code> is the BASIC token $9C. Use READ only for files written with WRITE.</td>
+<td><a href="../actions.html#FILE_READ" class="action-code" title="Read arrays from a text file">FILE_READ</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">RDALT: read alternately</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS RDALT,*WN,A$(10),B$(10),...</code></td>
+      <td></td>
+<td><a href="../actions.html#FILE_READ" class="action-code" title="Read arrays from a text file">FILE_READ</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 33"><a href="../entries/DOS-551000.html">APPF: append to a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS APPF,*WN,&#34;F.N.&#34; [/DR]</code></td>
+      <td>The manual's summary prints the word as APPE.</td>
+<td><a href="../actions.html#FILE_APPEND" class="action-code" title="Append to a text file">FILE_APPEND</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">PUTRD: set the read pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS PUTRD,*WN,P</code></td>
+      <td>A constant or a variable can be used. The work number is optional in the manual's PUTWR format and given in the PUTRD one: see the open questions.</td>
+<td><a href="../actions.html#FILE_SET_READ_POINTER" class="action-code" title="Set the read pointer">FILE_SET_READ_POINTER</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">GETRD: get the read pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS GETRD,*WN,P</code></td>
+      <td>The value goes to a numeric variable: PRINT it afterwards.</td>
+<td><a href="../actions.html#FILE_GET_READ_POINTER" class="action-code" title="Get the read pointer">FILE_GET_READ_POINTER</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 28"><a href="../entries/DOS-551000.html">PUTWR: set the write pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS PUTWR,P</code></td>
+      <td>The first record is at 0 and each next record starts one record length further (the manual's example: records of 9 bytes, the third record at 2*9 = 18).</td>
+<td><a href="../actions.html#FILE_SET_WRITE_POINTER" class="action-code" title="Set the write pointer">FILE_SET_WRITE_POINTER</a></td></tr>
+  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 30"><a href="../entries/DOS-551000.html">GETWR: get the write pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>DOS GETWR,*WN,P</code></td>
+      <td></td>
+<td><a href="../actions.html#FILE_GET_WRITE_POINTER" class="action-code" title="Get the write pointer">FILE_GET_WRITE_POINTER</a></td></tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_80COL_CARD_FIRMWARE">
+<summary><span class="sec-title">COMX-35 80-column video card</span> <small>A slot of COMX-35 expansion box · card · firmware · 1 command</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>ROM of the 80-column video card (card id 4): code and tables in <code>$C000-$C5FF</code>, the font in <code>$C800-$CFFF</code>. The only entry that BASIC reaches is the start-up at <code>$C010</code>, called by <code>CARD Sn</code> of the box; the card then works through the keyboard and screen hooks.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands <small>1</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX-35 80-column board firmware 80column.1.0.bin and 80column.1.1.bin, `$C010`">Start-up of the board <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD Sn</code><br><code>CALL (@C010)</code><br><code>CALL (@C011)</code></td>
+      <td>Initialises the board: loads the registers of the MC6845 from <code>$C4E0</code>, clears the screen memory <code>$D000-$D7FF</code>, zeroes the variables <code>$41D8-$41DF</code> and puts the two hooks (<code>$428A</code> input, <code>$428E</code> output) on the routines of the board.</td>
+</tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="module-COMX35_EPROM_PROGRAMMER_CARD">
+<summary><span class="sec-title">COMX-35 EPROM programmer card</span> <small>A slot of COMX-35 expansion box · card</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Card for programming EPROMs. Only its number and name are known; no manual or ROM has been read.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
+<details class="sec" id="module-COMX35_NETWORK_CARD">
+<summary><span class="sec-title">COMX-35 network card</span> <small>A slot of COMX-35 expansion box · card</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Network interface card. Only its number and name are known; no manual or ROM has been read.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_SUPERBOARD_FW">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard firmware (USB card, FW build 200)</span> <small>Slot 4 of COMX-35 expansion box · card · firmware · 116 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Firmware of the Superboard, a card for the expansion box (slot 4) that adds a USB link to a PC, a real-time clock with NVRAM, 8 ROM banks and 7 RAM banks of 8 KB, and replaces the BASIC ROM by the <strong>SB BASIC ROM</strong>: the COMX BASIC with its bugs fixed, the <code>USB</code> statement in place of <code>TOUT</code>, expressions allowed wherever a number was, error messages in text, the F&amp;M screen editor (switched with <code>USB SCREEN</code> and <code>USB LINE</code>), a joystick-to-keyboard map, and the firmware of the expansion box (<code>CARD</code> instead of <code>POUT</code>).</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$0000-$3FFF</code></td><td>SB BASIC ROM</td></tr><tr><td><code>$C000-$DFFF</code></td><td>banks 0-7</td></tr><tr><td><code>$E000-$E7FF</code></td><td></td></tr><tr><td><code>$E800-$EFFF</code></td><td></td></tr><tr><td><code>$F800-$FFFF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p>Typed on the keyboard.</p><table class="small">
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody><tr><td><code>$04</code></td><td>CNTL-D: delete the character at the cursor and shift the rest of the line left.</td></tr><tr><td><code>$05</code></td><td>CNTL-E: move the cursor to the end of the current line.</td></tr><tr><td><code>$09</code></td><td>CNTL-I: insert a space at the cursor and shift the rest of the line right.</td></tr><tr><td><code>$12</code></td><td>CNTL-R: repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.</td></tr><tr><td><code>$13</code></td><td>CNTL-S: clear the screen and put the character size back to normal.</td></tr><tr><td><code>$16</code></td><td>CNTL-V: paste the content of the copy buffer at the cursor.</td></tr><tr><td><code>$17</code></td><td>CNTL-W: wipe the current line from the cursor.</td></tr><tr><td><code>$18</code></td><td>CNTL-X: copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the CNTL-R buffer is used.</td></tr><tr><td><span class="fw-name" title="space">space</span></td><td>Space bar during LIST: pause the listing until the next space bar.</td></tr><tr><td><code>$88</code></td><td>Joystick up: moves the cursor (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys).</td></tr><tr><td><code>$89</code></td><td>Joystick right: moves the cursor.</td></tr><tr><td><code>$8A</code></td><td>Joystick down: moves the cursor.</td></tr><tr><td><code>$8B</code></td><td>Joystick left: moves the cursor.</td></tr></tbody>
+</table>
+<p>Every error is shown as text instead of <code>ERR CODE n</code> (BASIC, DOS, F&amp;M BASIC, printer and USB codes; appendix D).</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<h4>State</h4>
+<table class="small">
+  <thead><tr><th>Name</th><th>Lifetime</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td>Clock display</td><td>persistent</td><td>Clock display on or off; kept in NVRAM and started at power-up. Initially: not stated.</td></tr><tr><td>Boot message</td><td>persistent</td><td>Boot message (with W for warm start) on or off; kept in NVRAM (<code>USB BOOTMSG</code>). Initially: not stated.</td></tr><tr><td>Selected character set</td><td>persistent</td><td>Set chosen with <code>USB CHAR</code>; kept in NVRAM. Initially: <code>USB CHAR (0)</code>, the normal COMX character set (stated as the default of the PC program's case conversion).</td></tr><tr><td>80-column auto start-up</td><td>persistent</td><td>Start directly in 80 columns when an 80-column card is found; kept in NVRAM (<code>USB GO80</code>). Initially: not stated.</td></tr><tr><td>Logo tune</td><td>persistent</td><td>Tune played with the logo screen; kept in NVRAM (<code>USB LOGOTUNE</code>). Initially: not stated.</td></tr><tr><td>Line editor or screen editor</td><td>persistent</td><td>Which editor is active: the COMX line editor (<code>USB LINE</code>) or the F&amp;M screen editor (<code>USB SCREEN</code>); kept in NVRAM. The firmware byte <code>$42A8</code> is 0 for the line editor, 1 for the screen editor and 2 while <code>USB BROWSER</code> runs. Initially: not stated.</td></tr><tr><td>Time and date format</td><td>persistent</td><td>Format of the time and the date; kept in NVRAM. Initially: not stated.</td></tr><tr><td>Volume</td><td>persistent</td><td>Volume set with <code>VOLUME</code>; kept in NVRAM. Initially: not stated.</td></tr><tr><td>Printer settings</td><td>persistent</td><td>Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM. Initially: not stated.</td></tr><tr><td>Online status</td><td>persistent</td><td>Online features on or off (<code>USB ONLINE</code>); kept in NVRAM. Initially: not stated.</td></tr><tr><td>Screen flash</td><td>persistent</td><td>Flash of the screen with SHAPE, COLOR and <code>USB CHAR</code>; kept in NVRAM (<code>USB FLASH</code>). Initially: not stated.</td></tr><tr><td>Copy buffer</td><td>persistent</td><td>96 characters, filled by CNTL-X and pasted by CNTL-V; if no RAM chip is installed the CNTL-R buffer is used. Initially: empty (INFERRED).</td></tr><tr><td>Repeat buffer</td><td>persistent</td><td>The last eight lines for CNTL-R, kept at <code>$4000-$405F</code> (copied to the command line buffer at <code>$4200</code>); needs a RAM chip on the Superboard. Initially: empty (INFERRED).</td></tr></tbody>
+</table>
+<h4>Calls that run no command</h4>
+<table class="small">
+  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
+  <tbody><tr><td><code>CARD B15</code></td><td>Error Bank 15 is refused by the command (it holds data of the firmware); the error code was not read: <strong>da verificare</strong>.</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands <small>116</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the bank of slot 4 (CARD Bx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Bx</code></td>
+      <td>Selects ROM bank (0-7, USB firmware) or RAM bank (8-14) of the Superboard in slot 4; bank 15 is reserved for the firmware and is refused.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Find and select a card type (CARD Fx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Fx</code></td>
+      <td>Searches the slots for the card with id x (0 to 254) and selects it; returns the slot (0 if not found) in <code>INT = CARD Fx</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Appendix B, SB ROM Bank 0">USB command handler of bank 0 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD S0</code><br><code>CALL (@C010)</code></td>
+      <td>Bank 0 of the card ROM, at <code>$C010</code>: <code>LBR $C915</code>, the routine that handles the <code>USB</code> statement; it is meant to be reached with <code>USB</code>, <code>CARD S0</code> or <code>CARD S4</code> (the other banks have their own <code>LBR</code> at <code>$C010</code>: bank 1 errors, bank 2 help, ...).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the slot (CARD Sx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>CARD Sx</code></td>
+      <td>Selects slot x (1-4; the code accepts 0-4). Slot 0 and slot 4 do what <code>USB</code> does.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 20">USB NVSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVSAVE</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 20">USB SYSSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SYSSAVE</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SYSSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 8">USB PSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PSAVE,”filename” [,start] [,start,end [,B] [,D]] [start,end,exec] [,Bx]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 20">USB NVLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVLOAD</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 20">USB SYSLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SYSLOAD</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SYSLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 8">USB PLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB PLOAD,”filename” [,start] [,S] [,R] [,start,B] [,Bx]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 9">USB DSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DSAVE,”filename”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 9">USB DLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB DLOAD,”filename”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 11">USB CAT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CAT [/W]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CAT</code> after <code>USB</code>. Entry 9 of the command table (<code>$C051</code> in bank 0 of the card ROM): routine at <code>$CA34</code> in the same bank; type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 7">USB CD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CD’ setting)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14">USB RTCFT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB RTCFT (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>RTCFT</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14">USB RTCPC <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB RTCPC</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>RTCPC</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 50">USB VER <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB VER</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>VER</code> after <code>USB</code>. Entry 13 of the command table (<code>$C071</code> in bank 0 of the card ROM): routine at <code>$DD08</code> in bank 1 (slot code <code>$30</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 10">USB MKDIR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB MKDIR,”dirname”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>MKDIR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 11">USB RMDIR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB RMDIR,”dirname”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>RMDIR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 10">USB DEL <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB DEL,”filename” [,A] [,B] [,I] [,R] [,T] [,X]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DEL</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 50">USB OLD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB OLD [,defus address]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>OLD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14">USB CLOCK <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CLOCK (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CLOCK</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 41">USB DCHAR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DCHAR (state)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DCHAR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 7">USB CHAR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CHAR(1), lower case ‘default’ standard COMX characters on ‘SHIFT’ are selected. USB</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CHAR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 25">USB JOY <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB JOY</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>JOY</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 16">USB LINE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB LINE</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>LINE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 16">USB SCREEN <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SCREEN</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SCREEN</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17">USB LOGOTUNE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB LOGOTUNE (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>LOGOTUNE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 71">USB GO <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB GO</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>GO</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18">USB BOOTMSG <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB BOOTMSG (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BOOTMSG</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18">USB SYSDEF <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SYSDEF</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SYSDEF</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14">USB DATE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DATE,”xx/yy/zz”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DATE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 15">USB TIMEPM <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TIMEPM,”hh:mm:ss”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TIMEPM</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 15">USB TIMEAM <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TIMEAM,”hh:mm:ss”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TIMEAM</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 15">USB TIME <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TIME,”hh:mm:ss”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TIME</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 21">USB NVPOKE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVPOKE (nvram address,value)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVPOKE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 42">USB PPOKE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PPOKE (page RAM address ,value)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PPOKE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 42">USB CPOKE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CPOKE (address, value) / USB CPOKE (character, line, value)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CPOKE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 50">USB HELP <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB HELP [,“command”]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>HELP</code> after <code>USB</code>. Entry 35 of the command table (<code>$C126</code> in bank 0 of the card ROM): routine at <code>$DF7C</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 25">USB INP <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB INP</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>INP</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 25">USB OUT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB OUT (port, value)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>OUT</code> after <code>USB</code>. Entry 37 of the command table (<code>$C136</code> in bank 0 of the card ROM): routine at <code>$D2CF</code> in the same bank; type <code>$11</code> (it switches the printer off (b4)).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 50">USB HISTORY <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB HISTORY</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>HISTORY</code> after <code>USB</code>. Entry 38 of the command table (<code>$C13D</code> in bank 0 of the card ROM): routine at <code>$D35F</code> in the same bank; type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18">USB SYSDISP <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SYSDISP</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SYSDISP</code> after <code>USB</code>. Entry 39 of the command table (<code>$C147</code> in bank 0 of the card ROM): routine at <code>$D824</code> in bank 4 (slot code <code>$90</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 33">USB HEX <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB HEX</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>HEX</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 33">USB BIN <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB BIN</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BIN</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 43">USB POS <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB POS</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>POS</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 42">USB CPEEK <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB CPEEK</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CPEEK</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 32">USB TSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TSAVE[+]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 32">USB TLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TLOAD[+]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 32">USB TDSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TDSAVE[+]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TDSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 32">USB TDLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TDLOAD[+]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TDLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C192">USB LOCK <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB LOCK</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>LOCK</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C19B">USB UNLOCK <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB UNLOCK</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>UNLOCK</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C1A6">USB INIT <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB INIT</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>INIT</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C1AF">USB BOOT <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB BOOT</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BOOT</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C1B8">USB STARTUP <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB STARTUP</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>STARTUP</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C1C4">USB FILECOPY <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB FILECOPY</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>FILECOPY</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 35">USB MON <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB MON</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>MON</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 36">USB TENNIS <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TENNIS</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TENNIS</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C1E4">USB LABEL <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB LABEL</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>LABEL</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 21">USB NVPUT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR =] USB NVPUT (id, source, number of bytes)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVPUT</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 23">USB NVIGET <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB NVIGET</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVIGET</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 23">USB NVSGET <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB NVSGET</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVSGET</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 22">USB NVGET <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR =] USB NVGET (id, destination)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVGET</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 23">USB NVSTART <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVSTART (start)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVSTART</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 23">USB NVCLR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVCLR</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVCLR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 24">USB NVDEL <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVDEL (id)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVDEL</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 20">USB NVLIST <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB NVLIST</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>NVLIST</code> after <code>USB</code>. Entry 64 of the command table (<code>$C231</code> in bank 0 of the card ROM): routine at <code>$D78B</code> in the same bank; type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 71">USB CLS <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB CLS</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CLS</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 35">USB DMON <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DMON</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DMON</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB POFF <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB POFF</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>POFF</code> after <code>USB</code>. Entry 67 of the command table (<code>$C247</code> in bank 0 of the card ROM): routine at <code>$DE26</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB PTV <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PTV (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PTV</code> after <code>USB</code>. Entry 68 of the command table (<code>$C250</code> in bank 0 of the card ROM): routine at <code>$DA99</code> in bank 6 (slot code <code>$D0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB PON <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PON</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PON</code> after <code>USB</code>. Entry 69 of the command table (<code>$C258</code> in bank 0 of the card ROM): routine at <code>$DDEE</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB PKB <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PKB (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PKB</code> after <code>USB</code>. Entry 70 of the command table (<code>$C260</code> in bank 0 of the card ROM): routine at <code>$DAC8</code> in bank 6 (slot code <code>$D0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB PMEMDUMP <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PMEMDUMP (start, end)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PMEMDUMP</code> after <code>USB</code>. Entry 71 of the command table (<code>$C268</code> in bank 0 of the card ROM): routine at <code>$DDD3</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34">USB PTEST <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PTEST</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PTEST</code> after <code>USB</code>. Entry 72 of the command table (<code>$C273</code> in bank 0 of the card ROM): routine at <code>$DD97</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33">USB PCNTL <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PCNTL (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PCNTL</code> after <code>USB</code>. Entry 73 of the command table (<code>$C27D</code> in bank 0 of the card ROM): routine at <code>$D87D</code> in bank 6 (slot code <code>$D0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34">USB PSET <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PSET</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PSET</code> after <code>USB</code>. Entry 74 of the command table (<code>$C287</code> in bank 0 of the card ROM): routine at <code>$DE57</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34">USB PLIST <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PLIST</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PLIST</code> after <code>USB</code>. Entry 75 of the command table (<code>$C290</code> in bank 0 of the card ROM): routine at <code>$DD4B</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34">USB PPR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PPR / USB PPRINT</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PPR</code> after <code>USB</code>. Entry 76 of the command table (<code>$C297</code> in bank 0 of the card ROM): routine at <code>$DD7D</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 51">USB MEMDUMP <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB MEMDUMP (start, end)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>MEMDUMP</code> after <code>USB</code>. Entry 77 of the command table (<code>$C29E</code> in bank 0 of the card ROM): routine at <code>$DCE2</code> in bank 6 (slot code <code>$D0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 40">USB PLOT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB PLOT (x, y, color)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>PLOT</code> after <code>USB</code>. Entry 78 of the command table (<code>$C2A8</code> in bank 0 of the card ROM): routine at <code>$D5D2</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 40">USB CIRCLE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CIRCLE (x, y, color, radius)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CIRCLE</code> after <code>USB</code>. Entry 79 of the command table (<code>$C2B1</code> in bank 0 of the card ROM): routine at <code>$D8CE</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 40">USB ELLIPSE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB ELLIPSE (x, y, color, a, b)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>ELLIPSE</code> after <code>USB</code>. Entry 80 of the command table (<code>$C2BC</code> in bank 0 of the card ROM): routine at <code>$D99B</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 38">USB GRAPH <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB GRAPH</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>GRAPH</code> after <code>USB</code>. Entry 81 of the command table (<code>$C2C8</code> in bank 0 of the card ROM): routine at <code>$D79E</code> in bank 6 (slot code <code>$D0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C2D2">USB DISKCOPY <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB DISKCOPY</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DISKCOPY</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 12">USB RSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB RSAVE(8)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>RSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 12">USB RLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB RLOAD (bank)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>RLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 13">USB MOVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB MOVE (start, end, destination [,force [destination slot, destination bank]])</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>MOVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 36">USB SPACE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SPACE</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SPACE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 36">USB WORM <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB WORM</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>WORM</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 37">USB IMGTODISK <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB IMGTODISK,”filename” [/DR]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>IMGTODISK</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 37">USB DISKTOIMG <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DISKTOIMG,”filename” [/DR]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DISKTOIMG</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 41">USB TV <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB TV (state)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>TV</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 37">USB IMGTEST <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB IMGTEST,”filename”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>IMGTEST</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 25">USB Q <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB Q (value)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>Q</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 25">USB EF <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB EF</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>EF</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 43">USB DWIDTH <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DWIDTH (state)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DWIDTH</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 43">USB DHEIGHT <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB DHEIGHT (state)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>DHEIGHT</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 9">USB BSAVE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB BSAVE,”filename” [,Bx]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BSAVE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 9">USB BLOAD <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB BLOAD,”filename” [,Bx]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BLOAD</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), p. 10">USB COMP <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB COMP</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>COMP</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 30">USB HSWEB <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB HSWEB</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>HSWEB</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26">USB ONLINE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB ONLINE (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>ONLINE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26">USB URLGET <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB URLGET (screen)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>URLGET</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26">USB URLDISP <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB URLDISP</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>URLDISP</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26">USB URL <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>[STR=] USB URL,”url”</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>URL</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 27">USB BROWSER <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB BROWSER [,”url”]</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>BROWSER</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 16">USB COLOR <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB COLOR (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>COLOR</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17">USB CTONE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB CTONE (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>CTONE</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 30">USB EMAIL <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB EMAIL</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>EMAIL</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C3C6">USB AIBO <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>USB AIBO</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>AIBO</code> after <code>USB</code>.</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 41">USB SHAPE <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB SHAPE (character, shape string)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>SHAPE</code> after <code>USB</code>. Entry 109 of the command table (<code>$C3CE</code> in bank 0 of the card ROM): routine at <code>$DE9E</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 44">USB LIGHTRM <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB LIGHTRM line</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>LIGHTRM</code> after <code>USB</code>. Entry 110 of the command table (<code>$C3D4</code> in bank 0 of the card ROM): routine at <code>$DA90</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 44">USB HIDERM <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB HIDERM line</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>HIDERM</code> after <code>USB</code>. Entry 111 of the command table (<code>$C3E0</code> in bank 0 of the card ROM): routine at <code>$DA93</code> in bank 7 (slot code <code>$F0</code>); type <code>$01</code> (no flag set).</td>
+</tr>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17">USB FLASH <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code>USB FLASH (x)</code></td>
+      <td>Statement of the Superboard V1.2 firmware, keyword <code>FLASH</code> after <code>USB</code>.</td>
+</tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_USB_CARD_V10">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard card firmware V1.0 (usb_super.bin)</span> <small>Slot 4 of COMX-35 expansion box · card · firmware · 3 commands</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Early firmware of the USB card (the Superboard before V1.2): one 8 KB ROM image with the header <code>USB CARD V1.0</code> and three jump entries at <code>$C010</code>. The commands of this version are not listed in the manual (which describes V1.2); only the entries are read.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$DFFF</code></td><td></td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands <small>3</small></summary>
+<div class="table-wrap"><table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0)">Start-up of the card (V1.0) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CARD S4</code><br><code>CALL (@C010)</code></td>
+      <td>Called by <code>CARD S4</code> of the box (card id 33, an id of 5 or more calls <code>$C010</code>); jumps to <code>$C742</code>. Not traced.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0)">Entry at $C013 (V1.0) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C013)</code></td>
+      <td>Second jump after the header (target <code>$C453</code>); not traced.</td>
+</tr>
+  <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0)">Entry at $C016 (V1.0) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code>CALL (@C016)</code></td>
+      <td>Third jump after the header (target <code>$CD00</code>); not traced.</td>
+</tr>
+  </tbody>
+</table></div>
+<p class="legend"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested</p>
+</details>
+
+</div>
+</details>
+<details class="sec" id="module-COMX35_RAM_CARD">
+<summary><span class="sec-title">COMX-35 bank-switched RAM card</span> <small>A slot of COMX-35 expansion box · card</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>RAM card of the expansion box whose banks are selected with <code>CARD Bm</code>.</p><dl class="facts">
+<dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>General syntax</summary>
+<p class="none">None</p></details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
+
+<details class="sec" id="colors">
+<summary><span class="sec-title">Colours</span></summary>
+<div class="sec-body">
+<details class="sub"><summary>Hardware colours <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Code</th><th>Colour<sup>1</sup></th><th>RGB<sup>2</sup></th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td>
+      <td><span class="swatch" style="background:#000000"></span> Black</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+      <td>luminance 0 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#00FF00"></span> Green</td>
+      <td><code>#00FF00</code></td>
+      <td class="num">59 %</td>
+      <td>luminance 59 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#0000FF"></span> Blue</td>
+      <td><code>#0000FF</code></td>
+      <td class="num">11 %</td>
+      <td>luminance 11 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#00FFFF"></span> Cyan</td>
+      <td><code>#00FFFF</code></td>
+      <td class="num">70 %</td>
+      <td>luminance 70 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#FF0000"></span> Red</td>
+      <td><code>#FF0000</code></td>
+      <td class="num">30 %</td>
+      <td>luminance 30 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#FFFF00"></span> Yellow</td>
+      <td><code>#FFFF00</code></td>
+      <td class="num">89 %</td>
+      <td>luminance 89 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#FF00FF"></span> Magenta</td>
+      <td><code>#FF00FF</code></td>
+      <td class="num">41 %</td>
+      <td>luminance 41 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+      <td>luminance 100 % of the maximum (datasheet and manual Table 2.3.1).</td></tr>
+  </tbody>
+</table></div>
+<p class="tnote"><sup>1</sup> Hardware code R<em>4+B</em>2+G (datasheet Table 5);</p><p class="tnote"><sup>2</sup> The RGB is the 0/255 rule applied to the three bits: the datasheet gives no RGB values.</p></details><details class="sub"><summary>CTONE tones <small>42</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Code</th><th>Colour</th><th>RGB<sup>1</sup></th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">24</td>
+      <td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td>
+      <td><code>#001C00</code></td>
+      <td class="num">6 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">25</td>
+      <td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td>
+      <td><code>#004D00</code></td>
+      <td class="num">18 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">26</td>
+      <td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td>
+      <td><code>#006900</code></td>
+      <td class="num">24 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">27</td>
+      <td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td>
+      <td><code>#009600</code></td>
+      <td class="num">35 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">28</td>
+      <td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td>
+      <td><code>#00B300</code></td>
+      <td class="num">41 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">29</td>
+      <td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td>
+      <td><code>#00E300</code></td>
+      <td class="num">52 %</td>
+      <td>Colour of a dot with CTONE (1) on a green background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">32</td>
+      <td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td>
+      <td><code>#00001C</code></td>
+      <td class="num">1 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">33</td>
+      <td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td>
+      <td><code>#00004D</code></td>
+      <td class="num">3 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">34</td>
+      <td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td>
+      <td><code>#000069</code></td>
+      <td class="num">5 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">35</td>
+      <td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td>
+      <td><code>#000096</code></td>
+      <td class="num">7 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">36</td>
+      <td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td>
+      <td><code>#0000B3</code></td>
+      <td class="num">8 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">37</td>
+      <td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td>
+      <td><code>#0000E3</code></td>
+      <td class="num">10 %</td>
+      <td>Colour of a dot with CTONE (1) on a blue background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">40</td>
+      <td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td>
+      <td><code>#001C1C</code></td>
+      <td class="num">8 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">41</td>
+      <td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td>
+      <td><code>#004D4D</code></td>
+      <td class="num">21 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">42</td>
+      <td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td>
+      <td><code>#006969</code></td>
+      <td class="num">29 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">43</td>
+      <td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td>
+      <td><code>#009696</code></td>
+      <td class="num">41 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">44</td>
+      <td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td>
+      <td><code>#00B3B3</code></td>
+      <td class="num">49 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">45</td>
+      <td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td>
+      <td><code>#00E3E3</code></td>
+      <td class="num">62 %</td>
+      <td>Colour of a dot with CTONE (1) on a cyan background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">48</td>
+      <td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td>
+      <td><code>#1C0000</code></td>
+      <td class="num">3 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">49</td>
+      <td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td>
+      <td><code>#4D0000</code></td>
+      <td class="num">9 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">50</td>
+      <td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td>
+      <td><code>#690000</code></td>
+      <td class="num">12 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">51</td>
+      <td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td>
+      <td><code>#960000</code></td>
+      <td class="num">18 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">52</td>
+      <td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td>
+      <td><code>#B30000</code></td>
+      <td class="num">21 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">53</td>
+      <td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td>
+      <td><code>#E30000</code></td>
+      <td class="num">27 %</td>
+      <td>Colour of a dot with CTONE (1) on a red background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">56</td>
+      <td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td>
+      <td><code>#1C1C00</code></td>
+      <td class="num">10 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">57</td>
+      <td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td>
+      <td><code>#4D4D00</code></td>
+      <td class="num">27 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">58</td>
+      <td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td>
+      <td><code>#696900</code></td>
+      <td class="num">36 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">59</td>
+      <td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td>
+      <td><code>#969600</code></td>
+      <td class="num">52 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">60</td>
+      <td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td>
+      <td><code>#B3B300</code></td>
+      <td class="num">62 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">61</td>
+      <td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td>
+      <td><code>#E3E300</code></td>
+      <td class="num">79 %</td>
+      <td>Colour of a dot with CTONE (1) on a yellow background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">64</td>
+      <td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td>
+      <td><code>#1C001C</code></td>
+      <td class="num">5 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">65</td>
+      <td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td>
+      <td><code>#4D004D</code></td>
+      <td class="num">12 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">66</td>
+      <td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td>
+      <td><code>#690069</code></td>
+      <td class="num">17 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">67</td>
+      <td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td>
+      <td><code>#960096</code></td>
+      <td class="num">24 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">68</td>
+      <td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td>
+      <td><code>#B300B3</code></td>
+      <td class="num">29 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">69</td>
+      <td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td>
+      <td><code>#E300E3</code></td>
+      <td class="num">37 %</td>
+      <td>Colour of a dot with CTONE (1) on a magenta background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">72</td>
+      <td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td>
+      <td><code>#1C1C1C</code></td>
+      <td class="num">11 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 11 % luminance (datasheet Table 5); the channel value is 11 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">73</td>
+      <td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td>
+      <td><code>#4D4D4D</code></td>
+      <td class="num">30 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 30 % luminance (datasheet Table 5); the channel value is 30 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">74</td>
+      <td><span class="swatch" style="background:#696969"></span> White tone 41 %</td>
+      <td><code>#696969</code></td>
+      <td class="num">41 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 41 % luminance (datasheet Table 5); the channel value is 41 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">75</td>
+      <td><span class="swatch" style="background:#969696"></span> White tone 59 %</td>
+      <td><code>#969696</code></td>
+      <td class="num">59 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 59 % luminance (datasheet Table 5); the channel value is 59 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">76</td>
+      <td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td>
+      <td><code>#B3B3B3</code></td>
+      <td class="num">70 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 70 % luminance (datasheet Table 5); the channel value is 70 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  <tr><td class="num">77</td>
+      <td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td>
+      <td><code>#E3E3E3</code></td>
+      <td class="num">89 %</td>
+      <td>Colour of a dot with CTONE (1) on a white background: the hue of the background at 89 % luminance (datasheet Table 5); the channel value is 89 % of 255 (rule applied to the datasheet luminance, not a measure).</td></tr>
+  </tbody>
+</table></div>
+<p class="tnote"><sup>1</sup> The Emma emulator shows the same value except for 70 % (it draws 76 %).</p></details></div>
+</details>
+
+<details class="sec" id="palettes">
+<summary><span class="sec-title">Palettes</span></summary>
+<div class="sec-body">
+<p class="note">What each colour index means: it depends on the statement that selects the palette and on who writes the character.</p>
+<p class="note">In the rows with a range of values the outlined swatch is the colour index that the value selects.</p><div class="table-wrap"><table class="small palette">
+  <thead>
+    <tr><th rowspan="2">Selected by</th><th colspan="4" class="grp">Computer output</th><th colspan="4" class="grp">Keyboard echo</th><th rowspan="2">Notes</th></tr>
+    <tr><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th></tr>
+  </thead>
+  <tbody>
+  <tr><td><code>COLOR 1</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 2</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 3</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 4</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 5</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 6</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 7</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 8</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 9</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 10</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 11</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 12</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>SCREEN 1, CTONE 1</code></td>
+<td><span class="swatch" style="background:#FFFFFF"></span> White</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#000000"></span> Black</td>    <td>Only seen in the Emma emulator with COLOR (12): with a black background the dots are white and the scale is the complement of the one of the other backgrounds (index 0 of the output palette is full white, not black; index 3 of the echo palette is black, the colour of the background). The levels are the complement of the datasheet luminances (Table 5) of the indexes; the emulator draws 24 %% instead of 30 %% for echo index 2 (the complement of its 76 %% yellow). Whether the real chip does the same is not known (the datasheet does not describe a black background).</td></tr>
+  <tr><td><code>SCREEN 2, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td><td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td><td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td><td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td><td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td><td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td><td><span class="swatch" style="background:#00FF00"></span> Green</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 3, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td><td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td><td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td><td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td><td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td><td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 4, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td><td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td><td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td><td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td><td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td><td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 5, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td><td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td><td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td><td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td><td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td><td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td><td><span class="swatch" style="background:#FF0000"></span> Red</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 6, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td><td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td><td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td><td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td><td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td><td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 7, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td><td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td><td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td><td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td><td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td><td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 8, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>2</sup></td></tr>
+  </tbody>
+</table></div>
+<p class="tnote"><sup>1</sup> Colour of each of the four glyph colour indexes. COLOR (X) also picks the index used for the characters it writes ((X-1) mod 4); how the ROM sets the colour bits of the text it prints is not read yet (INFERRED). Default COLOR (12): output index 3 = cyan, keyboard index 3 = white.</p><p class="tnote"><sup>2</sup> Luminances from the datasheet (Table 5). Which luminance each index gets (R = CCB0, B = CCB1, G = PCB) was seen in the Emma emulator with COLOR (12) only, not on a real machine. The dots take the hue of the background. Index 0 of the output palette is black (not with a black background) and index 3 of the keyboard palette is the colour of the background (invisible). Whether the other COLOR (X) values: with COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with COLOR (12), so for these groups the level follows the displayed colour, not (CCB0, CCB1, PCB): the palettes here follow the datasheet reading (levels by CCB0, CCB1, PCB) and are exact for COLOR (9)-(12) only as the emulator draws them.</p></div>
+</details>
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
+<script src="../static/sections.js?v=1796512068"></script>
+</body>
+</html>

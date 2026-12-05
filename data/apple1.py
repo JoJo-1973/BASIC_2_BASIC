@@ -128,6 +128,10 @@ APPLE1, REPLICA1 = ID + 1, ID + 2
 MACHINES = [
     dict(id=APPLE1, code="APPLE1", name="Apple-1", manufacturer="Apple Computer Company", year=1976,
          char_encoding="ASCII_BIT7",
+         # Basic facts for the machine page: the video terminal is on the board (composite video, 40 x 24, hardware manual [2]);
+         # no chrominance in that signal, so black and white (INFERRED from the signal; the manual does not say it);
+         # nothing in the manual makes sound.
+         video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE",
          cpu="MOS Technology 6502 (1.023 MHz)",
          notes="Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 "
                "characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the "
@@ -139,6 +143,11 @@ MACHINES = [
          notes="A clone of the Apple-1. The BASIC image of Nelson's patch with the display port at $D012 instead of "
                "$D0F2 (2 bytes) is the one of the files named Briel and Pom1 (the POM1 emulator) [3]. Medium and year "
                "not checked."),
+]
+# Peripherals of the machine page (machine_peripheral): machine, kind, provided, notes. The cassette interface is a card that
+# stays as a firmware of the machine (the ACI PROM): no hardware module.
+MACHINE_PERIPHERALS = [
+    (APPLE1, "CASSETTE", "EXPANSION", "Apple Cassette Interface (ACI): BASIC is loaded from tape with it [1]."),
 ]
 L_C, L_D, L_H, L_N = ID + 1, ID + 2, ID + 3, ID + 4
 LAYERS = [
@@ -535,6 +544,17 @@ CONTROL_STRUCTURES = [
 ]
 FEATURES_C += [
     # code, value, verified, notes
+    ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False,
+     "The only number type: a variable without the suffix $ is an integer from -32767 to 32767 [1] p. 4."),
+    ("TYPE_DECLARATION", "None", False,
+     "No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string [1] p. 4, 6. "
+     "No entry of the syntax table is a type declaration (checked in the keyword table [8])."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, "There is one numeric type, the 16-bit integer."),
+    ("RELATIONAL_COMPOUND", "One token each", False,
+     "<= ($1A), >= ($18) and <> ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson)."),
+    ("RELATIONAL_REVERSED", "No", False,
+     "=<, => and >< give *** SYNTAX ERR. A space between the two characters of <=, >= and <> is accepted (< =, > =, < > work); "
+     "a space inside the reversed forms does not help (emulator, INFERRED [8]; the same in all four versions, not tested on a real machine)."),
     ("FOR_STEP", "Yes", False, "[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error."),
     ("NEXT_VARIABLE", "Required", False,
      "[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat "
@@ -853,11 +873,14 @@ ENTRIES_C += [
              notes="An alias of <>: another token ($17 against $1B) with the same handler and precedence. Between strings "
                    "# ($3A) is the only way: <> is a syntax error there [1] p. 8.", str_ctx="string not-equal"),
     relation("<>", "numeric not-equal", "OP_NE", None, "1 if the expressions are unequal, same as #.",
-             notes="Only between numbers."),
+             notes="Only between numbers. Also accepted with a space between the characters (< >); >< is a syntax error "
+                   "(emulator, INFERRED [8])."),
     relation("<", None, "OP_LT", None, "1 if the first expression is less than the second."),
     relation(">", None, "OP_GT", None, "1 if the first expression is greater than the second."),
-    relation("<=", None, "OP_LE", None, "1 if the first expression is less than or equal to the second."),
-    relation(">=", None, "OP_GE", None, "1 if the first expression is greater than or equal to the second."),
+    relation("<=", None, "OP_LE", None, "1 if the first expression is less than or equal to the second.",
+             notes="Also accepted with a space between the characters (< =); =< is a syntax error (emulator, INFERRED [8])."),
+    relation(">=", None, "OP_GE", None, "1 if the first expression is greater than or equal to the second.",
+             notes="Also accepted with a space between the characters (> =); => is a syntax error (emulator, INFERRED [8])."),
     E("AND", "OPERATOR", "1 if neither expression equals zero, else 0.",
       [F(S(P("a", "NUM_EXPR"), K("AND"), P("b", "NUM_EXPR")), par=TWO, actions=[("OP_AND", "FULL", None)], ret=BOOL_RET, prec=2,
          op="LOGICAL", assoc="LEFT", orig="expr AND expr")], page="5"),
@@ -990,9 +1013,11 @@ ENTRIES_D += [
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "The program crashes instead of giving a garbage value.",
          descr=UNDOC + " COLOR without an argument (token $3C) as a function: the program crashes.",
          notes="Version D: the program crashes (INFERRED [8]; the manual does not describe it.)"),
-    redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "No longer works: it returns 0.", implemented=0,
-         descr=UNDOC + " HIMEM without an argument (token $3D) as a function: it returns 0.",
-         notes="Version D: returns 0 (INFERRED [8]; the manual does not describe it.)"),
+    redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "No longer works: it returns a value read from RAM that nothing has set.", implemented=0,
+         descr=UNDOC + " HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that "
+                       "depends on the contents of RAM above $0FFF: 0 when that RAM is zero (our emulator), -1 on POM1.",
+         notes="Version D: seen on POM1 (-1); on our emulator with RAM filled with $FF the result is -1 too, with zeroed RAM it "
+               "is 0 (INFERRED [8]; the manual does not describe it.) It depends on RAM that a 4 KB Apple I does not have."),
     redo(find(ENTRIES_C, "LOMEM", "FUNCTION"), "No longer works: garbage or a crash.", implemented=0,
          descr=UNDOC + " LOMEM without an argument (token $3E) as a function: a garbage value or a crash.",
          notes="Version D: garbage or a crash (INFERRED [8]; the manual does not describe it.)"),
@@ -1010,6 +1035,11 @@ ENTRIES_H = [
                "The author of the change is not stated."),
 ]
 ENTRIES_H += [
+    redo(find(ENTRIES_C, "PLOT", "STATEMENT"), "No range check: the result depends on the contents of zero page.",
+         descr=UNDOC + " PLOT x,y (tokens $67 and $68): parsed, nothing is drawn and the arguments are not checked; the "
+                       "result depends on the contents of zero page.",
+         notes="Huston copy: the code overwrote the PLOT comma handler, so there is no RANGE ERR for y of 48 or more. With zeroed "
+               "memory nothing is printed; on POM1 PLOT gives *** >32767 ERR (INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR=", "STATEMENT"), "The program crashes instead of doing nothing.",
          descr=UNDOC + " COLOR= (token $66) with a numeric expression: the program crashes.",
          notes="Huston copy: the program crashes (INFERRED [8]; the manual does not describe it.)"),
@@ -1075,8 +1105,9 @@ LAYER_ACTIONS = [
     (ENTRIES_D, "RNDX", "FUNCTION", (NE, "FULL", "Every use is rejected")),
     (ENTRIES_D, "HLIN...AT", "STATEMENT", (NE, "FULL", "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash")),
     (ENTRIES_D, "COLOR", "FUNCTION", (NE, "FULL", "The program crashes")),
-    (ENTRIES_D, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it returns 0")),
+    (ENTRIES_D, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it returns a value read from RAM above $0FFF (-1 on POM1, 0 with zeroed RAM)")),
     (ENTRIES_D, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: a garbage value or a crash")),
+    (ENTRIES_H, "PLOT", "STATEMENT", (NE, "FULL", "No effect, no check; the result depends on the contents of zero page: nothing with zeroed memory, *** >32767 ERR on POM1")),
     (ENTRIES_H, "COLOR=", "STATEMENT", (NE, "FULL", "The program crashes")),
     (ENTRIES_H, "HLIN...AT", "STATEMENT", (NE, "FULL", "The program crashes")),
     (ENTRIES_H, "COLOR", "FUNCTION", (NE, "FULL", "It returns 0")),
@@ -1087,6 +1118,10 @@ LAYER_ACTIONS = [
     (ENTRIES_N, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it corrupts the program pointers")),
     (ENTRIES_N, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: it corrupts the program pointers")),
 ]
+# OFF is inherited by D, Huston and Nelson (Nelson redefines it); only the Huston copy shows junk on POM1.
+find(ENTRIES_C, "OFF", "STATEMENT")["forms"][0]["action_notes"] = [(LAYERS[2]["id"], "SYS_NO_EFFECT",
+    "Accepted, no useful effect. In the Huston copy the result depends on the contents of zero page: nothing with zeroed "
+    "memory, *** >32767 ERR on POM1")]
 for _layer, _name, _cat, _act in LAYER_ACTIONS:
     _e = find(_layer, _name, _cat)
     assert _e is not None, (_name, _cat)
@@ -1155,11 +1190,49 @@ ENTRY_ERRORS_D = {
 }
 ENTRY_ERRORS_H = {
     "HLIN...AT": [],   # the program crashes: no error is raised (tested on the emulator)
+    "PLOT": [],   # no range check (the Huston code overwrote the handler); any error seen comes from stray memory (POM1)
 }
 ENTRY_ERRORS_N = {
     "HLIN...AT": [],   # no argument is checked (tested on the emulator)
     "LOMEM=": [],   # no RANGE ERR: the patched routine does not compare with HIMEM (tested on the emulator)
 }
+# Verified on POM1 (5/12/2026, user's decision): the cases of tests/apple1/tests.json that passed on the real emulator POM1 in every
+# version where the item is visible (reports in tests/apple1/pom1/*_report.md). Only the items whose whole text is covered by a
+# passing case are marked. Not marked, because POM1 did not cover the whole claim: the three rules of ERROR_RULES_C, the
+# parameter errors of PLOT (x), COLOR=, HLIN, VLIN, IF...THEN, DEL, AUTO, LOMEM=, the RANGE of DIM and the STRING of LET form 3.
+_VERIFIED_FEATURES_POM1 = {"FOR_STEP", "NEXT_VARIABLE", "FOR_LIMIT_EVALUATED", "FOR_VALUE_AFTER_LOOP", "FOR_NESTING_CHECK",
+                           "FOR_REENTRY", "GOSUB_NESTING", "GOSUB_RECURSION"}
+_VERIFIED_ERRORS_POM1 = [   # (table, entry, code, form, parameter)
+    (ENTRY_ERRORS_C, "GOTO", "BAD_BRANCH", None, "expr"),
+    (ENTRY_ERRORS_C, "GOSUB", "BAD_BRANCH", None, "expr"),
+    (ENTRY_ERRORS_C, "GOSUB", "GT_8_GOSUBS", None, None),
+    (ENTRY_ERRORS_C, "RETURN", "BAD_RETURN", None, None),
+    (ENTRY_ERRORS_C, "FOR...TO...STEP", "GT_8_FORS", None, None),
+    (ENTRY_ERRORS_C, "NEXT", "BAD_NEXT", None, "var"),
+    (ENTRY_ERRORS_C, "END", "NO_END", None, None),
+    (ENTRY_ERRORS_C, "RUN", "BAD_BRANCH", 2, "val1"),
+    (ENTRY_ERRORS_C, "RUN", "SYNTAX", 2, "val1"),
+    (ENTRY_ERRORS_C, "LIST", "SYNTAX", 2, None),
+    (ENTRY_ERRORS_C, "DIM", "DIM", None, "size"),
+    (ENTRY_ERRORS_C, "DIM", "MEM_FULL", None, "size"),
+    (ENTRY_ERRORS_C, "DIM", "STRING", None, "size"),
+    (ENTRY_ERRORS_C, "DIM", "GT_255", None, "size"),
+    (ENTRY_ERRORS_C, "LET", "STR_OVFL", 2, None),
+    (ENTRY_ERRORS_C, "LET", "STR_OVFL", 3, None),
+    (ENTRY_ERRORS_C, "PLOT", "RANGE", None, "y"),
+    (ENTRY_ERRORS_C, "/", "GT_32767", None, None),
+    (ENTRY_ERRORS_C, "MOD", "GT_32767", None, None),
+    (ENTRY_ERRORS_C, "RND", "GT_32767", None, "expr"),
+    (ENTRY_ERRORS_C, "( )", "TOO_LONG", None, None),
+    (ENTRY_ERRORS_D, "POKE", "GT_255", None, "value"),
+]
+FEATURES_C[:] = [(c, v, True if c in _VERIFIED_FEATURES_POM1 else ver, n) for c, v, ver, n in FEATURES_C]
+for _tab, _name, _code, _form, _par in _VERIFIED_ERRORS_POM1:
+    _hit = [e for e in _tab[_name] if e["code"] == _code and e["form"] == _form and e["par"] == _par
+            and not (_name == "PLOT" and "x is" in (e["cause"] or "")) and not (_name == "LET" and _form == 3 and _code == "STRING")]
+    assert len(_hit) == 1, (_name, _code, _form, _par, len(_hit))
+    _hit[0]["verified"] = True
+
 EXAMPLES_C = {
     "LET": [X("Numeric assignment", "A = 100\nPRINT A", "100", "[1] p. 3: A = 100 assigns A = 100.", manual=True, page="3", form=1),
             X("A string and its substrings", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF",
@@ -1246,7 +1319,7 @@ EXAMPLES_D = {
     "RNDX": [X("Rejected", "PRINT RNDX", "*** SYNTAX ERR", "Undocumented token, the INPX of C; the syntax table rejects it (emulator, INFERRED [8]).")],
     "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "Undocumented. In direct mode it gives RANGE ERR even with small values; in a program it crashes (emulator, INFERRED [8]).")],
     "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Undocumented: version D crashes (emulator, INFERRED [8]).")],
-    "HIMEM": [X("It returns 0", "PRINT HIMEM", "0", "Undocumented: in D it no longer returns the limit (emulator, INFERRED [8]).")],
+    "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "Undocumented: in D it no longer returns the limit but a value that depends on the RAM above $0FFF: -1 on POM1, 0 on our emulator with zeroed RAM.")],
     "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "Undocumented: in D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
     "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4 [1] p. 13.", manual=True, page="13"),
              X("A negative address", "POKE -2048,55", None, "Stores 55 in $D000 (-2048) [1] p. 13.", manual=True, page="13")],
@@ -1625,7 +1698,10 @@ def apple1_character_codes():
             if code == 0xFF:
                 r.update(name="_", notes="Prints the underscore: it is not a duplicate of RUBOUT ($7F). " + kb(code))
             elif code == 0xDF:
-                r.update(notes="In BASIC and in the monitor it is the backspace: it erases the last character. " + kb(code))
+                # The manual shows it as the underscore, but BASIC and the monitor run it as the backspace: the kind follows the code.
+                r.update(kind="CONTROL", action="Backspace: erases the last character typed (BASIC and the monitor)",
+                         notes="The display prints an underscore for it (screen code $5F), but BASIC and the monitor do not store "
+                               "it: they run it as the backspace. " + kb(code))
             elif 0xA0 <= code <= 0xDF:
                 r.update(notes=kb(code))
             else:
@@ -1879,6 +1955,8 @@ def generate():
         for kind, status, notes in MACHINE_TABLES[m["id"]]:
             w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
               f"SELECT id, {m['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
+    for mid, kind, provided, notes in MACHINE_PERIPHERALS:
+        w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes)))
     for lay in LAYERS:
         w(row("layer", lay))
     for d, stack, machines in DIALECTS:

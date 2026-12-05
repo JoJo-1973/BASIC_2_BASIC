@@ -45,6 +45,9 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # ---------------------------------------------------------------------
 MACHINE = dict(id=1, code="ZX80", name="Sinclair ZX80", manufacturer="Science of Cambridge (Sinclair)",
                char_encoding="PROPRIETARY",
+               # Basic facts of the machine page. Graphics = pseudo-graphic text characters (blocks), as with the
+               # SAA5050 or the MC6847 text modes: the display is text only (decision of the user, 2026-12-05).
+               video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE",
                year=1980, cpu="Z80A (NEC µPD780C-1), 3.25 MHz",
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
 DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="4K ROM",
@@ -192,6 +195,11 @@ FEATURES = [
     ("FOR_REENTRY", "Restarts the loop", True, "A second FOR on the same letter rewrites the same variable (value, limit and line)."),
     ("GOSUB_NESTING", "Yes", True, None),
     ("GOSUB_RECURSION", "Yes", True, None),
+    ("RELATIONAL_COMPOUND", "None", False, "Only =, > and < exist: there is no <=, >= or <> (ROM keyword and operator tables [2])."),
+    ("RELATIONAL_REVERSED", "Not applicable", False, None),
+    ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False, "The only numeric type: integers from -32768 to 32767."),
+    ("TYPE_DECLARATION", "None", False, None),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type."),
 ]
 
 # Loops and subroutines in memory (ROM listing [2]: FOR L08C4, NEXT L08F9, GOSUB L0943, RETURN L0965).
@@ -1217,6 +1225,8 @@ def generate():
     layer_id = LAYER["id"]
 
     w(row("machine", MACHINE))
+    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="NATIVE",
+                                     notes="MIC and EAR sockets for a cassette recorder (source [1]).")))
     w(row("dialect", DIALECT))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))

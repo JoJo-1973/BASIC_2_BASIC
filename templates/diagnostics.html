@@ -218,4 +218,53 @@
 <h3>Memory areas without prologue or epilogue <small>{{ areas_missing|length }}</small></h3>
 {{ nothing(areas_missing) }}
 {% if areas_missing %}<ul>{% for x in areas_missing %}<li><a href="{{ root }}{{ dialect_url(dia) }}#{{ 'program' if x.a.area == 'PROGRAM' else 'variables' }}">{{ x.a.area|lower }}</a>: <small>{{ x.missing|join(', ') }} not entered</small></li>{% endfor %}</ul>{% endif %}
+
+{# ------------------------------------------------------------ machine data #}
+<h2 id="machine-data">Machine data</h2>
+<p class="note">Tables about the machines of this dialect that the machine page does not show.</p>
+{% for x in machine_diag %}
+<h3>{{ x.m.name }}</h3>
+{% if x.unicode_coverage %}
+<h4>Unicode coverage of the character sets</h4>
+<p class="note">For each glyph: a Unicode code point with the same shape, or reviewed with no equivalent (some have a project private-use code point, not a Unicode character), or a copy in inverse video of another glyph (that one carries the Unicode), or still to do.</p>
+<table>
+  <thead><tr><th>Character set</th><th>Glyphs</th><th>With Unicode</th><th>No equivalent</th>{% if x.unicode_coverage[0].with_pua is defined %}<th>of which with a private code point</th>{% endif %}<th>Inverse copies</th><th>To do</th></tr></thead>
+  <tbody>
+  {% for u in x.unicode_coverage %}
+  <tr><td>{{ u.charset_name }}{% if u.language %} ({{ u.language }}){% endif %}</td><td>{{ u.glyphs }}</td><td>{{ u.with_unicode }}</td><td>{{ u.no_equivalent }}</td>{% if u.with_pua is defined %}<td>{{ u.with_pua }}</td>{% endif %}<td>{{ u.inverse_copy }}</td><td>{{ u.to_do }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<h4>Hardware tables</h4>
+<table class="table-status">
+  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  {% for k in x.tables %}{% for owner, st in k.owners %}
+  <tr><td>{{ k.k.name }}</td>
+      <td class="st-{{ (st.status if st else 'UNKNOWN')|lower }}">{{ {'NOT_APPLICABLE': 'does not exist', 'TO_DO': 'to be entered', 'PARTIAL': 'partial', 'COMPLETE': 'complete'}.get(st.status, 'state not recorded') if st else 'state not recorded' }}</td>
+      <td>{{ (st.notes if st else none)|mdi }}</td></tr>
+  {% endfor %}{% endfor %}
+  </tbody>
+</table>
+{% if x.attributes %}
+<h4>Colour attributes</h4>
+<table>
+  <thead><tr><th>Attribute</th><th>Bits</th><th>Description</th><th>Notes</th></tr></thead>
+  <tbody>
+  {% for a in x.attributes %}
+  <tr><td>{{ a.name }}</td><td><code>{{ a.bits or '' }}</code></td><td>{{ (a.description)|mdi }}</td><td>{{ (a.notes)|mdi }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% for c in x.custom %}
+<h4>{{ c.t.title }}</h4>
+{% if c.t.description %}<div class="md">{{ c.t.description|md }}</div>{% endif %}
+<table>
+  <thead><tr>{% for h in c.columns %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in c.rows %}<tr>{% for v in r %}<td>{{ v or '' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+{% endfor %}
+{% endfor %}
 {% endblock %}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEY · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/INUM-501045.html" title="Previous entry (←)">‹ <span>INUM</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 64 / 94</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/INUM-501045.html" title="Previous entry (←)">‹ <span>INUM</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 65 / 95</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/JOY2-591030.html" title="Previous entry (←)">‹ <span>JOY2</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 91 / 123</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">KEY</span> <span class="category">Function</span></h1>
+<div class="subtitle md"><p>ASCII code of the key being pressed, or 0 if none.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">KEY</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>KEY</code>
+</p>
+
+  <p><strong>Returns:</strong> Integer <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> Read a key without waiting
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/KEY-100024.html">KEY</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#procedures">INKEY$ emulation (read one key without waiting)</a> <span class="tag warning" title="Not yet verified">to verify</span> <span class="tag">partial</span> <small>— Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.</small><ol class="steps">
+  <li><code>1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X</code> <small>→ The line is listed with the 80 characters.</small></li>
+  <li>Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
+POKE 16427,33
+POKE 16428,255
+POKE 16429,255
+POKE 16430,6
+POKE 16431,254
+POKE 16432,72
+POKE 16433,237
+POKE 16434,120
+POKE 16435,246
+POKE 16436,1
+POKE 16437,246
+POKE 16438,224
+POKE 16439,87
+POKE 16440,47
+POKE 16441,254
+POKE 16442,1
+POKE 16443,159
+POKE 16444,176
+POKE 16445,165
+POKE 16446,111
+POKE 16447,124
+POKE 16448,162
+POKE 16449,103
+POKE 16450,203
+POKE 16451,0
+POKE 16452,237
+POKE 16453,120
+POKE 16454,56
+POKE 16455,237
+POKE 16456,31
+POKE 16457,203
+POKE 16458,20
+POKE 16459,68
+POKE 16460,77
+POKE 16461,121
+POKE 16462,60
+POKE 16463,40
+POKE 16464,38
+POKE 16465,203
+POKE 16466,40
+POKE 16467,159
+POKE 16468,246
+POKE 16469,38
+POKE 16470,46
+POKE 16471,5
+POKE 16472,149
+POKE 16473,133
+POKE 16474,55
+POKE 16475,203
+POKE 16476,25
+POKE 16477,56
+POKE 16478,250
+POKE 16479,12
+POKE 16480,32
+POKE 16481,17
+POKE 16482,72
+POKE 16483,45
+POKE 16484,46
+POKE 16485,1
+POKE 16486,32
+POKE 16487,241
+POKE 16488,95
+POKE 16489,22
+POKE 16490,0
+POKE 16491,33
+POKE 16492,107
+POKE 16493,0
+POKE 16494,25
+POKE 16495,110
+POKE 16496,38
+POKE 16497,0
+POKE 16498,201
+POKE 16499,33
+POKE 16500,254
+POKE 16501,255
+POKE 16502,201
+POKE 16503,33
+POKE 16504,255
+POKE 16505,255
+POKE 16506,201
+This writes the machine code over the REM text. <small>→ No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.</small></li>
+  <li><code>LET K=USR(16427)</code> <small>→ K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20.</small></li>
+  <li><code>PRINT K</code> <small>→ Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</small></li>
+</ol>
+</div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/KEY-500501.html">KEY</a></td>
+      <td class="tokens"><code>$F0</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Test a key <span class="tag warning">to verify</span></h3>  <pre>IF KEY=65 THEN GOTO 100</pre>
+<figcaption>Branches while the A key is pressed.
+<small>Source: COMX 35 - Introduction to BASIC Programming (ver2).</small></figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/INUM-501045.html" title="Previous entry (←)">‹ <span>INUM</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 64 / 94</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/INUM-501045.html" title="Previous entry (←)">‹ <span>INUM</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 65 / 95</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/JOY2-591030.html" title="Previous entry (←)">‹ <span>JOY2</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 91 / 123</a>
+<a class="next" rel="next" href="../entries/LEN-501055.html" title="Next entry (→)"><span>LEN</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

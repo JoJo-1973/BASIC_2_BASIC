@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineage · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,12 +21,24 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <h1>Lineage</h1>
 <p class="subtitle">The family tree of the BASIC dialects: which one descends from which, who produced it and who wrote it. A node is any BASIC of the genealogy, documented in the encyclopedia or not.</p>
-<p>302 nodes, 11 of them documented in the encyclopedia.
-  Read on a source: 204; not yet: 98; in doubt: 0.
+<p>317 nodes, 14 of them documented in the encyclopedia.
+  Read on a source: 219; not yet: 98; in doubt: 0.
   <a href="../lineage/parties.html">Producers and developers</a></p>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
 
@@ -39,7 +54,7 @@
 </li>
   <li><a href="../lineage/family-4.html"><code>4</code> ANSI / ECMA standards</a> <small>4 nodes</small>
 </li>
-  <li><a href="../lineage/family-5.html"><code>5</code> Tiny BASIC</a> <small>24 nodes</small>
+  <li><a href="../lineage/family-5.html"><code>5</code> Tiny BASIC</a> <small>26 nodes</small>
 </li>
   <li><a href="../lineage/family-6.html"><code>6</code> Microsoft</a> <small>128 nodes</small>
 <ul class="family-list">
@@ -73,7 +88,7 @@
 </li>
   <li><a href="../lineage/family-15.html"><code>15</code> Casio</a> <small>5 nodes</small>
 </li>
-  <li><a href="../lineage/family-16.html"><code>16</code> Independent families</a> <small>24 nodes</small>
+  <li><a href="../lineage/family-16.html"><code>16</code> Independent families</a> <small>37 nodes</small>
 </li>
   <li><a href="../lineage/family-17.html"><code>17</code> Modern rewrites and ports</a> <small>15 nodes</small>
 </li>
@@ -94,7 +109,7 @@
   <li value="6">BASIC 7.80: forum only (the author's site needs a login); link with VDC-BASIC not proven; BASIC 9.1 and further Commodore extensions still to be investigated.    <small><a href="../lineage/family-6c.html#n-BASIC-7-80">BASIC 7.80</a>, <a href="../lineage/family-6c.html#n-VDC-BASIC">VDC-BASIC</a></small></li>
   <li value="7">MSX-BASIC kun and SV BASIC -&gt; MSX: no evidence.    <small><a href="../lineage/family-6a.html#n-SPECTRAVIDEO-EXTENDED-BASIC-SV-BASIC">Spectravideo Extended BASIC / SV BASIC</a>, <a href="../lineage/family-6a.html#n-MSX-BASIC-1-0-4-1">MSX BASIC 1.0–4.1</a></small></li>
   <li value="8">EhBASIC: independent rewrite or derived from Microsoft code?    <small><a href="../lineage/family-6c.html#n-6502-BASIC-KIM-1-TARGET">6502 BASIC (KIM-1 target)</a>, <a href="../lineage/family-17.html#n-EHBASIC">EhBASIC</a></small></li>
-  <li value="9">Quest Super BASIC as root of the 1802 branch: "probably", according to emma02.    <small><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a>, <a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>, <a href="../lineage/family-16.html#n-PECOM-BASIC">Pecom BASIC</a>, <a href="../lineage/family-16.html#n-TELMAC-SBASIC">Telmac SBASIC</a>, <a href="../lineage/family-16.html#n-RCA-BASIC3">RCA BASIC3</a></small></li>
+  <li value="9">Quest Super BASIC as root of the 1802 branch: "probably", according to emma02. Update 04/12/2026: the author Ron Cenker is read in the banners of the ROMs 3.0, 5.0 and 6.0, and a manual extract gives him as the author of RCA BASIC3 too; the derivation of COMX, Pecom, Telmac (emma02, "most likely") and of BASIC3 (no source) is still not declared.    <small><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a>, <a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>, <a href="../lineage/family-16.html#n-PECOM-BASIC">Pecom BASIC</a>, <a href="../lineage/family-16.html#n-TELMAC-SBASIC">Telmac SBASIC</a>, <a href="../lineage/family-16.html#n-RCA-BASIC3">RCA BASIC3</a></small></li>
   <li value="10">Family BASIC from the MZ-80 Hu-BASIC: "citation needed".    <small><a href="../lineage/family-14.html#n-HU-BASIC">Hu-BASIC</a>, <a href="../lineage/family-14.html#n-SHARP-X1-BASIC-HU-BASIC">Sharp X1 BASIC (Hu-BASIC)</a>, <a href="../lineage/family-14.html#n-FAMILY-BASIC-NS-HUBASIC">Family BASIC / NS-HuBASIC</a></small></li>
   <li value="11">Mallard &lt;-&gt; Locomotive: direction disputed.    <small><a href="../lineage/family-11b.html#n-MALLARD-BASIC">Mallard BASIC</a>, <a href="../lineage/family-11b.html#n-LOCOMOTIVE-BASIC-AMSTRAD-BASIC-1-0-1-1">Locomotive BASIC (Amstrad BASIC 1.0/1.1)</a></small></li>
   <li value="12">Downgraded because the Tiny BASIC derivation was not found: Cromemco 3K Control BASIC, Sharp PC-1211, Half-Byte Tiny Basic, HP Tiny BASIC.    <small><a href="../lineage/family-3.html#n-HP-TINY-BASIC">HP Tiny BASIC</a>, <a href="../lineage/family-5.html#n-CROMEMCO-3K-CONTROL-BASIC">Cromemco 3K Control BASIC</a>, <a href="../lineage/family-5.html#n-SHARP-PC-1211-BASIC">Sharp PC-1211 BASIC</a>, <a href="../lineage/family-5.html#n-HALF-BYTE-TINY-BASIC">Half-Byte Tiny Basic</a></small></li>
@@ -107,10 +122,14 @@
   <li value="19">Nanocomputer SGS-ATES: author and derivation of BAS-Z documented neither by the technical manual nor by RetroMagazine 11 (which gives 1979 as start of production); museum cards say 1980 and 1982 (probably single units).    <small><a href="../lineage/family-16.html#n-NANOCOMPUTER-BAS-Z-SGS-ATES-NBZ80">Nanocomputer BAS-Z (SGS-ATES NBZ80)</a></small></li>
   <li value="20">Apple I BASIC: versions A and B only from testimony (Sander); author of the ^ operator of the Huston version and attribution of the patch to Nelson not declared or from a forum deduction; facts obtained with a non-independent emulator are INFERRED until checked on POM1, MAME or a Replica 1.    <small><a href="../lineage/family-7.html#n-APPLE-I-BASIC">Apple I BASIC</a>, <a href="../lineage/family-7.html#n-APPLE-I-BASIC-A-B">Apple I BASIC A, B</a>, <a href="../lineage/family-7.html#n-APPLE-I-BASIC-HUSTON">Apple I BASIC Huston</a>, <a href="../lineage/family-7.html#n-APPLE-I-BASIC-NELSON-S-PATCH">Apple I BASIC, Nelson&#39;s patch</a></small></li>
   <li value="21">Telebasic rev. 1 (Dartmouth compiler of February 1965): placed between the 2nd and 3rd edition by its features (INPUT, nested GOSUB, negative base; no RESTORE, MAT, SGN) and the date; no document says to which edition it belongs. Kurtz says Dartmouth stopped developing the 3rd edition in 1965, so it may be an incomplete state of the 3rd edition. The listing and the object differ ("Changed for TEACH"). Evidence from disassembly, INFERRED.    <small><a href="../lineage/family-0.html#n-DARTMOUTH-BASIC-2ND-EDITION">Dartmouth BASIC, 2nd edition</a>, <a href="../lineage/family-0.html#n-DARTMOUTH-TELEBASIC-REV-1">Telebasic rev. 1 (Dartmouth BASIC compiler, February 1965)</a>, <a href="../lineage/family-0.html#n-DARTMOUTH-BASIC-3RD-EDITION">Dartmouth BASIC, 3rd edition</a></small></li>
+  <li value="23">Netronics Tiny BASIC (Elf II, 1978) and Tiny BASIC Compiler (Mike Riley, 2005): placement under Pittman's 1802 Tiny BASIC and under the Tiny BASIC Design Note is plausible but declared by no source; no edge.    <small><a href="../lineage/family-5.html#n-TINY-BASIC-DESIGN-NOTE">Tiny BASIC Design Note</a>, <a href="../lineage/family-5.html#n-1802-TINY-BASIC">1802 Tiny BASIC</a>, <a href="../lineage/family-5.html#n-NETRONICS-TINY-BASIC">Netronics Tiny BASIC (Elf II)</a>, <a href="../lineage/family-5.html#n-TINY-BASIC-COMPILER-RILEY">Tiny BASIC Compiler (Mike Riley)</a></small></li>
+  <li value="24">ROM variants not entered because no comparison shows a change of the language: Quest Super BASIC 1.45-1.47 (38/53/129 bytes from 1.4, origin unknown), COMX V1.01-V1.03 (2-5 bytes), RCA BASIC3 V0.0 and V1.1, fpb_color of the VP-701 FPB, tinybasic_vdu. Also to check: the 950 bytes between COMX 1.03 and 1.04 and between the first Pecom 64 ROM and 4.0 (same bytes?). Update 05/12/2026: the 80-column board (80column.1.0 and 1.1, 4 KB; code and font; 33 bytes differ) is not entered: the analysis shows hooks on the input/output stubs, control codes and a keyword-typing mode, but no new statement or function. To confirm: whether card n and DOSCAT-like words add language. F&amp;M BASIC V3.10 and V3.20 are EPROMs of the expansion box (same layout as expansion.bin, new banner, box routines rewritten); the word table was not compared, so what they add to the language is not established: ROM variants, not nodes (05/12/2026).    <small><a href="../lineage/family-5.html#n-1802-TINY-BASIC">1802 Tiny BASIC</a>, <a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a>, <a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>, <a href="../lineage/family-16.html#n-PECOM-BASIC">Pecom BASIC</a>, <a href="../lineage/family-16.html#n-RCA-BASIC3">RCA BASIC3</a>, <a href="../lineage/family-16.html#n-RCA-VP-701-FLOATING-POINT-BASIC-2-2">RCA VP-701 Floating Point BASIC 2.2</a>, <a href="../lineage/family-16.html#n-COMX-DOS">COMX DOS (disk commands of the FDD controller)</a></small></li>
+  <li value="25">Superboard BASIC: the ROM comparison (about 1,930 bytes different from each of V1.00-V1.03, 2,747 from V1.04) puts it in the V1.00-V1.03 group; the exact version cannot be told (2-5 bytes between them) and the match of comx35.1.1 with V1.01 is an assumption on the file names. The edge goes to COMX BASIC as a whole.    <small><a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>, <a href="../lineage/family-16.html#n-COMX-SUPERBOARD-BASIC">COMX-35 Superboard BASIC (SB BASIC, FW build 200)</a></small></li>
+  <li value="22">Resolved 05/12/2026: F&amp;M BASIC V2.00 is an extension of COMX BASIC (the token values are kept, 29 new words, EDIT and LIST replaced; manual and ROM read by the chat COMX-35). F&amp;M BASIC V2.00 for the COMX-35: level (new dialect or extension) and relation with COMX BASIC not verified; no edge until the ROM is compared with COMX BASIC. <span class="tag">resolved</span>    <small><a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>, <a href="../lineage/family-16.html#n-F-M-BASIC-V2-00-COMX-35">F&amp;M BASIC V2.00 (COMX-35)</a></small></li>
 </ol>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
 </body>
 </html>

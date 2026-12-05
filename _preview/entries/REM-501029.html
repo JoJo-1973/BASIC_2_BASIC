@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REM · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 40 / 94</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 41 / 95</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 62 / 123</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">REM</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Comment: the rest of the line is ignored. The character ! can be used in its place.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>REM text</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">text</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>free text</td>
+      <td></td>
+      <td>The comment; the rest of the line is ignored.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#PROG_REM" class="action-code">PROG_REM</a> Comment
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/REM-400059.html">REM</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/REM-400021.html">REM</a> <span class="tag">partial</span> <small>— Ends at a colon</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+<div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+<div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div><div class="eq-item"><a href="../entries/apos-200073.html">&#39;</a></div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/REM-22.html">REM</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC</p>  </div>
+</section>
+
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/REM-500401.html">REM</a></td>
+      <td class="tokens"><code>$80</code></td>
+      <td><code>!</code> <small>(COMX-35)</small></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Comment <span class="tag warning">to verify</span></h3>  <pre>10 REM THE NEXT LINE PRINTS 1
+20 PRINT 1</pre>
+<pre class="output" title="Expected result">1</pre><figcaption>
+</figcaption></figure>
+
+<h2>Notes</h2>
+<div class="md"><p>Only at the start of a line is it guaranteed (manual); the tokeniser copies the rest of the line after the token $80 (INFERRED).</p></div>
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 40 / 94</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 41 / 95</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/READ-501031.html" title="Previous entry (←)">‹ <span>READ</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 62 / 123</a>
+<a class="next" rel="next" href="../entries/RENUMBER-501021.html" title="Next entry (→)"><span>RENUMBER</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

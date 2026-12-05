@@ -43,8 +43,85 @@ CREATE TABLE machine (
     -- NULL = not entered. Only for ASCII and ASCII_BIT7 the site shows the standard control names
     -- (table ascii_control), computed on code & $7F.
     char_encoding TEXT CHECK (char_encoding IN ('ASCII','ASCII_BIT7','PROPRIETARY')),
-    notes         TEXT
+    -- Basic facts of the machine for the reader of the site (NULL = not entered).
+    -- video_kind: NONE no video; TELEPRINTER a printing terminal (Teletype); TERMINAL_BW a black-and-white screen
+    -- (terminal, TV, LCD); TERMINAL_COLOR a colour screen. video_graphics: TEXT_ONLY or GRAPHICS (only when there is a
+    -- screen). video_provided: NATIVE (in the machine) or EXPANSION (on an expansion card or a separate terminal).
+    -- sound_kind: NONE, NATIVE or EXPANSION. Peripherals: table machine_peripheral.
+    video_kind     TEXT CHECK (video_kind IN ('NONE','TELEPRINTER','TERMINAL_BW','TERMINAL_COLOR')),
+    video_graphics TEXT CHECK (video_graphics IN ('TEXT_ONLY','GRAPHICS')),
+    video_provided TEXT CHECK (video_provided IN ('NATIVE','EXPANSION')),
+    sound_kind     TEXT CHECK (sound_kind IN ('NONE','NATIVE','EXPANSION')),
+    notes         TEXT,
+    CHECK (video_kind IS NOT NULL AND video_kind <> 'NONE' OR (video_graphics IS NULL AND video_provided IS NULL)),
+    CHECK (video_kind IS NULL OR video_kind <> 'TELEPRINTER' OR video_graphics IS NULL OR video_graphics = 'TEXT_ONLY')
 ) STRICT;
+
+-- Peripherals of a machine (cassette, disk, printer, others), each native or on an expansion card.
+CREATE TABLE machine_peripheral (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    kind        TEXT    NOT NULL CHECK (kind IN ('CASSETTE','DISK','PRINTER','OTHER')),
+    name        TEXT,                                 -- for OTHER (and to tell two of a kind apart): 'Joystick'
+    provided    TEXT    NOT NULL CHECK (provided IN ('NATIVE','EXPANSION')),
+    notes       TEXT,                                 -- short, plain words
+    -- The module that provides it, when there is one (a card, a unit, an external device). The module must be
+    -- installed on the same machine (trigger below).
+    hardware_module_id INTEGER REFERENCES hardware_module(id),
+    CHECK (kind <> 'OTHER' OR name IS NOT NULL)
+) STRICT;
+CREATE UNIQUE INDEX ux_machine_peripheral ON machine_peripheral(machine_id, kind, provided, COALESCE(name, ''));
+
+-- Hardware modules: expansion units, cards, cartridges, ROM replacements and external devices that add
+-- something to a machine (a firmware, an effect on the language, a peripheral). A module is identified by what it is,
+-- not by the machine: the same module can be used with several machines (machine_hardware_module). How it is
+-- connected depends on the machine, so connection, port and slot are there, not here.
+-- A module with no layer and no firmware is still a module (hardware id and a note).
+CREATE TABLE hardware_module (
+    id           INTEGER PRIMARY KEY,
+    code         TEXT    NOT NULL UNIQUE,         -- 'COMX35_EXPANSION_BOX', 'CBM_1541'
+    name         TEXT    NOT NULL,
+    kind         TEXT    NOT NULL CHECK (kind IN ('EXPANSION_UNIT','CARD','CARTRIDGE','ROM_REPLACEMENT','EXTERNAL_DEVICE')),
+    hardware_id  INTEGER CHECK (hardware_id >= 0),-- id read from the hardware (the byte $C001 of the COMX cards); NULL = none or not known
+    description  TEXT,                            -- Markdown: what it is and does, a few lines
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id    INTEGER REFERENCES source(id),
+    page         TEXT,
+    notes        TEXT                             -- Markdown
+) STRICT;
+
+-- The modules that can be used with a machine, and how they are connected there.
+--   SLOT      in a slot of another module of the same machine (connects_to_id, mandatory)
+--   PORT      in a port of the machine (port: 'user port', 'serial bus'); connects_to_id if the port is on another module
+--   BUS       on a shared bus (IEC, IEEE-488)
+--   BUILT_IN  part of the machine (the cassette of the COMX): no slot, no connects_to_id
+-- The module that hosts it must be in the same table for the same machine (composite foreign key): insert the
+-- unit before its cards.
+CREATE TABLE machine_hardware_module (
+    machine_id          INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    hardware_module_id  INTEGER NOT NULL REFERENCES hardware_module(id) ON DELETE CASCADE,
+    connection          TEXT    NOT NULL CHECK (connection IN ('SLOT','PORT','BUS','BUILT_IN')),
+    port                TEXT,
+    slot                TEXT,
+    connects_to_id      INTEGER REFERENCES hardware_module(id),
+    notes               TEXT,                     -- differences of this machine (for a module shared by several machines)
+    PRIMARY KEY (machine_id, hardware_module_id),
+    FOREIGN KEY (machine_id, connects_to_id) REFERENCES machine_hardware_module(machine_id, hardware_module_id),
+    CHECK (connects_to_id IS NULL OR connects_to_id <> hardware_module_id),
+    CHECK (connection <> 'SLOT' OR connects_to_id IS NOT NULL),
+    CHECK (connection <> 'BUILT_IN' OR (connects_to_id IS NULL AND slot IS NULL AND port IS NULL))
+) STRICT;
+
+CREATE TRIGGER tr_peripheral_module_ins BEFORE INSERT ON machine_peripheral
+WHEN NEW.hardware_module_id IS NOT NULL AND NOT EXISTS (
+        SELECT 1 FROM machine_hardware_module m
+        WHERE m.machine_id = NEW.machine_id AND m.hardware_module_id = NEW.hardware_module_id)
+BEGIN SELECT RAISE(ABORT, 'machine_peripheral: the module is not installed on this machine (machine_hardware_module)'); END;
+CREATE TRIGGER tr_peripheral_module_upd BEFORE UPDATE OF machine_id, hardware_module_id ON machine_peripheral
+WHEN NEW.hardware_module_id IS NOT NULL AND NOT EXISTS (
+        SELECT 1 FROM machine_hardware_module m
+        WHERE m.machine_id = NEW.machine_id AND m.hardware_module_id = NEW.hardware_module_id)
+BEGIN SELECT RAISE(ABORT, 'machine_peripheral: the module is not installed on this machine (machine_hardware_module)'); END;
 
 CREATE TABLE dialect (
     id          INTEGER PRIMARY KEY,
@@ -73,16 +150,45 @@ CREATE TABLE layer (
     kind        TEXT    NOT NULL CHECK (kind IN ('CORE','LAYER')),
     author      TEXT,
     year        INTEGER,
+    -- The module whose effect on the language this layer is (DOS of a drive, 80-column card...); NULL = not a
+    -- module's. A module can have no layer (a printer that adds no statement) and a layer can have no module.
+    hardware_module_id INTEGER REFERENCES hardware_module(id),
     notes       TEXT
 ) STRICT;
 
--- A dialect is an ordered stack of layers (position 1 = core).
+-- A dialect is an ordered stack of layers (position 1 = core). A dialect is a family, not a combination of modules:
+-- it lists the layers of every module it can use. presence: REQUIRED = always part of the dialect; OPTIONAL = it
+-- holds only if the module (layer.hardware_module_id) is installed. The core is always REQUIRED. A layer
+-- that is OPTIONAL should only ADD; if it replaces or removes something (v_dialect_conditional_item) the site shows
+-- both behaviours.
 CREATE TABLE dialect_layer (
     dialect_id  INTEGER NOT NULL REFERENCES dialect(id) ON DELETE CASCADE,
     layer_id    INTEGER NOT NULL REFERENCES layer(id),
     position    INTEGER NOT NULL CHECK (position >= 1),
+    presence    TEXT    NOT NULL DEFAULT 'REQUIRED' CHECK (presence IN ('REQUIRED','OPTIONAL')),
     PRIMARY KEY (dialect_id, layer_id),
     UNIQUE (dialect_id, position)
+) STRICT;
+
+CREATE TRIGGER tr_dialect_layer_core_ins BEFORE INSERT ON dialect_layer
+WHEN NEW.presence <> 'REQUIRED' AND (SELECT kind FROM layer WHERE id = NEW.layer_id) = 'CORE'
+BEGIN SELECT RAISE(ABORT, 'dialect_layer: a CORE layer is always REQUIRED'); END;
+CREATE TRIGGER tr_dialect_layer_core_upd BEFORE UPDATE OF presence, layer_id ON dialect_layer
+WHEN NEW.presence <> 'REQUIRED' AND (SELECT kind FROM layer WHERE id = NEW.layer_id) = 'CORE'
+BEGIN SELECT RAISE(ABORT, 'dialect_layer: a CORE layer is always REQUIRED'); END;
+
+-- Dependencies between layers (an OPTIONAL layer that needs another one, or that makes another obsolete).
+--   REQUIRES    layer_id works only if other_layer_id is present (DOS, 80 columns, printer REQUIRE the box)
+--   SUPERSEDES  layer_id replaces other_layer_id where they overlap (Superboard: the ROM of the box and the BASIC ROM)
+-- A dependency on a version of the other layer goes in notes. The stack stays ordered by dialect_layer.position:
+-- the relation documents it and the site uses it to warn. CONFLICTS is not here until a real case comes up.
+CREATE TABLE layer_relation (
+    layer_id        INTEGER NOT NULL REFERENCES layer(id) ON DELETE CASCADE,
+    other_layer_id  INTEGER NOT NULL REFERENCES layer(id) ON DELETE CASCADE,
+    kind            TEXT    NOT NULL CHECK (kind IN ('REQUIRES','SUPERSEDES')),
+    notes           TEXT,                         -- Markdown
+    PRIMARY KEY (layer_id, other_layer_id, kind),
+    CHECK (layer_id <> other_layer_id)
 ) STRICT;
 
 -- Dialect features that are not keywords
@@ -193,6 +299,28 @@ CREATE TABLE variable_kind (
     UNIQUE (layer_id, code)
 ) STRICT;
 
+-- How a program changes the type of the variables (DEFINT, DEFSNG, DEFDBL, DEFLNG, DEFSTR ...). Three ways fix the type of a
+-- variable, in this order: the suffix of the name (data_type.suffix), a declaration by initial letter (this table), the
+-- default of the dialect (feature DEFAULT_NUMERIC_TYPE). The statements stay normal entries; each row says which entry
+-- declares which data type, and how. The rows follow the entries (and so the layers): see v_dialect_type_declaration.
+-- selection (what the argument of the statement selects):
+--   LETTER_RANGE         a list of letters or ranges: DEFINT A-C,X
+--   UP_TO_LETTER         a single letter: from A up to it (COMX-35: DEFINT X means A..X)
+--   ALL_LETTERS          no argument: every letter
+--   ALL_OR_UP_TO_LETTER  both: without argument every letter (and this also turns the variables back to the default), with a
+--                        letter A up to it
+-- A dialect without declarations has no rows.
+CREATE TABLE type_declaration (
+    id              INTEGER PRIMARY KEY,
+    entry_id        INTEGER NOT NULL UNIQUE REFERENCES entry(id) ON DELETE CASCADE,
+    data_type_id    INTEGER NOT NULL REFERENCES data_type(id),      -- the type the statement gives to the variables
+    selection       TEXT    NOT NULL CHECK (selection IN ('LETTER_RANGE','UP_TO_LETTER','ALL_LETTERS','ALL_OR_UP_TO_LETTER')),
+    reset_by        TEXT,                                           -- what puts the declarations back: 'NEW', 'CLEAR, RUN', ...
+    must_end_line   INTEGER NOT NULL DEFAULT 0 CHECK (must_end_line IN (0,1)),   -- nothing may follow it on the line
+    notes           TEXT,
+    evidence        TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED'))
+) STRICT;
+
 -- Variables in memory: the fields of each variable type, in order.
 CREATE TABLE variable_layout_field (
     id                INTEGER PRIMARY KEY,
@@ -298,14 +426,54 @@ BEGIN
     SELECT RAISE(ABORT, 'token: the same hex value is already used in this layer on this machine');
 END;
 
--- Key notation: P{SHIFT}R, P{CBM}R, ...
+-- What the user can type in place of a keyword (a keyword has only one token per value, so these are not tokens):
+--   ABBREVIATION           a shortened spelling (PR for PRINT), also the key notation of the machines: P{SHIFT}R, P{CBM}R, ...
+--   SYMBOL                 one character typed instead of the keyword ('!' for REM, '?' for PRINT)
+--   ALTERNATIVE_SPELLING   a second complete spelling, accepted on input and shown in the canonical form
 CREATE TABLE abbreviation (
     id          INTEGER PRIMARY KEY,
     keyword_id  INTEGER NOT NULL REFERENCES keyword(id) ON DELETE CASCADE,
     machine_id  INTEGER REFERENCES machine(id),
     text        TEXT    NOT NULL,
+    kind        TEXT    NOT NULL DEFAULT 'ABBREVIATION'
+                CHECK (kind IN ('ABBREVIATION','SYMBOL','ALTERNATIVE_SPELLING')),
     notes       TEXT
 ) STRICT;
+
+-- Markers that the tokenizer writes in the program text and that are not keywords (string delimiters, the marker of a
+-- variable or of a number, an address, ...). They share the byte values with the tokens of the keywords: within one
+-- layer and machine a value is either a keyword token or an internal token (triggers). Like keywords they follow the
+-- layers (operation, redefines_id; view v_dialect_internal_token).
+CREATE TABLE internal_token (
+    id            INTEGER PRIMARY KEY,
+    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    machine_id    INTEGER REFERENCES machine(id),
+    hex_value     TEXT    NOT NULL
+                  CHECK (length(hex_value) % 2 = 0 AND hex_value NOT GLOB '*[^0-9A-F]*'),
+    name          TEXT    NOT NULL,                   -- 'String delimiter'
+    role          TEXT    NOT NULL
+                  CHECK (role IN ('STRING_DELIMITER','VARIABLE','NUMBER','ADDRESS','LINE_REFERENCE','MARKER','OTHER')),
+    payload       TEXT,                               -- what follows it in the line: '4 hexadecimal digits', 'the name, then $CE'
+    notes         TEXT,
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id  INTEGER REFERENCES internal_token(id)
+) STRICT;
+CREATE UNIQUE INDEX ux_internal_token ON internal_token(layer_id, COALESCE(machine_id, 0), hex_value);
+
+CREATE TRIGGER tr_internal_token_not_keyword BEFORE INSERT ON internal_token
+WHEN EXISTS (SELECT 1 FROM token t JOIN keyword k ON k.id = t.keyword_id
+             WHERE k.layer_id = NEW.layer_id AND t.hex_value = NEW.hex_value AND t.machine_id IS NEW.machine_id)
+BEGIN
+    SELECT RAISE(ABORT, 'internal_token: the same hex value is a keyword token in this layer on this machine');
+END;
+
+CREATE TRIGGER tr_token_not_internal BEFORE INSERT ON token
+WHEN EXISTS (SELECT 1 FROM internal_token i JOIN keyword k ON k.id = NEW.keyword_id
+             WHERE i.layer_id = k.layer_id AND i.hex_value = NEW.hex_value AND i.machine_id IS NEW.machine_id)
+BEGIN
+    SELECT RAISE(ABORT, 'token: the same hex value is an internal token in this layer on this machine');
+END;
 
 -- ---------------------------------------------------------------------
 -- 5. AUXILIARY TABLES (colors, errors, character sets, ...)
@@ -500,14 +668,34 @@ CREATE TABLE musical_note (
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),     -- NULL = all machines
     note          TEXT    NOT NULL,                   -- 'C', 'C#', 'D', ...
-    octave        INTEGER,
+    octave        INTEGER,                            -- always entered when the note has a frequency (CHECK)
     value         REAL,                               -- value used by the statement
+    -- frequency_hz: one frequency for every video standard. When the machine plays different frequencies on PAL and
+    -- NTSC (the chip clock follows the video clock) frequency_hz stays NULL and frequency_pal_hz and
+    -- frequency_ntsc_hz are both entered.
     frequency_hz  REAL,
+    frequency_pal_hz  REAL,
+    frequency_ntsc_hz REAL,
     notes         TEXT,
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
-    redefines_id  INTEGER REFERENCES musical_note(id)
+    redefines_id  INTEGER REFERENCES musical_note(id),
+    CHECK (note NOT GLOB '?b*'),                      -- sharps only (C#): the flats (Db) are derived by the site
+    CHECK ((frequency_pal_hz IS NULL) = (frequency_ntsc_hz IS NULL)),
+    CHECK (frequency_hz IS NULL OR frequency_pal_hz IS NULL),
+    CHECK (octave IS NOT NULL OR (frequency_hz IS NULL AND frequency_pal_hz IS NULL))
 ) STRICT;
+
+-- Relation between the value of the sound statement and the frequency, for the reader (Markdown: formula and
+-- constants, shown before the table of notes). One per layer and machine (machine_id NULL = every machine).
+CREATE TABLE musical_note_rule (
+    id          INTEGER PRIMARY KEY,
+    layer_id    INTEGER NOT NULL REFERENCES layer(id),
+    machine_id  INTEGER REFERENCES machine(id),
+    formula     TEXT    NOT NULL,
+    notes       TEXT
+) STRICT;
+CREATE UNIQUE INDEX ux_musical_note_rule ON musical_note_rule(layer_id, COALESCE(machine_id, 0));
 
 -- Program in memory (DIALECT scope): the fields of a program line, in order
 -- (line number, length or link, text, terminator, ...).
@@ -534,6 +722,36 @@ CREATE TABLE color (
     code        INTEGER NOT NULL,
     name        TEXT    NOT NULL,
     rgb         TEXT,                             -- '#RRGGBB'
+    -- where the RGB comes from: MEASURED on the machine or its video output, DATASHEET (given by the maker),
+    -- DERIVED (computed with a rule, e.g. 0/255 for each bit of the hardware code: not a measure),
+    -- REFERENCE (taken from an emulator or from another published table). Required when rgb is set.
+    rgb_source  TEXT    CHECK (rgb_source IN ('MEASURED','DATASHEET','DERIVED','REFERENCE')),
+    -- NULL = main group (the hardware colors); otherwise the name of a derived group shown apart in the color table of
+    -- the machine (COMX-35: 'CTONE tones').
+    group_name  TEXT,
+    notes       TEXT,
+    UNIQUE (machine_id, code),
+    CHECK (rgb IS NULL OR rgb_source IS NOT NULL)
+) STRICT;
+
+-- Colours too many to list (4096 or more: the site does not list more than 4095): not one row of `color` per colour
+-- but the rule between the hardware code and the RGB (MACHINE scope). pattern: the bits of the code in order, one
+-- letter per bit ('RRRRGGGGBBBB', 'GGGRRRBBB'); the number of bits of each channel is in red_bits, green_bits and
+-- blue_bits. rule: the same in words, for the reader (Markdown), with the conversion to 8-bit RGB when there is one.
+CREATE TABLE color_space (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code        TEXT    NOT NULL,                     -- 'AMIGA_OCS_12BIT'
+    name        TEXT    NOT NULL,
+    colors      INTEGER NOT NULL CHECK (colors > 0),  -- number of colours
+    red_bits    INTEGER CHECK (red_bits >= 0),
+    green_bits  INTEGER CHECK (green_bits >= 0),
+    blue_bits   INTEGER CHECK (blue_bits >= 0),
+    pattern     TEXT    CHECK (pattern NOT GLOB '*[^RGBYCIX]*'),   -- R G B; other letters for other components (luminance...)
+    rule        TEXT    NOT NULL,
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id   INTEGER REFERENCES source(id),
+    page        TEXT,
     notes       TEXT,
     UNIQUE (machine_id, code)
 ) STRICT;
@@ -549,12 +767,30 @@ CREATE TABLE charset (
     code             TEXT    NOT NULL,            -- 'ZX80_ROM'
     name             TEXT    NOT NULL,
     base_charset_id  INTEGER REFERENCES charset(id),   -- set it inherits from
+    -- NATIONAL: a variant for a language; REVISION: another revision of the ROM that differs by a few glyphs
+    -- (language NULL; a chain of revisions is allowed: V1.04 based on V1.01 based on V1.00). NULL = a set of its own.
+    variant_kind     TEXT    CHECK (variant_kind IN ('NATIONAL','REVISION')),
     language         TEXT,                        -- 'it', 'de', 'fr', 'es', ... (NULL = none)
     width            INTEGER NOT NULL DEFAULT 8 CHECK (width > 0),    -- pixels
     height           INTEGER NOT NULL DEFAULT 8 CHECK (height > 0),
     description      TEXT,
+    -- How a glyph carries its color:
+    --   none      the set has no color of its own (monochrome machines)
+    --   row_bits  the color index is in the bits color_bits of every row byte; the dots are in dot_bits
+    --             (COMX-35: color_bits '7-6', dot_bits '5-0'); the bitmap keeps the raw row bytes
+    --   glyph     a fixed color for each glyph (glyph.color_id), e.g. the semigraphic blocks of the CoCo and Dragon
+    --   cell      the color is in a separate attribute memory (Spectrum, C64): described by the table attribute
+    -- default_palette_id: the palette that gives the index its meaning when the program has chosen nothing.
+    color_mode       TEXT    NOT NULL DEFAULT 'none' CHECK (color_mode IN ('none','row_bits','glyph','cell')),
+    dot_bits         TEXT,                        -- bits of the row byte that hold the dots: '5-0' (NULL = all)
+    color_bits       TEXT,                        -- bits of the row byte that hold the color index: '7-6'
+    default_palette_id INTEGER REFERENCES palette(id),
     UNIQUE (machine_id, code),
-    CHECK (base_charset_id IS NULL OR base_charset_id <> id)
+    CHECK (base_charset_id IS NULL OR base_charset_id <> id),
+    CHECK (base_charset_id IS NOT NULL OR variant_kind IS NULL),
+    CHECK (color_mode <> 'row_bits' OR (color_bits IS NOT NULL AND dot_bits IS NOT NULL)),
+    CHECK (color_mode = 'row_bits' OR (color_bits IS NULL AND dot_bits IS NULL)),
+    CHECK (color_mode <> 'none' OR default_palette_id IS NULL)
 ) STRICT;
 
 -- Glyphs of a character set: one bitmap per glyph number (position in the
@@ -566,12 +802,43 @@ CREATE TABLE glyph (
     code        INTEGER NOT NULL CHECK (code >= 0),     -- glyph number
     bitmap      TEXT    NOT NULL CHECK (bitmap NOT GLOB '*[^0-9A-F]*'),
     inverse_of  INTEGER,                                -- glyph number of the same shape in normal video
+    color_id    INTEGER REFERENCES color(id),           -- fixed color of the glyph (only in a set with color_mode 'glyph')
     unicode     TEXT,                                   -- Unicode equivalent of the shape, if any
     unicode_name TEXT,                                  -- official Unicode name of that code point
+    no_unicode  INTEGER NOT NULL DEFAULT 0 CHECK (no_unicode IN (0, 1)),
+                                                        -- 1 = reviewed: no standard Unicode code point has the shape of this glyph
+    unicode_pua TEXT,                                   -- project private-use code point for such a glyph (U+F0000-U+FFFFD), one character
+    pua_name    TEXT,                                   -- our own name for it (no official name exists)
     name        TEXT,
     notes       TEXT,
-    UNIQUE (charset_id, code)
+    UNIQUE (charset_id, code),
+    CHECK (no_unicode = 0 OR (unicode IS NULL AND unicode_name IS NULL)),
+    CHECK (unicode IS NULL OR unicode_name IS NOT NULL),
+    CHECK ((unicode_pua IS NULL) = (pua_name IS NULL)),
+    CHECK (unicode_pua IS NULL OR (no_unicode = 1 AND unicode IS NULL AND unicode_name IS NULL AND inverse_of IS NULL
+                                   AND length(unicode_pua) = 1 AND unicode(unicode_pua) BETWEEN 983040 AND 1048573))
 ) STRICT;
+
+-- Unicode coverage of the character sets (rule in PROJECT.md, "Unicode for every glyph").
+-- A glyph is accounted for when it has a Unicode code point (unicode), or has been
+-- reviewed and has no equivalent (no_unicode = 1; with_pua counts those that have a project private-use code point,
+-- a subset of no_equivalent), or is a copy of another glyph in
+-- inverse video (inverse_of: the normal glyph carries the Unicode). The others are to do.
+CREATE VIEW v_glyph_unicode_todo AS
+SELECT g.charset_id, c.name AS charset_name, g.code, g.bitmap, g.name
+FROM glyph g JOIN charset c ON c.id = g.charset_id
+WHERE g.unicode IS NULL AND g.no_unicode = 0 AND g.inverse_of IS NULL;
+
+CREATE VIEW v_glyph_unicode_coverage AS
+SELECT c.id AS charset_id, c.name AS charset_name,
+       COUNT(g.id)                                                           AS glyphs,
+       COALESCE(SUM(g.unicode IS NOT NULL), 0)                               AS with_unicode,
+       COALESCE(SUM(g.no_unicode = 1), 0)                                    AS no_equivalent,
+       COALESCE(SUM(g.unicode_pua IS NOT NULL), 0)                           AS with_pua,
+       COALESCE(SUM(g.inverse_of IS NOT NULL AND g.unicode IS NULL AND g.no_unicode = 0), 0) AS inverse_copy,
+       COALESCE(SUM(g.unicode IS NULL AND g.no_unicode = 0 AND g.inverse_of IS NULL), 0)     AS to_do
+FROM charset c LEFT JOIN glyph g ON g.charset_id = c.id
+GROUP BY c.id;
 
 CREATE TRIGGER tr_glyph_bitmap_ins BEFORE INSERT ON glyph
 WHEN length(NEW.bitmap) <>
@@ -585,6 +852,23 @@ WHEN length(NEW.bitmap) <>
      (SELECT height * ((width + 7) / 8) * 2 FROM charset WHERE id = NEW.charset_id)
 BEGIN
     SELECT RAISE(ABORT, 'glyph: bitmap length does not match the character set');
+END;
+
+-- The color of a glyph must belong to the machine of its set, and only a 'glyph' set has one.
+CREATE TRIGGER tr_glyph_color_ins BEFORE INSERT ON glyph
+WHEN NEW.color_id IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM charset s JOIN color c ON c.machine_id = s.machine_id
+    WHERE s.id = NEW.charset_id AND s.color_mode = 'glyph' AND c.id = NEW.color_id)
+BEGIN
+    SELECT RAISE(ABORT, 'glyph: color_id needs a character set with color_mode glyph and a color of the same machine');
+END;
+
+CREATE TRIGGER tr_glyph_color_upd BEFORE UPDATE OF color_id, charset_id ON glyph
+WHEN NEW.color_id IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM charset s JOIN color c ON c.machine_id = s.machine_id
+    WHERE s.id = NEW.charset_id AND s.color_mode = 'glyph' AND c.id = NEW.color_id)
+BEGIN
+    SELECT RAISE(ABORT, 'glyph: color_id needs a character set with color_mode glyph and a color of the same machine');
 END;
 
 -- Screen codes (MACHINE scope): the values in video memory and the glyph
@@ -607,8 +891,113 @@ CREATE TABLE attribute (
     position     INTEGER NOT NULL DEFAULT 1,
     name         TEXT    NOT NULL,                      -- 'INK', 'FLASH'
     bits         TEXT,                                  -- bits of the attribute byte: '0-2', '7'
+    -- CELL: a bit of the attribute of each cell (Spectrum INK, BRIGHT). GLOBAL: one bit for the whole screen
+    -- (a control register of the video chip, COMX-35 CFC): location says where it lives and how it is written.
+    scope        TEXT    NOT NULL DEFAULT 'CELL' CHECK (scope IN ('CELL','GLOBAL')),
+    location     TEXT,
     description  TEXT,
     notes        TEXT
+) STRICT;
+
+-- Palettes (MACHINE scope): what each color index means. The hardware colors (table color) are fixed; what an index
+-- (0-3 in the row bits of the COMX-35 font, a color code of a statement, ...) stands for depends on the statement
+-- that sets it (entry_id, e.g. COLOR) and on who writes the character (context). One palette per combination.
+-- Palettes belong to one machine, as colors do: two machines with the same video chip each have their own rows.
+CREATE TABLE palette (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code        TEXT    NOT NULL,                 -- 'COLOR_0_OUTPUT'
+    name        TEXT    NOT NULL,
+    selector    TEXT,                             -- what selects it, in words: 'COLOR(0)', 'COLOR(1) with CTONE'
+    -- Where the site shows it: MACHINE = fixed by the firmware or the hardware (CGA, MC6847...), on the page of the
+    -- machine; DIALECT = set by the dialect (the statement of a layer), on the page of the dialects that have the layer.
+    scope       TEXT    NOT NULL DEFAULT 'MACHINE' CHECK (scope IN ('MACHINE','DIALECT')),
+    layer_id    INTEGER REFERENCES layer(id),     -- the layer of a DIALECT palette
+    -- Variant of another palette with an attribute switched on (BRIGHT, CTONE, luminance): the site shows it as extra
+    -- columns of the row of the base palette, not as a palette of its own. Both or neither; the base is not itself
+    -- a variant; palette and attribute of the same machine (triggers).
+    base_palette_id INTEGER REFERENCES palette(id),
+    attribute_id    INTEGER REFERENCES attribute(id),
+    -- NULL = the palette does not depend on the background; otherwise the background color it is for (COMX-35 CTONE:
+    -- one palette per background and context). Not a variant: base_palette_id and attribute_id stay NULL.
+    -- The color belongs to the same machine (triggers).
+    background_color_id INTEGER REFERENCES color(id),
+    context     TEXT    CHECK (context IN ('OUTPUT','KEYBOARD_ECHO')),   -- who writes the character (NULL = any)
+    entry_id    INTEGER REFERENCES entry(id),     -- the entry (statement) that selects it, if one does
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id   INTEGER REFERENCES source(id),
+    page        TEXT,
+    notes       TEXT,
+    UNIQUE (machine_id, code),
+    CHECK ((scope = 'DIALECT') = (layer_id IS NOT NULL)),
+    CHECK ((base_palette_id IS NULL) = (attribute_id IS NULL))
+) STRICT;
+
+CREATE TRIGGER tr_palette_background_ins BEFORE INSERT ON palette
+WHEN NEW.background_color_id IS NOT NULL
+ AND NOT EXISTS (SELECT 1 FROM color c WHERE c.id = NEW.background_color_id AND c.machine_id = NEW.machine_id)
+BEGIN
+    SELECT RAISE(ABORT, 'palette: the background color belongs to another machine');
+END;
+
+CREATE TRIGGER tr_palette_background_upd BEFORE UPDATE OF machine_id, background_color_id ON palette
+WHEN NEW.background_color_id IS NOT NULL
+ AND NOT EXISTS (SELECT 1 FROM color c WHERE c.id = NEW.background_color_id AND c.machine_id = NEW.machine_id)
+BEGIN
+    SELECT RAISE(ABORT, 'palette: the background color belongs to another machine');
+END;
+
+CREATE TRIGGER tr_palette_variant_ins BEFORE INSERT ON palette
+WHEN NEW.base_palette_id IS NOT NULL AND (
+     NOT EXISTS (SELECT 1 FROM palette b WHERE b.id = NEW.base_palette_id AND b.machine_id = NEW.machine_id AND b.base_palette_id IS NULL)
+  OR NOT EXISTS (SELECT 1 FROM attribute a WHERE a.id = NEW.attribute_id AND a.machine_id = NEW.machine_id))
+BEGIN
+    SELECT RAISE(ABORT, 'palette: the base palette (not a variant itself) and the attribute must belong to the same machine');
+END;
+
+CREATE TRIGGER tr_palette_variant_upd BEFORE UPDATE OF machine_id, base_palette_id, attribute_id ON palette
+WHEN NEW.base_palette_id IS NOT NULL AND (
+     NEW.base_palette_id = NEW.id
+  OR NOT EXISTS (SELECT 1 FROM palette b WHERE b.id = NEW.base_palette_id AND b.machine_id = NEW.machine_id AND b.base_palette_id IS NULL)
+  OR NOT EXISTS (SELECT 1 FROM attribute a WHERE a.id = NEW.attribute_id AND a.machine_id = NEW.machine_id))
+BEGIN
+    SELECT RAISE(ABORT, 'palette: the base palette (not a variant itself) and the attribute must belong to the same machine');
+END;
+
+CREATE TABLE palette_entry (
+    palette_id  INTEGER NOT NULL REFERENCES palette(id) ON DELETE CASCADE,
+    idx         INTEGER NOT NULL CHECK (idx >= 0),    -- the color index
+    color_id    INTEGER NOT NULL REFERENCES color(id),
+    role        TEXT,                             -- 'background', 'foreground', ... when the index has a fixed role
+    attribute_effect TEXT,                        -- what the attributes (BRIGHT, CTONE, ...) do to this index, in words
+    notes       TEXT,
+    PRIMARY KEY (palette_id, idx)
+) STRICT;
+
+CREATE TRIGGER tr_palette_entry_color_ins BEFORE INSERT ON palette_entry
+WHEN NOT EXISTS (SELECT 1 FROM palette p JOIN color c ON c.machine_id = p.machine_id
+                 WHERE p.id = NEW.palette_id AND c.id = NEW.color_id)
+BEGIN
+    SELECT RAISE(ABORT, 'palette_entry: the color belongs to another machine');
+END;
+
+CREATE TRIGGER tr_palette_entry_color_upd BEFORE UPDATE OF palette_id, color_id ON palette_entry
+WHEN NOT EXISTS (SELECT 1 FROM palette p JOIN color c ON c.machine_id = p.machine_id
+                 WHERE p.id = NEW.palette_id AND c.id = NEW.color_id)
+BEGIN
+    SELECT RAISE(ABORT, 'palette_entry: the color belongs to another machine');
+END;
+
+-- Which palette and which index a value of a statement selects: COLOR (10) is index 1 of palette P2 in output and index 2 of
+-- palette P3 from the keyboard, ... One row per (entry, value, palette). The index must exist in the palette.
+CREATE TABLE palette_selector (
+    entry_id     INTEGER NOT NULL REFERENCES entry(id),
+    value        INTEGER NOT NULL,                      -- the value written in the statement
+    palette_id   INTEGER NOT NULL REFERENCES palette(id) ON DELETE CASCADE,
+    color_index  INTEGER NOT NULL,
+    notes        TEXT,
+    PRIMARY KEY (entry_id, value, palette_id),
+    FOREIGN KEY (palette_id, color_index) REFERENCES palette_entry(palette_id, idx)
 ) STRICT;
 
 -- ---------------------------------------------------------------------
@@ -820,8 +1209,19 @@ CREATE TABLE parameter_kind_base_mark (
     side               TEXT    NOT NULL DEFAULT 'PREFIX' CHECK (side IN ('PREFIX','SUFFIX')),
     radix              INTEGER NOT NULL CHECK (radix IN (2,8,10,16)),
     case_sensitive     INTEGER NOT NULL DEFAULT 0 CHECK (case_sensitive IN (0,1)),   -- 0x and 0X alike
+    -- A mark can also be on a kind of nature EXPRESSION: it then says that the numeric constants written in that kind of
+    -- expression can have this prefix (COMX-35: #hh, @hhhh, \bbbbbbbb\); the kind keeps radix 10 for the unmarked form.
+    end_mark           TEXT    CHECK (end_mark <> ''),   -- closing mark, after the digits ('\' of \10011010\); PREFIX only
+    min_digits         INTEGER CHECK (min_digits > 0),   -- NULL = not limited
+    max_digits         INTEGER CHECK (max_digits > 0),
+    value_bits         INTEGER CHECK (value_bits > 0),   -- width of the value: 8, 16...; NULL = no limit of its own
+    internal_token_id  INTEGER REFERENCES internal_token(id),   -- what the tokenizer writes in the line for this form
+    error_code         TEXT,                             -- error for an invalid digit (error.code)
+    evidence           TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     notes              TEXT,
-    PRIMARY KEY (parameter_kind_id, mark, side)
+    PRIMARY KEY (parameter_kind_id, mark, side),
+    CHECK (end_mark IS NULL OR side = 'PREFIX'),
+    CHECK (min_digits IS NULL OR max_digits IS NULL OR min_digits <= max_digits)
 ) STRICT;
 
 CREATE TABLE parameter (
@@ -1345,11 +1745,14 @@ WHERE p.year_from IS NOT NULL AND c.year_from IS NOT NULL AND p.year_from > c.ye
 -- tree): they have their own table.
 CREATE TABLE firmware (
     id          INTEGER PRIMARY KEY,
-    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    -- Of a machine, of a module (the DOS of a drive, the ROM of a card), or of a module on a machine (both).
+    -- At least one is required (CHECK below). With only the module, the firmware is that of every machine using it.
+    machine_id  INTEGER REFERENCES machine(id) ON DELETE CASCADE,
+    hardware_module_id INTEGER REFERENCES hardware_module(id) ON DELETE CASCADE,
     code        TEXT    NOT NULL UNIQUE,          -- 'APPLE1_WOZ_MONITOR'
     name        TEXT    NOT NULL,
     kind        TEXT    NOT NULL DEFAULT 'MONITOR'
-                CHECK (kind IN ('MONITOR','LOADER','OPERATING_SYSTEM','OTHER')),
+                CHECK (kind IN ('MONITOR','LOADER','OPERATING_SYSTEM','CARD_ROM','OTHER')),
     rom_range   TEXT,                             -- e.g. '$FF00-$FFFF'; NULL = not known
     -- When the firmware executes what is typed: IMMEDIATE = each command as soon as it is recognized, without
     -- checking the rest of the line (the Apple-1 monitor: a line with an error at the end has already executed the
@@ -1366,8 +1769,22 @@ CREATE TABLE firmware (
     prompt           TEXT,
     input_buffer_size INTEGER CHECK (input_buffer_size > 0),
     overflow_effect  TEXT,
-    notes       TEXT                              -- Markdown
+    description TEXT,                             -- what the firmware is and does, a few lines (Markdown); notes are for the details
+    notes       TEXT,                             -- Markdown
+    CHECK (machine_id IS NOT NULL OR hardware_module_id IS NOT NULL)
 ) STRICT;
+
+-- When a firmware has both, the module must be installed on that machine.
+CREATE TRIGGER tr_firmware_module_ins BEFORE INSERT ON firmware
+WHEN NEW.machine_id IS NOT NULL AND NEW.hardware_module_id IS NOT NULL AND NOT EXISTS (
+        SELECT 1 FROM machine_hardware_module m
+        WHERE m.machine_id = NEW.machine_id AND m.hardware_module_id = NEW.hardware_module_id)
+BEGIN SELECT RAISE(ABORT, 'firmware: the module is not installed on this machine (machine_hardware_module)'); END;
+CREATE TRIGGER tr_firmware_module_upd BEFORE UPDATE OF machine_id, hardware_module_id ON firmware
+WHEN NEW.machine_id IS NOT NULL AND NEW.hardware_module_id IS NOT NULL AND NOT EXISTS (
+        SELECT 1 FROM machine_hardware_module m
+        WHERE m.machine_id = NEW.machine_id AND m.hardware_module_id = NEW.hardware_module_id)
+BEGIN SELECT RAISE(ABORT, 'firmware: the module is not installed on this machine (machine_hardware_module)'); END;
 
 -- Codes the firmware ignores when it reads a line, wherever they come (Apple-1 monitor: every code below '.',
 -- that is $20-$2D at 7 bits; the Apple Cassette Interface monitor: only the space). Codes are written at 7 bits; the
@@ -1422,7 +1839,45 @@ CREATE TABLE firmware_command (
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
-    UNIQUE (firmware_id, position)
+    UNIQUE (firmware_id, position),
+    UNIQUE (id, firmware_id)                      -- so that firmware_access can check that command and access have the same firmware
+) STRICT;
+
+-- The ways to reach the routines of a firmware (one row = one way to call). The command (firmware_command) is one per
+-- routine; how it is called is here: the COMX cards are reached by CARD Pm, CALL (@C050) or CALL (@C040,n), and
+-- several ways can lead to the same routine (an alias: v_firmware_alias). Codes with no routine and calls that end in an
+-- error are accesses too, with no command.
+--   via      CARD         statement with the card number (CARD P3): parameter = m
+--            CALL         call by address (CALL (@C070)): no parameter
+--            CALL_SELECT  call of the selector with a number (CALL (@C040,2)): parameter = n
+--            (other machines: add the value when a real case comes up)
+--   outcome  RUNS          it runs the routine of firmware_command_id (mandatory)
+--            ERROR         it ends in an error or a message (message); may name the command that raises it
+--            NOT_ASSIGNED  the code is valid but the firmware has no routine for it (a DUMMY entry): no command
+--            UNDEFINED     the behaviour is not known: no command
+-- parameter, parameter_last: one value, or a range of values that behave the same (both ends, parameter_last > parameter);
+-- for "n of 11 or more" with no known upper end, write the first value and the rule in notes.
+CREATE TABLE firmware_access (
+    id                   INTEGER PRIMARY KEY,
+    firmware_id          INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    firmware_command_id  INTEGER,                 -- NULL when the access does not run a command
+    via                  TEXT    NOT NULL CHECK (via IN ('CARD','CALL','CALL_SELECT')),
+    syntax               TEXT    NOT NULL,        -- as the user types it: 'CARD P3', 'CALL (@C070)', 'CALL (@C040,2)'
+    parameter            INTEGER,                 -- m or n; NULL if there is none
+    parameter_last       INTEGER,                 -- last value of a range of codes (NULL = just parameter)
+    outcome              TEXT    NOT NULL CHECK (outcome IN ('RUNS','ERROR','NOT_ASSIGNED','UNDEFINED')),
+    message              TEXT,                    -- text printed or error ('<NO-SUCH-COMMAND>', 'WRONG SELECT CODE')
+    notes                TEXT,                    -- Markdown
+    evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id            INTEGER REFERENCES source(id),
+    page                 TEXT,
+    UNIQUE (firmware_id, syntax),
+    FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE,
+    CHECK (outcome <> 'RUNS' OR firmware_command_id IS NOT NULL),
+    CHECK (outcome NOT IN ('NOT_ASSIGNED','UNDEFINED') OR firmware_command_id IS NULL),
+    CHECK (message IS NULL OR outcome <> 'RUNS'),
+    CHECK (via = 'CALL' OR parameter IS NOT NULL),
+    CHECK (parameter_last IS NULL OR (parameter IS NOT NULL AND parameter_last > parameter))
 ) STRICT;
 
 -- How a command uses the state of its firmware: what it reads, what it sets (and the effect in words).
@@ -1517,15 +1972,95 @@ WHERE p.dialect_id IS NULL;
 
 CREATE VIEW v_dialect_entry AS
 WITH candidates AS (
-    SELECT dl.dialect_id, e.id AS entry_id, e.layer_id, dl.position AS layer_position,
+    SELECT dl.dialect_id, e.id AS entry_id, e.layer_id, dl.position AS layer_position, dl.presence,
            e.name, e.category_id, e.operation,
            ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, e.name, e.category_id
                               ORDER BY dl.position DESC) AS rn
     FROM dialect_layer dl
     JOIN entry e ON e.layer_id = dl.layer_id
 )
-SELECT dialect_id, entry_id, layer_id, layer_position, name, category_id
+SELECT dialect_id, entry_id, layer_id, layer_position, presence, name, category_id
 FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Items of OPTIONAL layers that are not a plain addition: they replace or remove something, or they take the
+-- place of an item that a lower layer of the same dialect has. They hold only if the module is installed, so the
+-- dialect has two behaviours for them. Entries (by name and category) and character codes (by code and mode).
+CREATE VIEW v_dialect_conditional_item AS
+SELECT dl.dialect_id, 'ENTRY' AS item_kind, e.id AS item_id, e.layer_id, l.hardware_module_id, e.name AS item_name, e.operation
+FROM dialect_layer dl
+JOIN layer l ON l.id = dl.layer_id
+JOIN entry e ON e.layer_id = dl.layer_id
+WHERE dl.presence = 'OPTIONAL'
+  AND (e.operation <> 'ADD'
+       OR EXISTS (SELECT 1 FROM dialect_layer d2 JOIN entry e2 ON e2.layer_id = d2.layer_id
+                  WHERE d2.dialect_id = dl.dialect_id AND d2.position < dl.position
+                    AND e2.name = e.name AND e2.category_id = e.category_id))
+UNION ALL
+SELECT dl.dialect_id, 'CHARACTER_CODE', c.id, c.layer_id, l.hardware_module_id,
+       printf('%d', c.code) || COALESCE('/' || c.mode, ''), c.operation
+FROM dialect_layer dl
+JOIN layer l ON l.id = dl.layer_id
+JOIN character_code c ON c.layer_id = dl.layer_id
+WHERE dl.presence = 'OPTIONAL'
+  AND (c.operation <> 'ADD'
+       OR EXISTS (SELECT 1 FROM dialect_layer d2 JOIN character_code c2 ON c2.layer_id = d2.layer_id
+                  WHERE d2.dialect_id = dl.dialect_id AND d2.position < dl.position
+                    AND c2.code = c.code AND COALESCE(c2.mode,'') = COALESCE(c.mode,'')));
+
+-- Machine page: the modules of a machine with how they are connected, the module that hosts them, their layers and
+-- firmware. One row per module-layer-firmware combination (NULL when there is none).
+CREATE VIEW v_machine_module AS
+SELECT mm.machine_id, hm.id AS hardware_module_id, hm.code AS module_code, hm.name AS module_name, hm.kind AS module_kind,
+       hm.hardware_id, mm.connection, mm.port, mm.slot, mm.connects_to_id, host.name AS connects_to_name,
+       l.id AS layer_id, l.code AS layer_code, f.id AS firmware_id, f.code AS firmware_code, f.kind AS firmware_kind
+FROM machine_hardware_module mm
+JOIN hardware_module hm ON hm.id = mm.hardware_module_id
+LEFT JOIN hardware_module host ON host.id = mm.connects_to_id
+LEFT JOIN layer l ON l.hardware_module_id = hm.id
+LEFT JOIN firmware f ON f.hardware_module_id = hm.id AND (f.machine_id IS NULL OR f.machine_id = mm.machine_id);
+
+-- Aliases of a firmware: commands reached by more than one way that runs them (CARD P1 and CALL (@C060) and CALL (@C040,1)).
+-- ways = how many different `via` among them.
+CREATE VIEW v_firmware_alias AS
+SELECT fc.firmware_id, fc.id AS firmware_command_id, fc.name AS command_name,
+       COUNT(*) AS accesses, COUNT(DISTINCT a.via) AS ways, group_concat(a.syntax, ' | ') AS syntaxes
+FROM firmware_access a
+JOIN firmware_command fc ON fc.id = a.firmware_command_id
+WHERE a.outcome = 'RUNS'
+GROUP BY fc.id
+HAVING COUNT(*) > 1;
+
+-- The declarations of a dialect (the entries it has, last layer wins), with the data type they give.
+CREATE VIEW v_dialect_type_declaration AS
+SELECT de.dialect_id, td.id AS type_declaration_id, de.entry_id, de.name AS entry_name, td.data_type_id,
+       dt.code AS data_type_code, dt.name AS data_type_name, dt.suffix, td.selection, td.reset_by, td.must_end_line,
+       td.evidence, td.notes
+FROM type_declaration td
+JOIN v_dialect_entry de ON de.entry_id = td.entry_id
+JOIN data_type dt       ON dt.id = td.data_type_id;
+
+-- Internal tokens of a dialect rebuilt from its layers (the last layer that has the value wins).
+CREATE VIEW v_dialect_internal_token AS
+WITH candidates AS (
+    SELECT dl.dialect_id, i.id AS internal_token_id, i.layer_id, i.machine_id, i.hex_value, i.name, i.role,
+           i.payload, i.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, COALESCE(i.machine_id, 0), i.hex_value
+                              ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN internal_token i ON i.layer_id = dl.layer_id
+)
+SELECT dialect_id, internal_token_id, layer_id, machine_id, hex_value, name, role, payload
+FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- What a value of a statement stands for: statement, value, palette (and context), index and color.
+CREATE VIEW v_palette_selector AS
+SELECT e.id AS entry_id, e.name AS entry_name, ps.value, p.id AS palette_id, p.code AS palette_code, p.context,
+       ps.color_index, c.id AS color_id, c.code AS color_code, c.name AS color_name, c.rgb, c.rgb_source, pe.role
+FROM palette_selector ps
+JOIN entry e          ON e.id = ps.entry_id
+JOIN palette p        ON p.id = ps.palette_id
+JOIN palette_entry pe ON pe.palette_id = ps.palette_id AND pe.idx = ps.color_index
+JOIN color c          ON c.id = pe.color_id;
 
 -- The note of a form's action in each dialect: the row of form_action_note of the last layer of the dialect that has one
 -- (no row: the dialect uses form_action.notes).
@@ -1659,12 +2194,14 @@ WITH RECURSIVE chain (charset_id, ancestor_id, distance) AS (
 ),
 candidates AS (
     SELECT c.charset_id, g.charset_id AS source_charset_id, g.code, g.bitmap,
-           g.inverse_of, g.unicode, g.unicode_name, g.name, g.notes,
+           g.inverse_of, g.color_id, g.unicode, g.unicode_name, g.name, g.notes,
+           g.no_unicode, g.unicode_pua, g.pua_name,
            ROW_NUMBER() OVER (PARTITION BY c.charset_id, g.code ORDER BY c.distance) AS rn
     FROM chain c
     JOIN glyph g ON g.charset_id = c.ancestor_id
 )
-SELECT charset_id, source_charset_id, code, bitmap, inverse_of, unicode, unicode_name, name, notes
+SELECT charset_id, source_charset_id, code, bitmap, inverse_of, color_id, unicode, unicode_name, name, notes,
+       no_unicode, unicode_pua, pua_name
 FROM candidates WHERE rn = 1;
 
 -- Character codes of a dialect rebuilt from its layers.
@@ -1700,6 +2237,24 @@ WITH candidates AS (
     JOIN musical_note n ON n.layer_id = dl.layer_id
 )
 SELECT dialect_id, musical_note_id, layer_id FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Frequency rule of each dialect, per machine (machine_id NULL = every machine): the last layer wins.
+CREATE VIEW v_dialect_musical_note_rule AS
+WITH candidates AS (
+    SELECT dl.dialect_id, r.id AS musical_note_rule_id, r.layer_id, r.machine_id,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, COALESCE(r.machine_id, 0) ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN musical_note_rule r ON r.layer_id = dl.layer_id
+)
+SELECT dialect_id, musical_note_rule_id, layer_id, machine_id FROM candidates WHERE rn = 1;
+
+-- Palettes that are variants of another one with an attribute switched on (shown as extra columns of the base row).
+CREATE VIEW v_palette_variant AS
+SELECT p.id AS palette_id, p.machine_id, p.code, p.name, p.base_palette_id, b.code AS base_code,
+       p.attribute_id, a.name AS attribute_name
+FROM palette p
+JOIN palette b   ON b.id = p.base_palette_id
+JOIN attribute a ON a.id = p.attribute_id;
 
 CREATE VIEW v_dialect_program_layout AS
 WITH candidates AS (
@@ -1749,7 +2304,8 @@ CREATE VIEW v_character AS
 SELECT md.machine_id, md.dialect_id, s.id AS charset_id, s.code AS charset_code, s.language,
        c.code, c.mode, c.kind, c.screen_code, c.action, c.name AS code_name, c.notes AS code_notes,
        sc.glyph_code, sc.inverse,
-       g.bitmap, g.unicode, g.unicode_name, g.name, g.inverse_of, g.source_charset_id,
+       g.bitmap, g.unicode, g.unicode_name, g.name, g.inverse_of, g.color_id, g.source_charset_id,
+       g.no_unicode, g.unicode_pua, g.pua_name,
        CASE WHEN c.kind = 'TOKEN' THEN
             (SELECT t.text FROM v_machine_token t
               WHERE t.machine_id = md.machine_id AND t.dialect_id = md.dialect_id
@@ -2009,12 +2565,16 @@ JOIN procedure p ON p.id = vp.procedure_id
 JOIN procedure_action pa ON pa.procedure_id = vp.procedure_id
 WHERE pa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 UNION ALL
-SELECT md.dialect_id, f.machine_id, fa.action_id, 'FIRMWARE', NULL, NULL, NULL, fc.id,
+SELECT md.dialect_id, fm.machine_id, fa.action_id, 'FIRMWARE', NULL, NULL, NULL, fc.id,
        fa.coverage, fa.notes, NULL, fc.evidence
 FROM firmware_command_action fa
 JOIN firmware_command fc ON fc.id = fa.firmware_command_id
-JOIN firmware f ON f.id = fc.firmware_id
-JOIN machine_dialect md ON md.machine_id = f.machine_id
+JOIN (SELECT id AS firmware_id, machine_id FROM firmware WHERE machine_id IS NOT NULL
+      UNION
+      SELECT f.id, mm.machine_id FROM firmware f
+      JOIN machine_hardware_module mm ON mm.hardware_module_id = f.hardware_module_id
+      WHERE f.machine_id IS NULL) fm ON fm.firmware_id = fc.firmware_id
+JOIN machine_dialect md ON md.machine_id = fm.machine_id
 WHERE fa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT');
 
 -- Like v_equivalence, but only the pairs where at least one side is a

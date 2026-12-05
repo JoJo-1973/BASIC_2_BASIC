@@ -55,6 +55,8 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # Dialect identity
 # ---------------------------------------------------------------------
 MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", year=None, char_encoding="PROPRIETARY",
+               # Basic facts of the machine page (decision of the user, 2026-12-05): LCD of text characters, no sound.
+               video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE",
                cpu="Hitachi HD61913A01 (4-bit, internal ROM) (source [4])",
                notes="Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with "
                      "26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and "
@@ -62,13 +64,15 @@ MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", 
 # Machines that share the dialect: the same calculator with less memory and a keyboard
 # without the F functions (according to the editor's sources). Their key combinations are
 # in PB100_ABBREVIATIONS.
+# Video, sound and options are those of the FX-700P: only the installed RAM differs (statement of the user, 2026-12-05).
+SAME_FACTS = dict(video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE")
 OTHER_MACHINES = [
-    dict(id=ID + 2, code="PB100", name="Casio PB-100", manufacturer="Casio", year=1982, char_encoding="PROPRIETARY",
+    dict(id=ID + 2, code="PB100", name="Casio PB-100", manufacturer="Casio", year=1982, char_encoding="PROPRIETARY", **SAME_FACTS,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)",
          notes="The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack "
                "as much as the FX-700P (222 memories; the scan of the manual reads 1,668 steps). Keys with one or "
                "two operations (SHIFT); the functions have no F key and are typed letter by letter."),
-    dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY",
+    dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY", **SAME_FACTS,
          year=1983,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)", notes="The Casio PB-100 sold under the Radio Shack name."),
 ]
@@ -155,6 +159,11 @@ FEATURES = [
      "The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once."),
     ("GOSUB_NESTING", "Yes", False, "Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places)."),
     ("GOSUB_RECURSION", "Yes", False, "Follows from the stack: a subroutine can call itself within the 8 levels. Not tested."),
+    ("RELATIONAL_COMPOUND", "One token each", False, "≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with SHIFT and a key."),
+    ("RELATIONAL_REVERSED", "Not applicable", False, "There are no multi-character forms to reverse."),
+    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, "Numbers are 10-digit mantissa with an exponent (the memory format is in Variables in memory)."),
+    ("TYPE_DECLARATION", "None", False, None),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type; a number and a character string cannot be mixed (error 6 when the same memory is read both ways)."),
 ]
 
 # Loops and subroutines in memory (source [7], the FX-700P data formats; words are 4-bit, sizes in nibbles).
@@ -405,139 +414,13 @@ FX700P_GLYPHS = [
     "70101010101070", "F8F8F8F8F8F8F8", "00000000000000", "00000000000000", "00000000000000", "00000000000000", "00000000000000", "00000000000000",
 ]
 
-# Unicode equivalent of each glyph (code -> character)
-FX700P_UNICODE = {
-    0x00: ' ', 0x01: '+', 0x02: '-', 0x03: '*', 0x04: '/', 0x05: '↑', 0x06: '!', 0x07: '"', 0x08: '#',
-    0x09: '$', 0x0A: '>', 0x0B: '≥', 0x0C: '=', 0x0D: '≤', 0x0E: '<', 0x0F: '≠', 0x10: '0', 0x11: '1',
-    0x12: '2', 0x13: '3', 0x14: '4', 0x15: '5', 0x16: '6', 0x17: '7', 0x18: '8', 0x19: '9', 0x1A: '.',
-    0x1B: 'π', 0x1C: ')', 0x1D: '(', 0x1F: 'ᴇ', 0x20: 'A', 0x21: 'B', 0x22: 'C', 0x23: 'D', 0x24: 'E',
-    0x25: 'F', 0x26: 'G', 0x27: 'H', 0x28: 'I', 0x29: 'J', 0x2A: 'K', 0x2B: 'L', 0x2C: 'M', 0x2D: 'N',
-    0x2E: 'O', 0x2F: 'P', 0x30: 'Q', 0x31: 'R', 0x32: 'S', 0x33: 'T', 0x34: 'U', 0x35: 'V', 0x36: 'W',
-    0x37: 'X', 0x38: 'Y', 0x39: 'Z', 0x40: 'a', 0x41: 'b', 0x42: 'c', 0x43: 'd', 0x44: 'e', 0x45: 'f',
-    0x46: 'g', 0x47: 'h', 0x48: 'i', 0x49: 'j', 0x4A: 'k', 0x4B: 'l', 0x4C: 'm', 0x4D: 'n', 0x4E: 'o',
-    0x4F: 'p', 0x50: 'q', 0x51: 'r', 0x52: 's', 0x53: 't', 0x54: 'u', 0x55: 'v', 0x56: 'w', 0x57: 'x',
-    0x58: 'y', 0x59: 'z', 0x5C: '?', 0x5D: ',', 0x5E: ';', 0x5F: ':', 0x60: '○', 0x61: 'Σ', 0x62: '°',
-    0x63: '△', 0x64: '@', 0x65: '×', 0x66: '÷', 0x67: '♠', 0x68: '←', 0x69: '♥', 0x6A: '♦', 0x6B: '♣',
-    0x6C: 'μ', 0x6D: 'Ω', 0x6E: '↓', 0x6F: '→', 0x70: '%', 0x71: '¥', 0x72: '□', 0x73: '[', 0x74: '&',
-    0x75: '_', 0x76: "'", 0x77: '·', 0x78: ']', 0x79: '■',
-}
-
-# Official Unicode names, written out so they do not depend on the Unicode version of Python
-UNICODE_NAMES = {
-    ' ': 'SPACE',
-    '!': 'EXCLAMATION MARK',
-    '"': 'QUOTATION MARK',
-    '#': 'NUMBER SIGN',
-    '$': 'DOLLAR SIGN',
-    '%': 'PERCENT SIGN',
-    '&': 'AMPERSAND',
-    "'": 'APOSTROPHE',
-    '(': 'LEFT PARENTHESIS',
-    ')': 'RIGHT PARENTHESIS',
-    '*': 'ASTERISK',
-    '+': 'PLUS SIGN',
-    ',': 'COMMA',
-    '-': 'HYPHEN-MINUS',
-    '.': 'FULL STOP',
-    '/': 'SOLIDUS',
-    '0': 'DIGIT ZERO',
-    '1': 'DIGIT ONE',
-    '2': 'DIGIT TWO',
-    '3': 'DIGIT THREE',
-    '4': 'DIGIT FOUR',
-    '5': 'DIGIT FIVE',
-    '6': 'DIGIT SIX',
-    '7': 'DIGIT SEVEN',
-    '8': 'DIGIT EIGHT',
-    '9': 'DIGIT NINE',
-    ':': 'COLON',
-    ';': 'SEMICOLON',
-    '<': 'LESS-THAN SIGN',
-    '=': 'EQUALS SIGN',
-    '>': 'GREATER-THAN SIGN',
-    '?': 'QUESTION MARK',
-    '@': 'COMMERCIAL AT',
-    'A': 'LATIN CAPITAL LETTER A',
-    'B': 'LATIN CAPITAL LETTER B',
-    'C': 'LATIN CAPITAL LETTER C',
-    'D': 'LATIN CAPITAL LETTER D',
-    'E': 'LATIN CAPITAL LETTER E',
-    'F': 'LATIN CAPITAL LETTER F',
-    'G': 'LATIN CAPITAL LETTER G',
-    'H': 'LATIN CAPITAL LETTER H',
-    'I': 'LATIN CAPITAL LETTER I',
-    'J': 'LATIN CAPITAL LETTER J',
-    'K': 'LATIN CAPITAL LETTER K',
-    'L': 'LATIN CAPITAL LETTER L',
-    'M': 'LATIN CAPITAL LETTER M',
-    'N': 'LATIN CAPITAL LETTER N',
-    'O': 'LATIN CAPITAL LETTER O',
-    'P': 'LATIN CAPITAL LETTER P',
-    'Q': 'LATIN CAPITAL LETTER Q',
-    'R': 'LATIN CAPITAL LETTER R',
-    'S': 'LATIN CAPITAL LETTER S',
-    'T': 'LATIN CAPITAL LETTER T',
-    'U': 'LATIN CAPITAL LETTER U',
-    'V': 'LATIN CAPITAL LETTER V',
-    'W': 'LATIN CAPITAL LETTER W',
-    'X': 'LATIN CAPITAL LETTER X',
-    'Y': 'LATIN CAPITAL LETTER Y',
-    'Z': 'LATIN CAPITAL LETTER Z',
-    '[': 'LEFT SQUARE BRACKET',
-    ']': 'RIGHT SQUARE BRACKET',
-    '_': 'LOW LINE',
-    'a': 'LATIN SMALL LETTER A',
-    'b': 'LATIN SMALL LETTER B',
-    'c': 'LATIN SMALL LETTER C',
-    'd': 'LATIN SMALL LETTER D',
-    'e': 'LATIN SMALL LETTER E',
-    'f': 'LATIN SMALL LETTER F',
-    'g': 'LATIN SMALL LETTER G',
-    'h': 'LATIN SMALL LETTER H',
-    'i': 'LATIN SMALL LETTER I',
-    'j': 'LATIN SMALL LETTER J',
-    'k': 'LATIN SMALL LETTER K',
-    'l': 'LATIN SMALL LETTER L',
-    'm': 'LATIN SMALL LETTER M',
-    'n': 'LATIN SMALL LETTER N',
-    'o': 'LATIN SMALL LETTER O',
-    'p': 'LATIN SMALL LETTER P',
-    'q': 'LATIN SMALL LETTER Q',
-    'r': 'LATIN SMALL LETTER R',
-    's': 'LATIN SMALL LETTER S',
-    't': 'LATIN SMALL LETTER T',
-    'u': 'LATIN SMALL LETTER U',
-    'v': 'LATIN SMALL LETTER V',
-    'w': 'LATIN SMALL LETTER W',
-    'x': 'LATIN SMALL LETTER X',
-    'y': 'LATIN SMALL LETTER Y',
-    'z': 'LATIN SMALL LETTER Z',
-    '¥': 'YEN SIGN',
-    '°': 'DEGREE SIGN',
-    '·': 'MIDDLE DOT',
-    '×': 'MULTIPLICATION SIGN',
-    '÷': 'DIVISION SIGN',
-    'Σ': 'GREEK CAPITAL LETTER SIGMA',
-    'Ω': 'GREEK CAPITAL LETTER OMEGA',
-    'μ': 'GREEK SMALL LETTER MU',
-    'π': 'GREEK SMALL LETTER PI',
-    'ᴇ': 'LATIN LETTER SMALL CAPITAL E',
-    '←': 'LEFTWARDS ARROW',
-    '↑': 'UPWARDS ARROW',
-    '→': 'RIGHTWARDS ARROW',
-    '↓': 'DOWNWARDS ARROW',
-    '≠': 'NOT EQUAL TO',
-    '≤': 'LESS-THAN OR EQUAL TO',
-    '≥': 'GREATER-THAN OR EQUAL TO',
-    '■': 'BLACK SQUARE',
-    '□': 'WHITE SQUARE',
-    '△': 'WHITE UP-POINTING TRIANGLE',
-    '○': 'WHITE CIRCLE',
-    '♠': 'BLACK SPADE SUIT',
-    '♣': 'BLACK CLUB SUIT',
-    '♥': 'BLACK HEART SUIT',
-    '♦': 'BLACK DIAMOND SUIT',
-}
+# Unicode equivalent of each glyph: table x-fx700p.txt (format of Rebecca Bettencourt, written for this project
+# by tools/unicode/classify_fx700p.py and checked on the bitmaps), official names from UnicodeData.txt 18.0.0.
+# Rule: PROJECT.md, "Unicode for every glyph" (decision of 2026-12-04).
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "unicode"))
+import unicode_tables as ut
+FX700P_UNICODE_TABLE = ut.load_table("x-fx700p.txt")
 
 FX700P_NAMES = {0x00: "Space", 0x1E: "Exponent sign, negative exponent", 0x1F: "Exponent sign"}
 BLANK_CODES = [0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x5A, 0x5B, 0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F]
@@ -552,9 +435,8 @@ CODE_NOTES = {
 
 def fx700p_glyphs(charset_id):
     for code in range(128):
-        u = FX700P_UNICODE.get(code)
-        yield dict(charset_id=charset_id, code=code, bitmap=FX700P_GLYPHS[code], unicode=u,
-                   unicode_name=UNICODE_NAMES[u] if u else None, name=FX700P_NAMES.get(code))
+        yield dict(charset_id=charset_id, code=code, bitmap=FX700P_GLYPHS[code],
+                   name=FX700P_NAMES.get(code), **ut.glyph_unicode(FX700P_UNICODE_TABLE, code))
 
 
 def fx700p_screen_codes(machine_id):
@@ -1181,6 +1063,16 @@ def generate():
     w(row("machine", MACHINE))
     for m in OTHER_MACHINES:
         w(row("machine", m))
+    # Peripherals of the FX-700P: the options named in the machine notes (the model of the printer is not in the sources).
+    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION",
+                                     notes="FA-3 cassette interface (option).")))
+    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="PRINTER", provided="EXPANSION",
+                                     notes="Mini printer (option); MODE 7 switches printing on.")))
+    for m in OTHER_MACHINES:       # same options (statement of the user); no model names: they may differ
+        w(row("machine_peripheral", dict(machine_id=m["id"], kind="CASSETTE", provided="EXPANSION",
+                                         notes="Cassette interface (option), as on the FX-700P.")))
+        w(row("machine_peripheral", dict(machine_id=m["id"], kind="PRINTER", provided="EXPANSION",
+                                         notes="Mini printer (option), as on the FX-700P.")))
     w(row("dialect", DIALECT))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))

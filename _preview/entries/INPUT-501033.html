@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INPUT · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 26 / 94</a>
+<a class="next" rel="next" href="../entries/LET-501034.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 27 / 95</a>
+<a class="next" rel="next" href="../entries/LET-501034.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 38 / 123</a>
+<a class="next" rel="next" href="../entries/J-ON-591028.html" title="Next entry (→)"><span>J-ON</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">INPUT</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt. INPUT cannot be executed directly.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Numeric variables</h2>
+  <pre class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>INPUT var [, var] ...</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric variable name</td>
+      <td><small>otherwise <a href="../dialects/COMX35_BASIC_V100.html#errors">error 19</a> <code>ERR CODE 19</code> (COMX-35 BASIC V1.00)</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">error 19</a> <code>ERR CODE 19</code> (COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small><br><small>otherwise <a href="../dialects/COMX35_FM_BASIC_V200.html#errors">error 19</a> <code>ERR CODE 19</code> (F&amp;M BASIC V2.00)</small></td>
+      <td>Numeric variable.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/INPUT-400050.html">INPUT</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/INPUT-400007.html">INPUT</a> <span class="tag">partial</span> <small>— No prompt text</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/INPUT-300022.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/INPUT-100009.html">INPUT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/INPUT-200043.html">INPUT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/INPUT-200063.html">INPUT</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span> <small>— One variable only, no prompt</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+<section class="form">
+  <h2>String variable</h2>
+  <pre class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="meta">]</span> <span class="par">string</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>INPUT [&#34;text&#34;] A$</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">prompt</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>free text</td>
+      <td></td>
+      <td>Optional quoted text printed before the prompt.</td>
+    </tr>
+    <tr>
+      <td><code class="par">string</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string variable name</td>
+      <td><small>otherwise <a href="../dialects/COMX35_BASIC_V100.html#errors">error 33</a> <code>ERR CODE 33</code> (COMX-35 BASIC V1.00)</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">error 33</a> <code>ERR CODE 33</code> (COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small><br><small>otherwise <a href="../dialects/COMX35_FM_BASIC_V200.html#errors">error 33</a> <code>ERR CODE 33</code> (F&amp;M BASIC V2.00)</small></td>
+      <td>A single string variable; the answer is taken without quotes.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/INPUT-400050.html">INPUT</a></div></li>
+      <li><span class="dia">Altair BASIC 1.0</span>
+<div class="eq-item"><a href="../entries/INPUT-400007.html">INPUT</a> <span class="tag">partial</span> <small>— No prompt text</small></div></li>
+      <li><span class="dia">Apple I BASIC C</span>
+<div class="eq-item"><a href="../entries/INPUT-300022.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC D</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC Huston</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
+      <li><span class="dia">Casio FX-700P BASIC</span>
+<div class="eq-item"><a href="../entries/INPUT-100009.html">INPUT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+<div class="eq-item"><a href="../entries/INPUT-200043.html">INPUT</a></div></li>
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/INPUT-200063.html">INPUT</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span> <small>— One variable only, no prompt</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#variables">Variables in memory</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#variables">Variables in memory</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— action IO_INPUT</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">17 <code>E17</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>INPUT executed directly. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">19 <code>E19</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Syntax error in INPUT. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">19 <code>E19</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Syntax error in READ or INPUT <small>Parameter: <code class="par">variable</code>.</small> <small>Form: Numeric variables.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">33 <code>E33</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>No such string found in the INPUT statement. <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">33 <code>E33</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>No such STRING found in INPUT statement <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">17 <code>E17</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>INPUT executed directly. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">19 <code>E19</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Syntax error in INPUT. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">19 <code>E19</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Syntax error in READ or INPUT <small>Parameter: <code class="par">variable</code>.</small> <small>Form: Numeric variables.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">33 <code>E33</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>No such string found in the INPUT statement. <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">33 <code>E33</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>No such STRING found in INPUT statement <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">17 <code>E17</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>INPUT executed directly. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">19 <code>E19</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Syntax error in INPUT. <small>Form: Numeric variables.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">19 <code>E19</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Syntax error in READ or INPUT <small>Parameter: <code class="par">variable</code>.</small> <small>Form: Numeric variables.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">33 <code>E33</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>No such string found in the INPUT statement. <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">33 <code>E33</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>No such STRING found in INPUT statement <small>Parameter: <code class="par">string</code>.</small> <small>Form: String variable.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/INPUT-500410.html">INPUT</a></td>
+      <td class="tokens"><code>$89</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Read a number <span class="tag warning">to verify</span></h3>  <pre>10 INPUT A
+20 PRINT A</pre>
+<figcaption>Waits for a number and prints it back.
+<small>Form: Numeric variables.</small></figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 26 / 94</a>
+<a class="next" rel="next" href="../entries/LET-501034.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 27 / 95</a>
+<a class="next" rel="next" href="../entries/LET-501034.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/IF-501010.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 38 / 123</a>
+<a class="next" rel="next" href="../entries/J-ON-591028.html" title="Next entry (→)"><span>J-ON</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

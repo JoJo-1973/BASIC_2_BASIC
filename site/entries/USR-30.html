@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USR · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,8 +21,20 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="">
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
 <a class="prev" rel="prev" href="../entries/TLS-29.html" title="Previous entry (←)">‹ <span>TL$</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">30 / 42</a>
 <a class="next" rel="next" href="../entries/star-33.html" title="Next entry (→)"><span>*</span> ›</a></nav>
@@ -72,6 +87,14 @@
 <div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
 <div class="eq-item"><a href="../entries/CALL-300017.html">CALL</a></div><div class="eq-item"><a href="../entries/USR-300053.html">USR</a> <span class="tag">partial</span> <small>— Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(URUN an assembler program)</small> <small>— Runs the loaded assembler program.</small></div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div></li>
     </ul>
 <p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
@@ -126,8 +149,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

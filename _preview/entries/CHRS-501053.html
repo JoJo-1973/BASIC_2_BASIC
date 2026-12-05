@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHR$ · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 57 / 94</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 58 / 95</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 82 / 123</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
+<h1><span class="entry-name">CHR$</span> <span class="category">Function</span></h1>
+<div class="subtitle md"><p>String made of the characters whose codes are the expressions, one per expression; usable as a PRINT item.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="meta">[</span>,<span class="par">code</span><span class="meta">]</span><span class="meta">...</span><span class="kw">)</span></pre>
+  <p class="manual">In the manual (COMX 35 - Introduction to BASIC Programming (ver2)):
+    <code>CHR$ (expr [, expr] ...)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+  <p><strong>Returns:</strong> String (<code>$</code>) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">code</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td><code>[0, 255]</code><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <small>One byte.</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100.html#errors">error 37</a> <code>ERR CODE 37</code> (COMX-35 BASIC V1.00)</small><br><small>otherwise <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">error 37</a> <code>ERR CODE 37</code> (COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small><br><small>otherwise <a href="../dialects/COMX35_FM_BASIC_V200.html#errors">error 37</a> <code>ERR CODE 37</code> (F&amp;M BASIC V2.00)</small></td>
+      <td>A character code.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#STR_CHR" class="action-code">STR_CHR</a> Character from its code
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/CHRS-400080.html">CHR$</a></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/CHRS-24.html">CHR$</a> <small>— The ZX80's own character set, not ASCII</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+  <div class="action">
+    <p><a href="../actions.html#STR_FROM_CODES" class="action-code">STR_FROM_CODES</a> String built from character codes
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+<div class="eq-item"><a href="../entries/CHANGE-200070.html">CHANGE</a> <small>(Codes to string)</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s patch, Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+<h2>Tables</h2>
+<ul class="entry-tables">
+  <li><a href="../dialects/COMX35_BASIC_V100.html#characters">Character codes</a> <small>(COMX-35 BASIC V1.00)</small>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#characters">Character codes</a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small>, <a href="../dialects/COMX35_FM_BASIC_V200.html#characters">Character codes</a> <small>(F&amp;M BASIC V2.00)</small>      <small>— action STR_CHR</small></li>
+</ul>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">37 <code>E37</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Wrong number or value of the arguments. <small>Parameter: <code class="par">code</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html#errors">37 <code>E37</code></a> <small>(COMX-35 BASIC V1.00)</small></td>
+      <td>Syntax error in CHR$ function <small>Parameter: <code class="par">code</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">37 <code>E37</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Wrong number or value of the arguments. <small>Parameter: <code class="par">code</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">37 <code>E37</code></a> <small>(COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box)</small></td>
+      <td>Syntax error in CHR$ function <small>Parameter: <code class="par">code</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">37 <code>E37</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Wrong number or value of the arguments. <small>Parameter: <code class="par">code</code>.</small> <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html#errors">37 <code>E37</code></a> <small>(F&amp;M BASIC V2.00)</small></td>
+      <td>Syntax error in CHR$ function <small>Parameter: <code class="par">code</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/CHRS-500457.html">CHR$</a></td>
+      <td class="tokens"><code>$B9</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/lparen-500480.html">(</a></td>
+      <td class="tokens"><code>$D6</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/rparen-500468.html">)</a></td>
+      <td class="tokens"><code>$C4</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Three characters <span class="tag warning">to verify</span></h3>  <pre>PRINT CHR$(#41,#42,#43)</pre>
+<pre class="output" title="Expected result">ABC</pre><figcaption>
+<small>Source: COMX 35 - Introduction to BASIC Programming (ver2).</small></figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100.html#entries">COMX-35 BASIC V1.00 · 57 / 94</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · 58 / 95</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
+<a class="prev" rel="prev" href="../entries/ATN-501040.html" title="Previous entry (←)">‹ <span>ATN</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00 · 82 / 123</a>
+<a class="next" rel="next" href="../entries/COS-501039.html" title="Next entry (→)"><span>COS</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

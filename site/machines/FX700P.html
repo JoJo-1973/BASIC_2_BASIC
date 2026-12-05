@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casio FX-700P · BASIC 2 BASIC</title>
-<link rel="stylesheet" href="../static/style.css?v=1796170080">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796512068">
+<script src="../static/theme.js?v=1796512068"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -18,49 +21,56 @@
     <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
     <ul id="results" hidden></ul>
   </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 </header>
-<main>
+<main class="medium">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›</p>
-<h1>Casio FX-700P</h1>
+<div class="page-head"><h1>Casio FX-700P</h1>
+  <span class="expander"><button type="button" data-expand="all">Expand all</button> <button type="button" data-expand="none">Collapse all</button></span></div>
+
+<details class="sec" id="info" open data-keep-open>
+<summary><span class="sec-title">BASIC information</span></summary>
+<div class="sec-body">
 <dl class="facts">
-<dt>Manufacturer</dt><dd>Casio</dd><dt>CPU</dt><dd>Hitachi HD61913A01 (4-bit, internal ROM) (source [4])</dd>  <dt>Code</dt><dd><code>FX700P</code></dd>
+<dt>Manufacturer</dt><dd>Casio</dd><dt>CPU</dt><dd>Hitachi HD61913A01 (4-bit, internal ROM) (source [4])</dd>  <dt>Video</dt><dd>Black-and-white screen, text only; built in</dd>
+  <dt>Sound</dt><dd>None</dd>
+  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(on an expansion card)</small> — FA-3 cassette interface (option).</li><li>Printer <small>(on an expansion card)</small> — Mini printer (option); MODE 7 switches printing on.</li></ul></dd>
 </dl>
-<div class="md"><p>Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with 26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and $0800-$0FFF (source [4]). Options: FA-3 cassette interface, mini printer.</p></div>
-<h2>Dialects</h2>
+<div class="readable"><p>Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with 26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and $0800-$0FFF (source [4]). Options: FA-3 cassette interface, mini printer.</p></div></div>
+</details>
+
+<details class="sec" id="dialects">
+<summary><span class="sec-title">Dialects</span> <small>1</small></summary>
+<div class="sec-body">
 <table>
-  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a>
 <span class="tag solid">default</span></td>
-      <td>rom</td><td class="num">57</td><td></td></tr>
+      <td>rom</td><td class="num">57</td><td></td>
+      <td><a href="../dialects/CASIO_FX700P-diagnostics.html#machine-data">Machine data</a></td></tr>
   </tbody>
 </table>
+</div>
+</details>
 
 
 
-
-
-<h2>Hardware tables</h2>
-<table class="table-status">
-  <thead><tr><th>Table</th><th>State</th><th>Notes</th></tr></thead>
-  <tbody>
-  <tr><td>Glyphs</td>
-      <td class="st-complete">complete</td>
-      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image [6]; 14 of them are blank.</td></tr>
-  <tr><td>Screen codes</td>
-      <td class="st-partial">partial</td>
-      <td>Assumed: the display shows for each code 0-127 the glyph with the same number.</td></tr>
-  <tr><td>Color codes and attributes</td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>Monochrome LCD.</td></tr>
-  <tr><td>Firmware commands</td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: the machine runs BASIC only.</td></tr>
-  </tbody>
-</table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796170080"></script>
-<script src="../static/search.js?v=1796170080"></script>
+<script src="../static/search_index.js?v=1796512068"></script>
+<script src="../static/search.js?v=1796512068"></script>
+<script src="../static/sections.js?v=1796512068"></script>
 </body>
 </html>

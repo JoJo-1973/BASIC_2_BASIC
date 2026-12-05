@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1796502711">
+<script src="../static/theme.js?v=1796502711"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<p class="breadcrumbs"><a href="../index.html">Machines</a> ›
+<a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> ›</p>
+<h1>Altair BASIC 1.0</h1>
+<p class="dialect-header">
+  <code>ALTAIR_BASIC_1_0</code>
+ · Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff) · 1975  · <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> (tape)</p>
+<div class="md"><p>The first BASIC for the Altair, announced in the April 1975 issue of "Computer Notes" (readme [2]); start-up banner "8080 BASIC VER 1.0" [1]. Prompt READY, SCRATCH instead of NEW. Numbers only (no string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; for 1.0 in particular they are not stated by the sources read.</p></div>
+<nav class="table-bar" aria-label="Dialect tables">
+  <a href="#layers" data-panel>Layers</a>
+  <a href="#keywords" data-panel>Keywords <small>43</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>735</small></a>
+</nav>
+
+
+<h2 id="entries">Entries <small>40</small></h2>
+<form class="filters" onsubmit="return false">
+  <label>Category
+    <select id="filter-category">
+      <option value="">All</option>
+<option value="STATEMENT">Statements (21)</option>
+<option value="FUNCTION">Functions (10)</option>
+<option value="OPERATOR">Operators (9)</option>
+<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+  </label>
+  <label>Search
+    <input id="filter-text" type="search" placeholder="Name or description…">
+  </label>
+  <span class="count" id="count"></span>
+</form>
+<div id="entry-list">
+<section class="category-entries" data-category="STATEMENT">
+<h3>Statements</h3>
+  <table class="entries">
+  <tbody>
+  <tr data-text="CLEAR Clears variables and arrays, restores the DATA pointer and empties the stack." data-entry="400004">
+    <td class="name"><a href="../entries/CLEAR-400004.html">CLEAR</a>
+</td>
+    <td>Clears variables and arrays, restores the DATA pointer and empties the stack.</td>
+  </tr>
+  <tr data-text="DATA Holds values for READ; skipped when executed." data-entry="400019">
+    <td class="name"><a href="../entries/DATA-400019.html">DATA</a>
+</td>
+    <td>Holds values for READ; skipped when executed.</td>
+  </tr>
+  <tr data-text="DIM Creates arrays with subscripts from 0 to n." data-entry="400017">
+    <td class="name"><a href="../entries/DIM-400017.html">DIM</a>
+</td>
+    <td>Creates arrays with subscripts from 0 to n.</td>
+  </tr>
+  <tr data-text="END Ends the program and returns to READY." data-entry="400015">
+    <td class="name"><a href="../entries/END-400015.html">END</a>
+</td>
+    <td>Ends the program and returns to READY.</td>
+  </tr>
+  <tr data-text="FOR Starts a loop: the variable goes from the start value to the limit by the step." data-entry="400013">
+    <td class="name"><a href="../entries/FOR-400013.html">FOR</a>
+</td>
+    <td>Starts a loop: the variable goes from the start value to the limit by the step.</td>
+  </tr>
+  <tr data-text="GOSUB Calls the subroutine at a line; RETURN comes back after the GOSUB." data-entry="400010">
+    <td class="name"><a href="../entries/GOSUB-400010.html">GOSUB</a>
+</td>
+    <td>Calls the subroutine at a line; RETURN comes back after the GOSUB.</td>
+  </tr>
+  <tr data-text="GOTO Jumps to a line." data-entry="400009">
+    <td class="name"><a href="../entries/GOTO-400009.html">GOTO</a>
+</td>
+    <td>Jumps to a line.</td>
+  </tr>
+  <tr data-text="IF Compares two expressions; if the relation is true, goes to a line or executes a statement." data-entry="400008">
+    <td class="name"><a href="../entries/IF-400008.html">IF</a>
+</td>
+    <td>Compares two expressions; if the relation is true, goes to a line or executes a statement.</td>
+  </tr>
+  <tr data-text="INPUT Reads numbers typed at the terminal into variables." data-entry="400007">
+    <td class="name"><a href="../entries/INPUT-400007.html">INPUT</a>
+</td>
+    <td>Reads numbers typed at the terminal into variables.</td>
+  </tr>
+  <tr data-text="LET Assigns the value of an expression to a variable or an array element." data-entry="400005">
+    <td class="name"><a href="../entries/LET-400005.html">LET</a>
+</td>
+    <td>Assigns the value of an expression to a variable or an array element.</td>
+  </tr>
+  <tr data-text="LIST Lists the program to the end, from the start or from a given line." data-entry="400002">
+    <td class="name"><a href="../entries/LIST-400002.html">LIST</a>
+</td>
+    <td>Lists the program to the end, from the start or from a given line.</td>
+  </tr>
+  <tr data-text="NEXT Adds the step to the loop variable and repeats the loop while the limit is not passed." data-entry="400014">
+    <td class="name"><a href="../entries/NEXT-400014.html">NEXT</a>
+</td>
+    <td>Adds the step to the loop variable and repeats the loop while the limit is not passed.</td>
+  </tr>
+  <tr data-text="ON Goes to the n-th line of a list." data-entry="400012">
+    <td class="name"><a href="../entries/ON-400012.html">ON</a>
+</td>
+    <td>Goes to the n-th line of a list.</td>
+  </tr>
+  <tr data-text="PRINT Prints numbers, quoted strings and spaces on the terminal." data-entry="400006">
+    <td class="name"><a href="../entries/PRINT-400006.html">PRINT</a>
+</td>
+    <td>Prints numbers, quoted strings and spaces on the terminal.</td>
+  </tr>
+  <tr data-text="READ Assigns the next DATA values to variables." data-entry="400018">
+    <td class="name"><a href="../entries/READ-400018.html">READ</a>
+</td>
+    <td>Assigns the next DATA values to variables.</td>
+  </tr>
+  <tr data-text="REM Comment." data-entry="400021">
+    <td class="name"><a href="../entries/REM-400021.html">REM</a>
+</td>
+    <td>Comment.</td>
+  </tr>
+  <tr data-text="RESTORE Sets the DATA pointer back to the start of the program." data-entry="400020">
+    <td class="name"><a href="../entries/RESTORE-400020.html">RESTORE</a>
+</td>
+    <td>Sets the DATA pointer back to the start of the program.</td>
+  </tr>
+  <tr data-text="RETURN Returns from the last GOSUB." data-entry="400011">
+    <td class="name"><a href="../entries/RETURN-400011.html">RETURN</a>
+</td>
+    <td>Returns from the last GOSUB.</td>
+  </tr>
+  <tr data-text="RUN Clears the variables and runs the program, from the start or from a given line." data-entry="400001">
+    <td class="name"><a href="../entries/RUN-400001.html">RUN</a>
+</td>
+    <td>Clears the variables and runs the program, from the start or from a given line.</td>
+  </tr>
+  <tr data-text="SCRATCH Erases program and variables." data-entry="400003">
+    <td class="name"><a href="../entries/SCRATCH-400003.html">SCRATCH</a>
+</td>
+    <td>Erases program and variables.</td>
+  </tr>
+  <tr data-text="STOP Stops the program and returns to READY." data-entry="400016">
+    <td class="name"><a href="../entries/STOP-400016.html">STOP</a>
+</td>
+    <td>Stops the program and returns to READY.</td>
+  </tr>
+  </tbody>
+</table>
+
+</section>
+<section class="category-entries" data-category="FUNCTION">
+<h3>Functions</h3>
+  <table class="entries">
+  <tbody>
+  <tr data-text="ABS Absolute value." data-entry="400024">
+    <td class="name"><a href="../entries/ABS-400024.html">ABS</a>
+</td>
+    <td>Absolute value.</td>
+  </tr>
+  <tr data-text="ATN Arctangent of x, in radians." data-entry="400031">
+    <td class="name"><a href="../entries/ATN-400031.html">ATN</a>
+</td>
+    <td>Arctangent of x, in radians.</td>
+  </tr>
+  <tr data-text="COS Cosine of x (radians)." data-entry="400029">
+    <td class="name"><a href="../entries/COS-400029.html">COS</a>
+</td>
+    <td>Cosine of x (radians).</td>
+  </tr>
+  <tr data-text="EXP e to the power x." data-entry="400026">
+    <td class="name"><a href="../entries/EXP-400026.html">EXP</a>
+</td>
+    <td>e to the power x.</td>
+  </tr>
+  <tr data-text="INT Largest integer not greater than x." data-entry="400023">
+    <td class="name"><a href="../entries/INT-400023.html">INT</a>
+</td>
+    <td>Largest integer not greater than x.</td>
+  </tr>
+  <tr data-text="LOG Natural logarithm." data-entry="400025">
+    <td class="name"><a href="../entries/LOG-400025.html">LOG</a>
+</td>
+    <td>Natural logarithm.</td>
+  </tr>
+  <tr data-text="RND Next pseudo-random number between 0 and 1." data-entry="400027">
+    <td class="name"><a href="../entries/RND-400027.html">RND</a>
+</td>
+    <td>Next pseudo-random number between 0 and 1.</td>
+  </tr>
+  <tr data-text="SGN Sign: -1, 0 or 1." data-entry="400022">
+    <td class="name"><a href="../entries/SGN-400022.html">SGN</a>
+</td>
+    <td>Sign: -1, 0 or 1.</td>
+  </tr>
+  <tr data-text="SIN Sine of x (radians)." data-entry="400030">
+    <td class="name"><a href="../entries/SIN-400030.html">SIN</a>
+</td>
+    <td>Sine of x (radians).</td>
+  </tr>
+  <tr data-text="USR Calls a machine code routine through the jump at 004BH." data-entry="400028">
+    <td class="name"><a href="../entries/USR-400028.html">USR</a>
+</td>
+    <td>Calls a machine code routine through the jump at 004BH.</td>
+  </tr>
+  </tbody>
+</table>
+
+</section>
+<section class="category-entries" data-category="OPERATOR">
+<h3>Operators</h3>
+  <div class="subgroup" data-class="ARITHMETIC">
+    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <table class="entries" data-class="ARITHMETIC">
+  <tbody>
+  <tr data-text="* Multiplication." data-entry="400035">
+    <td class="name"><a href="../entries/star-400035.html">*</a>
+</td>
+    <td>Multiplication.</td>
+  </tr>
+  <tr data-text="+ Unary plus and addition." data-entry="400034">
+    <td class="name"><a href="../entries/plus-400034.html">+</a>
+</td>
+    <td>Unary plus and addition.</td>
+  </tr>
+  <tr data-text="- Change of sign and subtraction." data-entry="400033">
+    <td class="name"><a href="../entries/minus-400033.html">-</a>
+</td>
+    <td>Change of sign and subtraction.</td>
+  </tr>
+  <tr data-text="/ Division." data-entry="400036">
+    <td class="name"><a href="../entries/slash-400036.html">/</a>
+</td>
+    <td>Division.</td>
+  </tr>
+  <tr data-text="^ Power." data-entry="400032">
+    <td class="name"><a href="../entries/caret-400032.html">^</a>
+</td>
+    <td>Power.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="RELATIONAL">
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <table class="entries" data-class="RELATIONAL">
+  <tbody>
+  <tr data-text="&lt; Less than: relational sign, only in IF." data-entry="400038">
+    <td class="name"><a href="../entries/lt-400038.html">&lt;</a>
+</td>
+    <td>Less than: relational sign, only in IF.</td>
+  </tr>
+  <tr data-text="= Equal: relational sign, only in IF." data-entry="400039">
+    <td class="name"><a href="../entries/eq-400039.html">=</a>
+</td>
+    <td>Equal: relational sign, only in IF.</td>
+  </tr>
+  <tr data-text="&gt; Greater than: relational sign, only in IF." data-entry="400040">
+    <td class="name"><a href="../entries/gt-400040.html">&gt;</a>
+</td>
+    <td>Greater than: relational sign, only in IF.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <tbody>
+  <tr data-text="( ) Parentheses: the expression inside is evaluated first." data-entry="400037">
+    <td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a>
+</td>
+    <td>Parentheses: the expression inside is evaluated first.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
+</section>
+</div>
+
+<dialog class="panel" id="layers" aria-labelledby="layers-title">
+  <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><ol class="stack">
+  <li class="core"><span class="pos">1</span>
+    <strong>Altair BASIC 1.0</strong> <code>ALTAIR_BASIC_1_0_core</code></li>
+</ol>
+<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+</div>
+</dialog>
+
+<dialog class="panel" id="keywords" aria-labelledby="keywords-title">
+  <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Keyword</th><th>Abbreviation</th>
+<th>Token</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/star-400031.html">*</a></td>
+      <td></td>
+<td class="tokens"><code>$BC</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/plus-400029.html">+</a></td>
+      <td></td>
+<td class="tokens"><code>$B8</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/minus-400030.html">-</a></td>
+      <td></td>
+<td class="tokens"><code>$BA</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/slash-400032.html">/</a></td>
+      <td></td>
+<td class="tokens"><code>$BE</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/lt-400026.html">&lt;</a></td>
+      <td></td>
+<td class="tokens"><code>$B2</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/eq-400027.html">=</a></td>
+      <td></td>
+<td class="tokens"><code>$B4</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/gt-400028.html">&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$B6</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/ABS-400036.html">ABS</a></td>
+      <td></td>
+<td class="tokens"><code>$C6</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/ATN-400043.html">ATN</a></td>
+      <td></td>
+<td class="tokens"><code>$D4</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/CLEAR-400020.html">CLEAR</a></td>
+      <td></td>
+<td class="tokens"><code>$A6</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/COS-400041.html">COS</a></td>
+      <td></td>
+<td class="tokens"><code>$D0</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DATA-400004.html">DATA</a></td>
+      <td></td>
+<td class="tokens"><code>$86</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/DIM-400006.html">DIM</a></td>
+      <td></td>
+<td class="tokens"><code>$8A</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/END-400001.html">END</a></td>
+      <td></td>
+<td class="tokens"><code>$80</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/EXP-400038.html">EXP</a></td>
+      <td></td>
+<td class="tokens"><code>$CA</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/FOR-400002.html">FOR</a></td>
+      <td></td>
+<td class="tokens"><code>$82</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GOSUB-400013.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"><code>$98</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/GOTO-400009.html">GOTO</a></td>
+      <td></td>
+<td class="tokens"><code>$90</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/IF-400011.html">IF</a></td>
+      <td></td>
+<td class="tokens"><code>$94</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INPUT-400005.html">INPUT</a></td>
+      <td></td>
+<td class="tokens"><code>$88</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/INT-400035.html">INT</a></td>
+      <td></td>
+<td class="tokens"><code>$C4</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LET-400008.html">LET</a></td>
+      <td></td>
+<td class="tokens"><code>$8E</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LIST-400019.html">LIST</a></td>
+      <td></td>
+<td class="tokens"><code>$A4</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/LOG-400037.html">LOG</a></td>
+      <td></td>
+<td class="tokens"><code>$C8</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/NEXT-400003.html">NEXT</a></td>
+      <td></td>
+<td class="tokens"><code>$84</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/ON-400015.html">ON</a></td>
+      <td></td>
+<td class="tokens"><code>$9C</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/PRINT-400018.html">PRINT</a></td>
+      <td></td>
+<td class="tokens"><code>$A2</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/READ-400007.html">READ</a></td>
+      <td></td>
+<td class="tokens"><code>$8C</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/REM-400016.html">REM</a></td>
+      <td></td>
+<td class="tokens"><code>$9E</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RESTORE-400012.html">RESTORE</a></td>
+      <td></td>
+<td class="tokens"><code>$96</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RETURN-400014.html">RETURN</a></td>
+      <td></td>
+<td class="tokens"><code>$9A</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RND-400039.html">RND</a></td>
+      <td></td>
+<td class="tokens"><code>$CC</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/RUN-400010.html">RUN</a></td>
+      <td></td>
+<td class="tokens"><code>$92</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SCRATCH-400021.html">SCRATCH</a></td>
+      <td></td>
+<td class="tokens"><code>$A8</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SGN-400034.html">SGN</a></td>
+      <td></td>
+<td class="tokens"><code>$C2</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/SIN-400042.html">SIN</a></td>
+      <td></td>
+<td class="tokens"><code>$D2</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STEP-400025.html">STEP</a></td>
+      <td></td>
+<td class="tokens"><code>$B0</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/STOP-400017.html">STOP</a></td>
+      <td></td>
+<td class="tokens"><code>$A0</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TAB-400022.html">TAB(</a></td>
+      <td></td>
+<td class="tokens"><code>$AA</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/THEN-400024.html">THEN</a></td>
+      <td></td>
+<td class="tokens"><code>$AE</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/TO-400023.html">TO</a></td>
+      <td></td>
+<td class="tokens"><code>$AC</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/USR-400040.html">USR</a></td>
+      <td></td>
+<td class="tokens"><code>$CE</code></td></tr>
+  <tr><td><a class="kw" href="../keywords/caret-400033.html">^</a></td>
+      <td></td>
+<td class="tokens"><code>$C0</code></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="tokens" aria-labelledby="tokens-title">
+  <header><h2 id="tokens-title">Token codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>MITS Altair 8800 <small>43 bytes in use</small></h3>
+<div class="scroll">
+<table class="tokgrid">
+  <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
+  <tbody>
+  <tr><th>8_</th>
+    <td class="t-used" title="$80 (128) — END">
+<a class="tk" href="../keywords/END-400001.html">END</a>      <span class="code-num">$80</span>
+    </td>
+    <td class="t-free" title="$81 (129) — no token">
+      <span class="code-num">$81</span>
+    </td>
+    <td class="t-used" title="$82 (130) — FOR">
+<a class="tk" href="../keywords/FOR-400002.html">FOR</a>      <span class="code-num">$82</span>
+    </td>
+    <td class="t-free" title="$83 (131) — no token">
+      <span class="code-num">$83</span>
+    </td>
+    <td class="t-used" title="$84 (132) — NEXT">
+<a class="tk" href="../keywords/NEXT-400003.html">NEXT</a>      <span class="code-num">$84</span>
+    </td>
+    <td class="t-free" title="$85 (133) — no token">
+      <span class="code-num">$85</span>
+    </td>
+    <td class="t-used" title="$86 (134) — DATA">
+<a class="tk" href="../keywords/DATA-400004.html">DATA</a>      <span class="code-num">$86</span>
+    </td>
+    <td class="t-free" title="$87 (135) — no token">
+      <span class="code-num">$87</span>
+    </td>
+    <td class="t-used" title="$88 (136) — INPUT">
+<a class="tk" href="../keywords/INPUT-400005.html">INPUT</a>      <span class="code-num">$88</span>
+    </td>
+    <td class="t-free" title="$89 (137) — no token">
+      <span class="code-num">$89</span>
+    </td>
+    <td class="t-used" title="$8A (138) — DIM">
+<a class="tk" href="../keywords/DIM-400006.html">DIM</a>      <span class="code-num">$8A</span>
+    </td>
+    <td class="t-free" title="$8B (139) — no token">
+      <span class="code-num">$8B</span>
+    </td>
+    <td class="t-used" title="$8C (140) — READ">
+<a class="tk" href="../keywords/READ-400007.html">READ</a>      <span class="code-num">$8C</span>
+    </td>
+    <td class="t-free" title="$8D (141) — no token">
+      <span class="code-num">$8D</span>
+    </td>
+    <td class="t-used" title="$8E (142) — LET">
+<a class="tk" href="../keywords/LET-400008.html">LET</a>      <span class="code-num">$8E</span>
+    </td>
+    <td class="t-free" title="$8F (143) — no token">
+      <span class="code-num">$8F</span>
+    </td>
+  </tr>
+  <tr><th>9_</th>
+    <td class="t-used" title="$90 (144) — GOTO">
+<a class="tk" href="../keywords/GOTO-400009.html">GOTO</a>      <span class="code-num">$90</span>
+    </td>
+    <td class="t-free" title="$91 (145) — no token">
+      <span class="code-num">$91</span>
+    </td>
+    <td class="t-used" title="$92 (146) — RUN">
+<a class="tk" href="../keywords/RUN-400010.html">RUN</a>      <span class="code-num">$92</span>
+    </td>
+    <td class="t-free" title="$93 (147) — no token">
+      <span class="code-num">$93</span>
+    </td>
+    <td class="t-used" title="$94 (148) — IF">
+<a class="tk" href="../keywords/IF-400011.html">IF</a>      <span class="code-num">$94</span>
+    </td>
+    <td class="t-free" title="$95 (149) — no token">
+      <span class="code-num">$95</span>
+    </td>
+    <td class="t-used" title="$96 (150) — RESTORE">
+<a class="tk" href="../keywords/RESTORE-400012.html">RESTORE</a>      <span class="code-num">$96</span>
+    </td>
+    <td class="t-free" title="$97 (151) — no token">
+      <span class="code-num">$97</span>
+    </td>
+    <td class="t-used" title="$98 (152) — GOSUB">
+<a class="tk" href="../keywords/GOSUB-400013.html">GOSUB</a>      <span class="code-num">$98</span>
+    </td>
+    <td class="t-free" title="$99 (153) — no token">
+      <span class="code-num">$99</span>
+    </td>
+    <td class="t-used" title="$9A (154) — RETURN">
+<a class="tk" href="../keywords/RETURN-400014.html">RETURN</a>      <span class="code-num">$9A</span>
+    </td>
+    <td class="t-free" title="$9B (155) — no token">
+      <span class="code-num">$9B</span>
+    </td>
+    <td class="t-used" title="$9C (156) — ON">
+<a class="tk" href="../keywords/ON-400015.html">ON</a>      <span class="code-num">$9C</span>
+    </td>
+    <td class="t-free" title="$9D (157) — no token">
+      <span class="code-num">$9D</span>
+    </td>
+    <td class="t-used" title="$9E (158) — REM">
+<a class="tk" href="../keywords/REM-400016.html">REM</a>      <span class="code-num">$9E</span>
+    </td>
+    <td class="t-free" title="$9F (159) — no token">
+      <span class="code-num">$9F</span>
+    </td>
+  </tr>
+  <tr><th>A_</th>
+    <td class="t-used" title="$A0 (160) — STOP">
+<a class="tk" href="../keywords/STOP-400017.html">STOP</a>      <span class="code-num">$A0</span>
+    </td>
+    <td class="t-free" title="$A1 (161) — no token">
+      <span class="code-num">$A1</span>
+    </td>
+    <td class="t-used" title="$A2 (162) — PRINT">
+<a class="tk" href="../keywords/PRINT-400018.html">PRINT</a>      <span class="code-num">$A2</span>
+    </td>
+    <td class="t-free" title="$A3 (163) — no token">
+      <span class="code-num">$A3</span>
+    </td>
+    <td class="t-used" title="$A4 (164) — LIST">
+<a class="tk" href="../keywords/LIST-400019.html">LIST</a>      <span class="code-num">$A4</span>
+    </td>
+    <td class="t-free" title="$A5 (165) — no token">
+      <span class="code-num">$A5</span>
+    </td>
+    <td class="t-used" title="$A6 (166) — CLEAR">
+<a class="tk" href="../keywords/CLEAR-400020.html">CLEAR</a>      <span class="code-num">$A6</span>
+    </td>
+    <td class="t-free" title="$A7 (167) — no token">
+      <span class="code-num">$A7</span>
+    </td>
+    <td class="t-used" title="$A8 (168) — SCRATCH">
+<a class="tk" href="../keywords/SCRATCH-400021.html">SCRATCH</a>      <span class="code-num">$A8</span>
+    </td>
+    <td class="t-free" title="$A9 (169) — no token">
+      <span class="code-num">$A9</span>
+    </td>
+    <td class="t-used" title="$AA (170) — TAB(">
+<a class="tk" href="../keywords/TAB-400022.html">TAB(</a>      <span class="code-num">$AA</span>
+    </td>
+    <td class="t-free" title="$AB (171) — no token">
+      <span class="code-num">$AB</span>
+    </td>
+    <td class="t-used" title="$AC (172) — TO">
+<a class="tk" href="../keywords/TO-400023.html">TO</a>      <span class="code-num">$AC</span>
+    </td>
+    <td class="t-free" title="$AD (173) — no token">
+      <span class="code-num">$AD</span>
+    </td>
+    <td class="t-used" title="$AE (174) — THEN">
+<a class="tk" href="../keywords/THEN-400024.html">THEN</a>      <span class="code-num">$AE</span>
+    </td>
+    <td class="t-free" title="$AF (175) — no token">
+      <span class="code-num">$AF</span>
+    </td>
+  </tr>
+  <tr><th>B_</th>
+    <td class="t-used" title="$B0 (176) — STEP">
+<a class="tk" href="../keywords/STEP-400025.html">STEP</a>      <span class="code-num">$B0</span>
+    </td>
+    <td class="t-free" title="$B1 (177) — no token">
+      <span class="code-num">$B1</span>
+    </td>
+    <td class="t-used" title="$B2 (178) — &lt;">
+<a class="tk" href="../keywords/lt-400026.html">&lt;</a>      <span class="code-num">$B2</span>
+    </td>
+    <td class="t-free" title="$B3 (179) — no token">
+      <span class="code-num">$B3</span>
+    </td>
+    <td class="t-used" title="$B4 (180) — =">
+<a class="tk" href="../keywords/eq-400027.html">=</a>      <span class="code-num">$B4</span>
+    </td>
+    <td class="t-free" title="$B5 (181) — no token">
+      <span class="code-num">$B5</span>
+    </td>
+    <td class="t-used" title="$B6 (182) — &gt;">
+<a class="tk" href="../keywords/gt-400028.html">&gt;</a>      <span class="code-num">$B6</span>
+    </td>
+    <td class="t-free" title="$B7 (183) — no token">
+      <span class="code-num">$B7</span>
+    </td>
+    <td class="t-used" title="$B8 (184) — +">
+<a class="tk" href="../keywords/plus-400029.html">+</a>      <span class="code-num">$B8</span>
+    </td>
+    <td class="t-free" title="$B9 (185) — no token">
+      <span class="code-num">$B9</span>
+    </td>
+    <td class="t-used" title="$BA (186) — -">
+<a class="tk" href="../keywords/minus-400030.html">-</a>      <span class="code-num">$BA</span>
+    </td>
+    <td class="t-free" title="$BB (187) — no token">
+      <span class="code-num">$BB</span>
+    </td>
+    <td class="t-used" title="$BC (188) — *">
+<a class="tk" href="../keywords/star-400031.html">*</a>      <span class="code-num">$BC</span>
+    </td>
+    <td class="t-free" title="$BD (189) — no token">
+      <span class="code-num">$BD</span>
+    </td>
+    <td class="t-used" title="$BE (190) — /">
+<a class="tk" href="../keywords/slash-400032.html">/</a>      <span class="code-num">$BE</span>
+    </td>
+    <td class="t-free" title="$BF (191) — no token">
+      <span class="code-num">$BF</span>
+    </td>
+  </tr>
+  <tr><th>C_</th>
+    <td class="t-used" title="$C0 (192) — ^">
+<a class="tk" href="../keywords/caret-400033.html">^</a>      <span class="code-num">$C0</span>
+    </td>
+    <td class="t-free" title="$C1 (193) — no token">
+      <span class="code-num">$C1</span>
+    </td>
+    <td class="t-used" title="$C2 (194) — SGN">
+<a class="tk" href="../keywords/SGN-400034.html">SGN</a>      <span class="code-num">$C2</span>
+    </td>
+    <td class="t-free" title="$C3 (195) — no token">
+      <span class="code-num">$C3</span>
+    </td>
+    <td class="t-used" title="$C4 (196) — INT">
+<a class="tk" href="../keywords/INT-400035.html">INT</a>      <span class="code-num">$C4</span>
+    </td>
+    <td class="t-free" title="$C5 (197) — no token">
+      <span class="code-num">$C5</span>
+    </td>
+    <td class="t-used" title="$C6 (198) — ABS">
+<a class="tk" href="../keywords/ABS-400036.html">ABS</a>      <span class="code-num">$C6</span>
+    </td>
+    <td class="t-free" title="$C7 (199) — no token">
+      <span class="code-num">$C7</span>
+    </td>
+    <td class="t-used" title="$C8 (200) — LOG">
+<a class="tk" href="../keywords/LOG-400037.html">LOG</a>      <span class="code-num">$C8</span>
+    </td>
+    <td class="t-free" title="$C9 (201) — no token">
+      <span class="code-num">$C9</span>
+    </td>
+    <td class="t-used" title="$CA (202) — EXP">
+<a class="tk" href="../keywords/EXP-400038.html">EXP</a>      <span class="code-num">$CA</span>
+    </td>
+    <td class="t-free" title="$CB (203) — no token">
+      <span class="code-num">$CB</span>
+    </td>
+    <td class="t-used" title="$CC (204) — RND">
+<a class="tk" href="../keywords/RND-400039.html">RND</a>      <span class="code-num">$CC</span>
+    </td>
+    <td class="t-free" title="$CD (205) — no token">
+      <span class="code-num">$CD</span>
+    </td>
+    <td class="t-used" title="$CE (206) — USR">
+<a class="tk" href="../keywords/USR-400040.html">USR</a>      <span class="code-num">$CE</span>
+    </td>
+    <td class="t-free" title="$CF (207) — no token">
+      <span class="code-num">$CF</span>
+    </td>
+  </tr>
+  <tr><th>D_</th>
+    <td class="t-used" title="$D0 (208) — COS">
+<a class="tk" href="../keywords/COS-400041.html">COS</a>      <span class="code-num">$D0</span>
+    </td>
+    <td class="t-free" title="$D1 (209) — no token">
+      <span class="code-num">$D1</span>
+    </td>
+    <td class="t-used" title="$D2 (210) — SIN">
+<a class="tk" href="../keywords/SIN-400042.html">SIN</a>      <span class="code-num">$D2</span>
+    </td>
+    <td class="t-free" title="$D3 (211) — no token">
+      <span class="code-num">$D3</span>
+    </td>
+    <td class="t-used" title="$D4 (212) — ATN">
+<a class="tk" href="../keywords/ATN-400043.html">ATN</a>      <span class="code-num">$D4</span>
+    </td>
+    <td class="t-free" title="$D5 (213) — no token">
+      <span class="code-num">$D5</span>
+    </td>
+    <td class="t-free" title="$D6 (214) — no token">
+      <span class="code-num">$D6</span>
+    </td>
+    <td class="t-free" title="$D7 (215) — no token">
+      <span class="code-num">$D7</span>
+    </td>
+    <td class="t-free" title="$D8 (216) — no token">
+      <span class="code-num">$D8</span>
+    </td>
+    <td class="t-free" title="$D9 (217) — no token">
+      <span class="code-num">$D9</span>
+    </td>
+    <td class="t-free" title="$DA (218) — no token">
+      <span class="code-num">$DA</span>
+    </td>
+    <td class="t-free" title="$DB (219) — no token">
+      <span class="code-num">$DB</span>
+    </td>
+    <td class="t-free" title="$DC (220) — no token">
+      <span class="code-num">$DC</span>
+    </td>
+    <td class="t-free" title="$DD (221) — no token">
+      <span class="code-num">$DD</span>
+    </td>
+    <td class="t-free" title="$DE (222) — no token">
+      <span class="code-num">$DE</span>
+    </td>
+    <td class="t-free" title="$DF (223) — no token">
+      <span class="code-num">$DF</span>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="note legend"><span class="g-token swatch-g"></span> byte used as a token ·
+  <span class="swatch-g g-internal"></span> internal token (marker written by the tokenizer, not a keyword) ·
+  <span class="swatch-g g-unimpl"></span> token of a command that is not implemented (see its page) ·
+  ×n: the byte is used n times, depending on the context (hover for each) · only the rows in use are shown.</p>
+</div>
+</dialog>
+
+<dialog class="panel" id="operators" aria-labelledby="operators-title">
+  <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="operators">
+  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><a class="op" href="../entries/minus-400033.html">-</a> <small>change of sign</small><span class="sep"> </span><a class="op" href="../entries/plus-400034.html">+</a> <small>unary plus</small></td>
+      <td class="num">4</td>
+      <td></td></tr>
+  <tr><td class="num">2</td>
+      <td><a class="op" href="../entries/caret-400032.html">^</a></td>
+      <td class="num">3</td>
+      <td>left to right</td></tr>
+  <tr><td class="num">3</td>
+      <td><a class="op" href="../entries/star-400035.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-400036.html">/</a></td>
+      <td class="num">2</td>
+      <td>left to right</td></tr>
+  <tr><td class="num">4</td>
+      <td><a class="op" href="../entries/minus-400033.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-400034.html">+</a> <small>addition</small></td>
+      <td class="num">1</td>
+      <td>left to right</td></tr>
+  </tbody>
+</table>
+<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+</div>
+</dialog>
+
+<dialog class="panel" id="types" aria-labelledby="types-title">
+  <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Floating point</td><td></td>
+      <td>real</td>
+      <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
+      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>The only type. 4 bytes: exponent (signed byte, two's complement), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^exponent. Normalised: |mantissa| / 2^23 in [0.5, 1); zero has a zero mantissa. Not Microsoft Binary Format. Examples: 01 40 00 00 = 1, FF 80 00 00 = -0.5, 00 58 B9 0C = LN 2 (all the constant tables of the ROM decode to the expected values) [1]. Overflow gives OV; the smallest normalised magnitude is 0.5 * 2^-128.</td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="variables" aria-labelledby="variables-title">
+  <header><h2 id="variables-title">Variable types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Numeric variable</td><td>Floating point</td><td class="num">0</td>
+      <td>a letter, optionally followed by a letter or a digit; further letters and digits are read and ignored</td>
+      <td></td>
+      <td>2</td>
+      <td><code>A, B1, XY</code></td>
+      <td>Only the first two characters count: names that start with the same two are the same variable [1] (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
+  <tr><td>Numeric array</td><td>Floating point</td><td class="num">1</td>
+      <td>same names as the numeric variables; an element is written with one subscript in parentheses</td>
+      <td></td>
+      <td>2</td>
+      <td><code>A(5), B1(I)</code></td>
+      <td>One dimension. Without DIM an array is created with 11 elements (0 to 10) the first time it is used; DIM A(n) creates n+1 elements. Arrays and simple variables with the same name are separate [1].</td></tr>
+  </tbody>
+</table>
+<h3>Variables area in memory</h3>
+<p><strong>Before:</strong> nothing.
+<strong>After:</strong> <code>six $FF bytes (sentinel)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> Simple variables from VARTAB to ARYTAB, arrays from ARYTAB to STREND. CLEAR and DIM write six FFH bytes at STREND; before every statement the interpreter checks the first four, and gives OC if the stack has overwritten them. Free memory and the 8080 stack follow, the stack growing down from MEMTOP.</p>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>VARTAB</code> <small>(numeric variable)</small></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01CA</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First simple variable.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>ARYTAB</code> <small>(numeric array)</small></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01CC</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First array (= end of the simple variables).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>STREND</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01CE</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte after the arrays, where the six-byte sentinel is.</td><td>Out of memory (OC) when it would exceed the stack pointer minus 12 (routine at 0990H).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Numeric variable in memory</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">1</td>
+      <td>Second character</td><td></td><td>ASCII code of the second character of the name, 00H if there is none.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">1</td><td class="num">1</td>
+      <td>First character</td><td></td><td>ASCII code of the first letter.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">1</td>
+      <td>Exponent</td><td></td><td>Signed byte (two's complement).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">3</td><td class="num">3</td>
+      <td>Mantissa</td><td>big</td><td>24-bit two's complement, most significant byte first; value = mantissa / 2^23 * 2^exponent.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Numeric array in memory</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">1</td>
+      <td>Second character</td><td></td><td>As in the simple variables.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">1</td><td class="num">1</td>
+      <td>First character</td><td></td><td>As in the simple variables.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Size</td><td>little</td><td>Bytes of the elements that follow: 4 * number of elements (002CH = 44 for an array created without DIM).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">4</td><td class="num">variable</td>
+      <td>Elements</td><td></td><td>4 bytes each, same format as a simple variable's value (exponent, mantissa); element k at offset 4 + 4k. Zeroed when the array is created.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+</div>
+</dialog>
+
+<dialog class="panel" id="parameters" aria-labelledby="parameters-title">
+  <header><h2 id="parameters-title">Parameter types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>Line number</td><td>literal</td>
+      <td>numeric</td>
+      <td>Digits only (not an expression), 0 to 32759: a larger number gives SN (routine at 0540H).</td></tr>
+  <tr><td>Numeric literal</td><td>literal</td>
+      <td>numeric</td>
+      <td>Digits with an optional point and an exponent E with an optional sign.</td></tr>
+  <tr><td>String literal</td><td>literal</td>
+      <td>string</td>
+      <td>Enclosed in quotes; only in PRINT.</td></tr>
+  <tr><td>Numeric expression</td><td>expression</td>
+      <td>numeric</td>
+      <td></td></tr>
+  <tr><td>Numeric variable name</td><td>variable</td>
+      <td>numeric variable</td>
+      <td></td></tr>
+  <tr><td>Array name</td><td>array name</td>
+      <td>numeric array</td>
+      <td></td></tr>
+  <tr><td>Array element</td><td>array element</td>
+      <td>numeric array</td>
+      <td>E.g. A(3).</td></tr>
+  <tr><td>Free text</td><td>free text</td>
+      <td></td>
+      <td></td></tr>
+  <tr><td>Statement</td><td>statement</td>
+      <td></td>
+      <td></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="errors" aria-labelledby="errors-title">
+  <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <code>?SN ERROR IN 10</code> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</p></div><table>
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr id="err-SN"><td class="num">1</td>
+      <td class="nowrap"><code>?SN ERROR IN n</code></td><td>Syntax: a syntax check (RST 1) fails, a statement starts with a token that is not a statement, a name does not start with a letter, a line number is above 32759, IF without a relational operator, or something follows CLEAR or SCRATCH.</td></tr>
+  <tr id="err-RG"><td class="num">2</td>
+      <td class="nowrap"><code>?RG ERROR IN n</code></td><td>RETURN when the frame on top of the stack is not a GOSUB frame.</td></tr>
+  <tr id="err-OD"><td class="num">3</td>
+      <td class="nowrap"><code>?OD ERROR IN n</code></td><td>READ after the last DATA item.</td></tr>
+  <tr id="err-FC"><td class="num">4</td>
+      <td class="nowrap"><code>?FC ERROR IN n</code></td><td>USR when its vector at 004BH has not been patched; SIN, COS or ATN removed at cold start; LOG of a number &lt;= 0; a negative number raised to a non-integer power.</td></tr>
+  <tr id="err-OV"><td class="num">5</td>
+      <td class="nowrap"><code>?OV ERROR IN n</code></td><td>Floating-point overflow (multiplication, division, EXP and the power). This error also runs CLEAR.</td></tr>
+  <tr id="err-OC"><td class="num">6</td>
+      <td class="nowrap"><code>?OC ERROR IN n</code></td><td>Out of memory: no room for a line, a variable or an array (STREND above the stack pointer minus 12), or the stack has overwritten the sentinel at STREND (checked before every statement).</td></tr>
+  <tr id="err-US"><td class="num">7</td>
+      <td class="nowrap"><code>?US ERROR IN n</code></td><td>GOTO, GOSUB, ON...GOTO, IF...THEN or RUN to a line that does not exist.</td></tr>
+  <tr id="err-BS"><td class="num">8</td>
+      <td class="nowrap"><code>?BS ERROR IN n</code></td><td>Array subscript below 0 or above the last element.</td></tr>
+  <tr id="err-FN"><td class="num">9</td>
+      <td class="nowrap"><code>?FN ERROR IN n</code></td><td>NEXT names a variable that is not the one of the FOR frame on top of the stack.</td></tr>
+  <tr id="err-DD"><td class="num">10</td>
+      <td class="nowrap"><code>?DD ERROR IN n</code></td><td>DIM of an array that already exists (also one created without DIM).</td></tr>
+  <tr id="err-/0"><td class="num">11</td>
+      <td class="nowrap"><code>?/0 ERROR IN n</code></td><td>Division by zero.</td></tr>
+  <tr id="err-NF"><td class="num">12</td>
+      <td class="nowrap"><code>?NF ERROR IN n</code></td><td>NEXT when the frame on top of the stack is not a FOR frame.</td></tr>
+  <tr id="err-NP"><td class="num">13</td>
+      <td class="nowrap"><code>?NP ERROR IN n</code></td><td>RUN without a line number when there is no program.</td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="features" aria-labelledby="features-title">
+  <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p>1 not entered yet. 27 to verify.</p><table class="features">
+  <tbody>
+  <tr><th colspan="3">Program lines and statements</th></tr>
+  <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
+      <td><code>0-32759</code> <span class="tag warning">to verify</span></td>
+      <td>The parser of line numbers gives SN above 32759 (3275 * 10 + 9). Whether line 0 behaves like the others (CURLIN = 0 also means direct mode) is da verificare.</td>
+</tr>
+  <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
+  <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
+      <td><code>:</code> <span class="tag warning">to verify</span></td>
+      <td>CHRGET (RST 2) treats <code>:</code> like the end of the line.</td>
+</tr>
+  <tr id="feature-LET"><td>LET keyword</td>
+      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
+      <td>A statement that does not start with a token is an assignment.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Truth values</th></tr>
+  <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>Relational operators exist only in IF: a comparison has no value of its own.</td>
+</tr>
+  <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>Relational operators exist only in IF.</td>
+</tr>
+  <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
+      <td><em>not entered</em></td>
+      <td></td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Numbers</th></tr>
+  <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
+      <td><code>Rounding down (floor)</code> <span class="tag warning">to verify</span></td>
+      <td>INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">FOR loops</th></tr>
+  <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>FOR does not test the limit: the body always runs once.</td>
+</tr>
+  <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>The frame keeps the address of the variable; NEXT adds the step to its current value.</td>
+</tr>
+  <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Also negative. STEP 0: the loop ends only when the variable equals the limit.</td>
+</tr>
+  <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
+      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT without a variable closes the innermost loop.</td>
+</tr>
+  <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
+      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td>Limit and step are stored as values in the frame.</td>
+</tr>
+  <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
+      <td><code>First value past the limit</code> <span class="tag warning">to verify</span></td>
+      <td>The step is added and stored before the comparison: FOR I=1 TO 10 leaves I = 11.</td>
+</tr>
+  <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>NEXT looks only at the frame on top of the stack: NF if it is not a FOR frame, FN if its variable is not the one named; inner loops are not closed.</td>
+</tr>
+  <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
+      <td><code>Opens a nested loop</code> <span class="tag warning">to verify</span></td>
+      <td>FOR does not look for an open loop on the same variable: it always pushes a new frame.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Keyboard</th></tr>
+  <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Screen output</th></tr>
+  <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
+      <td><code>14 columns</code> <span class="tag warning">to verify</span></td>
+      <td>Comma in PRINT; the terminal line is broken at column 70.</td>
+</tr>
+  <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td></td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Arrays</th></tr>
+  <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
+      <td><code>0</code> <span class="tag warning">to verify</span></td>
+      <td>DIM A(n) creates A(0) to A(n).</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Strings</th></tr>
+  <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>No string variables: strings exist only as literals in PRINT.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Subroutines</th></tr>
+  <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Only memory limits the depth.</td>
+</tr>
+  <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>No check.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Operators</th></tr>
+  <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
+      <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
+      <td><code>&lt;</code>, <code>=</code> and <code>&gt;</code> are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs their bit masks (01H, 02H, 04H, table at 004EH), so <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are sequences of two tokens. Same loop in 8K 2.0 (FRMEVL, 09A9H). Read from the disassembly, not tested.</td>
+</tr>
+  <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms, because the order does not matter. Spaces between the characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code>, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly, not tested.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">Variable types</th></tr>
+  <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
+      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
+      <td>FLOAT32 is the only numeric type and has no suffix.</td>
+</tr>
+  <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
+      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where the type is fixed by the name alone (a trailing <code>$</code> gives a string); DEF there only defines FN functions.</td>
+</tr>
+  <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
+      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode.</td>
+</tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+
+<dialog class="panel" id="keys" aria-labelledby="keys-title">
+  <header><h2 id="keys-title">Keyboard codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td><kbd>A</kbd></td><td></td><td class="num">65</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>A</kbd></td><td>CTRL</td><td class="num">1<br><small title="ASCII control code SOH: Start of Heading">SOH</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 1. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>B</kbd></td><td></td><td class="num">66</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>B</kbd></td><td>CTRL</td><td class="num">2<br><small title="ASCII control code STX: Start of Text">STX</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 2. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>C</kbd></td><td></td><td class="num">67</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>C</kbd></td><td>CTRL</td><td class="num">3<br><small title="ASCII control code ETX: End of Text">ETX</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 3. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>D</kbd></td><td></td><td class="num">68</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>D</kbd></td><td>CTRL</td><td class="num">4<br><small title="ASCII control code EOT: End of Transmission">EOT</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 4. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>E</kbd></td><td></td><td class="num">69</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>E</kbd></td><td>CTRL</td><td class="num">5<br><small title="ASCII control code ENQ: Enquiry (also WRU (Teletype: &#39;Who are you?&#39;))">ENQ</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 5. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>F</kbd></td><td></td><td class="num">70</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>F</kbd></td><td>CTRL</td><td class="num">6<br><small title="ASCII control code ACK: Acknowledge">ACK</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 6. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>G</kbd></td><td></td><td class="num">71</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>G</kbd></td><td>CTRL</td><td class="num">7<br><small title="ASCII control code BEL: Bell">BEL</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 7. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>H</kbd></td><td></td><td class="num">72</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>H</kbd></td><td>CTRL</td><td class="num">8<br><small title="ASCII control code BS: Backspace">BS</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 8. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>I</kbd></td><td></td><td class="num">73</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>I</kbd></td><td>CTRL</td><td class="num">9<br><small title="ASCII control code HT: Horizontal Tab (also TAB)">HT</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 9. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>J</kbd></td><td></td><td class="num">74</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>J</kbd></td><td>CTRL</td><td class="num">10<br><small title="ASCII control code LF: Line Feed">LF</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 10. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>K</kbd></td><td></td><td class="num">75</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>K</kbd></td><td>CTRL</td><td class="num">11<br><small title="ASCII control code VT: Vertical Tab">VT</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 11. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>K</kbd></td><td>SHIFT</td><td class="num">91</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + K gives the character printed above the key.</td></tr>
+  <tr><td><kbd>K</kbd></td><td>SHIFT + CTRL</td><td class="num">27<br><small title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + K.</td></tr>
+  <tr><td><kbd>L</kbd></td><td></td><td class="num">76</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>L</kbd></td><td>CTRL</td><td class="num">12<br><small title="ASCII control code FF: Form Feed">FF</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 12. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>L</kbd></td><td>SHIFT</td><td class="num">92</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + L gives the character printed above the key.</td></tr>
+  <tr><td><kbd>L</kbd></td><td>SHIFT + CTRL</td><td class="num">28<br><small title="ASCII control code FS: File Separator">FS</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + L.</td></tr>
+  <tr><td><kbd>M</kbd></td><td></td><td class="num">77</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>M</kbd></td><td>CTRL</td><td class="num">13<br><small title="ASCII control code CR: Carriage Return (also RETURN)">CR</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 13. BASIC: ends the input line.</td></tr>
+  <tr><td><kbd>M</kbd></td><td>SHIFT</td><td class="num">93</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + M gives the character printed above the key.</td></tr>
+  <tr><td><kbd>M</kbd></td><td>SHIFT + CTRL</td><td class="num">29<br><small title="ASCII control code GS: Group Separator">GS</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + M.</td></tr>
+  <tr><td><kbd>N</kbd></td><td></td><td class="num">78</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>N</kbd></td><td>CTRL</td><td class="num">14<br><small title="ASCII control code SO: Shift Out">SO</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 14. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>N</kbd></td><td>SHIFT</td><td class="num">94</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + N gives the character printed above the key.</td></tr>
+  <tr><td><kbd>N</kbd></td><td>SHIFT + CTRL</td><td class="num">30<br><small title="ASCII control code RS: Record Separator">RS</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + N.</td></tr>
+  <tr><td><kbd>O</kbd></td><td></td><td class="num">79</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>O</kbd></td><td>CTRL</td><td class="num">15<br><small title="ASCII control code SI: Shift In">SI</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 15. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>O</kbd></td><td>SHIFT</td><td class="num">95</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + O gives the character printed above the key. BASIC: deletes the last character typed.</td></tr>
+  <tr><td><kbd>O</kbd></td><td>SHIFT + CTRL</td><td class="num">31<br><small title="ASCII control code US: Unit Separator">US</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + O.</td></tr>
+  <tr><td><kbd>P</kbd></td><td></td><td class="num">80</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>P</kbd></td><td>CTRL</td><td class="num">16<br><small title="ASCII control code DLE: Data Link Escape">DLE</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 16.</td></tr>
+  <tr><td><kbd>P</kbd></td><td>SHIFT</td><td class="num">64</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + P gives the character printed above the key. BASIC: cancels the line being typed.</td></tr>
+  <tr><td><kbd>P</kbd></td><td>SHIFT + CTRL</td><td class="num">0<br><small title="ASCII control code NUL: Null">NUL</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + P. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>Q</kbd></td><td></td><td class="num">81</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>Q</kbd></td><td>CTRL</td><td class="num">17<br><small title="ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype))">DC1</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 17.</td></tr>
+  <tr><td><kbd>R</kbd></td><td></td><td class="num">82</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>R</kbd></td><td>CTRL</td><td class="num">18<br><small title="ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype))">DC2</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 18.</td></tr>
+  <tr><td><kbd>S</kbd></td><td></td><td class="num">83</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>S</kbd></td><td>CTRL</td><td class="num">19<br><small title="ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))">DC3</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 19.</td></tr>
+  <tr><td><kbd>T</kbd></td><td></td><td class="num">84</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>T</kbd></td><td>CTRL</td><td class="num">20<br><small title="ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype))">DC4</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 20.</td></tr>
+  <tr><td><kbd>U</kbd></td><td></td><td class="num">85</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>U</kbd></td><td>CTRL</td><td class="num">21<br><small title="ASCII control code NAK: Negative Acknowledge">NAK</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 21.</td></tr>
+  <tr><td><kbd>V</kbd></td><td></td><td class="num">86</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>V</kbd></td><td>CTRL</td><td class="num">22<br><small title="ASCII control code SYN: Synchronous Idle">SYN</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 22.</td></tr>
+  <tr><td><kbd>W</kbd></td><td></td><td class="num">87</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>W</kbd></td><td>CTRL</td><td class="num">23<br><small title="ASCII control code ETB: End of Transmission Block">ETB</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 23.</td></tr>
+  <tr><td><kbd>X</kbd></td><td></td><td class="num">88</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>X</kbd></td><td>CTRL</td><td class="num">24<br><small title="ASCII control code CAN: Cancel">CAN</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 24.</td></tr>
+  <tr><td><kbd>Y</kbd></td><td></td><td class="num">89</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>Y</kbd></td><td>CTRL</td><td class="num">25<br><small title="ASCII control code EM: End of Medium">EM</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 25.</td></tr>
+  <tr><td><kbd>Z</kbd></td><td></td><td class="num">90</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>Z</kbd></td><td>CTRL</td><td class="num">26<br><small title="ASCII control code SUB: Substitute">SUB</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 26.</td></tr>
+  <tr><td><kbd>1</kbd></td><td></td><td class="num">49</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>1</kbd></td><td>SHIFT</td><td class="num">33</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>2</kbd></td><td></td><td class="num">50</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>2</kbd></td><td>SHIFT</td><td class="num">34</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>3</kbd></td><td></td><td class="num">51</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>3</kbd></td><td>SHIFT</td><td class="num">35</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>4</kbd></td><td></td><td class="num">52</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>4</kbd></td><td>SHIFT</td><td class="num">36</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>5</kbd></td><td></td><td class="num">53</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>5</kbd></td><td>SHIFT</td><td class="num">37</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>6</kbd></td><td></td><td class="num">54</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>6</kbd></td><td>SHIFT</td><td class="num">38</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>7</kbd></td><td></td><td class="num">55</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>7</kbd></td><td>SHIFT</td><td class="num">39</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>8</kbd></td><td></td><td class="num">56</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>8</kbd></td><td>SHIFT</td><td class="num">40</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>9</kbd></td><td></td><td class="num">57</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>9</kbd></td><td>SHIFT</td><td class="num">41</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>0</kbd></td><td></td><td class="num">48</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT and CTRL are both locked out on this key.</td></tr>
+  <tr><td><kbd>:</kbd></td><td></td><td class="num">58</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>:</kbd></td><td>SHIFT</td><td class="num">42</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>-</kbd></td><td></td><td class="num">45</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>-</kbd></td><td>SHIFT</td><td class="num">61</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>;</kbd></td><td></td><td class="num">59</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>;</kbd></td><td>SHIFT</td><td class="num">43</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>,</kbd></td><td></td><td class="num">44</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>,</kbd></td><td>SHIFT</td><td class="num">60</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>.</kbd></td><td></td><td class="num">46</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>.</kbd></td><td>SHIFT</td><td class="num">62</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>/</kbd></td><td></td><td class="num">47</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>/</kbd></td><td>SHIFT</td><td class="num">63</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
+  <tr><td><kbd>SPACE</kbd></td><td></td><td class="num">32</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT and CTRL are both locked out on this key.</td></tr>
+  <tr><td><kbd>RETURN</kbd></td><td></td><td class="num">13<br><small title="ASCII control code CR: Carriage Return (also RETURN)">CR</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as CTRL + M. BASIC: ends the input line.</td></tr>
+  <tr><td><kbd>LINE FEED</kbd></td><td></td><td class="num">10<br><small title="ASCII control code LF: Line Feed">LF</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as CTRL + J. BASIC: ignored by the line editor (code below 10H).</td></tr>
+  <tr><td><kbd>ESC</kbd></td><td></td><td class="num">27<br><small title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] The ESC key (note 6); also SHIFT + CTRL + K.</td></tr>
+  <tr><td><kbd>ALT MODE</kbd></td><td></td><td class="num">125</td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 5: on non-parity keyboards the ALT MODE key generates this code, which is not ESC ($1B).</td></tr>
+  <tr><td><kbd>RUBOUT</kbd></td><td></td><td class="num">127<br><small title="ASCII control code DEL: Delete (also RUBOUT (Teletype))">DEL</small></td>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Printed DELETE on the keyboard of figure 12. Blocked by CTRL. In BASIC 1.0 it does not delete: the key to delete is SHIFT + O (back arrow).</td></tr>
+  <tr><td><kbd>REPT</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Repeats the character being sent while it is held; no code of its own (5.16).</td></tr>
+  <tr><td><kbd>BREAK</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Opens the line (a long space), no code (5.15).</td></tr>
+  <tr><td><kbd>HERE IS</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).</td></tr>
+  <tr><td><kbd>SHIFT</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Two keys: inverts code element 5.</td></tr>
+  <tr><td><kbd>CTRL</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Clears code element 7 and blocks the keys with element 6 set.</td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="program" aria-labelledby="program-title">
+  <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p><strong>Before:</strong> <code>$00 (the byte before TXTTAB)</code>.
+<strong>After:</strong> <code>$00, $00 (a link of zero)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program starts where the interpreter ends, according to the answer to WANT SIN-COS-ATN? at cold start: 117FH (Y), 1016H (A: ATN removed), 0FA0H (otherwise: SIN, COS and ATN removed) [3].</p>
+<h3>Pointers and boundaries</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>TXTTAB</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01C8</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte of the first program line.</td><td>Set at cold start (117FH on the tape). Working name, as for all the pointers below.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>VARTAB</code></td>
+    <td>end</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01CA</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>First byte after the end link of the program (= start of the simple variables).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>CURLIN</code></td>
+    <td>current</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01C4</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Line number (not an address) of the current line; 0 in direct mode.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>LINPTR</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01C0</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Address of the line found by the line search; also the address of the variable just assigned by LET (read by FOR).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>TXTPTR_SAVE</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01C2</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Text pointer saved during the evaluation of an expression.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-mem">
+    <td><code>DATPTR</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01D0</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Position of the next DATA item; RESTORE sets it to TXTTAB-1.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-mem">
+    <td><code>MEMTOP</code></td>
+    <td>limit</td>
+    <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$01C6</code> <small>2 bytes, little-endian</small>
+</td>
+    <td>Top of memory: initial stack pointer, reloaded by CLEAR, RUN and after every error.</td><td>Set at cold start from the answer to MEMSIZ (number - 1); not a number: the word at 114AH, 1770H = top of a 6000-byte memory.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Program line</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">2</td>
+      <td>Link</td><td>little</td><td>Address of the next line; 0000H ends the program.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Line number</td><td>little</td><td>0 to 32759.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">4</td><td class="num">variable</td>
+      <td>Line text</td><td></td><td>Crunched text: reserved words as tokens 80H + 2 * index, other characters (spaces included) as typed; text between quotes and after REM (up to a colon) is not crunched.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">…</td><td class="num">1</td>
+      <td>Terminator</td><td></td><td>$00.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
+
+<dialog class="panel" id="control" aria-labelledby="control-title">
+  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="control">
+  <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr id="cs-FOR"><td>Counted loop</td>
+      <td>machine stack</td>
+      <td>The 8080 stack, shared with the interpreter, between the sentinel at STREND and MEMTOP.</td>
+      <td class="num">18</td>
+      <td>limited by memory</td>
+      <td>?OC ERROR IN n</td>
+      <td>?NF ERROR</td>
+      <td>FOR assigns the start value (through LET), evaluates limit and step once and pushes an 18-byte frame marked by the FOR token 82H, then goes on with the next statement: there is no test before the first pass. NEXT checks the frame on top of the stack (NF if it is not a FOR frame, FN if the variable named is another), adds the step, stores the variable, compares with the limit taking the sign of the step, and either goes back to the end of the FOR statement or removes the frame. FOR does not search the stack for an open loop on the same variable. Overflow is noticed by the sentinel check before the next statement (OC). Errors, RUN, CLEAR and entering a line reset the stack to MEMTOP. A GOTO out of a loop leaves its frame on the stack.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr id="cs-GOSUB"><td>Subroutine call</td>
+      <td>machine stack</td>
+      <td>The 8080 stack, shared with the interpreter, between the sentinel at STREND and MEMTOP.</td>
+      <td class="num">6</td>
+      <td>limited by memory</td>
+      <td>?OC ERROR IN n</td>
+      <td>?RG ERROR</td>
+      <td>GOSUB pushes a 6-byte frame marked by the GOSUB token 98H and jumps to the line. RETURN checks the frame on top of the stack (RG if it is not a GOSUB frame, for example an open FOR inside the subroutine), restores the line number and continues after the GOSUB statement. Only memory limits the depth; recursion is allowed.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+<h3>Counted loop: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">1</td>
+      <td>Unused</td><td></td><td>Low byte of the word that holds the marker.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">1</td><td class="num">1</td>
+      <td>Marker</td><td></td><td>82H, the FOR token.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Variable address</td><td>little</td><td>Address of the value of the loop variable.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">4</td><td class="num">1</td>
+      <td>Flags</td><td></td><td>Not used (pushed with PUSH PSW).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">5</td><td class="num">1</td>
+      <td>Step sign</td><td></td><td>01H positive, FFH negative, 00H zero.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">6</td><td class="num">4</td>
+      <td>Step</td><td></td><td>Value of STEP (1 if omitted). 4-byte number pushed as two words: in memory mantissa middle, mantissa low, exponent, mantissa high (neither big nor little endian).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">10</td><td class="num">4</td>
+      <td>Limit</td><td></td><td>Value after TO. 4-byte number pushed as two words: in memory mantissa middle, mantissa low, exponent, mantissa high (neither big nor little endian).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">14</td><td class="num">2</td>
+      <td>Line number</td><td>little</td><td>Line of the FOR statement (restored into CURLIN by NEXT).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">16</td><td class="num">2</td>
+      <td>Text pointer</td><td>little</td><td>End of the FOR statement (its 00H or <code>:</code>), where the next pass starts.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Subroutine call: fields of one entry</h3>
+<table>
+  <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td><td class="num">1</td>
+      <td>Unused</td><td></td><td>Low byte of the word that holds the marker.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">1</td><td class="num">1</td>
+      <td>Marker</td><td></td><td>98H, the GOSUB token.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">2</td><td class="num">2</td>
+      <td>Line number</td><td>little</td><td>Line of the GOSUB statement.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr><td class="num">4</td><td class="num">2</td>
+      <td>Text pointer</td><td>little</td><td>Position after the GOSUB token; RETURN skips the rest of the statement from there.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
+
+</div>
+</dialog>
+
+
+
+
+
+
+<dialog class="panel" id="tables" aria-labelledby="tables-title">
+  <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table class="table-status">
+  <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td rowspan="1">Glyphs</td>      <td><code>ALTAIR_8800</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No video output of its own: BASIC writes to a serial terminal chosen by the user (decision of Tassonomia, 2026-11-28).</td></tr>
+  <tr><td rowspan="1">Character codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Codes 0-127: what BASIC 1.0 does with each one [1] and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
+  <tr><td rowspan="1">Screen codes</td>      <td><code>ALTAIR_8800</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No video memory.</td></tr>
+  <tr><td rowspan="1">Keyboard codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>The keyboard of the Teletype ASR-33 (non-parity), the console of the Altair 8800 (stated by the editor), copied from data/dartmouth.py. BASIC has no function to read a key: the codes reach the line editor of INPUT and of direct mode, which uses RETURN, SHIFT + O (back arrow, delete) and SHIFT + P (@, cancel the line).</td></tr>
+  <tr><td rowspan="1">Error messages</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <code>?SN ERROR IN 10</code> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</td></tr>
+  <tr><td rowspan="1">Operator precedence</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal precedences from left to right; the unary minus applies to its operand first. Relational signs only in IF.</td></tr>
+  <tr><td rowspan="1">Variables in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Read from the disassembly (routine at 0882H).</td></tr>
+  <tr><td rowspan="1">Program in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Read from the disassembly (line entry at 0222H, relinking at 0283H).</td></tr>
+  <tr><td rowspan="1">Color codes and attributes</td>      <td><code>ALTAIR_8800</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No video output of its own.</td></tr>
+  <tr><td rowspan="1">Musical notes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No sound statements.</td></tr>
+  <tr><td rowspan="1">Firmware commands</td>      <td><code>ALTAIR_8800</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No monitor: the boot loader is entered from the front panel (readme [2]).</td></tr>
+  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-partial">partial</td>
+      <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not tested on an emulator and not checked against a manual.</td></tr>
+  </tbody>
+</table>
+<p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
+<p><strong>Examples:</strong> 40 of 40 entries have at least one usage example; 47 examples are still to be verified.</p>
+</div>
+</dialog>
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1796502711"></script>
+<script src="../static/search.js?v=1796502711"></script>
+<script src="../static/dialect.js?v=1796502711"></script>
+</body>
+</html>
