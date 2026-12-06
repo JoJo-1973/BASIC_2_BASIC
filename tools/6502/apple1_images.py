@@ -1,6 +1,6 @@
 """Builds the four Apple I BASIC images (4096 bytes at $E000) from the listings in data/sources/apple1/.
 
-    python3 apple1_images.py            -> images/apple1_C.bin, _D.bin, _H.bin, _N.bin
+    python3 apple1_images.py            -> data/sources/apple1/images/apple1_C.bin, _D.bin, _H.bin, _N.bin (local, not published)
 
 The listings are the source of truth; the images are derived files and can be rebuilt at any time.
 """
@@ -32,7 +32,7 @@ def build(dialect):
 
 
 def image_path(dialect):
-    return os.path.join(HERE, 'images', f'apple1_{dialect}.bin')
+    return os.path.join(SRC, 'images', f'apple1_{dialect}.bin')
 
 
 def ensure(dialect):
@@ -44,7 +44,7 @@ def ensure(dialect):
 
 
 if __name__ == '__main__':
-    os.makedirs(os.path.join(HERE, 'images'), exist_ok=True)
+    os.makedirs(os.path.join(SRC, 'images'), exist_ok=True)
     for d in LISTINGS:
         data = build(d)
         open(image_path(d), 'wb').write(data)

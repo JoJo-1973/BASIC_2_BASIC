@@ -1,0 +1,220 @@
+parent_code;child_code;kind;status;notes
+DARTMOUTH_BASIC_1ST_EDITION;DARTMOUTH_BASIC_2ND_EDITION;VERSION;VERIFIED;
+DARTMOUTH_BASIC_2ND_EDITION;DARTMOUTH_TELEBASIC_REV_1;VERSION;UNVERIFIED;"Placement by features and date (reserve 21); replaces the direct edge 2nd -> 3rd edition of the previous tree."
+DARTMOUTH_TELEBASIC_REV_1;DARTMOUTH_BASIC_3RD_EDITION;VERSION;UNVERIFIED;"Placement by features and date (reserve 21): the compiler has part of the 3rd edition features; Kurtz says Dartmouth stopped developing the 3rd edition in 1965, so it may be an incomplete state of the 3rd edition instead of its ancestor."
+DARTMOUTH_BASIC_3RD_EDITION;DARTMOUTH_BASIC_4TH_EDITION;VERSION;VERIFIED;
+DARTMOUTH_BASIC_2ND_EDITION;CARD_BASIC;DESCENT;VERIFIED;Card BASIC is the 2nd edition run from punched cards (October 1964 manual, read by the database chat).
+DARTMOUTH_BASIC_4TH_EDITION;DARTMOUTH_BASIC_5TH_EDITION;VERSION;UNVERIFIED;"Implied by the family heading ""Dartmouth (continuation)""; not drawn as an arrow in the tree."
+DARTMOUTH_BASIC_5TH_EDITION;DARTMOUTH_BASIC_6TH_EDITION;VERSION;VERIFIED;
+DARTMOUTH_BASIC_6TH_EDITION;DARTMOUTH_BASIC_7TH_EDITION;VERSION;VERIFIED;Year of the 7th edition to be checked (1979 in the tree, 1980 in an earlier table note).
+DARTMOUTH_BASIC_6TH_EDITION;SBASIC;DESCENT;VERIFIED;SBASIC is a precompiler on the 6th edition (Garland, 1975-76).
+DARTMOUTH_BASIC_7TH_EDITION;TRUE_BASIC;DESCENT;VERIFIED;True BASIC starts from the 7th edition (Kemeny and Kurtz, 1983-85).
+DARTMOUTH_BASIC_1ST_EDITION;GE_TIME_SHARING_BASIC_MARK_I;DESCENT;VERIFIED;"The tree says ""from Dartmouth (family 0)"" without naming an edition: attached to the earliest one. GE sold the Dartmouth system from 1965 on the GE-265."
+HONEYWELL_DTSS_GCOS_BASIC;HONEYWELL_DPS_6_BASIC;DESCENT;UNVERIFIED;
+WANG_BASIC_2200;WANG_BASIC_2;VERSION;VERIFIED;BASIC-2 introduced in 1976 with the 2200VP.
+TSS_8_BASIC_PDP_8;BASIC_PLUS;DESCENT;VERIFIED;Based on BASIC-8 of TSS/8, with additions from JOSS and in part FOCAL (Wikipedia BASIC-PLUS).
+BASIC_PLUS;BASIC_PLUS_2;REWRITE;VERIFIED;"Rewritten by EGH as a compiler (RSTS/E and RSX-11); year 1976 to be checked."
+BASIC_PLUS_2;VAX_BASIC;PORT;VERIFIED;Port of BASIC-PLUS-2 to VAX-11/VMS.
+VAX_BASIC;DEC_BASIC_COMPAQ_BASIC_HP_BASIC_FOR_OPENVMS;VERSION;VERIFIED;"Same product renamed with the owner (DEC, Compaq, HP; now VSI BASIC)."
+HP_9830A_BASIC;ROCKY_MOUNTAIN_BASIC_HP_BASIC;DESCENT;DOUBT;"Reserve 4: degree of kinship 9830 -> RMB; the 9835/9845 ran RMB (Wikipedia)."
+HP_9830A_BASIC;HP_SERIES_80_TECHNICAL_BASIC;DESCENT;DOUBT;"Reserve 4: Wikipedia says the Series 80 was born from the 9800 series; degree of kinship differs from the RMB line."
+ROCKY_MOUNTAIN_BASIC_HP_BASIC;BT_BASIC;DESCENT;VERIFIED;BT-Basic is an RMB implementation for test equipment (Wikipedia RMB).
+HP_SERIES_80_TECHNICAL_BASIC;HP_75C_D_BASIC;DESCENT;DOUBT;"Only from a forum post (""reduced HP-85, dialect similar to the Series 80""); Wikipedia declares no derivation."
+MBASIC_BASIC_80;HP_2647_BASIC;DESCENT;VERIFIED;"""Essentially Microsoft BASIC with plotting commands of the 9830"" (Wikipedia)."
+PALO_ALTO_TINY_BASIC;LEVEL_I_BASIC_TRS_80;DESCENT;VERIFIED;Adaptation of Palo Alto Tiny BASIC.
+LEVEL_I_BASIC_TRS_80;GALAKSIJA_BASIC;DESCENT;VERIFIED;"Reserve 2: partly based on Level I code, which the author believed to be Microsoft BASIC; the tree follows the text, not the infobox."
+PALO_ALTO_TINY_BASIC;BALLY_BASIC_ASTRO_BASIC;DESCENT;VERIFIED;Expansion of Palo Alto Tiny BASIC by Jamie Fenton.
+NIBL;6502_TINY_BASIC_2023;DESCENT;VERIFIED;
+6800_TINY_BASIC;ENHANCED_6800_TINY_BASIC;DESCENT;UNVERIFIED;"Tree has it verified; the table row is still ""to verify""."
+TBI68K;ARDUINO_BASIC;DESCENT;VERIFIED;
+ARDUINO_BASIC;TINYBASIC_PLUS;DESCENT;VERIFIED;
+1802_TINY_BASIC;RCA_VIP_VP700_TINY_BASIC;DESCENT;VERIFIED;Reserve 13: order of the 6800 and 1802 versions disputed between sources.
+RCA_VIP_VP700_TINY_BASIC;TMSI_TINY_BASIC;DESCENT;VERIFIED;
+ALTAIR_BASIC;MBASIC_BASIC_80;DESCENT;VERIFIED;"Altair BASIC was the start of the Microsoft BASIC range (Wikipedia Altair BASIC); the page does not name BASIC-80."
+MBASIC_BASIC_80;EXTENDED_BASIC_80;DESCENT;UNVERIFIED;Listed in the MBASIC bullet of the tree.
+MBASIC_BASIC_80;BASCOM;DESCENT;UNVERIFIED;"Compiler for BASIC-80; listed in the MBASIC bullet of the tree."
+MBASIC_BASIC_80;NCR_BASIC_PLUS_6;DESCENT;UNVERIFIED;
+MBASIC_BASIC_80;TRS_80_LEVEL_II_BASIC;DESCENT;VERIFIED;Developed by Microsoft for Tandy (1978).
+TRS_80_LEVEL_II_BASIC;TRS_80_MODEL_III_BASIC;VERSION;UNVERIFIED;"Deduced from Level II; not read directly."
+TRS_80_MODEL_III_BASIC;TRS_80_MODEL_4_BASIC;VERSION;UNVERIFIED;
+TRS_80_LEVEL_II_BASIC;COLOUR_GENIE_BASIC;DESCENT;DOUBT;"Sources only say ""compatible""; derivation not proven."
+MBASIC_BASIC_80;NASCOM_ROM_BASIC;DESCENT;VERIFIED;Microsoft 8K BASIC, rights bought by Nascom.
+MBASIC_BASIC_80;EXIDY_SORCERER_STANDARD_BASIC;DESCENT;VERIFIED;
+MBASIC_BASIC_80;AQUARIUS_BASIC_EXTENDED_MICROSOFT_BASIC;DESCENT;VERIFIED;Reduced Microsoft BASIC in ROM.
+AQUARIUS_BASIC_EXTENDED_MICROSOFT_BASIC;USB_BASIC_MX_BASIC_AQUARIUS;DESCENT;VERIFIED;Modern ROMs of the Micro Expander/MX (2016-2023).
+MBASIC_BASIC_80;SPECTRAVIDEO_EXTENDED_BASIC_SV_BASIC;DESCENT;VERIFIED;"""Version of Microsoft Extended BASIC"" (Wikipedia)."
+MBASIC_BASIC_80;MSX_BASIC_1_0_4_1;DESCENT;VERIFIED;Extended version of MBASIC 4.5.
+SPECTRAVIDEO_EXTENDED_BASIC_SV_BASIC;MSX_BASIC_1_0_4_1;DESCENT;DOUBT;Reserve 7: SV BASIC -> MSX has no confirmation.
+MBASIC_BASIC_80;N_BASIC_PC_8001;DESCENT;VERIFIED;Variant of Microsoft Disk BASIC 4.51 written in Seattle for NEC.
+N_BASIC_PC_8001;N80_N80SR_BASIC;VERSION;VERIFIED;
+MBASIC_BASIC_80;N60_N66_BASIC;DESCENT;UNVERIFIED;
+MBASIC_BASIC_80;N88_BASIC;DESCENT;UNVERIFIED;
+MBASIC_BASIC_80;N82_BASIC_PC_8201;DESCENT;VERIFIED;Microsoft BASIC-80 (N82 version).
+MBASIC_BASIC_80;KYOTRONIC_KC_85_TRS_80_MODEL_100_BASIC;DESCENT;VERIFIED;
+MBASIC_BASIC_80;OLIVETTI_M10_BASIC;DESCENT;VERIFIED;
+MBASIC_BASIC_80;EPSON_BASIC_HX_20;DESCENT;DOUBT;Reserve 5: the Microsoft developer is confirmed, the core (BASIC-68 or -69) is not.
+MBASIC_BASIC_80;CANON_X_07_BASIC;DESCENT;VERIFIED;
+MBASIC_BASIC_80;BASIC_Z8000;DESCENT;UNVERIFIED;"Placed in branch 6a of the tree; exact parent not stated."
+MBASIC_BASIC_80;OLIVETTI_M20_BASIC_PCOS;DESCENT;VERIFIED;Microsoft BASIC 5.2 (secondary source).
+BASIC_Z8000;OLIVETTI_M20_BASIC_PCOS;DESCENT;DOUBT;Reserve 5: M20 BASIC as an implementation of BASIC-Z8000 is an inference.
+TRS_80_LEVEL_II_BASIC;VTECH_LASER_100_110_BASIC;DESCENT;DOUBT;Reserve 14: sources disagree (TRS-80 Model I ROM or CoCo ROM).
+COLOR_BASIC_EXTENDED_DISK_SUPER_EXTENDED;VTECH_LASER_100_110_BASIC;DESCENT;DOUBT;Reserve 14: sources disagree (TRS-80 Model I ROM or CoCo ROM).
+TRS_80_LEVEL_II_BASIC;VTECH_LASER_200_210_310_VZ200_VZ300_BASIC;DESCENT;VERIFIED;Level II BASIC modified, commands rewritten by VTech.
+MBASIC_BASIC_80;COMPUCOLOR_BASIC;DESCENT;DOUBT;"""Clone of Microsoft BASIC for 8080"" (Wikipedia); derivation from Microsoft code not proven."
+MBASIC_BASIC_80;PHILIPS_P2000_BASIC;DESCENT;VERIFIED;One of the cartridges contained Microsoft BASIC.
+MBASIC_BASIC_80;BASIC_86;DESCENT;UNVERIFIED;"Implied by branch 6b of the tree; no arrow drawn."
+BASIC_86;IBM_CASSETTE_DISK_BASIC_BASICA_CARTRIDGE_BASIC;DESCENT;VERIFIED;Microsoft BASIC licensed to IBM.
+IBM_CASSETTE_DISK_BASIC_BASICA_CARTRIDGE_BASIC;GW_BASIC;DESCENT;VERIFIED;
+GW_BASIC;QUICKBASIC;DESCENT;UNVERIFIED;
+QUICKBASIC;BASIC_COMPILER_6_0_PDS_7_X;DESCENT;UNVERIFIED;
+BASIC_COMPILER_6_0_PDS_7_X;QBASIC;DESCENT;UNVERIFIED;
+ALTAIR_BASIC;MICROSOFT_BASIC_FOR_MACINTOSH;DESCENT;UNVERIFIED;"Branch 6b of the tree; exact parent not stated, attached to the family root."
+ALTAIR_BASIC;AMIGABASIC;DESCENT;UNVERIFIED;"Branch 6b of the tree; exact parent not stated, attached to the family root."
+MBASIC_BASIC_80;6502_BASIC_KIM_1_TARGET;PORT;VERIFIED;"Port of the BASIC-80 8K, summer 1976; one source (m6502.asm) generates KIM-1, OSI, PET and Apple II targets."
+6502_BASIC_KIM_1_TARGET;OSI_BASIC;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;MICROTAN_BASIC;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;AIM_65_SYM_1_BASIC;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;APPLESOFT_I_II_ROM;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;COMMODORE_BASIC_1_0;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;ATARI_MICROSOFT_BASIC_I_II;DESCENT;VERIFIED;
+6502_BASIC_KIM_1_TARGET;INTELLIVISION_KEYBOARD_COMPONENT_BASIC;DESCENT;VERIFIED;Can be rebuilt from the Microsoft 6502 source (msbasic).
+6502_BASIC_KIM_1_TARGET;LASER_128_BASIC_APPLESOFT_COMPATIBLE;LICENSED;VERIFIED;"BASIC licensed by Microsoft; compatibility with Applesoft is not descent (see relations)."
+6502_BASIC_KIM_1_TARGET;ORIC_1_BASIC_V1_0;DESCENT;DOUBT;"Declared only by a period magazine and the ""MICROSOFT!"" Easter egg; Wikipedia does not state it."
+COMMODORE_BASIC_1_0;COMMODORE_BASIC_2_0;VERSION;VERIFIED;
+COMMODORE_BASIC_2_0;COMMODORE_BASIC_4_0;VERSION;VERIFIED;
+COMMODORE_BASIC_4_0;COMMODORE_BASIC_4_PLUS;VERSION;UNVERIFIED;
+COMMODORE_BASIC_2_0;COMMODORE_BASIC_2_1;VERSION;UNVERIFIED;
+COMMODORE_BASIC_2_0;COMMODORE_BASIC_2_2_C64GS;VERSION;VERIFIED;A 1990 revision of V2 (the tree corrects the 1982 of the Gemini files, which was the V2 ROM date).
+COMMODORE_BASIC_4_0;COMMODORE_BASIC_3_5;DESCENT;DOUBT;The chain 4.0 -> 3.5 is not confirmed.
+COMMODORE_BASIC_3_5;COMMODORE_364_V364_BASIC_3_5_WITH_SPEECH_COMMANDS_PROTOTYPE;DESCENT;VERIFIED;Literal reading of the tree chain 3.5 -> C364 -> 3.6 -> 7.0.
+COMMODORE_364_V364_BASIC_3_5_WITH_SPEECH_COMMANDS_PROTOTYPE;COMMODORE_BASIC_3_6;DESCENT;DOUBT;"Literal reading of the tree chain; the link C364 -> 3.6 is doubtful."
+COMMODORE_BASIC_3_6;COMMODORE_BASIC_7_0;DESCENT;UNVERIFIED;Literal reading of the tree chain.
+COMMODORE_BASIC_7_0;BASIC_7_80;DESCENT;DOUBT;"Only a forum source; the author's site was not consulted."
+COMMODORE_BASIC_7_0;BASIC_8_0_C128;DESCENT;VERIFIED;Extension of BASIC 7.0 for the VDC 80-column graphics.
+COMMODORE_BASIC_7_0;VDC_BASIC;DESCENT;UNVERIFIED;"Extension ""Basic v7"" for the VDC; link with BASIC 7.80 not proven."
+COMMODORE_BASIC_10_0_C65;BASIC_65_MEGA65;DESCENT;VERIFIED;Improved version of BASIC 10.
+COMMODORE_BASIC_2_0;SUPER_EXPANDER_VIC_20;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;PROGRAMMER_S_AID_VIC_20;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;SIMONS_BASIC;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;SUPER_EXPANDER_64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;SUPERBASIC_64_COMPUTE;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;GRAPHICS_BASIC_C64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;ULTRABASIC_64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;SCREEN_GRAPHICS_64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;WATERLOO_STRUCTURED_BASIC_VIC_20_C64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;LASER_BASIC_OCEAN_C64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;METABASIC_64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;VICTREE_SKYLES;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;S_A_M_SOFTWARE_AUTOMATIC_MOUTH_FOR_C64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;BASOTTER_C64_PLUS_1520_PLOTTER;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
+COMMODORE_BASIC_2_0;FINAL_CARTRIDGE_III_BASIC_EXTENSION;DESCENT;UNVERIFIED;"petcat flag f; producer and authors to be verified."
+COMMODORE_BASIC_2_0;MAX_BASIC_MINI_BASIC_I;DESCENT;UNVERIFIED;MAX BASIC is the full V2, Mini BASIC I a reduced V2.
+SIMONS_BASIC;SIMONS_BASIC_EXTENSION_SIMONS_BASIC_2;DESCENT;VERIFIED;Needs the original Simons' BASIC cartridge.
+SIMONS_BASIC;TUNED_SIMONS_BASIC_TSB;DESCENT;VERIFIED;Extension of Simons' BASIC by Arndt Dettke, 1986.
+ORIC_1_BASIC_V1_0;ORIC_ATMOS_BASIC_V1_1;VERSION;VERIFIED;
+ORIC_ATMOS_BASIC_V1_1;PRAVETZ_8D_BASIC;DESCENT;VERIFIED;ROM patched for the Latin and Cyrillic alphabets.
+ORIC_ATMOS_BASIC_V1_1;NOVA_64_BASIC;DESCENT;UNVERIFIED;"Clone of the Atmos; BASIC not described."
+ORIC_ATMOS_BASIC_V1_1;TELESTRAT_HYPER_BASIC;DESCENT;DOUBT;Derivation from the Atmos BASIC is not declared.
+ORIC_ATMOS_BASIC_V1_1;STRATOS_IQ164_BASIC;DESCENT;DOUBT;BASIC not named by the source.
+MBASIC_BASIC_80;BASIC_68;PORT;UNVERIFIED;Implied by branch 6d of the tree.
+MBASIC_BASIC_80;BASIC_69;PORT;UNVERIFIED;Implied by branch 6d of the tree.
+BASIC_68;ALTAIR_680_BASIC;DESCENT;VERIFIED;
+ALTAIR_680_BASIC;SWTPC_8K_BASIC;DESCENT;DOUBT;"GRT 1978 edition is the Altair 680 BASIC implemented on the SWTPC 6800; amateur source."
+BASIC_68;MICROCOLOR_BASIC_MC_10_ALICE;DESCENT;UNVERIFIED;"Listed under BASIC-68 in the tree; the table says ""same family as Color BASIC""."
+BASIC_69;COLOR_BASIC_EXTENDED_DISK_SUPER_EXTENDED;DESCENT;VERIFIED;
+BASIC_69;DRAGON_BASIC;DESCENT;UNVERIFIED;"Derivation from BASIC-69 not verified in the tree; the table says Microsoft (Extended Color BASIC)."
+BASIC_69;THOMSON_BASIC_1_0_128_512;DESCENT;DOUBT;Reserve 3: Thomson BASIC 1.0 = MS BASIC-69, a single source.
+GAME_BASIC_DRAFT;APPLE_I_BASIC;DESCENT;VERIFIED;Game BASIC was only a paper draft, never implemented.
+APPLE_I_BASIC;APPLE_I_BASIC_A_B;VERSION;UNVERIFIED;"The node ""Apple I BASIC"" stands for the dialect; A and B are its first versions (witness testimony only)."
+APPLE_I_BASIC_A_B;APPLE_I_BASIC_C;VERSION;UNVERIFIED;
+APPLE_I_BASIC_C;APPLE_I_BASIC_D;VERSION;VERIFIED;Facts from byte comparison and a non-independent emulator: inferred until checked (reserve 20).
+APPLE_I_BASIC_D;APPLE_I_BASIC_HUSTON;VERSION;VERIFIED;"D plus 69 bytes; author of the working ^ operator not declared."
+APPLE_I_BASIC_D;APPLE_I_BASIC_NELSON_S_PATCH;DESCENT;VERIFIED;"D plus 68 bytes; attribution to Larry Nelson is a forum deduction (reserve 20)."
+APPLE_I_BASIC_D;INTEGER_BASIC;DESCENT;VERIFIED;"The name ""Integer BASIC"" becomes official with the Apple II."
+APPLE_BUSINESS_BASIC;GS_BASIC;PORT;VERIFIED;Port of Business BASIC to the Apple IIGS.
+CROMEMCO_16K_EXTENDED_32K_STRUCTURED_BASIC;ATARI_BASIC_REV_A_B_C;PORT;VERIFIED;"Wikipedia: ""essentially a pared-down version of Cromemco BASIC ported to the 6502""."
+ATARI_BASIC_REV_A_B_C;BASIC_A_PLUS;DESCENT;VERIFIED;
+BASIC_A_PLUS;BASIC_XL;DESCENT;VERIFIED;
+BASIC_XL;BASIC_XE;DESCENT;VERIFIED;
+ATARI_BASIC_REV_A_B_C;TURBO_BASIC_XL;DESCENT;VERIFIED;
+TI_BASIC_TI_99_4_99_4A;TI_EXTENDED_BASIC;DESCENT;VERIFIED;Cartridge, 1981.
+TI_BASIC_TI_99_4_99_4A;TI_99_2_BASIC;DESCENT;UNVERIFIED;Prototypes only.
+TI_EXTENDED_BASIC;TI_99_8_EXTENDED_BASIC_II;DESCENT;UNVERIFIED;Prototypes only (reserve 15).
+TI_EXTENDED_BASIC;TOMY_BASIC;DESCENT;DOUBT;Reserve 1: strong clues (tokens, syntax, memory use), no formal source.
+SINCLAIR_4K_BASIC_ZX80;SINCLAIR_8K_BASIC_ZX81;DESCENT;VERIFIED;
+SINCLAIR_8K_BASIC_ZX81;SINCLAIR_48_BASIC;DESCENT;VERIFIED;
+SINCLAIR_48_BASIC;SINCLAIR_128_PLUS_3_BASIC;DESCENT;VERIFIED;
+SINCLAIR_48_BASIC;BETA_BASIC;DESCENT;VERIFIED;Spectrum extension.
+SINCLAIR_48_BASIC;YS_MEGABASIC;DESCENT;VERIFIED;YS MegaBasic, Spectrum extension.
+SINCLAIR_48_BASIC;LASER_BASIC;DESCENT;VERIFIED;Spectrum extension (Oasis Software / Ocean).
+LOCOMOTIVE_BASIC_AMSTRAD_BASIC_1_0_1_1;LASER_BASIC;DESCENT;VERIFIED;The CPC version of Laser BASIC extends Amstrad BASIC (Laser Compiler manual).
+ACORN_SYSTEM_BASIC;ATOM_BASIC;DESCENT;UNVERIFIED;
+ATOM_BASIC;ATOM_BASIC_FLOATING_POINT_EXTENSION;DESCENT;VERIFIED;Optional 4 KB ROM with 9-digit floating point.
+ATOM_BASIC;BBC_BASIC_I_VI;DESCENT;VERIFIED;
+MALLARD_BASIC;LOCOMOTIVE_BASIC_AMSTRAD_BASIC_1_0_1_1;DESCENT;DOUBT;"Reserve 11: direction Mallard <-> Locomotive disputed; the tree adopts the strongest source (cpcwiki 2024 + Wikipedia)."
+LOCOMOTIVE_BASIC_AMSTRAD_BASIC_1_0_1_1;LOCOMOTIVE_BASIC_2;VERSION;VERIFIED;BASIC-2 for GEM (Amstrad PC1512/1640).
+BASIC_FOUR_BASIC;DATA_GENERAL_BUSINESS_BASIC;DESCENT;VERIFIED;"""Based on a version from MAI Basic Four"" (Wikipedia); year not confirmed."
+BASIC_FOUR_BASIC;OPEN_BASIC;DESCENT;VERIFIED;
+DATA_GENERAL_BUSINESS_BASIC;B32_BUSINESS_BASIC;DESCENT;VERIFIED;
+POINT_4_IRIS_BASIC;UNIBASIC;DESCENT;DOUBT;"""Derivative of it"" (Wikipedia Business BASIC), marked doubtful in the tree."
+BASIC_E;CBASIC_CBASIC_2;DESCENT;VERIFIED;
+CBASIC_CBASIC_2;CB80_CB86;DESCENT;VERIFIED;
+NORTH_STAR_BASIC;BAZIC;DESCENT;VERIFIED;Rewrite using Z80 instructions.
+BENTON_HARBOR_BASIC;EXTENDED_BENTON_HARBOR_BASIC;DESCENT;VERIFIED;
+HU_BASIC;SHARP_X1_BASIC_HU_BASIC;DESCENT;VERIFIED;Loaded from tape on the X1.
+SHARP_X1_BASIC_HU_BASIC;FAMILY_BASIC_NS_HUBASIC;DESCENT;DOUBT;"Reserve 10: Family BASIC ""based on the MZ-80 Hu-BASIC"" has a citation-needed tag in Wikipedia."
+QUEST_SUPER_BASIC;COMX_BASIC;DESCENT;DOUBT;"Reserve 9: ""most likely"" derived from Quest Super BASIC (emma02)."
+QUEST_SUPER_BASIC;PECOM_BASIC;DESCENT;DOUBT;"Reserve 9: ""most likely"" derived from Quest Super BASIC (emma02)."
+QUEST_SUPER_BASIC;TELMAC_SBASIC;DESCENT;DOUBT;"Reserve 9: ""most likely"" derived from Quest Super BASIC (emma02)."
+QUEST_SUPER_BASIC;RCA_BASIC3;DESCENT;DOUBT;"Reserve 9: same author (Ron Cenker) according to the Super BASIC banners and the BASIC3 manual extract; derivation declared by no source read."
+COMMODORE_BASIC_2_0;COMMANDER_X16_BASIC;DESCENT;VERIFIED;"BASIC and KERNAL derived from the C64 ones; core is Microsoft BASIC under licence; it does not descend from 7.0."
+EHBASIC;EHBASIC_FOR_APPLE_1_OSI_1P_CC65;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_FOR_REPLICA_I;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_DURANGO_X;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_2_22_PATCHED_DORMANN;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_PATCHED_WITH_BUILD_SYSTEM_LGB;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_FOR_SYMON;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_FOR_RP6502;DESCENT;VERIFIED;
+EHBASIC;BEEHBASIC;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_FOR_VM65;DESCENT;VERIFIED;
+EHBASIC;EHBASIC_FOR_KIM_1;DESCENT;UNVERIFIED;From a forum post (Carl Myerholtz).
+COMMODORE_BASIC_2_0;ATBASIC_PETCAT_A;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;KIPPER_BASIC_PETCAT_BK;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BLARG_PETCAT_BLARG;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASIC_ON_BAILS_PETCAT_BOB;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASEX_PETCAT_BSX;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;WARSAW_BASIC_PETCAT_BWARSAW;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;WS_BASIC_E_WS_BASIC_FINAL_PETCAT_BWS_BWSF;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;DRAGO_BASIC_V2_2_PETCAT_DRAGO;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;EVE_BASIC_PETCAT_EVE;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;EXPANDED_BASIC_C64_PETCAT_EXP64;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;GAME_BASIC_C64_PETCAT_GAME;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASIC_LIGHTNING_PETCAT_LIGHTNING;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;MAGIC_BASIC_PETCAT_MAGIC;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;PEGASUS_BASIC_V4_0_PETCAT_PEGASUS;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;REU_BASIC_PETCAT_REU;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;SPEECH_BASIC_V2_7_PETCAT_SPEECH;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;SUPER_BASIC_C64_PETCAT_SUPERBAS;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;SUPERGRAFIK_64_PETCAT_SUPERGRA;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;SUPER_EXPANDER_CHIP_PETCAT_SXC;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;THE_TOOL_64_PETCAT_TT64;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;XBASIC_PETCAT_XBASIC;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;EASY_BASIC_VIC_20_PETCAT_EASY;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;EXPANDED_BASIC_VIC_20_PETCAT_EXP20;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;MIGHTY_BASIC_VIC_20_PETCAT_MIGHTY;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;TURTLE_BASIC_VIC_20_PETCAT_TURTLE;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASIC_4_0_EXTENSION_C64_PETCAT_4E;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASIC_4_0_EXTENSION_VIC_20_PETCAT_4V;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_2_0;BASIC_5_0_EXTENSION_VIC_20_PETCAT_5;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+COMMODORE_BASIC_7_0;BASIC_7_1_EXTENSION_C128_PETCAT_71;DESCENT;UNVERIFIED;"Extension of the stock BASIC of the platform; the only source read (petcat list) names the dialect and the platform, not its code lineage."
+ALTAIR_BASIC;ALTAIR_BASIC_1_0;VERSION;UNVERIFIED;"Earliest known version of the dialect (deramp note); the 1975 Wikipedia date for 2.0 is not the first release."
+ALTAIR_BASIC_1_0;ALTAIR_BASIC_2_0;VERSION;UNVERIFIED;"Chronological succession only (1.0 announced April 1975, 2.0 July 1975); whether the 4K and 8K lines both derive from 1.0 is open (the note says only that space-saving optimizations came later)."
+COMX_BASIC;COMX_BASIC_V1_04_HSDC;VERSION;VERIFIED;"Version numbers of the banners; 950 bytes of difference from V1.03."
+PECOM_BASIC;PECOM_32_BASIC;VERSION;VERIFIED;ROM banners.
+PECOM_BASIC;PECOM_64_BASIC_FIRST_ROM;VERSION;VERIFIED;ROM banners.
+PECOM_64_BASIC_FIRST_ROM;PECOM_64_BASIC_4_0;VERSION;VERIFIED;"Version numbers of the banners; 950 bytes of difference."
+TELMAC_SBASIC;TELMAC_SBASIC_EXPANSION_ROM_1;DESCENT;VERIFIED;Expansion of SBASIC (emma02).
+TELMAC_SBASIC;TELMAC_SBASIC_EXPANSION_ROM_2;DESCENT;UNVERIFIED;"Expansion of SBASIC (emma02); the ROM was not read."
+COMX_BASIC;COMX_DOS;DESCENT;VERIFIED;"The DOS statement is in the base ROM; the sub-commands are added by the controller firmware (DOS manual 1.3)."
+COMX_BASIC;F_M_BASIC_V2_00_COMX_35;DESCENT;VERIFIED;"Token values of COMX BASIC kept; 29 new words; EDIT and LIST replaced (F&M manual and ROM)."
+COMX_BASIC;COMX_SUPERBOARD_BASIC;DESCENT;VERIFIED;"Child of the COMX BASIC V1.00-V1.03 group: about 1,930 bytes differ from each of those ROMs and 2,747 from V1.04; the exact version is not distinguishable (2-5 bytes between V1.00 and V1.03)."

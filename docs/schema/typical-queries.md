@@ -1,17 +1,14 @@
 ---
-owner: chat "Documentazione" (provisional; owner chat to be confirmed at migration)
-scope: Typical queries; text moved verbatim from PROJECT.md, not yet consolidated
-status: draft
+owner: chat "Organizzazione del database"
+scope: Typical queries; consolidated 2026-12-06
+status: stable
 last_review: 2026-12-06
 cap: 15 KB
-generated_by: docs_split.py
 ---
 
 # Typical queries
 
-<!-- moved verbatim from PROJECT.md (md5 21888ad83e026787ff5d21613940f87a), paragraph ids 66,67,68,69,70,71; phase 3 consolidates -->
-
-## Typical queries
+Both queries run on the database rebuilt on 2026-12-06 (42 and 1 rows).
 
 Manual of a dialect:
 
@@ -38,7 +35,7 @@ JOIN entry eb ON eb.id = q.to_entry_id
 JOIN syntax_form fa ON fa.id = q.from_form_id
 JOIN syntax_form fb ON fb.id = q.to_form_id
 JOIN action a ON a.id = q.action_id
-WHERE d1.code = 'SINCLAIR_BASIC_48K' AND d2.code = 'GW_BASIC' AND ea.name = 'DRAW';
+WHERE d1.code = 'APPLE1_BASIC_C' AND d2.code = 'ALTAIR_BASIC_1_0' AND ea.name = 'PRINT';
 ```
 
 Effective tokens of a machine: `SELECT text, hex_value FROM v_machine_token WHERE machine_id = …`.

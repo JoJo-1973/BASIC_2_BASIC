@@ -1,0 +1,24 @@
+code;name;parent_code;position;notes
+0;Dartmouth trunk;;1;Dartmouth BASIC editions 1-4 and Card BASIC.
+1;Dartmouth continuation;;2;Editions 5-7, SBASIC, True BASIC.
+2;Time-sharing and minicomputers;;3;GE, Honeywell, Burroughs, Wang, Thoroughbred, DEC.
+3;Hewlett-Packard;;4;Time-Shared BASIC, 9800 series, Series 80, handheld computers with BASIC.
+4;ANSI / ECMA standards;;5;Minimal and Full BASIC and independent implementations.
+5;Tiny BASIC;;6;Design Note and its implementations.
+6;Microsoft;;7;Root: Altair BASIC -> BASIC-80. No node is assigned to the parent family itself.
+6a;Microsoft: 8080/Z80 and CP/M branch;6;8;
+6b;Microsoft: MS-DOS and 16-bit branch;6;9;
+6c;Microsoft: 6502 branch;6;10;Includes the Commodore line, Oric and the C64/VIC-20 extensions.
+6d;Microsoft: 6800 and 6809 branch;6;11;
+7;Wozniak / Apple (not Microsoft);;12;Game BASIC, Apple I BASIC, Integer BASIC, Business BASIC.
+8;Shepardson / Atari (not Microsoft);;13;
+9;Texas Instruments;;14;
+10;Sinclair;;15;
+11;Acorn / BBC;;16;
+11b;Locomotive;;17;Restored: it had dropped out of draft 2.
+12;Basic/Four and Data General Business Basic;;18;Only documented descent.
+13;Digital Research and CP/M independents;;19;
+14;Hudson / Sharp (Japan);;20;
+15;Casio;;21;
+16;Independent families;;22;
+17;Modern rewrites and ports;;23;

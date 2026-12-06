@@ -1,0 +1,40 @@
+---
+owner: chat "Documentazione"
+scope: how the data of the dialects is written and turned into the database (Python sources, SQL scripts, source of truth, tables read from a ROM); not the id blocks, not the schema
+status: draft
+last_review: 2026-12-06
+cap: 15 KB
+---
+
+# Data generators and the source of truth
+
+## Data files
+
+- Data is written as **Python sources in `data/`**, one file per dialect, that generate the SQL scripts (`data/<dialect>.sql`).
+- Syntax trees are described with a small language (`S`, `C`, `O`, `R`, `K`, `L`, `P`) instead of node by node; `P("name", "NUM_EXPR")` gives the parameter type.
+- The test data is not in the database: it stays in `test_data.sql` to test the schema.
+
+## Source of truth
+
+- `build_database.py` rebuilds the database from the scripts. It reads `data/*.sql`, **not** `data/*.py`: after editing a data source, run it (or `rebuild_all.py`), or the change does not reach the database.
+- Changes made directly in Letos must be copied into `data/` before running it again, or they are lost.
+- Structural changes are made in `schema.sql`, never by hand in Letos (see `docs/rules/project-rules.md`).
+
+## Tables read from a ROM
+
+- A table read from a ROM to generate data is kept in `data/sources/<system>/` as a CSV, with the analysis notes next to it (example: `COMX_SB_usb_command_table.csv`).
+- Commands reached only by a token of their own (the 112 USB statements of the Superboard) are `firmware_command` rows without `firmware_access`.
+- `firmware.kind` = `CARD_ROM` for every card ROM.
+
+## Character codes run as controls
+
+- A code shown in the manual as a graphic symbol but run by the ROM as a control (COMX-35: codes 10 and 13, `CONTROL` as LF and CR, ROM comparison at `$0258`): `character_code.kind` follows the ROM, not the symbol.
+- To check in the other dialects (open).
+
+## Dialect families
+
+- `COMX35_BASIC_V100_EXPBOX` = core (REQUIRED) + box layer (REQUIRED) + DOS, PRINTER, 80COL (OPTIONAL); `layer_relation` REQUIRES towards the box and `layer.hardware_module_id` towards the card. Cards are not dialects. Details: `docs/schema/hardware-modules.md`.
+
+## See also
+
+- `docs/rules/id-blocks.md`, `docs/rules/files.md`, `docs/schema/features-and-examples.md`, `docs/schema/operators-keywords-notation.md`.

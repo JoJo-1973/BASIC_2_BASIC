@@ -43,3 +43,11 @@ Not a reference document: it is the to-do for phases 1-3. Nothing here is delete
 2. GE-235: separate file or inside Dartmouth?
 3. Site: `docs/site/` folder (plan) or the single `docs/site.md` the chat proposed?
 4. Which chat owns the contradiction check on lineage "Not done" (C9)?
+
+## Done by 2026-12-06 (phase 3)
+- Absorbed into `docs/`: "Data and dialects", "2. Lexicon and syntax", `files`, `project-rules`; COMX reply (`data/sources/comx35/COMX_risposta_a_documentazione.md`) absorbed into `docs/systems/comx35.md` and `docs/rules/id-blocks.md`.
+- Open confirmations: archive of the COMX requests and plans (user + Organizzazione + Interfaccia web); EOP/EOD codes; `COMX_request_to_interfaccia_web`.
+
+## Next task after the reorganization (raised by the user, 2026-12-06)
+Communication between chats. Problems: (1) the chats answer with new `.md` files, which feeds the proliferation; (2) there is no shared protocol for messages between chats; (3) the user forwards messages back and forth, which does not scale with the number of chats. To design after phase 6: one place for messages (inbox per chat, append-only, with a log), a message format, a rule that a message is absorbed into the dossier or the decision log and then archived, and how a chat learns that it has mail without the user relaying it.
+

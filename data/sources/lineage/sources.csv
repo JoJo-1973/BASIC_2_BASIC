@@ -1,0 +1,165 @@
+code;title;author;publisher;year;kind;url;notes;existing_source_id
+S_DTSS_MANUAL_1964_05;BASIC Instruction Manual, May 1964 (First Draft);;;;;;;200001
+S_DTSS_MANUAL_1964_10;BASIC (1 October 1964);;;;;;;200002
+S_GE_MANUAL_1967;BASIC Language Reference Manual (June 1965, rev. January 1967);;;;;;;200003
+S_DTSS_MANUAL_1968;BASIC, 4th Edition (January 1968);;;;;;;200004
+S_WIKI_DARTMOUTH_BASIC;Dartmouth BASIC (Wikipedia);;;;;;;200005
+S_KURTZ_HOPL_1981;BASIC (in History of Programming Languages);;;;;;;200009
+S_APPLE_PRELIM_MANUAL;Preliminary Apple BASIC Users Manual;;;;;;;300001
+S_APPLE_I_DISASSEMBLIES;Disassemblies of Apple I BASIC;;;;;;;300003
+S_SANDER_APPLE1NOTES;Apple I BASIC versions (W. Sander);;;;;;;300004
+S_HOWELL_APPLEFRITTER;Apple I BASIC versions: Nelson's and Breidenbach's copy (C. Howell);;;;;;;300005
+S_APPLE_I_ANALYSIS_2026;Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026);;;;;;;300008
+S_STEIL_PAGETABLE_28;Apple I BASIC: the cassette dump (Pagetable, post 28);;;;;;;300013
+S_WIKI_INTEGER_BASIC;Integer BASIC;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Integer_BASIC;;
+S_ZX80_MANUAL;Sinclair ZX80 Operating Manual - A Course in BASIC Programming;;;;;;;1
+S_WIKI_SINCLAIR_BASIC;Sinclair BASIC;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Sinclair_BASIC;;
+S_WIKI_SINCLAIR_RESEARCH;Sinclair Research;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Sinclair_Research;;
+S_WIKI_SINCLAIR_QL;Sinclair QL;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Sinclair_QL;;
+S_WIKI_TIMEX_SINCLAIR_2068;Timex Sinclair 2068;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Timex_Sinclair_2068;;
+S_WIKI_BETA_BASIC;Beta BASIC;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Beta_BASIC;;
+S_WIKI_YS_MEGABASIC;YS MegaBasic;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/YS_MegaBasic;;
+S_WIKI_SAM_COUPE;SAM Coupé;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/SAM_Coup%C3%A9;;
+S_WIKI_ZX_SPECTRUM_NEXT;ZX Spectrum Next;;Wikipedia;;WEB;https://en.wikipedia.org/wiki/ZX_Spectrum_Next;;
+S_CRASH_25_COMPUTING_HISTORY;Crash issue 25 / Computing History (Laser BASIC);;;;;;Cited together in the source note of the node, no URL recorded.;
+S_LASER_COMPILER_MANUAL;Laser Compiler manual (Amstrad CPC version);;;;;;Cited in the source note of the edge, no further details recorded.;
+S_ALTAIR_1_0_DISASSEMBLY;Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst);;;;;;;400001
+S_ALTAIR_1_0_TAPE_README;Altair BASIC 1.0 paper tape image and readme (deramp.com);;;;;;;400002
+S_ALTAIR_1_0_MEMORY_MAP;Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md);;;;;;;400003
+S_WP_DARTMOUTH_TIME_SHARING_SYSTEM;Dartmouth Time-Sharing System (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Dartmouth_Time-Sharing_System;;
+S_WP_WANG_BASIC;Wang BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Wang_BASIC;;
+S_WEB_SEARCH_ONLY;Web search (no specific page recorded);;;;OTHER;;Placeholder: the source note of the row says only 'web search'. Needs a specific source.;
+S_WP_BASIC_PLUS;BASIC-PLUS (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASIC-PLUS;;
+S_WP_VAX_BASIC;VAX BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/VAX_BASIC;;
+S_WP_BASIC_11;BASIC-11 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASIC-11;;
+S_WP_HP_TIME_SHARED_BASIC;HP Time-Shared BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/HP_Time-Shared_BASIC;;
+S_WP_ROCKY_MOUNTAIN_BASIC;Rocky Mountain BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Rocky_Mountain_BASIC;;
+S_WP_HP_9800_SERIES;HP 9800 series (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/HP_9800_series;;
+S_WP_HP_SERIES_80;HP Series 80 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/HP_Series_80;;
+S_WP_HP_2640;HP 2640 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/HP_2640;;
+S_WP_HP_75;HP-75 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/HP-75;;
+S_HPMUSEUM_NET;hpmuseum.net;;;;WEB;;;
+S_WP_MINIMAL_BASIC;Minimal BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Minimal_BASIC;;
+S_WP_TINY_BASIC;Tiny BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Tiny_BASIC;;
+S_DDJ_1976_01;Dr. Dobb's Journal, January 1976 (secondary source);;;;MAGAZINE;;;
+S_TREE_ONLY;BASIC 2 BASIC genealogical tree (taxonomy/Albero_BASIC_definitivo.md): no external source recorded;;;;OTHER;;Placeholder: the source note of the row cites only the tree. Needs an external source.;
+S_WP_TRS_80_LEVEL_I_BASIC;TRS-80 Level I BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/TRS-80_Level_I_BASIC;;
+S_WP_GALAKSIJA;Galaksija (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Galaksija;;
+S_WP_ASTROCADE;Astrocade (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Astrocade;;
+S_WP_SWTPC;SWTPC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/SWTPC;;
+S_SWTPC_NEWSLETTER_1;SWTPC newsletter no. 1, June 1976 (source code of Micro BASIC 1.3, deramp.com);;;;OTHER;;;
+S_DDJ_1985_02;Dr. Dobb's Journal, February 1985;;;;MAGAZINE;;;
+S_RETROTECHNOLOGY;retrotechnology.com (Herb Johnson);;;;WEB;;;
+S_WP_COSMAC_VIP;COSMAC VIP (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/COSMAC_VIP;;
+S_WP_ALTAIR_BASIC;Altair BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Altair_BASIC;;
+S_WP_MICROSOFT_BASIC;Microsoft BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Microsoft_BASIC;;
+S_INMC_NEWS;INMC News (Nascom);;;;MAGAZINE;;;
+S_WP_NASCOM;Nascom (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Nascom;;
+S_CHM_EXIDY_1981;Computer History Museum, Exidy 1981;;Computer History Museum;;WEB;;;
+S_WP_MATTEL_AQUARIUS;Mattel Aquarius (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Mattel_Aquarius;;
+S_WP_SPECTRAVIDEO;Spectravideo (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Spectravideo;;
+S_WP_MSX_BASIC;MSX BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/MSX_BASIC;;
+S_WP_NEC_PC_8001;NEC PC-8001 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/NEC_PC-8001;;
+S_WP_TRS_80_MODEL_100;TRS-80 Model 100 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/TRS-80_Model_100;;
+S_EPSON_GLOBAL_PDF;"Epson Global PDF ""Microsoft's extended BASIC""";;Epson;;WEB;;;
+S_EPSON_HX20_MANUAL;Epson HX-20 manual;;Epson;;MANUAL;;;
+S_WP_EPSON_HX_20;Epson HX-20 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Epson_HX-20;;
+S_WP_CANON_X_07;Canon X-07 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Canon_X-07;;
+S_WP_OLIVETTI_M20;Olivetti M20 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Olivetti_M20;;
+S_OLD_COMPUTERS;old-computers.com;;;;WEB;;;
+S_WP_VTECH_LASER_200;VTech Laser 200 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/VTech_Laser_200;;
+S_WP_UNSPECIFIED;Wikipedia (page not named in the source note);;Wikipedia;;WEB;;Placeholder: the source note says only 'Wikipedia'.;
+S_WP_PHILIPS_P2000;Philips P2000 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Philips_P2000;;
+S_WP_BASICA;BASICA (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASICA;;
+S_WP_AMIGABASIC;AmigaBASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/AmigaBASIC;;
+S_WP_APPLESOFT_BASIC;Applesoft BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Applesoft_BASIC;;
+S_WP_OHIO_SCIENTIFIC;Ohio Scientific (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Ohio_Scientific;;
+S_WP_MICROTAN_65;Microtan 65 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Microtan_65;;
+S_MIST64_MSBASIC;mist64/msbasic (GitHub repository);;;;WEB;https://github.com/mist64/msbasic;;
+S_ROCKWELL_AIM65_MANUAL_1979;"Rockwell AIM-65 manual, March 1979 (""8K BASIC by Microsoft"")";;Rockwell;;MANUAL;;;
+S_WP_COMMODORE_BASIC;Commodore BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Commodore_BASIC;;
+S_MEGA65_DIGEST_2025_04;Dan's MEGA65 Digest, April 2025;;;;WEB;;;
+S_BASIC65_MANUAL;BASIC 65 Reference manual;;;;MANUAL;;;
+S_WP_SUPER_EXPANDER;Super Expander (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Super_Expander;;
+S_JAMESSKINGDOM;"jamesskingdom (VIC-1212; secondary)";;;;WEB;;;
+S_COMMODORE_MANUAL;Commodore manual (files.commodore.software);;Commodore;;MANUAL;;;
+S_WP_SIMONS_BASIC;Simons' BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Simons'_BASIC;;
+S_WP_SUPER_EXPANDER_64;Super Expander 64 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Super_Expander_64;;
+S_C64WIKI_SUPER_EXPANDER_64;Super Expander 64 (C64-Wiki);;C64-Wiki;;WEB;;;
+S_COMPUTE_43_1983_12;COMPUTE! no. 43, December 1983, p. 198 (atarimagazines.com);;;;MAGAZINE;;;
+S_C64WIKI_TSB;TSB (C64-Wiki);;C64-Wiki;;WEB;;;
+S_WP_GRAPHICS_BASIC;Graphics BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Graphics_BASIC;;
+S_C64WIKI_ULTRABASIC_64;UltraBASIC 64 (C64-Wiki);;C64-Wiki;;WEB;;;
+S_C64WIKI_SCREEN_GRAPHICS_64;Screen Graphics 64 (C64-Wiki);;C64-Wiki;;WEB;;;
+S_CENTRE_COMPUTING_HISTORY;Centre for Computing History;;;;WEB;;;
+S_SPECTRUMCOMPUTING;spectrumcomputing.co.uk;;;;WEB;;;
+S_COMPUTES_GAZETTE_1985_04;COMPUTE!'s Gazette, April 1985 (atarimagazines.com);;;;MAGAZINE;;;
+S_BEST_OF_GAZETTE_UTILITIES_1992;"Disk ""Best of Gazette Utilities 1992"" (COMPUTE!'s Gazette ads, 1993)";;;;OTHER;;;
+S_COMPUTE_40_1983_09;COMPUTE! no. 40, September 1983 (review, atarimagazines.com);;;;MAGAZINE;;;
+S_WP_BASIC_8;BASIC 8 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASIC_8;;
+S_ITCHIO_WEDGE80;Wedge80 (itch.io);;;;WEB;;;
+S_WP_INTELLIVISION;Intellivision (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Intellivision;;
+S_WP_ORIC_1;Oric-1 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Oric-1;;
+S_LINUX_FORMAT;Linux Format (Oric Atmos 1983);;;;MAGAZINE;;;
+S_WP_SOFTWARE_AUTOMATIC_MOUTH;Software Automatic Mouth (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Software_Automatic_Mouth;;
+S_COMPUTE_42_1983_11;COMPUTE! no. 42, November 1983;;;;MAGAZINE;;;
+S_PLUS4WORLD;plus4world (encyclopedia, forum and hardware pages);;;;WEB;;;
+S_CREATIVE_COMPUTING_1984_04;Creative Computing, April 1984;;;;MAGAZINE;;;
+S_FUNET_ROMS;funet ROM files (spk3cc4, basic.318006-01);;;;WEB;;;
+S_PAGETABLE_V364;pagetable (V364 cancelled);;;;WEB;;;
+S_MCMICROCOMPUTER_37;MCmicrocomputer no. 37, January 1985, pp. 74-79 (T. Pantuso);;;;MAGAZINE;;;
+S_RETROMAGAZINE_11;RetroMagazine no. 11;;;;MAGAZINE;;;
+S_DERAMP_README_GRT_1978;"readme on deramp.com (GRT 1978 distribution; amateur source)";;;;OTHER;;;
+S_WP_TANDY_COLOR_COMPUTER;Tandy Color Computer (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Tandy_Color_Computer;;
+S_THE_REGISTER;The Register (Dragon);;;;WEB;;;
+S_WP_FM_7;FM-7 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/FM-7;;
+S_WP_MICROSOFT_BASIC_1_0;Microsoft BASIC 1.0 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Microsoft_BASIC_1.0;;
+S_CALLAPPLE;callapple.org;;;;WEB;;;
+S_WP_ATARI_BASIC;Atari BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Atari_BASIC;;
+S_WP_BASIC_XL;BASIC XL (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASIC_XL;;
+S_WP_TURBO_BASIC_XL;Turbo-BASIC XL (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Turbo-BASIC_XL;;
+S_HAPPY_COMPUTER_1985_12;Happy Computer, December 1985;;;;MAGAZINE;;;
+S_WP_BASIC_INTERPRETER;BASIC interpreter (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASIC_interpreter;;
+S_WP_TI_BASIC;TI BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/TI_BASIC;;
+S_WP_BBC_BASIC;BBC BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BBC_BASIC;;
+S_WP_MALLARD_BASIC;Mallard BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Mallard_BASIC;;
+S_WP_LOCOMOTIVE_BASIC;Locomotive BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Locomotive_BASIC;;
+S_WP_BUSINESS_BASIC;Business BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Business_BASIC;;
+S_WP_DATA_GENERAL_EXTENDED_BASIC;Data General Extended BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Data_General_Extended_BASIC;;
+S_WP_DATA_GENERAL_BUSINESS_BASIC;Data General Business Basic (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Data_General_Business_Basic;;
+S_WP_CBASIC;CBASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/CBASIC;;
+S_WP_S_BASIC;S-BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/S-BASIC;;
+S_WP_NORTH_STAR_BASIC;North Star BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/North_Star_BASIC;;
+S_NORTH_STAR_MANUAL_1977;North Star BASIC manual, 1977;;North Star Computers;;MANUAL;;;
+S_WP_SCELBAL;SCELBAL (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/SCELBAL;;
+S_WP_BENTON_HARBOR_BASIC;Benton Harbor BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Benton_Harbor_BASIC;;
+S_HDOS_MANUALS;HDOS manuals;;;;MANUAL;;;
+S_RETRONAUTS;Retronauts (Hu-BASIC);;;;WEB;;;
+S_WP_FAMILY_BASIC;Family BASIC (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Family_BASIC;;
+S_SHARP_MZ700_MANUAL;Sharp MZ-700 manual;;Sharp;;MANUAL;;;
+S_PIXIV;pixiv (S-BASIC / Hu-BASIC);;;;WEB;;;
+S_EMMA02;emma02 (Quest Super BASIC and related pages);;;;WEB;;;
+S_WP_PECOM_64;Pecom 64 (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/Pecom_64;;
+S_PCW_1980_EISENBACH;Personal Computer World 1980 (Sue Eisenbach, via electrickery.nl);;;;MAGAZINE;;;
+S_WP_DAI_PERSONAL_COMPUTER;DAI Personal Computer (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/DAI_Personal_Computer;;
+S_WP_BASICODE;BASICODE (Wikipedia);;Wikipedia;;WEB;https://en.wikipedia.org/wiki/BASICODE;;
+S_ATARIARCHIVE;atariarchive;;;;WEB;;;
+S_ATARIPROTOS;atariprotos;;;;WEB;;;
+S_EHBASIC_DAVISON_PAGE;Lee Davison's EhBASIC page (hansotten.nl archive);;;;WEB;;;
+S_ALTIRRA_MANUAL;Altirra BASIC Reference Manual;;;;MANUAL;;;
+S_GITHUB_FASTBASIC;github.com/dmsc/fastbasic;;;;WEB;https://github.com/dmsc/fastbasic;;
+S_GITHUB_BATARIBASIC;bAtariBasic (GitHub);;;;WEB;;;
+S_SLASHDOT_2005;Slashdot, 2005;;;;WEB;;;
+S_BA_COMPILER_LISTINGS;Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3);;;;;;;200007
+S_DTSS_WIN;DTSS-Win simulator;;;;;;;200008
+S_EMMA02_ROM_BANNERS;"Emma 02 distribution folder: ROM files, configuration XML and sources (banners and strings read by the chat ""COMX-35 (e derivati)"", 2026-12-04)";;;;OTHER;;;
+S_BASIC3_V11_MANUAL;BASIC3 V1.1 user manual (Lee Hart, Chuck Yakym);;;;MANUAL;https://sunrise-ev.com/MembershipCard/BASIC3v11user.pdf;Read only as a search extract, not as a whole document.;
+S_NETRONICS_TB_MANUAL;Netronics Tiny BASIC manual, Rev. A, 1978 (NTBManual.txt);;Netronics;;MANUAL;;;
+S_HUG_BASICTEXT;BasicText.pdf: HUG-BASIC-1K (scan of 2023, header by Hugh Anderson, February 1980);;;;OTHER;;;
+S_TB_COMPILER_SOURCE;bascom.asm: Tiny BASIC Compiler (source in the Emma 02 folder, 2005);;;;OTHER;;;
+S_COMX_DOS_MANUAL;"COMX 35 DOS Technical Manual, version 1.3, 20 March 1985 (COMX World Operations; 64 pages, OCR text plus page images)";;COMX World Operations;;MANUAL;;;
+S_COMX_FDD_MANUAL_NL;COMX35 FDD controller manual (Dutch);;COMX World Operations;;MANUAL;;;
+S_FM_BASIC_MANUAL;"F&M BASIC V2.00 manual (FMBasicManual.pdf, 4 pages, Dutch; scan read on the page images)";;F&M;;MANUAL;;;
+S_FM_BASIC_ROM;f&m.basic.bin (8 KB, md5 73188502d2b5756117060de35e26e238), F&M EPROM Switchboard folder of the Emma 02 distribution;;;;OTHER;;;
+S_SUPERBOARD_MANUAL;COMX-35 Superboard manual (Superboard_V1_2_Manual.pdf);;;;MANUAL;;;
+S_SUPERBOARD_ROM_IMAGES;Superboard firmware images in the Usb FW folder of the Emma 02 distribution (sb.0000.bin 16 KB, sb.c000-0..7.bin, sb.e000.bin, sb.f800.bin) compared with the COMX ROMs by the COMX-35 chat;;;;OTHER;;Byte comparison, 16 KB.;

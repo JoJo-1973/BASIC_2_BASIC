@@ -1,0 +1,27 @@
+---
+owner: chat "Apple I"
+scope: Apple-1 and Replica 1 hardware side of the Apple I data: WozMon and ACI firmware commands, keyboard, character codes, glyphs, machine page. Not the BASIC dialects (apple1.md).
+status: draft
+last_review: 2026-12-06
+cap: 15 KB
+---
+
+# Apple I: firmware, keyboard, glyphs and machine page
+
+Part of the Apple I dossier; the BASIC dialects, open questions, sources and generators are in `apple1.md`. Generator: `data/apple1.py`. Rules of the schema: `docs/schema/firmware.md`, `docs/schema/keyboard-codes.md`, `docs/schema/character-sets-and-glyphs.md`, `docs/schema/machine-page.md`.
+
+## 1. State
+
+- Firmware: WozMon (`$FF00-$FFFF`) and the cassette interface ACI (`$C100-$C1FF`) as syntax trees (5 and 3 command rows: 4 and 2 commands plus one "line" row each; 17 and 14 nodes), 3 firmware states (WozMon), 7 procedures (all `verified` = 0). `table_status` FIRMWARE_COMMANDS: PARTIAL (Apple-1), TO_DO (Replica 1).
+- Keyboard: 176 `key_code` rows for the Datanetics Rev B (53 distinct keys including the modifiers and the non-matrix lines). Character codes: 256 rows (5 CONTROL, 190 PRINTABLE, 61 UNUSED). Glyphs 64 and screen codes 191, for each of the two machines. All COMPLETE except KEYBOARD_CODES (PARTIAL).
+
+## 2. Live decisions
+
+- **Firmware commands.** WozMon: `<address>`, `.<address>`, `:<byte>...`, `R` plus the line (REPEAT of COMMAND nodes); ACI: `<start>.<end>R`, `<start>.<end>W` plus its own line, prompt `*`, own error rule. State: two persistent addresses (examine and run, store) and the mode of the line. Ignored codes: WozMon $20-$2D, ACI $20 only. Where the editor's rules differed from the listings, the code was followed (separators, default addresses). Rules for the schema: `docs/schema/firmware.md`.
+- **Keyboard, codes, glyphs.** The codes entered are those of the de facto standard Datanetics Rev B (MM5740/AAE; matrix read from the willegal.net schematic, code ROM from `MM5740AAE.xlsx`): the keyboard always gives bit 7 set, so the codes it can give are the real ones and the others are duplicates. `character_code.kind` follows the ROM: `$0D`/`$8D` (new line), `$84` (ends AUTO), `$9B` (cancels the line) and `$DF` (backspace, shown as an underscore) are CONTROL; `$FF` prints an underscore but does not delete; `$7F` prints nothing. Glyphs are TESTED from the datasheet of the Signetics 2513 CM2140 (5 x 8 grids in 7 x 8 cells); the POM1 screenshot is used only for the codes that print. The Replica 1 has its own copy of charset and screen codes (same glyphs). The chip also exists as CM4800 with katakana: not entered. Unicode names checked against 18.0.0: no difference (4/12/2026).
+- **Machine page.** Apple-1: video native, text only, black and white (inferred from the composite signal; the manual does not say it), no sound, cassette peripheral by expansion (ACI). The ACI stays a firmware of the machine, not a hardware module. Replica 1: video, sound and peripherals not entered (no source read).
+
+## 3. Open questions
+
+- Replica 1: medium, year, video, sound and peripherals not checked; `FIRMWARE_COMMANDS` TO_DO.
+- Sources: `data/sources/apple1/apple.applei.1976.102646518.pdf` and `apple1-rom.txt` (WozMon), `acidisassemble1-4.jpg` (ACI), `MM5740AAE.xlsx` (keyboard encoder ROM), `apple1_charset.png` and `apple1_2513_cm2140.png` (glyphs). Current.

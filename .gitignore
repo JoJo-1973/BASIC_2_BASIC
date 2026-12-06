@@ -7,5 +7,26 @@ __pycache__/
 *.db-wal
 *.db-shm
 
-# sources that might be copyrighted
-data/sources/
+# Site previews (local only)
+_preview/
+
+# Third-party ROM images (now kept in data/sources/apple1/images/)
+tools/6502/images/
+
+# data/sources: third-party material stays local; public are only the files the
+# generators read and the project's own work. Rules: data/sources/README.md
+data/sources/**
+!data/sources/**/
+!data/sources/README.md
+!data/sources/lineage/*
+!data/sources/unicode/*.txt
+data/sources/unicode/x-petscii82.txt
+data/sources/unicode/x-zx80.txt
+!data/sources/comx35/*.md
+!data/sources/comx35/*.csv
+!data/sources/comx35/*.bas
+!data/sources/comx35/*_keyfile.txt
+!data/sources/comx35/ctone_*.png
+!data/sources/altair/*_memory_map.md
+!data/sources/dartmouth/*.md
+!data/sources/dartmouth/DTSS-Win_LOG_*.txt

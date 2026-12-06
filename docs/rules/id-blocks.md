@@ -1,0 +1,59 @@
+---
+owner: chat "Documentazione"
+scope: id blocks of the data generators (COMX-35 sub-blocks confirmed by the chat COMX against the code, 2026-12-06) (one block per dialect, COMX-35 sub-blocks, reserved blocks, load order); not the content of the generators
+status: draft
+last_review: 2026-12-06
+cap: 15 KB
+---
+
+# Id blocks of the data generators
+
+## Rule
+
+- The generators write explicit ids, so each dialect uses its own block: the id of every row is the block offset (`ID = ...` at the top of the generator) plus the local id.
+- The next new dialect takes the next free block.
+- A layer of a dialect that extends another one uses a sub-block of the base dialect's block.
+- The ranges of one table must not overlap between files, even inside one block.
+- No dialect may use the block `900000+` (see below).
+
+## Blocks
+
+| Block | Dialect / generator | Notes |
+|---|---|---|
+| 1, 2, 3... | Sinclair ZX80 (`data/zx80.py`) | no offset |
+| 100000 | Casio FX-700P (`data/fx700p.py`) | `ID = 100000` is added to every id except those of the machine FX700P, its dialect and its layer, which are 2 (the other machines PB100 and TRS80_PC4 are 100002 and 100003) |
+| 200000 | Dartmouth BASIC (`data/dartmouth.py`) | `ID = 200000` |
+| 300000 | Apple I BASIC (`data/apple1.py`) | `ID = 300000` |
+| 400000 | Altair BASIC (`data/altair.py`) | `ID = 400000` |
+| 500000 | COMX-35 (`data/comx35.py`) | `ID = 500000`; 500000-519999 is reserved for the core (machine, BASIC V1.00 core layer, dialect 500001, character codes; its real extent is not verified); sub-blocks below |
+| 600000 | Sinclair ZX81 (generator data/zx81.py, to be written by the chat ZX80/ZX81) | `ID = 600000`; the ZX81 has its own block although it is handled with the ZX80 (new tokens, character codes and variable types; decision 2026-12-06) |
+| 700000... | next dialects | one block each |
+| 900000+ | lineage generator (`data/lineage.py`, `SOURCE_ID = 900000`) | the rows of `source` that it writes (lineage sources are 900001+); reserved, no dialect may use it |
+
+## COMX-35 sub-blocks
+
+The generator of each sub-block is in `data/`; ids are explicit unless stated.
+
+| Sub-block | Content | Generator |
+|---|---|---|
+| 520000+ | hardware modules (11 modules in the COMX block: expansion box, cards, SUPERBOARD...), connections, layers | `comx35_zmodules.py` |
+| 530000+ | firmware with its own ROM: firmware 530001 (thermal printer card) and 530002 (Superboard V1.2), commands 531000+, sources 530101-530102 | `comx35_firmware.py` |
+| 540000+ | cards reached by CARD/CALL: CARD/CALL entries of the printer, serial, F&M, 80-column and USB V1.0 variants, firmware 540001-540005, sources 540101-540103, commands and accesses (`firmware_access` without a fixed id), and the Superboard V1.2 block | `comx35_zzcards.py` |
+| 550000+ | shared by the DOS layer and the USB commands of the Superboard V1.2 (commands 551001-551112, source 550101); no id is used twice in the same table. Dialect `COMX-35 Superboard BASIC`: id 550001, layer 550002 (chat COMX, 2026-12-06). Id 550001 is both the DOS layer and the Superboard dialect: different tables, no conflict | `comx35_dos.py`, `comx35_zzusb.py` |
+| 560000+ | 80-column board layer | `comx35_80col.py` |
+| 570000+ | expansion box layer: family of dialects 570001, sources 570002 (manual) and 570003 (ROM) | `comx35_expbox.py` |
+| 580000+ | printer card layer: sources 580002 and 580003 | `comx35_printer.py` |
+| 590000+ | F&M BASIC V2.00: layer 590001 | `comx35_fm.py` |
+
+- Ids of `syntax_node`, to avoid collisions between files: the generator of a block starts at `(block + 150000) * 10`, except `zzcards` and `zzusb`, which start at `(block + 300000) * 10` (6,900,000 was already used by `comx35_fm`).
+
+## Load order
+
+- The COMX-35 files load in alphabetical order: comx35, 80col, dos, expbox, firmware, fm, printer, zmodules, zzcards, zzusb.
+- A source must exist before the rows that cite it: the firmware sheets of the printer cards are in `zzcards`, which loads after `printer`.
+
+## See also
+
+- `docs/rules/data-generators.md` (how the data files are written and rebuilt).
+- `docs/schema/hardware-modules.md` (modules, dependencies, dialect families).
+- History: the collision between lineage and COMX (both started at 500000, found on 2026-12-04) is a line of `docs/DECISIONS.md`.

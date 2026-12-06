@@ -16,7 +16,7 @@ import csv, hashlib, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')) \
     if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == 'tools' else os.getcwd()
 OUT = os.path.join(ROOT, 'docs', '_inventory')
-SKIP_DIRS = {'.git', '__pycache__', 'site', '_preview', '_inventory', 'node_modules'}
+SKIP_DIRS = {'.git', '_done', '__pycache__', 'site', '_preview', '_inventory', 'node_modules'}
 
 SYSTEMS = {
     'dartmouth': r'dartmouth|card basic|punched|card codes|ge-?235|dtss',
@@ -194,7 +194,10 @@ FILE_RULES = [
     (r'^data/sources/comx35/COMX_request_to_', 'comx35', 'systems/comx35 (decisioni da assorbire)',
      'archive dopo assorbimento (con conferma utente)', 'da_assorbire'),
     (r'^data/sources/comx35/COMX_(rollout_plan|database_insertion_plan|palette_schema_proposal)',
-     'comx35', 'systems/comx35 (piani/proposte: verificare se eseguiti)', 'assorbire, poi decidere', 'da_verificare'),
+     'comx35', 'systems/comx35 (piani eseguiti nella sostanza)', 'archivio con conferma utente', 'eseguito'),
+    (r'^data/sources/comx35/COMX_BASIC_V1\.00_syntax_draft', 'comx35', 'systems/comx35 (bozza)', 'verificare, poi decidere', 'bozza'),
+    (r'^data/sources/comx35/COMX_(rom_images_inventory|new_manuals_inventory|web_sources_notes)',
+     'comx35', 'systems/comx35 (inventari)', 'resta, da aggiornare', 'da_aggiornare'),
     (r'^data/sources/comx35/', 'comx35', 'systems/comx35 (analisi, link)', 'resta, linkare dal dossier', 'attivo'),
     (r'^data/sources/altair/', 'altair', 'systems/altair (analisi, link)', 'resta, linkare dal dossier', 'attivo'),
     (r'^data/sources/dartmouth/', 'dartmouth', 'systems/dartmouth (analisi, link)', 'resta, linkare dal dossier', 'attivo'),
@@ -214,6 +217,7 @@ def inventory_md_files():
     rows = []
     for dp, dns, fns in os.walk(ROOT):
         dns[:] = sorted(d for d in dns if d not in SKIP_DIRS or (d == 'site' and dp != ROOT))
+        if os.path.basename(dp) == '_inbox': dns[:] = []   # messages between chats are not indexed (docs/rules/chat-messages.md)
         for fn in sorted(fns):
             if not fn.lower().endswith('.md'):
                 continue

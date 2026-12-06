@@ -1,0 +1,26 @@
+number;text;resolved
+1;Tomy BASIC -> TI Extended BASIC: strong clues, no formal source.;0
+2;"Galaksija: Wikipedia infobox says ""Microsoft BASIC"", the text says ""Level I (Tiny BASIC)""; the tree follows the text.";0
+3;Thomson BASIC 1.0 = MS BASIC-69: a single source.;0
+4;HP: degree of kinship 9830 -> RMB and 9830 -> Series 80.;0
+5;"Origin not documented: Canon CX-1, Hitachi Basic Master, VTech Laser 500/700/750 and Laser 50; core of Epson BASIC (68 or 69; the Microsoft developer is confirmed); Olivetti M20 as an implementation of BASIC-Z8000; ""Microsoft BASIC-8000"" (perhaps Xenix BASIC).";0
+6;"BASIC 7.80: forum only (the author's site needs a login); link with VDC-BASIC not proven; BASIC 9.1 and further Commodore extensions still to be investigated.";0
+7;MSX-BASIC kun and SV BASIC -> MSX: no evidence.;0
+8;EhBASIC: independent rewrite or derived from Microsoft code?;0
+9;"Quest Super BASIC as root of the 1802 branch: ""probably"", according to emma02. Update 04/12/2026: the author Ron Cenker is read in the banners of the ROMs 3.0, 5.0 and 6.0, and a manual extract gives him as the author of RCA BASIC3 too; the derivation of COMX, Pecom, Telmac (emma02, ""most likely"") and of BASIC3 (no source) is still not declared.";0
+10;"Family BASIC from the MZ-80 Hu-BASIC: ""citation needed"".";0
+11;Mallard <-> Locomotive: direction disputed.;0
+12;Downgraded because the Tiny BASIC derivation was not found: Cromemco 3K Control BASIC, Sharp PC-1211, Half-Byte Tiny Basic, HP Tiny BASIC.;0
+13;Pittman: 6800 or 1802 as the first Tiny BASIC (sources disagree).;0
+14;VTech Laser 100/110: TRS-80 Model I ROM or CoCo ROM (sources disagree).;0
+15;TI-99/2 and TI-99/8: prototypes, never officially marketed.;0
+16;"Oric: Atmos 1984 (Wikipedia) against 1983 (Linux Format); Microsoft derivation only from indirect sources; author of the BASIC unknown.";0
+17;"Tiki-100: KONTIKI BASIC and TIKI-BAS exist (Djupdal's software list) but with no author or date; BBC BASIC only from Wikipedia, not in Djupdal's list.";0
+18;"C364: the BASIC ROM 318006-01 was not compared with the Plus/4 one; the FD2x I/O mapping and the absence of a high ROM come from a forum only (plus4world).";0
+19;"Nanocomputer SGS-ATES: author and derivation of BAS-Z documented neither by the technical manual nor by RetroMagazine 11 (which gives 1979 as start of production); museum cards say 1980 and 1982 (probably single units).";0
+20;"Apple I BASIC: versions A and B only from testimony (Sander); author of the ^ operator of the Huston version and attribution of the patch to Nelson not declared or from a forum deduction; facts obtained with a non-independent emulator are INFERRED until checked on POM1, MAME or a Replica 1.";0
+21;"Telebasic rev. 1 (Dartmouth compiler of February 1965): placed between the 2nd and 3rd edition by its features (INPUT, nested GOSUB, negative base; no RESTORE, MAT, SGN) and the date; no document says to which edition it belongs. Kurtz says Dartmouth stopped developing the 3rd edition in 1965, so it may be an incomplete state of the 3rd edition. The listing and the object differ (""Changed for TEACH""). Evidence from disassembly, INFERRED.";0
+22;"Resolved 05/12/2026: F&M BASIC V2.00 is an extension of COMX BASIC (the token values are kept, 29 new words, EDIT and LIST replaced; manual and ROM read by the chat COMX-35). F&M BASIC V2.00 for the COMX-35: level (new dialect or extension) and relation with COMX BASIC not verified; no edge until the ROM is compared with COMX BASIC.";1
+23;"Netronics Tiny BASIC (Elf II, 1978) and Tiny BASIC Compiler (Mike Riley, 2005): placement under Pittman's 1802 Tiny BASIC and under the Tiny BASIC Design Note is plausible but declared by no source; no edge.";0
+24;"ROM variants not entered because no comparison shows a change of the language: Quest Super BASIC 1.45-1.47 (38/53/129 bytes from 1.4, origin unknown), COMX V1.01-V1.03 (2-5 bytes), RCA BASIC3 V0.0 and V1.1, fpb_color of the VP-701 FPB, tinybasic_vdu. Also to check: the 950 bytes between COMX 1.03 and 1.04 and between the first Pecom 64 ROM and 4.0 (same bytes?). Update 05/12/2026: the 80-column board (80column.1.0 and 1.1, 4 KB; code and font; 33 bytes differ) is not entered: the analysis shows hooks on the input/output stubs, control codes and a keyword-typing mode, but no new statement or function. To confirm: whether card n and DOSCAT-like words add language. F&M BASIC V3.10 and V3.20 are EPROMs of the expansion box (same layout as expansion.bin, new banner, box routines rewritten); the word table was not compared, so what they add to the language is not established: ROM variants, not nodes (05/12/2026).";0
+25;"Superboard BASIC: the ROM comparison (about 1,930 bytes different from each of V1.00-V1.03, 2,747 from V1.04) puts it in the V1.00-V1.03 group; the exact version cannot be told (2-5 bytes between them) and the match of comx35.1.1 with V1.01 is an assumption on the file names. The edge goes to COMX BASIC as a whole.";0

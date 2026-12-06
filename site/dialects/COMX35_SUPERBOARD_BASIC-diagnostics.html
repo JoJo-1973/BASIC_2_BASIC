@@ -6,8 +6,8 @@
 <title>Diagnostics · COMX-35 Superboard BASIC SB BASIC ROM, FW build 200 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796512068">
-<script src="../static/theme.js?v=1796512068"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796563721">
+<script src="../static/theme.js?v=1796563721"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,34 +43,74 @@
   <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
   <tbody>
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
-      <td class="num">1</td></tr>
+      <td class="num">11</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">99</td></tr>
+      <td class="num">124</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">132</td></tr>
+      <td class="num">335</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">70</td></tr>
+      <td class="num">92</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">535</td></tr>
+      <td class="num">652</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">24</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
-      <td class="num">4</td></tr>
+      <td class="num">5</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">7</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">872</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">1250</th></tr></tfoot>
 </table>
 
-<h2 id="open-questions">Open questions <small>1</small></h2>
+<h2 id="open-questions">Open questions <small>11</small></h2>
 
 <div class="diag-item">
   <div class="md"><p>The flag bytes <code>$4298</code> and <code>$429D</code> were 0 in every dump (the ROM sets <code>$4298</code> to <code>$FF</code> at <code>$054D</code> and clears it at <code>$163D</code>); what makes them change is not known.</p></div>
   <p class="note">COMX-35 BASIC V1.00</p>
 </div>
+<div class="diag-item">
+  <div class="md"><p>Appendix A prints WRITE and READ with an optional work number and an optional <code>/R(N)</code>, while chapter 5 always gives <code>*wn</code> and no record length; the same appendix lines for PUTWR/GETWR/PUTRD/GETRD were damaged in the scan. Which forms does the DOS ROM accept? (read the parser at $D3xx-$D6xx).</p></div>
+  <p class="note">COMX-35 DOS 1.3 — Partly traced in <code>fdc.bin</code> (INFERRED, 2026-12-06): the command words are not stored as text in the ROM; the parser works on the tokenised line: it skips the <code>$D1</code> that precedes each letter, reads a quoted name between <code>$CF</code> and <code>$CE</code>, tests the commas (<code>$C2</code>) and ends on <code>$0D</code>. The ROM starts 15 classes of command with the identifiers <code>$A1 $B1 $C1 $D1 $A2 $B2 $C2 $A4 $A6 $A7 $B7 $C7 $D7 $A8 $B8</code> (table at <code>$D04B</code>, jump table of 11 words at <code>$D275</code>). Which of them accept the optional work number and <code>/R(N)</code> of appendix A depends on the routines at <code>$B600/$B700</code>, which are not in the 8 KB dump: not decided.</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>The table at <code>$C100-$C108</code> (not in the manual) holds three driver entries, read from the code (2026-12-05, INFERRED): <code>$C100</code> sends the character in RF.1 to the printer (and to the screen when bit 7 of <code>$41B0</code> is set), <code>$C103</code> reads a key (<code>$000D</code>) and sends it to the printer (the keyboard echo), <code>$C106</code> sends a character to the printer only. Which of them the BASIC hooks use was not traced.</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>The memory test strings (TEST1, TEST  2, HI-FAIL, LO-FAIL) are in the ROM at <code>$C5C0-$C652</code> but not in the manual: which program shows them?</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>The memory copy example <code>CALL (@C10C, 12FF, 52FF)</code> is printed with three numbers: which is the source, which the target and what is the first number? The manual's text is not clear.</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p><code>rs232.bin</code> (text <code>SERIAL INTERFACE  V1.00</code>) has what the manual describes for the serial card: the settings program <code>$C0B0</code> with the prompts of the manual and the defaults <code>02 16 08 05</code> at <code>$C7FC-$C7FF</code>. The manual's <code>V2.00</code> cannot be tied to the banner <code>V1.00</code> of the driver: the images are the serial driver, <code>printer.bin</code> is the older parallel one.</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>Do the keys CNTL-Q and CNTL-T reach the output routine through the BASIC, or does the input routine call it?</p></div>
+  <p class="note">COMX-35 80-column board — From the code the input routine returns them without echo; the BASIC would then print them. To be tested on an emulator that has the 80-column board (Emma 02 has the font file).</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>The manual's example on p. 47 shows <code>DOS READ,*1,@4400,@0011</code> tokenised with <code>$D0</code> hexadecimal constants: READ seems to accept addresses (a raw read into memory?), which chapter 5 does not describe.</p></div>
+  <p class="note">COMX-35 DOS 1.3 — Partly traced in the ROM (INFERRED, 2026-12-06): the ROM has an address parser (<code>$D612</code>): it requires the token <code>$D0</code> followed by exactly four hexadecimal digits (ASCII 0-9, A-F; checked as <code>&gt;= $30</code>, <code>&lt; $47</code>, not between <code>$3A</code> and <code>$40</code>) and otherwise raises error 120 (<code>ADDRESS SYNTAX ERROR</code>, <code>$D646</code>). So <code>@4400</code> is a valid address constant for the DOS. The routine is not called by an explicit address in the dump (reached through a table or by the handler), so which commands call it, READ among them, remains unproven; the manual's example is the only evidence that READ takes addresses.</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>The manual lists the baud rates 110, 200, 600, 1200 but the code table 110, 300, 600, 1200: the prompt of <code>rs232.bin</code> says <code>C)300</code> (<code>$C56A</code>), so 200 is a misprint for 300.</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>How does the BASIC read <code>DOSCAT</code>, <code>DOSSAVE</code>, <code>DOSDEL</code> typed by the keyword mode (no space after DOS)?</p></div>
+  <p class="note">COMX-35 80-column board — Not examined: needs the tokeniser of the DOS ROM.</p>
+</div>
+<div class="diag-item">
+  <div class="md"><p>Manual 3.d says a zero byte (ASCII 0) is sent first and 37 ms are awaited for the acknowledge; the ROM routine was not read to check the time.</p></div>
+  <p class="note">COMX-35 printer interface card</p>
+</div>
 
-<h2 id="examples">Examples <small>99</small></h2>
-<h3>Examples to verify <small>99</small></h3>
+<h2 id="examples">Examples <small>124</small></h2>
+<h3>Examples to verify <small>124</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -117,9 +157,114 @@ PRINT SIN(90)</code></td></tr>
   <tr><td class="name"><a href="../entries/DLOAD-501083.html">DLOAD</a></td>
       <td>Load the data</td>
       <td><code class="diag-code">DLOAD</code></td></tr>
-  <tr><td class="name"><a href="../entries/DOS-501085.html">DOS</a></td>
-      <td>Without the card</td>
-      <td><code class="diag-code">DOS</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Catalogue of drive 2 <small>(CAT: list the disk)</small></td>
+      <td><code class="diag-code">DOS CAT /2</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save a test program in drive 1 <small>(SAVE a BASIC program)</small></td>
+      <td><code class="diag-code">10 PRINT&#34;DIT IS EEN TEST&#34;
+DOS SAVE,&#34;TEST&#34;/1
+DOS CAT</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save a program with a machine-code part <small>(SAVE an assembler and BASIC program)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;EET EEN WURM&#34;,@4400</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Rename a game <small>(REN: rename a file)</small></td>
+      <td><code class="diag-code">DOS REN,&#34;SPEL&#34;,&#34;EET EEN WURM&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Catalogue of the master disk <small>(CAT: list the disk)</small></td>
+      <td><code class="diag-code">DOS CAT</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save a BASIC program <small>(SAVE a BASIC program)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;NEW PROGRAM&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save an assembler program <small>(SAVE an assembler program)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;GAME&#34;,@4400,@6000</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save a Forth program <small>(SAVE a Forth program)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;SCREEN 1&#34;,F</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save assembler and BASIC <small>(SAVE an assembler and BASIC program)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;SOURCE&#34;,@5000</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Save a binary file <small>(SAVE a binary file)</small></td>
+      <td><code class="diag-code">DOS SAVE,&#34;FILE.OBJ&#34;,@5000,@9000,B</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Load a program <small>(LOAD a program)</small></td>
+      <td><code class="diag-code">DOS LOAD,&#34;DEMO&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Run a program <small>(RUN a BASIC program)</small></td>
+      <td><code class="diag-code">DOS RUN,&#34;COMX&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Start the format utility <small>(URUN an assembler program)</small></td>
+      <td><code class="diag-code">DOS URUN,&#34;INIT&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Delete a file <small>(DEL a file)</small></td>
+      <td><code class="diag-code">DOS DEL,&#34;COPY&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Rename a file <small>(REN: rename a file)</small></td>
+      <td><code class="diag-code">DOS REN,&#34;DEMO&#34;,&#34;DEMONSTRATION&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Reinitialise <small>(NEW: reinitialise the DOS)</small></td>
+      <td><code class="diag-code">DOS NEW</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Two text files <small>(CREATE a text file)</small></td>
+      <td><code class="diag-code">DOS CREATE,*1,&#34;COMX&#34;
+DOS CREATE,*2,&#34;COMX 35&#34;,/R(3)/2</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Open the two files <small>(OPEN a text file)</small></td>
+      <td><code class="diag-code">DOS OPEN,*1,&#34;COMX&#34;
+DOS OPEN,*2,&#34;COMX 35&#34;/2</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Close the two files <small>(CLOSE a text file)</small></td>
+      <td><code class="diag-code">DOS CLOSE,*1
+DOS CLOSE,*2</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Write five names, ages and jobs <small>(WRITE arrays)</small></td>
+      <td><code class="diag-code">10 REM ** DEMO PROGRAM **
+15 DIM B(5)
+20 FOR I=1 TO 5
+30 INPUT &#34;NAME &#34;;A$(I)
+40 INPUT &#34;AGE &#34;;B(I)
+50 INPUT &#34;JOB &#34;;C$(I)
+60 NEXT I
+70 DOS CREATE,*1,&#34;DEMO&#34;
+80 DOS WRITE,*1,A$(5),B(5),C$(5)
+90 DOS CLOSE,*1</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Write alternately <small>(WRALT: write alternately)</small></td>
+      <td><code class="diag-code">DOS WRALT,*1,A$(5),B(5),C$(5)</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Read ten names <small>(READ arrays)</small></td>
+      <td><code class="diag-code">10 REM DEMO PROGRAM
+20 DOS OPEN,*1,&#34;DEMO&#34;
+30 DOS READ,*1,Y$(10)
+40 DOS CLOSE,*1
+50 FOR H=1 TO 10
+60 PRINT Y$(H)
+70 NEXT H
+80 END</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Read alternately <small>(RDALT: read alternately)</small></td>
+      <td><code class="diag-code">10 DOS OPEN,*1,&#34;DEMO&#34;
+20 DOS RDALT,*1,A$(5),B(5),C$(5)
+30 DOS CLOSE,*1</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Append five names <small>(APPF: append to a text file)</small></td>
+      <td><code class="diag-code">DOS APPF,*1,&#34;DEMO&#34;
+DOS WRITE,*1,Y$(5)
+DOS CLOSE,*1</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Read only the sixth record <small>(PUTRD: set the read pointer)</small></td>
+      <td><code class="diag-code">30 P=54
+40 DOS PUTRD,*1,P
+50 DOS READ,*1,T$(1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a></td>
+      <td>Update the third record <small>(PUTWR: set the write pointer)</small></td>
+      <td><code class="diag-code">30 P=2*9
+40 DOS PUTWR,P
+50 S$(1)=&#34;CONNORS&#34;
+60 DOS WRITE,*1,S$(1)</code></td></tr>
   <tr><td class="name"><a href="../entries/DSAVE-501082.html">DSAVE</a></td>
       <td>Save the data</td>
       <td><code class="diag-code">DSAVE</code></td></tr>
@@ -416,8 +561,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>132</small></h2>
-<h3>Errors of the entries to verify <small>102</small></h3>
+<h2 id="errors">Errors <small>335</small></h2>
+<h3>Errors of the entries to verify <small>298</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -478,10 +623,794 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The file is not a BASIC program.</td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/DOS-501085.html">DOS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">62 <code>ERR CODE 62</code></a></td>
+    <tr><td class="name" rowspan="197"><a href="../entries/DOS-551000.html">DOS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">102 <code>ERR CODE 102</code></a></td>
         <td><small>manual</small></td>
-        <td><small></small></td>
-        <td>ROM or ROM card not present.</td></tr>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>Manual message: disk read error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">104 <code>ERR CODE 104</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>Manual message: sector read or write error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">105 <code>ERR CODE 105</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>Manual message: seek error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">127 <code>ERR CODE 127</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">106 <code>ERR CODE 106</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a BASIC program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">127 <code>ERR CODE 127</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">120 <code>ERR CODE 120</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: address syntax error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">106 <code>ERR CODE 106</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">127 <code>ERR CODE 127</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">106 <code>ERR CODE 106</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a Forth program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">127 <code>ERR CODE 127</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">120 <code>ERR CODE 120</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: address syntax error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">106 <code>ERR CODE 106</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE an assembler and BASIC program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">127 <code>ERR CODE 127</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">120 <code>ERR CODE 120</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: address syntax error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">106 <code>ERR CODE 106</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (SAVE a binary file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">124 <code>ERR CODE 124</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>Manual message: input file name error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">102 <code>ERR CODE 102</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>Manual message: disk read error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (LOAD a program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">124 <code>ERR CODE 124</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>Manual message: input file name error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">102 <code>ERR CODE 102</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>Manual message: disk read error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RUN a BASIC program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">124 <code>ERR CODE 124</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>Manual message: input file name error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">102 <code>ERR CODE 102</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>Manual message: disk read error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (URUN an assembler program)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">107 <code>ERR CODE 107</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>Manual message: file locked. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (DEL a file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (REN: rename a file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (NEW: reinitialise the DOS)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (NEW: reinitialise the DOS)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (NEW: reinitialise the DOS)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (NEW: reinitialise the DOS)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">113 <code>ERR CODE 113</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: record length missing. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">123 <code>ERR CODE 123</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: parenthesis missing. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">129 <code>ERR CODE 129</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">132 <code>ERR CODE 132</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: more than 5 files already opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">134 <code>ERR CODE 134</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CREATE a text file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">132 <code>ERR CODE 132</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>Manual message: more than 5 files already opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (OPEN a text file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CLOSE a text file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">114 <code>ERR CODE 114</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">118 <code>ERR CODE 118</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: string exceeds record length. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">100 <code>ERR CODE 100</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: text file record length is not fixed. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRITE arrays)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">114 <code>ERR CODE 114</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">118 <code>ERR CODE 118</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: string exceeds record length. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">122 <code>ERR CODE 122</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (WRALT: write alternately)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">114 <code>ERR CODE 114</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">101 <code>ERR CODE 101</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">103 <code>ERR CODE 103</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>Manual message: read or write pointer exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (READ arrays)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">114 <code>ERR CODE 114</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">101 <code>ERR CODE 101</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">103 <code>ERR CODE 103</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>Manual message: read or write pointer exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (RDALT: read alternately)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>ERR CODE 112</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">130 <code>ERR CODE 130</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">132 <code>ERR CODE 132</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>Manual message: more than 5 files already opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (APPF: append to a text file)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">100 <code>ERR CODE 100</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>Manual message: text file record length is not fixed. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">101 <code>ERR CODE 101</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">116 <code>ERR CODE 116</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>Manual message: not integer or too large integer exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">117 <code>ERR CODE 117</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>Manual message: not a fixed record length file type. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTRD: set the read pointer)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">100 <code>ERR CODE 100</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>Manual message: text file record length is not fixed. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETRD: get the read pointer)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">100 <code>ERR CODE 100</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>Manual message: text file record length is not fixed. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">101 <code>ERR CODE 101</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">116 <code>ERR CODE 116</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>Manual message: not integer or too large integer exist. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">117 <code>ERR CODE 117</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>Manual message: not a fixed record length file type. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (PUTWR: set the write pointer)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">100 <code>ERR CODE 100</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>Manual message: text file record length is not fixed. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>ERR CODE 133</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>ERR CODE 115</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>ERR CODE 125</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>A comma is missing after the sub-command or between the arguments.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>ERR CODE 126</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>The word after DOS is not one of the sub-commands.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>ERR CODE 128</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>A closing quotation mark of a file name is missing.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>ERR CODE 121</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (GETWR: get the write pointer)</small></td>
+        <td>The drive number is not 1 or 2, or the slash is followed by something else.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">62 <code>ERR CODE 62</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (CAT: list the disk)</small></td>
+        <td>The DOS ROM card is not present.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/EXIT-501005.html">EXIT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">10 <code>ERR CODE 10</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -832,7 +1761,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td></td></tr>
   </tbody>
 </table>
-<h3>Errors of the dialect that no entry uses <small>30</small></h3>
+<h3>Errors of the dialect that no entry uses <small>37</small></h3>
 
 <table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Code</th><th>Description</th></tr></thead>
@@ -927,11 +1856,32 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="num">66</td>
       <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 66</code></a></td>
       <td><small>E66</small></td><td>STRING is over 127 characters</td></tr>
+  <tr><td class="num">80</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 80</code></a></td>
+      <td><small>PRN_ERR_80</small></td><td>The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with error 80 and BASIC goes on normally (manual 3.c). The same error code is given by the serial card (5.1.c).</td></tr>
+  <tr><td class="num">110</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 110</code></a></td>
+      <td><small>D110</small></td><td>Manual text: Slash missing.</td></tr>
+  <tr><td class="num">111</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 111</code></a></td>
+      <td><small>D111</small></td><td>Manual text: End of command not found.</td></tr>
+  <tr><td class="num">131</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 131</code></a></td>
+      <td><small>D131</small></td><td>Manual text: No such kind of protection.</td></tr>
+  <tr><td class="num">135</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 135</code></a></td>
+      <td><small>D135</small></td><td>Manual text: File write protected.</td></tr>
+  <tr><td class="num">136</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 136</code></a></td>
+      <td><small>D136</small></td><td>Manual text: Disk or file non-copyable. Dutch manual: you try to copy a protected disk or program.</td></tr>
+  <tr><td class="num">137</td>
+      <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors"><code>ERR CODE 137</code></a></td>
+      <td><small>D137</small></td><td>Manual text: No such handler command code.</td></tr>
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>70</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>67</small></h3>
+<h2 id="syntax">Syntax <small>92</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>90</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
@@ -950,6 +1900,52 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><code class="syntax"><span class="kw">DEFUS</span> <span class="par">address</span></code></td><td><code>DEFUS expr</code></td></tr>
   <tr><td class="name"><a href="../entries/DIM-501027.html">DIM</a></td>
       <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(CAT: list the disk)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CAT</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS CAT [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a BASIC program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a Forth program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="lit">F</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,F [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler and BASIC program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a binary file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span><span class="lit">,</span> <span class="lit">B</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR,B [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(LOAD a program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">LOAD</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS LOAD,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(RUN a BASIC program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="kw">RUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS RUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(URUN an assembler program)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(DEL a file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">DEL</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS DEL,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(REN: rename a file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">REN</span><span class="lit">,</span> <span class="par">old_name</span><span class="lit">,</span> <span class="par">new_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS REN,&lt;&#34;OLD F.N.&#34;&gt; ,&lt;&#34;NEW F.N.&#34;&gt; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(CREATE a text file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CREATE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">/R(</span><span class="par">record_length</span><span class="lit">)</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS CREATE,*WN,&#34;F.N.&#34; [,/R(N)] [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(OPEN a text file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">OPEN</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS OPEN,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(CLOSE a text file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CLOSE</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="meta">]</span></code></td><td><code>DOS CLOSE [,*WN]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(WRITE arrays)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">WRITE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DOS WRITE,*WN,A$(X),B$(X,Y),C(X),...</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(WRALT: write alternately)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">WRALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DOS WRALT,*WN,A$(X),B$(Y),...</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(READ arrays)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="kw">READ</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DOS READ,*WN,A$(X),B$(X+Y),...</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(RDALT: read alternately)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">RDALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DOS RDALT,*WN,A$(10),B$(10),...</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(APPF: append to a text file)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">APPF</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS APPF,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(PUTRD: set the read pointer)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code></td><td><code>DOS PUTRD,*WN,P</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(GETRD: get the read pointer)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">GETRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>DOS GETRD,*WN,P</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(PUTWR: set the write pointer)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code></td><td><code>DOS PUTWR,P</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-551000.html">DOS</a> <small>(GETWR: get the write pointer)</small></td>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">GETWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>DOS GETWR,*WN,P</code></td></tr>
   <tr><td class="name"><a href="../entries/EDIT-501015.html">EDIT</a></td>
       <td><code class="syntax"><span class="kw">EDIT</span> <span class="par">line</span></code></td><td><code>EDIT expr</code></td></tr>
   <tr><td class="name"><a href="../entries/EXIT-501005.html">EXIT</a></td>
@@ -1072,33 +2068,32 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><code class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></code></td><td><code>expr ^ expr</code></td></tr>
   </tbody>
 </table>
-<h3>Forms without the manual's syntax <small>3</small></h3>
+<h3>Forms without the manual's syntax <small>2</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
-  <tr><td class="name"><a href="../entries/DOS-501085.html">DOS</a></td><td><code class="syntax"><span class="kw">DOS</span></code></td></tr>
   <tr><td class="name"><a href="../entries/POUT-501086.html">POUT</a></td><td><code class="syntax"><span class="kw">POUT</span></code></td></tr>
   <tr><td class="name"><a href="../entries/TOUT-501084.html">TOUT</a></td><td><code class="syntax"><span class="kw">TOUT</span></code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>535</small></h2>
+<h2 id="evidence">Evidence <small>652</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">125</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">125</td></tr>
+<td class="num">183</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">183</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num">15</td><td class="num hot">5</td><td class="num"></td><td class="num"></td>      <td class="num">20</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num">18</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">18</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">91</td><td class="num hot">14</td><td class="num"></td><td class="num"></td>      <td class="num">105</td></tr>
+<td class="num">115</td><td class="num hot">13</td><td class="num"></td><td class="num"></td>      <td class="num">128</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num">244</td><td class="num hot">12</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
+<td class="num">236</td><td class="num hot">20</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
 <td class="num"></td><td class="num hot">1</td><td class="num"></td><td class="num">11</td>      <td class="num">12</td></tr>
   <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
@@ -1106,12 +2101,12 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
 <td class="num">1</td><td class="num hot">1</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
-<td class="num">4</td><td class="num"></td><td class="num"></td><td class="num">5</td>      <td class="num">9</td></tr>
+<td class="num">26</td><td class="num hot">14</td><td class="num"></td><td class="num">5</td>      <td class="num">45</td></tr>
   <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>125 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>183 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · address</a></li>
@@ -1125,6 +2120,64 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · array</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · rows</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · columns</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CAT: list the disk) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a BASIC program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a BASIC program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler program) · sadr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler program) · eadr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a Forth program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a Forth program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler and BASIC program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler and BASIC program) · sadr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler and BASIC program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a binary file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a binary file) · sadr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a binary file) · eadr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a binary file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (LOAD a program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (LOAD a program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RUN a BASIC program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RUN a BASIC program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (URUN an assembler program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (URUN an assembler program) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (DEL a file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (DEL a file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (REN: rename a file) · old_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (REN: rename a file) · new_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (REN: rename a file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CREATE a text file) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CREATE a text file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CREATE a text file) · record_length</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CREATE a text file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (OPEN a text file) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (OPEN a text file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (OPEN a text file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CLOSE a text file) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRITE arrays) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRITE arrays) · string_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRITE arrays) · numeric_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRALT: write alternately) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRALT: write alternately) · string_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRALT: write alternately) · numeric_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (READ arrays) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (READ arrays) · string_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (READ arrays) · numeric_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RDALT: read alternately) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RDALT: read alternately) · string_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RDALT: read alternately) · numeric_array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (APPF: append to a text file) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (APPF: append to a text file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (APPF: append to a text file) · drive</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTRD: set the read pointer) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTRD: set the read pointer) · pointer</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETRD: get the read pointer) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETRD: get the read pointer) · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTWR: set the write pointer) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTWR: set the write pointer) · pointer</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETWR: get the write pointer) · work</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETWR: get the write pointer) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EDIT-501015.html">EDIT · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXIT-501005.html">EXIT · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED · digits</a></li>
@@ -1286,11 +2339,10 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 7</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 8</a></li>
 </ul>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>105 not tested</small></h3>
+<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>128 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CALL-501077.html">CALL</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DOS-501085.html">DOS</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FORMAT-501018.html">FORMAT</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POUT-501086.html">POUT</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TOUT-501084.html">TOUT</a></li>
@@ -1314,6 +2366,30 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEG-501025.html">DEG</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DLOAD-501083.html">DLOAD</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CAT: list the disk)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a BASIC program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a Forth program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE an assembler and BASIC program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (SAVE a binary file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (LOAD a program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RUN a BASIC program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (URUN an assembler program)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (DEL a file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (REN: rename a file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (NEW: reinitialise the DOS)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CREATE a text file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (OPEN a text file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (CLOSE a text file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRITE arrays)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (WRALT: write alternately)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (READ arrays)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (RDALT: read alternately)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (APPF: append to a text file)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTRD: set the read pointer)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETRD: get the read pointer)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (PUTWR: set the write pointer)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-551000.html">DOS (GETWR: get the write pointer)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DSAVE-501082.html">DSAVE</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EDIT-501015.html">EDIT</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/END-501004.html">END</a></li>
@@ -1398,8 +2474,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3 id="ev-character_code">Character codes <small>256 not tested</small></h3>
 
 <ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#characters">10, 13, 134-143</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#characters">0-9, 11-12, 14-133, 144-255</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#characters">2, 6, 8, 10, 12-13, 17, 20, 132-143</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#characters">0-1, 3-5, 7, 9, 11, 14-16, 18-19, 21-131, 144-255</a></li>
 </ul>
 <h3 id="ev-variable_layout_field">Variables in memory <small>1 not tested</small></h3>
 
@@ -1420,13 +2496,49 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#variables">variables</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">program</a></li>
 </ul>
-<h3 id="ev-memory_pointer">Memory pointers <small>4 not tested</small></h3>
+<h3 id="ev-memory_pointer">Memory pointers <small>40 not tested</small></h3>
 
 <ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">PSEL</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">INPUT_HOOK</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">OUTPUT_HOOK</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SCREEN_HOME</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CURSOR_COLUMN</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CURSOR_ROW</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CURSOR_OFFSET</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">REVERSE_MASK</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">KEYWORD_MODE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CASE_MASK</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">KEY_CODE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">INIT_ENTRY</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CRTC_TABLE</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">KEYWORD_TABLE</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">USER_SPACE_START</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">EOP</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DEFAULT_USER_SPACE</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">STACK_TOP</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_HANDLER2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_HANDLER</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_DRIVER</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_FILE_DESCRIPTORS</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_HANDLER_BLOCK</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_SYSTEM_PARAMETER_1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_DIRECTORY_BUFFER</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_SYSTEM_PARAMETER_2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">DOS_DRIVER_BLOCK</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">INIT_FLAG</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SETTINGS_41B0</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SETTINGS_41B1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SETTINGS_41B2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SETTINGS_41B3</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">ROM_DEFAULTS</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">MEMORY_DUMP</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">MEMORY_COPY</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">MEMORY_MODIFY</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">FONT</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">SCREEN_MEMORY</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CRTC_ADDRESS</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">CRTC_DATA</a></li>
 </ul>
 <h3 id="ev-control_structure">Loops and subroutines in memory <small>0 not tested</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1441,13 +2553,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Range of line numbers</a></td><td><code>Up to 65534</code> <small>The line number is a 16-bit integer (manual 4.2 of the technical manual); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>The colon separates statements (manual 5.3).</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Statement separator</a></td><td><code>:</code> <small>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">LET keyword</a></td><td><code>Optional</code> <small>Manual 5.9: LET is optional (the handler at $2500 accepts a variable at the start of a statement).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Value produced by a true comparison</a></td><td><code>TRUE</code> <small>Manual 5.3: expressions with relational operators are evaluated to true or false rather than to a numeric value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Value produced by a false comparison</a></td><td><code>FALSE</code> <small>Same as TRUE_VALUE.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">How a value used as a condition is read</a></td><td><code>Only comparisons</code> <small>IF reads expression, relational operator, expression (ROM $2600); a number alone is not a condition (error 47 / 16 in the manual's list).</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (INT); INUM rounds</code> <small>Manual: INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>The test is made at NEXT (manual FOR statement), so the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>Manual FOR: the variable can be modified at any time during the loop.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR var = expr TO expr [STEP expr]; ROM $2300 tests the STEP token $C0.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>Manual NEXT: without a name it returns to the last FOR; with a name it must match (error 26).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>INFERRED: the FOR handler copies 8 bytes (limit and step, 4 bytes each) into the loop entry ($2371-$2378); not traced further.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit</code> <small>Manual FOR: the variable is incremented at NEXT and then compared; the loop ends when the sign does not match.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>The keywords are typed letter by letter; the keyboard has no keyword mode (ver2 manual, keyboard section).</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Manual PRINT: a comma moves to the next multiple-of-8 column.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>TAB (expr) in PRINT moves the cursor to any column (manual 5.10); the zones of the comma are fixed.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Manual GOSUB: as deep as memory allows (the stack grows).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Type of a simple numeric variable at start</a></td><td><code>Floating point</code> <small>Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Declaring the type of the variables</a></td><td><code>By initial letter (DEFxxx)</code> <small>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#features">Operations between different numeric types</a></td><td><code>Error</code> <small>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</small></td></tr></tbody>
 </table>
 
-<h2 id="tables">Tables <small>4</small></h2>
-<h3>To do or partial <small>4</small></h3>
+<h2 id="tables">Tables <small>5</small></h2>
+<h3>To do or partial <small>5</small></h3>
 
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
   <tbody><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Keyboard codes</a></td><td>COMX-35 BASIC V1.00</td>
-      <td><span class="tag warning">partial</span></td><td>Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read.</td></tr><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Variables in memory</a></td><td>COMX-35 BASIC V1.00</td>
+      <td><span class="tag warning">partial</span></td><td>Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read.</td></tr><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Error messages</a></td><td>COMX-35 printer interface card</td>
+      <td><span class="tag warning">partial</span></td><td>Only error 80 (printer not ready) is in the manual; the card messages are in the table of messages.</td></tr><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Variables in memory</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>Sizes of the values from the manual; array header, string storage and number formats not read.</td></tr><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Musical notes</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured.</td></tr><tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#tables">Loops and subroutines in memory</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr></tbody>
@@ -1523,7 +2636,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796512068"></script>
-<script src="../static/search.js?v=1796512068"></script>
+<script src="../static/search_index.js?v=1796563721"></script>
+<script src="../static/search.js?v=1796563721"></script>
 </body>
 </html>
