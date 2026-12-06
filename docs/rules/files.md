@@ -1,53 +1,94 @@
 ---
-owner: chat "Documentazione" (provisional; owner chat to be confirmed at migration)
-scope: Files: shared-file protocol and file conventions; text moved verbatim from PROJECT.md, not yet consolidated
+owner: chat "Documentazione"
+scope: map of the files and folders of the project root, data/, data/sources/ and tools/, and the build commands; checked against the disk and the database on 2026-12-06
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
-generated_by: docs_split.py
 ---
 
-# Files: shared-file protocol and file conventions
+# Files and folders
 
-<!-- moved verbatim from PROJECT.md (md5 21888ad83e026787ff5d21613940f87a), paragraph ids 14,15,16; phase 3 consolidates -->
+The list of the `.md` files is `docs/INDEX.md`. How files are shared and edited: `docs/rules/shared-files.md`. Id blocks: `docs/rules/id-blocks.md`.
 
-## Files
+## Root
 
 | File | Contents |
 |---|---|
-| `schema.sql` | Tables, constraints, triggers and views |
-| `data/base.sql` | Shared vocabularies: type classes, categories, operator classes, table kinds, action groups, actions |
-| `data/zx80.py` | Data source for Sinclair ZX80 BASIC (4K ROM); generates `data/zx80.sql` |
-| `data/zx80.sql` | ZX80 data (generated: do not edit by hand) |
-| `data/fx700p.py` | Data source for Casio FX-700P BASIC; generates `data/fx700p.sql` (generated: do not edit by hand) |
-| `data/dartmouth.py` | Data source for Dartmouth BASIC, editions 1-4 and Card BASIC (five layers, five dialects); generates `data/dartmouth.sql` (generated: do not edit by hand) |
-| `data/apple1.py` | Data source for Apple I BASIC (four layers, four dialects: C, D, Huston, Nelson's patch); generates `data/apple1.sql` (generated: do not edit by hand) |
-| `data/altair.py` | Data source for Altair BASIC (for now one layer and one dialect: 1.0); generates `data/altair.sql` (generated: do not edit by hand) |
-| `data/comx35.py` | Data source for COMX-35 BASIC V1.00 (core layer, machine COMX-35, five character sets); generates `data/comx35.sql` (generated: do not edit by hand) |
-| `data/comx35_dos.py` | Data source for the DOS layer of the COMX-35 (layer `COMX35_DOS_layer` id 550001, dialect `COMX35_BASIC_V100_DOS` id 550001); generates `data/comx35_dos.sql` (generated). Depends on `comx35.sql` |
-| `data/comx35_80col.py` | Data source for the 80-column board layer of the COMX-35 (layer `COMX35_80COL_layer` id 560001, dialect `COMX35_BASIC_V100_80COL` id 560001); generates `data/comx35_80col.sql` (generated). Depends on `comx35.sql`: it has `character_code` REPLACE rows that point at ids 504000 + code of the base layer. Load order (alphabetical): `comx35.sql`, `comx35_80col.sql`, `comx35_dos.sql` |
-| `data/comx35_expbox.py` | Data source for the expansion box layer of the COMX-35 (layer `COMX35_EXPBOX_layer` id 570001, dialect `COMX35_BASIC_V100_EXPBOX`); generates `data/comx35_expbox.sql` (generated). Depends on `comx35.sql`; load order (alphabetical): `comx35.sql`, `comx35_80col.sql`, `comx35_dos.sql`, `comx35_expbox.sql`, `comx35_fm.sql`, `comx35_printer.sql` |
-| `data/comx35_printer.py` | Data source for the printer card layer of the COMX-35 (layer id 580001); generates `data/comx35_printer.sql` (generated). Depends on `comx35.sql` |
-| `data/comx35_fm.py` | Data source for F&M BASIC V2.00 on the COMX-35 (layer id 590001, dialect `COMX35_FM_BASIC_V200`); generates `data/comx35_fm.sql` (generated). Depends on `comx35.sql` |
-| `data/lineage.py` | Data source for the lineage (genealogy of all BASIC dialects, see "Lineage"); reads `data/sources/lineage/*.csv` and generates `data/lineage.sql` (generated: do not edit by hand) |
-| `data/sources/unicode/` | Unicode Character Database files (18.0.0), the documents of the Unicode proposals for legacy computers and the mapping tables glyph code -> code point (`x-<set>.txt`, format of Rebecca Bettencourt): owned by the chat Unicode (see "Unicode for every glyph") |
-| `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `classify_<machine>.py` (classification of the glyphs): chat Unicode. Outside `data/` because `rebuild_all.py` runs every `data/*.py` |
-| `data/sources/lineage/` | Exports of the taxonomy chat (10 CSV files, `;`, UTF-8): owned by that chat, read-only for the others |
-| `data/sources/` | Source material, **one subfolder per system** (reorganized by the editor, 2026-11-29): `zx80/`, `apple1/`, `dartmouth/`, `fx700p/`, `altair/`, `lineage/`; the paths in the generators' source texts and in the docs were updated the same day (the only file the generators read is `lineage/`, whose path did not change; `teletype.ttf`, deleted by mistake, was restored in `dartmouth/`). Contents (`zx80_charset.png`, image of the character set; `zx80_keyboard.png`, keyboard legends drawn by Grant Searle; `fx700p_charset.png`, the 128 FX-700P glyphs, 5x7 pixels in a 16x8 grid; `basicmanual_1964.pdf`, Dartmouth BASIC manual of May 1964, Part I; `BASIC_4th_Edition_Jan68.pdf`, Dartmouth BASIC 4th edition; `196410_BASIC.pdf`, Dartmouth BASIC of 1 October 1964 (2nd edition and Card BASIC); `Kurtz.pdf`, T. E. Kurtz, "BASIC", HOPL I (1981); `teletype.ttf`, the font "TeleType ASR 33 UK" (© 2015 David Bonham) from which the Dartmouth glyphs are rasterized) |
+| `schema.sql` | Tables, constraints, triggers and views (the facts of the schema are in its comments) |
 | `test_data.sql` | Test data to exercise the schema (Commodore, Spectrum, GW-BASIC); loaded only with `--test` |
 | `build_database.py` | Rebuilds `basic2basic.db`: schema + `data/base.sql` + all the other `data/*.sql`, `data/lineage.sql` last because it refers to the dialects (`--empty`: schema and base only; `--test`: test data). Empties the file instead of deleting it; the sqlite3 program is not needed. Disconnect the database in Letos before running it |
-| `render_syntax.py` | Rebuilds the syntax of the entries from their syntax trees |
+| `render_syntax.py` | Rebuilds the syntax of the entries from their syntax trees (also used as a module by the site generator) |
 | `basic2basic.db` | Database built from the schema, the base data and the dialects in `data/` |
 | `build_site.py` | Builds the static site in `site/` (templates in `templates/`, CSS and JS in `static/`) |
 | `rebuild_all.py` | Rebuilds everything from scratch: runs every `data/*.py`, then `build_database.py`, then `build_site.py`, stopping at the first error (`--no-site`: data and database only). Disconnect the database in Letos before running it |
-| `.gitignore`, `.gitattributes` | Git settings (see "Repository") |
-| `README.md`, `.nojekyll` | Presentation of the repository; GitHub Pages setting (see "Repository") |
+| `.gitignore`, `.gitattributes` | Git settings (see `docs/rules/project-rules.md`, Repository) |
+| `README.md`, `.nojekyll` | Presentation of the repository; GitHub Pages setting |
+| `PROJECT.md` | Project rules (being replaced by a thin version, see `docs/DECISIONS.md`) |
+| `TODO.txt` | Not described in PROJECT.md (owner to describe) |
+
+Folders of the root: `data/`, `tools/`, `tests/`, `taxonomy/` (owner: chat Tassonomia), `docs/`, `templates/`, `static/`, `site/` (generated), `_preview/`.
+
+## `data/`
+
+Generated `.sql` files are not edited by hand. The load order of the COMX-35 files is in `docs/rules/id-blocks.md`.
+
+| File | Contents |
+|---|---|
+| `data/base.sql` | Shared vocabularies: type classes, categories, operator classes, table kinds, action groups, actions, the feature catalogue, the standard ASCII control names |
+| `data/zx80.py` / `.sql` | Sinclair ZX80 BASIC (4K ROM): dialect `SINCLAIR_ZX80_4K` (chat ZX80-ZX81; the ZX81 will have its own data/zx81.py, id block 600000) |
+| `data/fx700p.py` / `.sql` | Casio FX-700P BASIC: dialect `CASIO_FX700P` (chat Casio FX-700P) |
+| `data/dartmouth.py` / `.sql` | Dartmouth BASIC, editions 1-4 and Card BASIC (five layers, five dialects) |
+| `data/apple1.py` / `.sql` | Apple I BASIC (four layers, four dialects: C, D, Huston, Nelson's patch) |
+| `data/altair.py` / `.sql` | Altair BASIC: dialects `ALTAIR_BASIC_1_0` and `ALTAIR_BASIC_2_0_8K` |
+| `data/comx35.py` / `.sql` | COMX-35 BASIC V1.00: core layer `COMX35_V100_core` (id 500001), dialect `COMX35_BASIC_V100` (500001), machine COMX-35, its character sets |
+| `data/comx35_dos.py` / `.sql` | DOS layer `COMX35_DOS_layer` (id 550001); no dialect of its own. Depends on `comx35.sql` |
+| `data/comx35_80col.py` / `.sql` | 80-column board layer `COMX35_80COL_layer` (id 560001); no dialect of its own. Depends on `comx35.sql`: it has `character_code` REPLACE rows that point at ids 504000 + code of the base layer |
+| `data/comx35_expbox.py` / `.sql` | Expansion box layer `COMX35_EXPBOX_layer` (id 570001) and the family dialect `COMX35_BASIC_V100_EXPBOX` (id 570001). Depends on `comx35.sql` |
+| `data/comx35_printer.py` / `.sql` | Printer card layer `COMX35_PRINTER_layer` (id 580001); no dialect of its own. Depends on `comx35.sql` |
+| `data/comx35_fm.py` / `.sql` | F&M BASIC V2.00: layer `COMX35_FM_V200_layer` and dialect `COMX35_FM_BASIC_V200` (both id 590001). Depends on `comx35.sql` |
+| `data/comx35_zmodules.py` / `.sql` | COMX-35 hardware modules, connections, layers |
+| `data/comx35_firmware.py` / `.sql` | Firmware with its own ROM (thermal printer card, Superboard V1.2) and its commands |
+| `data/comx35_zzcards.py` / `.sql` | Cards reached by CARD/CALL: firmware, sources, commands and accesses |
+| `data/comx35_zzusb.py` / `.sql` | Superboard V1.2: dialect `COMX35_SUPERBOARD_BASIC` (id 550001), layer `COMX35_SUPERBOARD_layer` (id 550002), USB commands |
+| `data/lineage.py` / `.sql` | Lineage (genealogy of all BASIC dialects, see `docs/schema/lineage.md`): reads `data/sources/lineage/*.csv` |
+
+## `data/sources/` (one subfolder per system)
+
+- Subfolders: `zx80/`, `apple1/`, `dartmouth/`, `fx700p/`, `altair/`, `comx35/`, `lineage/`, `unicode/`.
+- `lineage/`: exports of the taxonomy chat (CSV files, `;`, UTF-8): owned by that chat, read-only for the others. `data/lineage.py` reads it; `comx35/` (CSV) and `unicode/` (UCD files, `x-*.txt`, `pua-b2b.txt`) are also read by generators.
+- `unicode/`: Unicode Character Database files (18.0.0), the documents of the Unicode proposals for legacy computers and the mapping tables glyph code -> code point (`x-<set>.txt`, format of Rebecca Bettencourt): owned by the chat Unicode.
+- `comx35/`: the COMX-35 analyses and tables, owned by the chat COMX-35.
+- `fx700p/`: manuals, saved web pages, `bas2fx70/` and `casutil/`, owned by the chat Casio FX-700P. `apple1/images/`: the Apple I ROM images (local, third-party).
+- What is public and what stays local, folder by folder: `data/sources/README.md` (owner: chat GitHub/SQL; whitelist in `.gitignore`).
+- Other contents (not exhaustive): `zx80/zx80_charset.png` (image of the character set); `zx80/zx80_keyboard.png` (keyboard legends drawn by Grant Searle); `fx700p/fx700p_charset.png` (the 128 FX-700P glyphs, 5x7 pixels in a 16x8 grid); `dartmouth/basicmanual_1964.pdf` (Dartmouth BASIC manual of May 1964, Part I); `dartmouth/BASIC_4th_Edition_Jan68.pdf` (Dartmouth BASIC 4th edition); `dartmouth/196410_BASIC.pdf` (Dartmouth BASIC of 1 October 1964: 2nd edition and Card BASIC); `dartmouth/Kurtz.pdf` (T. E. Kurtz, "BASIC", HOPL I, 1981); `dartmouth/teletype.ttf` (the font "TeleType ASR 33 UK", (c) 2015 David Bonham, from which the Dartmouth glyphs are rasterized).
+
+## `tools/`
+
+Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
+
+| Folder / file | Contents | Owner |
+|---|---|---|
+| `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `pua_registry.py`, `classify_<machine>.py` (classification of the glyphs) | chat Unicode |
+| `tools/z80/` | `asm_z80.py`, `emu_z80.py`, `zx80_keys.py`, `zx80_inkey.asm`, `zx80_runner.py`, `zx80_tokenize.py`, `README_Z80_tools.md` (see `docs/systems/zx80.md`) | chat ZX80-ZX81 |
+| `tools/6502/`, `tools/8080/`, `tools/1802/` | emulators and assemblers for the CPU (README in the folder where present) | system chats |
+| `tools/gecos/` | GE-235 tools (`README_GE235_tools.md`, `GUIDA_run_basic.md`) | chat Dartmouth |
+| `tools/dartmouth/` | `make_tests.py`, `tests/` | chat Dartmouth / test chat |
+| `tools/testsuite/` | `suite.py` (common driver), `backends/<dialect>.py` (one per emulator): see `docs/rules/test-suites.md` | chat "Test e verifica esempi" |
+| `tools/site/` | `make_favicon.py` | chat Interfaccia web |
+| `tools/lineage_c9_migration.py`, `tools/lineage_emma02_request_20261204.py` | one-off migration scripts | chat Tassonomia |
+| `tools/docs_inventory.py`, `tools/docs_split.py` | documentation reorganization (phases 0 and 2) | chat Documentazione |
+
+## Commands
 
 ```
-python rebuild_all.py            (= the three steps below)
+python rebuild_all.py            (= the steps below, plus every data/*.py)
 python data/zx80.py
 python build_database.py
 python render_syntax.py basic2basic.db --dialect SINCLAIR_ZX80_4K
 python render_syntax.py basic2basic.db --entry PRINT
 python build_site.py
 ```
+
+## Dossier files of the ZX80
+
+`docs/systems/zx80.md` (main), `zx80-codes-and-memory.md`, `zx80-rom-check.md`, `zx80-keyboard.md`: owner chat ZX80-ZX81.

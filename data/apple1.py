@@ -1350,11 +1350,12 @@ REFERENCES_C = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", 
 REFERENCES_D = [("PEEK", "POKE", "SEE_ALSO")]
 OPEN_QUESTIONS_C = [
     "Check on a real Apple I or an independent emulator (POM1, MAME, a Replica 1) every fact marked INFERRED: the run-time "
-    "results come from an emulator written for this analysis [8], which is not independent. Examples, errors and features are "
-    "all to verify.",
-    "Not tested: the range of the program line numbers, whether the body of a FOR loop runs at least once, whether the loop "
-    "variable can be changed, the rounding of a negative quotient, division by zero, RND with a zero or negative argument, the "
-    "range of the line numbers of LIST, RUN, DEL and AUTO.",
+    "results come from an emulator written for this analysis [8], which is not independent. POM1 has covered the cases of "
+    "tests/apple1/tests.json (8 features and 22 entry errors are verified); the examples, the other errors and features are "
+    "still to verify.",
+    "Not tested: the range of the program line numbers, whether the loop variable can be changed, the rounding of a negative "
+    "quotient, RND with a negative argument, the range of the line numbers of DEL and AUTO, the limits of VTAB, USR and INPUT, "
+    "MEM FULL when variables are created.",
     "The manual [1] differs from the code on: a string not dimensioned (0 characters against 1), padding with blanks (not done), "
     "the error for DIM out of range (RANGE against >255), TOO LONG ERR for nested parentheses (the code has "
     "also TOO MANY PARENS). Decide which messages the site shows first.",

@@ -1,6 +1,6 @@
 # GE-235 emulator (run_basic.py) against DTSS-Win: suite of 236 tests
 
-Run of 1/12/2026 by the chat "Disassemblatore GE-235": `tests/dartmouth/emulator/LOG_EMU_T001_T236.TXT` (md5 9f2227a6729a0fccd7f7367f4f802411;
+Run of 1/12/2026 by the chat "Disassemblatore GE-235": `LOG_EMU_T001_T236.TXT` (md5 9f2227a6729a0fccd7f7367f4f802411; deleted on 2026-12-01 at the user's request, superseded by `tests/dartmouth/emulator/LOG_EMU_T001_T243.TXT`, the fourth run;
 run_basic.py 6b52f28a..., emu235.py 86bebc2a..., --timeout 20, --maxsteps 30000000, --outmax 100000, no --trap).
 Names Tnnn: those of the export of the evening of 1/12/2026 (`paste/INDEX.md`). Results are INFERRED: DTSS-Win is the reference
 (`CHECKLIST.md`), the emulator is the one under test. Differences are the business of the emulator chat; examples are not changed here.
@@ -73,7 +73,7 @@ executive, based only on T114). 236 blocks, 236 run, 6 TIMEOUT (T097 T140 T141 T
   printed at all: consistent with the compiler collecting the compile messages (at most 10) and printing them only after END is read, and with the END
   never being read from the 65th value on (hypothesis; it does not say where the text is lost).
 
-Emulator (--dtss-win) on T237..T240 (log tests/dartmouth/emulator/LOG_EMU_T237_T240.TXT, md5 76a1f33d...): T237 TIMEOUT on OVERFLOW IN 0 (as DTSS-Win);
+Emulator (--dtss-win) on T237..T240 (log `LOG_EMU_T237_T240.TXT`, md5 76a1f33d..., deleted, superseded by the fourth run): T237 TIMEOUT on OVERFLOW IN 0 (as DTSS-Win);
 T238/T239/T240: `ILLEGAL INSTRUCTION IN 10` / `IN 80` / `IN 80` with a normal close, no NO END INSTRUCTION: it does not reproduce DTSS-Win at 65 values.
 T243 (`10 PRINT "ABCDEFGHIJKLMNOP"`, no END) added on the suggestion of the emulator chat: still to type on DTSS-Win with T241, T242.
 
@@ -88,7 +88,7 @@ raw logs are the source. Confirms the hypothesis of the emulator chat for the fi
 - Compile messages are collected (`error`, buffer `ermov`, counter `er`) and printed on entering `run`, after END; with `er` = 10 they are printed at
   once (`err20`); a source that ends without END gets NO END INSTRUCTION from `lister` and then `run` prints the collected messages (emulator chat,
   from the object; INFERRED).
-- T241..T243 on the emulator (`LOG_EMU_T241_T243.TXT`, md5 14eaafdd...): one ILLEGAL NUMBER (IN 5, IN 0, IN 0) then NO END INSTRUCTION; DTSS-Win:
+- T241..T243 on the emulator (`LOG_EMU_T241_T243.TXT`, md5 14eaafdd..., deleted, superseded by the fourth run): one ILLEGAL NUMBER (IN 5, IN 0, IN 0) then NO END INSTRUCTION; DTSS-Win:
   ten ILLEGAL NUMBER and no NO END INSTRUCTION. Reading of the raw DTSS-Win logs: T001 (`LET X = (7+8)/3` / `PRINT X` / `END`, no line numbers) gives
   three real messages (IN L, IN P, IN E) and seven garbage ones with an empty number, 10 in all (`er` = 10): the garbage line would be `ND` (last line
   without its first character), with no leading digits; `75 PRINT 7` -> 5, `10 PRINT ...` -> 0. Rule that fits all the data (hypothesis): DTSS-Win

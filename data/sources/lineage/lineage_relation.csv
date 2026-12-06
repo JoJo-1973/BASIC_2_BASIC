@@ -1,0 +1,42 @@
+node_a_code;node_b_code;kind;status;notes
+TI_BASIC_TI_99_4_99_4A;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;VERIFIED;
+SINCLAIR_4K_BASIC_ZX80;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;VERIFIED;Incomplete conformity.
+TRUE_BASIC;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;VERIFIED;
+DECIMAL_BASIC;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
+DECIMAL_BASIC;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
+BAS_UNIX_INTERPRETER;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
+BAS_UNIX_INTERPRETER;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
+SBASIC;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;INFLUENCE;DOUBT;"The tree drew an arrow SBASIC -> ""ANSI standard (family 4)"" without naming the standard; a standard is not a descendant, so it is recorded here, attached to Minimal BASIC as a doubtful influence."
+DARTMOUTH_BASIC_4TH_EDITION;HP_TIME_SHARED_BASIC;INFLUENCE;VERIFIED;"The source says ""Dartmouth BASIC"" without an edition; attached to the 4th edition. To be reviewed: if a source states ""based on"", it becomes descent."
+HP_TIME_SHARED_BASIC;INTEGER_BASIC;INFLUENCE;VERIFIED;Strings and substrings.
+HP_TIME_SHARED_BASIC;ATARI_BASIC_REV_A_B_C;INFLUENCE;VERIFIED;Strings and substrings.
+HP_TIME_SHARED_BASIC;SINCLAIR_8K_BASIC_ZX81;INFLUENCE;VERIFIED;"Wikipedia says substrings were later used in ""Sinclair BASIC"" without a version; attached to the first Sinclair BASIC with strings."
+ROCKY_MOUNTAIN_BASIC_HP_BASIC;INTEGER_BASIC;INFLUENCE;DOUBT;"The source says ""HP BASIC"" (marked ""✔ ?""); which HP BASIC is not stated, attached to the node named HP BASIC."
+DATA_GENERAL_BUSINESS_BASIC;ATARI_BASIC_REV_A_B_C;INFLUENCE;VERIFIED;"Wikipedia infobox ""Influenced""; SMI: ""based on the concepts and syntax""."
+BASIC_PLUS;MBASIC_BASIC_80;INFLUENCE;VERIFIED;"Wikipedia: ""patterned very closely on BASIC-PLUS""; it does not mention Altair BASIC or inherited code. User decision 27/11/2026: strong influence only, not descent. The source says ""Microsoft BASIC"" in general; attached to MBASIC / BASIC-80."
+MBASIC_BASIC_80;DAI_BASIC;INFLUENCE;VERIFIED;Strong Microsoft influence, but written by DAI.
+MBASIC_BASIC_80;SORD_M5_BASIC_I_BASIC_G_BASIC_F;INFLUENCE;DOUBT;"Applies to BASIC-F; the node covers the three Sord BASICs."
+DARTMOUTH_BASIC_4TH_EDITION;BENTON_HARBOR_BASIC;INFLUENCE;VERIFIED;"""Inspired by Dartmouth BASIC""; edition not stated, attached to the 4th."
+NORTH_STAR_BASIC;MEGABASIC_HOMONYM_DESCENDANT_OF_NORTH_STAR;INFLUENCE;DOUBT;"Wikipedia infobox ""Influenced""; not declared as derived."
+NORTH_STAR_BASIC;S_A_I_L_B_O_A_T;INFLUENCE;DOUBT;"Wikipedia infobox ""Influenced""; not declared as derived."
+HP_9830A_BASIC;TEKTRONIX_4050_BASIC;INFLUENCE;DOUBT;"Conversion guide; influence not proven."
+TI_EXTENDED_BASIC;TOMY_BASIC;INFLUENCE;DOUBT;"Similarity of tokens, syntax and memory use; derivation is a hypothesis (reserve 1)."
+COMMODORE_BASIC_3_5;COMMODORE_BASIC_7_0;INFLUENCE;VERIFIED;7.0 takes up the structured commands of 3.5.
+BBC_BASIC_I_VI;MBASIC_BASIC_80;COMPATIBLE;VERIFIED;Compatibility with Microsoft BASIC was intended for the BBC.
+COLOUR_GENIE_BASIC;TRS_80_LEVEL_II_BASIC;COMPATIBLE;VERIFIED;"Sources say ""compatible""."
+APPLESOFT_I_II_ROM;LASER_128_BASIC_APPLESOFT_COMPATIBLE;COMPATIBLE;VERIFIED;
+ORIC_ATMOS_BASIC_V1_1;PRAVETZ_8D_BASIC;COMPATIBLE;VERIFIED;Hardware and software compatible.
+COMMODORE_BASIC_4_0;VICTREE_SKYLES;COMPATIBLE;VERIFIED;Supports its commands, but not tokenized as on the real BASIC 4.0.
+COMMANDER_X16_BASIC;COMMODORE_BASIC_2_0;COMPATIBLE;VERIFIED;100% compatibility.
+COMPUCOLOR_BASIC;MBASIC_BASIC_80;COMPATIBLE;VERIFIED;"""Clone of Microsoft BASIC"" (Wikipedia); derivation not proven (a doubtful descent edge exists)."
+6502_BASIC_KIM_1_TARGET;EHBASIC;COMPATIBLE;DOUBT;"Forum PAL6502 (Hans Otten) says ""disassembled and extended""; Davison's page does not declare it. If confirmed it becomes descent (reserve 8)."
+MSX_BASIC_1_0_4_1;VTECH_LASER_500_700_750_BASIC_3_0;COMPATIBLE;DOUBT;"Wikipedia calls the Laser 500/700 ""MSX clones""; not confirmed."
+TRS_80_LEVEL_II_BASIC;VTECH_LASER_200_210_310_VZ200_VZ300_BASIC;SAME_HARDWARE;VERIFIED;Laser/VZ 200 is a TRS-80 clone.
+APPLESOFT_I_II_ROM;LASER_128_BASIC_APPLESOFT_COMPATIBLE;SAME_HARDWARE;VERIFIED;Laser 128 is an Apple II hardware clone.
+COLOR_BASIC_EXTENDED_DISK_SUPER_EXTENDED;DRAGON_BASIC;SAME_HARDWARE;DOUBT;Dragon 32/64 vs TRS-80 Color Computer: marked doubtful.
+MICROTAN_BASIC;ORIC_1_BASIC_V1_0;SAME_HARDWARE;UNVERIFIED;"Same producer (Tangerine); kinship of the BASICs not documented."
+GAME_BASIC_C64_PETCAT_GAME;GAME_BASIC_DRAFT;HOMONYM;VERIFIED;The petcat extension has no link with Wozniak's paper draft.
+DRAGON_BASIC;DRAGO_BASIC_V2_2_PETCAT_DRAGO;HOMONYM;VERIFIED;Drago BASIC (C64 extension) is not Dragon BASIC (Dragon 32).
+MEGABASIC_HOMONYM_DESCENDANT_OF_NORTH_STAR;YS_MEGABASIC;HOMONYM;VERIFIED;Megabasic (North Star line) vs YS MegaBasic (Spectrum).
+CARD_BASIC;DARTMOUTH_TELEBASIC_REV_1;SAME_HARDWARE;UNVERIFIED;Same machine (GE-235) and the same character-translation table s2: the card codes of Card BASIC come from it (chat Dartmouth, 2026-12-01). The card compiler itself has not been read.
+RC_BASIC;RCA_BASIC3;SAME_HARDWARE;VERIFIED;"Both are present on the Elf2K, Pico/Elf, SBC1802 and Membership Card boards (ROM banners read in the Emma 02 folder; a Tiny BASIC is on the same boards, no new node)."

@@ -70,7 +70,8 @@ OTHER_MACHINES = [
     dict(id=ID + 2, code="PB100", name="Casio PB-100", manufacturer="Casio", year=1982, char_encoding="PROPRIETARY", **SAME_FACTS,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)",
          notes="The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack "
-               "as much as the FX-700P (222 memories; the scan of the manual reads 1,668 steps). Keys with one or "
+               "as much as the FX-700P (222 memories, 1,568 steps: PB-100 manual, section on memory, and PC-4 service manual; "
+               "the specifications page of the PB-100 manual reads 1,668 in its text layer). Keys with one or "
                "two operations (SHIFT); the functions have no F key and are typed letter by letter."),
     dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY", **SAME_FACTS,
          year=1983,
@@ -91,7 +92,7 @@ SOURCES = [
     (ID + 2, "FX-730P Owner's Manual, 4-8 Using a PB-100 Program", None, "Casio", None, "MANUAL",
      "https://www.manualslib.com/manual/1058309/Casio-Fx-730p.html?page=93",
      "Differences between the PB-100/FX-700P BASIC and the FX-730P one."),
-    (ID + 3, "Casio utilities", "Marcus von Cube", None, None, "WEB", "https://mvcsys.de/doc/casioutil.html",
+    (ID + 3, "Casio utilities", "Marcus von Cube", None, None, "WEB", "https://www.mvcsys.de/doc/casioutil.html",
      "The FX-700P does not understand REM; the internal encoding is not ASCII."),
     (ID + 4, "Casio FX-700P - hardware", "Piotr Piatek", None, None, "WEB",
      "https://calculators.pdp-11.ru/hardware.htm", "Microprocessor and RAM chips."),
@@ -105,12 +106,41 @@ SOURCES = [
      "Memory map, numeric and string variables, program lines, FOR and GOSUB stacks, tape file formats."),
     (ID + 8, "Model PC-4 Pocket Computer Programming Guide", None, "Tandy / Radio Shack", None, "MANUAL",
      "https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy",
-     "Tutorial for the TRS-80 PC-4 (the same BASIC). Uses character arrays: K$(0) to K$(9) are the memories K to T."),
+     "Tutorial for the TRS-80 PC-4 (the same BASIC; local copy data/sources/fx700p/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy_text.pdf, 200 pages). Uses character arrays: K$(0) to K$(9) are the memories K to T."),
     (ID + 9, "PokecomGO2 (pokecom2)", "digihori (Horiuchi)", None, None, "WEB", "https://github.com/digihori/pokecom2",
      "Android PB-100 simulator: the BASIC is rewritten in Java (SBasic.java), the ROM is not used. Its results show "
      "what its author implemented, not what the machine does: the FOR stack has no limit, NEXT without FOR and "
      "RETURN without GOSUB give error 2, commands it does not run in a program (LIST, DEFM, VER, LOAD, SAVE, RUN) "
      "are skipped, CLEAR in a program works like VAC, READ/DATA/RESTORE/ON/BEEP/LET are added."),
+    (ID + 10, "digihori - PB-100 (PokecomGO2 and tape tools)", "digihori (Horiuchi)", None, None, "WEB",
+     "https://digihori.jimdofree.com/index/pb100/",
+     "Page of the PokecomGO2 author. It calls the program a PB-100 simulator, not a true emulator. It describes how the "
+     "simulator handles special characters (PB-SIM escape codes such as \\LE, \\NE, \\GE, \\PI), the READ-DATA "
+     "limit it raised from 64 to 512 items, source files with [P0] sections, and the LOAD A sound data it produces "
+     "(WAV 22,050 Hz, 8 bit, mono). It offers a Perl script, pbsavea.pl, that converts a .bas text file into a WAV "
+     "file for a real PB-100, and modified bas730.c and list730.c from the CASsette IO Utilities (source [3]). "
+     "These are the simulator author's own conventions, not facts about the real machine."),
+    (ID + 11, "BASIC Comparison Sheet", "Marcus von Cube", None, None, "WEB", "http://www.mvcsys.de/doc/basic-compare.html",
+     "Table comparing the BASIC of Casio, Sharp, HP and other pocket computers (last history entry 2012; local copy "
+     "data/sources/fx700p/basic-compare.ods). The column of the PB-100, PB-300, FX-700P and FX-710P is a secondary "
+     "source: it was read against the generator on 2026-12-06 and agrees with it; it adds that FOR I=1 TO 2 STEP -1 "
+     "runs the body once and leaves I=0, that rounding to d decimals is RND(x,-d-1), that character arrays A$(...) exist "
+     "and that the printer is an FA-3 with an FP-12S (the manual, p. 64, names no model). It is not a test on the machine."),
+    (ID + 12, "Casio PB-100 Instruction Manual", None, "Casio", None, "MANUAL", "https://www.manualslib.com/manual/3495998/Casio-Pb-100.html",
+     "67 pages (local copy data/sources/fx700p/Casio-PB-100-Instruction-Manual.pdf, text layer). 544 steps and 26 memories, "
+     "expandable to 94 (222 with the OR-1 RAM pack, 1,568 steps; the specifications page reads 1,668 in the text layer); "
+     "cassette interface FA-3; \"an exclusive mini printer\" with no model named."),
+    (ID + 13, "TRS-80 PC-4 Owner's Manual (Cat. No. 26-3650A)", None, "Tandy / Radio Shack", None, "MANUAL", None,
+     "Local copy data/sources/fx700p/PC-4_Owners_Manual_19xx_Tandy_text.pdf (72 pages, text layer). The PB-100 manual under the "
+     "Radio Shack name: Shift In and Shift Out modes, numeric arrays only, RAM Expansion Pack Cat. No. 26-3653A, \"exclusive "
+     "mini printer\" with no model named. The character arrays K$(0)-K$(9) are not in it (see source [8])."),
+    (ID + 14, "TRS-80 PC-4 Computer and Cassette Service Manual", None, "Tandy / Radio Shack", None, "MANUAL", None,
+     "Local copy data/sources/fx700p/PC-4_Computer_and_Cassette_Service_Manual_19xx_Tandy_text.pdf (34 pages). CPU HD61913 "
+     "(100,864 bits of ROM, 400 kHz clock), RAM HD61914 of 1 K byte each, memory map: system $000-$21F, user area $220-$7FF "
+     "(RAM 1) and $800-$FFF (RAM 2, optional pack); 544 steps, 1,568 with the pack."),
+    (ID + 15, "TRS-80 PC-4 Cassette Interface Owner's Manual (Cat. No. 26-3651)", None, "Tandy / Radio Shack", None, "MANUAL", None,
+     "Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette "
+     "interface sold with the PC-4."),
 ]
 
 DATA_TYPES = [
@@ -354,6 +384,13 @@ MEMORY_POINTERS = [
     ("VARIABLES", "STRING_END", "END", 0x021F, "Last nibble of $."),
     ("VARIABLES", "MEMORY_Z", "OTHER", 0x0E60, "Memory Z; the memories A-Z are 16 nibbles each and go down from A at $0FF0."),
     ("VARIABLES", "MEMORY_A", "START", 0x0FF0, "Memory A, at the end of the RAM."),
+    ("OTHER", "BUFFER", "START", 0x0000, "General purpose buffer, 256 nibbles ($0000-$00FF); a tape segment of up to "
+                                         "63 bytes is loaded into the first 64 bytes."),
+    ("OTHER", "ANS", "OTHER", 0x0100, "Variable ANS (the last result), 16 nibbles ($0100-$010F)."),
+    ("OTHER", "RAN_SEED", "OTHER", 0x0110, "Seed of RAN#, 16 nibbles ($0110-$011F); initial value 0.43429448190."),
+    ("OTHER", "MID_POSITION", "OTHER", 0x0120, "16 nibbles ($0120-$012F): the character position selected by the MID( "
+                                               "function."),
+    ("OTHER", "PRINTER_DATA", "OTHER", 0x0132, "2 nibbles ($0132-$0133): the data sent to the printer (source [4])."),
 ]
 
 # Variables in memory (source [7]): kind -> [(name, offset, size, description)]
@@ -535,7 +572,7 @@ PARAMETER_KINDS = [
     (ID + 6, "STR_VAR", "Character variable", "VARIABLE", None, "STRING", "A$-Z$ or the exclusive $."),
     (ID + 7, "ARRAY_ELEMENT", "Array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", "E.g. A(5)."),
     (ID + 11, "STR_ARRAY_ELEMENT", "Character array element", "ARRAY_ELEMENT", None, "STRING_ARRAY",
-     "E.g. K$(3). Source [8]; not tested on the FX-700P."),
+     "E.g. K$(3). Source [8] (PDF pages 125-138: K$(0)-K$(9) are the memories K-T, A(0)-A(9) are A-J); a PC-4 guide, not tested on the FX-700P."),
     (ID + 8, "ANY_VAR", "Any variable", "VARIABLE", None, None, "Numeric or character variable, $ or array element (numeric or character)."),
     (ID + 9, "CONDITION", "Comparison", "CONDITION", "NUMERIC", None,
      "Two numeric expressions, or two character expressions, joined by = ≠ > ≥ < ≤. Strings are compared by "
@@ -1020,12 +1057,18 @@ REFERENCES = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "O
 # Things still to do that are not tied to one row (table open_question).
 OPEN_QUESTIONS = [
     "Character codes $3A-$3F, $5A, $5B, $7A-$7F have a blank glyph: are they used? bas2fx70 maps @ to $65 "
-    "(× in the image, @ is $64) and \\ to $7A (blank): which is right?",
+    "(× in the image, @ is $64) and \\ to $7A (blank): which is right? bas730.c (casutil.zip, source [3]; its "
+    "comments refer to the format of Piotr, so it is not independent) maps @ to $64, as the "
+    "image does, and \\ to $7A, as bas2fx70 does; it also names $3A-$3F, $5A, $5B and $7A-$7E as characters, but "
+    "for the whole PB-100 / FX-730P family, which does not show that the FX-700P has them.",
     "Does each program area end with $E0 in memory, as in the SAVE A files?",
-    "RND: the manual rounds 56.088 to 10^-2 and shows 56.1; check what RND(x,y) really does.",
+    "RND: the manual rounds 56.088 to 10^-2 and shows 56.1; check what RND(x,y) really does. The BASIC Comparison "
+    "Sheet (source [11]) gives RND(x,-d-1) to round to d decimals, which would make y the power of 10 minus one "
+    "(RND(x,-2) rounds at 10^-1, giving 56.1): a secondary source, not a test.",
     "Commands in a program (LIST, CLEAR, DEFM, VER, RUN, LOAD, SAVE): what does the real machine do? The PokecomGO2 "
     "simulator skips them (CLEAR works like VAC) and is no evidence.",
-    "FOR: body executed at least once? loop variable changeable inside? at most 4 nested loops (manual, source [7])? "
+    "FOR: body executed at least once (the BASIC Comparison Sheet, source [11], says FOR I=1 TO 2 STEP -1 runs once and "
+    "leaves I=0: secondary source, not a test)? loop variable changeable inside? at most 4 nested loops (manual, source [7])? "
     "Error of NEXT without FOR and RETURN without GOSUB (7 in the manual, 2 in PokecomGO2)?",
     "Order of the change of sign against the power (`-2↑2`: 4 in PokecomGO2, not tested on the real machine).",
     "A memory holds a number or a string (nibble 15 tells which; error 6 if read the other way, manual). Piatek writes that zero "
@@ -1052,6 +1095,10 @@ def row(table, values):
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
+CASSETTE_NOTES = {"PB100": "FA-3 cassette interface (option), as in the PB-100 manual (source [12]).",
+                  "TRS80_PC4": "PC-4 Cassette Interface, Cat. No. 26-3651 (option; sources [13], [15])."}
+
+
 def generate():
     out = ["-- " + "=" * 69,
            "--  BASIC 2 BASIC - Casio FX-700P BASIC",
@@ -1065,14 +1112,16 @@ def generate():
         w(row("machine", m))
     # Peripherals of the FX-700P: the options named in the machine notes (the model of the printer is not in the sources).
     w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION",
-                                     notes="FA-3 cassette interface (option).")))
+                                     notes="FA-3 cassette interface (option), selected by the CE2 line of the expansion port; a tape command "
+                                           "that gets no answer gives ERR 9 (source [4]).")))
     w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="PRINTER", provided="EXPANSION",
-                                     notes="Mini printer (option); MODE 7 switches printing on.")))
+                                     notes="Mini printer (option); MODE 7 switches printing on. The data to print pass through the RAM "
+                                           "locations $0132-$0133 (source [4]).")))
     for m in OTHER_MACHINES:       # same options (statement of the user); no model names: they may differ
         w(row("machine_peripheral", dict(machine_id=m["id"], kind="CASSETTE", provided="EXPANSION",
-                                         notes="Cassette interface (option), as on the FX-700P.")))
+                                         notes=CASSETTE_NOTES[m["code"]])))
         w(row("machine_peripheral", dict(machine_id=m["id"], kind="PRINTER", provided="EXPANSION",
-                                         notes="Mini printer (option), as on the FX-700P.")))
+                                         notes="Mini printer (option), as on the FX-700P; the manual names no model (sources [12], [13]).")))
     w(row("dialect", DIALECT))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))

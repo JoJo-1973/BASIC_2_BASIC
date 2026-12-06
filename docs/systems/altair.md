@@ -1,23 +1,68 @@
 ---
-owner: chat "Documentazione" (provisional; owner chat to be confirmed at migration)
-scope: Altair BASIC; text moved verbatim from PROJECT.md, not yet consolidated
+owner: chat "Altair"
+scope: Altair BASIC in the database (machine ALTAIR_8800, dialects 1.0 and 8K 2.0); not the later versions (3.x-5.0, DOS, disk BASIC), which are not entered yet
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
-generated_by: docs_split.py
 ---
 
 # Altair BASIC
 
-<!-- moved verbatim from PROJECT.md (md5 21888ad83e026787ff5d21613940f87a), paragraph ids 56,57; phase 3 consolidates -->
+## 1. State
 
-### Altair BASIC (2026-11-29)
+- Machine `ALTAIR_8800` (MITS, Intel 8080); two dialects, both on medium TAPE: `ALTAIR_BASIC_1_0` (layer `ALTAIR_BASIC_1_0_core`, id 400001) and `ALTAIR_BASIC_2_0_8K` (layers core + `ALTAIR_BASIC_2_0_8K_layer`, id 400002, kind LAYER). The dialect table has 2 rows for this system.
+- Entered, all from disassemblies: 1.0 has 43 keywords, 40 entries, 13 errors, 10 memory pointers, 27 features; the 2.0 layer has 68 keywords, 18 errors, 8 features of its own, 55 entries in the layer (ADD, REPLACE or REMOVE), 64 entries in the dialect, and 54 + 40 examples (a REPLACEd entry has its own examples).
+- Not entered: 4K 2.0 (no tape exists), 3.x, 4.x, 5.0, Extended and Disk BASIC, Altair DOS.
+- `data/altair.sql` on disk (2026-12-06 09:48) matches `data/altair.py` (md5 032653e16bcf4cf6b38ea28e1e257df2); the database and the site are rebuilt by the editor, not by this chat.
+- Evidence is INFERRED and `verified` = 0 on every row: no emulator test has been made.
 
-- **Structure** (decision of the editor, 2026-11-29): one family, dialect `ALTAIR_BASIC_1_0` with the CORE layer `ALTAIR_BASIC_1_0_core` (ids 400001...), machine `ALTAIR_8800` (medium TAPE). The later versions (2.0 4K/8K, 3.x, 4.x...) will be layers with ADD/REPLACE/REMOVE. Whether 1.0 becomes a node of its own in the tree is for the Tassonomia chat (note sent on 2026-11-29).
-- **Source**: only the disassembly of `data/sources/altair/BASIC Ver 1-0.tap` (`BASIC_Ver_1-0.lst`, tool `tools/8080/mklst.py`) and the memory map `BASIC_Ver_1-0_memory_map.md`: every row has evidence INFERRED and verified = 0; nothing tested on an emulator. The 1975 manual in the same folder describes later versions (OK, NEW) and is not used for 1.0. The tape was patched by the archive's curator (88-SIO rev 1, cold-start jump, ESC); the 2SIO copy differs only in 24 bytes of console I/O.
-- **Data** (checklist items 1-10): 43 keywords with tokens 80H + 2 * index (machine ALTAIR_8800); 40 entries (21 statements, 10 functions, operators); 13 errors `?xx ERROR IN n` (SN RG OD FC OV OC US BS FN DD /0 NF NP, codes as printed); one data type FLOAT32 (exponent byte + 24-bit two's complement mantissa, not MBF); variable kinds NUMERIC and NUMERIC_ARRAY with layouts; memory areas, 10 pointers (TXTTAB, VARTAB, ARYTAB, STREND, MEMTOP, CURLIN, DATPTR...: working names) and the program line (link, number, text, 00); control structures FOR (18-byte frame, marker 82H) and GOSUB (6 bytes, marker 98H) on the 8080 stack, depth MEMORY, overflow OC (sentinel at STREND), underflow NF/RG; 22 features; error rules and entry errors from every point that raises an error. `table_status`: CONTROL_STRUCTURES PARTIAL, MUSICAL_NOTES NOT_APPLICABLE, the others COMPLETE.
-- **Examples of 1.0** (2026-11-29, checklist item 11): 47 examples, at least one for each of the 40 entries (`EXAMPLES` in `data/altair.py`). No manual of 1.0 exists, so all are written by Claude from the disassembly: `verified` 0, no source_id, not run. They also show the quirks read in the code (REM ending at a colon, a false IF skipping only up to the colon, -2^2 = 4, errors `?xx ERROR IN 0` in direct mode).
-- **8K BASIC 2.0** (2026-11-29; in the database as the layer below): tape `data/sources/altair/8K BASIC Ver 2-0.tap` (MITS checksum format, 26 records, all checksums OK, image 0000H-1947H, clean, not a snapshot), disassembly `BASIC_8K_Ver_2-0.lst` (tool `tools/8080/mklst20.py`, reproducible) and `BASIC_8K_Ver_2-0_memory_map.md`. 68 keywords, token 80H + index; 18 error codes (NF..UF); strings with 4-byte descriptors and a string space set at cold start; multi-dimensional arrays; DEF FN; floating point with the 1.0 layout but an excess-80H exponent (not MBF); FOR/GOSUB frames as in 1.0 with markers 81H/8CH, but FOR replaces an open loop on the same variable, NEXT closes inner loops and RETURN discards open FOR loops. Open: whether FN names share the slots of the simple variables (da verificare).
-- **2.0 in the database** (2026-11-29): layer `ALTAIR_BASIC_2_0_8K_layer` (id 400002, kind LAYER) on top of the core, dialect `ALTAIR_BASIC_2_0_8K` (layers core + 2.0), machine ALTAIR_8800, medium TAPE. `data/altair.py` now has a generic layer generator (`gen_layer`, specs `L1` and `L2`, `LAYER_SPECS`, `DIALECTS`). The 2.0 layer: all 68 keywords (every 1.0 keyword REPLACEd for its new token 80H + index, SCRATCH REMOVEd); 25 entries ADDed (NEW, CONT, DEF, FN, POKE, OUT, WAIT, NULL, TAN, SQR, FRE, POS, INP, PEEK, LEN, STR$, VAL, ASC, CHR$, LEFT$, RIGHT$, MID$, NOT, AND, OR), SCRATCH REMOVEd, 26 REPLACEd (behaviour or precedence changes); 64 entries in the 2.0 dialect, each with examples (`verified` 0); errors: 18 codes (OC, FN, NP REMOVEd; OM, ID, TM, OS, LS, ST, CN, UF ADDed); data types FLOAT32 (excess-80H exponent) and STRING; variable kinds STRING, STRING_ARRAY, USER_FUNCTION added, NUMERIC_ARRAY multi-dimensional; 16 pointers; control structures FOR, GOSUB (markers 81H/8CH) and USER_FUNCTION; character and key codes of the control characters REPLACEd. Evidence INFERRED throughout; only the 8K tape exists, so the 4K version of 2.0 is not entered. Open: FN names vs simple variables, SIO revision of the cold-start patch.
-- **Console** (stated by the editor, 2026-11-29): the Altair 8800 uses a Teletype ASR-33 for input and output. CHARACTER_CODES (128 rows: what BASIC 1.0 does with each code, from the disassembly, plus what the ASR-33 does, copied from `data/dartmouth.py`) and KEYBOARD_CODES (106 rows, the ASR-33 non-parity keyboard copied from `data/dartmouth.py`, machine ALTAIR_8800) are COMPLETE. In BASIC 1.0 SHIFT + O (back arrow, 5FH) deletes the last character, SHIFT + P (`@`) cancels the line, RETURN ends it, codes below 10H are ignored. **Glyphs: open question** (editor, 2026-11-29: the Tassonomia decision of 2026-11-28 is under review); meanwhile the screen code of a printable row is its ASCII code (typewheel position) and GLYPHS stays NOT_APPLICABLE.
-- Checked by building a copy of the database and of the site outside the project folder (foreign keys and integrity OK); the editor runs `rebuild_all.py`.
+## 2. Live decisions
+
+- **Family and layers.** One family: 1.0 is the CORE layer; 2.0 is a layer on top with ADD / REPLACE / REMOVE (every 1.0 keyword REPLACEd for its new token, SCRATCH REMOVEd; OC, FN and NP errors REMOVEd). Later versions follow the same pattern.
+- **Perimeter.** Only versions that show a real evolution of the language enter; the 2SIO tape of 1.0 is not a dialect (it differs in 24 bytes of console I/O and is a variant made by the archive's curator).
+- **Public and local.** In the public repository only the two memory maps of `data/sources/altair/` are published (whitelist in `.gitignore`, GitHub/SQL, 2026-12-06); the tapes, the manuals, the notes and the `.lst` listings stay local. The listings are reproducible from the tapes with `tools/8080/`. A new file of this folder stays local unless its name is on the whitelist: ask `github-sql` to add it. Long passages of manuals are not copied into the maps.
+- **Sources.** Only the disassemblies of the tapes in `data/sources/altair/`, plus the 1.0 readme. The 1975 manual in the same folder describes later versions (OK, NEW) and is not used for 1.0. Nothing from Gemini.
+- **Console.** The Altair has no video: input and output go through a Teletype ASR-33 on a serial board (statement of the editor, 2026-11-29). `video_kind` = TELEPRINTER, `video_graphics` = TEXT_ONLY, `video_provided` = EXPANSION; sound and peripherals are NULL until a source is read. GLYPHS, SCREEN_CODES, COLORS and FIRMWARE_COMMANDS are NOT_APPLICABLE.
+- **Character and key codes.** CHARACTER_CODES (128 rows) and KEYBOARD_CODES (106 rows, the ASR-33 non-parity keyboard copied from `data/dartmouth.py`) are COMPLETE. `character_code.kind` follows the code: back arrow `5FH` (deletes the last character) and `@` `40H` (cancels the line) are CONTROL, CR and LF are CONTROL, `5EH` stays PRINTABLE (it is the power operator), `60H`-`7EH` are UNUSED. The 2.0 layer REPLACEs only `00H`-`1FH` and `7DH`-`7FH`; `5FH` and `40H` are inherited.
+- **Hardware modules.** `ALTAIR_88_SIO` and `ALTAIR_88_2SIO` (kind CARD, connection BUS "S-100 bus", evidence INFERRED) exist because they change the console I/O, not the language: no layer. Peripherals, memory boards, cassette and disk boards are added with the versions that use them. Dialect rows are never renamed without warning the chat "Tassonomia".
+- **Operators and types (checked in the code, `verified` = 0).** `RELATIONAL_COMPOUND` = sequence of the single tokens; `RELATIONAL_REVERSED` = Yes (any order, any number of characters, blanks allowed: CHRGET skips them; `<=>` is always true). `DEFAULT_NUMERIC_TYPE` = Floating point, `TYPE_DECLARATION` = None (no DEFxxx), `MIXED_NUMERIC_MODES` = Not applicable. No `&H` or `&O` constants in either version: no `parameter_kind_base_mark` row and no note.
+- **Actions.** The five actions added to the catalogue are linked: OUT -> IO_PORT_OUT, INP -> IO_PORT_IN, WAIT -> IO_PORT_WAIT, NULL -> IO_PADDING, FRE -> MEM_FREE.
+- **Examples.** Every entry has at least one example. No manual of 1.0 exists, so all are written by Claude from the disassembly (`verified` 0, no `source_id`, not run); they show the quirks read in the code.
+
+## 3. Open questions
+
+- Announcement date of 1.0: the online readme says March 1975, the local copy says April 1975. The database says April. Blocked by: no primary source read. Who: the editor.
+- Which revision of the 88-SIO each setting of bit 6 of the front-panel switches matches at 2.0 cold start. Blocked by: the code does not say; needs the board documentation or a test.
+- Whether `FNA` and the numeric variable `A` share a slot in 2.0 (the `ORI 80H` at 0C42H seems to be lost). Blocked by: needs an emulator test.
+- Glyphs: the Tassonomia decision of 2026-11-28 (no glyph tables for machines without video) is under review; until it is settled the screen code of a printable row is its ASCII code and GLYPHS stays NOT_APPLICABLE.
+- Year of the machine: not stated by the sources read.
+- The LINE_NUMBERS rule inherited from the 1.0 error rule says "above 32759", while the 2.0 limit is 65529. Whether the rule needs its own REPLACE row in the layer is to be decided.
+- Emulator: none has been installed. Candidates for the test backend: z80pack `altairsim` (8080, 88-SIO, 88-DCDD) and SIMH AltairZ80 (2SIO console, disks, `expect`/`send`); the 88-SIO setup in AltairZ80 is not verified. Not needed before the disk versions.
+- Whether 1.0 and 2.0 are nodes of the tree is for the chat "Tassonomia" (note sent on 2026-11-29).
+
+## 4. Analyses and sources
+
+| File | What it contains | State |
+|---|---|---|
+| `data/sources/altair/BASIC Ver 1-0.tap` | 27 NUL + sync byte + 4480-byte raw dump at 0000H (patched for 88-SIO rev 1) | current |
+| `data/sources/altair/BASIC Ver 1-0 for 2SIO.tap` | same tape; 24 bytes differ (ports 10H/11H, active-high status, 6850 init at 113AH) | current |
+| `data/sources/altair/BASIC_Ver_1-0.lst` | 8080 disassembly of 1.0 (md5 d2d2c3c2e78f9573379ce22a0a741b11), made by `tools/8080/mklst.py` | current |
+| `data/sources/altair/BASIC_Ver_1-0_memory_map.md` | layout, pointers, number format, errors with raising addresses, stack frames, language features, 2SIO differences (md5 03a3325b9ee54d042e6c246bb428aad4) | current |
+| `data/sources/altair/8K BASIC Ver 2-0.tap` | MITS checksum format, 26 records, all checksums OK, image 0000H-1947H, not a snapshot | current |
+| `data/sources/altair/BASIC_8K_Ver_2-0.lst` | disassembly of 2.0 (md5 92edac935a1f895957f2b2e7e253589a), made by `tools/8080/mklst20.py` | current |
+| `data/sources/altair/BASIC_8K_Ver_2-0_memory_map.md` | same content as the 1.0 map, for 2.0 (md5 b2e652d33d18a5e3a656eee802f7643f) | current |
+| `tools/8080/` | `dis8080.py` (decoder), `mklst.py`, `mklst20.py`, `header.txt`, `header20.txt`; the listings are reproducible | current |
+| `data/sources/altair/*.pdf` | manuals 1975, 1977 (4.0, 4.1) and notes on later versions; not used for 1.0 or 2.0 | to read when the later versions are entered |
+
+Facts worth knowing before touching the data:
+
+- 1.0: 43 keywords with token 80H + 2 * index; prompt READY; floating point = signed exponent byte + 24-bit two's complement mantissa (not MBF); no strings; one-dimensional arrays; FOR frame of 18 bytes (marker 82H) and GOSUB frame of 6 bytes (marker 98H) on the 8080 stack; sentinel at STREND; `:` separates statements; REM ends at the colon; a false IF skips only to the colon; `-2^2` = 4.
+- 2.0 (8K): token 80H + index; prompt OK; exponent in excess 80H; strings with 4-byte descriptors and a string space set at cold start; multi-dimensional arrays; DEF FN; FOR marker 81H and GOSUB marker 8CH; FOR restarts an open loop on the same variable; NEXT closes inner loops; RETURN discards open FOR loops; `-2^2` = -4; relational operators give -1 or 0.
+
+## 5. Data and generators
+
+- `data/altair.py` generates `data/altair.sql`; id block 400000 (`ID`); the generic layer generator is `gen_layer` with the specs `L1` and `L2` (`LAYER_SPECS`, `DIALECTS`). The machine, sources, modules and layers come first, then the dialects.
+- Source ids: 400001-400005 (1.0 listing, tape, memory map, Teletype page, Teletype keyboard manual) and 400006-400008 (2.0 listing, tape, memory map).
+- `table_status` (1.0): CONTROL_STRUCTURES PARTIAL, MUSICAL_NOTES NOT_APPLICABLE, the others COMPLETE; the 2.0 layer keeps CONTROL_STRUCTURES PARTIAL.
+- Tests: no suite for the system yet. The chat "Test e verifica esempi" owns the procedure (`tests/PROCEDURE.md`, `tools/testsuite/`); a delivery note was sent to it. A backend needs an 8080 emulator (see the open questions).
+- A change to the generator is checked by building a copy of the schema, `base.sql` and the generated SQL outside the project folder (foreign keys and integrity OK); the editor runs `rebuild_all.py`.

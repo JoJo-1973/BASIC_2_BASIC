@@ -2290,7 +2290,16 @@ def search_index(d):
                         "u": dialect_url(d.dialects[r["dialect_id"]]) + "#procedures"})
     for c in d.firmware_commands.values():
         f = d.firmwares[c["firmware_id"]]
-        m = d.machines[f["machine_id"]]
+        m = d.machines.get(f["machine_id"])
+        if m is None and f.get("hardware_module_id") is not None:      # firmware of a module only: any machine that has the module
+            try:
+                row = d.q("SELECT machine_id FROM machine_hardware_module WHERE hardware_module_id = ? ORDER BY machine_id LIMIT 1",
+                          f["hardware_module_id"])
+            except sqlite3.OperationalError:
+                row = []
+            m = d.machines.get(row[0]["machine_id"]) if row else None
+        if m is None:
+            continue
         out.append({"t": c["name"], "k": "Firmware command", "d": f"{c['syntax']} — {f['name']} ({m['name']})",
                     "u": machine_url(m) + "#firmware"})
     L = lineage_data(d)

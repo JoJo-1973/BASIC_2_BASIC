@@ -1,70 +1,49 @@
 ---
-owner: chat "Documentazione" (provisional; owner chat to be confirmed at migration)
-scope: Site: machine page, actions page, firmware of expansion cards; text moved verbatim from PROJECT.md, not yet consolidated
+owner: chat "Interfaccia web"
+scope: the machine page (sections, firmware sub-sections, commands and access modes, colours, palettes) and the Actions page; what each reads from the database and what is not shown
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
-generated_by: docs_split.py
 ---
 
-# Site: machine page, actions page, firmware of expansion cards
+# Machine page and Actions page
 
-<!-- moved verbatim from PROJECT.md (md5 21888ad83e026787ff5d21613940f87a), paragraph ids 123,124,125,126,127,128,129,130,131,132,133,134,135,136,137; phase 3 consolidates -->
+Rules that are checked automatically: `docs/STYLE_SITE.md` (M1-M10, A1-A3) and `tests/site_rules.py`. Colour, theme and table-note rules shared by every page: `docs/site/design-rules.md`. Schema side: `docs/schema/firmware.md`, `docs/schema/hardware-modules.md`, `docs/schema/colour-and-palettes.md`.
 
-### COMX-35 palettes in the machine page: decisions (2026-12-05)
+## Machine page
 
-Mock-ups on real data (Apple-1, COMX-35) done; nothing changed in the site yet. Machine page, decisions from them: UI of a firmware does not show key codes (key names only; Apple-1 `_` is the rubout key: it erases the previous character, the underscore stays on screen); reserved and ignored characters go in a small table of their own in General syntax; the "Line" node is grammar, not a command (General syntax, not the Commands table); the Background table (command SCREEN) and the Color attributes table (command CTONE) are not shown in the machine page: they describe command parameters and belong to the entries of those commands. Palettes: ONE table for computer output and keyboard echo: 12 rows (COLOR 1 to 12), then one row for each SCREEN background with CTONE 1 (8 rows: SCREEN 1 black to 8 white); 10 columns: Selected by, 4 colours of the output, 4 colours of the keyboard echo, Notes; the swatch of the index used by the text written after COLOR X, (X-1) mod 4, is outlined (inferred). Colour tone colours (CTONE) go in a sub-section of Colors, apart from the 8 hardware colours. Agreed with the COMX-35 chat: CTONE palettes are not variants (no base_palette_id/attribute_id): one palette per background and context, scope MACHINE; black-background palettes added in the data (grey levels observed on the Emma screenshots: complement of the white background); evidence shown per row. Requested to the database chat: `palette.background_color_id` (the background a palette depends on; NULL = none) and `color.group_name` (NULL = main group; 'CTONE tones' for the 42 derived colours): the site will read them directly and will not parse `selector`, nor use rgb_source or the colour code to group. Status: waiting for the database chat.
+Code: `machine_sections()`, `firmware_context()`, `firmware_view()`, `machine_basic_info()`, `color_context()`, `palette_context()` in `build_site.py`; template `templates/machine.html`; `static/sections.js` (Expand all / Collapse all, opens the section that holds a link target; the empty anchor `#firmware` opens the first firmware section). The page uses the medium layout (no maximum width).
 
-## Machine page: firmware of expansion cards (decisions 05/12/2026)
+Sections, in this order. Everything is collapsible and starts closed except BASIC information.
 
-Mock-ups done for COMX-35 DOS, 80-column board, expansion box, printer card, SuperBoard (no site change yet).
-- Every firmware section has the same sub-sections: Description, UI, General syntax, Commands. An empty sub-section shows the fixed text "None".
-- Order of the firmware sections: system monitor/OS first, then the expansion cards (hardware modules), then the peripherals they connect (logical order: cards exist to connect peripherals).
-- Command tables: no Action column for system monitors; Action column for module/peripheral firmware only when its commands map to actions. Several actions of one command are listed one under the other.
-- Each module section links to the dialect it enables ("Enables the dialect ... with ...").
-- Extra tables (serial parameters, keyword-mode keys) stay in UI / General syntax.
-- Note on dependencies between modules (e.g. CARD Q needs the expansion box) in the module's own section, for every module/peripheral.
-- Database news (schema md5 4f42ceb8d334089518fee440a796e587): hardware_module, machine_hardware_module, layer_relation, layer.hardware_module_id, dialect_layer.presence, machine_peripheral.hardware_module_id, v_machine_module, v_dialect_conditional_item; firmware.machine_id can be NULL. The machine page must read modules from v_machine_module; items of OPTIONAL layers are marked "requires <module>". To do when the machine page is implemented; build_site.py must not index d.machines[firmware.machine_id] without a NULL check.
+1. **BASIC information** (always open): manufacturer, year, CPU, video, sound, peripherals, machine notes. Video and sound come from `machine.video_kind`, `video_graphics`, `video_provided`, `sound_kind`; peripherals from `machine_peripheral` (linked to the module section when the peripheral has a `hardware_module_id`). A NULL value shows "Not recorded".
+2. **Dialects**: dialect, medium, number of entries, notes, link to the Diagnostics "Machine data" section.
+3. **One section per firmware**, in this order: system firmware of the machine (MONITOR, OPERATING_SYSTEM, LOADER, other), then the modules of `v_machine_module` (expansion units, cards, cartridges, ROM replacements) in slot order, then the peripherals that have a layer or firmware. Section id: `fw-<firmware code>`, or `module-<module code>` for a module without firmware. A module with several firmware (the COMX-35 printer card: parallel, serial, F&M; the Superboard) has one section per firmware, titled "<module name> – <firmware name>"; the first section carries the module description and layer.
+4. **Colours** and 5. **Palettes**.
 
-- Confirmed by the database chat (schema md5 4f42ceb8...): palette.background_color_id (FK to color of the same machine; NULL = palette independent of the background; background palettes are NOT variants) and color.group_name (NULL = main hardware colours; 'CTONE tones' for the 42 derived COMX-35 colours). Read directly from palette and color, no new views. Values are filled by the COMX-35 chat. No dependency left for the machine-page redesign.
+### Sub-sections of a firmware section
 
-- Dartmouth chat, 2026-12-05 (schema news from the database chat): machine page facts entered in data/dartmouth.py for the three machines (GE-225, GE-235, GE-635): video_kind = TELEPRINTER, video_graphics = TEXT_ONLY, video_provided = EXPANSION (Teletype Model 33/35 on a separate unit); sound_kind left NULL (sources silent); machine_peripheral: one row, GE-235 PRINTER EXPANSION (high-speed printer of Card BASIC, [2] p. 50); disk, paper tape and card reader not entered (not checked). Hardware modules: none for Dartmouth (the Datanet-30 is a second computer, its commands are firmware of the machine); dialect rows untouched. The generated SQL loads on schema.sql + base.sql in memory; dartmouth.sql not regenerated: needs `python rebuild_all.py`.
+Always the same four, in this order; an empty one shows "None".
 
-## Work order: Actions page and Machines page (05/12/2026)
+- **Description**: the first sentences of `firmware.description` (or of the module description and notes), then connection facts (connected to, requires, enables the dialect) and a small table (Range, Content) with the ROM range or memory map (one row per block, also for non-contiguous blocks; from a layer table titled "Layout of ..."). `firmware.notes` is never shown as a whole: what matters in it has to become structured data (entry points in Commands, memory map in the ROM table, messages in UI or General syntax).
+- **UI**: one paragraph (prompt, line buffer, overflow effect), the table Key | Effect (key names only, no codes), one paragraph for the error effect. No other tables; the one-off tables of a layer are not shown.
+- **General syntax**: what a line is (the description of the line grammar, or the parsing mode); table Values (Type | Form | Rule: radix, base marks, digits kept); table Special characters (only for firmware with `parse_mode`: reserved single-character literals of the commands, then ignored codes); table State (Name | Lifetime | Meaning); the matrix commands x state (R/W/RW); and the table "Calls that run no command" (Syntax | Result) when the firmware has accesses that end in an error, are not assigned or are unknown. The grammar tree and the rebuilt syntax are not on this page.
+- **Commands**: table Command (evidence mark beside the name) | Syntax | Description (first sentences) | Action. The Syntax column never wraps and lists every way to run the command, one per line: `CARD` forms, then `CALL (@C040,n)`, then `CALL (@xxxx)`. The Action column appears when the firmware is not a MONITOR and some command has an action (several actions one under the other). A legend of the evidence marks follows. For a layer without firmware the rows are the forms of the layer's entries.
 
-Decision: ROM range or memory map of module firmware goes in a small dedicated table inside Description (columns Range, Content; one row per block, also for non-contiguous blocks). Shown only when the data exists. Dartmouth, FX-700P, Altair and ZX80 are checked by the user directly on the site.
-Steps (each ends with a scratch build; the user runs build_site.py / rebuild_all.py):
-1. Shared parts: collapsible sections (<details>, initially closed), Expand all / Collapse all, sticky header row and first column CSS, wide layout, note criterion helper (NOTE_SHARE = 0.25, NOTE_MIN_ROWS = 5), evidence marks per row.
-2. Actions page (mock-up approved).
-3. Machine page: Basic information (always open: maker, year, CPU, video, sound, peripherals), dialect list, firmware sections in the order system, expansion units/cards (from v_machine_module, slot order, header with slot and host), peripherals; fixed sub-sections Description / UI / General syntax / Commands; colours, palettes, musical notes; Unicode coverage, hardware tables and custom tables moved to Diagnostics. NULL guard on firmware.machine_id.
-4. Test on Apple I and COMX-35, then the user's own checks. Dialect page comes after (next prompts).
+Order of the commands of a firmware that has `firmware_access`: first the commands reached with CARD, by CARD number; then those reached with `CALL (@C040,n)` and not with CARD, by n; then those reached only with `CALL (@xxxx)`, by address; last the commands with no access, in their own order. Each command appears once, in the first group it qualifies for. Aliases (several accesses to one command) are therefore visible in the Syntax column; `v_firmware_alias` is only for queries.
 
-## Actions page and Machines page: implemented (05/12/2026, to build with `python build_site.py`)
+### Colours and palettes
 
-Files: build_site.py, templates/{base,actions,machine,diagnostics,_cover}.html, static/{style.css,actions.js,sections.js}. Tested on the scratch copy only.
-- Common: `main` class block (`wide` for Actions, `medium` for Machines); `static/sections.js` opens the sections that contain a link target, Expand all / Collapse all; empty anchor `#firmware` opens the first firmware section; firmware sections have id `fw-<firmware code>`, modules without firmware `module-<module code>`.
-- Actions page: wide layout, compact rows, inner scroll box with sticky header row and first column, groups closed at first, category filter opens its group, `#CODE` opens the group and highlights the row, Expand all / Collapse all.
-- Machine page: BASIC information (always open: manufacturer, year, CPU, video, sound, peripherals), Dialects (with link to Diagnostics > Machine data), firmware sections (system: MONITOR, OPERATING_SYSTEM, LOADER, other; then modules from v_machine_module: units, cards, cartridges, ROM replacements, in slot order; external/built-in devices only if they have a layer or firmware), each with Description / UI / General syntax / Commands ("None" when empty), Colours, Palettes.
-- Description holds the ROM table (ROM range split into blocks, `rom_rows()`), connection (host, requires from layer_relation, dialects that enable the layer). UI holds the custom tables of the module's layer (data have no finer classification).
-- Commands: firmware commands, or the forms of the entries of the module layer. Action column only when some command has an action and the firmware is not a MONITOR.
-- Colours: one table per `color.group_name`; luminance 0.299/0.587/0.114; sentences common to all rows go to the column headers (Colour / RGB) as numbered notes; colour spaces above COLOR_TABLE_MAX = 256 colours show their rule instead of the table.
-- Palettes: output and keyboard-echo palettes with the same selector (and background colour) in one table (rows: one per value of the range, e.g. COLOR 1..12, or per SCREEN/CTONE pair; outlined swatch = index selected by the value); background-parameter palette (the one that lists the colours used by background_color_id) not shown here (belongs to the SCREEN entry); other palettes one by one, with variants (base_palette_id) as "With <attribute>" columns.
-- Notes: `note_plan()` with NOTE_SHARE = 0.25 and NOTE_MIN_ROWS = 5; a note identical on all rows goes above the table.
-- Moved to Diagnostics (section "Machine data" of each dialect): Unicode coverage, hardware table states, one-off machine tables, colour attributes. Musical notes stay in the dialect page (to discuss).
-- Not done: musical notes table, SCREEN/CTONE parameter descriptions in the entries (dialect-page phase).
+- Colours: one table per `color.group_name` (NULL = hardware colours; a named group, e.g. "CTONE tones", is a sub-table): index, colour with name and swatch, RGB, luminance (0.299 R + 0.587 G + 0.114 B, the period coefficients), notes. A set with more than 256 colours (`COLOR_TABLE_MAX`) shows only the rule of `color_space` (bits per channel, pattern, rule).
+- Palettes: palettes fixed by the machine (`palette.scope = MACHINE`) are here, the others on the dialect page. The output and keyboard-echo palettes with the same selector (and the same `background_color_id`) are one table: one row per value of the selecting range (COLOR 1..12) or per SCREEN/CTONE pair; the swatch of the index chosen by that value is outlined; variants (`base_palette_id` + `attribute_id`) are extra columns "With <attribute>" of the base row; evidence per row. The palette that lists the colours usable as background (a command parameter) belongs to the entry of that command and is not shown here.
+- Not on the page: Background and Color-attributes tables (they describe command parameters: entry pages), musical notes (dialect page; the table has semitone with sharps and flats, PAL and NTSC frequencies, deviation from equal temperament with A4 = 440 Hz, and the formula before it), Unicode coverage, hardware table states and the one-off tables of the machine (Diagnostics > Machine data).
 
-## Machine page: standard form of the sub-sections (fix after the user's review, 05/12/2026)
+## Actions page
 
-The first implementation did not follow the approved mock-up. Now (build_site.py: firmware_view(), lead_rest(), md_readable(); templates/machine.html):
-- Descriptions go through the `readable` filter: a bold label opening a paragraph becomes a heading, long paragraphs are cut at the end of sentences, long semicolon enumerations become bullet lists, line length 74ch.
-- UI: one paragraph (prompt and buffer/overflow text), table Key | Effect (no key codes), one paragraph with the effect of an error.
-- General syntax: what a line is (description of the line grammar, or the parsing mode), table Values (Type | Form | Rule, built from radix, marks, digits_kept), table Special characters (Character | Role: reserved = single-character literals of the commands, then the ignored codes), table State (Name | Lifetime | Meaning), matrix commands/state; the grammar tree and "As written" only in a collapsed "Grammar of the line".
-- Commands: table Command (evidence mark beside the name) | Syntax (as written, plain) | Description (first sentence(s), the rest under "more") | Action (not for MONITOR); legend of the marks below. No Ev. column, no rebuilt-syntax boxes (differences between rebuilt and written syntax belong to Diagnostics).
-- Data gaps for the mock-up texts: the short hand-written texts of the mock-up are not in the database; the page shows the first sentences of the database texts.
+Code: `templates/actions.html`, `static/actions.js`, `templates/_cover.html`. Wide layout; the actions x dialects table sits in a box with its own scroll, sticky header row and sticky first column; compact rows; groups (action groups) collapsible and closed at first; the category menu is the only filter and opens the group it chooses; a link `actions.html#CODE` opens the group and highlights the row; Expand all / Collapse all. Actions that no dialect implements are not listed. The cells link to the entries; a P mark is a procedure, an F mark a firmware command, `~` is partial coverage; a cell with only marks is not hatched. Links to firmware commands use `machines/<machine>.html#fw-<code>`.
 
-- No "Grammar of the line" section on the machine page (removed on the user's request; never add sections that were not agreed). Descriptions in the firmware/module sections are compact: first sentence(s) visible, the rest under "More".
-- A preview folder `_preview/` was built in the project folder to try to open it in the browser pane (the pane rejects file paths): delete it.
+## Not done
 
-- Machine page review (05/12/2026): no "More"/collapsed text anywhere in descriptions or command tables; module/firmware Description shows only the first sentences of the description (the rest of firmware.notes is not shown on the machine page: to decide where it goes); descriptions use the full width (machine page has no max width); syntax column of command tables never wraps (nowrap); command description cell shows the first sentence(s) only.
-
-- Machine page, module sections (05/12/2026): the one-off tables of a module layer are NOT shown (no "UI" tables of RAM addresses, messages, examples...); exceptions: a table titled "Layout of ..." fills the memory-map table in Description, and the tables in COMMAND_TABLES (COMX35_PRINTER_CALLS, COMX35_PRINTER_PROGRAMS) are rows of Commands. Better fix in the database: the printer card should have a firmware sheet with real commands, like the thermal printer card. "Special characters" (reserved) only for firmware that reads a typed line (parse_mode set).
+- The redesigned musical-notes table (PAL and NTSC columns, deviation from equal temperament, the formula before it; the panel "Musical notes" of the dialect page exists in its earlier form); descriptions of the SCREEN and CTONE parameters in their entries.
+- Short hand-written `firmware.description` texts for several firmware (WozMon, ACI, ...): until they exist the page shows the first sentences of `notes`.
+- The Superboard V1.2 firmware has 112 USB commands without accesses; they follow the others in their own order.

@@ -6,8 +6,8 @@
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796512068">
-<script src="../static/theme.js?v=1796512068"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796563721">
+<script src="../static/theme.js?v=1796563721"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>58</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>911</small></a>
+  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>916</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -1923,7 +1923,7 @@
       <td></td></tr>
   <tr><td>Character array element</td><td>array element</td>
       <td>character array</td>
-      <td>E.g. K$(3). Source [8]; not tested on the FX-700P.</td></tr>
+      <td>E.g. K$(3). Source [8] (PDF pages 125-138: K$(0)-K$(9) are the memories K-T, A(0)-A(9) are A-J); a PC-4 guide, not tested on the FX-700P.</td></tr>
   </tbody>
 </table>
 </div>
@@ -6336,6 +6336,37 @@
     <td>Last nibble of the program area; the memories expanded with DEFM take room from this end.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
+<h3>Other pointers</h3>
+<table class="pointers">
+  <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+  <tbody>
+  <tr class="ptr-fixed">
+    <td><code>BUFFER</code></td>
+    <td>start</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0000</code></td>
+    <td>General purpose buffer, 256 nibbles ($0000-$00FF); a tape segment of up to 63 bytes is loaded into the first 64 bytes.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>ANS</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0100</code></td>
+    <td>Variable ANS (the last result), 16 nibbles ($0100-$010F).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>RAN_SEED</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0110</code></td>
+    <td>Seed of RAN#, 16 nibbles ($0110-$011F); initial value 0.43429448190.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>MID_POSITION</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0120</code></td>
+    <td>16 nibbles ($0120-$012F): the character position selected by the MID( function.</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  <tr class="ptr-fixed">
+    <td><code>PRINTER_DATA</code></td>
+    <td>other</td>
+    <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0132</code></td>
+    <td>2 nibbles ($0132-$0133): the data sent to the printer (source [4]).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+  </tbody>
+</table>
 <h3>Program line</h3>
 <table>
   <thead><tr><th class="num">Offset</th><th class="num">Bytes</th><th>Field</th><th>Byte order</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -6483,8 +6514,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796512068"></script>
-<script src="../static/search.js?v=1796512068"></script>
-<script src="../static/dialect.js?v=1796512068"></script>
+<script src="../static/search_index.js?v=1796563721"></script>
+<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/dialect.js?v=1796563721"></script>
 </body>
 </html>

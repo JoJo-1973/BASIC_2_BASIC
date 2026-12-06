@@ -12212,5 +12212,544 @@
   "description": "Hypothesis: ten ILLEGAL NUMBER; the letters of the label stay visible in the garbage: write the characters that follow IN (raw log) [observation: expected = what DTSS-Win prints]",
   "source": "suggested by the GE-235 chat (1/12/2026): letters are already in the text and stay visible in the messages; expected = OBSERVED",
   "no_end": true
+ },
+ {
+  "id": "R1 DIM short: 2040",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2040)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2040, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2050",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2050)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2050, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2060",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2060)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2060, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2070",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2070)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2070, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2080",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2080)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2080, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2100",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2100)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2100, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2200",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2200)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2200, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2300",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2300)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2300, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R1 DIM short: 2400",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2400)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM 2400, short program (3 lines)",
+  "description": "Short program, one DIM per run; the threshold is predicted near 2060. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 1900",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1900)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 1900, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 1940",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1940)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 1940, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 1960",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1960)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 1960, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 1980",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(1980)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 1980, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 2000",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2000)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 2000, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 2020",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2020)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 2020, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R2 DIM long: 2040",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2040)",
+   "20 PRINT 1",
+   "30 PRINT 1",
+   "40 PRINT 1",
+   "50 PRINT 1",
+   "60 PRINT 1",
+   "70 PRINT 1",
+   "80 PRINT 1",
+   "90 PRINT 1",
+   "100 PRINT 1",
+   "110 PRINT 1",
+   "120 PRINT 1",
+   "130 PRINT 1",
+   "140 PRINT 1",
+   "150 PRINT 1",
+   "160 PRINT 1",
+   "170 PRINT 1",
+   "180 PRINT 1",
+   "190 PRINT 1",
+   "200 PRINT 1",
+   "210 PRINT 1",
+   "220 PRINT 1",
+   "230 PRINT 1",
+   "240 PRINT 1",
+   "250 PRINT 1",
+   "260 PRINT 1",
+   "270 PRINT 1",
+   "280 PRINT 1",
+   "290 PRINT 1",
+   "300 PRINT 1",
+   "310 PRINT 1",
+   "320 PRINT 1",
+   "330 PRINT 1",
+   "340 PRINT 1",
+   "350 PRINT 1",
+   "360 PRINT 1",
+   "370 PRINT 1",
+   "380 PRINT 1",
+   "390 PRINT 1",
+   "400 PRINT 1",
+   "410 PRINT 1",
+   "420 END"
+  ],
+  "title": "DIM 2040, program of 42 lines",
+  "description": "The same DIM with 40 lines `nn PRINT 1` before END: the threshold should drop by about 1 element per 2 words of program text. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R3 DIM 2D: A(40,50)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(40,50)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(40,50), 2091 elements",
+  "description": "Two-dimensional DIM, short program: tests whether the limit is on the product (rows+1)*(columns+1), not on each bound. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R3 DIM 2D: A(44,45)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(44,45)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(44,45), 2070 elements",
+  "description": "Two-dimensional DIM, short program: tests whether the limit is on the product (rows+1)*(columns+1), not on each bound. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
+ },
+ {
+  "id": "R3 DIM 2D: A(30,60)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(30,60)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM A(30,60), 1891 elements",
+  "description": "Two-dimensional DIM, short program: tests whether the limit is on the product (rows+1)*(columns+1), not on each bound. [observation: expected = what DTSS-Win prints; report the output lines, whether CUT PROGRAM OR DIMS. follows, and whether the program runs on after the DIM]",
+  "source": "DIM limit of DTSS-Win, request of the Dartmouth chat (2026-12-06): threshold between 2000 (accepted, T046) and 2500 (refused, T071); object prediction (8190 - ploc) / 2 elements, INFERRED"
  }
 ]

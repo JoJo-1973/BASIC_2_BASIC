@@ -1,45 +1,50 @@
 ---
-owner: chat "Documentazione" (provisional; owner chat to be confirmed at migration)
-scope: Dartmouth: compiler reply, test chat T001-T267, verified = 1; text moved verbatim from PROJECT.md, not yet consolidated
+owner: chat "Dartmouth" with chat "Test e verifica esempi" (consolidated by "Documentazione" 2026-12-06)
+scope: Dartmouth examples and tests on DTSS-Win: examples from DTSS-Win, suite T001-T243 status, verified flags, open differences, Tassonomia placement of Telebasic rev. 1
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
-generated_by: docs_split.py
 ---
 
-# Dartmouth: compiler reply, test chat T001-T267, verified = 1
+# Dartmouth: verification and test status
 
-<!-- moved verbatim from PROJECT.md (md5 21888ad83e026787ff5d21613940f87a), paragraph ids 97,98,99,100,101,102,103,104; phase 3 consolidates -->
+Suite procedure: `tests/PROCEDURE.md` (chat "Test e verifica esempi"); results `tests/dartmouth/CHECKLIST.md`, `EMULATOR_COMPARE.md`. The emulator side is in `ge235.md`; limits are in `dartmouth-limits-and-errors.md`. Dated entries are in `docs/DECISIONS.md` (D-0015..D-0026).
 
-### Dartmouth chat: reply from Tassonomia on the compiler (2026-12-01)
+## Examples taken from DTSS-Win
 
-- Tassonomia added the lineage node "Telebasic rev. 1" (code DARTMOUTH_TELEBASIC_REV_1, VERSION, 1965, between the 2nd and 3rd edition, reservation 21) with a SAME_HARDWARE relation to CARD_BASIC. DTSS-Win and the D-30 Executive stay out of the tree and relations (simulator/firmware, not dialects). TEACH is a note only. lineage.py was rerun by them; the database was not rebuilt.
-- dartmouth.py: the note of source [7] now carries the cross-reference (name, code, placement, reservation). No dialect was created for the compiler, so nothing to send for dialect_name. Needs `python rebuild_all.py`.
-- Pending for Tassonomia: confirm or correct the placement after the tests; date/cause of the "Changed for TEACH" change if found.
+- The 18 BAS* programs and the BASIC programs of its LIB (not AVELOG, already entered from the May manual, nor FTBALL, 5.7 KB) are examples with source [8] and the file name as page, `^` written as an up arrow. Placement: with `;`, subscript 0 or STOP in the 2nd edition entries, with INPUT in the 3rd, the others in the core.
+- The outputs run by the editor (all BAS*, BASLIS, the LIB programs, GUESS with one short game) are in `DTSSWIN_OUTPUT` as verified expected results, error messages included; MORT keeps only its first and last lines. `DTSSWIN_NOTE` adds remarks on single runs (NORMAL loses its last step to rounding, QUAD shows SQR of a negative number going on). AVELOG marks the manual example of LOG as verified.
+- Examples of the relational operators: one each for `<=`, `>`, `>=`, `<>` and, in Card BASIC, LQU, GRT, GQU, NQU; written from the rule, `verified` 0, not run (`dartmouth-card-basic.md`).
 
-### Dartmouth chat: results of the test chat T001-T267 registered (2026-12-01)
+## Behaviour of the compiler of February 1965 on DTSS-Win (TESTED)
 
-- Source: report of "Test e verifica esempi" (83 PASS, 2 FAIL = T004 and T027, 8 NOT TESTABLE = T040-T047, 174 OBSERVED); all INFERRED/OBSERVED, `verified` untouched (0).
-- dartmouth.py (ERRORS note of the 2nd edition, PRINT note, PROGRAM_TOO_LONG, TOO_MUCH_DATA): new paragraph "Final tests of 2026-12-01" and corrections of my inferences:
-  * PROGRAM TOO LONG: 240 lines with one constant (table f reading holds, the "81 lines / 150 constants" reading is dropped), 75 lines with different constants.
-  * DATA: only 64 values run, 65+ give NO END INSTRUCTION: the 5120 inferred from the object is NOT confirmed, cause unknown (open).
-  * GOSUB: the counter test prints 1..162 then the error = 161 nested GOSUB succeeded, the 162nd failed: the inferred 161 stands (the test chat read it as "162").
-  * Constants of 10+ digits and 1.2.3 typed in a program loop on OVERFLOW IN 0; values below 0.1 print in E form; LOG(0)/0^-1 give -/+5.78960 E 76 (not infinity); EXP and RND values updated; TOO MANY LABELS ~175; DIM 2000 ok, 2500 too large.
-- Open: T004 (END #1 without line numbers gives ILLEGAL NUMBER) and T027 ((-2)^3 prints -8 vs manual 8): user decides whether to change the expected value or keep the documented difference. Needs `python rebuild_all.py`.
-- Tassonomia: placement of Telebasic rev. 1 is not contradicted (240-line limit matches the table-f reading); nothing to correct yet.
+- Already like the 3rd edition: `-X^2` = 9 (the 1st-edition manual says `(-X)^2`; notes only, not corrections of the 1964 manuals), `(-2)^3` prints -8 (the manual says 8), INT(-7.8) = -7, `FOR Z = 2 TO -2` leaves Z = 1, A(0) and `FOR X1` accepted, nested GOSUB work, a syntax error stops the run (`ILLEGAL FORMULA IN 20`).
+- Run-time messages that do not stop: SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER. `OUT OF DATA IN n` stops. `1/0` prints 1 with no message. RND gives the same sequence on every RUN (GUESS: 75, then 20).
+- Unreadable INPUT value: `INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT.`, but letters such as `ABC` are accepted and print 1.12271 E-5, so the message is not confirmed for that kind of answer.
+- Lower-case statements are rejected at RUN (`ILLEGAL INSTRUCTION`). Round brackets in a label print as square ones (`PRINT "()"` gives `[]`; the cause is table `s2`, see `ge235-compiler-analysis.md`).
+- Constants of 10+ digits and `1.2.3` typed in a program loop on `OVERFLOW IN 0`; values below 0.1 print in E form; LOG(0) and 0^-1 give -/+5.78960 E 76 (not infinity); EXP and RND values updated; TOO MANY LABELS about 175; DIM 2000 ok, 2500 too large.
+- Program size: 240 lines with one constant, 75 lines with different constants. GOSUB: the counter test prints 1..162 then the error: 161 nested GOSUB succeed, the 162nd fails (the test chat first read "162"; corrected in its case M9 and `tests/PROCEDURE.md`). DATA: only 64 values run, 65+ give NO END INSTRUCTION alone (cause: `ge235.md`).
+- Programs without END give ten ILLEGAL NUMBER with the line number of the text without its first character. No tokens (the program is kept as text), no abbreviations. Variables and program in memory are TO_DO; musical notes NOT_APPLICABLE.
 
-### Dartmouth chat: verified = 1 set on the user's instruction (2026-12-01, evening)
+## Suite status
 
-- The user asked to set everything to verified. Applied to what passed on DTSS-Win (compiler of Feb 1965): 32 examples (plus identical copies in other editions) and 43 error rows of ENTRY_ERRORS_1/3 (CHECKLIST.md: 83 PASS = 32 examples + 51 cases, 8 of them measure series DIM/PRINT labels that are observations, not data rows).
-- NOT marked: the 2 FAIL (T004 END #1, T027 power of a negative number: expected stays the manual's, difference in the note, by the user's choice), the 8 NOT TESTABLE (3rd edition features) and every OBSERVED case.
-- Implementation: block `_apply_verified_20261201()` at the end of data/dartmouth.py (before `if __name__`), with the ids listed in `_VERIFIED_EXAMPLES_20261201` / `_VERIFIED_ERRORS_20261201`; the data lines themselves still say verified=False. Counts after import: 77 examples and 47 error rows verified in total.
-- Consequence for the test suite: verified examples are left out of the export, so every Tnnn name shifts: the test chat must regenerate export and checklist before the next run. Needs `python rebuild_all.py`.
+- First run (2026-11-30): 52 PASS, 31 FAIL, 18 OBSERVED. The FAILs were mostly 3rd-edition examples that the compiler of February 1965 cannot run, plus known format differences.
+- Test chat report T001-T267 (2026-12-01): 83 PASS, 2 FAIL (T004 END #1 without line numbers gives ILLEGAL NUMBER; T027 `(-2)^3` prints -8 vs the manual's 8), 8 NOT TESTABLE (T040-T047, 3rd-edition features), 174 OBSERVED. All INFERRED/OBSERVED.
+- Links INCORRECT FORMAT for GO TO, GOSUB, NEXT, INPUT, ILLEGAL VARIABLE for DIM and TOO MUCH DATA come from the compiler listing (item 3 of `ge235-compiler-analysis.md`) and are not confirmed by the programs of the suite (other forms may trigger them).
+- After verified = 1 (see below) the export was regenerated: 236 programs T001..T236; 52 PASS, 2 FAIL (T001 END #1, T008 power), 8 NOT TESTABLE (T010-T012, T014-T018), 174 OBSERVED; then new cases T237..T243 appended (243 in all). The verified error rows stay exported (cases of `tests.json`).
+- Rule: warn the test chat before adding or removing examples in the middle of `data/dartmouth.py` (names Tnnn shift, because verified examples are left out of the export).
+- The 2 FAIL are kept: expected stays the manual's, the difference is in the note, by the user's choice.
 
-- Test chat reply (2026-12-01, evening): export and checklist regenerated with the current dartmouth.py (236 programs T001..T236; 52 PASS, 2 FAIL = T001 END #1 and T008 power, 8 NOT TESTABLE = T010-T012, T014-T018, 174 OBSERVED). GOSUB confirmed at 161 levels (their earlier "162" was a misreading, corrected in their case M9 and tests/PROCEDURE.md). The 43 verified error rows stay exported (they are cases of tests.json). Open: DATA limit (64 on DTSS-Win vs 5120 inferred from the object). Rule: warn the test chat before adding or removing examples in the middle of dartmouth.py (names shift).
-- GE-235 suite run (2026-12-01, repeated after the reply of the chat "Test e verifica esempi": 202/236 equal to DTSS-Win in the first run): `tools/gecos/run_suite.py` ran the 236 Dartmouth paste tests on the emulator without --trap; log `tests/dartmouth/emulator/LOG_EMU_T001_T236.TXT` (overwritten; DTSS-Win log format; the comparison is done by that chat, `tests/dartmouth/EMULATOR_COMPARE.md`). Second run: `dloc` set to the DATA buffer (emulated executive fix), INPUT answers echoed (`? 2,5`), T009=2,5, T092=ABC then 5 (the object accepts ABC as 1.12271 E-5, no retype message), 8 TIMEOUT (T097 T129 T130 T140 T141 T150 T187 T188), 1 NOT RUN (T114: source of 4992 words exceeds the 4800 of the source area). DATA > 64 values: the compiler has no limit there (object limit 1280 values, 1281 gives TOO MUCH DATA); the 65th value triggers the first executive disk call, so the NO END INSTRUCTION of DTSS-Win comes from its handling of that call (hypothesis). Details in README_GE235_tools.md ("DATA / disk findings").
-- GE-235 `--dtss-win` option (2026-12-01): echo of INPUT answers, source relocation as memory move, PROGRAM TOO LONG above 4800 source words; suite re-run with it (log overwritten, 6 TIMEOUT: T097 T140 T141 T150 T187 T188; T114 now PROGRAM TOO LONG; T129/T130 now compile errors, no loop). Still different from DTSS-Win: programs without END (T001, T052) and DATA over 64 values (21 tests); both documented in GUIDA_run_basic.md.
-- GE-235 probes T237..T240 (2026-12-01): run with --dtss-win into tests/dartmouth/emulator/LOG_EMU_T237_T240.TXT (T237 loops on OVERFLOW IN 0 because 1234567890 is a 10-digit constant, so it is not a clean 'no END' probe; T238-T240 give ILLEGAL INSTRUCTION IN 10/80/80 with no NO END INSTRUCTION). Waiting for the DTSS-Win logs of the chat "Test e verifica esempi".
-- GE-235 restart hypothesis for DATA over 64 values (2026-12-01): with `--dtss-win` the first disk call (A=5) restarts the compiler at 0o20001; this gives on the emulator exactly NO END INSTRUCTION alone for the 21 DATA tests, T238, T239 (residue: extra TOO MUCH DATA on T238/T239) and leaves T240 unchanged, as DTSS-Win. HYPOTHESIS, not proved. The 236-block log was NOT regenerated with it yet (waiting for the go-ahead of the chat "Test e verifica esempi"). T241..T243 run into tests/dartmouth/emulator/LOG_EMU_T241_T243.TXT.
-- GE-235 suite on the emulator (2026-12-01): tests/dartmouth/emulator/LOG_EMU_T001_T243.TXT (md5 fd08b4e0, 243 blocks, `--dtss-win`, --in T009=2,5 --in T092=ABC); 227/243 identical to DTSS-Win (see tests/dartmouth/EMULATOR_COMPARE.md). Open known differences: programs without END (T001, T052, T241..T243: DTSS-Win ten ILLEGAL NUMBER, emulator one + NO END INSTRUCTION; the rule 'last line without first char' does not reproduce on the object, `noend_fill` in run_basic.py is an experiment kept OFF), extra TOO MUCH DATA on T238/T239, T129/T130 not comparable. Restart hypothesis for DATA>64 closes 21 tests + T039 (not proved). Re-run the suite into a NEW file if --dtss-win changes.
+## verified = 1 (user instruction, 2026-12-01)
 
-- Test chat news (2026-12-01, night, tests/dartmouth/EMULATOR_COMPARE.md; new cases T237..T243 appended): INPUT with letters (ABC) is accepted on DTSS-Win and prints 1.12271 E-5, so INPUT DATA NOT IN CORRECT FORMAT is not confirmed for that kind of answer; DATA: the object accepts 1280 values (20 buffers of 64, TOO MUCH DATA at 1281), the 64 limit coincides with the first disk call of the executive, and from 65 values DTSS-Win prints only NO END INSTRUCTION (INFERRED, from the disassembler chat); no-END programs give ten ILLEGAL NUMBER with the line number of the text without its first character. Registered in the ERRORS note of dartmouth.py (md5 changed), needs `python rebuild_all.py`; verified untouched.
+Applied to what passed on DTSS-Win (compiler of Feb 1965): 32 examples (plus identical copies in other editions) and 43 error rows of ENTRY_ERRORS_1/3 (83 PASS = 32 examples + 51 cases, 8 of them measure series DIM/PRINT labels that are observations). Not marked: the 2 FAIL, the 8 NOT TESTABLE, every OBSERVED case. Implemented by `_apply_verified_20261201()` at the end of `data/dartmouth.py` (ids in `_VERIFIED_EXAMPLES_20261201` / `_VERIFIED_ERRORS_20261201`; the data lines still say verified=False). After import: 77 examples and 47 error rows verified in total (database of 2026-12-06: 99 verified examples across all Dartmouth layers, 72 not).
+
+## Taxonomy
+
+Tassonomia added the lineage node "Telebasic rev. 1" (code DARTMOUTH_TELEBASIC_REV_1, VERSION, 1965, between the 2nd and 3rd edition, reservation 21) with a SAME_HARDWARE relation to CARD_BASIC. DTSS-Win and the D-30 Executive stay out of the tree and relations (simulator/firmware, not dialects). TEACH is a note only. The note of source [7] in `dartmouth.py` carries the cross-reference; no dialect was created for the compiler. The placement is not contradicted (240-line limit matches the table-f reading). Pending for Tassonomia: date/cause of the "Changed for TEACH" change if found.
+
+## Open
+
+- T004 / T027: decided on 2026-12-06 (D-0083): the expected value stays the manual's and the DTSS-Win difference stays in the notes. Closed.
+- DATA over 64 values and programs without END: see `ge235.md`.
+- The database was rebuilt on 2026-12-06 (09:48), after the last change of `data/dartmouth.py` (2026-12-05): nothing pending.

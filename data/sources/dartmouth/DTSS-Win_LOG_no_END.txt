@@ -1,0 +1,43 @@
+new
+
+NEW PROGRAM NAME--prova
+
+READY
+10 PRINT 5
+list
+
+
+prova   23:35   NOV 29, 2026
+
+10 PRINT 5
+
+run
+
+
+prova   23:35   NOV 29, 2026
+
+
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+  
+  
+TIME   0 SECS.
+

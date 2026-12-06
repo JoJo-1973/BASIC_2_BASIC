@@ -1,0 +1,10 @@
+# COMX-35 expansion box: analysis (2026-12-05)
+Sources: `expansionboxmanual.pdf` (10 sheets of two printed pages, 15 printed pages; OCR checked on the page images `_pagine/exp-p04, p05, p09, p10`), `expansion.bin` (4 KB, md5 6bf6b4f4bcb51e4691f133eef15e68b1) compared with `comx35.bin`. Nothing was run on a real box.
+- Hardware: four slots (44-pin edge), the EPROM (2732) answers at `$E800-$EFFF` (firmware, `$5A6` bytes) and `$1600-$17FF` (it replaces part of the BASIC ROM through EXTROM). A 4-bit latch loaded by `OUT 1` selects the slot; the card address window is `$C000-$DFFF` while its device-select pin is high.
+- `expansion.bin`: offsets `$000-$7FF` = BASIC ROM `$1000-$17FF` with 8 bytes changed (`$1227-$122A` POUT to CARD; `$1558-$155B` handlers of DOS and CARD both `$E817`); offsets `$800-$FFF` = `$E800-$EFFF`.
+- Statement: `CARD Sn` (select slot 1-4), `Tm` (thermal printer, 0-8), `Pm` (standard printer, 0-6, 8, 10), `Bm` (RAM card bank 0-3), `Q` (quit 80 columns), `M` (move memory), `V` (compare memory); `S` is a literal letter. Tokenised (box ROM laid over the BASIC ROM in `emu1802`): `CARD S1` = `AD D1 53 31`; the tokeniser stops at digits (known limit).
+- Dispatch at `$E817`: token `$AC` (DOS) to DOCARD `$E86D`; else after `$D1` the letter: S `$EB57`, T `$E8FB`, P `$E9AA`, B `$EA6D`, M `$ECB8`, V `$ED1E`, Q `$EB0A`, otherwise syntax error `$EC9D`.
+- Firmware parameters: `$BF41` card id (1 printer, 2 thermal, 3 DOS, 4 80-column, 5 EPROM programmer), `$BF42` slot byte (`%00000010`, `%00000100`, `%00001000`, `%00010000`), `$BF43` DOS slot, `$BF44` 80-column slot, `$BF45` source, `$BF47` target, `$BF49` length.
+- Messages in the ROM: EMPTY SLOT, NO DOS CARD, NO THERMAL PRINTER CARD, NO PRINTER CARD, NO RAM CARD, SYNTAX ERROR, O.K., MEMORY MATCH, MEMORY NOT MATCH.
+- Open: BANK entry (`$EA5D` in the manual, `$EA6D` in the dispatch); pin-out table not entered; P7/P9/P11.
+- Database: layer `COMX35_EXPBOX_layer` (id 570001), generator `data/comx35_expbox.py`; proposal for base.sql: actions for CARD S (select card), CARD M (memory move), CARD V (memory compare); the CARD forms have no action for them yet.

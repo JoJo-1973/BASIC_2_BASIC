@@ -109,9 +109,7 @@ on a simulator or on the real machine and gives the results back.
 
 ## Open on Apple I (run of 29/11/2026)
 - PRINT #3 and HIMEM=/LOMEM= #1: fixed by the Apple I chat in `data/apple1.py`; now 150 OK, 0 DIFFERENCE.
-- `basic.suite` is frozen at the 83 converted tests: new cases go only into `tests.json`. The POM1 batches now come from
-  `--export` (checked: the files are identical to those of `runsuite.py export`, and a transcript made by pasting a batch into
-  our emulator compares PASS). Never run on POM1 itself: to do by the user.
+- `basic.suite` and `runsuite.py` were deleted on 6/12/2026; new cases go only into `tests.json`. The POM1 batches come from `--export`.
 
 ## Apple I on POM1 (run of 2-4/12/2026)
 C PASS 62, D 61, H 58, N 60 (all PASS); 7 runs left as observations (UND2 D/H, UND3, ERR11H): the result depends on the RAM content. A case with `"observe": true` is exported to POM1 even without an expected result and is reported OBSERVED. Details: `tests/apple1/README.md`.

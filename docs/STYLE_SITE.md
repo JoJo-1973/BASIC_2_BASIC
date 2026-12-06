@@ -1,9 +1,17 @@
+---
+owner: chat "Interfaccia web"
+scope: standing style rules of the site, one per line with code and date; checked by tests/site_rules.py
+status: stable
+last_review: 2026-12-06
+cap: 15 KB
+---
+
 # Style rules of the site (owner: chat "Interfaccia web")
 
 Read this file before every change to `build_site.py`, `templates/`, `static/`. After every build run
 `python tests/site_rules.py` (on the scratch copy) and fix every violation before reporting. Each complaint of the user becomes
 a rule here AND a check in `tests/site_rules.py` in the same turn. Newer decisions beat older ones; the date is the decision.
-Longer reasoning stays in `PROJECT.md` (sections "Web interface", "Redesign of the interface", "Machine page ...").
+The explanations are in `docs/site/` (machine-page, generator-status, design-rules, dialect-page-panels); the history is in `docs/DECISIONS.md`.
 
 ## Principles
 - G1 The site is a reference work: clear, readable, standardized. The same kind of information has the same form in every
