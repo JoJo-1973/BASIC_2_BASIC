@@ -1717,14 +1717,20 @@ def apple1_character_codes():
 # ---------------------------------------------------------------------
 FIRMWARE = [
     dict(id=ID + 1, machine=APPLE1, code="APPLE1_WOZ_MONITOR", name="System monitor (WozMon)", kind="MONITOR",
-         rom_range="$FF00-$FFFF", parse_mode="IMMEDIATE",
+         rom_range="$FF00-$FFFF (WozMon, the resident monitor)", parse_mode="IMMEDIATE",
          error_effect="Stops the line: prints a backslash and a carriage return (the prompt). The commands recognized before "
                       "the error have already been executed and the two addresses are unchanged.",
          prompt="a backslash and a carriage return", input_buffer_size=128,
          overflow_effect="When the line reaches 128 characters it is aborted, as for an error (backslash and carriage return).",
-         notes="The resident monitor of the Apple-1 [2]: the RESET button enters it. BASIC is started from it (E000R, or E2B3R to "
-               "keep the program) and programs are saved and loaded with the cassette firmware that it starts (C100R) [1] pp. 1-2. "
-               "A line is typed first and analyzed after RETURN, from left to right; each command is executed as soon as it is "
+         state_description="A command that reads, writes or runs memory needs an address, and you do not have to type it every time. "
+                           "Typing an address *opens* that location; a command that follows without an address acts on the open "
+                           "location: `.` shows bytes starting from it, `:` stores bytes starting from it, `R` runs the program "
+                           "stored there. The monitor keeps two open locations, one for examining and running and one for storing. "
+                           "They are equal right after an address is typed and move apart later: `.` moves the first to the last "
+                           "byte shown, `:` moves the second past the last byte stored.",
+         notes="The resident monitor of the Apple-1 [2]: the [[RESET]] key enters it. BASIC is started from it (`E000R`, or `E2B3R` to "
+               "keep the program) and programs are saved and loaded with the cassette firmware that it starts (`C100R`) [1] pp. 1-2. "
+               "A line is typed first and analyzed after [[RETURN]], from left to right; each command is executed as soon as it is "
                "recognized, without checking the rest of the line. The characters of the line are numbers (digits 0-9 and A-F, "
                "ended by any other character) and three reserved characters: `.`, `:` and `R`; the codes it ignores are in "
                "the table of ignored codes. Of a number only the last four digits typed count for an address and the last two "
@@ -1733,14 +1739,14 @@ FIRMWARE = [
                "mode, the end of a range after `.`, and a byte after `:`; the monitor keeps an examine/run address and a store "
                "address between lines, and the mode within a line."),
     dict(id=ID + 2, machine=APPLE1, code="APPLE1_ACI", name="Cassette interface (ACI) firmware", kind="LOADER",
-         rom_range="$C100-$C1FF", parse_mode="IMMEDIATE",
+         rom_range="$C100-$C1FF (ACI, the cassette interface PROM)", parse_mode="IMMEDIATE",
          error_effect="A bad command cancels the rest of the line and prints the asterisk prompt again; the commands run before "
                       "it stay run.",
          prompt="an asterisk and a carriage return", input_buffer_size=256,
          overflow_effect="Not checked: more than 256 characters overwrite the start of the line.",
-         notes="The 256-byte PROM of the cassette interface board [15]. It is started from the monitor with C100R and has its "
+         notes="The 256-byte PROM of the cassette interface board [15]. It is started from the monitor with `C100R` and has its "
                "own command line, not the one of the monitor. The commands are `<start>.<end>R` and `<start>.<end>W`, which "
-               "can be chained on one line and are run in order; RETURN ends the line and the control goes back to the "
+               "can be chained on one line and are run in order; [[RETURN]] ends the line and the control goes back to the "
                "monitor (backslash prompt). Format of the tape: a header of about 10 seconds (8192 half-cycle pairs and a "
                "sync bit), then the bytes from the low to the high address, most significant bit first; a 0 bit is about 2050 "
                "Hz and a 1 bit about 1034 Hz at an effective clock of 980 kHz [15]. There is no name, no check sum and no "
@@ -1768,23 +1774,23 @@ FIRMWARE_COMMANDS = [
     (ID + 1, 4, "Run", "R", None, "FULL",
      "Runs the program at the examine/run address (the last address typed alone or before a `:`, or the end of the last range "
      "shown). `300R` is `300` (it shows the byte there) followed by `R`. `E000R` starts BASIC with a clean program; `E2B3R` "
-     "re-enters BASIC without losing the program (for instance after hitting RESET by mistake); `C100R` starts the cassette "
+     "re-enters BASIC without losing the program (for instance after pressing [[RESET]] by mistake); `C100R` starts the cassette "
      "firmware [1] pp. 1-2. `FF00R` restarts the monitor.", "MANUAL", SRC_MANUAL, "1"),
     (ID + 1, 5, "Line", "<line>", None, "FULL",
-     "What is typed before RETURN: any number of the four commands, one after the other. The commands are executed as they "
+     "What is typed before [[RETURN]]: any number of the four commands, one after the other. The commands are executed as they "
      "are recognized; an error stops the line. The ignored codes are not part of the grammar.", "INFERRED", SRC_WOZ, None),
     (ID + 2, 1, "Read a range from tape", "<start>.<end>R", "TAPE_LOAD", "PARTIAL",
-     "Reads a memory range, not a named program: the line is entered (nothing happens before RETURN), the tape is played, "
+     "Reads a memory range, not a named program: the line is entered (nothing happens before [[RETURN]]), the tape is played, "
      "and the interface waits for the header of the tape. `E000.EFFFR` loads BASIC in about 30 seconds; a BASIC program is "
      "read with `4A.00FFR 800.FFFR` [1] p. 2.", "MANUAL", SRC_MANUAL, "1"),
     (ID + 2, 2, "Write a range to tape", "<start>.<end>W", "TAPE_SAVE", "PARTIAL",
-     "Writes a memory range: start the recording, then hit RETURN. A backslash is printed when finished (the control is back "
+     "Writes a memory range: start the recording, then press [[RETURN]]. A backslash is printed when finished (the control is back "
      "in the monitor). `E000.EFFFW` copies BASIC; a BASIC program is written with `4A.00FFW 800.FFFW` [1] p. 2.",
      "MANUAL", SRC_MANUAL, "2"),
     (ID + 2, 3, "Line", "<line>", None, "FULL",
-     "What is typed before RETURN: any number of reads and writes, one after the other, run in order as soon as each is "
-     "recognized: `4A.00FFR 800.FFFR` reads two ranges. The space is the only ignored code (the comma is an error). ESC cancels "
-     "the line and RETURN ends it and returns to the monitor.", "INFERRED", SRC_ACI, None),
+     "What is typed before [[RETURN]]: any number of reads and writes, one after the other, run in order as soon as each is "
+     "recognized: `4A.00FFR 800.FFFR` reads two ranges. The space is the only ignored code (the comma is an error). [[ESC]] cancels "
+     "the line and [[RETURN]] ends it and returns to the monitor.", "INFERRED", SRC_ACI, None),
 ]
 
 # Parameter kinds of the firmware (not of a dialect): number typed in hexadecimal without a mark, only the last digits count.
@@ -1795,8 +1801,8 @@ FW_PARAMETER_KINDS = [
     (ID + 903, ID + 2, "ADDRESS", "Address (cassette interface)", 4, "Hexadecimal, no mark; only the last four digits typed count."),
 ]
 FW_IGNORED = [
-    (ID + 1, 0x20, 0x2D, "Every code below '.': the space and ! \" # $ % & ' ( ) * + , -. They separate two numbers."),
-    (ID + 2, 0x20, 0x20, "Only the space; any other character that is not a digit, '.', R, W or RETURN is a bad command."),
+    (ID + 1, 0x20, 0x2D, "Every code below `.`: the space and `! \" # $ % & ' ( ) * + , -`. They separate two numbers."),
+    (ID + 2, 0x20, 0x20, "Only the space; any other character that is not a digit, `.`, `R`, `W` or [[RETURN]] is a bad command."),
 ]
 FW_KEYS = [
     (ID + 1, 0xDF, "Erases the previous character (the underscore stays on the screen: RUM_N means RUN); erasing more than "
@@ -2242,7 +2248,7 @@ def generate():
         w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"], kind=fw["kind"],
                                rom_range=fw["rom_range"], parse_mode=fw["parse_mode"], error_effect=fw["error_effect"],
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
-                               overflow_effect=fw["overflow_effect"], notes=fw["notes"])))
+                               overflow_effect=fw["overflow_effect"], state_description=fw.get("state_description"), notes=fw["notes"])))
     for fwid, first, last, notes in FW_IGNORED:
         w(row("firmware_ignored_code", dict(firmware_id=fwid, first_code=first, last_code=last, notes=notes)))
     for fwid, code, effect in FW_KEYS:

@@ -6,8 +6,8 @@
 <title>Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -94,10 +94,10 @@
 </td>
     <td>Clears the upper part of the screen.</td>
   </tr>
-  <tr data-text="CONTINUE Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1." data-entry="4">
+  <tr data-text="CONTINUE Resumes execution from the line of the last {{n/m}} report; after STOP ({{9/m}}) from line m+1." data-entry="4">
     <td class="name"><a href="../entries/CONTINUE-4.html">CONTINUE</a>
 </td>
-    <td>Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.</td>
+    <td>Resumes execution from the line of the last <samp class="answer">n/m</samp> report; after STOP (<samp class="answer">9/m</samp>) from line m+1.</td>
   </tr>
   <tr data-text="DIM Creates an array with subscripts from 0 to n." data-entry="17">
     <td class="name"><a href="../entries/DIM-17.html">DIM</a>
@@ -962,7 +962,7 @@
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-OK"><td class="num">0</td>
-      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program.</td></tr>
+      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, <kbd>BREAK</kbd> pressed, or GO TO a line beyond the end of the program.</td></tr>
   <tr id="err-NEXT_WITHOUT_FOR"><td class="num">1</td>
       <td class="nowrap"><code>1/m</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td></tr>
   <tr id="err-VARIABLE_NOT_FOUND"><td class="num">2</td>
@@ -993,7 +993,7 @@
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td><code>1-9999</code></td>
-      <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints 1 and ends with report 0/-2; tested on the machine). A number above 9999 (e.g. <code>10000 PRINT 1</code>) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).</td>
+      <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints <samp class="answer">1</samp> and ends with report <samp class="answer">0/-2</samp>; tested on the machine). A number above 9999 (e.g. <code>10000 PRINT 1</code>) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>No</code></td>
@@ -1112,7 +1112,7 @@
   <tr><th colspan="3">Operators</th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
       <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables [2]).</td>
+      <td>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span>).</td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
@@ -1930,10 +1930,10 @@
 <span class="token">LET</span>
       <span class="code-num">240</span>
     </td>
-    <td class="g-unused typed" title="241 ($F1) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key L) — typed with: L (K mode) — tested">
+    <td class="g-unused typed" title="241 ($F1) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key [[L]]) — typed with: L (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">241</span>
     </td>
-    <td class="g-unused typed" title="242 ($F2) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key M) — typed with: M (K mode) — tested">
+    <td class="g-unused typed" title="242 ($F2) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key [[M]]) — typed with: M (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">242</span>
     </td>
     <td class="g-token typed" title="243 ($F3) — token — typed with: N (K mode) — tested">
@@ -1944,7 +1944,7 @@
 <span class="token">PRINT</span>
       <span class="code-num">244</span>
     </td>
-    <td class="g-unused typed" title="245 ($F5) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key P) — typed with: P (K mode) — tested">
+    <td class="g-unused typed" title="245 ($F5) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key [[P]]) — typed with: P (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">245</span>
     </td>
     <td class="g-token typed" title="246 ($F6) — token — typed with: Q (K mode) — tested">
@@ -1983,7 +1983,7 @@
 <span class="token">REM</span>
       <span class="code-num">254</span>
     </td>
-    <td class="g-unused typed" title="255 ($FF) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key Z) — typed with: Z (K mode) — tested">
+    <td class="g-unused typed" title="255 ($FF) — screen code 15 — U+003F QUESTION MARK — not used: Printed as &#39;?&#39; (entered in K mode by the key [[Z]]) — typed with: Z (K mode) — tested">
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">255</span>
     </td>
   </tr>
@@ -2954,11 +2954,11 @@ POKE 16504,255
 POKE 16505,255
 POKE 16506,201
 This writes the machine code over the REM text. <small>→ No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.</small></li>
-  <li><code>LET K=USR(16427)</code> <small>→ K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20.</small></li>
-  <li><code>PRINT K</code> <small>→ Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</small></li>
+  <li><code>LET K=USR(16427)</code> <small>→ K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: <code>20 LET K=USR(16427)</code> / <code>30 IF K=-1 THEN GOTO 20</code>.</small></li>
+  <li><code>PRINT K</code> <small>→ Shows the value: with the key <kbd>A</kbd> held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</small></li>
 </ol>
 <div class="md"><p>The ZX80 has no INKEY$: the keyboard is read only by the editor, which waits for a key. This routine of 80 bytes scans the keyboard <strong>once</strong> and returns at once, so a BASIC loop can poll the keys (games, menus). It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with <code>USR</code>.</p>
-<p><strong>Result</strong> (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table (L mode, with the SHIFT plane if SHIFT is held: letters 38-63, digits 28-37, and so on); <strong>-1</strong> = no key; <strong>-2</strong> = more than one key. SHIFT alone counts as no key. The code is the same that <code>CODE</code> gives for the character.</p>
+<p><strong>Result</strong> (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table (L mode, with the SHIFT plane if <kbd>SHIFT</kbd> is held: letters 38-63, digits 28-37, and so on); <strong>-1</strong> = no key; <strong>-2</strong> = more than one key. <kbd>SHIFT</kbd> alone counts as no key. The code is the same that <code>CODE</code> gives for the character.</p>
 <p><strong>Caveats.</strong> (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine and the editor (inferred from the ROM listing); a game must accept this or show the picture another way. A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) is possible but is not INKEY$. (2) The routine uses no system variable and preserves IY, as USR requires. (3) Line 1 must stay: if the REM line is edited, deleted, or the program is moved, the address changes. (4) Checked only on our own Z80 emulator against the ROM key table (all 78 keys, no key, two keys); not on a real machine or a reference emulator.</p></div><p><small>Carries out: <a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (partial)</small></p></div>
 </div>
 </dialog>
@@ -2979,7 +2979,7 @@ This writes the machine code over the REM text. <small>→ No report is printed 
       <td></td></tr>
   <tr><td rowspan="1">Keyboard codes</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-partial">partial</td>
-      <td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing [2]), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr>
+      <td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span>), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr>
   <tr><td rowspan="1">Error messages</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
       <td>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).</td></tr>
@@ -2988,10 +2988,10 @@ This writes the machine code over the REM text. <small>→ No report is printed 
       <td></td></tr>
   <tr><td rowspan="1">Variables in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).</td></tr>
+      <td>Checked against the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span> on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).</td></tr>
   <tr><td rowspan="1">Program in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE).</td></tr>
+      <td>Checked against the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span> on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE).</td></tr>
   <tr><td rowspan="1">Color codes and attributes</td>      <td><code>ZX80</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>Black and white display.</td></tr>
@@ -3003,7 +3003,7 @@ This writes the machine code over the REM text. <small>→ No report is printed 
       <td>No monitor: the ROM starts BASIC at power-on.</td></tr>
   <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td>FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing [2].</td></tr>
+      <td>FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span>.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -3012,8 +3012,8 @@ This writes the machine code over the REM text. <small>→ No report is printed 
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/dialect.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/dialect.js?v=1796854866"></script>
 </body>
 </html>

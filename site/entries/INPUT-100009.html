@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -64,7 +64,7 @@
       <td><code class="par">message</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string literal</td>
       <td></td>
-      <td>Shown before the question mark: <code>INPUT "A=",A</code> shows <code>A=?</code>.</td>
+      <td>Shown before the question mark: <code>INPUT "A=",A</code> shows <samp class="answer">A=?</samp>.</td>
     </tr>
     <tr>
       <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -120,7 +120,7 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/CASIO_FX700P.html#errors">2 <code>SYNTAX</code></a></td>
-      <td>Characters typed for a numeric variable (inferred: the manual only says that an error occurs; AC returns to the question mark). <span class="tag warning">to verify</span></td></tr>
+      <td>Characters typed for a numeric variable (inferred: the manual only says that an error occurs; <kbd>AC</kbd> returns to the question mark). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
       <td>The element is beyond the memories in use (expand them with DEFM). <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
@@ -146,11 +146,11 @@
 <figure class="example">
 <h3>Input with a message <span class="tag warning">to verify</span></h3>  <pre>10 INPUT &#34;A=&#34;,A
 20 PRINT A*2</pre>
-<pre class="output" title="Expected result">A=?</pre><figcaption>Type 21 and EXE: 42 is shown.
+<pre class="output" title="Expected result">A=?</pre><figcaption>Type <code>21</code> and press <kbd>EXE</kbd>: <samp class="answer">42</samp> is shown.
 <small>Source: FX-700P Instruction Manual, 51.</small></figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>AC does not end the wait for input; MODE 0 stops the program.</p></div>
+<div class="md"><p><kbd>AC</kbd> does not end the wait for input; <kbd>MODE</kbd> <kbd>0</kbd> stops the program.</p></div>
 <h2>Related entries</h2>
 <ul><li>See also: <a href="../entries/KEY-100024.html">KEY</a></li></ul>
 
@@ -162,8 +162,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -23,7 +23,7 @@ import comx35_firmware as fwm
 from comx35 import q, row
 
 D = c.ID + 40000
-FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10 = D + 1, D + 2, D + 3, D + 4, D + 5
+FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10, FW_DOS = D + 1, D + 2, D + 3, D + 4, D + 5, D + 6
 SRC_RS232, SRC_FMPR, SRC_USB10 = D + 101, D + 102, D + 103
 SRC_BOX_ROM = c.ID + 70003          # expansion.bin
 SRC_PRN_MAN = pr.SRC_MAN            # printer interface manual (Dutch, 4 sheets)
@@ -93,16 +93,16 @@ CAT = {
              "Driver entry, not in the manual: sends the character in RF.1 to the printer only (the same routine as `$C100` without the screen). Read from the code, not run.",
              "INFERRED", None, None, None, None),
     "SDUMP": ("Memory dump (serial ROM)", 0xC109,
-              "Jump in the table at `$C100` to `$C4C0`: the routine takes the range from the registers R8 and RA (the CALL arguments; `$C525` compares them), "
+              "Jump in the table at `$C100` to `$C4C0`: the routine takes the range from the registers R8 and RA (the `CALL` arguments; `$C525` compares them), "
               "prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line. The prompts of the parallel ROM (`START:`, `END  :`) are not here. "
               "Same function as the manual's `$C109`; not run.", "INFERRED", None, "IO_PRINTER", "PARTIAL", "Dump of memory on the screen or the printer."),
     "SCOPY": ("Memory copy (serial ROM)", 0xC10C,
               "Jump in the table at `$C100` to `$C7A5`: the routine prints inline prompts `S=`, ` D=` and ` Y/N?` and, on a mismatch, `ERR: ` with the addresses; it is the memory copy (and compare) "
               "of the manual's `$C10C`, in a shorter form than the parallel ROM (no `SOURCE=` / `DEST=` strings). Not run.", "INFERRED", None, "MEM_MOVE", "PARTIAL", "With a check of the copy."),
     "TABELSEL": ("Choice table (TABELSEL)", 0xC030,
-                 "F&M menu `CHOICE ?` with the letters A-K: A PR OFF, B PR ON, C PR ON TV ON, D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT, G RECALL, "
-                 "H TURBO PSAVE, I TURBO PLOAD, J TURBO PSAVE+, K TURBO PLOAD+. Not in the manual of the printer card.", "INFERRED", None, None, None, None),
-    "CHARACTER": ("Character choice (CHARACTER)", 0xC0D0, "F&M entry for the three keyboard modes of the menu (D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine `$0C80`; "
+                 "F&M menu {{CHOICE ?}} with the letters A-K: {{A PR OFF}}, {{B PR ON}}, {{C PR ON TV ON}}, {{D NORMAL CHAR}}, {{E SMALL CHAR UNDER SHIFT}}, {{F CAPS UNDER SHIFT}}, {{G RECALL}}, "
+                 "{{H TURBO PSAVE}}, {{I TURBO PLOAD}}, {{J TURBO PSAVE+}}, {{K TURBO PLOAD+}}. Not in the manual of the printer card.", "INFERRED", None, None, None, None),
+    "CHARACTER": ("Character choice (CHARACTER)", 0xC0D0, "F&M entry for the three keyboard modes of the menu ({{D NORMAL CHAR}}, {{E SMALL CHAR UNDER SHIFT}}, {{F CAPS UNDER SHIFT}}): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine `$0C80`; "
                  "not traced further.", "INFERRED", None, None, None, None),
     "RECALL": ("Recall (RECALL)", 0xC0F0, "F&M entry that gets back a BASIC program after NEW: it rebuilds the pointers at `$4283` and `$4292-$429A` from the program start `$4400` and writes a new end of program, "
                  "which is what the BASIC program `Recall Basic.txt` of the Emma 02 folder does with POKEs. Read from the code, not run.", "INFERRED", None, None, None, None),
@@ -150,6 +150,13 @@ FIRMWARE = [
          description="Early firmware of the USB card (the Superboard before V1.2): one 8 KB ROM image with the header `USB CARD V1.0` and three jump entries at `$C010`. "
                      "The commands of this version are not listed in the manual (which describes V1.2); only the entries are read.",
          notes="Different from the V1.2 banks (`sb.c000-0.bin` ... `-7.bin` in `Usb FW`), where `$C010` of bank 0 is `LBR $C915`."),
+    dict(id=FW_DOS, code="COMX35_DISK_CONTROLLER_CARD_FIRMWARE", name="Disk controller card firmware (fdc.bin)",
+         rom_range="$C000-$C9FF (card header and disk driver), $CA00-$CFFF (directory listing text), $D000-$DFFF (DOS command parser, file routines and messages)",
+         module="COMX35_DISK_CONTROLLER_CARD",
+         description="ROM of the disk controller card (card id 3): 8 KB at `$C000-$DFFF`. It holds the DRIVER subroutine (`$C002`) that reads and writes one sector, the text of the `DOS CAT` listing, "
+                     "and the parser and file routines of the `DOS` statement of the expansion box; the layer of the DOS describes the commands.",
+         notes="The three blocks of the range are INFERRED from the positions of the code and of the texts in `fdc.bin` (the boundaries are approximate); nothing was run. "
+               "The routine numbers `CALL $B700` of the parser point to a handler in RAM that is not in this ROM (see the DOS layer)."),
     dict(id=FW_80, code="COMX35_80COL_CARD_FIRMWARE", name="80-column card firmware (80column.1.0 / 1.1)", rom_range="$C000-$CFFF", module="COMX35_80COL_CARD",
          description="ROM of the 80-column video card (card id 4): code and tables in `$C000-$C5FF`, the font in `$C800-$CFFF`. The only entry that BASIC reaches is the start-up at `$C010`, "
                      "called by `CARD Sn` of the box; the card then works through the keyboard and screen hooks.",
@@ -229,7 +236,7 @@ def generate():
                 src = SRC_PRN_MAN if ev == "MANUAL" else rom
             command(fw, pos, key, syntax, name, descr, ev, src, page, action, cov, anote, tree)
         # --- accesses
-        access(fw, "CALL", "CALL (@C040)", "PSEL", notes="With no second argument the CALL statement does not load R8: the select code is whatever R8 held (the manual does not say: **da verificare**).",
+        access(fw, "CALL", "CALL (@C040)", "PSEL", notes="With no second argument the `CALL` statement does not load R8: the select code is whatever R8 held (the manual does not say: **da verificare**).",
                src=rom, page="entry table at $C040")
         access(fw, "CARD", "CARD P0", "PSEL", par_=0, notes="The box calls `$C040` without loading R8 (**da verificare**: as `CALL (@C040)`).", src=SRC_BOX_ROM, page="box handler $E9AA")
         for n, key in enumerate(SLOTS[var]):
@@ -301,16 +308,16 @@ def generate():
         cmd_id[(fw, name)] = cid
 
     SBP = "Slot And Card Access (p. 46)"
-    plain_command(FW_SB, D + 5001, 1, "Select the bank of slot 4 (CARD Bx)", "CARD Bx",
+    plain_command(FW_SB, D + 5001, 1, "Select the bank of slot 4", "CARD Bx",
                   "Selects ROM bank (0-7, USB firmware) or RAM bank (8-14) of the Superboard in slot 4; bank 15 is reserved for the firmware and is refused. `()` are optional for a constant "
                   "and mandatory for a variable or an expression. Without x (`CARD B`) it prints the current bank (0-15), or returns it in `INT = CARD B`. The code (`$EA69`, in `sb.e000.bin`) "
                   "puts the bank bits in the slot latch (output 1) and the slot byte `$BF42`; it does not call the card.",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Bx"])
-    plain_command(FW_SB, D + 5002, 2, "Select the slot (CARD Sx)", "CARD Sx",
+    plain_command(FW_SB, D + 5002, 2, "Select the slot", "CARD Sx",
                   "Selects slot x (1-4; the code accepts 0-4). Slot 0 and slot 4 do what `USB` does. `INT = CARD S` returns the selected slot. The code (`$EB57`) keeps the bank bits, "
                   "selects the slot, reads the card id at `$C001` and, for an id of 5 or more, calls `$C010` of the selected bank (as the original expansion box ROM).",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Sx"])
-    plain_command(FW_SB, D + 5003, 3, "Find and select a card type (CARD Fx)", "CARD Fx",
+    plain_command(FW_SB, D + 5003, 3, "Find and select a card type", "CARD Fx",
                   "Searches the slots for the card with id x (0 to 254) and selects it; returns the slot (0 if not found) in `INT = CARD Fx`. Known ids: 1 standard printer, 2 thermal printer, "
                   "3 floppy disk, 4 80 column, 5 EPROM programmer, 6 network, 33 USB firmware (always slot 4). Handler `$EBD5`, search routine `$E655`.",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Fx"])
@@ -318,14 +325,14 @@ def generate():
                   "Bank 0 of the card ROM, at `$C010`: `LBR $C915`, the routine that handles the `USB` statement; it is meant to be reached with `USB`, `CARD S0` or `CARD S4` "
                   "(the other banks have their own `LBR` at `$C010`: bank 1 errors, bank 2 help, ...). The USB command table starts at `$C013`.",
                   "MANUAL", SRC_SB, "Appendix B, SB ROM Bank 0", ["CALL", "(@C010)"])
-    access(FW_SB, "CARD", "CARD Bx", "Select the bank of slot 4 (CARD Bx)", par_=0, last=14, ev="MANUAL", src=SRC_SB, page=SBP,
+    access(FW_SB, "CARD", "CARD Bx", "Select the bank of slot 4", par_=0, last=14, ev="MANUAL", src=SRC_SB, page=SBP,
            notes="Box handler `$EA69`; x from 0 to 14 (`$EA9B`).")
     access(FW_SB, "CARD", "CARD B15", None, par_=15, outcome="ERROR", ev="MANUAL", src=SRC_SB, page=SBP,
            notes="Bank 15 is refused by the command (it holds data of the firmware); the error code was not read: **da verificare**.")
-    access(FW_SB, "CARD", "CARD Sx", "Select the slot (CARD Sx)", par_=1, last=4, ev="MANUAL", src=SRC_SB, page=SBP, notes="Box handler `$EB57`.")
+    access(FW_SB, "CARD", "CARD Sx", "Select the slot", par_=1, last=4, ev="MANUAL", src=SRC_SB, page=SBP, notes="Box handler `$EB57`.")
     access(FW_SB, "CARD", "CARD S0", "USB command handler of bank 0", par_=0, ev="MANUAL", src=SRC_SB, page="USB (p. 47)",
            notes="Same as `USB` (selects slot 4 and bank 0 and runs the handler); the manual says so, the code of `$EB57` was not followed for x = 0.")
-    access(FW_SB, "CARD", "CARD Fx", "Find and select a card type (CARD Fx)", par_=0, last=254, ev="MANUAL", src=SRC_SB, page=SBP,
+    access(FW_SB, "CARD", "CARD Fx", "Find and select a card type", par_=0, last=254, ev="MANUAL", src=SRC_SB, page=SBP,
            notes="Box handler `$EBD5`.")
     access(FW_SB, "CALL", "CALL (@C010)", "USB command handler of bank 0", ev="MANUAL", src=SRC_SB, page="Appendix B, SB ROM Bank 0",
            notes="Only with the Superboard bank 0 selected.")

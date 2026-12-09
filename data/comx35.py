@@ -1566,7 +1566,7 @@ OPEN_QUESTIONS = [
 ]
 
 KEY_CODE_ROWS = (
-    [("CNTL-" + chr(64 + c), c, "CTRL", chr(64 + c)) for c in (1, 2, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26)]
+    [("CNTL-" + chr(64 + c), c, "CNTL", chr(64 + c)) for c in (1, 2, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26)]
     + [("SHIFT-" + chr(c - 32), c, "SHIFT", chr(c - 32)) for c in range(97, 123)])
 
 
@@ -1776,9 +1776,13 @@ def generate():
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                                notes="Manual A.2 (graphic symbols, key pressed column): %s gives code %d." % (key, code),
                                operation="ADD", redefines_id=None)))
-    for code, label in ((0x86, "Control-C"), (0x87, "Control-S"), (0x88, "Joystick up"), (0x89, "Joystick right"),
-                        (0x8A, "Joystick down"), (0x8B, "Joystick left"), (0x8C, "Control-R"), (0x8D, "Delete key")):
-        w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=None, code=code, read_with=None, keyword_id=None,
+    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="I", modifier="CNTL", code=9, read_with=None, keyword_id=None,
+                           hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
+                           notes="Name from the Superboard manual p. 52 (CNTL-I inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.",
+                           operation="ADD", redefines_id=None)))
+    for code, label, kmod in ((0x86, "C", "CNTL"), (0x87, "S", "CNTL"), (0x88, "Joystick up", None), (0x89, "Joystick right", None),
+                              (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "Delete key", None)):
+        w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=kmod, code=code, read_with=None, keyword_id=None,
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                                notes="Manual A.2, special characters 128-143, column 'Read from keyboard'.", operation="ADD", redefines_id=None)))
     for tk, status, scope, nt in (

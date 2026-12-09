@@ -155,7 +155,7 @@
 <figure class="example">
   {% if x.x.title or not x.x.verified %}<h3>{{ x.x.title or '' }}{% if not x.x.verified %} <span class="tag warning">to verify</span>{% endif %}</h3>{% endif %}
   <pre>{{ x.x.code }}</pre>
-  {% if x.x.expected_result %}<pre class="output" title="Expected result">{{ x.x.expected_result }}</pre>{% endif %}
+  {% if x.x.expected_result %}{% if '`' in x.x.expected_result %}<div class="output" title="Expected result">{{ x.x.expected_result|mdi }}</div>{% else %}<pre class="output" title="Expected result">{{ x.x.expected_result }}</pre>{% endif %}{% endif %}
   {% if x.x.description or x.machine or x.form or x.source %}<figcaption>{{ (x.x.description)|mdi }}
     {% if x.form and x.form.title %}<small>Form: {{ x.form.title }}.</small>{% endif %}
     {% if x.machine %}<small>On {{ x.machine.name }}.</small>{% endif %}

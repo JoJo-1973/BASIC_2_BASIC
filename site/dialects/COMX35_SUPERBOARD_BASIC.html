@@ -6,8 +6,8 @@
 <title>COMX-35 Superboard BASIC SB BASIC ROM, FW build 200 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>101</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>2</small></a><a href="#notes" data-panel>Musical notes</a><a href="#custom-COMX35_DOS_FILE_DESCRIPTOR" data-panel>DOS file descriptor ($BC00, 42 bytes)</a><a href="#custom-COMX35_80COL_CONTROL_KEYS" data-panel>80-column control keys (manual)</a><a href="#custom-COMX35_PRINTER_SETTINGS_RAM" data-panel>Printer settings in RAM (RS-232C card, V2.00)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_1" data-panel>DOS system parameter 1 ($BE50)</a><a href="#custom-COMX35_80COL_OUTPUT_CODES" data-panel>Codes handled by the 80-column output routine ($C24A)</a><a href="#custom-COMX35_PRINTER_SERIAL_PARAMETERS" data-panel>Serial interface parameters (RS-232C)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_2" data-panel>DOS system parameter 2 ($BF00)</a><a href="#custom-COMX35_80COL_INPUT" data-panel>How the 80-column input routine ($C0E9) treats the keys</a><a href="#custom-COMX35_PRINTER_MESSAGES" data-panel>Messages of the card</a><a href="#custom-COMX35_DOS_DRIVER_BLOCK" data-panel>DOS driver communication block ($BF30-$BF3C)</a><a href="#custom-COMX35_80COL_KEYWORD_MODE" data-panel>Keyword mode (CNTL-F): words typed by CNTL-letter</a><a href="#custom-COMX35_PRINTER_PARALLEL_START" data-panel>Start conditions of a parallel printer</a><a href="#custom-COMX35_DOS_HANDLER_BLOCK" data-panel>DOS handler block ($BE00)</a><a href="#custom-COMX35_80COL_RAM" data-panel>Firmware variables: manual and ROM</a><a href="#custom-COMX35_PRINTER_EXAMPLES" data-panel>Examples in the manual</a><a href="#custom-COMX35_DOS_HANDLER_ROUTINES" data-panel>DOS handler routines</a><a href="#custom-COMX35_80COL_CRTC_REGISTERS" data-panel>MC6845 register values loaded by the firmware ($C4E0)</a><a href="#custom-COMX35_PRINTER_ROM_MESSAGES" data-panel>Strings of the programs in printer.bin</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_SUPERBOARD_BASIC-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1250</small></a>
+  <a class="diagnostics" href="../dialects/COMX35_SUPERBOARD_BASIC-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1251</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -2024,34 +2024,34 @@
     <td class="g-printable ev-manual" title="0 ($00) — Graphic symbol 0 — screen code 0 — U+00A0 NO-BREAK SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: CTRL + A — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: A (CNTL) — from the manual, not tested">
 <canvas data-b="FED4D4D4D4D4D40000"></canvas>      <span class="code-num">1</span>
     </td>
-    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: CTRL + B — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: B (CNTL) — inferred, not tested">
 <span class="token">CNTL-B</span>
       <span class="code-num">2</span>
     </td>
     <td class="g-printable ev-manual" title="3 ($03) — Graphic symbol 3 — screen code 3 — U+0043 LATIN CAPITAL LETTER C — from the manual, not tested">
 <canvas data-b="1E20202020201E0000"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: CTRL + D — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: D (CNTL) — from the manual, not tested">
 <canvas data-b="FFE1E1E1E1E1E1E1FF"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: CTRL + E — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: E (CNTL) — from the manual, not tested">
 <canvas data-b="C0DEDEDEDEDEDEDEC0"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: CTRL + F — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: F (CNTL) — inferred, not tested">
 <span class="token">CNTL-F</span>
       <span class="code-num">6</span>
     </td>
-    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + G — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: G (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1C1"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: CTRL + H — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: H (CNTL) — inferred, not tested">
 <span class="token">CNTL-H</span>
       <span class="code-num">8</span>
     </td>
-    <td class="g-printable ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — typed with: I (CNTL) — from the manual, not tested">
 <canvas data-b="1C08080808081C0000"></canvas>      <span class="code-num">9</span>
     </td>
     <td class="g-control ev-inferred" title="10 ($0A) — Line feed — control: Line feed — inferred, not tested">
@@ -2061,7 +2061,7 @@
     <td class="g-printable ev-manual" title="11 ($0B) — Graphic symbol 11 — screen code 11 — U+004B LATIN CAPITAL LETTER K — from the manual, not tested">
 <canvas data-b="222428302824220000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: CTRL + L — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: L (CNTL) — inferred, not tested">
 <span class="token">CNTL-L</span>
       <span class="code-num">12</span>
     </td>
@@ -2069,18 +2069,18 @@
 <span class="token">Carriage return</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: CTRL + N — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: N (CNTL) — from the manual, not tested">
 <canvas data-b="C8C8C8C8FEDCC80000"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: CTRL + O — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: O (CNTL) — from the manual, not tested">
 <canvas data-b="00C8CCFECCC8000000"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + P — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: P (CNTL) — from the manual, not tested">
 <canvas data-b="FFE0E0E0E0E0E0E0E0"></canvas>      <span class="code-num">16</span>
     </td>
-    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: CTRL + Q — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: Q (CNTL) — inferred, not tested">
 <span class="token">CNTL-Q</span>
       <span class="code-num">17</span>
     </td>
@@ -2090,26 +2090,26 @@
     <td class="g-printable ev-manual" title="19 ($13) — Graphic symbol 19 — screen code 19 — U+0053 LATIN CAPITAL LETTER S — from the manual, not tested">
 <canvas data-b="1C22201C02221C0000"></canvas>      <span class="code-num">19</span>
     </td>
-    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: CTRL + T — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: T (CNTL) — inferred, not tested">
 <span class="token">CNTL-T</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: CTRL + U — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: U (CNTL) — from the manual, not tested">
 <canvas data-b="CCDEFFFFFFFFFFDECC"></canvas>      <span class="code-num">21</span>
     </td>
-    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: CTRL + V — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: V (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCCCCCCCCCCCCC"></canvas>      <span class="code-num">22</span>
     </td>
-    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: CTRL + W — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: W (CNTL) — from the manual, not tested">
 <canvas data-b="000000FFFFFF000000"></canvas>      <span class="code-num">23</span>
     </td>
-    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: CTRL + X — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: X (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCFFFFFFCCCCCC"></canvas>      <span class="code-num">24</span>
     </td>
-    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: CTRL + Y — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: Y (CNTL) — from the manual, not tested">
 <canvas data-b="00C8D8FED8C8000000"></canvas>      <span class="code-num">25</span>
     </td>
-    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + Z — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: Z (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1FF"></canvas>      <span class="code-num">26</span>
     </td>
     <td class="g-printable ev-manual" title="27 ($1B) — Graphic symbol 27 — screen code 27 — no Unicode equivalent: Blank glyph on a code with no character — from the manual, not tested">
@@ -2451,11 +2451,11 @@
     <td class="g-unused ev-inferred" title="133 ($85) — not used: Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen). — inferred, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: Control-C — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: C (CNTL) — inferred, not tested">
 <span class="token">Delete</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: Control-S — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: S (CNTL) — inferred, not tested">
 <span class="token">Control-S</span>
       <span class="code-num">135</span>
     </td>
@@ -2475,7 +2475,7 @@
 <span class="token">Joystick left</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: Control-R — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: R (CNTL) — inferred, not tested">
 <span class="token">Control-R</span>
       <span class="code-num">140</span>
     </td>
@@ -3000,34 +3000,34 @@
     <td class="g-printable ev-manual" title="0 ($00) — Graphic symbol 0 — screen code 0 — U+00A0 NO-BREAK SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: CTRL + A — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: A (CNTL) — from the manual, not tested">
 <canvas data-b="FED4D4D4D4D4D40000"></canvas>      <span class="code-num">1</span>
     </td>
-    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: CTRL + B — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: B (CNTL) — inferred, not tested">
 <span class="token">CNTL-B</span>
       <span class="code-num">2</span>
     </td>
     <td class="g-printable ev-manual" title="3 ($03) — Graphic symbol 3 — screen code 3 — U+0043 LATIN CAPITAL LETTER C — from the manual, not tested">
 <canvas data-b="1E20202020201E0000"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: CTRL + D — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: D (CNTL) — from the manual, not tested">
 <canvas data-b="FFE1E1E1E1E1E1E1FF"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: CTRL + E — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: E (CNTL) — from the manual, not tested">
 <canvas data-b="C0DEDEDEDEDEDEDEC0"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: CTRL + F — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: F (CNTL) — inferred, not tested">
 <span class="token">CNTL-F</span>
       <span class="code-num">6</span>
     </td>
-    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + G — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: G (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1C1"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: CTRL + H — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: H (CNTL) — inferred, not tested">
 <span class="token">CNTL-H</span>
       <span class="code-num">8</span>
     </td>
-    <td class="g-printable ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — typed with: I (CNTL) — from the manual, not tested">
 <canvas data-b="1C08080808081C0000"></canvas>      <span class="code-num">9</span>
     </td>
     <td class="g-control ev-inferred" title="10 ($0A) — Line feed — control: Line feed — inferred, not tested">
@@ -3037,7 +3037,7 @@
     <td class="g-printable ev-manual" title="11 ($0B) — Graphic symbol 11 — screen code 11 — U+004B LATIN CAPITAL LETTER K — from the manual, not tested">
 <canvas data-b="222428302824220000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: CTRL + L — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: L (CNTL) — inferred, not tested">
 <span class="token">CNTL-L</span>
       <span class="code-num">12</span>
     </td>
@@ -3045,18 +3045,18 @@
 <span class="token">Carriage return</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: CTRL + N — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: N (CNTL) — from the manual, not tested">
 <canvas data-b="C8C8C8C8FEDCC80000"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: CTRL + O — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: O (CNTL) — from the manual, not tested">
 <canvas data-b="00C8CCFECCC8000000"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + P — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: P (CNTL) — from the manual, not tested">
 <canvas data-b="FFE0E0E0E0E0E0E0E0"></canvas>      <span class="code-num">16</span>
     </td>
-    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: CTRL + Q — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: Q (CNTL) — inferred, not tested">
 <span class="token">CNTL-Q</span>
       <span class="code-num">17</span>
     </td>
@@ -3066,26 +3066,26 @@
     <td class="g-printable ev-manual" title="19 ($13) — Graphic symbol 19 — screen code 19 — U+0053 LATIN CAPITAL LETTER S — from the manual, not tested">
 <canvas data-b="1C22201C02221C0000"></canvas>      <span class="code-num">19</span>
     </td>
-    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: CTRL + T — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: T (CNTL) — inferred, not tested">
 <span class="token">CNTL-T</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: CTRL + U — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: U (CNTL) — from the manual, not tested">
 <canvas data-b="CCDEFFFFFFFFFFDECC"></canvas>      <span class="code-num">21</span>
     </td>
-    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: CTRL + V — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: V (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCCCCCCCCCCCCC"></canvas>      <span class="code-num">22</span>
     </td>
-    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: CTRL + W — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: W (CNTL) — from the manual, not tested">
 <canvas data-b="000000FFFFFF000000"></canvas>      <span class="code-num">23</span>
     </td>
-    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: CTRL + X — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: X (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCFFFFFFCCCCCC"></canvas>      <span class="code-num">24</span>
     </td>
-    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: CTRL + Y — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: Y (CNTL) — from the manual, not tested">
 <canvas data-b="00C8D8FED8C8000000"></canvas>      <span class="code-num">25</span>
     </td>
-    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + Z — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: Z (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1FF"></canvas>      <span class="code-num">26</span>
     </td>
     <td class="g-printable ev-manual" title="27 ($1B) — Graphic symbol 27 — screen code 27 — no Unicode equivalent: Blank glyph on a code with no character — from the manual, not tested">
@@ -3427,11 +3427,11 @@
     <td class="g-unused ev-inferred" title="133 ($85) — not used: Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen). — inferred, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: Control-C — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: C (CNTL) — inferred, not tested">
 <span class="token">Delete</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: Control-S — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: S (CNTL) — inferred, not tested">
 <span class="token">Control-S</span>
       <span class="code-num">135</span>
     </td>
@@ -3451,7 +3451,7 @@
 <span class="token">Joystick left</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: Control-R — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: R (CNTL) — inferred, not tested">
 <span class="token">Control-R</span>
       <span class="code-num">140</span>
     </td>
@@ -3976,34 +3976,34 @@
     <td class="g-printable ev-manual" title="0 ($00) — Graphic symbol 0 — screen code 0 — U+00A0 NO-BREAK SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: CTRL + A — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — U+03A0 GREEK CAPITAL LETTER PI — typed with: A (CNTL) — from the manual, not tested">
 <canvas data-b="FED4D4D4D4D4D40000"></canvas>      <span class="code-num">1</span>
     </td>
-    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: CTRL + B — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: B (CNTL) — inferred, not tested">
 <span class="token">CNTL-B</span>
       <span class="code-num">2</span>
     </td>
     <td class="g-printable ev-manual" title="3 ($03) — Graphic symbol 3 — screen code 3 — U+0043 LATIN CAPITAL LETTER C — from the manual, not tested">
 <canvas data-b="1E20202020201E0000"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: CTRL + D — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — U+25AF WHITE VERTICAL RECTANGLE — typed with: D (CNTL) — from the manual, not tested">
 <canvas data-b="FFE1E1E1E1E1E1E1FF"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: CTRL + E — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — U+25AE BLACK VERTICAL RECTANGLE — typed with: E (CNTL) — from the manual, not tested">
 <canvas data-b="C0DEDEDEDEDEDEDEC0"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: CTRL + F — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: F (CNTL) — inferred, not tested">
 <span class="token">CNTL-F</span>
       <span class="code-num">6</span>
     </td>
-    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + G — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — typed with: G (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1C1"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: CTRL + H — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: H (CNTL) — inferred, not tested">
 <span class="token">CNTL-H</span>
       <span class="code-num">8</span>
     </td>
-    <td class="g-printable ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — U+0049 LATIN CAPITAL LETTER I — typed with: I (CNTL) — from the manual, not tested">
 <canvas data-b="1C08080808081C0000"></canvas>      <span class="code-num">9</span>
     </td>
     <td class="g-control ev-inferred" title="10 ($0A) — Line feed — control: Line feed — inferred, not tested">
@@ -4013,7 +4013,7 @@
     <td class="g-printable ev-manual" title="11 ($0B) — Graphic symbol 11 — screen code 11 — U+004B LATIN CAPITAL LETTER K — from the manual, not tested">
 <canvas data-b="222428302824220000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: CTRL + L — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: L (CNTL) — inferred, not tested">
 <span class="token">CNTL-L</span>
       <span class="code-num">12</span>
     </td>
@@ -4021,18 +4021,18 @@
 <span class="token">Carriage return</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: CTRL + N — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — U+2193 DOWNWARDS ARROW — typed with: N (CNTL) — from the manual, not tested">
 <canvas data-b="C8C8C8C8FEDCC80000"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: CTRL + O — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — U+2192 RIGHTWARDS ARROW — typed with: O (CNTL) — from the manual, not tested">
 <canvas data-b="00C8CCFECCC8000000"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + P — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Left column (full height, one of six) and top row (one of nine) of the cell: no code point has this shape; U+1FB7D is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F000E B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: P (CNTL) — from the manual, not tested">
 <canvas data-b="FFE0E0E0E0E0E0E0E0"></canvas>      <span class="code-num">16</span>
     </td>
-    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: CTRL + Q — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: Q (CNTL) — inferred, not tested">
 <span class="token">CNTL-Q</span>
       <span class="code-num">17</span>
     </td>
@@ -4042,26 +4042,26 @@
     <td class="g-printable ev-manual" title="19 ($13) — Graphic symbol 19 — screen code 19 — U+0053 LATIN CAPITAL LETTER S — from the manual, not tested">
 <canvas data-b="1C22201C02221C0000"></canvas>      <span class="code-num">19</span>
     </td>
-    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: CTRL + T — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: T (CNTL) — inferred, not tested">
 <span class="token">CNTL-T</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: CTRL + U — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — U+25CF BLACK CIRCLE — typed with: U (CNTL) — from the manual, not tested">
 <canvas data-b="CCDEFFFFFFFFFFDECC"></canvas>      <span class="code-num">21</span>
     </td>
-    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: CTRL + V — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — U+2503 BOX DRAWINGS HEAVY VERTICAL — typed with: V (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCCCCCCCCCCCCC"></canvas>      <span class="code-num">22</span>
     </td>
-    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: CTRL + W — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — U+2501 BOX DRAWINGS HEAVY HORIZONTAL — typed with: W (CNTL) — from the manual, not tested">
 <canvas data-b="000000FFFFFF000000"></canvas>      <span class="code-num">23</span>
     </td>
-    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: CTRL + X — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — U+254B BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL — typed with: X (CNTL) — from the manual, not tested">
 <canvas data-b="CCCCCCFFFFFFCCCCCC"></canvas>      <span class="code-num">24</span>
     </td>
-    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: CTRL + Y — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — U+2190 LEFTWARDS ARROW — typed with: Y (CNTL) — from the manual, not tested">
 <canvas data-b="00C8D8FED8C8000000"></canvas>      <span class="code-num">25</span>
     </td>
-    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: CTRL + Z — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Right column (full height, one of six) and bottom row (one of nine) of the cell: no code point has this shape; U+1FB7F is the nearest, made of eighths, not of a sixth and a ninth — private code point U+F0011 B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK (project private-use code point, not a Unicode character) — typed with: Z (CNTL) — from the manual, not tested">
 <canvas data-b="C1C1C1C1C1C1C1C1FF"></canvas>      <span class="code-num">26</span>
     </td>
     <td class="g-printable ev-manual" title="27 ($1B) — Graphic symbol 27 — screen code 27 — no Unicode equivalent: Blank glyph on a code with no character — from the manual, not tested">
@@ -4403,11 +4403,11 @@
     <td class="g-unused ev-inferred" title="133 ($85) — not used: Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen). — inferred, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: Control-C — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: C (CNTL) — inferred, not tested">
 <span class="token">Delete</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: Control-S — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Right column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+2595 RIGHT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000C B2B RIGHT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-S — typed with: S (CNTL) — inferred, not tested">
 <span class="token">Control-S</span>
       <span class="code-num">135</span>
     </td>
@@ -4427,7 +4427,7 @@
 <span class="token">Joystick left</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: Control-R — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Left column of the cell, full height (one of six columns): Unicode has no vertical scan-line character; U+258F LEFT ONE EIGHTH BLOCK is an eighth of the width, not a sixth — private code point U+F000D B2B LEFT ONE SIXTH BLOCK (project private-use code point, not a Unicode character) — control: Keyboard code: Control-R — typed with: R (CNTL) — inferred, not tested">
 <span class="token">Control-R</span>
       <span class="code-num">140</span>
     </td>
@@ -4949,34 +4949,34 @@
     <td class="g-printable ev-manual" title="0 ($00) — Graphic symbol 0 — screen code 0 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + A — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — no Unicode equivalent: Blank glyph on a control code — typed with: A (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">1</span>
     </td>
-    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: CTRL + B — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: B (CNTL) — inferred, not tested">
 <span class="token">CNTL-B</span>
       <span class="code-num">2</span>
     </td>
     <td class="g-printable ev-manual" title="3 ($03) — Graphic symbol 3 — screen code 3 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + D — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — no Unicode equivalent: Blank glyph on a control code — typed with: D (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + E — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — no Unicode equivalent: Blank glyph on a control code — typed with: E (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: CTRL + F — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: F (CNTL) — inferred, not tested">
 <span class="token">CNTL-F</span>
       <span class="code-num">6</span>
     </td>
-    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + G — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Blank glyph on a control code — typed with: G (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: CTRL + H — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: H (CNTL) — inferred, not tested">
 <span class="token">CNTL-H</span>
       <span class="code-num">8</span>
     </td>
-    <td class="g-printable ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — no Unicode equivalent: Blank glyph on a control code — typed with: I (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">9</span>
     </td>
     <td class="g-control ev-inferred" title="10 ($0A) — Line feed — control: Line feed — inferred, not tested">
@@ -4986,7 +4986,7 @@
     <td class="g-printable ev-manual" title="11 ($0B) — Graphic symbol 11 — screen code 11 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: CTRL + L — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: L (CNTL) — inferred, not tested">
 <span class="token">CNTL-L</span>
       <span class="code-num">12</span>
     </td>
@@ -4994,18 +4994,18 @@
 <span class="token">Carriage return</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + N — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — no Unicode equivalent: Blank glyph on a control code — typed with: N (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + O — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — no Unicode equivalent: Blank glyph on a control code — typed with: O (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + P — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Blank glyph on a control code — typed with: P (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">16</span>
     </td>
-    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: CTRL + Q — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: Q (CNTL) — inferred, not tested">
 <span class="token">CNTL-Q</span>
       <span class="code-num">17</span>
     </td>
@@ -5015,26 +5015,26 @@
     <td class="g-printable ev-manual" title="19 ($13) — Graphic symbol 19 — screen code 19 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">19</span>
     </td>
-    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: CTRL + T — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: T (CNTL) — inferred, not tested">
 <span class="token">CNTL-T</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + U — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — no Unicode equivalent: Blank glyph on a control code — typed with: U (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">21</span>
     </td>
-    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + V — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — no Unicode equivalent: Blank glyph on a control code — typed with: V (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">22</span>
     </td>
-    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + W — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — no Unicode equivalent: Blank glyph on a control code — typed with: W (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">23</span>
     </td>
-    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + X — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — no Unicode equivalent: Blank glyph on a control code — typed with: X (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">24</span>
     </td>
-    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + Y — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — no Unicode equivalent: Blank glyph on a control code — typed with: Y (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">25</span>
     </td>
-    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + Z — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Blank glyph on a control code — typed with: Z (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">26</span>
     </td>
     <td class="g-printable ev-manual" title="27 ($1B) — Graphic symbol 27 — screen code 27 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
@@ -5376,11 +5376,11 @@
     <td class="g-unused ev-inferred" title="133 ($85) — not used: Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen). — inferred, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: Control-C — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: C (CNTL) — inferred, not tested">
 <span class="token">Delete</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-S — typed with: Control-S — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-S — typed with: S (CNTL) — inferred, not tested">
 <span class="token">Control-S</span>
       <span class="code-num">135</span>
     </td>
@@ -5400,7 +5400,7 @@
 <span class="token">Joystick left</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-R — typed with: Control-R — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-R — typed with: R (CNTL) — inferred, not tested">
 <span class="token">Control-R</span>
       <span class="code-num">140</span>
     </td>
@@ -5786,34 +5786,34 @@
     <td class="g-printable ev-manual" title="0 ($00) — Graphic symbol 0 — screen code 0 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">0</span>
     </td>
-    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + A — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="1 ($01) — Graphic symbol 1 — screen code 1 — no Unicode equivalent: Blank glyph on a control code — typed with: A (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">1</span>
     </td>
-    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: CTRL + B — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="2 ($02) — CNTL-B — control: Inverse toggle — typed with: B (CNTL) — inferred, not tested">
 <span class="token">CNTL-B</span>
       <span class="code-num">2</span>
     </td>
     <td class="g-printable ev-manual" title="3 ($03) — Graphic symbol 3 — screen code 3 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">3</span>
     </td>
-    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + D — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="4 ($04) — Graphic symbol 4 — screen code 4 — no Unicode equivalent: Blank glyph on a control code — typed with: D (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">4</span>
     </td>
-    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + E — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="5 ($05) — Graphic symbol 5 — screen code 5 — no Unicode equivalent: Blank glyph on a control code — typed with: E (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">5</span>
     </td>
-    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: CTRL + F — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="6 ($06) — CNTL-F — control: Keyword mode toggle — typed with: F (CNTL) — inferred, not tested">
 <span class="token">CNTL-F</span>
       <span class="code-num">6</span>
     </td>
-    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + G — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="7 ($07) — Graphic symbol 7 — screen code 7 — no Unicode equivalent: Blank glyph on a control code — typed with: G (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">7</span>
     </td>
-    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: CTRL + H — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="8 ($08) — CNTL-H — control: Home and clear — typed with: H (CNTL) — inferred, not tested">
 <span class="token">CNTL-H</span>
       <span class="code-num">8</span>
     </td>
-    <td class="g-printable ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="9 ($09) — Graphic symbol 9 — screen code 9 — no Unicode equivalent: Blank glyph on a control code — typed with: I (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">9</span>
     </td>
     <td class="g-control ev-inferred" title="10 ($0A) — Line feed — control: Line feed — inferred, not tested">
@@ -5823,7 +5823,7 @@
     <td class="g-printable ev-manual" title="11 ($0B) — Graphic symbol 11 — screen code 11 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">11</span>
     </td>
-    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: CTRL + L — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="12 ($0C) — CNTL-L — control: Shift lock toggle — typed with: L (CNTL) — inferred, not tested">
 <span class="token">CNTL-L</span>
       <span class="code-num">12</span>
     </td>
@@ -5831,18 +5831,18 @@
 <span class="token">Carriage return</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + N — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="14 ($0E) — Graphic symbol 14 — screen code 14 — no Unicode equivalent: Blank glyph on a control code — typed with: N (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">14</span>
     </td>
-    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + O — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="15 ($0F) — Graphic symbol 15 — screen code 15 — no Unicode equivalent: Blank glyph on a control code — typed with: O (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">15</span>
     </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + P — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="16 ($10) — Graphic symbol 16 — screen code 16 — no Unicode equivalent: Blank glyph on a control code — typed with: P (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">16</span>
     </td>
-    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: CTRL + Q — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="17 ($11) — CNTL-Q — control: Back to 40 columns — typed with: Q (CNTL) — inferred, not tested">
 <span class="token">CNTL-Q</span>
       <span class="code-num">17</span>
     </td>
@@ -5852,26 +5852,26 @@
     <td class="g-printable ev-manual" title="19 ($13) — Graphic symbol 19 — screen code 19 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">19</span>
     </td>
-    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: CTRL + T — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="20 ($14) — CNTL-T — control: Self test — typed with: T (CNTL) — inferred, not tested">
 <span class="token">CNTL-T</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + U — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="21 ($15) — Graphic symbol 21 — screen code 21 — no Unicode equivalent: Blank glyph on a control code — typed with: U (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">21</span>
     </td>
-    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + V — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="22 ($16) — Graphic symbol 22 — screen code 22 — no Unicode equivalent: Blank glyph on a control code — typed with: V (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">22</span>
     </td>
-    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + W — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="23 ($17) — Graphic symbol 23 — screen code 23 — no Unicode equivalent: Blank glyph on a control code — typed with: W (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">23</span>
     </td>
-    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + X — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="24 ($18) — Graphic symbol 24 — screen code 24 — no Unicode equivalent: Blank glyph on a control code — typed with: X (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">24</span>
     </td>
-    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + Y — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="25 ($19) — Graphic symbol 25 — screen code 25 — no Unicode equivalent: Blank glyph on a control code — typed with: Y (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">25</span>
     </td>
-    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Blank glyph on a control code — typed with: CTRL + Z — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="26 ($1A) — Graphic symbol 26 — screen code 26 — no Unicode equivalent: Blank glyph on a control code — typed with: Z (CNTL) — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">26</span>
     </td>
     <td class="g-printable ev-manual" title="27 ($1B) — Graphic symbol 27 — screen code 27 — no Unicode equivalent: Blank glyph on a control code — from the manual, not tested">
@@ -6213,11 +6213,11 @@
     <td class="g-unused ev-inferred" title="133 ($85) — not used: Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen). — inferred, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: Control-C — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="134 ($86) — Delete — control: Delete — typed with: C (CNTL) — inferred, not tested">
 <span class="token">Delete</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-S — typed with: Control-S — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="135 ($87) — Control-S — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-S — typed with: S (CNTL) — inferred, not tested">
 <span class="token">Control-S</span>
       <span class="code-num">135</span>
     </td>
@@ -6237,7 +6237,7 @@
 <span class="token">Joystick left</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-R — typed with: Control-R — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="140 ($8C) — Control-R — no Unicode equivalent: Blank glyph on a control code — control: Keyboard code: Control-R — typed with: R (CNTL) — inferred, not tested">
 <span class="token">Control-R</span>
       <span class="code-num">140</span>
     </td>
@@ -11985,43 +11985,43 @@
   <div class="panel-body"><table>
   <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td><kbd>A</kbd></td><td>CTRL</td><td class="num">1</td>
+  <tr><td><kbd>A</kbd></td><td>CNTL</td><td class="num">1</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-A gives code 1.</td></tr>
-  <tr><td><kbd>B</kbd></td><td>CTRL</td><td class="num">2</td>
+  <tr><td><kbd>B</kbd></td><td>CNTL</td><td class="num">2</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-B gives code 2.</td></tr>
-  <tr><td><kbd>D</kbd></td><td>CTRL</td><td class="num">4</td>
+  <tr><td><kbd>D</kbd></td><td>CNTL</td><td class="num">4</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-D gives code 4.</td></tr>
-  <tr><td><kbd>E</kbd></td><td>CTRL</td><td class="num">5</td>
+  <tr><td><kbd>E</kbd></td><td>CNTL</td><td class="num">5</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-E gives code 5.</td></tr>
-  <tr><td><kbd>F</kbd></td><td>CTRL</td><td class="num">6</td>
+  <tr><td><kbd>F</kbd></td><td>CNTL</td><td class="num">6</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-F gives code 6.</td></tr>
-  <tr><td><kbd>G</kbd></td><td>CTRL</td><td class="num">7</td>
+  <tr><td><kbd>G</kbd></td><td>CNTL</td><td class="num">7</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-G gives code 7.</td></tr>
-  <tr><td><kbd>H</kbd></td><td>CTRL</td><td class="num">8</td>
+  <tr><td><kbd>H</kbd></td><td>CNTL</td><td class="num">8</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-H gives code 8.</td></tr>
-  <tr><td><kbd>L</kbd></td><td>CTRL</td><td class="num">12</td>
+  <tr><td><kbd>L</kbd></td><td>CNTL</td><td class="num">12</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-L gives code 12.</td></tr>
-  <tr><td><kbd>N</kbd></td><td>CTRL</td><td class="num">14</td>
+  <tr><td><kbd>N</kbd></td><td>CNTL</td><td class="num">14</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-N gives code 14.</td></tr>
-  <tr><td><kbd>O</kbd></td><td>CTRL</td><td class="num">15</td>
+  <tr><td><kbd>O</kbd></td><td>CNTL</td><td class="num">15</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-O gives code 15.</td></tr>
-  <tr><td><kbd>P</kbd></td><td>CTRL</td><td class="num">16</td>
+  <tr><td><kbd>P</kbd></td><td>CNTL</td><td class="num">16</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-P gives code 16.</td></tr>
-  <tr><td><kbd>Q</kbd></td><td>CTRL</td><td class="num">17</td>
+  <tr><td><kbd>Q</kbd></td><td>CNTL</td><td class="num">17</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-Q gives code 17.</td></tr>
-  <tr><td><kbd>T</kbd></td><td>CTRL</td><td class="num">20</td>
+  <tr><td><kbd>T</kbd></td><td>CNTL</td><td class="num">20</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-T gives code 20.</td></tr>
-  <tr><td><kbd>U</kbd></td><td>CTRL</td><td class="num">21</td>
+  <tr><td><kbd>U</kbd></td><td>CNTL</td><td class="num">21</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-U gives code 21.</td></tr>
-  <tr><td><kbd>V</kbd></td><td>CTRL</td><td class="num">22</td>
+  <tr><td><kbd>V</kbd></td><td>CNTL</td><td class="num">22</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-V gives code 22.</td></tr>
-  <tr><td><kbd>W</kbd></td><td>CTRL</td><td class="num">23</td>
+  <tr><td><kbd>W</kbd></td><td>CNTL</td><td class="num">23</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-W gives code 23.</td></tr>
-  <tr><td><kbd>X</kbd></td><td>CTRL</td><td class="num">24</td>
+  <tr><td><kbd>X</kbd></td><td>CNTL</td><td class="num">24</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-X gives code 24.</td></tr>
-  <tr><td><kbd>Y</kbd></td><td>CTRL</td><td class="num">25</td>
+  <tr><td><kbd>Y</kbd></td><td>CNTL</td><td class="num">25</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-Y gives code 25.</td></tr>
-  <tr><td><kbd>Z</kbd></td><td>CTRL</td><td class="num">26</td>
+  <tr><td><kbd>Z</kbd></td><td>CNTL</td><td class="num">26</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): CNTL-Z gives code 26.</td></tr>
   <tr><td><kbd>A</kbd></td><td>SHIFT</td><td class="num">97</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): SHIFT-A gives code 97.</td></tr>
@@ -12075,9 +12075,11 @@
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): SHIFT-Y gives code 121.</td></tr>
   <tr><td><kbd>Z</kbd></td><td>SHIFT</td><td class="num">122</td>
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): SHIFT-Z gives code 122.</td></tr>
-  <tr><td><kbd>Control-C</kbd></td><td></td><td class="num">134</td>
+  <tr><td><kbd>I</kbd></td><td>CNTL</td><td class="num">9</td>
+      <td></td><td></td><td>Name from the Superboard manual p. 52 (CNTL-I inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.</td></tr>
+  <tr><td><kbd>C</kbd></td><td>CNTL</td><td class="num">134</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
-  <tr><td><kbd>Control-S</kbd></td><td></td><td class="num">135</td>
+  <tr><td><kbd>S</kbd></td><td>CNTL</td><td class="num">135</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
   <tr><td><kbd>Joystick up</kbd></td><td></td><td class="num">136</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
@@ -12087,7 +12089,7 @@
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
   <tr><td><kbd>Joystick left</kbd></td><td></td><td class="num">139</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
-  <tr><td><kbd>Control-R</kbd></td><td></td><td class="num">140</td>
+  <tr><td><kbd>R</kbd></td><td>CNTL</td><td class="num">140</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
   <tr><td><kbd>Delete key</kbd></td><td></td><td class="num">141</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
@@ -12583,7 +12585,7 @@
   <header><h2 id="custom-COMX35_DOS_SYSTEM_PARAMETER_1-title">DOS system parameter 1 ($BE50)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>Manual 3.4 (page image checked).</p></div><table>
   <thead><tr><th>Offset</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>0-9</td><td>10</td><td>System registers save location</td></tr><tr><td>A</td><td>1</td><td>Current descriptor number</td></tr><tr><td>B</td><td>1</td><td>Number of descriptors created (maximum 6)</td></tr><tr><td>C</td><td>1</td><td>End of file</td></tr><tr><td>D-F</td><td>3</td><td>Step rate found (`$ABCDEF`)</td></tr><tr><td>10</td><td>1</td><td>Language that called the DOS: 0 BASIC, 1 assembler</td></tr><tr><td>11</td><td>1</td><td>Read status: 0 read, 1 read alternate, 2 read record</td></tr><tr><td>12</td><td>1</td><td>First dimension value (one-dimensional)</td></tr><tr><td>13</td><td>1</td><td>Second dimension value (two-dimensional)</td></tr><tr><td>14</td><td>1</td><td>First dimension value (for user peek)</td></tr><tr><td>15</td><td>1</td><td>Second dimension value (for user peek)</td></tr><tr><td>16</td><td>1</td><td>File buffer status</td></tr><tr><td>17</td><td>1</td><td>Current drive number used</td></tr><tr><td>18</td><td>1</td><td>Boot flag</td></tr><tr><td>19-1B</td><td>3</td><td>External DOS flag: `$ABCDEF` means external RAM is used</td></tr><tr><td>1C-1D</td><td>2</td><td>External DOS entry point</td></tr><tr><td>1E</td><td>1</td><td>Stack location saved</td></tr><tr><td>1F</td><td>1</td><td>Number of external jump table entries</td></tr><tr><td>20</td><td>1</td><td>Status after read or write of a sector</td></tr></tbody>
+  <tbody><tr><td>0-9</td><td>10</td><td>System registers save location</td></tr><tr><td>A</td><td>1</td><td>Current descriptor number</td></tr><tr><td>B</td><td>1</td><td>Number of descriptors created (maximum 6)</td></tr><tr><td>C</td><td>1</td><td>End of file</td></tr><tr><td>D-F</td><td>3</td><td>Step rate found (<code>$ABCDEF</code>)</td></tr><tr><td>10</td><td>1</td><td>Language that called the DOS: 0 BASIC, 1 assembler</td></tr><tr><td>11</td><td>1</td><td>Read status: 0 read, 1 read alternate, 2 read record</td></tr><tr><td>12</td><td>1</td><td>First dimension value (one-dimensional)</td></tr><tr><td>13</td><td>1</td><td>Second dimension value (two-dimensional)</td></tr><tr><td>14</td><td>1</td><td>First dimension value (for user peek)</td></tr><tr><td>15</td><td>1</td><td>Second dimension value (for user peek)</td></tr><tr><td>16</td><td>1</td><td>File buffer status</td></tr><tr><td>17</td><td>1</td><td>Current drive number used</td></tr><tr><td>18</td><td>1</td><td>Boot flag</td></tr><tr><td>19-1B</td><td>3</td><td>External DOS flag: <code>$ABCDEF</code> means external RAM is used</td></tr><tr><td>1C-1D</td><td>2</td><td>External DOS entry point</td></tr><tr><td>1E</td><td>1</td><td>Stack location saved</td></tr><tr><td>1F</td><td>1</td><td>Number of external jump table entries</td></tr><tr><td>20</td><td>1</td><td>Status after read or write of a sector</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12591,7 +12593,7 @@
   <header><h2 id="custom-COMX35_80COL_OUTPUT_CODES-title">Codes handled by the 80-column output routine ($C24A)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>Read on the disassembly of <code>80column.1.1.bin</code> (identical code in v1.0): the dispatch at <code>$C29B</code> compares the code in RF.1 with these values in this order; any other code is written to the screen memory after XOR with the inverse mask (so codes 0-255 all have a glyph). INFERRED: nothing here was run on a board.</p></div><table>
   <thead><tr><th>Code</th><th>Name</th><th>Effect in 80 columns</th><th>Core layer (40 columns)</th></tr></thead>
-  <tbody><tr><td>$02 (2)</td><td>CNTL-B</td><td>Toggles the inverse mask `$41DE` (`$00` / `$80`).</td><td>Graphic symbol 2</td></tr><tr><td>$06 (6)</td><td>CNTL-F</td><td>Toggles the keyword mode flag `$41DF`. Not in the manual.</td><td>Graphic symbol 6</td></tr><tr><td>$08 (8)</td><td>CNTL-H</td><td>Home: reloads the 16 CRTC registers, clears the screen memory to spaces, home address and cursor to 0.</td><td>Graphic symbol 8</td></tr><tr><td>$0A (10)</td><td>Line feed</td><td>Cursor down one row, same column; below row 23 the screen scrolls (the start address moves by 80 and the new last row is blanked).</td><td>Line feed (the print routine tests `$0A` before its table)</td></tr><tr><td>$0C (12)</td><td>CNTL-L</td><td>Toggles the case mask `$41E0` (`$20` / `$00`).</td><td>Graphic symbol 12</td></tr><tr><td>$0D (13)</td><td>Carriage return</td><td>Cursor to column 0 of the same row (it does not go down).</td><td>Carriage return (tested before the table)</td></tr><tr><td>$11 (17)</td><td>CNTL-Q</td><td>Writes `$1409` and `$1406` back into the two hook stubs: the BASIC returns to the 40-column output.</td><td>Graphic symbol 17</td></tr><tr><td>$14 (20)</td><td>CNTL-T</td><td>Self test: reinitialises the board, fills the screen with the glyphs `$20-$7F` and `$A0-$FF` and tests the screen RAM; the loop stops on CNTL-Q (INFERRED).</td><td>Graphic symbol 20</td></tr><tr><td>$80 (128)</td><td>Cursor up</td><td>One row up; stops at row 0.</td><td>Cursor up</td></tr><tr><td>$81 (129)</td><td>Cursor right</td><td>One column right (wraps to the next row at column 79); also reads the character under the cursor into RF.1.</td><td>Cursor right (moves right in the ROM, see the core layer)</td></tr><tr><td>$82 (130)</td><td>Cursor down</td><td>Same as line feed.</td><td>Line feed</td></tr><tr><td>$83 (131)</td><td>Cursor left</td><td>One column left (wraps to the end of the previous row); stops at the top left.</td><td>Cursor left</td></tr><tr><td>$84 (132)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Carriage return</td></tr><tr><td>$85 (133)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Clear to end of screen</td></tr><tr><td>$86 (134)</td><td>Delete</td><td>One column left, then writes a space (wraps like `$83`).</td><td>Same as `$83` (cursor left)</td></tr></tbody>
+  <tbody><tr><td>$02 (2)</td><td>CNTL-B</td><td>Toggles the inverse mask <code>$41DE</code> (<code>$00</code> / <code>$80</code>).</td><td>Graphic symbol 2</td></tr><tr><td>$06 (6)</td><td>CNTL-F</td><td>Toggles the keyword mode flag <code>$41DF</code>. Not in the manual.</td><td>Graphic symbol 6</td></tr><tr><td>$08 (8)</td><td>CNTL-H</td><td>Home: reloads the 16 CRTC registers, clears the screen memory to spaces, home address and cursor to 0.</td><td>Graphic symbol 8</td></tr><tr><td>$0A (10)</td><td>Line feed</td><td>Cursor down one row, same column; below row 23 the screen scrolls (the start address moves by 80 and the new last row is blanked).</td><td>Line feed (the print routine tests <code>$0A</code> before its table)</td></tr><tr><td>$0C (12)</td><td>CNTL-L</td><td>Toggles the case mask <code>$41E0</code> (<code>$20</code> / <code>$00</code>).</td><td>Graphic symbol 12</td></tr><tr><td>$0D (13)</td><td>Carriage return</td><td>Cursor to column 0 of the same row (it does not go down).</td><td>Carriage return (tested before the table)</td></tr><tr><td>$11 (17)</td><td>CNTL-Q</td><td>Writes <code>$1409</code> and <code>$1406</code> back into the two hook stubs: the BASIC returns to the 40-column output.</td><td>Graphic symbol 17</td></tr><tr><td>$14 (20)</td><td>CNTL-T</td><td>Self test: reinitialises the board, fills the screen with the glyphs <code>$20-$7F</code> and <code>$A0-$FF</code> and tests the screen RAM; the loop stops on CNTL-Q (INFERRED).</td><td>Graphic symbol 20</td></tr><tr><td>$80 (128)</td><td>Cursor up</td><td>One row up; stops at row 0.</td><td>Cursor up</td></tr><tr><td>$81 (129)</td><td>Cursor right</td><td>One column right (wraps to the next row at column 79); also reads the character under the cursor into RF.1.</td><td>Cursor right (moves right in the ROM, see the core layer)</td></tr><tr><td>$82 (130)</td><td>Cursor down</td><td>Same as line feed.</td><td>Line feed</td></tr><tr><td>$83 (131)</td><td>Cursor left</td><td>One column left (wraps to the end of the previous row); stops at the top left.</td><td>Cursor left</td></tr><tr><td>$84 (132)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Carriage return</td></tr><tr><td>$85 (133)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Clear to end of screen</td></tr><tr><td>$86 (134)</td><td>Delete</td><td>One column left, then writes a space (wraps like <code>$83</code>).</td><td>Same as <code>$83</code> (cursor left)</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12615,7 +12617,7 @@
   <header><h2 id="custom-COMX35_80COL_INPUT-title">How the 80-column input routine ($C0E9) treats the keys</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>The routine is a screen editor: it polls <code>$41A3</code> until it is not zero, clears it, and handles the code. The ROM conversion routine <code>$0571</code> (table at <code>$057D</code>) is the one of the 40-column editor. INFERRED from the disassembly.</p></div><table>
   <thead><tr><th>Key code</th><th>Treatment</th></tr></thead>
-  <tbody><tr><td>$0C, $08, $02, $06</td><td>Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key.</td></tr><tr><td>$80 (Enter)</td><td>Replaced by `$0D`, echoed and returned to the BASIC.</td></tr><tr><td>$41-$5A and $61-$7A (letters)</td><td>XOR with the case mask `$41E0` (at start-up the capital keys give lower case and SHIFT gives upper case), echoed and returned.</td></tr><tr><td>Other codes from $20</td><td>Converted with `$0571`, echoed and returned.</td></tr><tr><td>Codes below $20 other than the four above</td><td>Converted with `$0571`. Result `$81`: echoed and returned. Result below `$1F`: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result `$1F-$83`: echoed and the routine waits for the next key (cursor keys). Result `$84` and above: returned without echo.</td></tr></tbody>
+  <tbody><tr><td>$0C, $08, $02, $06</td><td>Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key.</td></tr><tr><td>$80 (Enter)</td><td>Replaced by <code>$0D</code>, echoed and returned to the BASIC.</td></tr><tr><td>$41-$5A and $61-$7A (letters)</td><td>XOR with the case mask <code>$41E0</code> (at start-up the capital keys give lower case and SHIFT gives upper case), echoed and returned.</td></tr><tr><td>Other codes from $20</td><td>Converted with <code>$0571</code>, echoed and returned.</td></tr><tr><td>Codes below $20 other than the four above</td><td>Converted with <code>$0571</code>. Result <code>$81</code>: echoed and returned. Result below <code>$1F</code>: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result <code>$1F-$83</code>: echoed and the routine waits for the next key (cursor keys). Result <code>$84</code> and above: returned without echo.</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12623,7 +12625,7 @@
   <header><h2 id="custom-COMX35_PRINTER_MESSAGES-title">Messages of the card</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>Manual 3 (parallel) and 5.1 (serial), and the ROM strings of printer.bin. The manual is V2.00, the ROM V1.00: the title text and the spelling of DEVICE NOT SELECT(ED) differ.</p></div><table>
   <thead><tr><th>Where</th><th>Text</th><th>When</th></tr></thead>
-  <tbody><tr><td>Serial, V2.00 manual</td><td>PRINTER DRIVER V2.00 / DEVICE NOT READY</td><td>After a CALL, the DTR line (pin 20 of the RS-232 plug) is not high: the printer is not ready; the user must make it ready and press a key. If still not ready the program stops with error 80.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PARALLEL INTERFACE V2.00 / DEVICE BUSY OR OFF</td><td>After a CALL the printer is not ready (paper out, off-line...); press a key to try again; error 80 if it is still not ready.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PRINTER DRIVER V2.00 / ACKNOWLEDGE FAULT, DEVICE NOT SELECT, DEVICE BUSY, PAPER EMPTY, DEVICE NOT SELECT, CHECK DEVICE HIT ANY KEY TO CONTINUE</td><td>During printing: no acknowledge within 37 ms after a character (ASCII 0 is sent first), or the printer signals a fault. The program is not stopped until the key is pressed.</td></tr><tr><td>ROM V1.00 (`$C14F`)</td><td>PARALLEL INTERFACE  V1.00 / &lt;DEVICE  BUSY OR OFF&gt;</td><td>As the V2.00 text above.</td></tr><tr><td>ROM V1.00 (`$C19D-$C232`)</td><td>PARALLEL INTERFACE  V1.00 / &lt;ACKNOWLEDGE FAULT&gt; &lt;DEVICE BUSY&gt; &lt;PAPER EMPTY&gt; &lt;DEVICE NOT SELECTED&gt; &lt;CHECK DEVICE &amp; HIT ANY KEY TO CONTINUE&gt;</td><td>As above.</td></tr><tr><td>ROM V1.00 (`$C3FC`)</td><td>&lt;NO-SUCH-COMMAND&gt;</td><td>`CALL (@C040,n)` with n of 11 or more.</td></tr></tbody>
+  <tbody><tr><td>Serial, V2.00 manual</td><td>PRINTER DRIVER V2.00 / DEVICE NOT READY</td><td>After a CALL, the DTR line (pin 20 of the RS-232 plug) is not high: the printer is not ready; the user must make it ready and press a key. If still not ready the program stops with error 80.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PARALLEL INTERFACE V2.00 / DEVICE BUSY OR OFF</td><td>After a CALL the printer is not ready (paper out, off-line...); press a key to try again; error 80 if it is still not ready.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PRINTER DRIVER V2.00 / ACKNOWLEDGE FAULT, DEVICE NOT SELECT, DEVICE BUSY, PAPER EMPTY, DEVICE NOT SELECT, CHECK DEVICE HIT ANY KEY TO CONTINUE</td><td>During printing: no acknowledge within 37 ms after a character (ASCII 0 is sent first), or the printer signals a fault. The program is not stopped until the key is pressed.</td></tr><tr><td>ROM V1.00 (<code>$C14F</code>)</td><td>PARALLEL INTERFACE  V1.00 / &lt;DEVICE  BUSY OR OFF&gt;</td><td>As the V2.00 text above.</td></tr><tr><td>ROM V1.00 (<code>$C19D-$C232</code>)</td><td>PARALLEL INTERFACE  V1.00 / &lt;ACKNOWLEDGE FAULT&gt; &lt;DEVICE BUSY&gt; &lt;PAPER EMPTY&gt; &lt;DEVICE NOT SELECTED&gt; &lt;CHECK DEVICE &amp; HIT ANY KEY TO CONTINUE&gt;</td><td>As above.</td></tr><tr><td>ROM V1.00 (<code>$C3FC</code>)</td><td>&lt;NO-SUCH-COMMAND&gt;</td><td><code>CALL (@C040,n)</code> with n of 11 or more.</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12671,7 +12673,7 @@
   <header><h2 id="custom-COMX35_PRINTER_EXAMPLES-title">Examples in the manual</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>Manual 2 (printed page 4): the three examples of the printer commands and the two examples in 1.b. None was run: the effects are the manual's.</p></div><table>
   <thead><tr><th>Program</th><th>Effect</th></tr></thead>
-  <tbody><tr><td>CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Prints the whole program on the printer (nothing on the TV). To print only lines 100 to 200: `CALL (@C040,1): LIST 100,200: CALL (@C040,0)`.</td></tr><tr><td>CPOS (0,0): CLS: CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Variant 1: nothing on the TV; with `CALL (@C040,3)` the short program is also shown on the TV.</td></tr><tr><td>CALL (@C060): LIST: CALL (@C050)</td><td>Example 1: prints the whole program and switches the card off; the special characters are replaced by their hexadecimal value.</td></tr><tr><td>CALL (@C070): LIST: CALL (@C050)</td><td>Example 2: as 1, but the special characters are printed too.</td></tr><tr><td>10 CALL (@C070)  20 FOR I=1 TO 128  30 PRINT I;CHR$(I);  40 NEXT  50 CALL (@C050)</td><td>Example 3: line 10 switches the card on, line 30 prints the numbers and characters 1 to 128 (the printer may receive control characters and do strange things), line 50 switches off. The program can be stopped with CONTROL-P: the card is switched off automatically.</td></tr></tbody>
+  <tbody><tr><td>CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Prints the whole program on the printer (nothing on the TV). To print only lines 100 to 200: <code>CALL (@C040,1): LIST 100,200: CALL (@C040,0)</code>.</td></tr><tr><td>CPOS (0,0): CLS: CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Variant 1: nothing on the TV; with <code>CALL (@C040,3)</code> the short program is also shown on the TV.</td></tr><tr><td>CALL (@C060): LIST: CALL (@C050)</td><td>Example 1: prints the whole program and switches the card off; the special characters are replaced by their hexadecimal value.</td></tr><tr><td>CALL (@C070): LIST: CALL (@C050)</td><td>Example 2: as 1, but the special characters are printed too.</td></tr><tr><td>10 CALL (@C070)  20 FOR I=1 TO 128  30 PRINT I;CHR$(I);  40 NEXT  50 CALL (@C050)</td><td>Example 3: line 10 switches the card on, line 30 prints the numbers and characters 1 to 128 (the printer may receive control characters and do strange things), line 50 switches off. The program can be stopped with CONTROL-P: the card is switched off automatically.</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12679,7 +12681,7 @@
   <header><h2 id="custom-COMX35_DOS_HANDLER_ROUTINES-title">DOS handler routines</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>Manual 7.2, p. 44-46 (page images checked). Codes 1-28 are routines (parameters in registers, handler 2 at <code>$B700</code>, or in the handler block); 128-143 run the DOS commands with the same effect as typing them (handler at <code>$B72C</code>). Any other code gives error 137.</p></div><table>
   <thead><tr><th>Code</th><th>Name</th><th>Purpose</th></tr></thead>
-  <tbody><tr><td>1</td><td>CKFN</td><td>Check that the file name (RB points to it, from the opening to the closing quotation-mark token) is in the directory, else error 130</td></tr><tr><td>2</td><td>CKFN+3</td><td>Look for the file: D=0 on return if found, D=1 if not</td></tr><tr><td>3</td><td>CKFN-3</td><td>The file name must not be in the directory, else error</td></tr><tr><td>5</td><td>FD.ADD</td><td>R8 gets the address of the file descriptor (file open or created)</td></tr><tr><td>10</td><td>SCHDIR</td><td>Load directory sector RF.0 into `$BE80`; R9 points to the attribute of that entry</td></tr><tr><td>18</td><td>PHYRW</td><td>Read (D bit 7 = 0) or write (1) the sector given in RC.0 (sector) and RC.1 (track) from/to the buffer RE; D holds drive and side</td></tr><tr><td>23</td><td>FILLFD</td><td>Move RF.0 bytes from R8 to R7</td></tr><tr><td>24</td><td>PHYBLK</td><td>Compute block and sector from the read (D=0) or write (D=3) pointer; error 103 if the pointer is past the end of the file</td></tr><tr><td>25</td><td>SRHFRBLK</td><td>Search a free block, mark it in the block map, update the free count and the file descriptor</td></tr><tr><td>28</td><td>RWSETR</td><td>Read (D=0) or write (D=3) the designated sector to or from the buffer</td></tr><tr><td>128-143</td><td>SAVE, LOAD, RUN, DEL, OPEN, CREATE, APPF, URUN, CLOSE, GETRD, PUTRD, GETWR, PUTWR, READ, WRITE, NEW</td><td>In this order, one code each: 128 SAVE ... 143 NEW (OPEN is 132, as in the manual&#39;s example)</td></tr></tbody>
+  <tbody><tr><td>1</td><td>CKFN</td><td>Check that the file name (RB points to it, from the opening to the closing quotation-mark token) is in the directory, else error 130</td></tr><tr><td>2</td><td>CKFN+3</td><td>Look for the file: D=0 on return if found, D=1 if not</td></tr><tr><td>3</td><td>CKFN-3</td><td>The file name must not be in the directory, else error</td></tr><tr><td>5</td><td>FD.ADD</td><td>R8 gets the address of the file descriptor (file open or created)</td></tr><tr><td>10</td><td>SCHDIR</td><td>Load directory sector RF.0 into <code>$BE80</code>; R9 points to the attribute of that entry</td></tr><tr><td>18</td><td>PHYRW</td><td>Read (D bit 7 = 0) or write (1) the sector given in RC.0 (sector) and RC.1 (track) from/to the buffer RE; D holds drive and side</td></tr><tr><td>23</td><td>FILLFD</td><td>Move RF.0 bytes from R8 to R7</td></tr><tr><td>24</td><td>PHYBLK</td><td>Compute block and sector from the read (D=0) or write (D=3) pointer; error 103 if the pointer is past the end of the file</td></tr><tr><td>25</td><td>SRHFRBLK</td><td>Search a free block, mark it in the block map, update the free count and the file descriptor</td></tr><tr><td>28</td><td>RWSETR</td><td>Read (D=0) or write (D=3) the designated sector to or from the buffer</td></tr><tr><td>128-143</td><td>SAVE, LOAD, RUN, DEL, OPEN, CREATE, APPF, URUN, CLOSE, GETRD, PUTRD, GETWR, PUTWR, READ, WRITE, NEW</td><td>In this order, one code each: 128 SAVE ... 143 NEW (OPEN is 132, as in the manual's example)</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12846,8 +12848,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/dialect.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/dialect.js?v=1796854866"></script>
 </body>
 </html>

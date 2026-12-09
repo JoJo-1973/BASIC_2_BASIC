@@ -6,8 +6,8 @@
 <title>Apple-1 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,9 +45,9 @@
 <dl class="facts">
 <dt>Manufacturer</dt><dd>Apple Computer Company</dd><dt>Year</dt><dd>1976</dd><dt>CPU</dt><dd>MOS Technology 6502 (1.023 MHz)</dd>  <dt>Video</dt><dd>Black-and-white screen, text only; built in</dd>
   <dt>Sound</dt><dd>None</dd>
-  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(on an expansion card)</small> — Apple Cassette Interface (ACI): BASIC is loaded from tape with it [1].</li></ul></dd>
+  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(on an expansion card)</small> — Apple Cassette Interface (ACI): BASIC is loaded from tape with it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>.</li></ul></dd>
 </dl>
-<div class="readable"><p>Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, $FF00) [1].</p></div></div>
+<div class="readable"><p>Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 characters on the video output <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>. BASIC is not in ROM: it is loaded from a cassette tape with the cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, $FF00) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>.</p></div></div>
 </details>
 
 <details class="sec" id="dialects">
@@ -83,9 +83,9 @@
 
 <details class="sub">
 <summary>Description</summary>
-<p>The resident monitor of the Apple-1 [2]: the RESET button enters it. BASIC is started from it (E000R, or E2B3R to keep the program) and programs are saved and loaded with the cassette firmware that it starts (C100R) [1] pp. 1-2.</p><table class="small">
+<p>The resident monitor of the Apple-1 <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>: the <kbd>RESET</kbd> key enters it. BASIC is started from it (<code>E000R</code>, or <code>E2B3R</code> to keep the program) and programs are saved and loaded with the cassette firmware that it starts (<code>C100R</code>) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 1-2</span></span>.</p><table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$FF00-$FFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$FF00-$FFFF</code></td><td>WozMon, the resident monitor</td></tr></tbody>
 </table>
 </details>
 
@@ -93,13 +93,13 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: a backslash and a carriage return. When the line reaches 128 characters it is aborted, as for an error (backslash and carriage return).</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><span class="fw-name" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td><td>Ends the line and executes it.</td></tr><tr><td><span class="fw-name" title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</span></td><td>Cancels the line: prints a backslash and a carriage return.</td></tr><tr><td><span class="fw-name">_</span></td><td>Erases the previous character (the underscore stays on the screen: RUM_N means RUN); erasing more than typed cancels the line and prints the prompt again.</td></tr></tbody>
+  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL + M</kbd></td><td>Ends the line and executes it.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line: prints a backslash and a carriage return.</td></tr><tr><td><kbd>_</kbd><br><kbd>SHIFT + (blank key at X4/Y3)</kbd></td><td>Erases the previous character (the underscore stays on the screen: RUM_N means RUN); erasing more than typed cancels the line and prints the prompt again.</td></tr></tbody>
 </table>
 <p>Stops the line: prints a backslash and a carriage return (the prompt). The commands recognized before the error have already been executed and the two addresses are unchanged.</p></details>
 
 <details class="sub">
 <summary>General syntax</summary>
-<p>What is typed before RETURN: any number of the four commands, one after the other. The commands are executed as they are recognized; an error stops the line. The ignored codes are not part of the grammar.</p><h4>Values</h4>
+<p>What is typed before <kbd>RETURN</kbd>: any number of the four commands, one after the other. The commands are executed as they are recognized; an error stops the line. The ignored codes are not part of the grammar.</p><h4>Values</h4>
 <table class="small">
 <thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
   <tbody><tr><td>Address</td><td>hexadecimal digits 0-9, A-F</td><td>Only the last four digits typed count</td></tr><tr><td>Byte</td><td>hexadecimal digits 0-9, A-F</td><td>Only the last two digits typed count</td></tr></tbody>
@@ -107,23 +107,17 @@
 <h4>Special characters</h4>
 <table class="small">
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
-  <tbody><tr><td><code>.</code></td><td>Reserved: show up to an address</td></tr><tr><td><code>:</code></td><td>Reserved: store bytes</td></tr><tr><td><code>R</code></td><td>Reserved: run</td></tr><tr><td><code>space ! &#34; # $ % &amp; &#39; ( ) * + , -</code></td><td>Ignored: They separate two numbers.</td></tr></tbody>
+  <tbody><tr><td><code>.</code></td><td>Reserved: show up to an address</td></tr><tr><td><code>:</code></td><td>Reserved: store bytes</td></tr><tr><td><code>R</code></td><td>Reserved: run</td></tr><tr><td><code>space</code> <code>!</code> <code>&#34;</code> <code>#</code> <code>$</code> <code>%</code> <code>&amp;</code> <code>&#39;</code> <code>(</code> <code>)</code> <code>*</code> <code>+</code> <code>,</code> <code>-</code></td><td>Ignored: They separate two numbers.</td></tr></tbody>
 </table>
-<h4>State</h4>
+<h4>What the firmware remembers</h4>
+<div class="readable"><p>A command that reads, writes or runs memory needs an address, and you do not have to type it every time.</p>
+<p>Typing an address <em>opens</em> that location; a command that follows without an address acts on the open location: <code>.</code> shows bytes starting from it, <code>:</code> stores bytes starting from it, <code>R</code> runs the program stored there.</p>
+<p>The monitor keeps two open locations, one for examining and running and one for storing.</p>
+<p>They are equal right after an address is typed and move apart later: <code>.</code> moves the first to the last byte shown, <code>:</code> moves the second past the last byte stored.</p></div>
 <table class="small">
-  <thead><tr><th>Name</th><th>Lifetime</th><th>Meaning</th></tr></thead>
-  <tbody><tr><td>Examine/run address</td><td>persistent</td><td>Where <code>.&lt;address&gt;</code> goes on from and what <code>R</code> runs (zero-page $24-$25). Initially: not initialized.</td></tr><tr><td>Store address</td><td>persistent</td><td>Where <code>:</code> writes the next byte (zero-page $26-$27). Initially: not initialized.</td></tr><tr><td>Mode of the line</td><td>one line</td><td>Normal, after <code>.</code> (the next number ends a range) or after <code>:</code> (the numbers are bytes). Initially: normal at the start of every line.</td></tr></tbody>
+  <thead><tr><th>Kept</th><th>Set by</th><th>Used by</th><th>Starts as</th></tr></thead>
+  <tbody><tr><td>Examine/run address <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="note">(Where <code>.&lt;address&gt;</code> goes on from and what <code>R</code> runs (zero-page $24-$25).)</span></td><td>Examine a location, Show up to an address</td><td>Show up to an address, Run</td><td>not initialized</td></tr><tr><td>Store address <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="note">(Where <code>:</code> writes the next byte (zero-page $26-$27).)</span></td><td>Examine a location, Store bytes</td><td>Store bytes</td><td>not initialized</td></tr></tbody>
 </table>
-<h4>Commands and state</h4>
-<p class="note"><span class="tag mark" title="reads">R</span> reads · <span class="tag mark" title="writes">W</span> writes · <span class="tag mark" title="reads and writes">RW</span> reads and writes</p>
-<div class="table-wrap"><table class="fw-matrix">
-  <thead><tr><th>Command</th><th>Examine/run address</th><th>Store address</th><th>Mode of the line</th></tr></thead>
-  <tbody><tr><td>Examine a location</td>
-<td><span class="tag mark">W</span> Becomes the address typed. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td><td><span class="tag mark">W</span> Becomes the address typed. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td><td><span class="tag mark">R</span> Only in the normal mode a number is an examination. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Show up to an address</td>
-<td><span class="tag mark">RW</span> Where it starts from; becomes the last byte shown. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td><td class="empty"></td><td><span class="tag mark">W</span> Dot mode until the range has been shown. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Store bytes</td>
-<td class="empty"></td><td><span class="tag mark">RW</span> Where it starts; becomes the address after the last byte written. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td><td><span class="tag mark">W</span> Colon mode up to the end of the line or a <code>.</code> <code>:</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Run</td>
-<td><span class="tag mark">R</span> The address of the program to run. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td><td class="empty"></td><td class="empty"></td></tr></tbody>
-</table></div>
 </details>
 
 <details class="sub">
@@ -160,9 +154,9 @@
 
 <details class="sub">
 <summary>Description</summary>
-<p>The 256-byte PROM of the cassette interface board [15]. It is started from the monitor with C100R and has its own command line, not the one of the monitor.</p><table class="small">
+<p>The 256-byte PROM of the cassette interface board <span class="ref" tabindex="0">[15]<span class="ref-tip"><b>The Apple-1 Cassette Interface PROM, disassembled</b></span></span>. It is started from the monitor with <code>C100R</code> and has its own command line, not the one of the monitor.</p><table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C100-$C1FF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C100-$C1FF</code></td><td>ACI, the cassette interface PROM</td></tr></tbody>
 </table>
 </details>
 
@@ -170,13 +164,13 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: an asterisk and a carriage return. Not checked: more than 256 characters overwrite the start of the line.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><span class="fw-name" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td><td>Ends the line: the commands on it are run and the control returns to the monitor.</td></tr><tr><td><span class="fw-name" title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</span></td><td>Cancels the line and prints the asterisk prompt again.</td></tr></tbody>
+  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL + M</kbd></td><td>Ends the line: the commands on it are run and the control returns to the monitor.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line and prints the asterisk prompt again.</td></tr></tbody>
 </table>
 <p>A bad command cancels the rest of the line and prints the asterisk prompt again; the commands run before it stay run.</p></details>
 
 <details class="sub">
 <summary>General syntax</summary>
-<p>What is typed before RETURN: any number of reads and writes, one after the other, run in order as soon as each is recognized: <code>4A.00FFR 800.FFFR</code> reads two ranges. The space is the only ignored code (the comma is an error). ESC cancels the line and RETURN ends it and returns to the monitor.</p><h4>Values</h4>
+<p>What is typed before <kbd>RETURN</kbd>: any number of reads and writes, one after the other, run in order as soon as each is recognized: <code>4A.00FFR 800.FFFR</code> reads two ranges. The space is the only ignored code (the comma is an error). <kbd>ESC</kbd> cancels the line and <kbd>RETURN</kbd> ends it and returns to the monitor.</p><h4>Values</h4>
 <table class="small">
 <thead><tr><th>Type</th><th>Form</th><th>Rule</th></tr></thead>
   <tbody><tr><td>Address</td><td>hexadecimal digits 0-9, A-F</td><td>Only the last four digits typed count</td></tr></tbody>
@@ -184,7 +178,7 @@
 <h4>Special characters</h4>
 <table class="small">
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
-  <tbody><tr><td><code>.</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>R</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>W</code></td><td>Reserved: write a range to tape</td></tr><tr><td><code>space</code></td><td>Ignored: Only the space; any other character that is not a digit, '.', R, W or RETURN is a bad command.</td></tr></tbody>
+  <tbody><tr><td><code>.</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>R</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>W</code></td><td>Reserved: write a range to tape</td></tr><tr><td><code>space</code></td><td>Ignored: Only the space; any other character that is not a digit, <code>.</code>, <code>R</code>, <code>W</code> or <kbd>RETURN</kbd> is a bad command.</td></tr></tbody>
 </table>
 </details>
 
@@ -195,11 +189,11 @@
   <tbody>
   <tr><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, 1">Read a range from tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>&lt;start&gt;.&lt;end&gt;R</code></td>
-      <td>Reads a memory range, not a named program: the line is entered (nothing happens before RETURN), the tape is played, and the interface waits for the header of the tape.</td>
+      <td>Reads a memory range, not a named program: the line is entered (nothing happens before <kbd>RETURN</kbd>), the tape is played, and the interface waits for the header of the tape.</td>
 <td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, 2">Write a range to tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>&lt;start&gt;.&lt;end&gt;W</code></td>
-      <td>Writes a memory range: start the recording, then hit RETURN. A backslash is printed when finished (the control is back in the monitor).</td>
+      <td>Writes a memory range: start the recording, then press <kbd>RETURN</kbd>. A backslash is printed when finished (the control is back in the monitor).</td>
 <td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a> <span class="tag">partial</span></td></tr>
   </tbody>
 </table></div>
@@ -212,8 +206,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/sections.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/sections.js?v=1796854866"></script>
 </body>
 </html>

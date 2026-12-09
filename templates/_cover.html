@@ -3,7 +3,7 @@
 {% macro steps(items) %}
 <ol class="steps">
 {% for s in items %}
-  <li>{% if s.kind == 'TEXT' %}{{ s.text }}{% else %}<code>{{ s.text }}</code>{% endif %}{% if s.kind == 'KEYS' %} <small>keys</small>{% elif s.kind == 'FIRMWARE' %} <small>monitor</small>{% endif %}{% if s.expected_result %} <small>→ {{ s.expected_result }}</small>{% endif %}</li>
+  <li>{% if s.kind == 'TEXT' %}{{ s.text|mdi }}{% else %}<code>{{ s.text }}</code>{% endif %}{% if s.kind == 'KEYS' %} <small>keys</small>{% elif s.kind == 'FIRMWARE' %} <small>monitor</small>{% endif %}{% if s.expected_result %} <small>→ {{ s.expected_result|mdi }}</small>{% endif %}</li>
 {% endfor %}
 </ol>
 {% endmacro %}

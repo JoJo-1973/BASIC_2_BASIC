@@ -15,7 +15,7 @@ Test build of 2026-12-06 (`python3 build_database.py --file /tmp/dostest.db`): `
 - Machine `COMX35` (RCA CDP1802, video CDP1869/CDP1870). Dialects (4): `COMX35_BASIC_V100` (500001), `COMX35_BASIC_V100_EXPBOX` (570001), `COMX35_FM_BASIC_V200` (590001), `COMX35_SUPERBOARD_BASIC` (550001, name `COMX-35 Superboard BASIC`, version `SB BASIC ROM, FW build 200`). DOS, printer and 80 columns are layers only, never dialects.
 - Layers (7): core 500001, DOS 550001, Superboard 550002, 80 columns 560001, box 570001, printer 580001, F&M 590001.
 - Stacks: box family = core + box (required) + DOS, printer, 80 columns (optional). Superboard = core + Superboard layer (required) + DOS, printer, 80 columns (optional); there is no box layer because the box firmware (the `CARD` handler) is part of the card ROM. DOS, printer and 80 columns `REQUIRES` the box layer in `layer_relation`; on the Superboard the Superboard layer meets that requirement.
-- Hardware modules: 11 in the COMX block (520001-520011; the table has 13 rows because 2 belong to Altair). Firmware with own ROM: 7 rows (530001 thermal card, 530002 Superboard V1.2, 540001-540005 cards). `firmware_command` rows in the COMX range: 184 (112 USB statements of the Superboard, 551001-551112, plus 4 Superboard bank/slot commands). `firmware_access`: 183 rows (152 RUNS, 18 NOT_ASSIGNED, 13 ERROR), 42 aliases in `v_firmware_alias`.
+- Hardware modules: 11 in the COMX block (520001-520011; the table has 13 rows because 2 belong to Altair). Firmware with own ROM: 8 rows (530001 thermal card, 530002 Superboard V1.2, 540001-540006 cards, 540006 being the disk controller card). `firmware_command` rows in the COMX range: 184 (112 USB statements of the Superboard, 551001-551112, plus 4 Superboard bank/slot commands). `firmware_access`: 183 rows (152 RUNS, 18 NOT_ASSIGNED, 13 ERROR), 42 aliases in `v_firmware_alias`.
 - Character sets: 5 (40-column V1.00 base, V1.01-V1.03 and V1.04 as differences, 80-column board v1.0 and v1.1). `v_glyph_unicode_todo` is empty for them. Examples written by Claude have `verified` = 0; nothing of the COMX is covered by `tools/testsuite` yet.
 - Open questions in the database: 22 unresolved, 14 resolved (all in the COMX layers).
 
@@ -29,6 +29,7 @@ Test build of 2026-12-06 (`python3 build_database.py --file /tmp/dostest.db`): `
 - Video chip: bit 0 of the OUT 5 command (low byte, `$41C3`) is the character-memory access mode (CDP1869 data sheet, OCR); the 8/9 lines per character bit is bit 3. F&M V3.2 leaves the access mode set after the call, V3.1 does not.
 - Taxonomy stays with the chat "Tassonomia"; the Superboard is node 25 of the tree ("Superboard BASIC"), COMX V1.01-V1.03 and F&M V3.10/V3.20 are ROM variants, not nodes.
 - Id blocks: see `docs/rules/id-blocks.md`. `syntax_node` ids start at `(block + 150000) * 10`, except `zzcards` and `zzusb` at `(block + 300000) * 10`.
+- Keyboard codes of the Superboard screen editor are the codes the keyboard sends: CNTL-R is `$8C` and CNTL-S is `$87` (manual A.2), the other CNTL keys are letter - 64. Texts follow `docs/STYLE_SITE.md`: keys to press in `[[...]]`, typed commands in backticks.
 - The chat never rebuilds the real database or the site; it runs only test builds.
 
 ## 3. Open questions

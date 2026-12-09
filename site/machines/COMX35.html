@@ -6,8 +6,8 @@
 <title>COMX-35 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,7 +45,7 @@
 <dl class="facts">
 <dt>Manufacturer</dt><dd>COMX World Operations</dd><dt>Year</dt><dd>1983</dd><dt>CPU</dt><dd>RCA CDP1802</dd>  <dt>Video</dt><dd>Colour screen, text only; built in</dd>
   <dt>Sound</dt><dd>Built in</dd>
-  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(built in)</small> — Tape interface of the main board: PSAVE, PLOAD, DSAVE, DLOAD.</li><li><a href="#module-COMX35_DISK_CONTROLLER_CARD">Disk drive</a> <small>(on an expansion card)</small> — Disk card (COMX DOS) in the expansion box.</li><li><a href="#fw-COMX35_PARALLEL_PRINTER_CARD">Printer</a> <small>(on an expansion card)</small> — Parallel, serial (RS-232C) or thermal printer card in the expansion box.</li><li>Joystick <small>(built in)</small> — Keys 0-F and a built-in joystick read as keyboard codes 136-139.</li><li><a href="#fw-COMX35_80COL_CARD_FIRMWARE">80-column card</a> <small>(on an expansion card)</small> — Second video output with 80 columns.</li><li><a href="#module-COMX35_RAM_CARD">RAM card</a> <small>(on an expansion card)</small> — Bank-switched RAM card of the expansion box.</li><li><a href="#fw-COMX35_THERMAL_PRINTER_CARD">Thermal printer</a> <small>(on an expansion card)</small> — Thermal printer card in the expansion box.</li></ul></dd>
+  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(built in)</small> — Tape interface of the main board: PSAVE, PLOAD, DSAVE, DLOAD.</li><li><a href="#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Disk drive</a> <small>(on an expansion card)</small> — Disk card (COMX DOS) in the expansion box.</li><li><a href="#fw-COMX35_PARALLEL_PRINTER_CARD">Printer</a> <small>(on an expansion card)</small> — Parallel, serial (RS-232C) or thermal printer card in the expansion box.</li><li>Joystick <small>(built in)</small> — Keys 0-F and a built-in joystick read as keyboard codes 136-139.</li><li><a href="#fw-COMX35_80COL_CARD_FIRMWARE">80-column card</a> <small>(on an expansion card)</small> — Second video output with 80 columns.</li><li><a href="#module-COMX35_RAM_CARD">RAM card</a> <small>(on an expansion card)</small> — Bank-switched RAM card of the expansion box.</li><li><a href="#fw-COMX35_THERMAL_PRINTER_CARD">Thermal printer</a> <small>(on an expansion card)</small> — Thermal printer card in the expansion box.</li></ul></dd>
 </dl>
 <div class="readable"><p>One machine for the PAL and NTSC versions (the difference is a note: the NTSC machine uses 8 glyph rows instead of 9, the video mode is chosen by the EF2 line).</p>
 <p>Video: CDP1869/CDP1870 pair; the BASIC is in a 16 KB ROM (banner 'BASIC V1.00' in the first revision). Revisions 1.01-1.04 of the ROM and the 80-column board are described in the layers and glyph tables.</p>
@@ -88,10 +88,10 @@
 <summary>Description</summary>
 <p>Box with four interface-card slots and a 4 KB EPROM (<code>$E800-$EFFF</code>, also <code>$1600-$17FF</code>, where it replaces a part of the BASIC ROM). Its firmware adds the statement <code>CARD</code> (the word <code>POUT</code> of the BASIC ROM becomes <code>CARD</code>) and routes <code>DOS</code> to the disk controller.</p><dl class="facts">
 <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a></dd></dl>
-<div class="table-wrap"><table class="small">
-  <thead><tr><th>File offsets</th><th>CPU address</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$000-$7FF</td><td>$1000-$17FF</td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> POUT becomes CARD (<code>$AD</code>), <code>$1558-$155B</code> handlers of DOS and CARD both become <code>$E817</code></td></tr><tr><td>$800-$FFF</td><td>$E800-$EFFF</td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>)</td></tr></tbody>
-</table></div>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$1000-$17FF</code></td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> POUT becomes CARD (<code>$AD</code>), <code>$1558-$155B</code> handlers of DOS and CARD both become <code>$E817</code> (file offsets $000-$7FF)</td></tr><tr><td><code>$E800-$EFFF</code></td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>) (file offsets $800-$FFF)</td></tr></tbody>
+</table>
 </details>
 
 <details class="sub">
@@ -150,9 +150,9 @@
 <summary>Description</summary>
 <p>ROM of the printer interface card (card id 1) with the Centronics parallel driver, version <code>V1.00</code> in the ROM (the manual describes V2.00): 2 KB at <code>$C000-$C7FF</code>. No command line: the card is driven by entries of its ROM, from BASIC with <code>CARD Pm</code> (the expansion box ROM) or <code>CALL (@C0x0)</code>, or by the selector <code>CALL (@C040,n)</code>.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$C7FF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$C7FF</code></td><td>Printer interface card firmware, parallel (printer.bin)</td></tr></tbody>
 </table>
 </details>
 
@@ -250,9 +250,9 @@
 <summary>Description</summary>
 <p>ROM of the printer interface card (card id 1) with the RS-232C serial driver, <code>SERIAL INTERFACE V1.00</code>: 2 KB at <code>$C000-$C7FF</code>. Same entry table as the parallel ROM; <code>$C0B0</code> is the program of the serial settings.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$C7FF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$C7FF</code></td><td>Printer interface card firmware, serial RS-232C (rs232.bin)</td></tr></tbody>
 </table>
 </details>
 
@@ -329,7 +329,7 @@
 <td></td></tr>
   <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Memory dump (serial ROM) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CALL (@C109)</code></td>
-      <td>Jump in the table at <code>$C100</code> to <code>$C4C0</code>: the routine takes the range from the registers R8 and RA (the CALL arguments; <code>$C525</code> compares them), prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line.</td>
+      <td>Jump in the table at <code>$C100</code> to <code>$C4C0</code>: the routine takes the range from the registers R8 and RA (the <code>CALL</code> arguments; <code>$C525</code> compares them), prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line.</td>
 <td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin">Memory copy (serial ROM) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CALL (@C10C)</code></td>
@@ -350,9 +350,9 @@
 <summary>Description</summary>
 <p>F&amp;M variant of the parallel printer card ROM (card id 1): 4 KB. The first 2 KB are <code>printer.bin</code> plus three more entries (<code>TABELSEL</code>, <code>CHARACTER</code>, <code>RECALL</code>); the second 2 KB hold turbo tape routines (<code>PSAVE+</code>, <code>PLOAD+</code>, <code>DSAVE+</code>, <code>DLOAD+</code>) used by the TOS commands of F&amp;M BASIC.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td>Printer interface card firmware of F&amp;M (f&amp;m.printer.1.2.bin)</td></tr></tbody>
 </table>
 </details>
 
@@ -409,7 +409,7 @@
 <td></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Choice table (TABELSEL) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C030)</code><br><code>CALL (@C0B0)</code></td>
-      <td>F&amp;M menu <code>CHOICE ?</code> with the letters A-K: A PR OFF, B PR ON, C PR ON TV ON, D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT, G RECALL, H TURBO PSAVE, I TURBO PLOAD, J TURBO PSAVE+, K TURBO PLOAD+.</td>
+      <td>F&amp;M menu <samp class="answer">CHOICE ?</samp> with the letters A-K: <samp class="answer">A PR OFF</samp>, <samp class="answer">B PR ON</samp>, <samp class="answer">C PR ON TV ON</samp>, <samp class="answer">D NORMAL CHAR</samp>, <samp class="answer">E SMALL CHAR UNDER SHIFT</samp>, <samp class="answer">F CAPS UNDER SHIFT</samp>, <samp class="answer">G RECALL</samp>, <samp class="answer">H TURBO PSAVE</samp>, <samp class="answer">I TURBO PLOAD</samp>, <samp class="answer">J TURBO PSAVE+</samp>, <samp class="answer">K TURBO PLOAD+</samp>.</td>
 <td></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Memory dump (MDUMP) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
@@ -417,7 +417,7 @@
 <td><a href="../actions.html#IO_PRINTER" class="action-code" title="Send the output to the printer">IO_PRINTER</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Character choice (CHARACTER) <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P9</code><br><code>CALL (@C040,8)</code><br><code>CALL (@C0D0)</code></td>
-      <td>F&amp;M entry for the three keyboard modes of the menu (D NORMAL CHAR, E SMALL CHAR UNDER SHIFT, F CAPS UNDER SHIFT): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine <code>$0C80</code>; not traced further.</td>
+      <td>F&amp;M entry for the three keyboard modes of the menu (<samp class="answer">D NORMAL CHAR</samp>, <samp class="answer">E SMALL CHAR UNDER SHIFT</samp>, <samp class="answer">F CAPS UNDER SHIFT</samp>): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine <code>$0C80</code>; not traced further.</td>
 <td></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Self test of the card (PTEST) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
@@ -478,9 +478,9 @@
 <summary>Description</summary>
 <p>ROM of the thermal printer interface card (card id 2): 4 KB that appear at <code>$C000-$CFFF</code> when the slot of the card is selected in the expansion box. It has <strong>no command line</strong>: the card is driven by calls to the entry points of its ROM, from BASIC with <code>CARD Tm</code> (the expansion box ROM) or <code>CALL (@C0x0)</code>.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td>Thermal printer interface card firmware</td></tr></tbody>
 </table>
 </details>
 
@@ -574,14 +574,18 @@
 
 </div>
 </details>
-<details class="sec" id="module-COMX35_DISK_CONTROLLER_CARD">
-<summary><span class="sec-title">COMX-35 disk controller card (DOS)</span> <small>A slot of COMX-35 expansion box · card · 24 commands</small></summary>
+<details class="sec" id="fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">
+<summary><span class="sec-title">COMX-35 disk controller card (DOS)</span> <small>A slot of COMX-35 expansion box · card · firmware</small></summary>
 <div class="sec-body">
 
 <details class="sub">
 <summary>Description</summary>
-<p>Floppy disk controller whose ROM (<code>fdc.bin</code>, <code>$C000</code>) holds the COMX DOS: it adds the sub-commands of the statement <code>DOS</code>.</p><dl class="facts">
+<p>ROM of the disk controller card (card id 3): 8 KB at <code>$C000-$DFFF</code>. It holds the DRIVER subroutine (<code>$C002</code>) that reads and writes one sector, the text of the <code>DOS CAT</code> listing, and the parser and file routines of the <code>DOS</code> statement of the expansion box; the layer of the DOS describes the commands.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a></dd></dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$C9FF</code></td><td>card header and disk driver</td></tr><tr><td><code>$CA00-$CFFF</code></td><td>directory listing text</td></tr><tr><td><code>$D000-$DFFF</code></td><td>DOS command parser, file routines and messages</td></tr></tbody>
+</table>
 </details>
 
 <details class="sub">
@@ -593,110 +597,8 @@
 <p class="none">None</p></details>
 
 <details class="sub">
-<summary>Commands <small>24</small></summary>
-<div class="table-wrap"><table class="small commands">
-  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
-  <tbody>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 18; NL p. 6-7"><a href="../entries/DOS-551000.html">CAT: list the disk</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS CAT [/DR]</code></td>
-      <td>Shows the disk name and creation date, the free blocks, the density and sides and then each file: entry number, name, type (BAS, ASM, A&amp;B, FTH, BIN, TEX), size in kilobytes (rounded up) and protection (<code>W</code> write, <code>D</code> delete, <code>D,W</code> both).</td>
-<td><a href="../actions.html#DISK_DIRECTORY" class="action-code" title="Show the disk contents">DISK_DIRECTORY</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 19-20; NL p. 7"><a href="../entries/DOS-551000.html">SAVE a BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
-      <td>Creates the file on the disk, or asks <code>OVERWRITE FILE(Y/N) ?</code> when it exists (ROM text).</td>
-<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE an assembler program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR [/DR]</code></td>
-      <td></td>
-<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE a Forth program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,F [/DR]</code></td>
-      <td></td>
-<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20; NL p. 8"><a href="../entries/DOS-551000.html">SAVE an assembler and BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code></td>
-      <td>Type A&amp;B (<code>B&amp;A</code> in the Dutch manual's catalogue).</td>
-<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a> <span class="tag">partial</span><br><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 20"><a href="../entries/DOS-551000.html">SAVE a binary file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR,B [/DR]</code></td>
-      <td></td>
-<td><a href="../actions.html#DISK_SAVE_MEMORY" class="action-code" title="Save a memory range to disk">DISK_SAVE_MEMORY</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">LOAD a program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS LOAD,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
-      <td>Not for text files: the manual says it causes a SYSTEM CRASH.</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">RUN a BASIC program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS RUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
-      <td><code>RUN</code> here is the BASIC token $83 (the DOS ROM table keeps the token, not the letters).</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a><br><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 23"><a href="../entries/DOS-551000.html">URUN an assembler program</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
-      <td>Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a><br><a href="../actions.html#MEM_CALL" class="action-code" title="Call a machine code routine">MEM_CALL</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 21"><a href="../entries/DOS-551000.html">DEL a file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS DEL,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td>
-      <td>Refused if the file is delete protected (<code>D</code> in the catalogue; error 107).</td>
-<td><a href="../actions.html#DISK_DELETE" class="action-code" title="Delete a saved program">DISK_DELETE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24"><a href="../entries/DOS-551000.html">REN: rename a file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS REN,&lt;&#34;OLD F.N.&#34;&gt; ,&lt;&#34;NEW F.N.&#34;&gt; [/DR]</code></td>
-      <td></td>
-<td><a href="../actions.html#PROG_RENAME" class="action-code" title="Rename the program">PROG_RENAME</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24; NL p. 6"><a href="../entries/DOS-551000.html">NEW: reinitialise the DOS</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS NEW</code></td>
-      <td>Needed before opening a file after a reset, and after an error message from RUN, SAVE or LOAD. <code>NEW</code> is the BASIC token $82.</td>
-<td><a href="../actions.html#DISK_RESET" class="action-code" title="Reset the disk system">DISK_RESET</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 24-25"><a href="../entries/DOS-551000.html">CREATE a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS CREATE,*WN,&#34;F.N.&#34; [,/R(N)] [/DR]</code></td>
-      <td><code>,/R(x)</code> makes a random-access file with records of x bytes; without it the file is sequential. The record length is given only here, not when the file is opened again.</td>
-<td><a href="../actions.html#FILE_CREATE" class="action-code" title="Create a text file">FILE_CREATE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 26"><a href="../entries/DOS-551000.html">OPEN a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS OPEN,*WN,&#34;F.N.&#34; [/DR]</code></td>
-      <td>The file must exist (use CREATE for a new one).</td>
-<td><a href="../actions.html#FILE_OPEN" class="action-code" title="Open a text file">FILE_OPEN</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 25"><a href="../entries/DOS-551000.html">CLOSE a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS CLOSE [,*WN]</code></td>
-      <td>A file written with WRITE must be closed or data may be lost.</td>
-<td><a href="../actions.html#FILE_CLOSE" class="action-code" title="Close a text file">FILE_CLOSE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 26-27; NL p. 12"><a href="../entries/DOS-551000.html">WRITE arrays</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS WRITE,*WN,A$(X),B$(X,Y),C(X),...</code></td>
-      <td>At most 8 arrays in one command. Fields end with <code>$0D</code> in a sequential file; in a random-access file each record has the fixed length (longer strings are cut).</td>
-<td><a href="../actions.html#FILE_WRITE" class="action-code" title="Write arrays to a text file">FILE_WRITE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 28"><a href="../entries/DOS-551000.html">WRALT: write alternately</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS WRALT,*WN,A$(X),B$(Y),...</code></td>
-      <td>Only the size of the first array counts: if later arrays are shorter the file may be damaged.</td>
-<td><a href="../actions.html#FILE_WRITE" class="action-code" title="Write arrays to a text file">FILE_WRITE</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 31; NL p. 12"><a href="../entries/DOS-551000.html">READ arrays</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS READ,*WN,A$(X),B$(X+Y),...</code></td>
-      <td><code>READ</code> is the BASIC token $9C. Use READ only for files written with WRITE.</td>
-<td><a href="../actions.html#FILE_READ" class="action-code" title="Read arrays from a text file">FILE_READ</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">RDALT: read alternately</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS RDALT,*WN,A$(10),B$(10),...</code></td>
-      <td></td>
-<td><a href="../actions.html#FILE_READ" class="action-code" title="Read arrays from a text file">FILE_READ</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 33"><a href="../entries/DOS-551000.html">APPF: append to a text file</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS APPF,*WN,&#34;F.N.&#34; [/DR]</code></td>
-      <td>The manual's summary prints the word as APPE.</td>
-<td><a href="../actions.html#FILE_APPEND" class="action-code" title="Append to a text file">FILE_APPEND</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">PUTRD: set the read pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS PUTRD,*WN,P</code></td>
-      <td>A constant or a variable can be used. The work number is optional in the manual's PUTWR format and given in the PUTRD one: see the open questions.</td>
-<td><a href="../actions.html#FILE_SET_READ_POINTER" class="action-code" title="Set the read pointer">FILE_SET_READ_POINTER</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 32"><a href="../entries/DOS-551000.html">GETRD: get the read pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS GETRD,*WN,P</code></td>
-      <td>The value goes to a numeric variable: PRINT it afterwards.</td>
-<td><a href="../actions.html#FILE_GET_READ_POINTER" class="action-code" title="Get the read pointer">FILE_GET_READ_POINTER</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 28"><a href="../entries/DOS-551000.html">PUTWR: set the write pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS PUTWR,P</code></td>
-      <td>The first record is at 0 and each next record starts one record length further (the manual's example: records of 9 bytes, the third record at 2*9 = 18).</td>
-<td><a href="../actions.html#FILE_SET_WRITE_POINTER" class="action-code" title="Set the write pointer">FILE_SET_WRITE_POINTER</a></td></tr>
-  <tr><td class="cmd-name" title="COMX 35 DOS Technical Manual, p. 30"><a href="../entries/DOS-551000.html">GETWR: get the write pointer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>DOS GETWR,*WN,P</code></td>
-      <td></td>
-<td><a href="../actions.html#FILE_GET_WRITE_POINTER" class="action-code" title="Get the write pointer">FILE_GET_WRITE_POINTER</a></td></tr>
-  </tbody>
-</table></div>
-<p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
-</details>
+<summary>Commands</summary>
+<p class="none">None</p></details>
 
 </div>
 </details>
@@ -708,9 +610,9 @@
 <summary>Description</summary>
 <p>ROM of the 80-column video card (card id 4): code and tables in <code>$C000-$C5FF</code>, the font in <code>$C800-$CFFF</code>. The only entry that BASIC reaches is the start-up at <code>$C010</code>, called by <code>CARD Sn</code> of the box; the card then works through the keyboard and screen hooks.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$CFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$CFFF</code></td><td>80-column card firmware (80column.1.0 / 1.1)</td></tr></tbody>
 </table>
 </details>
 
@@ -746,6 +648,10 @@
 <summary>Description</summary>
 <p>Card for programming EPROMs. Only its number and name are known; no manual or ROM has been read.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>COMX-35 EPROM programmer card</td></tr></tbody>
+</table>
 </details>
 
 <details class="sub">
@@ -770,6 +676,10 @@
 <summary>Description</summary>
 <p>Network interface card. Only its number and name are known; no manual or ROM has been read.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>COMX-35 network card</td></tr></tbody>
+</table>
 </details>
 
 <details class="sub">
@@ -794,9 +704,9 @@
 <summary>Description</summary>
 <p>Firmware of the Superboard, a card for the expansion box (slot 4) that adds a USB link to a PC, a real-time clock with NVRAM, 8 ROM banks and 7 RAM banks of 8 KB, and replaces the BASIC ROM by the <strong>SB BASIC ROM</strong>: the COMX BASIC with its bugs fixed, the <code>USB</code> statement in place of <code>TOUT</code>, expressions allowed wherever a number was, error messages in text, the F&amp;M screen editor (switched with <code>USB SCREEN</code> and <code>USB LINE</code>), a joystick-to-keyboard map, and the firmware of the expansion box (<code>CARD</code> instead of <code>POUT</code>).</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd><dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$0000-$3FFF</code></td><td>SB BASIC ROM</td></tr><tr><td><code>$C000-$DFFF</code></td><td>banks 0-7</td></tr><tr><td><code>$E000-$E7FF</code></td><td></td></tr><tr><td><code>$E800-$EFFF</code></td><td></td></tr><tr><td><code>$F800-$FFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$0000-$3FFF</code></td><td>SB BASIC ROM</td></tr><tr><td><code>$C000-$DFFF</code></td><td>banks 0-7</td></tr><tr><td><code>$E000-$E7FF</code></td><td>Superboard firmware (USB card, FW build 200)</td></tr><tr><td><code>$E800-$EFFF</code></td><td>Superboard firmware (USB card, FW build 200)</td></tr><tr><td><code>$F800-$FFFF</code></td><td>Superboard firmware (USB card, FW build 200)</td></tr></tbody>
 </table>
 </details>
 
@@ -804,16 +714,18 @@
 <summary>UI</summary>
 <p>Typed on the keyboard.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><code>$04</code></td><td>CNTL-D: delete the character at the cursor and shift the rest of the line left.</td></tr><tr><td><code>$05</code></td><td>CNTL-E: move the cursor to the end of the current line.</td></tr><tr><td><code>$09</code></td><td>CNTL-I: insert a space at the cursor and shift the rest of the line right.</td></tr><tr><td><code>$12</code></td><td>CNTL-R: repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.</td></tr><tr><td><code>$13</code></td><td>CNTL-S: clear the screen and put the character size back to normal.</td></tr><tr><td><code>$16</code></td><td>CNTL-V: paste the content of the copy buffer at the cursor.</td></tr><tr><td><code>$17</code></td><td>CNTL-W: wipe the current line from the cursor.</td></tr><tr><td><code>$18</code></td><td>CNTL-X: copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the CNTL-R buffer is used.</td></tr><tr><td><span class="fw-name" title="space">space</span></td><td>Space bar during LIST: pause the listing until the next space bar.</td></tr><tr><td><code>$88</code></td><td>Joystick up: moves the cursor (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys).</td></tr><tr><td><code>$89</code></td><td>Joystick right: moves the cursor.</td></tr><tr><td><code>$8A</code></td><td>Joystick down: moves the cursor.</td></tr><tr><td><code>$8B</code></td><td>Joystick left: moves the cursor.</td></tr></tbody>
+  <tbody><tr><td><kbd>CNTL + D</kbd></td><td>Delete the character at the cursor and shift the rest of the line left.</td></tr><tr><td><kbd>CNTL + E</kbd></td><td>Move the cursor to the end of the current line.</td></tr><tr><td><kbd>CNTL + I</kbd></td><td>Insert a space at the cursor and shift the rest of the line right.</td></tr><tr><td><kbd>CNTL + V</kbd></td><td>Paste the content of the copy buffer at the cursor.</td></tr><tr><td><kbd>CNTL + W</kbd></td><td>Wipe the current line from the cursor.</td></tr><tr><td><kbd>CNTL + X</kbd></td><td>Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the buffer of <kbd>CNTL-R</kbd> is used.</td></tr><tr><td><kbd title="space">space</kbd></td><td>Pause the listing during <code>LIST</code> until the next press of the <kbd>SPACE</kbd> bar.</td></tr><tr><td><kbd>CNTL + S</kbd></td><td>Clear the screen and put the character size back to normal.</td></tr><tr><td><kbd>Joystick up</kbd></td><td>Moves the cursor up (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys).</td></tr><tr><td><kbd>Joystick right</kbd></td><td>Moves the cursor right.</td></tr><tr><td><kbd>Joystick down</kbd></td><td>Moves the cursor down.</td></tr><tr><td><kbd>Joystick left</kbd></td><td>Moves the cursor left.</td></tr><tr><td><kbd>CNTL + R</kbd></td><td>Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.</td></tr></tbody>
 </table>
 <p>Every error is shown as text instead of <code>ERR CODE n</code> (BASIC, DOS, F&amp;M BASIC, printer and USB codes; appendix D).</p></details>
 
 <details class="sub">
 <summary>General syntax</summary>
-<h4>State</h4>
+<h4>What the firmware remembers</h4>
+<div class="readable"><p>The Superboard keeps its settings in the NVRAM of the card, so they survive a power-off: the clock display, the boot message, the character set (<code>USB CHAR</code>), the 80-column start-up (<code>USB GO80</code>), the logo tune, the editor (line or screen), the format of time and date, the online status, the printer settings, the flash of the screen and the volume are set with the <code>USB</code> statements (and <code>VOLUME</code>) and read again at start-up.</p>
+<p>Two text buffers belong to the screen editor: the repeat buffer of <kbd>CNTL-R</kbd> (the last eight lines, at <code>$4000-$405F</code>) and the copy buffer filled by <kbd>CNTL-X</kbd> and pasted by <kbd>CNTL-V</kbd> (96 characters); both need a RAM chip on the card and start empty.</p></div>
 <table class="small">
-  <thead><tr><th>Name</th><th>Lifetime</th><th>Meaning</th></tr></thead>
-  <tbody><tr><td>Clock display</td><td>persistent</td><td>Clock display on or off; kept in NVRAM and started at power-up. Initially: not stated.</td></tr><tr><td>Boot message</td><td>persistent</td><td>Boot message (with W for warm start) on or off; kept in NVRAM (<code>USB BOOTMSG</code>). Initially: not stated.</td></tr><tr><td>Selected character set</td><td>persistent</td><td>Set chosen with <code>USB CHAR</code>; kept in NVRAM. Initially: <code>USB CHAR (0)</code>, the normal COMX character set (stated as the default of the PC program's case conversion).</td></tr><tr><td>80-column auto start-up</td><td>persistent</td><td>Start directly in 80 columns when an 80-column card is found; kept in NVRAM (<code>USB GO80</code>). Initially: not stated.</td></tr><tr><td>Logo tune</td><td>persistent</td><td>Tune played with the logo screen; kept in NVRAM (<code>USB LOGOTUNE</code>). Initially: not stated.</td></tr><tr><td>Line editor or screen editor</td><td>persistent</td><td>Which editor is active: the COMX line editor (<code>USB LINE</code>) or the F&amp;M screen editor (<code>USB SCREEN</code>); kept in NVRAM. The firmware byte <code>$42A8</code> is 0 for the line editor, 1 for the screen editor and 2 while <code>USB BROWSER</code> runs. Initially: not stated.</td></tr><tr><td>Time and date format</td><td>persistent</td><td>Format of the time and the date; kept in NVRAM. Initially: not stated.</td></tr><tr><td>Volume</td><td>persistent</td><td>Volume set with <code>VOLUME</code>; kept in NVRAM. Initially: not stated.</td></tr><tr><td>Printer settings</td><td>persistent</td><td>Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM. Initially: not stated.</td></tr><tr><td>Online status</td><td>persistent</td><td>Online features on or off (<code>USB ONLINE</code>); kept in NVRAM. Initially: not stated.</td></tr><tr><td>Screen flash</td><td>persistent</td><td>Flash of the screen with SHAPE, COLOR and <code>USB CHAR</code>; kept in NVRAM (<code>USB FLASH</code>). Initially: not stated.</td></tr><tr><td>Copy buffer</td><td>persistent</td><td>96 characters, filled by CNTL-X and pasted by CNTL-V; if no RAM chip is installed the CNTL-R buffer is used. Initially: empty (INFERRED).</td></tr><tr><td>Repeat buffer</td><td>persistent</td><td>The last eight lines for CNTL-R, kept at <code>$4000-$405F</code> (copied to the command line buffer at <code>$4200</code>); needs a RAM chip on the Superboard. Initially: empty (INFERRED).</td></tr></tbody>
+  <thead><tr><th>Kept</th><th>Set by</th><th>Used by</th><th>Starts as</th></tr></thead>
+  <tbody><tr><td>Clock display <span class="note">(Clock display on or off; kept in NVRAM and started at power-up.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Boot message <span class="note">(Boot message (with W for warm start) on or off; kept in NVRAM (<code>USB BOOTMSG</code>).)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Selected character set <span class="note">(Set chosen with <code>USB CHAR</code>; kept in NVRAM.)</span></td><td></td><td></td><td><code>USB CHAR (0)</code>, the normal COMX character set (stated as the default of the PC program's case conversion)</td></tr><tr><td>80-column auto start-up <span class="note">(Start directly in 80 columns when an 80-column card is found; kept in NVRAM (<code>USB GO80</code>).)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Logo tune <span class="note">(Tune played with the logo screen; kept in NVRAM (<code>USB LOGOTUNE</code>).)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Line editor or screen editor <span class="note">(Which editor is active: the COMX line editor (<code>USB LINE</code>) or the F&amp;M screen editor (<code>USB SCREEN</code>); kept in NVRAM. The firmware byte <code>$42A8</code> is 0 for the line editor, 1 for the screen editor and 2 while <code>USB BROWSER</code> runs.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Time and date format <span class="note">(Format of the time and the date; kept in NVRAM.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Volume <span class="note">(Volume set with <code>VOLUME</code>; kept in NVRAM.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Printer settings <span class="note">(Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Online status <span class="note">(Online features on or off (<code>USB ONLINE</code>); kept in NVRAM.)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Screen flash <span class="note">(Flash of the screen with SHAPE, COLOR and <code>USB CHAR</code>; kept in NVRAM (<code>USB FLASH</code>).)</span></td><td></td><td></td><td>not stated</td></tr><tr><td>Copy buffer <span class="note">(96 characters, filled by <kbd>CNTL-X</kbd> and pasted by <kbd>CNTL-V</kbd>; if no RAM chip is installed the <kbd>CNTL-R</kbd> buffer is used.)</span></td><td></td><td></td><td>empty (INFERRED)</td></tr><tr><td>Repeat buffer <span class="note">(The last eight lines for <kbd>CNTL-R</kbd>, kept at <code>$4000-$405F</code> (copied to the command line buffer at <code>$4200</code>); needs a RAM chip on the Superboard.)</span></td><td></td><td></td><td>empty (INFERRED)</td></tr></tbody>
 </table>
 <h4>Calls that run no command</h4>
 <table class="small">
@@ -827,11 +739,11 @@
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
   <tbody>
-  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the bank of slot 4 (CARD Bx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the bank of slot 4 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD Bx</code></td>
       <td>Selects ROM bank (0-7, USB firmware) or RAM bank (8-14) of the Superboard in slot 4; bank 15 is reserved for the firmware and is refused.</td>
 </tr>
-  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Find and select a card type (CARD Fx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Find and select a card type <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD Fx</code></td>
       <td>Searches the slots for the card with id x (0 to 254) and selects it; returns the slot (0 if not found) in <code>INT = CARD Fx</code>.</td>
 </tr>
@@ -839,7 +751,7 @@
       <td><code>CARD S0</code><br><code>CALL (@C010)</code></td>
       <td>Bank 0 of the card ROM, at <code>$C010</code>: <code>LBR $C915</code>, the routine that handles the <code>USB</code> statement; it is meant to be reached with <code>USB</code>, <code>CARD S0</code> or <code>CARD S4</code> (the other banks have their own <code>LBR</code> at <code>$C010</code>: bank 1 errors, bank 2 help, ...).</td>
 </tr>
-  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the slot (CARD Sx) <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Slot And Card Access (p. 46)">Select the slot <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD Sx</code></td>
       <td>Selects slot x (1-4; the code accepts 0-4). Slot 0 and slot 4 do what <code>USB</code> does.</td>
 </tr>
@@ -1306,9 +1218,9 @@
 <summary>Description</summary>
 <p>Early firmware of the USB card (the Superboard before V1.2): one 8 KB ROM image with the header <code>USB CARD V1.0</code> and three jump entries at <code>$C010</code>. The commands of this version are not listed in the manual (which describes V1.2); only the entries are read.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
-<table class="small">
+<table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$DFFF</code></td><td></td></tr></tbody>
+  <tbody><tr><td><code>$C000-$DFFF</code></td><td>Superboard card firmware V1.0 (usb_super.bin)</td></tr></tbody>
 </table>
 </details>
 
@@ -1352,6 +1264,10 @@
 <summary>Description</summary>
 <p>RAM card of the expansion box whose banks are selected with <code>CARD Bm</code>.</p><dl class="facts">
 <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd></dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>COMX-35 bank-switched RAM card</td></tr></tbody>
+</table>
 </details>
 
 <details class="sub">
@@ -1691,8 +1607,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/sections.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/sections.js?v=1796854866"></script>
 </body>
 </html>

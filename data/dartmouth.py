@@ -884,7 +884,7 @@ MACHINE_FW_STATUS = {
 # described; the others are only named in the notes. A line that starts with a digit is a line of the program,
 # any other line is a command. firmware_command id: ID + 100 * n + position (n = number of the firmware).
 FW_MAY64, FW_OCT64, FW_1965, FW_1968 = ID + 1, ID + 2, ID + 3, ID + 4
-S_KEY_STOP = "S typed while the Teletype is typing: stops at once, without RETURN (the STOP command)."
+S_KEY_STOP = "S typed while the Teletype is typing: stops at once, without [[RETURN]] (the `STOP` command)."
 
 
 def C_(name, syntax, actions, descr, ev, src, page):
@@ -897,33 +897,33 @@ FIRMWARE_DTSS = [
          error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
          keys=[(13, "RETURN: the computer ignores a typed line until this key is pushed, after each line of the "
                     "program and after each command [1] p. 16."),
-               (95, "← (SHIFT + O): erases the last character typed; pushed several times, several characters "
+               (95, "← ([[SHIFT]] + [[O]]): erases the last character typed; pushed several times, several characters "
                     "[1] p. 16."),
-               (125, "ALT MODE (code 125 on the non-parity keyboard): deletes the whole line typed; it is pushed "
-                     "instead of RETURN [1] p. 16.")],
+               (125, "[[ALT MODE]] (code 125 on the non-parity keyboard): deletes the whole line typed; it is pushed "
+                     "instead of [[RETURN]] [1] p. 16.")],
          notes="The time-sharing system that ran the first BASIC, as the manual of May 1964 describes it to the "
                "user [1] pp. 16-18. The commands are typed at the Teletype at the start of a line, without a line "
-               "number, and followed by RETURN; a line that starts with a line number is a line of the program. "
-               "The manual names only the five commands that a BASIC user needs; HELLO asks for the language "
+               "number, and followed by [[RETURN]]; a line that starts with a line number is a line of the program. "
+               "The manual names only the five commands that a BASIC user needs; `HELLO` asks for the language "
                "system, so the system was not only for BASIC.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None),
-                                             ("TAPE_LOAD", "PARTIAL", "The answer OLD to TYPE OR OLD")],
+                                             ("TAPE_LOAD", "PARTIAL", "The answer {{OLD}} to {{TYPE OR OLD}}")],
                 "Starts the dialogue in which the system asks for the user number, the problem name, the system "
                 "and whether the program is new or old (the user's answers after the dashes):\n\n"
                 "```\nUSER NO.--446425\nPROBLEM NO.--M36-2\nSYSTEM--BASIC\nTYPE OR OLD--TYPE\nREADY.\n```\n\n"
-                "The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, OLD brings back "
-                "a saved one. HELLO is typed only to start a new problem, not to correct a program.",
+                "The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, `OLD` brings back "
+                "a saved one. `HELLO` is typed only to start a new problem, not to correct a program.",
                 "MANUAL", SRC_MAY64, "16-18"),
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
                 "Compiles and runs the program. The answers are preceded by the user number and the problem name, "
-                "and followed by the time used, rounded to the second: `TIME: 0 SECS.` Errors found while compiling "
+                "and followed by the time used, rounded to the second: {{TIME: 0 SECS.}} Errors found while compiling "
                 "are printed instead of the answers.", "MANUAL", SRC_MAY64, "17"),
              C_("List", "LIST", [("PROG_LIST", "FULL", None)], "Types the current version of the program.",
                 "MANUAL", SRC_MAY64, "18"),
              C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Keeps the program on the disk, under its problem name. A saved program stays available for about "
-                "a month; it is called back with HELLO and the answer OLD.", "MANUAL", SRC_MAY64, "18"),
+                "a month; it is called back with `HELLO` and the answer {{OLD}}.", "MANUAL", SRC_MAY64, "18"),
              C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
                 "Stops whatever is going on, even while the Teletype is typing at full speed. The letters do not "
                 "show until the typing has stopped, but the command works.", "MANUAL", SRC_MAY64, "18"),
@@ -931,17 +931,17 @@ FIRMWARE_DTSS = [
     dict(id=FW_OCT64, machine=GE235, code="DTSS_EXEC_OCT1964", name="Dartmouth Time-Sharing System (October 1964)",
          error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
          keys=[(ord("S"), S_KEY_STOP),
-               (95, "← (SHIFT + O): the computer ignores the character typed before it; pushed several times, as "
+               (95, "← ([[SHIFT]] + [[O]]): the computer ignores the character typed before it; pushed several times, as "
                     "many characters, but only back to the start of the line [2] p. 16."),
-               (125, "ALT MODE (code 125 on the non-parity keyboard): deletes the whole line typed, at any time before "
-                     "RETURN [2] p. 16.")],
+               (125, "[[ALT MODE]] (code 125 on the non-parity keyboard): deletes the whole line typed, at any time before "
+                     "[[RETURN]] [2] p. 16.")],
          notes="The time-sharing system of the manual of October 1964 [2] pp. 17-21. A command is typed at the start "
-               "of a new line and followed by RETURN. The HELLO dialogue now asks NEW OR OLD and the problem name "
+               "of a new line and followed by [[RETURN]]. The `HELLO` dialogue now asks {{NEW OR OLD}} and the problem name "
                "after the language system. There is no command to end a session: when finished, the user only "
                "leaves the machine [2] p. 21.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
-                "Starts the HELLO sequence, which tells the computer who the user is and what he wishes to do "
+                "Starts the `HELLO` sequence, which tells the computer who the user is and what he wishes to do "
                 "(the answers after the dashes):\n\n"
                 "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--LINEAR\nREADY.\n```\n\n"
                 "The user number is the six-digit student number, or a letter and five digits given by the "
@@ -950,15 +950,17 @@ FIRMWARE_DTSS = [
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
                 "Analyzes and runs the program. It first prints a line with the user number, the problem name, the "
                 "date and the time of day; then, if there are no errors of form, the answers; then the computing time "
-                "of the run (`TIME: 1 SECS.`; 0 seconds is less than half a second).", "MANUAL", SRC_OCT64, "18-19"),
+                "of the run ({{TIME: 1 SECS.}}; 0 seconds is less than half a second).", "MANUAL", SRC_OCT64, "18-19"),
              C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
                 "Stops whatever the computer is doing with the program. While the computer is typing, the letter S "
-                "alone is enough, without RETURN.", "MANUAL", SRC_OCT64, "18"),
+                "alone is enough, without [[RETURN]]. The manual describes S as a key pressed while the computer is typing; it does "
+                "not say whether a line with S alone is accepted as a command, so S is not listed as a reserved character "
+                "of this firmware (not verified).", "MANUAL", SRC_OCT64, "18"),
              C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
                 "Types a complete listing of the program with all the corrections; `LIST-70` starts at line 70 and "
                 "goes on to the end. Typing S stops the listing.", "MANUAL", SRC_OCT64, "18, 20"),
              C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
-                "Saves the program; later OLD retrieves exactly what was saved.", "MANUAL", SRC_OCT64, "20"),
+                "Saves the program; later `OLD` retrieves exactly what was saved.", "MANUAL", SRC_OCT64, "20"),
              C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
                 "Destroys the saved program, making room for other saved programs. Users are asked to unsave the "
                 "programs they no longer need.", "MANUAL", SRC_OCT64, "20"),
@@ -966,14 +968,14 @@ FIRMWARE_DTSS = [
                 "Lists the names of all the programs saved by the user.", "MANUAL", SRC_OCT64, "20"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
                 "Starts a new problem at any time: erases the previous program (unless it was saved) and asks for the "
-                "name of the new problem. NEW or OLD is also the answer in the HELLO sequence.",
+                "name of the new problem. `NEW` or `OLD` is also the answer in the `HELLO` sequence (typed by the user).",
                 "MANUAL", SRC_OCT64, "20"),
              C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
-                "Like NEW, but retrieves the named saved program, which can then be added to. The saved copy stays "
+                "Like `NEW`, but retrieves the named saved program, which can then be added to. The saved copy stays "
                 "until it is unsaved or replaced by a new version saved under the same name.",
                 "MANUAL", SRC_OCT64, "20"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the problem name")],
-                "Erases the previous work like NEW, but keeps the name of the problem instead of asking for a new "
+                "Erases the previous work like `NEW`, but keeps the name of the problem instead of asking for a new "
                 "one.", "MANUAL", SRC_OCT64, "20"),
              C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
                 "Gives the current work a new problem name without erasing it: useful to save two versions of a "
@@ -981,13 +983,13 @@ FIRMWARE_DTSS = [
          ]),
     dict(id=FW_1965, machine=GE235, code="DTSS_D30_EXEC_1965",
          name="Dartmouth Time-Sharing System, Datanet-30 executive (1965)",
-         error_effect="An unknown command is answered `WHAT?` (decoded from the listing [12] lines 2882-2886); a "
-                      "command typed before the HELLO sequence is answered `YOU HAVE FORGOTTEN TO TYPE -HELLO-...` "
+         error_effect="An unknown command is answered {{WHAT?}} (decoded from the listing [12] lines 2882-2886); a "
+                      "command typed before the `HELLO` sequence is answered {{YOU HAVE FORGOTTEN TO TYPE -HELLO-...}} "
                       "([12] line 3421).",
          prompt="READY.",
          keys=[(13, "RETURN: the computer ignores the line being typed until this key is pushed [3] p. 39."),
-               (24, "CTRL + X: deletes the whole line being typed; it also acts as a carriage return [3] p. 39."),
-               (95, "← (SHIFT + O): deletes the character or space before it; typed N times, the N characters before "
+               (24, "[[CTRL]] + [[X]]: deletes the whole line being typed; it also acts as a carriage return [3] p. 39."),
+               (95, "← ([[SHIFT]] + [[O]]): deletes the character or space before it; typed N times, the N characters before "
                     "it [3] p. 39 (code 95 is the back arrow of the ASCII of 1963, the underscore later)."),
                (ord("S"), S_KEY_STOP + " The executive accepts S as a command of its own [12] line 1310.")],
          notes="The commands of the GE-235 system as in the GE manual [3] appendix C (pp. 39-42, \"Control "
@@ -996,69 +998,69 @@ FIRMWARE_DTSS = [
                "treats a line whose first character is a digit as a line of the program and any other line as a "
                "command; it looks the command up by its first three characters in a sorted table (ICLST, lines "
                "1256-1325, binary search), so a longer word with the same start is accepted, except NEX, refused "
-               "so that NEXT is not taken for NEW (lines 2735-2762). A command that needs the program to be "
-               "stopped (NEW, OLD, RENAME, SCRATCH...) typed during a run only prints the running time, as RUN "
+               "so that NEXT is not taken for `NEW` (lines 2735-2762). A command that needs the program to be "
+               "stopped (`NEW`, `OLD`, RENAME, SCRATCH...) typed during a run only prints the running time, as RUN "
                "does [3] p. 41.\n\n"
                "Commands not used by BASIC, named only to say that they exist: EDIT (explains the EDIT commands), "
                "STATUS and TTY (state of the Teletype) [3] pp. 41-42; and in the table of the listing BOOTSTRAP, "
-               "DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, TAPE, TEST, USERS, WARN and WRF "
+               "DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, `TAPE`, TEST, USERS, WARN and WRF "
                "(several of them only for the control Teletype of the operators).\n\n"
                "DTSS-Win [8] does not run this executive: its compiler is the original, but its commands are those of "
                "a shell of its own ([13] and tests typed on DTSS-Win on 2026-11-30, TESTED). The differences: the "
-               "commands are abbreviated to three letters (`OL` is answered `WHAT?`); NEW, OLD and RENAME may be "
-               "followed by the program name on the same line (`OLD T001`), otherwise the prompt is `NEW PROGRAM "
-               "NAME--` or `OLD PROGRAM NAME--` (the listing has PROBLEM), and an empty answer repeats the prompt; "
-               "OLD of a name that is not saved gives `PROGRAM NOT SAVED--name`; SAVE refuses a name already saved "
-               "(`PROGRAM ALREADY SAVED, USE REPLACE`) and REPLACE overwrites it without a message; UNSAVE name "
-               "deletes a saved program; LIST of an empty program prints `NO PROGRAM.` (as the listing [12] line "
-               "2358); CAT (CATALOG, which ignores arguments) prints `SAVED PROGRAMS, USER NUMBER 999999`, the date "
+               "commands are abbreviated to three letters (`OL` is answered {{WHAT?}}); `NEW`, `OLD` and RENAME may be "
+               "followed by the program name on the same line (`OLD T001`), otherwise the prompt is {{NEW PROGRAM "
+               "NAME--}} or {{OLD PROGRAM NAME--}} (the listing has PROBLEM), and an empty answer repeats the prompt; "
+               "`OLD` of a name that is not saved gives {{PROGRAM NOT SAVED--name}}; SAVE refuses a name already saved "
+               "({{PROGRAM ALREADY SAVED, USE REPLACE}}) and REPLACE overwrites it without a message; UNSAVE name "
+               "deletes a saved program; LIST of an empty program prints {{NO PROGRAM.}} (as the listing [12] line "
+               "2358); CAT (CATALOG, which ignores arguments) prints {{SAVED PROGRAMS, USER NUMBER 999999}}, the date "
                "and the time, then the names in five columns, in alphabetical order; SYSTEM BASIC or SYSTEM ALGOL "
-               "changes the language and keeps the program in memory; HELLO is ignored; BYE and GOODBYE print `OFF AT` "
+               "changes the language and keeps the program in memory; `HELLO` is ignored; BYE and GOODBYE print {{OFF AT}} "
                "and the date (the listing [12] prints the time) for a fraction of a second and close the "
-               "simulator, so the text does not stay in the log; a line with nothing but RETURN prints a blank line and `WHAT?`. "
-               "LENGTH and SCRATCH are not recognized (`WHAT?`), and LISTNH is the same as LIST, with its arguments "
+               "simulator, so the text does not stay in the log; a line with nothing but [[RETURN]] prints a blank line and {{WHAT?}}. "
+               "LENGTH and SCRATCH are not recognized ({{WHAT?}}), and LISTNH is the same as LIST, with its arguments "
                "ignored. The simulator adds REPLACE, TEST (the TEACH system), SPEED n and the library programs, "
                "whose names end in ***.\n\n"
                "Read in DTSS.EXE on 2026-12-01 (not tests): the file is the True BASIC Gold 5.5 runtime with the compiled "
                "program of the simulator appended, and the strings of that program are in clear. The shell knows 16 words, "
-               "each taken by its first three letters: HEL, NEW, OLD, LIS, RUN, REN, SAV, REP, SYS, TES, CAT, STO, UNS, BYE, "
-               "GOO, SPE. This is why LISTNH is read as LIST, and why LENGTH and SCRATCH (LEN, SCR) give `WHAT?`. "
-               "Other messages: `NO SUCH PROGRAM.`, `PLEASE SPECIFY A SYSTEM.`, `PROGRAM NOT YET SAVED, USE SAVE` "
-               "(RENAME of an unsaved program), `TEACH TEST ONLY WITH BASIC.`, `NO TEST PROGRAM FOR name`; the end of the "
-               "session prints `OFF AT:` with the date (a table of month names JAN..DEC is in the program); CAT adds `TIME:` "
+               "each taken by its first three letters: HEL, `NEW`, `OLD`, LIS, RUN, REN, SAV, REP, SYS, TES, CAT, STO, UNS, BYE, "
+               "GOO, SPE. This is why LISTNH is read as LIST, and why LENGTH and SCRATCH (LEN, SCR) give {{WHAT?}}. "
+               "Other messages: {{NO SUCH PROGRAM.}}, {{PLEASE SPECIFY A SYSTEM.}}, {{PROGRAM NOT YET SAVED, USE SAVE}} "
+               "(RENAME of an unsaved program), {{TEACH TEST ONLY WITH BASIC.}}, {{NO TEST PROGRAM FOR name}}; the end of the "
+               "session prints {{OFF AT:}} with the date (a table of month names JAN..DEC is in the program); CAT adds {{TIME:}} "
                "to its heading; the default user number is 999999. The compiler is read from BASICCompiler.tru and the "
                "TEACH programs from the folder TEACH. The simulator can write a trace of the registers (A, Q, index "
                "groups) to a file LoggingFile.tru; how to turn it on is not known.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
-                "Asks for the user number, the system, NEW OR OLD and the problem name [3] p. 40:\n\n"
+                "Asks for the user number, the system, {{NEW OR OLD}} and the problem name [3] p. 40:\n\n"
                 "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--M36-2\nREADY.\n```\n\n"
                 "From the listing [12] lines 3200-3310: the user number must be a letter and five digits or six "
-                "digits (not 000000), else `ILLEGAL USER NUMBER/RETYPE IT--`; of the system name the first three "
-                "letters are kept, and EDI is refused; HELLO or STOP typed as an answer restarts or abandons the "
+                "digits (not 000000), else {{ILLEGAL USER NUMBER/RETYPE IT--}}; of the system name the first three "
+                "letters are kept, and EDI is refused; `HELLO` or `STOP` typed as an answer restarts or abandons the "
                 "sequence.", "MANUAL", SRC_GE67, "39-40"),
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
                 "Begins the computation of a program. Typed during a computation it tells that a program is running "
-                "and how much machine time has elapsed since the run began (`RUNNING TIME ... SECONDS` in the "
+                "and how much machine time has elapsed since the run began ({{RUNNING TIME ... SECONDS}} in the "
                 "listing [12] line 3523).", "MANUAL", SRC_GE67, "41"),
              C_("Stop", "STOP | S", [("PROG_BREAK", "FULL", None)],
                 "Stops the computation at once. It can be typed even when the Teletype is typing at full speed. The "
-                "executive answers `STOP.` and `READY.` ([12] line 5147); S alone does the same.",
+                "executive answers {{STOP.}} and {{READY.}} ([12] line 5147); S alone does the same.",
                 "MANUAL", SRC_GE67, "41"),
              C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
                 "Types an up-to-date listing of the program; `LIST--xxxxx` (as printed in [3]) starts at line xxxxx "
                 "and goes on to the end.", "MANUAL", SRC_GE67, "41"),
              C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
-                "Saves the program intact for later use (OLD retrieves it).", "MANUAL", SRC_GE67, "41"),
+                "Saves the program intact for later use (`OLD` retrieves it).", "MANUAL", SRC_GE67, "41"),
              C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
                 "Erases a saved program from memory, to free space for the programs of other users.",
                 "MANUAL", SRC_GE67, "42"),
              C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
                 "Types the names of all the programs saved by the user.", "MANUAL", SRC_GE67, "41"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
-                "Erases the program being worked on and asks `NEW PROBLEM NAME--`.", "MANUAL", SRC_GE67, "41"),
+                "Erases the program being worked on and asks {{NEW PROBLEM NAME--}}.", "MANUAL", SRC_GE67, "41"),
              C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
-                "Erases the program being worked on and asks `OLD PROBLEM NAME--`.", "MANUAL", SRC_GE67, "41"),
+                "Erases the program being worked on and asks {{OLD PROBLEM NAME--}}.", "MANUAL", SRC_GE67, "41"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
                 "Destroys the problem being worked on but leaves the user number and the problem name: a clean "
                 "sheet.", "MANUAL", SRC_GE67, "41"),
@@ -1070,33 +1072,34 @@ FIRMWARE_DTSS = [
                 "characters.", "MANUAL", SRC_GE67, "41"),
              C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
                 "Changes the language system (BASIC, ALGOL...) without the sign-on sequence; it asks "
-                "`ENTER SYSTEM NAME--` ([12] line 3395).", "MANUAL", SRC_GE67, "41"),
+                "{{ENTER SYSTEM NAME--}} ([12] line 3395).", "MANUAL", SRC_GE67, "41"),
              C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
                 "Disconnects from the computer; if that fails, push CLR [3] p. 40. The executive erases the user "
-                "number and the problem name, types `OFF AT` and the time, and feeds 14 lines of paper ([12] lines "
+                "number and the problem name, types {{OFF AT}} and the time, and feeds 14 lines of paper ([12] lines "
                 "3341-3370).", "MANUAL", SRC_GE67, "40"),
          ]),
     dict(id=FW_1968, machine=GE635, code="DTSS_GE635_1968", name="Dartmouth Time-Sharing System on the GE-635 (1968)",
          error_effect=None, prompt="READY.",
          keys=[(ord("S"), S_KEY_STOP + " The S is not printed [4] p. 26."),
-               (0, "CTRL + SHIFT + P (code 0 on the ASR-33 keyboard): \"will always give you a new start\" when in "
+               (0, "[[CTRL]] + [[SHIFT]] + [[P]] (code 0 on the ASR-33 keyboard): \"will always give you a new start\" when in "
                    "serious trouble [4].")],
          notes="The commands of the time-sharing system of the 4th edition [4] appendix A (\"Using the time-sharing "
                "system\", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system "
-               "types a heading (`GE 600-LINE T/S FROM DARTMOUTH`, the Teletype number and the time) before "
+               "types a heading ({{GE 600-LINE T/S FROM DARTMOUTH}}, the Teletype number and the time) before "
                "USER NUMBER; it no longer asks for the system.\n\n"
                "Commands not used by BASIC, named only to say that they exist: EDIT (see appendix C of [4]), STATUS "
                "and TTY (state of the Teletype) [4] pp. 80-81.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "To be typed when a new user takes over on a Teletype that is already connected [4] p. 80. The "
-                "dialogue asks `USER NUMBER--`, `NEW OR OLD--` and `NEW FILE NAME--` (or OLD), then types `READY.`; "
+                "dialogue asks {{USER NUMBER--}}, {{NEW OR OLD--}} and {{NEW FILE NAME--}} (or {{OLD FILE NAME--}}), then types {{READY.}}; "
                 "a file name has up to 8 characters.", "MANUAL", SRC_4ED, "24-25, 80"),
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")], "Begins the computation of a program.",
                 "MANUAL", SRC_4ED, "10, 80"),
              C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
                 "Stops the computation at once, even when the Teletype is typing at full speed; the computer then "
-                "types READY. While it is typing, pressing the S key gives an express stop.", "MANUAL", SRC_4ED,
+                "types {{READY.}} While it is typing, pressing the S key gives an express stop. The manual does not say whether a "
+                "line with S alone is accepted as a command, so S is not listed as a reserved character (not verified).", "MANUAL", SRC_4ED,
                 "26, 81"),
              C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
                 "Types an up-to-date listing of the program; `LIST-XXXXX` starts at line XXXXX and goes on to the end.",
@@ -1112,9 +1115,9 @@ FIRMWARE_DTSS = [
              C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
                 "Types the names of all the programs saved by the user.", "MANUAL", SRC_4ED, "80"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
-                "Erases the program being worked on and asks for a NEW PROBLEM NAME.", "MANUAL", SRC_4ED, "80"),
+                "Erases the program being worked on and asks for a {{NEW PROBLEM NAME}}.", "MANUAL", SRC_4ED, "80"),
              C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
-                "Erases the program being worked on and asks for an OLD PROBLEM NAME; the name must be exact.",
+                "Erases the program being worked on and asks for an {{OLD PROBLEM NAME}}; the name must be exact.",
                 "MANUAL", SRC_4ED, "80"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
                 "Destroys the problem being worked on but leaves the user number and the problem name.",
@@ -1130,9 +1133,9 @@ FIRMWARE_DTSS = [
              C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
                 "Disconnects: the computer types the time and advances the paper.", "MANUAL", SRC_4ED, "26, 78-79"),
              C_("Paper tape", "TAPE", [("TAPE_LOAD", "PARTIAL", "A program from the paper tape reader of the Teletype")],
-                "Type TAPE and turn on the tape unit: the program is read from punched paper tape.",
+                "Type `TAPE` and turn on the tape unit: the program is read from punched paper tape.",
                 "MANUAL", SRC_4ED, "81"),
-             C_("Keyboard", "KEY", [], "Returns the control to the keyboard after TAPE.", "MANUAL", SRC_4ED, "81"),
+             C_("Keyboard", "KEY", [], "Returns the control to the keyboard after `TAPE`.", "MANUAL", SRC_4ED, "81"),
          ]),
 ]
 
@@ -1361,7 +1364,7 @@ TABLES_2 = [
                            "(irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); "
                            "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); "
                            "DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is "
-                           "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win accepted 2000 and refused 2500 (also 3000, 3500, 4000 and 5000); the limit between 2000 and 2500 was not bisected and the 2060 is INFERRED from the formula, not tested; the limits of each "
+                           "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each "
                            "single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. "
                            "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, "
                            "which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): "
@@ -2258,15 +2261,15 @@ MANUAL_LABELS = {"BELL", "RUB-OUT"}
 TTY_CONTROL = {
     4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
        "optional function contacts behind the printer can drive an external relay with it."),
-    5: ("ENQ (WRU)", "Starts the answerback drum", "CTRL + E, \"Who Are You\": the answerback drum, if fitted, sends "
+    5: ("ENQ (WRU)", "Starts the answerback drum", "[[CTRL]] + [[E]], \"Who Are You\": the answerback drum, if fitted, sends "
        "up to 20 coded characters; on some machines it also stops the tape reader."),
-    7: ("BEL", "Rings the bell", "CTRL + G."),
-    10: ("LF", "Line feed", "LINE FEED (CTRL + J): moves the paper up one line, the carriage stays where it is."),
-    13: ("CR", "Carriage return", "RETURN (CTRL + M): moves the carriage back to column 1 without moving the paper."),
-    17: ("DC1 (X-ON)", "Starts the tape reader", "CTRL + Q, TAPE ON."),
+    7: ("BEL", "Rings the bell", "[[CTRL]] + [[G]]."),
+    10: ("LF", "Line feed", "[[LINE FEED]] ([[CTRL]] + [[J]]): moves the paper up one line, the carriage stays where it is."),
+    13: ("CR", "Carriage return", "[[RETURN]] ([[CTRL]] + [[M]]): moves the carriage back to column 1 without moving the paper."),
+    17: ("DC1 (X-ON)", "Starts the tape reader", "[[CTRL]] + [[Q]], TAPE ON."),
     18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed (Teletype manual, read "
          "by the database chat)."),
-    19: ("DC3 (X-OFF)", "Stops the tape reader", "CTRL + S, TAPE OFF."),
+    19: ("DC3 (X-OFF)", "Stops the tape reader", "[[CTRL]] + [[S]], TAPE OFF."),
     20: ("DC4", "Stops the tape punch", "TAPE PUNCH OFF (Teletype manual, read by the database chat)."),
     127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
           "cancel a wrong character; the printer and the carriage ignore it."),
@@ -2295,9 +2298,12 @@ TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
 def tty_key_rows(layer_id):
     rows = []
 
-    def add(key, modifier, code, notes=None, is_modifier=0):
-        rows.append(dict(id=ID + 3000 + len(rows), layer_id=layer_id, key=key, modifier=modifier, code=code, is_modifier=is_modifier,
-                         notes=(TTYKB + notes) if notes else TTYKB.strip()))
+    def add(key, modifier, code, notes=None, is_modifier=0, machine_id=None):
+        r = dict(id=ID + 3000 + len(rows), layer_id=layer_id, key=key, modifier=modifier, code=code, is_modifier=is_modifier,
+                 notes=(TTYKB + notes) if notes else TTYKB.strip())
+        if machine_id is not None:
+            r["machine_id"] = machine_id
+        rows.append(r)
 
     shifted_letter = {"K": 0x5B, "L": 0x5C, "M": 0x5D, "N": 0x5E, "O": 0x5F, "P": 0x40}
     for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
@@ -2318,11 +2324,16 @@ def tty_key_rows(layer_id):
         add(ch, None, plain)
         add(ch, "SHIFT", shifted)
     add("SPACE", None, 0x20, "SHIFT and CTRL are both locked out on this key.")
-    add("RETURN", None, 0x0D, "Dedicated key: the same code as CTRL + M.")
-    add("LINE FEED", None, 0x0A, "Dedicated key: the same code as CTRL + J.")
-    add("ESC", None, 0x1B, "The ESC key (note 6); also SHIFT + CTRL + K.")
-    add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
-        "not ESC ($1B). ALT MODE was the name of code $7D in ASCII-1963.")
+    add("RETURN", None, 0x0D, "Dedicated key: the same code as [[CTRL]] + [[M]].")
+    add("LINE FEED", None, 0x0A, "Dedicated key: the same code as [[CTRL]] + [[J]].")
+    add("ESC", None, 0x1B, "The ESC key (note 6); also [[SHIFT]] + [[CTRL]] + [[K]].")
+    # The names that the manuals give to the keys of the line editor (a printable code is shown by the site with the name of a row
+    # of its own machine and with no modifier, key_label_of): ALT MODE (125) and the left arrow (95), one row for each machine.
+    for _mid in (GE225, GE235, GE635):
+        add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
+            "not ESC ($1B). ALT MODE was the name of code $7D in ASCII-1963.", machine_id=_mid)
+        add("\u2190", None, 0x5F, "The left arrow of the manuals [1] p. 16, [2] p. 16: the character printed above the O key, "
+            "so the same code as SHIFT + O; it erases the last character typed.", machine_id=_mid)
     add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL.")
     add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
     add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")

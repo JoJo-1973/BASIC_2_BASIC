@@ -170,7 +170,7 @@ DATA_TYPES = [
 # All verified by the editor on 2026-11-21.
 FEATURES = [
     ("LINE_NUMBERS", "1-9999", True,
-     "Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints 1 and ends with report 0/-2; tested on the machine). "
+     "Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints {{1}} and ends with report {{0/-2}}; tested on the machine). "
      "A number above 9999 (e.g. `10000 PRINT 1`) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED)."),
     ("MULTIPLE_STATEMENTS", "No", True, None),
     ("STATEMENT_SEPARATOR", "None", True, None),
@@ -226,7 +226,7 @@ CONTROL_STRUCTURES = [
 
 ERRORS = [
     # code, number, description
-    ("OK", 0, "No error: command executed, end of program, BREAK pressed, or GO TO a line beyond the end of the program."),
+    ("OK", 0, "No error: command executed, end of program, [[BREAK]] pressed, or GO TO a line beyond the end of the program."),
     ("NEXT_WITHOUT_FOR", 1, "NEXT with a variable that is not the counter of an active FOR loop."),
     ("VARIABLE_NOT_FOUND", 2, "Undefined variable (also an array that has not been dimensioned)."),
     ("SUBSCRIPT_OUT_OF_RANGE", 3, "Array subscript out of range, or error while computing the subscript."),
@@ -476,8 +476,8 @@ ZX80_NAMES.update({128 + i: "inverse graphic" for i in range(2, 12)})
 # In K mode the keyboard routine adds $C0 to the code of a letter key and, from $E6 up, enters the sum as a command token: the keys
 # Z, L, M and P give these four codes, which are not keywords (ROM listing [2], KEY-LINE and EDC-2; the keyword/key pairs of the
 # other letters agree with ABBREVIATIONS).
-KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key Z)", 241: " (entered in K mode by the key L)",
-                       242: " (entered in K mode by the key M)", 245: " (entered in K mode by the key P)"}
+KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key [[Z]])", 241: " (entered in K mode by the key [[L]])",
+                       242: " (entered in K mode by the key [[M]])", 245: " (entered in K mode by the key [[P]])"}
 PRINTED_AS_QUESTION_MARK = set(range(64, 128)) | set(range(192, 212)) | {241, 242, 245, 255}
 
 
@@ -725,20 +725,20 @@ ENTRIES = [
     E("NEW", "COMMAND", "Returns the computer to its power-on state: erases program and variables.", [
         F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)], orig="NEW")],
       notes="Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. In the ROM listing [2] NEW is no more than a reset: it starts the initialisation again, which clears all RAM, the system variables included (so the line kept for CONTINUE is 0 again)."),
-    E("CONTINUE", "COMMAND", "Resumes execution from the line of the last n/m report; after STOP (9/m) from line m+1.", [
+    E("CONTINUE", "COMMAND", "Resumes execution from the line of the last {{n/m}} report; after STOP ({{9/m}}) from line m+1.", [
         F(S(K("CONTINUE")), actions=[("FLOW_CONTINUE", "FULL", None)], orig="CONTINUE")],
       notes="Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. "
             "The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): "
             "to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. "
             "Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops "
-            "until the screen is full (report 5/20 in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
+            "until the screen is full (report {{5/20}} in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
             "or a new RUN reaching CONTINUE, resumes from the same line (see the examples).\n\nIt is not one of the System commands of the ROM, but it can be used in a program."),
     E("SAVE", "COMMAND", "Saves system variables, program and variables to tape, preceded by 5 seconds of silence.", [
         F(S(K("SAVE")), actions=[("TAPE_SAVE", "FULL", "No file name: it also saves the variables")], orig="SAVE")],
       notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_SAVE),
     E("LOAD", "COMMAND", "Loads from tape system variables, program and variables saved with SAVE.", [
         F(S(K("LOAD")), actions=[("TAPE_LOAD", "FULL", "No file name: it loads the first program found")], orig="LOAD")],
-      notes="BREAK during the leader keeps the program in memory; BREAK after the data has started is the same as NEW.\n\nCan also be used in a program (tested on the machine)."+SYS_NOTE_LOAD),
+      notes="[[BREAK]] during the leader keeps the program in memory; [[BREAK]] after the data has started is the same as NEW.\n\nCan also be used in a program (tested on the machine)."+SYS_NOTE_LOAD),
     # ---------------------------------------------------------- statements
     E("LET", "STATEMENT", "Assigns a value to a variable.", [
         F(S(K("LET"),
@@ -949,11 +949,11 @@ EXAMPLES = {
         X("RUN after that run", "RUN", "LINE1 once, then LINE2 until the screen is full.",
           "Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.", verified=True),
         X("Resume after STOP", '10 STOP\n20 PRINT "AGAIN"\nRUN\nCONTINUE', "9/10\nAGAIN",
-          "RUN stops at line 10 with report 9/10; CONTINUE resumes from line 20.", verified=True),
+          "RUN stops at line 10 with report {{9/10}}; CONTINUE resumes from line 20.", verified=True),
     ],
     "SAVE": [
         X("Save to tape", "SAVE", None,
-          "Start the tape recorder in record before pressing NEWLINE: system variables, program and variables are saved.", verified=True),
+          "Start the tape recorder in record before pressing [[NEWLINE]]: system variables, program and variables are saved.", verified=True),
     ],
     "LOAD": [
         X("Load from tape", "LOAD", None,
@@ -972,14 +972,14 @@ EXAMPLES = {
           "The comma moves to the next zone (columns 9, 17, 25).", verified=True),
     ],
     "INPUT": [
-        X("Read a number", "10 INPUT N\n20 PRINT N*2", "42", "Run the program, type 21 and press NEWLINE.", verified=True),
+        X("Read a number", "10 INPUT N\n20 PRINT N*2", "42", "Run the program, type `21` and press [[NEWLINE]].", verified=True),
         X("Read a string", "10 INPUT A$\n20 PRINT A$", "HELLO",
-          "Run the program, type HELLO and press NEWLINE (the quotes appear by themselves).", verified=True),
+          "Run the program, type `HELLO` and press [[NEWLINE]] (the quotes appear by themselves).", verified=True),
     ],
     "IF": [
         X("Conditional jump", "IF J = 152 THEN GO TO 60", None, "Jumps to line 60 if J is 152.", manual=True, verified=True),
         X("Comparing strings", '10 INPUT A$\n20 IF A$="Y" THEN PRINT "YES"', "YES",
-          "Run the program, type Y and press NEWLINE.", verified=True),
+          "Run the program, type `Y` and press [[NEWLINE]].", verified=True),
     ],
     "GO TO": [
         X("Endless loop", '10 PRINT "LOOP"\n20 GO TO 10', "LOOP on every line until the screen is full, then 5/10.",
@@ -1006,7 +1006,7 @@ EXAMPLES = {
           "(variable not found).", verified=True),
     ],
     "STOP": [
-        X("Stop the program", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A\n9/20", "CONTINUE would print B.", verified=True),
+        X("Stop the program", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A\n9/20", "CONTINUE would print {{B}}.", verified=True),
     ],
     "DIM": [
         X("Array with a variable size", "DIM A(B)", None, "Creates array A with elements from A(0) to A(B).", manual=True, verified=True),
@@ -1035,7 +1035,7 @@ EXAMPLES = {
     "REM": [
         X("Comment", "10 REM GUESS THE NUMBER", None, "The line has no effect.", verified=True),
         X("REM with no text", '10 PRINT "A"\n20 REM\n30 PRINT "B"', "A\n0/20",
-          "Only A is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints A and B (not tested). "
+          "Only {{A}} is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints {{A}} and {{B}} (not tested). "
           "Program written by the editor.", verified=True),
     ],
     # ----------------------------------------------------------- functions
@@ -1187,8 +1187,8 @@ PROCEDURES = [dict(
         "scans the keyboard **once** and returns at once, so a BASIC loop can poll the keys (games, menus). "
         "It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with `USR`.\n\n"
         "**Result** (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table "
-        "(L mode, with the SHIFT plane if SHIFT is held: letters 38-63, digits 28-37, and so on); **-1** = no key; "
-        "**-2** = more than one key. SHIFT alone counts as no key. The code is the same that `CODE` gives for the character.\n\n"
+        "(L mode, with the SHIFT plane if [[SHIFT]] is held: letters 38-63, digits 28-37, and so on); **-1** = no key; "
+        "**-2** = more than one key. [[SHIFT]] alone counts as no key. The code is the same that `CODE` gives for the character.\n\n"
         "**Caveats.** (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine "
         "and the editor (inferred from the ROM listing); a game must accept this or show the picture another way. "
         "A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) "
@@ -1207,9 +1207,9 @@ PROCEDURES = [dict(
          "No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal."),
         ("BASIC", "LET K=USR(%d)" % INKEY_ADDR, None, "USR",
          "K = -1 with no key pressed (take care to release every key), the key code otherwise. "
-         "In a program, repeat this line in a loop: 20 LET K=USR(16427) / 30 IF K=-1 THEN GOTO 20."),
+         "In a program, repeat this line in a loop: `20 LET K=USR(16427)` / `30 IF K=-1 THEN GOTO 20`."),
         ("BASIC", "PRINT K", None, "PRINT",
-         "Shows the value: with the key A held while the line runs (from a program), K = 38, the character code of A; "
+         "Shows the value: with the key [[A]] held while the line runs (from a program), K = 38, the character code of A; "
          "with no key, -1."),
     ],
     actions=[("IO_KEY", "PARTIAL", "Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.")],
