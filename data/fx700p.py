@@ -72,7 +72,7 @@ OTHER_MACHINES = [
          notes="The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack "
                "as much as the FX-700P (222 memories, 1,568 steps: PB-100 manual, section on memory, and PC-4 service manual; "
                "the specifications page of the PB-100 manual reads 1,668 in its text layer). Keys with one or "
-               "two operations (SHIFT); the functions have no F key and are typed letter by letter."),
+               "two operations ([[SHIFT]]); the functions have no [[F]] key and are typed letter by letter."),
     dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY", **SAME_FACTS,
          year=1983,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)", notes="The Casio PB-100 sold under the Radio Shack name."),
@@ -189,7 +189,7 @@ FEATURES = [
      "The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once."),
     ("GOSUB_NESTING", "Yes", False, "Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places)."),
     ("GOSUB_RECURSION", "Yes", False, "Follows from the stack: a subroutine can call itself within the 8 levels. Not tested."),
-    ("RELATIONAL_COMPOUND", "One token each", False, "≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with SHIFT and a key."),
+    ("RELATIONAL_COMPOUND", "One token each", False, "≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with [[SHIFT]] and a key."),
     ("RELATIONAL_REVERSED", "Not applicable", False, "There are no multi-character forms to reverse."),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False, "Numbers are 10-digit mantissa with an exponent (the memory format is in Variables in memory)."),
     ("TYPE_DECLARATION", "None", False, None),
@@ -274,11 +274,11 @@ ENTRY_ERRORS = {
     "NEXT": [EE("NESTING", "NEXT outside a FOR loop (manual; the PokecomGO2 simulator gives error 2).")],
     "GOSUB": [EE("NESTING", "More than 8 subroutine levels.")],
     "RETURN": [EE("NESTING", "RETURN without GOSUB (manual; the PokecomGO2 simulator gives error 2).")],
-    "VAL": [EE("SYNTAX", "The string holds no number (e.g. \"ABC\"); in a program the message is `ERR 2` "
+    "VAL": [EE("SYNTAX", "The string holds no number (e.g. \"ABC\"); in a program the message is {{ERR 2}} "
                          "without program area and line.")],
     "DEFM": [EE("MEMORY_OVERFLOW", "Not enough free program steps for the memories asked for.")],
     "INPUT": [EE("SYNTAX", "Characters typed for a numeric variable (inferred: the manual only says that an "
-                           "error occurs; AC returns to the question mark).")],
+                           "error occurs; [[AC]] returns to the question mark).")],
     "CSR": [EE("ARGUMENT", "Position outside 0-11 (inferred).")],
     "MID": [EE("ARGUMENT", "m or n outside 1-30, or m+n greater than the number of characters plus 1 (inferred).")],
     "SET": [EE("ARGUMENT", "n outside 0-9 (inferred).")],
@@ -360,7 +360,7 @@ PROGRAM_LAYOUT = [
      "Tokens ($80-$C6) and character codes ($00-$7F). Numbers are written as characters (digits $10-$19, point "
      "$1A, exponent $1F or $1E for a negative one); the colon between two statements is $FE (inside quotes the "
      "colon is the character $5F). Spaces outside quotes are not stored."),
-    ("End of line", None, 1, None, "$FF, written when EXE stores the line."),
+    ("End of line", None, 1, None, "$FF, written when [[EXE]] stores the line."),
 ]
 # Program and variables areas (FX-700P addresses, source [7]). Nothing before
 # the programs and the variables is described: '' and the $E0 after each program
@@ -511,8 +511,8 @@ LAYER_TABLES = [
                                    "control codes. Codes with a blank glyph, and the @ and \\ of bas2fx70, to be "
                                    "checked."),
     ("KEYBOARD_CODES", "TO_DO", "KEY gives the character of the key pressed; whether keys have codes is not known."),
-    ("ERRORS", "COMPLETE", "Shown as `ERRn Pa-l`: n = error code, a = program area, l = line number "
-                           "(in manual calculation only `ERRn`). There is no error 8."),
+    ("ERRORS", "COMPLETE", "Shown as {{ERRn Pa-l}}: n = error code, a = program area, l = line number "
+                           "(in manual calculation only {{ERRn}}). There is no error 8."),
     ("OPERATOR_PRECEDENCE", "PARTIAL", "From p. 10: functions, power, multiplication and division, addition and "
                                       "subtraction; left to right at the same level (the manual's example "
                                       "`2+3*SIN(17+13)↑2` = 2.75 puts the function before the power). The change of "
@@ -664,7 +664,7 @@ ENTRIES = [
           {"n": dict(descr="Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. "
                            "Without n, the number of memories is shown.", limit=(0, 196))},
           [("VAR_RESERVE", "FULL", None)], orig=None)],
-      notes="The answer is shown as `***VAR:56`. The exclusive character variable $ is not counted. According to "
+      notes="The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to "
             "source [2] DEFM can only be used manually on the PB-100 and FX-700P.\n\n" + IN_PROGRAM_IGNORED +
             " Tried with `10 DEFM 5`.", page="8"),
     E("SAVE", "COMMAND", "Records on tape the program of the current area, or (SAVE A) the programs of all areas.", [
@@ -682,11 +682,11 @@ ENTRIES = [
                          "recorded with SAVE A.", [
         F(S(K("LOAD"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
           [("TAPE_LOAD", "FULL", None)], orig='LOAD ["filename"]', title="Current area",
-          descr="The display shows `PF:` and the file name. The old program is erased from the first line number "
+          descr="The display shows {{PF:}} and the file name. The old program is erased from the first line number "
                 "of the loaded one."),
         F(S(K("LOAD"), L("A", meaning="All program areas P0-P9"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
           [("TAPE_LOAD", "FULL", None)], orig='LOAD A ["filename"]', title="All areas",
-          descr="Only manually. The display shows `AF:` and the file name; all the old programs are cleared.")],
+          descr="Only manually. The display shows {{AF:}} and the file name; all the old programs are cleared.")],
       notes=A_NOTE, page="63"),
     E("VER", "COMMAND", "Checks that a program or data file has been recorded correctly on tape.", [
         F(S(K("VER"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -705,11 +705,11 @@ ENTRIES = [
                             C(P("variable", "NUM_VAR"), P("variable", "STR_VAR"), P("variable", "ARRAY_ELEMENT"),
                               P("variable", "STR_ARRAY_ELEMENT"))),
                           sep=",")),
-          {"message": dict(descr="Shown before the question mark: `INPUT \"A=\",A` shows `A=?`."),
+          {"message": dict(descr="Shown before the question mark: `INPUT \"A=\",A` shows {{A=?}}."),
            "variable": dict(descr="Numeric variable, character variable, $ or array element (numeric or character). For a number an "
                                   "expression or a variable can be typed (`14*25`, `X`).")},
           [("IO_INPUT", "FULL", None)], orig="INPUT variable string")],
-      notes="AC does not end the wait for input; MODE 0 stops the program.", page="51"),
+      notes="[[AC]] does not end the wait for input; [[MODE]] [[0]] stops the program.", page="51"),
     E("PRINT", "STATEMENT", "Shows numbers and strings on the display.", [
         F(S(K("PRINT"),
             C(S(K("CSR"), P("n")), P("item", "NUM_EXPR"), P("item", "STR_EXPR")),
@@ -717,13 +717,13 @@ ENTRIES = [
                 C(S(K("CSR"), P("n")), P("item", "NUM_EXPR"), P("item", "STR_EXPR"))), min=0),
             O(C(L(";"), L(",")))),
           {"item": dict(descr="Numeric or character expression. A number is shown with a sign position, so "
-                              "`PRINT \"N=\";N` shows `N= 15`."),
+                              "`PRINT \"N=\";N` shows {{N= 15}}."),
            "n": dict(descr="Position of the next item, 0 to 11, decimal part cut off.", conversion="TRUNCATE",
                      limit=(0, 11))},
           [("IO_PRINT", "FULL", None), ("IO_POSITION", "FULL", "CSR n")],
           orig="PRINT output control function {;|,} output element [{;|,} ...]",
           descr="';' shows the next item after the previous one; ',' shows it after the display has been cleared. "
-                "The program stops with STOP on the display until EXE is pressed.")],
+                "The program stops with {{STOP}} on the display until [[EXE]] is pressed.")],
       notes="With the printer on (MODE 7) the output is also printed.", page="52"),
     E("GOTO", "STATEMENT", "Jumps to a line, or to the start of another program area.", [
         F(S(K("GOTO"), P("n")), {"n": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
@@ -760,10 +760,10 @@ ENTRIES = [
                            "the loop is repeated.", [
         F(S(K("NEXT"), P("v", "NUM_VAR")), {"v": dict(descr="Variable of the loop.")},
           [("FLOW_NEXT", "FULL", None)], orig="NEXT v")], page="45"),
-    E("STOP", "STATEMENT", "Stops the program for a while: EXE continues it.", [
-        F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None), ("FLOW_CONTINUE", "PARTIAL", "With the EXE key")],
+    E("STOP", "STATEMENT", "Stops the program for a while: [[EXE]] continues it.", [
+        F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None), ("FLOW_CONTINUE", "PARTIAL", "With the [[EXE]] key")],
           orig="STOP")], page="33"),
-    E("END", "STATEMENT", "Ends the program; it cannot be continued with EXE.", [
+    E("END", "STATEMENT", "Ends the program; it cannot be continued with [[EXE]].", [
         F(S(K("END")), {}, [("FLOW_END", "FULL", None)], orig="END")],
       notes="It can be omitted at the end of a program, but it marks where the subroutines begin.", page="26"),
     E("VAC", "STATEMENT", "Clears all variables (sets them to 0).", [
@@ -776,8 +776,8 @@ ENTRIES = [
         F(S(K("MODE"), P("n", "NUM_LITERAL")),
           {"n": dict(descr="Printer.", allowed=[("7", "printing on (PRT)"), ("8", "printing off")])},
           [("IO_PRINTER", "FULL", None)], title="Printer")],
-      notes="With the MODE key, MODE 0 (RUN), 1 (WRT), 2 and 3 (trace on and off) and MODE . (extension, small "
-            "letters and symbols) are key operations. After MODE 7, write MODE 8 before the end of the program.",
+      notes="With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small "
+            "letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.",
       page="47"),
     E("SET", "STATEMENT", "Chooses how many significant digits or decimal places the numbers are shown with.", [
         F(S(K("SET"), C(S(L("E"), P("n", "NUM_LITERAL", att=True)), S(L("F"), P("n", "NUM_LITERAL", att=True)), L("N"))),
@@ -956,16 +956,16 @@ EXAMPLES = {
                page="63")],
     "VER": [X("Check a recording", 'VER "ABC"', None, "Works like LOAD, without changing the memory.")],
     "INPUT": [X("Input with a message", '10 INPUT "A=",A\n20 PRINT A*2', "A=?",
-                "Type 21 and EXE: 42 is shown.", manual=True, page="51")],
+                "Type `21` and press [[EXE]]: {{42}} is shown.", manual=True, page="51")],
     "PRINT": [X("Text and number", '10 N=15\n20 PRINT "N=";N', "N= 15", "The space is the sign position.",
                 manual=True, page="40"),
               X("Position on the display", "10 X=3\n20 PRINT X;CSR 5;X↑2", None,
-                "3 is shown, then 9 from position 5.", manual=True, page="53")],
+                "{{3}} is shown, then {{9}} from position 5.", manual=True, page="53")],
     "GOTO": [X("Computed jump", "10 INPUT A\n20 GOTO A*100", None,
                "With A = 1, 2 or 3 the program goes on at line 100, 200 or 300.", form=1, manual=True, page="38"),
              X("Another program area", "GOTO #5", None, "Jumps to the first line of P5.", form=2, manual=True, page="35")],
     "IF": [X("Conditional jump", "10 INPUT A\n20 IF A>10 THEN 50\n30 PRINT \"SMALL\"\n40 END\n50 PRINT \"LARGE\"",
-             None, "Type 15: LARGE is shown.", form=1),
+             None, "Type 15: {{LARGE}} is shown.", form=1),
            X("Conditional statement", "70 IF A>B;B=A", None, "B gets the value of A when A is greater.",
              form=2, manual=True, page="41")],
     "GOSUB": [X("Call a subroutine", "10 A=2\n20 GOSUB 100\n30 PRINT A\n40 END\n100 A=A*A\n110 RETURN", "4", form=1)],
@@ -979,7 +979,7 @@ EXAMPLES = {
                         X("Changing the loop variable", "10 FOR I=1 TO 10\n20 I=I+4\n30 PRINT I\n40 NEXT I",
                           "5\n10", "NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).")],
     "NEXT": [X("Steps of 2", "10 FOR I=1 TO 10 STEP 2\n20 PRINT I;\n30 NEXT I", "1 3 5 7 9")],
-    "STOP": [X("Pause", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A", "EXE continues and shows B.")],
+    "STOP": [X("Pause", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A", "[[EXE]] continues and shows {{B}}.")],
     "END": [X("End before the subroutines", "10 GOSUB 100\n20 END\n100 PRINT 1\n110 RETURN", "1")],
     "VAC": [X("Clear the variables", "10 A=5\n20 VAC\n30 PRINT A", "0")],
     "MODE": [X("Degrees", "10 MODE 4\n20 PRINT SIN 30", "0.5", form=1, manual=True, page="62"),
@@ -993,7 +993,7 @@ EXAMPLES = {
     "GET": [X("Load variables", 'GET "1-2" A,Z', None, "Loads the variables from A to Z.")],
     "KEY": [X("Wait for a key", '10 A$=KEY:IF A$="" THEN 10\n20 PRINT A$', None,
               "Line 10 repeats until a key is pressed.", manual=True, page="52")],
-    "CSR": [X("Position", "PRINT CSR 5;\"A\"", None, "A is shown at position 5.")],
+    "CSR": [X("Position", "PRINT CSR 5;\"A\"", None, "{{A}} is shown at position 5.")],
     "LEN": [X("Length", '10 C$="ABCDE"\n20 D=LEN(C$)\n30 PRINT D', "5")],
     "MID": [X("Part of $", '10 $="ABCDEFGHIJ"\n20 PRINT MID(3,4)', "CDEF", manual=True, page="55"),
             X("To the end", '10 $="ABCDEFGHIJ"\n20 PRINT MID(5)', "EFGHIJ", manual=True, page="55")],
@@ -1020,7 +1020,7 @@ EXAMPLES = {
               manual=True, page="20")],
     "RAN#": [X("Three-digit random number", "10 N=RND(RAN#,-4)*1000\n20 PRINT N\n30 END", None,
                manual=True, page="62")],
-    "π": [X("Area of a circle", "10 INPUT R\n20 S=π*R↑2\n30 PRINT S", None, "Type 2: 12.56637061.",
+    "π": [X("Area of a circle", "10 INPUT R\n20 S=π*R↑2\n30 PRINT S", None, "Type 2: {{12.56637061}}.",
             manual=True, page="23")],
     "↑": [X("Power", "2↑10", "1024"),
           X("Negative exponent", "2↑-2", "0.25", "The change of sign can follow the power sign (so in PokecomGO2).")],

@@ -27,7 +27,7 @@ SRC_MAN, SRC_ROM, SRC_EX = D + 2, D + 3, D + 4
 SOURCES = [
     (SRC_MAN, "F&M BASIC V2.00 manual (FMBasicManual.pdf)", "F&M", "F&M", None, "MANUAL", None,
      "Dutch, 4 scanned pages (local copy data/sources/comx35/FMBasicManual.pdf; the pages are rotated): starting up, the screen editor, "
-     "the CTRL keys, the function keys, the new BASIC commands, the TURBO, printer and JOY-CARD commands, the lists of words (LIJST 1 "
+     "the [[CNTL]] keys, the function keys, the new BASIC commands, the TURBO, printer and JOY-CARD commands, the lists of words (LIJST 1 "
      "and 2) and the error messages 73-84. Read on the page images (notes in COMX_FH_BASIC_notes.md)."),
     (SRC_ROM, "F&M BASIC V2.00 memory image f&m.basic.bin", "F&M", "Emma 02 project (data/Comx/F&M EPROM Switchboard)", None, "OTHER", None,
      "8,192 bytes, md5 73188502d2b5756117060de35e26e238, image of the memory $4800-$67FF (base inferred: the banner text `F&M BASIC V2.00` follows the "
@@ -43,7 +43,7 @@ LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind=
              notes="An extension of the COMX-35 BASIC V1.00 written by F&M (copyright text and name `S.T.J. DE BRUYN` in the program), loaded from "
                    "tape or EPROM and started with `CALL (@5000)`; `RT` and the space bar restart the BASIC without it, `CALL (@5000)` brings it back "
                    "with the program that is in memory. It adds 29 words (numbers 1-34 in the manual's list, with gaps for the changed words "
-                   "READY, LIST, DEFUS, COLOR and EDIT), a screen editor with joystick cursor, CTRL function keys and the commands for the "
+                   "READY, LIST, DEFUS, COLOR and EDIT), a screen editor with joystick cursor, [[CNTL]] function keys and the commands for the "
                    "printer, the TURBO tape system (TOS) and the F&M JOY-CARD. **Storage (INFERRED from the three example tape files and from the "
                    "strings `CALL(@50E2)` and `USR(@5E8D)` in the program): a new word typed in a line is stored as `CALL (@hhhh)` (statements) or "
                    "`USR (@hhhh)` (the functions POINT, TYP, JOY1 and JOY2, which carry a flag byte `$01` in the word table), where hhhh is the handler address of the word table, and shown again as the word when the program is listed.** The "
@@ -129,10 +129,10 @@ ENTRIES = [
          par=dict(first=dict(descr="First line number; the step is 10."))),
        F(S(K("AUTO"), P("first", NUM), K(","), P("step", NUM)), title="From a line with a step", actions=[("PROG_AUTO", "FULL", None)],
          orig="AUTO X,Y", par=dict(first=dict(descr="First line number."), step=dict(descr="Step between the lines.")))],
-      notes=word_note("AUTO") + " CTRL-A is the function key of AUTO.", usage="DIRECT",
+      notes=word_note("AUTO") + " [[CNTL-A]] is the function key of AUTO.", usage="DIRECT",
       examples=[X("Numbering from 6 in steps of 3", "AUTO 6,3", "The computer shows the line numbers 6, 9, 12 and so on.", None, form=3, manual=True, page="p. 1")]),
     E("EDIT", "STATEMENT",
-      "Brings line X back for correction: the line is shown with the cursor on its first digit and can be corrected with the joystick and the CTRL keys; "
+      "Brings line X back for correction: the line is shown with the cursor on its first digit and can be corrected with the joystick and the [[CNTL]] keys; "
       "CR puts the line back in memory.", None, notes="REPLACE"),  # filled below from the core entry
     E("LIST", "STATEMENT", "Lists the program as the COMX LIST does; the listing stops and goes on again with the space bar.", None, notes="REPLACE"),
     E("POINT", "FUNCTION", "Gives the ASCII code of the character that is on the screen at position x,y.",
@@ -142,7 +142,7 @@ ENTRIES = [
       errors=[EE(74, "POINT needs two arguments.")],
       examples=[X("Read the screen", 'CPOS (0,0) : PRINT "A"\nCPOS (0,0)\nPRINT CHR$ (POINT (0,0))', "The A that is at 0,0.", None, manual=True, page="p. 1")]),
     E("QUIT", "STATEMENT", "Leaves F&M BASIC and goes back to the COMX BASIC.", [F(S(K("QUIT")), actions=[("SYS_QUIT_BASIC", "FULL", "Goes back to the COMX BASIC V1.00.")], orig="QUIT")],
-      notes=word_note("QUIT") + " CTRL-Q is the function key of QUIT. CALL (@5000) starts F&M BASIC again.", usage=None),
+      notes=word_note("QUIT") + " [[CNTL-Q]] is the function key of QUIT. CALL (@5000) starts F&M BASIC again.", usage=None),
     E("ALPHA", "STATEMENT",
       "Puts the string array X$ in alphabetical order; the strings of the arrays Y$ and Z$, if given, are moved along with their partners.",
       [F(S(K("ALPHA"), P("key", "STR_VAR")), title="One array", actions=[("STR_SORT", "FULL", None)], orig="ALPHA X$", par=dict(key=dict(descr="Array to sort.", error="E77"))),
@@ -157,10 +157,10 @@ ENTRIES = [
                   None, form=2, manual=True, page="p. 1")]),
     E("BSAVE", "STATEMENT", "Saves the BASIC program like PSAVE, but only the BASIC part: not F&M BASIC itself.",
       [F(S(K("BSAVE")), actions=[("TAPE_SAVE", "PARTIAL", "Only the BASIC part is saved.")], orig="BSAVE")],
-      notes=word_note("BSAVE") + " CTRL-Z is the function key of BSAVE.", usage=None),
+      notes=word_note("BSAVE") + " [[CNTL-Z]] is the function key of BSAVE.", usage=None),
     E("BLOAD", "STATEMENT", "Loads a program saved with BSAVE, or a program written with the COMX BASIC (upward compatibility).",
       [F(S(K("BLOAD")), actions=[("TAPE_LOAD", "PARTIAL", "Loads the BASIC part into the memory left by F&M BASIC.")], orig="BLOAD")],
-      notes=word_note("BLOAD") + " CTRL-X is the function key of BLOAD.", usage=None),
+      notes=word_note("BLOAD") + " [[CNTL-X]] is the function key of BLOAD.", usage=None),
     E("DEL", "STATEMENT", "Deletes lines X to Y from the memory; with only X, line X and everything after it.",
       [F(S(K("DEL"), P("first", NUM)), title="From a line to the end", actions=[("PROG_DELETE", "FULL", None)], orig="DEL X",
          par=dict(first=dict(descr="First line to delete.", error="E83"))),
@@ -189,9 +189,9 @@ ENTRIES = [
       examples=[X("Read all the data",
                   '10 X=TYP\n20 IF X=1 READ A : PRINT A\n30 IF X=2 READ A$ : PRINT A$\n40 IF X=3 PRINT "GEEN DATA MEER!" : END\n50 GOTO 10\n60 DATA "STRING",4,"AAP"',
                   "Prints STRING, 4, AAP and then GEEN DATA MEER!.", None, manual=True, page="p. 1")]),
-    E("F-OFF", "STATEMENT", "Switches the function keys (CTRL) off: the normal characters come back on the screen.", [F(S(K("F-OFF")), actions=[("IO_FUNCTION_KEYS_OFF", "FULL", None)], orig="F-OFF")],
+    E("F-OFF", "STATEMENT", "Switches the function keys ([[CNTL]]) off: the normal characters come back on the screen.", [F(S(K("F-OFF")), actions=[("IO_FUNCTION_KEYS_OFF", "FULL", None)], orig="F-OFF")],
       notes=word_note("F-OFF"), usage=None),
-    E("F-ON", "STATEMENT", "Switches the function keys (CTRL) on.", [F(S(K("F-ON")), actions=[("IO_FUNCTION_KEYS_ON", "FULL", None)], orig="F-ON")], notes=word_note("F-ON"), usage=None),
+    E("F-ON", "STATEMENT", "Switches the function keys ([[CNTL]]) on.", [F(S(K("F-ON")), actions=[("IO_FUNCTION_KEYS_ON", "FULL", None)], orig="F-ON")], notes=word_note("F-ON"), usage=None),
     E("MON", "STATEMENT", "Calls the monitor (for the owners of a printer card with a monitor).", [F(S(K("MON")), actions=[("SYS_MONITOR", "FULL", None)], orig="MON")],
       notes=word_note("MON"), usage=None),
     E("CARD", "STATEMENT", "Appears in the list as the word that replaces POUT of the COMX BASIC; the manual does not describe it.",
@@ -227,7 +227,7 @@ ENTRIES = [
       [F(S(K("CDUMP"), P("first", NUM), K(","), P("last", NUM)), actions=[("IO_PRINTER", "PARTIAL", "Compressed dump on the thermal printer.")], orig="CDUMP X,Y",
          par=dict(first=dict(descr="First address."), last=dict(descr="Last address.")))],
       notes=word_note("CDUMP"), usage=None),
-    E("J-ON", "STATEMENT", "Switches the joysticks on (F&M JOY-CARD).", [F(S(K("J-ON")), actions=[("IO_JOYSTICK_ENABLE", "FULL", None)], orig="J-ON")], notes=word_note("J-ON") + " CTRL-J is its function key.", usage=None),
+    E("J-ON", "STATEMENT", "Switches the joysticks on (F&M JOY-CARD).", [F(S(K("J-ON")), actions=[("IO_JOYSTICK_ENABLE", "FULL", None)], orig="J-ON")], notes=word_note("J-ON") + " [[CNTL-J]] is its function key.", usage=None),
     E("JOY1", "FUNCTION", "Value of joystick 1 (see the table *Joystick values*).", [F(S(K("JOY1")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 1.")], orig="JOY1")],
       notes=word_note("JOY1"), usage=None),
     E("JOY2", "FUNCTION", "Value of joystick 2 (see the table *Joystick values*).", [F(S(K("JOY2")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 2.")], orig="JOY2")],
@@ -262,25 +262,25 @@ TABLES = [
      ("Direction", "Value", "With fire"),
      [("up", "1", "17"), ("down", "2", "18"), ("left", "4", "20"), ("right", "8", "24"), ("up and left", "5", "21"), ("up and right", "9", "25"),
       ("down and left", "6", "22"), ("down and right", "10", "26"), ("none", "0", "16")]),
-    ("COMX35_FM_CTRL_KEYS", "CTRL keys of the editor", "Manual 3: in the editor these CTRL keys do something; the other CTRL-A to Z are function keys (next table).",
+    ("COMX35_FM_CTRL_KEYS", "CNTL keys of the editor", "Manual 3: in the editor these [[CNTL]] keys do something; the other [[CNTL-A]] to [[CNTL-Z]] are function keys (next table). The F&M manual calls the key [[CTRL]]; it is the [[CNTL]] key of the COMX-35 keyboard.",
      ("Key", "Function"),
-     [("CTRL-C", "ignore the line where the cursor is"), ("CTRL-D", "delete the character under the cursor"), ("CTRL-I", "insert (a place is made under the cursor)"),
-      ("CTRL-R", "repeat the last command, without a line number"), ("CTRL-T", "clear the screen and put the cursor at the top left"),
-      ("CTRL-W", "wipe the line from the cursor on")]),
+     [("CNTL-C", "ignore the line where the cursor is"), ("CNTL-D", "delete the character under the cursor"), ("CNTL-I", "insert (a place is made under the cursor)"),
+      ("CNTL-R", "repeat the last command, without a line number"), ("CNTL-T", "clear the screen and put the cursor at the top left"),
+      ("CNTL-W", "wipe the line from the cursor on")]),
     ("COMX35_FM_FUNCTION_KEYS", "Function keys (LIJST 1)",
-     "Manual 4, LIJST 1: each CTRL key types its word; the word is kept in a RAM table that is changed with POKE (`POKE (@44A1,n)` for CTRL-A and so on, one address per letter from `$44A1` to `$44BA`). "
-     "CTRL-C, D, I, R, T and W are editor keys (previous table). The addresses are those printed in the manual.",
+     "Manual 4, LIJST 1: each [[CNTL]] key types its word; the word is kept in a RAM table that is changed with POKE (`POKE (@44A1,n)` for [[CNTL-A]] and so on, one address per letter from `$44A1` to `$44BA`). "
+     "[[CNTL-C]], [[CNTL-D]], [[CNTL-I]], [[CNTL-R]], [[CNTL-T]] and [[CNTL-W]] are editor keys (previous table). The addresses are those printed in the manual.",
      ("Key", "Word", "Address"),
-     [("CTRL-A", "AUTO", "$44A1"), ("CTRL-B", "RENUMBER", "$44A2"), ("CTRL-E", "EDIT", "$44A5"), ("CTRL-F", "FORMAT", "$44A6"), ("CTRL-G", "GOTO", "$44A7"),
-      ("CTRL-H", "INPUT", "$44A8"), ("CTRL-J", "J-ON", "$44AA"), ("CTRL-K", "KEY", "$44AB"), ("CTRL-L", "LIST", "$44AC"), ("CTRL-M", "MUSIC", "$44AD"),
-      ("CTRL-N", "NOISE", "$44AE"), ("CTRL-O", "CPOS", "$44AF"), ("CTRL-P", "PRINT", "$44B0"), ("CTRL-Q", "QUIT", "$44B1"), ("CTRL-S", "SCREEN", "$44B3"),
-      ("CTRL-U", "RUN", "$44B5"), ("CTRL-V", "VOLUME", "$44B6"), ("CTRL-X", "BLOAD", "$44B8"), ("CTRL-Y", "COLOR", "$44B9"), ("CTRL-Z", "BSAVE", "$44BA")]),
+     [("CNTL-A", "AUTO", "$44A1"), ("CNTL-B", "RENUMBER", "$44A2"), ("CNTL-E", "EDIT", "$44A5"), ("CNTL-F", "FORMAT", "$44A6"), ("CNTL-G", "GOTO", "$44A7"),
+      ("CNTL-H", "INPUT", "$44A8"), ("CNTL-J", "J-ON", "$44AA"), ("CNTL-K", "KEY", "$44AB"), ("CNTL-L", "LIST", "$44AC"), ("CNTL-M", "MUSIC", "$44AD"),
+      ("CNTL-N", "NOISE", "$44AE"), ("CNTL-O", "CPOS", "$44AF"), ("CNTL-P", "PRINT", "$44B0"), ("CNTL-Q", "QUIT", "$44B1"), ("CNTL-S", "SCREEN", "$44B3"),
+      ("CNTL-U", "RUN", "$44B5"), ("CNTL-V", "VOLUME", "$44B6"), ("CNTL-X", "BLOAD", "$44B8"), ("CNTL-Y", "COLOR", "$44B9"), ("CNTL-Z", "BSAVE", "$44BA")]),
 ]
 POINTERS = [  # name, address (fixed), points_to
     ("START", 0x5000, "Entry of F&M BASIC: `CALL (@5000)` starts it, after loading and after RT and the space bar."),
     ("IMAGE_START", 0x4800, "Start of the 8 KB image of the program in RAM (`$4800-$67FF`; INFERRED from the position of the banner in the image)."),
     ("WORD_TABLE", 0x4BC7, "Table of the 34 words: four hex digits (handler address) and the word, 10 bytes each."),
-    ("FUNCTION_KEYS", 0x44A1, "Table of the words of the function keys, one byte per key CTRL-A (`$44A1`) to CTRL-Z (`$44BA`)."),
+    ("FUNCTION_KEYS", 0x44A1, "Table of the words of the function keys, one byte per key [[CNTL-A]] (`$44A1`) to [[CNTL-Z]] (`$44BA`)."),
 ]
 OPEN_QUESTIONS = [
     ("How exactly are the new words stored? The three example tape files show `CALL (@6265)`, `CALL (@5E01)` and `USR (@5E8D)`, so the numbers 1-34 of the manual's list seem to be only an index of the word table, not tokens. The word table marks POINT, TYP, JOY1 and JOY2 with a byte `$01` after the word (the functions: they use USR); only TYP is confirmed by an example file. Does the listing show the word again, and what are the other bytes after the words (`$00 $01` after TYP)?", 0, None),
@@ -372,7 +372,7 @@ def generate():
             if e["name"] == "LIST":
                 diffn = "The listing stops and goes on again with the space bar."
             else:
-                diffn = ("Shows line X with the cursor on its first digit and corrects it with the joystick and the CTRL keys of the screen editor; CR puts the line back "
+                diffn = ("Shows line X with the cursor on its first digit and corrects it with the joystick and the [[CNTL]] keys of the screen editor; CR puts the line back "
                          "in memory (the COMX EDIT opens the line for character editing).")
             w(row("entry", dict(id=eid, layer_id=L_FM, name=e["name"], category_id=cat, operation="REPLACE", redefines_id=core_ids[e["name"]],
                                 description=e["descr"], difference_notes=diffn, notes=note, usage_mode="DIRECT", implemented=1)))

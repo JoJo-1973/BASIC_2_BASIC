@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -125,15 +125,15 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing). <small>Parameter: <code class="par">item</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing). <small>Parameter: <code class="par">item</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>SYNTAX</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
-      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]). <span class="tag warning">to verify</span></td></tr>
+      <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>RANGE</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing). <small>Parameter: <code class="par">item</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
@@ -155,15 +155,15 @@
 <h2>Examples</h2>
 <figure class="example">
 <h3>One variable <span class="tag warning">to verify</span></h3>  <pre>INPUT A</pre>
-<figcaption>[1] p. 11.
+<figcaption><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></span>.
 <small>Source: Preliminary Apple BASIC Users Manual, 11.</small></figcaption></figure>
 <figure class="example">
 <h3>With a prompt <span class="tag warning">to verify</span></h3>  <pre>INPUT &#34;ENTER A,A$,B(3)&#34;, A,A$,B(3)</pre>
-<figcaption>[1] p. 11 (the prompt is followed by a comma).
+<figcaption><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></span> (the prompt is followed by a comma).
 <small>Source: Preliminary Apple BASIC Users Manual, 11.</small></figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: <code>*** SYNTAX ERR</code> and RETYPE LINE (INFERRED [8]). Answers are separated by a comma or RETURN; if an item is a string they must be separated by RETURN [1] p. 10.</p></div>
+<div class="md"><p>The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: <code>*** SYNTAX ERR</code> and RETYPE LINE (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>). Answers are separated by a comma or RETURN; if an item is a string they must be separated by RETURN <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></span>.</p></div>
 
 <h2>Sources</h2>
 <ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
@@ -179,8 +179,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

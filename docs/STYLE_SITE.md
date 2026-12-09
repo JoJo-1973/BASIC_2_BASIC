@@ -23,6 +23,27 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
   (`python build_site.py` or `python rebuild_all.py`).
 - G5 All texts of the site, DB and code are in English; unverified facts are marked, never guessed.
 
+- G6 A reference ([n], also "[1] pp. 1-2") shows the details of the source (title, author, publisher, year, URL, pages cited)
+  when the cursor is over it; the pages never stay in the running text. `[n]` is the source whose id is the first id of the
+  system's block + n (2026-12-06). The block is the one of the dialect's id, or of the machine's for a machine page; the first
+  systems whose own rows have small ids are listed in `SOURCE_BLOCKS` of `build_site.py`. The rule holds on every page of the
+  site; `tests/site_rules.py` scans all pages for references, `[[KEY]]` and backticks left as text.
+- G7 What the user types is set apart from the running text. In the texts of the data: commands, reserved and ignored characters
+  between backticks (`E000R`) are shown highlighted; a key to press between double brackets ([[CR]], [[RESET]]) is shown as a
+  key cap. Example: Press [[RESET]], type `E000R`, then press [[CR]] (2026-12-06, style B of the mock-up).
+
+- G8 The name of a key is the one the machine's keyboard and the dialect's descriptions use (RETURN, CNTL, ALT MODE), taken from
+  `key_code`; the standard ASCII name (CR, ESC) is only the fallback when the machine has no such key. Everywhere a key is
+  shown it is a key cap, in the Key column of the UI table too (2026-12-06).
+
+- G9 Key | Effect table: the Key column lists every name of the key, one per line (← and SHIFT + O are two lines); the Effect
+  never repeats the key name that the Key column has (2026-12-06). The check G7 looks in the running text for commands and key
+  names that are not marked.
+
+- G10 What the computer answers (READY, the output of HELLO, error messages as printed) is written between double braces in the
+  texts of the data, {{READY}}, and shown with a green tint, apart from commands and keys; a block of several lines is a fenced
+  block marked output (three backticks followed by the word output). Style B of the mock-up (2026-12-06).
+
 ## Text
 - T1 Never a "More" button or any collapsed part of a description. Descriptions show the first sentences only, the rest is
   not shown on that page (2026-12-05).
@@ -36,14 +57,22 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
   peripherals they connect. A module with several firmware has one section for each, titled "<module name> – <firmware name>" (2026-12-05).
 - M3 Every firmware section has exactly the sub-sections Description, UI, General syntax, Commands, in this order. An empty one
   shows the text "None".
-- M4 Description: first sentences of the description (never `firmware.notes` as a whole: what matters in the notes must become
-  structured data, shown in its table; decision 2026-12-05), connection facts (connected to, requires, enables the dialect), the
-  ROM/memory map as a small table (Range, Content; also non-contiguous blocks).
-- M5 UI: one paragraph (prompt, buffer, overflow), table Key | Effect (key names, no codes), one paragraph for the error effect.
-  No other tables; the one-off tables of a layer are not shown on the machine page.
-- M6 General syntax: what a line is, table Values (Type | Form | Rule), table Special characters (only for firmware with a
-  parsing mode), table State, matrix commands/state, and the table "Calls that run no command" when the firmware has some.
-  No "Grammar of the line" section (removed 2026-12-05).
+- M4 Description: first sentences of the description (never `firmware.notes` as a whole), connection facts (connected to,
+  requires, enables the dialect) and always the table ROM range | Content: where the firmware is mapped and what is there,
+  never an empty Content; a firmware in non-contiguous blocks, or in contiguous blocks with different contents, has one row for
+  each. Data form: `rom_range = "$C000-$CFFF (Monitor), $D000-$D3FF (Print driver)"`; without a stated content the row shows the
+  name of the firmware, with no range "not recorded" (2026-12-06).
+- M5 UI: only the interaction with the user, usually through the keyboard: how commands are entered, editing keys (one
+  paragraph: prompt, buffer, overflow), table Key | Effect (key names, never codes like $04), one paragraph for the error effect.
+  No other tables; the one-off tables of a layer are not shown on the machine page (2026-12-06).
+- M6 General syntax: a short description (what a line is), then only the tables that apply (2026-12-06):
+  Values (Type | Form | Rule) only when the firmware is used by typing a line or a call with values (a monitor, DOS-like
+  commands, CALL statements), otherwise absent; Special characters (Character | Role) only when the firmware reads a typed line
+  with reserved or ignored characters (not for CARD/CALL firmware), each character in its own mark; "What the firmware
+  remembers" only when the firmware keeps something between commands: first a paragraph that says what it is for
+  (`firmware.state_description`), then the table Kept | Set by | Used by | Starts as (only what lives between commands, not
+  what lives within a line). Without the paragraph neither is shown. No table "Commands and state", no "Grammar of the line".
+  The table "Calls that run no command" stays when the firmware has some. A firmware with none of these shows "None".
 - M7 Commands table: Command (evidence mark beside the name) | Syntax | Description | Action. No Ev. column, no rebuilt-syntax
   boxes. Syntax column never wraps and lists every way to run the command, one per line. Action only when the firmware is not
   a MONITOR and some command has an action; several actions one under the other.

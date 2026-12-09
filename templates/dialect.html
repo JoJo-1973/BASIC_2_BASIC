@@ -631,7 +631,7 @@
 {% if x.t.description %}<div class="md">{{ x.t.description|md }}</div>{% endif %}
 <table>
   <thead><tr>{% for h in x.columns %}<th>{{ h }}</th>{% endfor %}</tr></thead>
-  <tbody>{% for r in x.rows %}<tr>{% for v in r %}<td>{{ v or '' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  <tbody>{% for r in x.rows %}<tr>{% for v in r %}<td>{{ (v or '')|mdi }}</td>{% endfor %}</tr>{% endfor %}</tbody>
 </table>
 {% endcall %}
 {% endfor %}

@@ -1,6 +1,6 @@
 ---
 owner: chat "Dartmouth" with chat "Test e verifica esempi" (consolidated by "Documentazione" 2026-12-06)
-scope: Dartmouth examples and tests on DTSS-Win: examples from DTSS-Win, suite T001-T243 status, verified flags, open differences, Tassonomia placement of Telebasic rev. 1
+scope: Dartmouth examples and tests on DTSS-Win: examples from DTSS-Win, suite T001-T290 status, verified flags, open differences, Tassonomia placement of Telebasic rev. 1
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
@@ -32,6 +32,7 @@ Suite procedure: `tests/PROCEDURE.md` (chat "Test e verifica esempi"); results `
 - Test chat report T001-T267 (2026-12-01): 83 PASS, 2 FAIL (T004 END #1 without line numbers gives ILLEGAL NUMBER; T027 `(-2)^3` prints -8 vs the manual's 8), 8 NOT TESTABLE (T040-T047, 3rd-edition features), 174 OBSERVED. All INFERRED/OBSERVED.
 - Links INCORRECT FORMAT for GO TO, GOSUB, NEXT, INPUT, ILLEGAL VARIABLE for DIM and TOO MUCH DATA come from the compiler listing (item 3 of `ge235-compiler-analysis.md`) and are not confirmed by the programs of the suite (other forms may trigger them).
 - After verified = 1 (see below) the export was regenerated: 236 programs T001..T236; 52 PASS, 2 FAIL (T001 END #1, T008 power), 8 NOT TESTABLE (T010-T012, T014-T018), 174 OBSERVED; then new cases T237..T243 appended (243 in all). The verified error rows stay exported (cases of `tests.json`).
+- DIM limit bisected on DTSS-Win (2026-12-06, cases T244..T290 appended at the end of `tests.json`; suite now 290 rows: 52 PASS, 228 OBSERVED, 8 NOT TESTABLE, 2 FAIL): see `dartmouth-limits-and-errors.md`.
 - Rule: warn the test chat before adding or removing examples in the middle of `data/dartmouth.py` (names Tnnn shift, because verified examples are left out of the export).
 - The 2 FAIL are kept: expected stays the manual's, the difference is in the note, by the user's choice.
 

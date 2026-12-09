@@ -101,10 +101,86 @@ def check_machine(path):
                     if h[:3] != ["Command", "Syntax", "Description"] or h[3:] not in ([], ["Action"]):
                         fail("M7", name, "%s Commands table has columns %s" % (s["id"], h))
     text = path.read_text(encoding="utf-8")
+    n_desc = text.count("<summary>Description</summary>")
+    n_rom = len(re.findall(r'<table class="small rom">', text))
+    if n_desc != n_rom:
+        fail("M4", name, "%d Description sections but %d ROM range tables" % (n_desc, n_rom))
+    for tbl in re.findall(r'<table class="small rom">(.*?)</table>', text, re.S):
+        if not re.search(r"<th>ROM range</th>\s*<th>Content</th>", tbl):
+            fail("M4", name, "the ROM table must have the columns ROM range | Content")
+        for rng, what in re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", tbl, re.S):
+            if not re.sub(r"<[^>]+>", "", what).strip():
+                fail("M4", name, "ROM range %s has no content" % re.sub(r"<[^>]+>", "", rng))
+    for ui in re.findall(r"<summary>UI</summary>(.*?)</details>", text, re.S):
+        for key in re.findall(r"<tr><td>(.*?)</td><td>", ui, re.S):
+            names = re.findall(r"<kbd[^>]*>(.*?)</kbd>", key)
+            what = re.sub(r"<[^>]+>", "", re.search(r"<tr><td>%s</td><td>(.*?)</td></tr>" % re.escape(key), ui, re.S).group(1)).strip()
+            for nm in names:
+                if what.upper().startswith(nm.upper() + ":") or what.upper().startswith(nm.upper() + " ("):
+                    fail("G9", name, "the effect repeats the key name '%s' that the Key column has" % nm)
+            if not key.strip().startswith("<kbd"):
+                fail("G7", name, "UI key not shown as a key cap: %s" % re.sub(r"<[^>]+>", "", key))
+            if re.fullmatch(r"\s*(<code>)?\$[0-9A-Fa-f]{2}(</code>)?\s*", key):
+                fail("M5", name, "UI key shown as a code (%s): use the key name" % re.sub(r"<[^>]+>", "", key))
+    for bad, rule in (("Commands and state", "M6"), ("<h4>State</h4>", "M6")):
+        if bad in text:
+            fail(rule, name, "'%s' is replaced by 'What the firmware remembers'" % bad)
+    for code in re.findall(r"<code>([^<]*)</code>", "".join(re.findall(r"<h4>Special characters</h4>(.*?)</table>", text, re.S))):
+        if " " in code.strip() and not re.fullmatch(r"\$[0-9A-Fa-f]+ \u2013 \$[0-9A-Fa-f]+", code.strip()):
+            fail("M6", name, "Special characters: each character has its own mark, found '%s'" % code)
+    for fw in re.findall(r"<!-- state-description-missing: (\w+) -->", text):
+        fail("M12", name, "%s keeps state but has no firmware.state_description (the paragraph that says what it is for)" % fw)
     for bad, rule in (("Grammar of the line", "M6"), ("Unicode coverage of the character sets", "M9"),
                       ("Hardware tables", "M9")):
         if bad in text:
             fail(rule, name, "'%s' must not appear on the machine page" % bad)
+
+
+TYPED_WORDS = {"RETURN", "ESC", "TAB", "SHIFT", "CNTL", "CTRL", "SPACE"}
+
+
+def check_typed(path):
+    """G7: the commands of the page, the keys and the words typed or answered by the computer must be marked in the running
+    text. Looks, outside <code>, <kbd> and tags, for the first words of the syntaxes of the Commands tables and key names."""
+    name = path.name
+    text = path.read_text(encoding="utf-8")
+    words = set(TYPED_WORDS)
+    for tbl in re.findall(r'<table class="small commands">(.*?)</table>', text, re.S):
+        for syn in re.findall(r"<tr><td[^>]*>.*?</td>\s*<td>(.*?)</td>", tbl, re.S):
+            for code in re.findall(r"<code>(.*?)</code>", syn, re.S):
+                m = re.match(r"([A-Z][A-Z0-9$]{2,})\b", re.sub(r"<[^>]+>", "", code).replace("&lt;", "<"))
+                if m:
+                    words.add(m.group(1))
+    titles = " ".join(re.findall(r'<span class="sec-title">(.*?)</span>', text, re.S))
+    words = {w for w in words if not re.search(r"\b%s\b" % re.escape(w), titles)}       # a name of a card or firmware, not a command
+    found = {}
+    for block in re.findall(r"<summary>(?:Description|UI|General syntax|Commands(?: <small>\d+</small>)?)</summary>(.*?)</details>", text, re.S):
+        block = re.sub(r'<span class="ref-tip">.*?</span></span>', "", block, flags=re.S)
+        block = re.sub(r"<code[^>]*>.*?</code>|<kbd[^>]*>.*?</kbd>|<h4>.*?</h4>|<th>.*?</th>|<[^>]+>", " ", block, flags=re.S)
+        for w in re.findall(r"\b[A-Z][A-Z0-9$]{2,}\b", block):
+            if w in words:
+                found[w] = found.get(w, 0) + 1
+    if found:
+        fail("G7", name, "not marked in the text (commands between backticks, keys between [[ ]]): %s" %
+             ", ".join("%s x%d" % kv for kv in sorted(found.items())))
+
+
+def check_text_everywhere():
+    """G6/G7 on every page of the site: in the running text (outside code, key caps, listings and the tips of references) no
+    reference [n] left as text, no pages after a reference, no [[KEY]] and no Markdown backticks that were not turned into marks."""
+    for path in sorted(SITE.rglob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        text = re.sub(r'<span class="ref"[^>]*>\[\d+\]<span class="ref-tip">.*?</span></span>', " ", text, flags=re.S)
+        text = re.sub(r"<script.*?</script>|<style.*?</style>|<pre.*?</pre>|<code[^>]*>.*?</code>|<kbd[^>]*>.*?</kbd>|<[^>]+>", " ", text, flags=re.S)
+        rel = str(path.relative_to(SITE))
+        for rule, rx, msg in (("G6", r"\[\d{1,3}\]", "reference left as text"),
+                              ("G7", r"\[\[[^\]]{1,24}\]\]", "key not turned into a key cap"),
+                              ("G7", r"`", "Markdown backtick left in the text"),
+                              ("G10", r"\{\{[^{}]{1,80}\}\}", "answer {{...}} not turned into a mark")):
+            ms = [m for m in re.finditer(rx, text)]
+            if ms:
+                m = ms[0]
+                fail(rule, rel, "%s (%d times), e.g. '%s'" % (msg, len(ms), re.sub(r"\s+", " ", text[max(0, m.start() - 40):m.end() + 20]).strip()))
 
 
 def check_all_pages():
@@ -114,11 +190,33 @@ def check_all_pages():
             fail("T1", str(path.relative_to(SITE)), "a 'More' toggle is not allowed")
 
 
+def check_refs():
+    """G6: the pages cited in a reference are in its tip, never in the running text."""
+    for sub in ("machines", "dialects"):
+        for path in (SITE / sub).glob("*.html"):
+            text = re.sub(r'<span class="ref-tip">.*?</span></span>', "</span>", path.read_text(encoding="utf-8"), flags=re.S)
+            text = re.sub(r"<code[^>]*>.*?</code>|<[^>]+>", "", text, flags=re.S)
+            m2 = re.search(r"\[\[[^\[\]]{1,24}\]\]", text)
+            if m2:
+                fail("G7", "%s/%s" % (sub, path.name), "key not turned into a key cap: '%s'" % m2.group(0))
+            m = re.search(r"\[\d+\][,;]?\s*pp?\.\s*\d+", text)
+            if m:
+                fail("G6", "%s/%s" % (sub, path.name), "pages in the running text: '%s'" % m.group(0))
+
+
 def check_css():
     css = (ROOT / "static" / "style.css").read_text(encoding="utf-8")
     m = re.search(r"\.readable\s*\{([^}]*)\}", css)
     if m and "max-width" in m.group(1):
         fail("T2", "style.css", ".readable must not have a max-width")
+    if ".ref:hover .ref-tip" not in css:
+        fail("G6", "style.css", "the details of a reference must show when the cursor is over it")
+    if "samp.answer" not in css:
+        fail("G10", "style.css", "what the computer answers ({{READY}} in the data) must be set apart (samp.answer)")
+    if "kbd" not in css:
+        fail("G7", "style.css", "a key to press ([[KEY]] in the data) must be shown as a key cap (kbd)")
+    if not re.search(r"\.sub p code", css):
+        fail("G7", "style.css", "what is typed (code) must be set apart from the running text")
     if not re.search(r"table\.commands td:nth-child\(2\)[^{]*\{[^}]*white-space:\s*nowrap", css):
         fail("M7", "style.css", "the Syntax column of the commands table must be nowrap")
 
@@ -140,7 +238,10 @@ def main():
     mpages = sorted((SITE / "machines").glob("*.html"))
     for path in mpages:
         check_machine(path)
+        check_typed(path)
     check_all_pages()
+    check_refs()
+    check_text_everywhere()
     check_css()
     check_actions()
     for f in FAILS:

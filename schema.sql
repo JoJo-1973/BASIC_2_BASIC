@@ -1753,7 +1753,10 @@ CREATE TABLE firmware (
     name        TEXT    NOT NULL,
     kind        TEXT    NOT NULL DEFAULT 'MONITOR'
                 CHECK (kind IN ('MONITOR','LOADER','OPERATING_SYSTEM','CARD_ROM','OTHER')),
-    rom_range   TEXT,                             -- e.g. '$FF00-$FFFF'; NULL = not known
+    -- Where the firmware is mapped: '$FF00-$FFFF'; NULL = not known. With several blocks, one per comma, each with its
+    -- content in brackets: '$C000-$CFFF (Monitor), $D000-$D3FF (Print driver)'. The site builds from it the table
+    -- ROM range | Content of the firmware Description (no content in brackets = the row shows the firmware name).
+    rom_range   TEXT,
     -- When the firmware executes what is typed: IMMEDIATE = each command as soon as it is recognized, without
     -- checking the rest of the line (the Apple-1 monitor: a line with an error at the end has already executed the
     -- commands before it, so a whole line is never "valid" or "invalid"); WHOLE_LINE = the line is analyzed
@@ -1770,6 +1773,9 @@ CREATE TABLE firmware (
     input_buffer_size INTEGER CHECK (input_buffer_size > 0),
     overflow_effect  TEXT,
     description TEXT,                             -- what the firmware is and does, a few lines (Markdown); notes are for the details
+    -- What the state kept between commands is for (Markdown, one paragraph): the site shows it above the table of the state
+    -- (firmware_state, firmware_command_state). NULL = none written; a firmware with state needs it (site rule M6/M12).
+    state_description TEXT,
     notes       TEXT,                             -- Markdown
     CHECK (machine_id IS NOT NULL OR hardware_module_id IS NOT NULL)
 ) STRICT;

@@ -50,7 +50,7 @@ SOURCES = [
     (SRC_TAPE, "Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)", None,
      "deramp.com", None, "OTHER", None,
      "Memory dump of 4480 bytes loaded at 0000H, after 27 NUL bytes and the sync byte 6AH. The archive's curator patched "
-     "it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), ESC after BYTES FREE "
+     "it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), ESC after {{BYTES FREE}} "
      "replaced by NUL (readme). A second patched copy for the 88-2SIO differs in 24 bytes, all for the serial board. "
      "Local copies in data/sources/altair/ (amateur source)."),
     (SRC_MAP, "Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md)", "BASIC 2 BASIC, chat \"Altair BASIC\"",
@@ -107,7 +107,7 @@ MACHINE_MODULES = [
 DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC 1.0", version="1.0",
                author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                notes="The first BASIC for the Altair, announced in the April 1975 issue of \"Computer Notes\" (readme [2]); "
-                     "start-up banner \"8080 BASIC VER 1.0\" [1]. Prompt READY, SCRATCH instead of NEW. Numbers only (no "
+                     "start-up banner {{8080 BASIC VER 1.0}} [1]. Prompt {{READY}}, SCRATCH instead of NEW. Numbers only (no "
                      "string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; "
                      "for 1.0 in particular they are not stated by the sources read.")
 LAYER = dict(id=ID + 1, code="ALTAIR_BASIC_1_0_core", name="Altair BASIC 1.0", kind="CORE",
@@ -184,8 +184,8 @@ PARAMETER_KINDS = [
 # ---------------------------------------------------------------------
 MEMORY_AREAS = [
     ("PROGRAM", "$00 (the byte before TXTTAB)", "$00, $00 (a link of zero)",
-     "The program starts where the interpreter ends, according to the answer to WANT SIN-COS-ATN? at cold start: "
-     "117FH (Y), 1016H (A: ATN removed), 0FA0H (otherwise: SIN, COS and ATN removed) [3]."),
+     "The program starts where the interpreter ends, according to the answer to {{WANT SIN-COS-ATN?}} at cold start: "
+     "117FH (`Y`), 1016H (`A`: ATN removed), 0FA0H (otherwise: SIN, COS and ATN removed) [3]."),
     ("VARIABLES", "", "six $FF bytes (sentinel)",
      "Simple variables from VARTAB to ARYTAB, arrays from ARYTAB to STREND. CLEAR and DIM write six FFH bytes at "
      "STREND; before every statement the interpreter checks the first four, and gives OC if the stack has overwritten "
@@ -378,9 +378,9 @@ ENTRY_ERRORS = {
     "LOG": [EE("FC", "The argument is 0 or negative.")],
     "EXP": [EE("OV", "The result is too large.")],
     "USR": [EE("FC", "Always, unless the program has patched the jump at 004BH (by default it jumps to the FC error).")],
-    "SIN": [EE("FC", "SIN was removed at cold start (answer other than Y or A to WANT SIN-COS-ATN?).")],
-    "COS": [EE("FC", "COS was removed at cold start (answer other than Y or A to WANT SIN-COS-ATN?).")],
-    "ATN": [EE("FC", "ATN was removed at cold start (answer other than Y to WANT SIN-COS-ATN?).")],
+    "SIN": [EE("FC", "SIN was removed at cold start (answer other than `Y` or `A` to {{WANT SIN-COS-ATN?}}).")],
+    "COS": [EE("FC", "COS was removed at cold start (answer other than `Y` or `A` to {{WANT SIN-COS-ATN?}}).")],
+    "ATN": [EE("FC", "ATN was removed at cold start (answer other than `Y` to {{WANT SIN-COS-ATN?}}).")],
     "/": [EE("/0", "The divisor is 0."), EE("OV", "The quotient is too large.")],
     "*": [EE("OV", "The product is too large.")],
     "^": [EE("FC", "Negative base with a non-integer exponent (the power is computed as EXP(y*LOG(x)))."),
@@ -447,7 +447,7 @@ LINE = dict(descr="Line number written in digits.", missing_line="ERROR")
 VAR = C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT"))
 LEFT = "LEFT"
 FLOAT = ("FLOAT32", None, None)
-STOPS_NOTE = ("It ends with a jump to READY, so in a program it also stops the run.")
+STOPS_NOTE = ("It ends with a jump to {{READY}}, so in a program it also stops the run.")
 
 ENTRIES = [
     # ------------------------------------------------------------ program
@@ -490,8 +490,8 @@ ENTRIES = [
         F(S(K("INPUT"), R(VAR, sep=",", att=True)),
           {"variable": dict(descr="Numeric variable or array element.")},
           [("IO_INPUT", "PARTIAL", "No prompt text")])],
-      notes="Prints `?` and a space, then reads a line; values are separated by commas. If the line has fewer values "
-            "than the variables, another `?` asks for the rest. The input line holds at most 69 characters: the 70th "
+      notes="Prints {{?}} and a space, then reads a line; values are separated by commas. If the line has fewer values "
+            "than the variables, another {{?}} asks for the rest. The input line holds at most 69 characters: the 70th "
             "cancels it. `_` deletes the last character, `@` cancels the line."),
     E("IF", "STATEMENT", "Compares two expressions; if the relation is true, goes to a line or executes a statement.", [
         F(S(K("IF"), P("a"), R(C(K("<"), K("="), K(">")), min=1, max=3, meaning="relation"), P("b"), K("THEN"),
@@ -527,10 +527,10 @@ ENTRIES = [
         F(S(K("NEXT"), O(P("variable", "NUM_VAR"))),
           {"variable": dict(descr="Must be the variable of the innermost loop; may be omitted.")},
           [("FLOW_NEXT", "FULL", "One variable only")])]),
-    E("END", "STATEMENT", "Ends the program and returns to READY.", [
+    E("END", "STATEMENT", "Ends the program and returns to {{READY}}.", [
         F(S(K("END")), actions=[("FLOW_END", "FULL", None)])],
       notes="Same routine as STOP; no message."),
-    E("STOP", "STATEMENT", "Stops the program and returns to READY.", [
+    E("STOP", "STATEMENT", "Stops the program and returns to {{READY}}.", [
         F(S(K("STOP")), actions=[("FLOW_STOP", "PARTIAL", "No message and no way to continue")])],
       notes="Same routine as END: the dispatch table points both to 0514H."),
     E("DIM", "STATEMENT", "Creates arrays with subscripts from 0 to n.", [
@@ -575,13 +575,13 @@ ENTRIES = [
             "verificare."),
     E("COS", "FUNCTION", "Cosine of x (radians).", [
         F(function("COS"), {}, [("MATH_COS", "FULL", None)], ret=("FLOAT32", -1, 1))],
-      notes="Can be removed at cold start to make room for the program (answer other than Y or A to WANT SIN-COS-ATN?)."),
+      notes="Can be removed at cold start to make room for the program (answer other than `Y` or `A` to {{WANT SIN-COS-ATN?}})."),
     E("SIN", "FUNCTION", "Sine of x (radians).", [
         F(function("SIN"), {}, [("MATH_SIN", "FULL", None)], ret=("FLOAT32", -1, 1))],
-      notes="Can be removed at cold start (answer other than Y or A to WANT SIN-COS-ATN?)."),
+      notes="Can be removed at cold start (answer other than `Y` or `A` to {{WANT SIN-COS-ATN?}})."),
     E("ATN", "FUNCTION", "Arctangent of x, in radians.", [
         F(function("ATN"), {}, [("MATH_ATN", "FULL", None)], ret=FLOAT)],
-      notes="Can be removed at cold start (answer other than Y to WANT SIN-COS-ATN?)."),
+      notes="Can be removed at cold start (answer other than `Y` to {{WANT SIN-COS-ATN?}})."),
     # ----------------------------------------------------------- operators
     E("^", "OPERATOR", "Power.", [
         F(binary("^"), {}, [("OP_POWER", "FULL", None)], assoc=LEFT, prec=3, op="ARITHMETIC", ret=FLOAT)],
@@ -638,7 +638,7 @@ EXAMPLES = {
                 "A number has a space before and after it; the comma moves to the next zone of 14 columns; TAB(5) "
                 "moves to column 5. " + NOT_RUN)],
     "INPUT": [X("Two values on one line", "10 INPUT A,B\n20 PRINT A+B\nRUN", "? 3,4\n 7 ",
-                "INPUT prints `?` and a space; the user types `3,4`. " + NOT_RUN)],
+                "INPUT prints {{?}} and a space; the user types `3,4`. " + NOT_RUN)],
     "IF": [X("Relation combined from two signs", "10 A=3\n20 IF A>=3 THEN 40\n30 PRINT \"NO\"\n40 PRINT \"YES\"",
              "YES", NOT_RUN),
            X("A false IF skips only up to the colon", "10 IF 1=2 THEN PRINT \"A\": PRINT \"B\"", "B",
@@ -675,9 +675,9 @@ EXAMPLES = {
               "The argument is not used. " + NOT_RUN)],
     "USR": [X("USR without a routine", "PRINT USR(0)", "?FC ERROR IN 0",
               "Until the jump at 004BH is patched, USR gives FC. " + NOT_RUN)],
-    "COS": [X("Cosine of 0", "PRINT COS(0)", " 1 ", "Needs Y or A at WANT SIN-COS-ATN?. " + NOT_RUN)],
-    "SIN": [X("Sine of 0", "PRINT SIN(0)", " 0 ", "Needs Y or A at WANT SIN-COS-ATN?. " + NOT_RUN)],
-    "ATN": [X("Arctangent of 0", "PRINT ATN(0)", " 0 ", "Needs Y at WANT SIN-COS-ATN?. " + NOT_RUN)],
+    "COS": [X("Cosine of 0", "PRINT COS(0)", " 1 ", "Needs `Y` or `A` at {{WANT SIN-COS-ATN?}}. " + NOT_RUN)],
+    "SIN": [X("Sine of 0", "PRINT SIN(0)", " 0 ", "Needs `Y` or `A` at {{WANT SIN-COS-ATN?}}. " + NOT_RUN)],
+    "ATN": [X("Arctangent of 0", "PRINT ATN(0)", " 0 ", "Needs `Y` at {{WANT SIN-COS-ATN?}}. " + NOT_RUN)],
     "^": [X("Power, left to right", "PRINT 2^3", " 8 ",
             "The power is computed through LOG and EXP, so the last digit may differ. " + NOT_RUN),
           X("Unary minus before the power", "PRINT -2^2", " 4 ", "The minus applies to 2 first: (-2)^2. " + NOT_RUN)],
@@ -711,10 +711,10 @@ LAYER_TABLES = [
     ("KEYBOARD_CODES", "COMPLETE", "The keyboard of the Teletype ASR-33 (non-parity), the console of the Altair 8800 "
                                    "(stated by the editor), copied from data/dartmouth.py. BASIC has no function to read "
                                    "a key: the codes reach the line editor of INPUT and of direct mode, which uses "
-                                   "RETURN, SHIFT + O (back arrow, delete) and SHIFT + P (@, cancel the line)."),
+                                   "[[RETURN]], [[SHIFT]] + [[O]] (back arrow, delete) and [[SHIFT]] + [[P]] (@, cancel the line)."),
     ("CONTROL_STRUCTURES", "PARTIAL", "FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not "
                                       "tested on an emulator and not checked against a manual."),
-    ("ERRORS", "COMPLETE", "Printed as `?` + code + ` ERROR IN ` + line number after a new line, e.g. `?SN ERROR IN 10` "
+    ("ERRORS", "COMPLETE", "Printed as `?` + code + ` ERROR IN ` + line number after a new line, e.g. {{?SN ERROR IN 10}} "
                            "(table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 "
                            "(INFERRED). Every code is raised somewhere in the code; the descriptions come from the "
                            "conditions, not from a manual."),
@@ -745,14 +745,14 @@ MACHINE_TABLES = [
 TTY_CONTROL = {
     4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
        "optional function contacts behind the printer can drive an external relay with it."),
-    5: ("ENQ (WRU)", "Starts the answerback drum", "CTRL + E, \"Who Are You\": the answerback drum, if fitted, sends "
+    5: ("ENQ (WRU)", "Starts the answerback drum", "[[CTRL]] + [[E]], \"Who Are You\": the answerback drum, if fitted, sends "
        "up to 20 coded characters; on some machines it also stops the tape reader."),
-    7: ("BEL", "Rings the bell", "CTRL + G."),
-    10: ("LF", "Line feed", "LINE FEED (CTRL + J): moves the paper up one line, the carriage stays where it is."),
-    13: ("CR", "Carriage return", "RETURN (CTRL + M): moves the carriage back to column 1 without moving the paper."),
-    17: ("DC1 (X-ON)", "Starts the tape reader", "CTRL + Q, TAPE ON."),
+    7: ("BEL", "Rings the bell", "[[CTRL]] + [[G]]."),
+    10: ("LF", "Line feed", "[[LINE FEED]] ([[CTRL]] + [[J]]): moves the paper up one line, the carriage stays where it is."),
+    13: ("CR", "Carriage return", "[[RETURN]] ([[CTRL]] + [[M]]): moves the carriage back to column 1 without moving the paper."),
+    17: ("DC1 (X-ON)", "Starts the tape reader", "[[CTRL]] + [[Q]], TAPE ON."),
     18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed."),
-    19: ("DC3 (X-OFF)", "Stops the tape reader", "CTRL + S, TAPE OFF."),
+    19: ("DC3 (X-OFF)", "Stops the tape reader", "[[CTRL]] + [[S]], TAPE OFF."),
     20: ("DC4", "Stops the tape punch", "TAPE PUNCH OFF."),
     127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
           "cancel a wrong character; the printer and the carriage ignore it."),
@@ -840,11 +840,11 @@ def tty_key_rows(layer_id, machine_id):
     for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
         c = ord(ch)
         add(ch, None, c)
-        add(ch, "CTRL", c - 0x40, "CTRL + letter: control code %d." % (c - 0x40))
+        add(ch, "CTRL", c - 0x40, "[[CTRL]] + letter: control code %d." % (c - 0x40))
         if ch in shifted_letter:
             sc = shifted_letter[ch]
-            add(ch, "SHIFT", sc, "SHIFT + %s gives the character printed above the key." % ch)
-            add(ch, "SHIFT + CTRL", sc - 0x40 if sc >= 0x40 else sc, "Note 7: SHIFT + CTRL + %s." % ch)
+            add(ch, "SHIFT", sc, "[[SHIFT]] + [[%s]] gives the character printed above the key." % ch)
+            add(ch, "SHIFT + CTRL", sc - 0x40 if sc >= 0x40 else sc, "Note 7: [[SHIFT]] + [[CTRL]] + [[%s]]." % ch)
     for ch in "123456789":
         add(ch, None, ord(ch))
         add(ch, "SHIFT", ord(ch) - 0x10)
@@ -854,13 +854,13 @@ def tty_key_rows(layer_id, machine_id):
         add(ch, None, plain)
         add(ch, "SHIFT", shifted)
     add("SPACE", None, 0x20, "SHIFT and CTRL are both locked out on this key.")
-    add("RETURN", None, 0x0D, "Dedicated key: the same code as CTRL + M.")
-    add("LINE FEED", None, 0x0A, "Dedicated key: the same code as CTRL + J.")
-    add("ESC", None, 0x1B, "The ESC key (note 6); also SHIFT + CTRL + K.")
+    add("RETURN", None, 0x0D, "Dedicated key: the same code as [[CTRL]] + [[M]].")
+    add("LINE FEED", None, 0x0A, "Dedicated key: the same code as [[CTRL]] + [[J]].")
+    add("ESC", None, 0x1B, "The [[ESC]] key (note 6); also [[SHIFT]] + [[CTRL]] + [[K]].")
     add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
         "not ESC ($1B).")
     add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL. In BASIC 1.0 it does not "
-        "delete: the key to delete is SHIFT + O (back arrow).")
+        "delete: the key to delete is [[SHIFT]] + [[O]] (back arrow).")
     add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
     add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
     add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).")
@@ -1205,9 +1205,9 @@ SOURCES += [
 ]
 DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair 8K BASIC 2.0", version="2.0 (8K)",
                 author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
-                notes="Banner \"ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]\"; the authors are named in the copyright text "
-                      "printed when A is the answer to MEMORY SIZE [6]. Year from the taxonomy node Altair BASIC "
-                      "(Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt OK, strings, DEF FN, "
+                notes="Banner {{ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]}}; the authors are named in the copyright text "
+                      "printed when `A` is the answer to {{MEMORY SIZE}} [6]. Year from the taxonomy node Altair BASIC "
+                      "(Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt {{OK}}, strings, DEF FN, "
                       "multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).")
 LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair 8K BASIC 2.0", kind="LAYER",
               author="Micro-Soft", year=1975,
@@ -1226,7 +1226,7 @@ DATA_TYPES2 = [
      "one; not MBF. Examples: 81 40 00 00 = 1, 7F 80 00 00 = -0.5, 80 58 B9 0C = LN 2 [6]."),
     ("STRING", "String", "$", "STRING", None, None, "0 to 255 characters", 4,
      "Kept as a 4-byte descriptor (length, unused byte, address of the characters); the characters are in the string "
-     "space (set at cold start by STRING SPACE, 200 bytes by default) or in the program text for a literal. Longer than "
+     "space (set at cold start by {{STRING SPACE}}, 200 bytes by default) or in the program text for a literal. Longer than "
      "255: LS."),
 ]
 STR_RULE = "a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored"
@@ -1291,8 +1291,8 @@ PARAMETER_KINDS2 = [
 
 MEMORY_AREAS2 = [
     ("PROGRAM", "$00 (the byte before TXTTAB)", "$00, $00 (a link of zero)",
-     "The program starts where the interpreter ends, according to the answer to WANT SIN-COS-TAN-ATN at cold start: "
-     "177FH (Y), 1722H (A: ATN removed), 16A0H (N: COS, SIN, TAN and ATN removed). The cold-start code is always "
+     "The program starts where the interpreter ends, according to the answer to {{WANT SIN-COS-TAN-ATN}} at cold start: "
+     "177FH (`Y`), 1722H (`A`: ATN removed), 16A0H (`N`: COS, SIN, TAN and ATN removed). The cold-start code is always "
      "overwritten [6]."),
     ("VARIABLES", "", "",
      "Simple variables (numbers, string descriptors, user functions) from VARTAB to ARYTAB, arrays from ARYTAB to "
@@ -1317,14 +1317,14 @@ MEMORY_POINTERS2 = [
     ("VARIABLES", "VARTAB", "START", 0x0240, 2, "LITTLE", None, "First simple variable.", "NUMERIC", None),
     ("VARIABLES", "ARYTAB", "START", 0x0242, 2, "LITTLE", None, "First array.", "NUMERIC_ARRAY", None),
     ("VARIABLES", "STREND", "END", 0x0244, 2, "LITTLE", None, "First byte after the arrays.", None, None),
-    ("VARIABLES", "STRBOT", "START", 0x0228, 2, "LITTLE", None, "Bottom of the string space (MEMSIZ - STRING SPACE answer).",
+    ("VARIABLES", "STRBOT", "START", 0x0228, 2, "LITTLE", None, "Bottom of the string space (MEMSIZ - {{STRING SPACE}} answer).",
      "STRING", None),
     ("VARIABLES", "FRETOP", "CURRENT", 0x022A, 2, "LITTLE", None,
      "Lowest string in use: new strings are allocated below it.", "STRING", None),
     ("VARIABLES", "TEMPPT", "OTHER", 0x0216, 2, "LITTLE", None,
      "Next free temporary string descriptor (three at 0218H-0223H; a fourth gives ST).", "STRING", None),
     ("OTHER", "MEMSIZ", "LIMIT", 0x0214, 2, "LITTLE", None, "Top of memory, also the top of the string space.", None,
-     "From the answer to MEMORY SIZE, or found by the memory test (empty answer)."),
+     "From the answer to {{MEMORY SIZE}}, or found by the memory test (empty answer)."),
     ("OTHER", "STKTOP", "START", 0x023C, 2, "LITTLE", None,
      "Initial stack pointer, reloaded by CLEAR, RUN and after every error.", None, None),
 ]
@@ -1338,7 +1338,7 @@ FEATURES2 = [
     ("TRUTH_TEST", "NONZERO", False, "IF tests the sign routine of the expression: any value other than 0 is true. AND, OR "
                                      "and NOT work bit by bit on 16-bit integers."),
     ("STRING_STORAGE", "Dynamic", False,
-     "Any length from 0 to 255 in the string space, whose size is set at cold start (STRING SPACE, 200 bytes by default); "
+     "Any length from 0 to 255 in the string space, whose size is set at cold start ({{STRING SPACE}}, 200 bytes by default); "
      "garbage collection when it is full."),
     ("FOR_NESTING_CHECK", "Yes", False,
      "NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none."),
@@ -1468,19 +1468,19 @@ ENTRIES2 = [
         F(S(K("LIST"), O(P("n", "LINE_NUMBER"))),
           {"n": dict(descr="First line to list; if it does not exist, the next one.", missing_line="NEXT_LINE")},
           [("PROG_LIST", "FULL", "No end line")])],
-      diff="CTRL-C stops the listing; at the end the prompt is OK.",
-      notes="Tokens are printed as their reserved words (04FDH). In a program it ends with a jump to OK, so it stops the run."),
+      diff="[[CTRL]] + [[C]] stops the listing; at the end the prompt is {{OK}}.",
+      notes="Tokens are printed as their reserved words (04FDH). In a program it ends with a jump to {{OK}}, so it stops the run."),
     E("CLEAR", "STATEMENT", "Clears variables, arrays and strings, restores the DATA pointer and empties the stack.", [
         F(S(K("CLEAR")), actions=[("VAR_CLEAR", "FULL", None)])],
-      diff="The program goes on after CLEAR (1.0 returned to READY); strings are cleared too.",
+      diff="The program goes on after CLEAR (1.0 returned to {{READY}}); strings are cleared too.",
       notes="Also cancels CONT."),
-    E("END", "STATEMENT", "Ends the program and returns to OK.", [F(S(K("END")), actions=[("FLOW_END", "FULL", None)])],
-      diff="Saves the line and the position for CONT; the prompt is OK.", notes="No message (05E7H)."),
-    E("STOP", "STATEMENT", "Stops the program with the message BREAK IN n; CONT resumes it.", [
+    E("END", "STATEMENT", "Ends the program and returns to {{OK}}.", [F(S(K("END")), actions=[("FLOW_END", "FULL", None)])],
+      diff="Saves the line and the position for CONT; the prompt is {{OK}}.", notes="No message (05E7H)."),
+    E("STOP", "STATEMENT", "Stops the program with the message {{BREAK IN n}}; CONT resumes it.", [
         F(S(K("STOP")), actions=[("FLOW_STOP", "FULL", None)])],
-      diff="Prints `BREAK IN n` and can be continued with CONT (1.0: no message, no CONT).",
-      notes="CTRL-C typed while a program runs does the same before the next statement."),
-    E("CONT", "STATEMENT", "Resumes a program stopped by STOP, END, CTRL-C or an empty INPUT.", [
+      diff="Prints {{BREAK IN n}} and can be continued with CONT (1.0: no message, no CONT).",
+      notes="[[CTRL]] + [[C]] typed while a program runs does the same before the next statement."),
+    E("CONT", "STATEMENT", "Resumes a program stopped by STOP, END, [[CTRL]] + [[C]] or an empty INPUT.", [
         F(S(K("CONT")), actions=[("FLOW_CONTINUE", "FULL", None)])],
       notes="CN when there is nothing to continue: after an error, after editing the program, after NEW or CLEAR."),
     E("LET", "STATEMENT", "Assigns the value of an expression to a variable or an array element.", [
@@ -1502,17 +1502,17 @@ ENTRIES2 = [
                 "`;` at the end suppresses the new line.")],
       diff="Strings and string expressions, SPC(; a positive number gets a space instead of a sign; a number that does not "
            "fit on the line starts a new one; the line is 72 columns.",
-      notes="After every new line NULL decides how many NUL characters are sent. CTRL-O typed at the terminal suppresses "
-            "the output until the next CTRL-O."),
+      notes="After every new line NULL decides how many NUL characters are sent. [[CTRL]] + [[O]] typed at the terminal suppresses "
+            "the output until the next [[CTRL]] + [[O]]."),
     E("INPUT", "STATEMENT", "Reads numbers or strings typed at the terminal.", [
         F(S(K("INPUT"), O(S(P("prompt", "STR_LITERAL"), L(";"))), R(SVAR, sep=",", att=True)),
           {"prompt": dict(descr="Text printed before the question mark."),
            "variable": dict(descr="Numeric or string variable, or an array element.")},
           [("IO_INPUT", "FULL", None)])],
       usage="PROGRAM",
-      diff="Prompt text, string variables, `??` for the rest of the values, `?REDO FROM START` and `?EXTRA IGNORED`; "
+      diff="Prompt text, string variables, {{??}} for the rest of the values, {{?REDO FROM START}} and {{?EXTRA IGNORED}}; "
            "refused in direct mode (ID); an empty answer stops the program.",
-      notes="Prints `? ` (after the prompt, if any) and reads a line of up to 71 characters. A string can be typed with or "
+      notes="Prints {{?}} and a space (after the prompt, if any) and reads a line of up to 71 characters. A string can be typed with or "
             "without quotes. An empty line stops the program like END (CONT resumes it)."),
     E("IF", "STATEMENT", "If the expression is not 0, goes to a line or executes the rest of the line.", [
         F(S(K("IF"), P("condition", "NUM_EXPR"), O(L(",")), C(S(K("THEN"), C(P("n", "LINE_NUMBER"), P("statement", "STATEMENT"))),
@@ -1595,14 +1595,14 @@ ENTRIES2 = [
             "more than 70 gives SN."),
     E("COS", "FUNCTION", "Cosine of x (radians).", [F(function("COS"), {}, [("MATH_COS", "FULL", None)],
                                                       ret=("FLOAT32", -1, 1))],
-      diff="Removed at cold start by the answer N to WANT SIN-COS-TAN-ATN.", notes="FC when removed."),
+      diff="Removed at cold start by the answer `N` to {{WANT SIN-COS-TAN-ATN}}.", notes="FC when removed."),
     E("SIN", "FUNCTION", "Sine of x (radians).", [F(function("SIN"), {}, [("MATH_SIN", "FULL", None)],
                                                     ret=("FLOAT32", -1, 1))],
-      diff="Removed at cold start by the answer N to WANT SIN-COS-TAN-ATN.", notes="FC when removed."),
+      diff="Removed at cold start by the answer `N` to {{WANT SIN-COS-TAN-ATN}}.", notes="FC when removed."),
     E("ATN", "FUNCTION", "Arctangent of x, in radians.", [F(function("ATN"), {}, [("MATH_ATN", "FULL", None)], ret=FLOAT)],
-      diff="Removed at cold start by the answers A and N to WANT SIN-COS-TAN-ATN.", notes="FC when removed."),
+      diff="Removed at cold start by the answers `A` and `N` to {{WANT SIN-COS-TAN-ATN}}.", notes="FC when removed."),
     E("TAN", "FUNCTION", "Tangent of x (radians).", [F(function("TAN"), {}, [("MATH_TAN", "FULL", None)], ret=FLOAT)],
-      notes="Computed as SIN(x)/COS(x) (1709H). Removed at cold start by the answer N to WANT SIN-COS-TAN-ATN."),
+      notes="Computed as SIN(x)/COS(x) (1709H). Removed at cold start by the answer `N` to {{WANT SIN-COS-TAN-ATN}}."),
     E("SQR", "FUNCTION", "Square root.", [F(function("SQR"), {"x": dict(descr="0 or more.")}, [("MATH_SQR", "FULL", None)],
                                             ret=FLOAT)],
       notes="Computed as x^0.5 (1512H): a negative argument gives FC like the power."),
@@ -1725,10 +1725,10 @@ ENTRY_ERRORS2 = {
     "ASC": [EE("FC", "Empty string.")],
     "LEFT$": [EE("FC", "Length 0.")], "RIGHT$": [EE("FC", "Length 0.")], "MID$": [EE("FC", "Position 0.")],
     "SQR": [EE("FC", "Negative argument (computed as x^0.5).")],
-    "TAN": [EE("FC", "TAN was removed at cold start (answer N to WANT SIN-COS-TAN-ATN)."),
+    "TAN": [EE("FC", "TAN was removed at cold start (answer `N` to {{WANT SIN-COS-TAN-ATN}})."),
             EE("/0", "COS(x) is 0.")],
-    "COS": [EE("FC", "COS was removed at cold start (answer N).")],
-    "SIN": [EE("FC", "SIN was removed at cold start (answer N).")],
+    "COS": [EE("FC", "COS was removed at cold start (answer `N`).")],
+    "SIN": [EE("FC", "SIN was removed at cold start (answer `N`).")],
     "ATN": [EE("FC", "ATN was removed at cold start (answer A or N).")],
     "USR": [EE("FC", "Always, unless the program has patched the dispatch entry at 004FH.")],
     "^": [EE("FC", "Negative base with a non-integer exponent."), EE("OV", "The result is too large.")],
@@ -1779,9 +1779,9 @@ EXAMPLES2 = {
                "Waits until bit 0 of port 0 is 0 (inverted by the third value), e.g. a character typed on the 88-SIO.",
                NR2)],
     "NULL": [X("Three NUL characters per new line", "NULL 3", "OK", NR2)],
-    "COS": [X("Cosine of 0", "PRINT COS(0)", " 1 ", "Needs Y or A at WANT SIN-COS-TAN-ATN. " + NR2)],
-    "SIN": [X("Sine of 0", "PRINT SIN(0)", " 0 ", "Needs Y or A at WANT SIN-COS-TAN-ATN. " + NR2)],
-    "ATN": [X("Arctangent of 0", "PRINT ATN(0)", " 0 ", "Needs Y at WANT SIN-COS-TAN-ATN. " + NR2)],
+    "COS": [X("Cosine of 0", "PRINT COS(0)", " 1 ", "Needs `Y` or `A` at {{WANT SIN-COS-TAN-ATN}}. " + NR2)],
+    "SIN": [X("Sine of 0", "PRINT SIN(0)", " 0 ", "Needs `Y` or `A` at {{WANT SIN-COS-TAN-ATN}}. " + NR2)],
+    "ATN": [X("Arctangent of 0", "PRINT ATN(0)", " 0 ", "Needs `Y` at {{WANT SIN-COS-TAN-ATN}}. " + NR2)],
     "TAN": [X("Tangent of 0", "PRINT TAN(0)", " 0 ", NR2)],
     "SQR": [X("Square root", "PRINT SQR(16)", " 4 ", "Computed as 16^0.5: the last digit may differ. " + NR2)],
     "RND": [X("Repeat the last number", "10 A=RND(1)\n20 PRINT A=RND(0)", "-1 ", "RND(0) gives the last number again. " + NR2)],
@@ -1816,8 +1816,8 @@ EXAMPLES2 = {
           X("Greater string", "PRINT \"B\">\"A\"", "-1 ", NR2, form=2)],
 }
 
-BASIC_IN2 = ("BASIC 2.0: the line editor ignores the codes below 20H and from 7DH up (not echoed, not stored); CTRL-C "
-             "(03H) stops a running program, CTRL-O (0FH) switches the output off and on.")
+BASIC_IN2 = ("BASIC 2.0: the line editor ignores the codes below 20H and from 7DH up (not echoed, not stored); [[CTRL]] + [[C]] "
+             "(03H) stops a running program, [[CTRL]] + [[O]] (0FH) switches the output off and on.")
 
 
 def character_code_rows2(layer_id, base_id):
@@ -1830,10 +1830,10 @@ def character_code_rows2(layer_id, base_id):
         if code == 13:
             notes += " BASIC 2.0: ends the input line; on output CR, LF and the NUL characters set by NULL."
         elif code == 3:
-            notes += " BASIC 2.0: CTRL-C, checked before every statement and while listing: stops the program (BREAK IN n)."
+            notes += " BASIC 2.0: [[CTRL]] + [[C]], checked before every statement and while listing: stops the program ({{BREAK IN n}})."
             r.update(kind="CONTROL", action="Stops the running program", name="ETX")
         elif code == 15:
-            notes += " BASIC 2.0: CTRL-O switches the output off and on (020FH)."
+            notes += " BASIC 2.0: [[CTRL]] + [[O]] switches the output off and on (020FH)."
             r.update(kind="CONTROL", action="Switches the output off and on", name="SI")
         elif code == 7:
             notes += " BASIC 2.0: sent when the input line is full (71 characters)."
@@ -1860,13 +1860,13 @@ def tty_key_rows2(layer_id, machine_id):
 
 
 LAYER_TABLES2 = [
-    ("CHARACTER_CODES", "COMPLETE", "Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, CTRL-C and "
-                                    "CTRL-O have a role [6]."),
+    ("CHARACTER_CODES", "COMPLETE", "Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, [[CTRL]] + [[C]] and "
+                                    "[[CTRL]] + [[O]] have a role [6]."),
     ("KEYBOARD_CODES", "COMPLETE", "The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role "
                                    "in 2.0."),
     ("CONTROL_STRUCTURES", "PARTIAL", "FOR, GOSUB and the user function (DEF FN), read from the disassembly; not tested."),
     ("ERRORS", "COMPLETE", "18 codes in the table at 01A2H; printed as `?` + code + ` ERROR`, plus ` IN n` when a program "
-                           "runs, then OK. Every code is raised somewhere in the code; descriptions from the conditions."),
+                           "runs, then {{OK}}. Every code is raised somewhere in the code; descriptions from the conditions."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Table at 0079H: ^ 7FH, change of sign 7DH, * / 7BH, + - 79H, relational 64H, NOT "
                                         "5AH, AND 50H, OR 46H; equal precedences from left to right."),
     ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly (PTRGET 0B24H, arrays 0C4CH-0D25H, strings 0D73H)."),

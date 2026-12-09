@@ -6,8 +6,8 @@
 <title>Apple I BASIC Huston · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -1093,11 +1093,11 @@
   <tr><td>Integer</td><td></td>
       <td>integer</td>
       <td class="nowrap">[-32767, 32767]</td>
-      <td>16 bits, signed</td><td class="num">2</td><td>The only number type. The manual gives -32767 to 32767 [1] p. 4; a result outside gives &gt;32767 ERR. Division truncates. Stored in two bytes, little endian.</td></tr>
+      <td>16 bits, signed</td><td class="num">2</td><td>The only number type. The manual gives -32767 to 32767 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></span>; a result outside gives &gt;32767 ERR. Division truncates. Stored in two bytes, little endian.</td></tr>
   <tr><td>String</td><td><code>$</code></td>
       <td>string</td>
       <td class="nowrap">max 255 characters</td>
-      <td></td><td class="num"></td><td>A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to the manual [1] p. 6, 1 character in the code (INFERRED [8]).</td></tr>
+      <td></td><td class="num"></td><td>A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to the manual <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6, 1</span></span> character in the code (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   </tbody>
 </table>
 </div>
@@ -1113,19 +1113,19 @@
       <td>2</td>
       <td>2</td>
       <td><code>A, N, A1, T6</code></td>
-      <td>[1] p. 4. A numeric variable and an array of the same name are the same record: A is A(1).</td></tr>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></span>. A numeric variable and an array of the same name are the same record: A is A(1).</td></tr>
   <tr><td>Numeric array</td><td>Integer</td><td class="num">1</td>
       <td>One letter, or a letter followed by a digit</td>
       <td>2</td>
       <td>2</td>
       <td><code>N, B1</code></td>
-      <td>[1] pp. 4-5. DIM B(n) gives n elements, subscripts 1 to n; B(0) gives RANGE ERR; A(1) is the variable A. Without DIM an array has one element (INFERRED [8]).</td></tr>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5</span></span>. DIM B(n) gives n elements, subscripts 1 to n; B(0) gives RANGE ERR; A(1) is the variable A. Without DIM an array has one element (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr><td>String variable</td><td>String</td><td class="num">0</td>
       <td>One letter followed by $</td>
       <td>1</td>
       <td>1</td>
       <td><code>A$, N$</code></td>
-      <td>[1] pp. 4 and 6. A1$ and AB$ are rejected (INFERRED [8]).</td></tr>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4</span></span> and 6. A1$ and AB$ are rejected (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   </tbody>
 </table>
 <h3>Variables area in memory</h3>
@@ -1253,39 +1253,39 @@
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-BAD_BRANCH"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD BRANCH ERR</code></td><td>An attempt to branch to a non-existent line number [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** BAD BRANCH ERR</code></td><td>An attempt to branch to a non-existent line number <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-BAD_NEXT"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD NEXT ERR</code></td><td>A NEXT with no corresponding FOR [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** BAD NEXT ERR</code></td><td>A NEXT with no corresponding FOR <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-BAD_RETURN"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD RETURN ERR</code></td><td>An attempt to execute more RETURNs than previously executed GOSUBs [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** BAD RETURN ERR</code></td><td>An attempt to execute more RETURNs than previously executed GOSUBs <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-DIM"><td class="num"></td>
-      <td class="nowrap"><code>*** DIM ERR</code></td><td>An attempt to dimension a string or array that has been previously dimensioned [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** DIM ERR</code></td><td>An attempt to dimension a string or array that has been previously dimensioned <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-GT_255"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;255 ERR</code></td><td>A value restricted to the range 0 to 255 was outside it [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** &gt;255 ERR</code></td><td>A value restricted to the range 0 to 255 was outside it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-GT_32767"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;32767 ERR</code></td><td>A value entered or calculated was less than -32767 or greater than 32767 [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** &gt;32767 ERR</code></td><td>A value entered or calculated was less than -32767 or greater than 32767 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-GT_8_FORS"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;8 FORS ERR</code></td><td>More than 8 nested FOR loops [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** &gt;8 FORS ERR</code></td><td>More than 8 nested FOR loops <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-GT_8_GOSUBS"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;8 GOSUBS ERR</code></td><td>More than 8 nested GOSUBs [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** &gt;8 GOSUBS ERR</code></td><td>More than 8 nested GOSUBs <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-MEM_FULL"><td class="num"></td>
-      <td class="nowrap"><code>*** MEM FULL ERR</code></td><td>The memory needed for the program has exceeded the memory allotted [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** MEM FULL ERR</code></td><td>The memory needed for the program has exceeded the memory allotted <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>*** END ERR</code></td><td>The last statement executed was not an END [1] p. 14. The message table still holds NO END, but the code enters it three characters later (LDY #$34 at $E89E): END ERR, as in the manual (INFERRED [8]).</td></tr>
+      <td class="nowrap"><code>*** END ERR</code></td><td>The last statement executed was not an END <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>. The message table still holds NO END, but the code enters it three characters later (LDY #$34 at $E89E): END ERR, as in the manual (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr id="err-RANGE"><td class="num"></td>
-      <td class="nowrap"><code>*** RANGE ERR</code></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** RANGE ERR</code></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-RETYPE_LINE"><td class="num"></td>
-      <td class="nowrap"><code>RETYPE LINE</code></td><td>Illegal data typed in answer to an INPUT: the message asks for the item to be typed again [1] p. 14. Not in C, whose numeric INPUT does not work.</td></tr>
+      <td class="nowrap"><code>RETYPE LINE</code></td><td>Illegal data typed in answer to an INPUT: the message asks for the item to be typed again <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>. Not in C, whose numeric INPUT does not work.</td></tr>
   <tr id="err-STOPPED"><td class="num"></td>
-      <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line [1] p. 2. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td></tr>
+      <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></span>. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td></tr>
   <tr id="err-STRING"><td class="num"></td>
-      <td class="nowrap"><code>*** STRING ERR</code></td><td>An illegal string operation [1] p. 14 (e.g. A$(m) = ... with m beyond the length plus one: INFERRED [8]).</td></tr>
+      <td class="nowrap"><code>*** STRING ERR</code></td><td>An illegal string operation <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span> (e.g. A$(m) = ... with m beyond the length plus one: INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr id="err-STR_OVFL"><td class="num"></td>
-      <td class="nowrap"><code>*** STR OVFL ERR</code></td><td>The number of characters assigned to a string exceeded the dimensioned value [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** STR OVFL ERR</code></td><td>The number of characters assigned to a string exceeded the dimensioned value <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-SYNTAX"><td class="num"></td>
-      <td class="nowrap"><code>*** SYNTAX ERR</code></td><td>A syntactic or typing error [1] p. 14.</td></tr>
+      <td class="nowrap"><code>*** SYNTAX ERR</code></td><td>A syntactic or typing error <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>.</td></tr>
   <tr id="err-TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>*** TOO LONG ERR</code></td><td>The manual [1] p. 14 says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td></tr>
+      <td class="nowrap"><code>*** TOO LONG ERR</code></td><td>The manual <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span> says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td></tr>
   <tr id="err-TOO_MANY_PARENS"><td class="num"></td>
       <td class="nowrap"><code>*** TOO MANY PARENS ERR</code></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td></tr>
   </tbody>
@@ -1304,37 +1304,37 @@
 <td class="layer"></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 13.</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></span>.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
       <td><code>:</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 13.</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></span>.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 10 ("Implied LET").</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></span> ("Implied LET").</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Truth values</th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8]).</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5</span></span>. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
       <td><code>0</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 5.</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5</span></span>.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
       <td><code>NONZERO</code> <span class="tag warning">to verify</span></td>
-      <td>[1] p. 12: the statement after THEN is executed if the value is one; zero stops it.</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></span>: the statement after THEN is executed if the value is one; zero stops it.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Numbers</th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
       <td><code>Truncation</code> <span class="tag warning">to verify</span></td>
-      <td>The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested.</td>
+      <td>The only number is the integer: the quotient is truncated <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></span>. The direction for negative results was not tested.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
@@ -1349,11 +1349,11 @@
 <td class="layer"></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
       <td><code>Yes</code></td>
-      <td>[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></span> (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
       <td><code>Required</code></td>
-      <td>[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED [8]).</td>
+      <td><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></span> gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
       <td><code>Once, at FOR</code></td>
@@ -1383,7 +1383,7 @@
   <tr><th colspan="4">Screen output</th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
       <td><code>8 columns</code> <span class="tag warning">to verify</span></td>
-      <td>Five columns of eight characters [1] p. 11; the comma moves to the next one.</td>
+      <td>Five columns of eight characters <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></span>; the comma moves to the next one.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
       <td><code>No</code> <span class="tag warning">to verify</span></td>
@@ -1394,21 +1394,21 @@
   <tr><th colspan="4">Arrays</th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. The element A(1) is the variable A.</td>
+      <td>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6</span></span>. The element A(1) is the variable A.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Strings</th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Declared</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</td>
+      <td>DIM A$(n) sets the maximum length, from 1 to 255 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></span>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Subroutines</th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
       <td><code>Yes</code></td>
-      <td>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR [1] p. 14 (tested on the emulator).</td>
+      <td>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span> (tested on the emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
       <td><code>Yes</code></td>
@@ -1423,18 +1423,18 @@
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
       <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED [8]; the same in all four versions, not tested on a real machine).</td>
+      <td>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>; the same in all four versions, not tested on a real machine).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Variable types</th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
       <td><code>16-bit integer</code> <span class="tag warning">to verify</span></td>
-      <td>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 [1] p. 4.</td>
+      <td>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></span>.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
       <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string [1] p. 4, 6. No entry of the syntax table is a type declaration (checked in the keyword table [8]).</td>
+      <td>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4, 6</span></span>. No entry of the syntax table is a type declaration (checked in the keyword table <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
@@ -1449,7 +1449,7 @@
 <dialog class="panel" id="characters" aria-labelledby="characters-title">
   <header><h2 id="characters-title">Character codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><h3>Apple-1 display character set <small>Apple-1 · 7×8 pixels</small></h3>
-<div class="md note"><p>64 glyphs of the Signetics 2513 (CM2140), 5 x 7 dots in cells of 7 x 8 pixels (blank column on each side, blank top row), ASCII $20-$5F [12].</p></div><div class="scroll">
+<div class="md note"><p>64 glyphs of the Signetics 2513 (CM2140), 5 x 7 dots in cells of 7 x 8 pixels (blank column on each side, blank top row), ASCII $20-$5F <span class="ref" tabindex="0">[12]<span class="ref-tip"><b>Signetics 2513 character generator, version CM2140: glyph page of the datasheet</b><br>Signetics · Signetics</span></span>.</p></div><div class="scroll">
 <table class="glyphs" id="glyphs-300001" data-width="7" data-height="8">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
@@ -2274,7 +2274,7 @@
   <header><h2 id="screens-title">Screen codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">The values written in video memory and the glyph each one shows. A code missing from the grid is not used.</p>
 <h3>Apple-1: Apple-1 display character set <small>191 codes · 7×8 pixels</small></h3>
-<p class="note">Complete. The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) [11].</p><div class="scroll">
+<p class="note">Complete. The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) <span class="ref" tabindex="0">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></span>.</p><div class="scroll">
 <table class="glyphs" data-width="7" data-height="8">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
@@ -3556,15 +3556,15 @@
   <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
   <tr><td><kbd>SHIFT</kbd></td><td></td><td class="num"></td>
-      <td></td><td></td><td>Two keys (left and right) in parallel, wired to pin 21 (SHFT) of the MM5740 [9]. Changes the code of the keys marked in the table; the shift lock input (pin 20) is not connected.</td></tr>
+      <td></td><td></td><td>Two keys (left and right) in parallel, wired to pin 21 (SHFT) of the MM5740 <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>. Changes the code of the keys marked in the table; the shift lock input (pin 20) is not connected.</td></tr>
   <tr><td><kbd>CTRL</kbd></td><td></td><td class="num"></td>
-      <td></td><td></td><td>Wired to pin 19 (CNTRL) of the MM5740 [9]. With a letter it gives the code of the letter minus $40.</td></tr>
+      <td></td><td></td><td>Wired to pin 19 (CNTRL) of the MM5740 <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>. With a letter it gives the code of the letter minus $40.</td></tr>
   <tr><td><kbd>REPT</kbd></td><td></td><td class="num"></td>
-      <td></td><td></td><td>Repeat key: while it is held the character of the key pressed is generated again and again; it feeds the repeat clock input of the encoder (RPT CLK, pin 16) from a second 555 timer at about 2.43 Hz (INFERRED [9]).</td></tr>
+      <td></td><td></td><td>Repeat key: while it is held the character of the key pressed is generated again and again; it feeds the repeat clock input of the encoder (RPT CLK, pin 16) from a second 555 timer at about 2.43 Hz (INFERRED <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>).</td></tr>
   <tr><td><kbd>CLEAR SCREEN</kbd></td><td></td><td class="num"></td>
-      <td></td><td></td><td>Not a code and not in the matrix: the board has a clear-screen line on the connector, active when pulled to +5 V; it can be wired to one of the four blank keys of the board (INFERRED [9]). The Apple-1 video then clears the screen without any character.</td></tr>
+      <td></td><td></td><td>Not a code and not in the matrix: the board has a clear-screen line on the connector, active when pulled to +5 V; it can be wired to one of the four blank keys of the board (INFERRED <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>). The Apple-1 video then clears the screen without any character.</td></tr>
   <tr><td><kbd>RESET</kbd></td><td></td><td class="num"></td>
-      <td></td><td></td><td>Not a code: it joins the connector lines RSTA and RSTB and resets the 6502; the monitor prints a backslash [2][9].</td></tr>
+      <td></td><td></td><td>Not a code: it joins the connector lines RSTA and RSTB and resets the 6502; the monitor prints a backslash <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span><span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -3573,7 +3573,7 @@
 <dialog class="panel" id="program" aria-labelledby="program-title">
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> nothing.
-<strong>After:</strong> nothing. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program is at the top of the user memory: from the pointer PP ($CA/$CB) up to HIMEM ($4C/$4D), lines in ascending order, nothing before or after (the pointers are the limits). It grows downwards. HIMEM is 4096 and LOMEM 2048 after E000R. This is why a program is saved with the monitor as <code>4A.00FFW 800.FFFW</code> [1] p. 2.</p>
+<strong>After:</strong> nothing. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program is at the top of the user memory: from the pointer PP ($CA/$CB) up to HIMEM ($4C/$4D), lines in ascending order, nothing before or after (the pointers are the limits). It grows downwards. HIMEM is 4096 and LOMEM 2048 after E000R. This is why a program is saved with the monitor as <code>4A.00FFW 800.FFFW</code> <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></span>.</p>
 <h3>Pointers and boundaries</h3>
 <table class="pointers">
   <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -3752,52 +3752,60 @@
   <li><code>E000.EFFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
   <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
 </ol>
-<div class="md"><p>[1] p. 2: exit BASIC with RESET, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></span>: exit BASIC with RESET, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
 <div class="procedure" id="proc-APPLE1_CONCAT_STRINGS">
   <h3>Join two strings <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>B$(LEN(B$)+1) = A$</code></li>
 </ol>
-<div class="md"><p>There is no concatenation operator: the characters of A$ are assigned to the positions that follow the last character of B$ [1] p. 8. B$ must have room for both.</p></div><p><small>Carries out: <a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 8.</small></p></div>
+<div class="md"><p>There is no concatenation operator: the characters of A$ are assigned to the positions that follow the last character of B$ <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 8</span></span>. B$ must have room for both.</p></div><p><small>Carries out: <a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 8.</small></p></div>
 <div class="procedure" id="proc-APPLE1_LOAD_PROGRAM">
   <h3>Load a BASIC program from tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>C100R</code> <small>monitor</small></li>
   <li><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
   <li><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the program is loaded)</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
+<p>(the program is loaded)</p>
+</blockquote></small></li>
 </ol>
-<div class="md"><p>The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC or later, by exiting BASIC, loading and re-entering it at E2B3 [1] p. 2.</p></div><p><small>Carries out: <a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p>The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC or later, by exiting BASIC, loading and re-entering it at E2B3 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></span>.</p></div><p><small>Carries out: <a href="../actions.html#TAPE_LOAD" class="action-code">TAPE_LOAD</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
 <div class="procedure" id="proc-APPLE1_LOAD_BASIC">
   <h3>Load BASIC from tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>C100R</code> <small>monitor</small></li>
   <li><code>E000.EFFFR (do not hit RETURN yet)</code> <small>monitor</small></li>
   <li><code>Start the tape, then hit RETURN. A backslash is printed when BASIC is loaded.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E000R</code> <small>monitor</small> <small>→ &gt; (the BASIC prompt)</small></li>
+  <li><code>E000R</code> <small>monitor</small> <small>→ <blockquote>
+<p>(the BASIC prompt)</p>
+</blockquote></small></li>
 </ol>
-<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds [1] p. 1: press CLEAR SCREEN and RESET, put the tape in, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
+<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></span>: press CLEAR SCREEN and RESET, put the tape in, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
 <div class="procedure" id="proc-APPLE1_REENTER_BASIC">
   <h3>Re-enter BASIC without losing the program <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (the prompt: the program is intact)</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
+<p>(the prompt: the program is intact)</p>
+</blockquote></small></li>
 </ol>
-<div class="md"><p>After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program [1] p. 1.</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
+<div class="md"><p>After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></span>.</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
 <div class="procedure" id="proc-APPLE1_CONTINUE">
   <h3>Resume an interrupted program <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
 </ol>
-<div class="md"><p>A running program can be interrupted by pressing any key, but only at the end of a line: BASIC prints STOPPED AT X. Variables can be examined or changed with immediate commands; to resume, type GOTO X (RUN would clear the variables) [1] p. 3.</p></div><p><small>Carries out: <a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 3.</small></p></div>
+<div class="md"><p>A running program can be interrupted by pressing any key, but only at the end of a line: BASIC prints STOPPED AT X. Variables can be examined or changed with immediate commands; to resume, type GOTO X (RUN would clear the variables) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 3</span></span>.</p></div><p><small>Carries out: <a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 3.</small></p></div>
 <div class="procedure" id="proc-APPLE1_SAVE_PROGRAM">
   <h3>Save a BASIC program on tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>C100R</code> <small>monitor</small></li>
   <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
   <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ &gt; (back in BASIC, the program is kept)</small></li>
+  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
+<p>(back in BASIC, the program is kept)</p>
+</blockquote></small></li>
 </ol>
-<div class="md"><p>[1] p. 2: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:</p></div><p><small>Carries out: <a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p><span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></span>: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:</p></div><p><small>Carries out: <a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
 </div>
 </dialog>
 
@@ -3808,10 +3816,10 @@
   <tbody>
   <tr><td rowspan="1">Glyphs</td>      <td><code>APPLE1</code></td>
       <td class="st-complete">complete</td>
-      <td>The 64 glyphs of the Signetics 2513 CM2140 [12], 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered.</td></tr>
+      <td>The 64 glyphs of the Signetics 2513 CM2140 <span class="ref" tabindex="0">[12]<span class="ref-tip"><b>Signetics 2513 character generator, version CM2140: glyph page of the datasheet</b><br>Signetics · Signetics</span></span>, 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered.</td></tr>
   <tr><td rowspan="3">Character codes</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>All 256 codes, from the screenshot [11]: the display shows 64 glyphs ($20-$5F) and ignores bit 7 (and bit 5 above $5F), so $60-$7E and $A0-$FE repeat $40-$5E; $7F is RUBOUT and prints nothing, $FF prints the underscore; $0D and $8D are the carriage return. The keyboard always gives bit 7 set: the codes it can give are the real ones, the others are duplicates (the Datanetics Rev B gives $80-$9F with CTRL, and $FF with RUBOUT; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). High ASCII: the keyboard sends ASCII with bit 7 set and the display ignores it. Exceptions: the tokens, the name bytes in the variables, the string terminator, the numeric constants, the keywords of the syntax table and the end of the error messages (project doc, section 5).</td></tr>
+      <td>All 256 codes, from the screenshot <span class="ref" tabindex="0">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></span>: the display shows 64 glyphs ($20-$5F) and ignores bit 7 (and bit 5 above $5F), so $60-$7E and $A0-$FE repeat $40-$5E; $7F is RUBOUT and prints nothing, $FF prints the underscore; $0D and $8D are the carriage return. The keyboard always gives bit 7 set: the codes it can give are the real ones, the others are duplicates (the Datanetics Rev B gives $80-$9F with CTRL, and $FF with RUBOUT; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). High ASCII: the keyboard sends ASCII with bit 7 set and the display ignores it. Exceptions: the tokens, the name bytes in the variables, the string terminator, the numeric constants, the keywords of the syntax table and the end of the error messages (project doc, section 5).</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3820,10 +3828,10 @@
       <td></td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>APPLE1</code></td>
       <td class="st-complete">complete</td>
-      <td>The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) [11].</td></tr>
+      <td>The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) <span class="ref" tabindex="0">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></span>.</td></tr>
   <tr><td rowspan="3">Keyboard codes</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-partial">partial</td>
-      <td>The Apple-1 has no standard keyboard: the codes entered are those of the Datanetics Rev B keyboard, the de facto standard ([9], [10]); other keyboards (the Replica 1 takes a PS/2 keyboard through an adapter) can give other codes. The keys are read through the port <code>KBD</code> ($D010), which gives the 7-bit ASCII code with bit 7 set (INFERRED [2][8]): the codes entered include that bit. No BASIC function reads a key: the interpreter reads the port itself.</td></tr>
+      <td>The Apple-1 has no standard keyboard: the codes entered are those of the Datanetics Rev B keyboard, the de facto standard (<span class="ref" tabindex="0">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></span>, <span class="ref" tabindex="0">[10]<span class="ref-tip"><b>MM5740/AAE keyboard encoder: contents of the code ROM</b><br>editor of the project (decoded from the National Semiconductor MOS/LSI data book) · National Semiconductor</span></span>); other keyboards (the Replica 1 takes a PS/2 keyboard through an adapter) can give other codes. The keys are read through the port <code>KBD</code> ($D010), which gives the 7-bit ASCII code with bit 7 set (INFERRED <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span><span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>): the codes entered include that bit. No BASIC function reads a key: the interpreter reads the port itself.</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3841,7 +3849,7 @@
       <td></td></tr>
   <tr><td rowspan="3">Operator precedence</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>From the table of the interpreter: or 1, and 2, relations 3, + - 4, * / MOD 5, unary + - NOT 6 (and ^ in the Huston copy), all left to right (INFERRED [8]).</td></tr>
+      <td>From the table of the interpreter: or 1, and 2, relations 3, + - 4, * / MOD 5, unary + - NOT 6 (and ^ in the Huston copy), all left to right (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3850,7 +3858,7 @@
       <td></td></tr>
   <tr><td rowspan="3">Variables in memory</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Chained records from LOMEM to PV (INFERRED [8]).</td></tr>
+      <td>Chained records from LOMEM to PV (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3859,7 +3867,7 @@
       <td></td></tr>
   <tr><td rowspan="3">Program in memory</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Length, line number, tokens, $01 (INFERRED [8]).</td></tr>
+      <td>Length, line number, tokens, $01 (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3880,10 +3888,10 @@
       <td></td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>APPLE1</code></td>
       <td class="st-partial">partial</td>
-      <td>The commands needed to load BASIC and to save programs [1] pp. 1-2 and the monitor commands shown in [2]; the other commands of the monitor are not entered.</td></tr>
+      <td>The commands needed to load BASIC and to save programs <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 1-2</span></span> and the monitor commands shown in <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>; the other commands of the monitor are not entered.</td></tr>
   <tr><td rowspan="3">Loops and subroutines in memory</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>FOR and GOSUB only: the interpreter has no other loops or user functions. From the listing [8] (frames in page 1, counts in $FB and $FC) and tests on the emulator.</td></tr>
+      <td>FOR and GOSUB only: the interpreter has no other loops or user functions. From the listing <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span> (frames in page 1, counts in $FB and $FC) and tests on the emulator.</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -3898,8 +3906,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/dialect.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/dialect.js?v=1796854866"></script>
 </body>
 </html>

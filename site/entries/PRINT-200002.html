@@ -6,8 +6,8 @@
 <title>PRINT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -132,9 +132,9 @@
   <thead><tr><th>Error</th><th>When</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>TOO_MANY_LABELS</code></a></td>
-      <td>The labels of the program are too long altogether (from [2]).</td></tr>
+      <td>The labels of the program are too long altogether (from <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></span>).</td></tr>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>INCORRECT_FORMAT</code></a></td>
-      <td>The statement is not written in its form (compiler listing [7]).</td></tr>
+      <td>The statement is not written in its form (compiler listing <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></span>).</td></tr>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
       <td>The formula is not written correctly. <small>Parameter: <code class="par">formula</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
@@ -165,7 +165,7 @@
 <h3>Label followed by a value</h3>  <pre>10 LET S = 3
 20 PRINT &#34;ROOTS =&#34; S
 30 END</pre>
-<pre class="output" title="Expected result">ROOTS = 3</pre><figcaption>No separator is needed between a label and a formula (as in [1] p. 21).
+<pre class="output" title="Expected result">ROOTS = 3</pre><figcaption>No separator is needed between a label and a formula (as in <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 21</span></span>).
 </figcaption></figure>
 <figure class="example">
 <h3>Print an integer</h3>  <pre>10 PRINT 3
@@ -211,8 +211,8 @@ OUT OF DATA IN  10</pre><figcaption>From the DTSS-Win simulator files (LIB/QUAD)
 <small>Source: DTSS-Win simulator, LIB/QUAD.</small></figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Five values fit on a line, in zones of 15 characters (from [2]); the May manual shows the rule only by examples. Whether a final comma keeps the next PRINT on the same line is stated only in [2].</p>
-<p>DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: <code>PRINT "()"</code> and <code>PRINT "[]"</code> both print <code>[]</code>. The compiler listing of February 1965 [7] explains it (INFERRED): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into 61 and 62, the codes of the square brackets, so the label keeps square brackets and the Teletype prints them.</p></div><ul class="feature-notes">
+<div class="md"><p>Five values fit on a line, in zones of 15 characters (from <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></span>); the May manual shows the rule only by examples. Whether a final comma keeps the next PRINT on the same line is stated only in <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></span>.</p>
+<p>DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: <code>PRINT "()"</code> and <code>PRINT "[]"</code> both print <code>[]</code>. The compiler listing of February 1965 <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></span> explains it (INFERRED): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into 61 and 62, the codes of the square brackets, so the label keeps square brackets and the Teletype prints them.</p></div><ul class="feature-notes">
   <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">Width of the fixed tabulation zones</a>: <code>15 columns</code> <span class="tag warning">to verify</span></li>
   <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">Variable tab stops</a>: <code>No</code> <span class="tag warning">to verify</span></li>
 </ul>
@@ -225,8 +225,8 @@ OUT OF DATA IN  10</pre><figcaption>From the DTSS-Win simulator files (LIB/QUAD)
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

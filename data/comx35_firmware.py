@@ -70,6 +70,7 @@ FIRMWARE = [
          rom_range="$0000-$3FFF (SB BASIC ROM), $C000-$DFFF (banks 0-7), $E000-$E7FF, $E800-$EFFF, $F800-$FFFF",
          parse_mode=None, error_effect="Every error is shown as text instead of `ERR CODE n` (BASIC, DOS, F&M BASIC, printer and USB codes; appendix D).",
          prompt=None, input_buffer_size=None, overflow_effect=None,
+         state_description="The Superboard keeps its settings in the NVRAM of the card, so they survive a power-off: the clock display, the boot message, the character set (`USB CHAR`), the 80-column start-up (`USB GO80`), the logo tune, the editor (line or screen), the format of time and date, the online status, the printer settings, the flash of the screen and the volume are set with the `USB` statements (and `VOLUME`) and read again at start-up. Two text buffers belong to the screen editor: the repeat buffer of [[CNTL-R]] (the last eight lines, at `$4000-$405F`) and the copy buffer filled by [[CNTL-X]] and pasted by [[CNTL-V]] (96 characters); both need a RAM chip on the card and start empty.",
          description="Firmware of the Superboard, a card for the expansion box (slot 4) that adds a USB link to a PC, a real-time clock with "
                      "NVRAM, 8 ROM banks and 7 RAM banks of 8 KB, and replaces the BASIC ROM by the **SB BASIC ROM**: the COMX BASIC with its bugs "
                      "fixed, the `USB` statement in place of `TOUT`, expressions allowed wherever a number was, error messages in text, the F&M screen "
@@ -144,22 +145,23 @@ THERMAL_COMMANDS = [
      "INFERRED", SRC_THERMAL, None, None, None, None, ["CALL", "(@C040,11)"]),
 ]
 
-# keys of the screen editor (manual p. 52): code (the CNTL key = letter - 64), effect
+# keys of the screen editor (manual p. 52): code as the keyboard sends it, effect. CNTL-R and CNTL-S are the keyboard codes $8C and $87
+# (manual A.2, "read from the keyboard"), not letter - 64; CNTL-I is 9 by the CNTL rule (not in A.2; INFERRED).
 SB_KEYS = [
-    (4, "CNTL-D: delete the character at the cursor and shift the rest of the line left."),
-    (5, "CNTL-E: move the cursor to the end of the current line."),
-    (9, "CNTL-I: insert a space at the cursor and shift the rest of the line right."),
-    (18, "CNTL-R: repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard."),
-    (19, "CNTL-S: clear the screen and put the character size back to normal."),
-    (22, "CNTL-V: paste the content of the copy buffer at the cursor."),
-    (23, "CNTL-W: wipe the current line from the cursor."),
-    (24, "CNTL-X: copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; "
-          "without a RAM chip the CNTL-R buffer is used."),
-    (32, "Space bar during LIST: pause the listing until the next space bar."),
-    (136, "Joystick up: moves the cursor (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys)."),
-    (137, "Joystick right: moves the cursor."),
-    (138, "Joystick down: moves the cursor."),
-    (139, "Joystick left: moves the cursor."),
+    (4, "Delete the character at the cursor and shift the rest of the line left."),
+    (5, "Move the cursor to the end of the current line."),
+    (9, "Insert a space at the cursor and shift the rest of the line right."),
+    (140, "Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard."),
+    (135, "Clear the screen and put the character size back to normal."),
+    (22, "Paste the content of the copy buffer at the cursor."),
+    (23, "Wipe the current line from the cursor."),
+    (24, "Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; "
+          "without a RAM chip the buffer of [[CNTL-R]] is used."),
+    (32, "Pause the listing during `LIST` until the next press of the [[SPACE]] bar."),
+    (136, "Moves the cursor up (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys)."),
+    (137, "Moves the cursor right."),
+    (138, "Moves the cursor down."),
+    (139, "Moves the cursor left."),
 ]
 
 # code, name, description, lifetime, initial value
@@ -177,8 +179,8 @@ SB_STATES = [
     ("PRINTER_SETTINGS", "Printer settings", "Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("ONLINE_STATUS", "Online status", "Online features on or off (`USB ONLINE`); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("SCREEN_FLASH", "Screen flash", "Flash of the screen with SHAPE, COLOR and `USB CHAR`; kept in NVRAM (`USB FLASH`).", "PERSISTENT", "not stated"),
-    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by CNTL-X and pasted by CNTL-V; if no RAM chip is installed the CNTL-R buffer is used.", "PERSISTENT", "empty (INFERRED)"),
-    ("REPEAT_BUFFER", "Repeat buffer", "The last eight lines for CNTL-R, kept at `$4000-$405F` (copied to the command line buffer at `$4200`); needs a RAM chip on the Superboard.",
+    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by [[CNTL-X]] and pasted by [[CNTL-V]]; if no RAM chip is installed the [[CNTL-R]] buffer is used.", "PERSISTENT", "empty (INFERRED)"),
+    ("REPEAT_BUFFER", "Repeat buffer", "The last eight lines for [[CNTL-R]], kept at `$4000-$405F` (copied to the command line buffer at `$4200`); needs a RAM chip on the Superboard.",
      "PERSISTENT", "empty (INFERRED)"),
 ]
 
@@ -194,7 +196,8 @@ def generate():
         w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"], kind=fw["kind"],
                                rom_range=fw["rom_range"], parse_mode=fw["parse_mode"], error_effect=fw["error_effect"],
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
-                               overflow_effect=fw["overflow_effect"], description=fw["description"], notes=fw["notes"])))
+                               overflow_effect=fw["overflow_effect"], description=fw["description"],
+                               state_description=fw.get("state_description"), notes=fw["notes"])))
     # Superboard: screen editor keys and states
     for code, effect in SB_KEYS:
         w(row("firmware_input_key", dict(firmware_id=FW_SB, code=code, effect=effect)))
@@ -266,7 +269,7 @@ def generate():
     acc("CARD", "CARD T0", 1, par=0, src=BOX_ROM, page="box handler $E8FB",
         notes="The box calls `$C040` (PSEL) without loading the select code (R8 holds whatever it had): **da verificare**.")
     acc("CALL", "CALL (@C040)", 1, page="entry table at $C040-$C0FF",
-        notes="Without the second argument the CALL statement does not load R8: the select code is what R8 held (not in the manual: **da verificare**).")
+        notes="Without the second argument the `CALL` statement does not load R8: the select code is what R8 held (not in the manual: **da verificare**).")
     acc("CARD", "CARD T9", None, par=9, last=255, outcome="ERROR", msg="SYNTAX ERROR", src=BOX_ROM, page="box handler $E8FB",
         notes="m above 8 (or no number) is a syntax error of the box. The syntax shown is the first value: any m from 9 to 255.")
     w("COMMIT;")

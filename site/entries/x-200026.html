@@ -6,8 +6,8 @@
 <title>↑ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -164,11 +164,11 @@
 <figure class="example">
 <h3>Power of a negative number <span class="tag warning">to verify</span></h3>  <pre>10 PRINT (-2)↑3
 20 END</pre>
-<pre class="output" title="Expected result">8</pre><figcaption>The absolute value of the base is used according to [1] p. 5 and [2] p. 9; DTSS-Win (compiler of February 1965) prints -8.
+<pre class="output" title="Expected result">8</pre><figcaption>The absolute value of the base is used according to <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></span> and <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 9</span></span>; DTSS-Win (compiler of February 1965) prints -8.
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p><code>A↑B</code> is computed as |A|↑B: for a negative X write <code>X*X*X</code>, not <code>X↑3</code> [1] p. 5 (also [2] p. 9). <code>A↑B↑C</code> is <code>(A↑B)↑C</code> [2] p. 10. The DTSS-Win simulator, which runs a compiler of February 1965, gives <code>(-2)↑3</code> = -8: the sign was already kept by then.</p></div>
+<div class="md"><p><code>A↑B</code> is computed as |A|↑B: for a negative X write <code>X*X*X</code>, not <code>X↑3</code> <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></span> (also <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 9</span></span>). <code>A↑B↑C</code> is <code>(A↑B)↑C</code> <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 10</span></span>. The DTSS-Win simulator, which runs a compiler of February 1965, gives <code>(-2)↑3</code> = -8: the sign was already kept by then.</p></div>
 
 <h2>Sources</h2>
 <ul><li><a href="https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf">BASIC Instruction Manual, May 1964 (First Draft)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 5</li></ul>
@@ -184,8 +184,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -4,7 +4,7 @@ to: test
 date: 2026-12-06
 type: request
 re: -
-status: open
+status: done
 ---
 
 ## What

@@ -12,7 +12,7 @@
   {% for x in items %}
   <a class="card" href="{{ root }}{{ machine_url(x.m) }}">
     <strong>{{ x.m.name }}</strong>
-    <span class="card-details">{{ x.m.year or '' }}{% if x.m.cpu %} · {{ x.m.cpu }}{% endif %}</span>
+    <span class="card-details">{{ x.m.year or '' }}{% if x.m.cpu %} · {{ x.m.cpu|mdm(x.m) }}{% endif %}</span>
     <span class="tags">{% for y in x.dialects %}<span class="tag{% if y.r.is_default %} solid{% endif %}">{{ dialect_name(y.d) }}</span>{% endfor %}</span>
   </a>
   {% endfor %}

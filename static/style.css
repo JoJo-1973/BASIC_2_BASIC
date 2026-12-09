@@ -636,3 +636,16 @@ details.more > summary::-webkit-details-marker { display: none; }
 details.more[open] > summary { display: block; margin-top: 0.2rem; }
 p.legend { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0.4rem; }
 table.commands td:nth-child(2), table.commands td:nth-child(2) code { white-space: nowrap; }
+
+/* references to sources: the details show over the mark */
+.ref { position: relative; color: var(--accent); cursor: help; white-space: nowrap; }
+.ref-tip { display: none; position: absolute; left: 0; top: 1.4em; z-index: 20; width: max-content; max-width: 26rem;
+           padding: 0.4rem 0.6rem; border: 1px solid var(--border, #bbb); border-radius: 4px; background: var(--bg, #fff);
+           color: var(--text); font-size: 0.85rem; line-height: 1.35; white-space: normal; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.ref:hover .ref-tip, .ref:focus .ref-tip { display: block; }
+/* what is typed (commands, reserved and ignored characters) differs from the running text */
+.sub p code, .sub td code, .sub li code { font-family: var(--mono); background: var(--accent-light); padding: 0.05rem 0.3rem; border-radius: 3px; }
+.sub kbd, .md kbd { font-family: var(--mono); font-size: 0.85em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.35rem; background: var(--bg); }
+/* what the computer answers: green tint, apart from what is typed (code) and the keys (kbd); a fenced block marked "output" is the same */
+samp.answer, pre > code.language-output { font-family: var(--mono); color: var(--par); background: color-mix(in srgb, var(--par) 14%, var(--paper)); padding: 0.05rem 0.35rem; border-radius: 3px; }
+pre > code.language-output { display: block; padding: 0.4rem 0.7rem; white-space: pre; }

@@ -6,8 +6,8 @@
 <title>POKE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -124,19 +124,19 @@
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
       <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>A value restricted to the range 0 to 255 was outside it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>A value restricted to the range 0 to 255 was outside it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>The value is outside 0-255, negative values included (tested on the emulator). <small>Parameter: <code class="par">value</code>.</small></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_255</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
-      <td>A value restricted to the range 0 to 255 was outside it [1] p. 14. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
+      <td>A value restricted to the range 0 to 255 was outside it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></span>. <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">address</code>, <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
@@ -158,15 +158,15 @@
 <h2>Examples</h2>
 <figure class="example">
 <h3>A byte in memory <span class="tag warning">to verify</span></h3>  <pre>POKE 4,64</pre>
-<figcaption>Stores 64 in location 4 [1] p. 13.
+<figcaption>Stores 64 in location 4 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></span>.
 <small>Source: Preliminary Apple BASIC Users Manual, 13.</small></figcaption></figure>
 <figure class="example">
 <h3>A negative address <span class="tag warning">to verify</span></h3>  <pre>POKE -2048,55</pre>
-<figcaption>Stores 55 in $D000 (-2048) [1] p. 13.
+<figcaption>Stores 55 in $D000 (-2048) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></span>.
 <small>Source: Preliminary Apple BASIC Users Manual, 13.</small></figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Examples: POKE 4,64 stores 64 in location 4; POKE -2048,55 stores 55 in $D000 [1] p. 13. In version C the statement is OUT value TO address.</p></div>
+<div class="md"><p>Examples: POKE 4,64 stores 64 in location 4; POKE -2048,55 stores 55 in $D000 <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></span>. In version C the statement is OUT value TO address.</p></div>
 <h2>Related entries</h2>
 <ul><li>See also: <a href="../entries/PEEK-300061.html">PEEK</a></li></ul>
 
@@ -184,8 +184,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

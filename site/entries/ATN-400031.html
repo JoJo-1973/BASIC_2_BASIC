@@ -6,8 +6,8 @@
 <title>ATN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
 </dl>
 
 <div class="box">
-<p>Redefined in a later layer: <a href="../entries/ATN-400067.html">ATN</a> — Removed at cold start by the answers A and N to WANT SIN-COS-TAN-ATN.</p></div>
+<p>Redefined in a later layer: <a href="../entries/ATN-400067.html">ATN</a> — Removed at cold start by the answers <code>A</code> and <code>N</code> to <samp class="answer">WANT SIN-COS-TAN-ATN</samp>.</p></div>
 
 <section class="form">
   <h2>Syntax</h2>
@@ -110,7 +110,7 @@
   <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
       <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
-      <td>ATN was removed at cold start (answer other than Y to WANT SIN-COS-ATN?). <span class="tag warning">to verify</span></td></tr>
+      <td>ATN was removed at cold start (answer other than <code>Y</code> to <samp class="answer">WANT SIN-COS-ATN?</samp>). <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
       <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
@@ -137,11 +137,11 @@
 <h2>Examples</h2>
 <figure class="example">
 <h3>Arctangent of 0 <span class="tag warning">to verify</span></h3>  <pre>PRINT ATN(0)</pre>
-<pre class="output" title="Expected result"> 0 </pre><figcaption>Needs Y at WANT SIN-COS-ATN?. Written from the disassembly, not run yet.
+<pre class="output" title="Expected result"> 0 </pre><figcaption>Needs <code>Y</code> at <samp class="answer">WANT SIN-COS-ATN?</samp>. Written from the disassembly, not run yet.
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Can be removed at cold start (answer other than Y to WANT SIN-COS-ATN?).</p></div>
+<div class="md"><p>Can be removed at cold start (answer other than <code>Y</code> to <samp class="answer">WANT SIN-COS-ATN?</samp>).</p></div>
 
 <h2>Sources</h2>
 <ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
@@ -151,8 +151,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -6,8 +6,8 @@
 <title>Altair 8K BASIC 2.0 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796563721">
-<script src="../static/theme.js?v=1796563721"></script>
+<link rel="stylesheet" href="../static/style.css?v=1796854866">
+<script src="../static/theme.js?v=1796854866"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -41,7 +41,7 @@
 <p class="dialect-header">
   <code>ALTAIR_BASIC_2_0_8K</code>
  · Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff) · 1975  · <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> (tape)</p>
-<div class="md"><p>Banner "ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]"; the authors are named in the copyright text printed when A is the answer to MEMORY SIZE [6]. Year from the taxonomy node Altair BASIC (Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt OK, strings, DEF FN, multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).</p></div>
+<div class="md"><p>Banner <samp class="answer">ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]</samp>; the authors are named in the copyright text printed when <code>A</code> is the answer to <samp class="answer">MEMORY SIZE</samp> <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>. Year from the taxonomy node Altair BASIC (Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt <samp class="answer">OK</samp>, strings, DEF FN, multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>68</small></a>
@@ -75,10 +75,10 @@
 <span class="tag">redefined</span></td>
     <td>Clears variables, arrays and strings, restores the DATA pointer and empties the stack.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="CONT Resumes a program stopped by STOP, END, CTRL-C or an empty INPUT." data-entry="400047">
+  <tr data-text="CONT Resumes a program stopped by STOP, END, [[CTRL]] + [[C]] or an empty INPUT." data-entry="400047">
     <td class="name"><a href="../entries/CONT-400047.html">CONT</a>
 </td>
-    <td>Resumes a program stopped by STOP, END, CTRL-C or an empty INPUT.</td>
+    <td>Resumes a program stopped by STOP, END, <kbd>CTRL</kbd> + <kbd>C</kbd> or an empty INPUT.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="DATA Holds numbers and strings for READ; skipped when executed." data-entry="400058">
     <td class="name"><a href="../entries/DATA-400058.html">DATA</a>
@@ -95,10 +95,10 @@
 <span class="tag">redefined</span></td>
     <td>Creates arrays with subscripts from 0 to n in each dimension.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="END Ends the program and returns to OK." data-entry="400045">
+  <tr data-text="END Ends the program and returns to {{OK}}." data-entry="400045">
     <td class="name"><a href="../entries/END-400045.html">END</a>
 <span class="tag">redefined</span></td>
-    <td>Ends the program and returns to OK.</td>
+    <td>Ends the program and returns to <samp class="answer">OK</samp>.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="FOR Starts a loop: the variable goes from the start value to the limit by the step." data-entry="400054">
     <td class="name"><a href="../entries/FOR-400054.html">FOR</a>
@@ -195,10 +195,10 @@
 </td>
     <td>Clears the variables and runs the program, from the start or from a given line.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="STOP Stops the program with the message BREAK IN n; CONT resumes it." data-entry="400046">
+  <tr data-text="STOP Stops the program with the message {{BREAK IN n}}; CONT resumes it." data-entry="400046">
     <td class="name"><a href="../entries/STOP-400046.html">STOP</a>
 <span class="tag">redefined</span></td>
-    <td>Stops the program with the message BREAK IN n; CONT resumes it.</td>
+    <td>Stops the program with the message <samp class="answer">BREAK IN n</samp>; CONT resumes it.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="WAIT Waits until an I/O port shows given bits." data-entry="400063">
     <td class="name"><a href="../entries/WAIT-400063.html">WAIT</a>
@@ -997,11 +997,11 @@
   <tr><td>Floating point</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>4 bytes: exponent in excess 80H (00H = zero), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^(exponent - 80H). The layout of 1.0 with a biased exponent instead of a signed one; not MBF. Examples: 81 40 00 00 = 1, 7F 80 00 00 = -0.5, 80 58 B9 0C = LN 2 [6].</td></tr>
+      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>4 bytes: exponent in excess 80H (00H = zero), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^(exponent - 80H). The layout of 1.0 with a biased exponent instead of a signed one; not MBF. Examples: 81 40 00 00 = 1, 7F 80 00 00 = -0.5, 80 58 B9 0C = LN 2 <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>.</td></tr>
   <tr><td>String</td><td><code>$</code></td>
       <td>string</td>
       <td class="nowrap"></td>
-      <td>0 to 255 characters</td><td class="num">4</td><td>Kept as a 4-byte descriptor (length, unused byte, address of the characters); the characters are in the string space (set at cold start by STRING SPACE, 200 bytes by default) or in the program text for a literal. Longer than 255: LS.</td></tr>
+      <td>0 to 255 characters</td><td class="num">4</td><td>Kept as a 4-byte descriptor (length, unused byte, address of the characters); the characters are in the string space (set at cold start by <samp class="answer">STRING SPACE</samp>, 200 bytes by default) or in the program text for a literal. Longer than 255: LS.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1017,19 +1017,19 @@
       <td></td>
       <td>2</td>
       <td><code>A, B1, XY</code></td>
-      <td>Only the first two characters count: names that start with the same two are the same variable [1] (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
+      <td>Only the first two characters count: names that start with the same two are the same variable <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
   <tr><td>Numeric array</td><td>Floating point</td><td class="num">255</td>
       <td>same names as the numeric variables; an element is written with its subscripts in parentheses, separated by commas</td>
       <td></td>
       <td>2</td>
       <td><code>A(5), B1(I,J)</code></td>
-      <td>Any number of dimensions. Without DIM an array is created with 11 elements (0 to 10) in each dimension used; DIM A(n,m) creates (n+1)*(m+1) elements. Arrays and simple variables with the same name are separate [6]. The number of dimensions is kept in one byte, hence 255 as the maximum; no other limit seen in the code (da verificare).</td></tr>
+      <td>Any number of dimensions. Without DIM an array is created with 11 elements (0 to 10) in each dimension used; DIM A(n,m) creates (n+1)*(m+1) elements. Arrays and simple variables with the same name are separate <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>. The number of dimensions is kept in one byte, hence 255 as the maximum; no other limit seen in the code (da verificare).</td></tr>
   <tr><td>String variable</td><td>String</td><td class="num">0</td>
       <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored</td>
       <td></td>
       <td>2</td>
       <td><code>A$, N1$</code></td>
-      <td>Bit 7 of the second name byte marks a string variable, so A and A$ are different variables [6] (routine at 0B24H).</td></tr>
+      <td>Bit 7 of the second name byte marks a string variable, so A and A$ are different variables <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span> (routine at 0B24H).</td></tr>
   <tr><td>String array</td><td>String</td><td class="num">255</td>
       <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored; subscripts in parentheses</td>
       <td></td>
@@ -1073,7 +1073,7 @@
     <td>start</td>
     <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$0228</code> <small>2 bytes, little-endian</small>
 </td>
-    <td>Bottom of the string space (MEMSIZ - STRING SPACE answer).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+    <td>Bottom of the string space (MEMSIZ - <samp class="answer">STRING SPACE</samp> answer).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr class="ptr-mem">
     <td><code>FRETOP</code> <small>(string variable)</small></td>
     <td>current</td>
@@ -1239,7 +1239,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <code>?SN ERROR IN 10</code> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</p></div><div class="md"><p>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then OK. Every code is raised somewhere in the code; descriptions from the conditions.</p></div><table>
+  <div class="panel-body"><div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</p></div><div class="md"><p>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. Every code is raised somewhere in the code; descriptions from the conditions.</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-NF"><td class="num">0</td>
@@ -1391,7 +1391,7 @@
   <tr><th colspan="4">Strings</th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Dynamic</code> <span class="tag warning">to verify</span></td>
-      <td>Any length from 0 to 255 in the string space, whose size is set at cold start (STRING SPACE, 200 bytes by default); garbage collection when it is full.</td>
+      <td>Any length from 0 to 255 in the string space, whose size is set at cold start (<samp class="answer">STRING SPACE</samp>, 200 bytes by default); garbage collection when it is full.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
@@ -1464,29 +1464,29 @@
   <tr><td><kbd>K</kbd></td><td></td><td class="num">75</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>K</kbd></td><td>SHIFT</td><td class="num">91</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + K gives the character printed above the key.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>K</kbd> gives the character printed above the key.</td></tr>
   <tr><td><kbd>L</kbd></td><td></td><td class="num">76</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>L</kbd></td><td>SHIFT</td><td class="num">92</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + L gives the character printed above the key.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>L</kbd> gives the character printed above the key.</td></tr>
   <tr><td><kbd>M</kbd></td><td></td><td class="num">77</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>M</kbd></td><td>CTRL</td><td class="num">13<br><small title="ASCII control code CR: Carriage Return (also RETURN)">CR</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 13. BASIC: ends the input line.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 13. BASIC: ends the input line.</td></tr>
   <tr><td><kbd>M</kbd></td><td>SHIFT</td><td class="num">93</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + M gives the character printed above the key.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>M</kbd> gives the character printed above the key.</td></tr>
   <tr><td><kbd>N</kbd></td><td></td><td class="num">78</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>N</kbd></td><td>SHIFT</td><td class="num">94</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + N gives the character printed above the key.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>N</kbd> gives the character printed above the key.</td></tr>
   <tr><td><kbd>O</kbd></td><td></td><td class="num">79</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>O</kbd></td><td>SHIFT</td><td class="num">95</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + O gives the character printed above the key. BASIC: deletes the last character typed.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>O</kbd> gives the character printed above the key. BASIC: deletes the last character typed.</td></tr>
   <tr><td><kbd>P</kbd></td><td></td><td class="num">80</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>P</kbd></td><td>SHIFT</td><td class="num">64</td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT + P gives the character printed above the key. BASIC: cancels the line being typed.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>SHIFT</kbd> + <kbd>P</kbd> gives the character printed above the key. BASIC: cancels the line being typed.</td></tr>
   <tr><td><kbd>Q</kbd></td><td></td><td class="num">81</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC]</td></tr>
   <tr><td><kbd>R</kbd></td><td></td><td class="num">82</td>
@@ -1572,7 +1572,7 @@
   <tr><td><kbd>SPACE</kbd></td><td></td><td class="num">32</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] SHIFT and CTRL are both locked out on this key.</td></tr>
   <tr><td><kbd>RETURN</kbd></td><td></td><td class="num">13<br><small title="ASCII control code CR: Carriage Return (also RETURN)">CR</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as CTRL + M. BASIC: ends the input line.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as <kbd>CTRL</kbd> + <kbd>M</kbd>. BASIC: ends the input line.</td></tr>
   <tr><td><kbd>REPT</kbd></td><td></td><td class="num"></td>
       <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Repeats the character being sent while it is held; no code of its own (5.16).</td></tr>
   <tr><td><kbd>BREAK</kbd></td><td></td><td class="num"></td>
@@ -1584,75 +1584,75 @@
   <tr><td><kbd>CTRL</kbd></td><td></td><td class="num"></td>
       <td></td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Clears code element 7 and blocks the keys with element 6 set.</td></tr>
   <tr><td><kbd>A</kbd></td><td>CTRL</td><td class="num">1<br><small title="ASCII control code SOH: Start of Heading">SOH</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 1. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 1. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>B</kbd></td><td>CTRL</td><td class="num">2<br><small title="ASCII control code STX: Start of Text">STX</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 2. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 2. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>C</kbd></td><td>CTRL</td><td class="num">3<br><small title="ASCII control code ETX: End of Text">ETX</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 3. BASIC 2.0: stops the running program.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 3. BASIC 2.0: stops the running program.</td></tr>
   <tr><td><kbd>D</kbd></td><td>CTRL</td><td class="num">4<br><small title="ASCII control code EOT: End of Transmission">EOT</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 4. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 4. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>E</kbd></td><td>CTRL</td><td class="num">5<br><small title="ASCII control code ENQ: Enquiry (also WRU (Teletype: &#39;Who are you?&#39;))">ENQ</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 5. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 5. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>F</kbd></td><td>CTRL</td><td class="num">6<br><small title="ASCII control code ACK: Acknowledge">ACK</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 6. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 6. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>G</kbd></td><td>CTRL</td><td class="num">7<br><small title="ASCII control code BEL: Bell">BEL</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 7. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 7. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>H</kbd></td><td>CTRL</td><td class="num">8<br><small title="ASCII control code BS: Backspace">BS</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 8. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 8. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>I</kbd></td><td>CTRL</td><td class="num">9<br><small title="ASCII control code HT: Horizontal Tab (also TAB)">HT</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 9. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 9. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>J</kbd></td><td>CTRL</td><td class="num">10<br><small title="ASCII control code LF: Line Feed">LF</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 10. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 10. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>K</kbd></td><td>CTRL</td><td class="num">11<br><small title="ASCII control code VT: Vertical Tab">VT</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 11. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 11. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>K</kbd></td><td>SHIFT + CTRL</td><td class="num">27<br><small title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + K. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>K</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>L</kbd></td><td>CTRL</td><td class="num">12<br><small title="ASCII control code FF: Form Feed">FF</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 12. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 12. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>L</kbd></td><td>SHIFT + CTRL</td><td class="num">28<br><small title="ASCII control code FS: File Separator">FS</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + L. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>L</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>M</kbd></td><td>SHIFT + CTRL</td><td class="num">29<br><small title="ASCII control code GS: Group Separator">GS</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + M. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>M</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>N</kbd></td><td>CTRL</td><td class="num">14<br><small title="ASCII control code SO: Shift Out">SO</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 14. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 14. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>N</kbd></td><td>SHIFT + CTRL</td><td class="num">30<br><small title="ASCII control code RS: Record Separator">RS</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + N. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>N</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>O</kbd></td><td>CTRL</td><td class="num">15<br><small title="ASCII control code SI: Shift In">SI</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 15. BASIC 2.0: switches the output off and on.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 15. BASIC 2.0: switches the output off and on.</td></tr>
   <tr><td><kbd>O</kbd></td><td>SHIFT + CTRL</td><td class="num">31<br><small title="ASCII control code US: Unit Separator">US</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + O. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>O</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>P</kbd></td><td>CTRL</td><td class="num">16<br><small title="ASCII control code DLE: Data Link Escape">DLE</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 16. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 16. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>P</kbd></td><td>SHIFT + CTRL</td><td class="num">0<br><small title="ASCII control code NUL: Null">NUL</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: SHIFT + CTRL + P. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 7: <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>P</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>Q</kbd></td><td>CTRL</td><td class="num">17<br><small title="ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype))">DC1</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 17. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 17. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>R</kbd></td><td>CTRL</td><td class="num">18<br><small title="ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype))">DC2</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 18. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 18. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>S</kbd></td><td>CTRL</td><td class="num">19<br><small title="ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))">DC3</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 19. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 19. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>T</kbd></td><td>CTRL</td><td class="num">20<br><small title="ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype))">DC4</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 20. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 20. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>U</kbd></td><td>CTRL</td><td class="num">21<br><small title="ASCII control code NAK: Negative Acknowledge">NAK</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 21. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 21. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>V</kbd></td><td>CTRL</td><td class="num">22<br><small title="ASCII control code SYN: Synchronous Idle">SYN</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 22. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 22. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>W</kbd></td><td>CTRL</td><td class="num">23<br><small title="ASCII control code ETB: End of Transmission Block">ETB</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 23. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 23. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>X</kbd></td><td>CTRL</td><td class="num">24<br><small title="ASCII control code CAN: Cancel">CAN</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 24. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 24. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>Y</kbd></td><td>CTRL</td><td class="num">25<br><small title="ASCII control code EM: End of Medium">EM</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 25. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 25. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>Z</kbd></td><td>CTRL</td><td class="num">26<br><small title="ASCII control code SUB: Substitute">SUB</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] CTRL + letter: control code 26. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] <kbd>CTRL</kbd> + letter: control code 26. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>LINE FEED</kbd></td><td></td><td class="num">10<br><small title="ASCII control code LF: Line Feed">LF</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as CTRL + J. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Dedicated key: the same code as <kbd>CTRL</kbd> + <kbd>J</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>ESC</kbd></td><td></td><td class="num">27<br><small title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] The ESC key (note 6); also SHIFT + CTRL + K. BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] The <kbd>ESC</kbd> key (note 6); also <kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>K</kbd>. BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>ALT MODE</kbd></td><td></td><td class="num">125</td>
       <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Note 5: on non-parity keyboards the ALT MODE key generates this code, which is not ESC ($1B). BASIC 2.0: ignored by the line editor.</td></tr>
   <tr><td><kbd>RUBOUT</kbd></td><td></td><td class="num">127<br><small title="ASCII control code DEL: Delete (also RUBOUT (Teletype))">DEL</small></td>
-      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Printed DELETE on the keyboard of figure 12. Blocked by CTRL. In BASIC 1.0 it does not delete: the key to delete is SHIFT + O (back arrow). BASIC 2.0: ignored by the line editor.</td></tr>
+      <td>INCHR (03F1H): the line editor of INPUT and of direct mode</td><td></td><td>[Teletype 33 Keyboard, 574-121-100TC] Printed DELETE on the keyboard of figure 12. Blocked by CTRL. In BASIC 1.0 it does not delete: the key to delete is <kbd>SHIFT</kbd> + <kbd>O</kbd> (back arrow). BASIC 2.0: ignored by the line editor.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1661,7 +1661,7 @@
 <dialog class="panel" id="program" aria-labelledby="program-title">
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> <code>$00 (the byte before TXTTAB)</code>.
-<strong>After:</strong> <code>$00, $00 (a link of zero)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program starts where the interpreter ends, according to the answer to WANT SIN-COS-TAN-ATN at cold start: 177FH (Y), 1722H (A: ATN removed), 16A0H (N: COS, SIN, TAN and ATN removed). The cold-start code is always overwritten [6].</p>
+<strong>After:</strong> <code>$00, $00 (a link of zero)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program starts where the interpreter ends, according to the answer to <samp class="answer">WANT SIN-COS-TAN-ATN</samp> at cold start: 177FH (<code>Y</code>), 1722H (<code>A</code>: ATN removed), 16A0H (<code>N</code>: COS, SIN, TAN and ATN removed). The cold-start code is always overwritten <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>.</p>
 <h3>Pointers and boundaries</h3>
 <table class="pointers">
   <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -1725,7 +1725,7 @@
     <td>limit</td>
     <td class="nowrap"><span class="tag" title="A pointer kept in memory">pointer</span> <code>$0214</code> <small>2 bytes, little-endian</small>
 </td>
-    <td>Top of memory, also the top of the string space.</td><td>From the answer to MEMORY SIZE, or found by the memory test (empty answer).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+    <td>Top of memory, also the top of the string space.</td><td>From the answer to <samp class="answer">MEMORY SIZE</samp>, or found by the memory test (empty answer).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr class="ptr-mem">
     <td><code>STKTOP</code></td>
     <td>start</td>
@@ -1851,25 +1851,25 @@
       <td>No video output of its own: BASIC writes to a serial terminal chosen by the user (decision of Tassonomia, 2026-11-28).</td></tr>
   <tr><td rowspan="2">Character codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Codes 0-127: what BASIC 1.0 does with each one [1] and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
+      <td>Codes 0-127: what BASIC 1.0 does with each one <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span> and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, CTRL-C and CTRL-O have a role [6].</td></tr>
+      <td>Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, <kbd>CTRL</kbd> + <kbd>C</kbd> and <kbd>CTRL</kbd> + <kbd>O</kbd> have a role <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>.</td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No video memory.</td></tr>
   <tr><td rowspan="2">Keyboard codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>The keyboard of the Teletype ASR-33 (non-parity), the console of the Altair 8800 (stated by the editor), copied from data/dartmouth.py. BASIC has no function to read a key: the codes reach the line editor of INPUT and of direct mode, which uses RETURN, SHIFT + O (back arrow, delete) and SHIFT + P (@, cancel the line).</td></tr>
+      <td>The keyboard of the Teletype ASR-33 (non-parity), the console of the Altair 8800 (stated by the editor), copied from data/dartmouth.py. BASIC has no function to read a key: the codes reach the line editor of INPUT and of direct mode, which uses <kbd>RETURN</kbd>, <kbd>SHIFT</kbd> + <kbd>O</kbd> (back arrow, delete) and <kbd>SHIFT</kbd> + <kbd>P</kbd> (@, cancel the line).</td></tr>
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-complete">complete</td>
       <td>The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role in 2.0.</td></tr>
   <tr><td rowspan="2">Error messages</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <code>?SN ERROR IN 10</code> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</td></tr>
+      <td>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</td></tr>
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then OK. Every code is raised somewhere in the code; descriptions from the conditions.</td></tr>
+      <td>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. Every code is raised somewhere in the code; descriptions from the conditions.</td></tr>
   <tr><td rowspan="2">Operator precedence</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
       <td>Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal precedences from left to right; the unary minus applies to its operand first. Relational signs only in IF.</td></tr>
@@ -1899,7 +1899,7 @@
       <td></td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: the boot loader is entered from the front panel (readme [2]).</td></tr>
+      <td>No monitor: the boot loader is entered from the front panel (readme <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>deramp.com</span></span>).</td></tr>
   <tr><td rowspan="2">Loops and subroutines in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not tested on an emulator and not checked against a manual.</td></tr>
@@ -1914,8 +1914,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796563721"></script>
-<script src="../static/search.js?v=1796563721"></script>
-<script src="../static/dialect.js?v=1796563721"></script>
+<script src="../static/search_index.js?v=1796854866"></script>
+<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/dialect.js?v=1796854866"></script>
 </body>
 </html>

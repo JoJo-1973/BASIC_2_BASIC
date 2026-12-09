@@ -55,10 +55,68 @@ def md_block(text):
     if markdown_lib is None:
         return Markup("<p>") + escape(text).replace("\n", Markup("<br>\n")) + Markup("</p>")
     if _markdown is None:
-        _markdown = markdown_lib.Markdown(extensions=["tables", "sane_lists"], output_format="html")
+        _markdown = markdown_lib.Markdown(extensions=["tables", "sane_lists", "fenced_code"], output_format="html")
         _markdown.preprocessors.deregister("html_block")     # no raw HTML blocks
         _markdown.inlinePatterns.deregister("html")          # no raw HTML tags
-    return Markup(_markdown.reset().convert(text))
+    return Markup(link_answers(link_keys(link_refs(_markdown.reset().convert(text)))))
+
+
+ANSWER_MARK = re.compile(r"\{\{([^{}<>]{1,80})\}\}")
+
+
+def link_answers(html):
+    """What the computer answers is written {{READY}} in the texts of the data and shown as an answer (outside <code> and tags)."""
+    if "{{" not in html:
+        return html
+    return "".join(piece if piece.startswith("<") else ANSWER_MARK.sub(r'<samp class="answer">\1</samp>', piece)
+                   for piece in _HTML_PIECE.split(html))
+
+
+KEY_MARK = re.compile(r"\[\[([^\[\]<>]{1,24})\]\]")
+
+
+def link_keys(html):
+    """A key to press is written [[CR]] in the texts of the data and shown as a key cap (outside <code> and tags)."""
+    if "[[" not in html:
+        return html
+    return "".join(piece if piece.startswith("<") else KEY_MARK.sub(r"<kbd>\1</kbd>", piece) for piece in _HTML_PIECE.split(html))
+
+
+# References to sources: "[2]" and "[1] pp. 1-2" in a text become a mark whose details (title, author, year, pages)
+# show when the cursor is over it. [n] is the source whose id is the first id of the system's block + n; write_page
+# sets the block of the page (REFS["base"]) and the sources (REFS["sources"]).
+REFS = {"base": None, "sources": {}}
+REF_MARK = re.compile(r"\[(\d{1,3})\](?:[,;]?\s*(pp?\.\s*\d+(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-\u2013]\s*\d+)?)*))?")
+_HTML_PIECE = re.compile(r"(<code[^>]*>.*?</code>|<[^>]+>)", re.S)
+
+
+def ref_tip(src, pages):
+    """The text that shows over a reference: the details of the source and the pages cited."""
+    lines = ["<b>%s</b>" % escape(src["title"])]
+    who = " \u00b7 ".join(str(x) for x in (src.get("author"), src.get("publisher"), src.get("year")) if x)
+    if who:
+        lines.append(str(escape(who)))
+    if src.get("url"):
+        lines.append(str(escape(src["url"])))
+    if pages:
+        lines.append(str(escape(re.sub(r"\s+", " ", pages))))
+    return "<br>".join(lines)
+
+
+def link_refs(html):
+    """Turn the references of an HTML text (outside <code> and tags) into marks with a tip; a number that is
+    not a source of the system stays as it is."""
+    base = REFS["base"]
+    if base is None or "[" not in html:
+        return html
+
+    def mark(mt):
+        src = REFS["sources"].get(base + int(mt.group(1)))
+        if not src:
+            return mt.group(0)
+        return '<span class="ref" tabindex="0">[%s]<span class="ref-tip">%s</span></span>' % (mt.group(1), ref_tip(src, mt.group(2)))
+
+    return "".join(piece if piece.startswith("<") else REF_MARK.sub(mark, piece) for piece in _HTML_PIECE.split(html))
 
 
 _ABBREVIATIONS = {"p", "pp", "e.g", "i.e", "no", "vs", "approx", "etc", "fig", "tab", "cf"}
@@ -165,6 +223,16 @@ def md_readable(text, long_paragraph=320, target=230):
     html = str(md_block("\n\n".join(blocks)))
     html = re.sub(r"<p><strong>([^<]+)</strong></p>", r'<p class="label">\1</p>', html)
     return Markup('<div class="readable">%s</div>' % html)
+
+
+def md_of_machine(text, m):
+    """Inline Markdown of a text about one machine on a page that is about many (the index): its references are those of the machine."""
+    before = REFS["base"]
+    REFS["base"] = SOURCE_BLOCKS[m["code"]] if m["code"] in SOURCE_BLOCKS else m["id"] // 100000 * 100000
+    try:
+        return md_inline(text)
+    finally:
+        REFS["base"] = before
 
 
 def md_inline(text):
@@ -1692,6 +1760,62 @@ def code_label(d, machine_id, code):
     return {"hex": "$%02X" % code, "text": chr(c) if 0x20 < c < 0x7F else "", "title": None}
 
 
+def key_label_of(d, mid, code):
+    """The labels of a key of the line editor, the first being its name and the others its aliases (the same code from
+    another key: ← and SHIFT + O). Names are those of the machine's keyboard (key_code: key and modifier, for the machine or
+    for all machines; a key without modifier first). Only a key that the keyboard table does not have takes the standard
+    name of its ASCII code (CR, ESC), and a printable character is shown as it is. Returns {"hex", "text", "title", "names"}."""
+    label = code_label(d, mid, code & 0x7F)
+    c = code & 0x7F
+    try:
+        rows = d.q("SELECT key, modifier, machine_id FROM key_code WHERE machine_id = ? AND code = ? ORDER BY modifier IS NOT NULL, id",
+                   mid, code)
+        if not rows:          # no key of the machine: the key of the keyboard of every machine with that code
+            rows = d.q("SELECT key, modifier, machine_id FROM key_code WHERE machine_id IS NULL AND code IN (?, ?) "
+                       "ORDER BY modifier IS NOT NULL, id", code, c)[:1]
+        else:                 # the keys of every machine that give exactly that code are aliases
+            rows = list(rows) + list(d.q("SELECT key, modifier, machine_id FROM key_code WHERE machine_id IS NULL AND code = ? "
+                                         "ORDER BY modifier IS NOT NULL, id", code))
+    except sqlite3.OperationalError:
+        rows = []
+    names, seen = [], set()
+    for k in rows:
+        mod = re.sub(r"\b(CNTL|CONTROL)\b", "CTRL", (k["modifier"] or "").strip().upper())
+        name = ("%s + %s" % ((k["modifier"] or "").strip(), k["key"])) if mod else k["key"]
+        norm = ("%s + %s" % (mod, k["key"].upper())) if mod else k["key"].upper()
+        if norm not in seen:
+            seen.add(norm)
+            names.append(name)
+    if 0x20 <= c < 0x7F:                       # a printable character is its own name unless the machine has a named key
+        own = [k["key"] for k in rows if k["machine_id"] == mid and not k["modifier"]]
+        if c == 0x20 or not own:
+            names = [label["text"]] + [x for x in names if x.lower() != label["text"].lower()]
+        else:
+            names = own[:1] + [x for x in names if x != own[0]]
+    elif not names:
+        names = [label["text"] or label["hex"]]
+    return {"hex": "$%02X" % code, "text": names[0], "title": label["title"] if names[0] == label["text"] else None, "names": names}
+
+
+def strip_key_name(effect, names):
+    """The effect of a key without the name of the key that opens it ("RETURN: ..." under RETURN): the Key column has it."""
+    norm = lambda t: "".join(sorted(re.sub(r"[^A-Za-z0-9\u2190]", "", re.sub(r"\[\[|\]\]", "", t or "")).upper()))
+    mt = re.match(r"^([^:]{1,70}?):\s+(\S.*)$", effect or "", re.S)
+    if not mt:
+        return effect
+    head = mt.group(1)
+    outer = re.sub(r"\s*\([^)]*\)", "", head)
+    inner = re.findall(r"\(([^)]*)\)", head)
+    known = {norm(n) for n in names}
+    if norm(outer) in known and all(norm(i) in known for i in inner if not i.lower().startswith("code ")):
+        rest = mt.group(2)
+        note = [i for i in inner if i.lower().startswith("code ")]
+        if note:
+            rest = rest.rstrip(".") + " (" + note[0] + ")."
+        return rest[:1].upper() + rest[1:]
+    return effect
+
+
 def mark_text(d, k, mark):
     """A base mark of a parameter type as the site shows it (prefix/suffix, closing mark, digits, bits, token...)."""
     side = "prefix" if mark["side"] == "PREFIX" else "suffix"
@@ -1751,22 +1875,46 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
                 t = (r["text"] or "").strip()
                 if len(t) == 1 and t not in seen:
                     seen.add(t)
-                    special.append({"chars": t, "role": "Reserved: " + c["c"]["name"][:1].lower() + c["c"]["name"][1:]})
+                    special.append({"chars": [t], "role": "Reserved: " + c["c"]["name"][:1].lower() + c["c"]["name"][1:]})
     for r in ignored:
         lo, hi = r["first"], r["last"]
         sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", (r["notes"] or "").strip()) if x.strip()]
         role = "Ignored" + (": " + sentences[-1] if sentences else "")
         a, b = int(lo["hex"][1:], 16), int(hi["hex"][1:], 16)
         if b - a < 16:
-            chars = " ".join(code_label(d, mid, x)["text"] or "$%02X" % x for x in range(a, b + 1))
+            chars = [code_label(d, mid, x)["text"] or "$%02X" % x for x in range(a, b + 1)]
         else:
-            chars = "%s – %s" % (lo["hex"], hi["hex"])
+            chars = ["%s – %s" % (lo["hex"], hi["hex"])]
         special.append({"chars": chars, "role": role})
-    state_rows = [{"name": s["name"], "lifetime": {"PERSISTENT": "persistent", "LINE": "one line"}.get(s["lifetime"], "not known"),
-                   "meaning": ((s["description"] or "") + (" Initially: %s." % s["initial_value"] if s["initial_value"] else "")).strip()}
-                  for s in states]
+    # What the firmware remembers: a paragraph that says what it is for (firmware.state_description) and a table of what is
+    # kept between commands (not what lives within one line), with the commands that set and use it. Without the paragraph
+    # neither is shown (a marker comment tells the checks).
+    weakest = {"INFERRED": 0, "MANUAL": 1, "TESTED": 2}
+    state_rows = []
+    for s in states:
+        if s["lifetime"] == "LINE":
+            continue
+        sets, uses, evs = [], [], []
+        for c in commands:
+            cell = d.fw_command_states.get(c["c"]["id"], {}).get(s["id"])
+            if not cell:
+                continue
+            if cell["access"] in ("WRITES", "READS_WRITES"):
+                sets.append(c["c"]["name"])
+            if cell["access"] in ("READS", "READS_WRITES"):
+                uses.append(c["c"]["name"])
+            evs.append(cell["evidence"])
+        known = [e for e in evs if e]
+        state_rows.append({"name": s["name"], "kept": (s["description"] or "").strip(), "set_by": ", ".join(sets),
+                           "used_by": ", ".join(uses), "initial": s["initial_value"] or "",
+                           "evidence": min(known, key=lambda e: weakest[e]) if known else None})
+    state_text = (f.get("state_description") or "").strip() or None
+    state_missing = f["code"] if state_rows and not state_text else None
+    if not state_text:
+        state_rows = []
     return {"ui_intro": ui_intro, "edit_keys": key_rows, "error": f.get("error_effect"),
-            "intro": intro, "value_types": values, "special": special, "states": state_rows}
+            "intro": intro, "value_types": values, "special": special, "states": state_rows,
+            "state_text": state_text, "state_missing": state_missing}
 
 
 def firmware_context(d, f, m):
@@ -1792,8 +1940,10 @@ def firmware_context(d, f, m):
                       "type_class": d.type_classes.get(k["type_class_id"])})
     ignored = [{"first": code_label(d, mid, r["first_code"]), "last": code_label(d, mid, r["last_code"]),
                 "single": r["first_code"] == r["last_code"], "notes": r["notes"]} for r in d.fw_ignored[f["id"]]]
-    keys = [{"code": r["code"], "label": code_label(d, mid, r["code"] & 0x7F), "effect": r["effect"]}
-            for r in d.fw_keys[f["id"]]]
+    keys = []
+    for r in d.fw_keys[f["id"]]:
+        lab = key_label_of(d, mid, r["code"])
+        keys.append({"code": r["code"], "label": lab, "effect": strip_key_name(r["effect"], lab["names"])})
     states = d.fw_states[f["id"]]
     matrix = []
     if states:
@@ -2003,14 +2153,63 @@ def no_run_accesses(accesses):
 ROM_RANGE = re.compile(r"^(\$[0-9A-Fa-f]{2,6}\s*-\s*\$[0-9A-Fa-f]{2,6})(?:\s*\((.*)\))?$")
 
 
-def rom_rows(text):
-    """The ROM range of a firmware, which may be made of several blocks, as rows (range, content)."""
-    if not text:
-        return []
+def rom_rows(text, name=None):
+    """The ROM range of a firmware, which may be made of several blocks, as rows (range, content). The table is
+    never empty and the content is never blank: a block without a stated content holds the firmware itself."""
     rows = []
-    for part in [x.strip() for x in re.split(r",\s*(?![^()]*\))", text) if x.strip()]:
+    for part in [x.strip() for x in re.split(r",\s*(?![^()]*\))", text or "") if x.strip()]:
         mt = ROM_RANGE.match(part)
         rows.append((mt.group(1), mt.group(2) or "") if mt else (part, ""))
+    if not rows:
+        rows = [("not recorded", "")]
+    return [(rng, what or name or "") for rng, what in rows]
+
+
+# First id of the block of ids of the sources of a system, for the systems whose rows do not use that block (the first two
+# systems of the project, whose own rows have small ids). The others: the block of the id of the dialect or of the machine.
+SOURCE_BLOCKS = {"ZX80": 0, "SINCLAIR_ZX80_4K": 0, "FX700P": 100000, "CASIO_FX700P": 100000, "PB100": 100000, "TRS80_PC4": 100000}
+
+
+def block_of(code, ident):
+    return SOURCE_BLOCKS[code] if code in SOURCE_BLOCKS else ident // 100000 * 100000
+
+
+def ref_base(d, ctx):
+    """First id of the block of ids of the sources of the system that a page is about (see REFS); None when it is about none."""
+    if isinstance(ctx.get("dia"), dict):                                      # dialect and diagnostics pages
+        return block_of(ctx["dia"]["code"], ctx["dia"]["id"])
+    if isinstance(ctx.get("m"), dict) and ctx.get("sections") is not None:     # machine page
+        m = ctx["m"]
+        if m["code"] in SOURCE_BLOCKS:
+            return SOURCE_BLOCKS[m["code"]]
+        ids = [x["d"] for x in ctx.get("dialects", []) if isinstance(x, dict) and "d" in x]
+        return block_of(ids[0]["code"], ids[0]["id"]) if ids else block_of(m["code"], m["id"])
+    if isinstance(ctx.get("e"), dict) and "forms" in ctx:                     # entry page
+        ids = d.entry_dialects.get(ctx["e"]["id"]) or []
+        if ids:
+            return block_of(d.dialects[ids[0]]["code"], ids[0])
+        for did, stack in d.stacks.items():          # an entry that no dialect uses: the dialect of its layer
+            if any(x["layer_id"] == ctx["e"]["layer_id"] for x in stack):
+                return block_of(d.dialects[did]["code"], did)
+    if isinstance(ctx.get("k"), dict) and ctx["k"].get("layer_id") is not None:   # keyword page: the dialect of its layer
+        for did, stack in d.stacks.items():
+            if any(x["layer_id"] == ctx["k"]["layer_id"] for x in stack):
+                return block_of(d.dialects[did]["code"], did)
+    return None
+
+
+def rom_from_layout(table):
+    """Rows (range, content) of the layout table of a ROM image that has a CPU address and a contents column;
+    the file offsets, when the table has them, go with the content."""
+    if not table or "CPU address" not in table["columns"] or "Contents" not in table["columns"]:
+        return []
+    cols = list(table["columns"])
+    rows = []
+    for r in table["rows"]:
+        what = r[cols.index("Contents")] or ""
+        if "File offsets" in cols:
+            what += " (file offsets %s)" % r[cols.index("File offsets")]
+        rows.append((r[cols.index("CPU address")], what))
     return rows
 
 
@@ -2106,7 +2305,7 @@ def machine_sections(d, m, dialects):
         sec["fx"] = fx
         sec["text"] = "\n\n".join(x for x in ((f["description"] if f else None), sec["module_description"], sec["module_notes"],
                                               (f["notes"] if f else None)) if x and x.strip()) or None
-        sec["rom"] = rom_rows(f["rom_range"]) if f else []
+        sec["rom"] = rom_rows(f["rom_range"], f["name"]) if f else []
         commands = []
         show_actions = False
         if fx:
@@ -2134,6 +2333,7 @@ def machine_sections(d, m, dialects):
         # tables of the layer that the machine page uses: the layout of a ROM (memory map, in Description); the other tables
         # of the layer are not shown here
         sec["rom_table"] = next((t for t in tables if t["t"]["title"].startswith("Layout of")), None)
+        sec["rom"] = rom_from_layout(sec["rom_table"]) or sec["rom"] or rom_rows(None, sec["title"])
         sec["tables"] = []
         out.append(sec)
     return out
@@ -2488,6 +2688,7 @@ def main():
     env.filters["readable"] = md_readable
     env.filters["compact"] = md_compact
     env.filters["mdi"] = md_inline
+    env.filters["mdm"] = md_of_machine
     if markdown_lib is None:
         print("Warning: the markdown library is missing (python -m pip install markdown): texts are shown as plain text.")
     env.filters["codepoint"] = lambda t: " ".join("U+%04X" % ord(c) for c in (t or ""))
@@ -2506,10 +2707,13 @@ def main():
     def write_page(path, template, **ctx):
         nonlocal count
         root = "../" * path.count("/")
+        REFS["base"] = ref_base(d, ctx)
         html = env.get_template(template).render(root=root, page=path, **ctx)
+        REFS["base"] = None
         (output / path).write_text(html, encoding="utf-8")
         count += 1
 
+    REFS["sources"] = d.sources
     machines = [machine_context(d, m) for m in d.machines.values()]
     manufacturers = defaultdict(list)
     for m in machines:
