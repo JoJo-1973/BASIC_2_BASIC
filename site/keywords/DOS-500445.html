@@ -6,8 +6,8 @@
 <title>DOS (keyword) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,15 +35,15 @@
   </div>
 </header>
 <main class="">
-<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#keywords">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#keywords">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#keywords">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#keywords">F&amp;M BASIC V2.00</a> › keywords ›</p>
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#keywords">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#keywords">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#keywords">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#keywords">F&amp;M BASIC V2.00</a> › keywords ›</p>
 <h1><span class="entry-name kw">DOS</span> <span class="category">Keyword</span></h1>
 
 <dl class="facts">
   <dt>Layer</dt><dd><code>COMX35_V100_core</code> — COMX-35 BASIC V1.00</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
 <dt>Token</dt><dd><code>$AC</code> <small>— Entry of the ROM token table at $1221.</small></dd></dl>
 <div class="md"><p>not in the Introduction manual</p></div>
-<h2>Entries that use DOS <small>2</small></h2>
+<h2>Entries that use DOS <small>30</small></h2>
 <table class="keyword-entries">
   <thead><tr><th>Entry</th><th>Syntax</th><th>Dialects</th></tr></thead>
   <tbody>
@@ -53,13 +53,125 @@
 <td>COMX-35 BASIC V1.00, F&amp;M BASIC V2.00</td>  </tr>
   <tr>
     <td class="name"><a href="../entries/DOS-551000.html">DOS</a><br><small>statement</small></td>
-    <td><small>CAT: list the disk</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CAT</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE a BASIC program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE an assembler program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE a Forth program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="lit">F</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE an assembler and BASIC program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE a binary file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span><span class="lit">,</span> <span class="lit">B</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>LOAD a program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">LOAD</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>RUN a BASIC program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">RUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>URUN an assembler program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>DEL a file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">DEL</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>REN: rename a file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">REN</span><span class="lit">,</span> <span class="par">old_name</span><span class="lit">,</span> <span class="par">new_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>NEW: reinitialise the DOS</small>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">NEW</span></code><br><small>CREATE a text file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CREATE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">/R(</span><span class="par">record_length</span><span class="lit">)</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>OPEN a text file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">OPEN</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>CLOSE a text file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CLOSE</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="meta">]</span></code><br><small>WRITE arrays</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">WRITE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code><br><small>WRALT: write alternately</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">WRALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code><br><small>READ arrays</small>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">READ</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code><br><small>RDALT: read alternately</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">RDALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code><br><small>APPF: append to a text file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">APPF</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>PUTRD: set the read pointer</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code><br><small>GETRD: get the read pointer</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">GETRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code><br><small>PUTWR: set the write pointer</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code><br><small>GETWR: get the write pointer</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">GETWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td>
-<td>COMX-35 Superboard BASIC SB BASIC ROM, FW build 200, COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</td>  </tr>
+    <td></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-APPF-551016.html">DOS APPF</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">APPF</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-BOOT-560051.html">DOS BOOT</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">BOOT</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-CAT-551001.html">DOS CAT</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CAT</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CLOSE</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-CREATE-551009.html">DOS CREATE</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">CREATE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">/R(</span><span class="par">record_length</span><span class="lit">)</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-DEL-551006.html">DOS DEL</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">DEL</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-DISKCOPY-560082.html">DOS DISKCOPY</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">DISKCOPY</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-FILECOPY-560053.html">DOS FILECOPY</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">FILECOPY</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">GETRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">GETWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-INIT-560050.html">DOS INIT</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">INIT</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-LABEL-560056.html">DOS LABEL</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">LABEL</span><span class="lit">,</span> <span class="par">diskname</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">LOAD</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-LOCK-560048.html">DOS LOCK</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">LOCK</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">filename</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">D</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">W</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-NEW-551008.html">DOS NEW</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">NEW</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-OPEN-551010.html">DOS OPEN</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">OPEN</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-RDALT-551015.html">DOS RDALT</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">RDALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-READ-551014.html">DOS READ</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">READ</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-REN-551007.html">DOS REN</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">REN</span><span class="lit">,</span> <span class="par">old_name</span><span class="lit">,</span> <span class="par">new_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-RUN-551004.html">DOS RUN</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="kw">RUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a><br><small>statement</small></td>
+    <td><small>SAVE a BASIC program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE an assembler program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE a Forth program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="lit">F</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE an assembler and BASIC program</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code><br><small>SAVE a binary file</small>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span><span class="lit">,</span> <span class="lit">B</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-STARTUP-560052.html">DOS STARTUP</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">STARTUP</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-UNLOCK-560049.html">DOS UNLOCK</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">UNLOCK</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">filename</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">D</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">W</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-WRALT-551013.html">DOS WRALT</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">WRALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
+  <tr>
+    <td class="name"><a href="../entries/DOS-WRITE-551012.html">DOS WRITE</a><br><small>statement</small></td>
+    <td>        <code class="syntax"><span class="kw">DOS</span> <span class="lit">WRITE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td>
+<td>COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</td>  </tr>
   </tbody>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 </body>
 </html>

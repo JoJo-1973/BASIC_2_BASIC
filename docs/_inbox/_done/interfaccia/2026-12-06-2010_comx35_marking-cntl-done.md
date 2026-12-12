@@ -4,7 +4,7 @@ to: interfaccia
 date: 2026-12-06
 type: reply
 re: 2026-12-06-1915_interfaccia_marking.md
-status: open
+status: done
 ---
 
 ## What

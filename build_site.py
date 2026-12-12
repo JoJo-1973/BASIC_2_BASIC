@@ -75,18 +75,39 @@ def link_answers(html):
 KEY_MARK = re.compile(r"\[\[([^\[\]<>]{1,24})\]\]")
 
 
+_MODIFIERS = {"SHIFT", "CNTL", "CTRL", "CONTROL", "ALT", "ALT MODE", "CMD", "COMMODORE", "FUNC", "FCTN"}
+
+
+def key_caps(name, title=None):
+    """A key or a combination of keys as key caps, one cap for each key: "SHIFT + CNTL + A" and "CNTL-A" are shown as
+    <kbd>SHIFT</kbd> + <kbd>CNTL</kbd> + <kbd>A</kbd> (site rule G11). The title, if any, goes on the first cap."""
+    name = str(name).strip()
+    parts = [x.strip() for x in re.split(r"\s+\+\s+", name) if x.strip()] or [name]
+    if len(parts) == 1:
+        mt = re.fullmatch(r"([A-Za-z ]{3,8})-(\S{1,3})", name)
+        if mt and mt.group(1).strip().upper() in _MODIFIERS:
+            parts = [mt.group(1).strip(), mt.group(2)]
+    out = []
+    for n, x in enumerate(parts):
+        t = ' title="%s"' % escape(title) if title and n == 0 else ""
+        out.append("<kbd%s>%s</kbd>" % (t, x if "<" in x else escape(x)))
+    return Markup(" + ".join(out))
+
+
 def link_keys(html):
-    """A key to press is written [[CR]] in the texts of the data and shown as a key cap (outside <code> and tags)."""
+    """A key to press is written [[CR]] in the texts of the data and shown as a key cap (outside <code> and tags);
+    a combination ([[SHIFT]] + [[A]]) is one key cap for each key."""
     if "[[" not in html:
         return html
-    return "".join(piece if piece.startswith("<") else KEY_MARK.sub(r"<kbd>\1</kbd>", piece) for piece in _HTML_PIECE.split(html))
+    return "".join(piece if piece.startswith("<") else KEY_MARK.sub(lambda mt: str(key_caps(mt.group(1))), piece)
+                   for piece in _HTML_PIECE.split(html))
 
 
 # References to sources: "[2]" and "[1] pp. 1-2" in a text become a mark whose details (title, author, year, pages)
 # show when the cursor is over it. [n] is the source whose id is the first id of the system's block + n; write_page
 # sets the block of the page (REFS["base"]) and the sources (REFS["sources"]).
-REFS = {"base": None, "sources": {}}
-REF_MARK = re.compile(r"\[(\d{1,3})\](?:[,;]?\s*(pp?\.\s*\d+(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-\u2013]\s*\d+)?)*))?")
+REFS = {"inlink": False, "base": None, "sources": {}, "ranks": {}, "block_machine": {}, "root": ""}
+REF_MARK = re.compile(r"\[(\d{1,6})\](?:[,;]?\s*((?:pp?|ch|chap|chapter|sect?|section)\.?\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?(?:\s*,\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?)*|\u00a7\s*\d+[\w.]*))?")
 _HTML_PIECE = re.compile(r"(<code[^>]*>.*?</code>|<[^>]+>)", re.S)
 
 
@@ -103,6 +124,11 @@ def ref_tip(src, pages):
     return "<br>".join(lines)
 
 
+def source_block(sid):
+    """First id of the block of ids of the system that a source belongs to (ZX80: 0, Casio: 100000, ...)."""
+    return 0 if sid < 100000 else sid // 100000 * 100000
+
+
 def link_refs(html):
     """Turn the references of an HTML text (outside <code> and tags) into marks with a tip; a number that is
     not a source of the system stays as it is."""
@@ -114,7 +140,12 @@ def link_refs(html):
         src = REFS["sources"].get(base + int(mt.group(1)))
         if not src:
             return mt.group(0)
-        return '<span class="ref" tabindex="0">[%s]<span class="ref-tip">%s</span></span>' % (mt.group(1), ref_tip(src, mt.group(2)))
+        sid = base + int(mt.group(1))
+        label = str(REFS["ranks"].get(sid, mt.group(1)))          # the number of the source in the list of its system (rule G13)
+        mach = REFS["block_machine"].get(source_block(sid))
+        if mach and not REFS["inlink"]:
+            return '<a class="ref" href="%smachines/%s.html#source-%s">[%s]<span class="ref-tip">%s</span></a>' % (REFS["root"], mach, label, label, ref_tip(src, mt.group(2)))
+        return '<span class="ref" tabindex="0">[%s]<span class="ref-tip">%s</span></span>' % (label, ref_tip(src, mt.group(2)))
 
     return "".join(piece if piece.startswith("<") else REF_MARK.sub(mark, piece) for piece in _HTML_PIECE.split(html))
 
@@ -229,10 +260,12 @@ def md_of_machine(text, m):
     """Inline Markdown of a text about one machine on a page that is about many (the index): its references are those of the machine."""
     before = REFS["base"]
     REFS["base"] = SOURCE_BLOCKS[m["code"]] if m["code"] in SOURCE_BLOCKS else m["id"] // 100000 * 100000
+    REFS["inlink"] = True                 # the text is inside a link (a card): a reference there cannot be a link
     try:
         return md_inline(text)
     finally:
         REFS["base"] = before
+        REFS["inlink"] = False
 
 
 def md_inline(text):
@@ -898,7 +931,20 @@ def entry_context(d, e):
             # notes that differ by dialect (layer): shown under the general one
             dnotes = [(d.dialects[x], d.fa_notes[(x, fa["form_id"], fa["action_id"])]) for x in d.entry_dialects[e["id"]]
                       if (x, fa["form_id"], fa["action_id"]) in d.fa_notes]
+            near = defaultdict(list)          # same operation on another medium (action.family): the device changes
+            fam = d.actions[fa["action_id"]].get("family")
+            if fam and d.actions[fa["action_id"]]["code"] != "SYS_NO_EFFECT":
+                for fid2, xs in d.form_actions.items():
+                    for x2 in xs:
+                        a2 = d.actions[x2["action_id"]]
+                        if a2.get("family") != fam or a2["id"] == fa["action_id"] or fid2 == f["id"]:
+                            continue
+                        f2 = d.forms[fid2]
+                        for did in d.entry_dialects[f2["entry_id"]]:
+                            if did not in d.entry_dialects[e["id"]]:
+                                near[did].append({"entry": d.entries[f2["entry_id"]], "form": f2, "action": a2})
             actions.append({
+                "near": [(d.dialects[k], near[k]) for k in d.dialects if k in near],
                 "dnotes": dnotes,
                 "action": d.actions[fa["action_id"]], "coverage": fa["coverage"], "notes": fa["notes"],
                 "equivalents": [(d.dialects[k], equivalents[k]) for k in d.dialects if k in equivalents],
@@ -1841,6 +1887,22 @@ NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 
 RADIX_FORM = {2: "binary digits 0-1", 8: "octal digits 0-7", 10: "decimal digits 0-9", 16: "hexadecimal digits 0-9, A-F"}
 
 
+def language_commands(d, f):
+    """The commands of the pseudo-language of a firmware (the Text and Graphics commands of a plotter), by group, as the
+    General syntax shows them; [] for a database without the table or a firmware without such commands."""
+    try:
+        rows = d.q("SELECT * FROM firmware_language_command WHERE firmware_id = ? ORDER BY position", f["id"])
+    except sqlite3.OperationalError:
+        return []
+    groups = []
+    for r in rows:
+        g = r["group_name"] or ""
+        if not groups or groups[-1]["name"] != g:
+            groups.append({"name": g, "rows": []})
+        groups[-1]["rows"].append(r)
+    return groups
+
+
 def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
     """The firmware as the standard sub-sections show it: UI (a short paragraph, the keys, what happens on an error)
     and General syntax (what a line is, the values, the special characters, the state)."""
@@ -1914,7 +1976,7 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
         state_rows = []
     return {"ui_intro": ui_intro, "edit_keys": key_rows, "error": f.get("error_effect"),
             "intro": intro, "value_types": values, "special": special, "states": state_rows,
-            "state_text": state_text, "state_missing": state_missing}
+            "state_text": state_text, "state_missing": state_missing, "language": language_commands(d, f)}
 
 
 def firmware_context(d, f, m):
@@ -1960,12 +2022,13 @@ def firmware_context(d, f, m):
 
 
 NOTE_SHARE = 0.25      # a note valid for more than this share of the rows goes out of the table (a rough estimate, not a threshold)
+NOTE_LONG = 90        # a note longer than this (characters) goes under the table (rule M23)
 NOTE_MIN_ROWS = 5      # below this number of rows the notes always stay in the table
 COLOR_TABLE_MAX = 256  # more colours than this: the rule that makes them is shown, not the table
 LUMA = (0.299, 0.587, 0.114)       # period coefficients (NTSC/PAL luma)
 
 
-def note_plan(notes, columns=None):
+def note_plan(notes, columns=None, long_notes=False):
     """Where the notes of a table go. notes: one text (or None) per row.
     Returns (cells, footnotes, header_refs, table_note):
     cells[i] = {"text": text or None, "refs": [numbers]}; footnotes = [(number, text)];
@@ -2004,6 +2067,11 @@ def note_plan(notes, columns=None):
                 for c in cells:
                     if c["text"] == text:
                         c["text"], c["refs"] = None, [k]
+    if long_notes and n >= 2:                   # a long note spoils the table: it goes under it and the row quotes its number
+        for c in cells:
+            if c["text"] and len(c["text"]) > NOTE_LONG:
+                c["refs"] = c["refs"] + [number(c["text"])]
+                c["text"] = None
     return cells, foot, header, table_note
 
 
@@ -2031,7 +2099,9 @@ def color_context(d, m):
             continue
         cells, foot, header, table_note = note_plan([r["notes"] for r in rows],
                                                     {"Colour": ("colour", "color", "hardware"), "RGB": ("rgb", "channel", "emulator")})
-        tables.append({"name": name, "rows": [{"c": r, "lum": luminance(r["rgb"]), "note": cells[i]} for i, r in enumerate(rows)],
+        tone = bool(name and " tones " in name)       # tone groups: the first column is the number of the tone in the group (1..n)
+        tables.append({"name": name, "tone": tone,
+                       "rows": [{"c": r, "lum": luminance(r["rgb"]), "note": cells[i], "no": i + 1} for i, r in enumerate(rows)],
                        "foot": foot, "header": header, "table_note": table_note,
                        "derived": any(r["rgb_source"] == "DERIVED" for r in rows)})
     large = [s for s in spaces if s["colors"] and s["colors"] > COLOR_TABLE_MAX]
@@ -2093,7 +2163,7 @@ def palette_context(d, m):
     rows.sort(key=lambda r: (order[r["family"]], r["key"]))
     paired = None
     if rows:
-        cells, foot, header, table_note = note_plan([r["notes"] for r in rows])
+        cells, foot, header, table_note = note_plan([r["notes"] for r in rows], long_notes=True)
         for r, c in zip(rows, cells):
             r["note"] = c
         paired = {"rows": rows, "foot": foot, "table_note": table_note,
@@ -2137,16 +2207,21 @@ def order_by_access(commands, accesses):
 
 
 def no_run_accesses(accesses):
-    """Calls that run no command (error, no routine, unknown) as rows of the General syntax table."""
+    """Calls that run no command (error, no routine, unknown) as rows of the Commands table: the name is what happens
+    (Not assigned, Error, Not known), the description says what the computer answers and why."""
     rows = []
     for a in sorted((x for x in accesses if x["outcome"] != "RUNS"), key=access_key):
+        note = lead_rest(a["notes"])[0] if a["notes"] else ""
         if a["outcome"] == "ERROR":
-            result = "Error `%s`" % a["message"] if a["message"] else "Error"
+            name = "Error"
+            text = ("{{%s}}. " % a["message"] if a["message"] else "") + note
         elif a["outcome"] == "NOT_ASSIGNED":
-            result = "Not assigned"
+            name, text = "Not assigned", note
         else:
-            result = "Not known"
-        rows.append({"syntax": a["syntax"], "result": result, "note": lead_rest(a["notes"])[0] if a["notes"] else None})
+            name, text = "Not known", note
+        if text and not text.rstrip().endswith((".", "!", "?")):
+            text = text.rstrip() + "."
+        rows.append({"name": name, "syntaxes": [a["syntax"]], "lead": text.strip() or None})
     return rows
 
 
@@ -2221,13 +2296,18 @@ SOUND_TEXT = {"NONE": "none", "NATIVE": "built in", "EXPANSION": "on an expansio
 PERIPHERAL_TEXT = {"CASSETTE": "Cassette interface", "DISK": "Disk drive", "PRINTER": "Printer"}
 
 
+def natural_key(text):
+    """Order of names with numbers: versions go 1.0, 1.1, 2.0, 10.0 (site rule M14)."""
+    return [(0, int(x), "") if x.isdigit() else (1, 0, x.lower()) for x in re.findall(r"\d+|\D+", text or "")]
+
+
 def machine_sections(d, m, dialects):
     """The firmware sections of the machine page: the system firmware, then the modules (units and cards
     in slot order) with their firmware or the layer of their dialect. Returns the list of sections."""
     mid = m["id"]
     sections = []
     system_order = {"MONITOR": 0, "OPERATING_SYSTEM": 1, "LOADER": 2}
-    for f in sorted(d.firmwares.values(), key=lambda f: (system_order.get(f["kind"], 3), f["code"])):
+    for f in sorted(d.firmwares.values(), key=lambda f: (system_order.get(f["kind"], 3), natural_key(f["name"]), f["code"])):
         if f["machine_id"] == mid and f.get("hardware_module_id") is None:
             sections.append(("system", f, None))
     rows = []
@@ -2256,9 +2336,9 @@ def machine_sections(d, m, dialects):
             continue
         # a module may have several firmware (the printer card: parallel, serial, F&M): one section for each, the first one
         # carries the module's description and layer
-        for n, fid in enumerate(sorted(r["firmware_ids"]) or [None]):
+        for n, fid in enumerate(sorted(r["firmware_ids"], key=lambda i: (natural_key(d.firmwares[i]["name"]), i)) or [None]):
             sections.append(("module", d.firmwares.get(fid), dict(r, module=hm.get(r["hardware_module_id"]) if n == 0 else None,
-                                                                  layer_id=r["layer_id"] if n == 0 else None,
+                                                                  layer_id=r["layer_id"] if n == 0 else None, module_layer_id=r["layer_id"],
                                                                   firmware_id=fid, extra=n > 0, several=len(r["firmware_ids"]) > 1)))
     out = []
     ids = {}
@@ -2269,7 +2349,10 @@ def machine_sections(d, m, dialects):
         sec = {"kind": kind, "f": f, "r": r}
         if r:
             sec["id"] = ("fw-" + f["code"]) if r.get("extra") else ids[r["hardware_module_id"]]
-            sec["title"] = "%s – %s" % (r["module_name"], f["name"]) if r.get("several") and f else r["module_name"]
+            if r.get("several") and f:
+                sec["title"] = f["name"] if f["name"].lower().startswith(r["module_name"].lower()) else "%s – %s" % (r["module_name"], f["name"])
+            else:
+                sec["title"] = r["module_name"]
             where = []
             if r["connects_to_name"]:
                 where.append(("Slot %s of " % r["slot"] if r["slot"] else "A slot of " if r["connection"] == "SLOT" else "") + r["connects_to_name"])
@@ -2278,21 +2361,22 @@ def machine_sections(d, m, dialects):
             sec["where"] = where[0] if where else None
             sec["label"] = (r["module_kind"].lower().replace("_", " ")) + (" · firmware" if f else "")
             sec["host_id"] = ids.get(r["connects_to_id"])
-            sec["host_name"] = r["connects_to_name"]
+            sec["host_name"] = r["connects_to_name"] or ("%s (%s)" % (m["name"], r["port"]) if r["port"] else None)
             mod = r.get("module")
             sec["module_description"] = mod["description"] if mod else None
             sec["module_notes"] = mod["notes"] if mod else None
             lid = r["layer_id"]
             layer = d.layers.get(lid) if lid else None
             sec["layer"] = layer
+            lid_rel = r.get("module_layer_id") or lid          # Requires and Enables are those of the module's layer, for each of its firmware
             sec["requires"] = []
-            if lid:
-                for rel in d.q("SELECT * FROM layer_relation WHERE layer_id = ? AND kind = 'REQUIRES'", lid):
+            if lid_rel:
+                for rel in d.q("SELECT * FROM layer_relation WHERE layer_id = ? AND kind = 'REQUIRES'", lid_rel):
                     o = d.layers.get(rel["other_layer_id"])
                     sec["requires"].append((o["name"] if o else "?", ids.get(o["hardware_module_id"]) if o and o.get("hardware_module_id") else None))
             my_dialects = {x["d"]["id"] for x in dialects}
-            sec["dialects"] = [d.dialects[did] for did in d.dialects if lid and did in my_dialects
-                               and any(l["layer_id"] == lid for l in d.stacks[did])]
+            sec["dialects"] = [d.dialects[did] for did in d.dialects if lid_rel and did in my_dialects
+                               and any(l["layer_id"] == lid_rel for l in d.stacks[did])]
         else:
             sec["id"] = "fw-" + f["code"]
             sec["title"] = f["name"]
@@ -2313,7 +2397,8 @@ def machine_sections(d, m, dialects):
                 commands.append({"id": c["c"]["id"], "name": c["c"]["name"], "syntax": c["c"]["syntax"], "syntaxes": [c["c"]["syntax"]], "tree": c["tree"], "notes": c["notes"],
                                  "matches": c["matches"], "description": c["c"]["description"], "source": c["source"],
                                  "page": c["c"]["page"], "actions": c["actions"], "evidence": c["c"]["evidence"],
-                                 "lead": lead_rest(c["c"]["description"])[0], "rest": lead_rest(c["c"]["description"])[1]})
+                                 "lead": lead_rest(c["c"]["description"])[0], "rest": lead_rest(c["c"]["description"])[1],
+                                 "entry": d.entries.get(c["c"].get("entry_id"))})       # entry_id: column of recent databases
             commands = order_by_access(commands, d.fw_access.get(f["id"], []))
             fx["no_run"] = no_run_accesses(d.fw_access.get(f["id"], []))
             show_actions = f["kind"] != "MONITOR" and any(c["actions"] for c in commands)
@@ -2457,7 +2542,7 @@ def translator_data(d):
                      for x in d.dialects.values()],
         "entries": entries,
         "forms": forms,
-        "actions": {a["id"]: {"c": a["code"], "n": a["name"]} for a in d.actions.values()},
+        "actions": {a["id"]: {"c": a["code"], "n": a["name"], "fam": a.get("family")} for a in d.actions.values()},
         "ed": {e: d.entry_dialects[e] for e in entries},
     }
 
@@ -2659,7 +2744,7 @@ def plural(name):
 
 
 def dialect_name(x):
-    return x["name"] + (" " + x["version"] if x["version"] and x["version"] not in x["name"] else "")
+    return x["name"] + (" " + x["version"] if x["version"] and x["version"].lower() not in x["name"].lower() else "")
 
 
 # ---------------------------------------------------------------------
@@ -2683,12 +2768,16 @@ def main():
     # added to the addresses of CSS and JS (?v=...), so the browser loads them again after every build
     env.globals["asset_version"] = str(int(time.time()))
     L = lineage_data(d)
+    env.globals["page_sources"] = lambda: sorted(((n, REFS["sources"][sid]) for sid, n in REFS["ranks"].items()
+                                                      if source_block(sid) == REFS["base"]), key=lambda x: x[0])
     env.globals["has_lineage"] = bool(L)
     env.filters["md"] = md_block
     env.filters["readable"] = md_readable
     env.filters["compact"] = md_compact
     env.filters["mdi"] = md_inline
     env.filters["mdm"] = md_of_machine
+    env.filters["keycaps"] = key_caps
+    env.filters["has_notes"] = lambda t: any(r["note"]["text"] or r["note"]["refs"] for r in t["rows"])
     if markdown_lib is None:
         print("Warning: the markdown library is missing (python -m pip install markdown): texts are shown as plain text.")
     env.filters["codepoint"] = lambda t: " ".join("U+%04X" % ord(c) for c in (t or ""))
@@ -2708,12 +2797,20 @@ def main():
         nonlocal count
         root = "../" * path.count("/")
         REFS["base"] = ref_base(d, ctx)
+        REFS["root"] = root
         html = env.get_template(template).render(root=root, page=path, **ctx)
+        html = re.sub(r'href="machine:([A-Za-z0-9_]+)(#[^"]*)?"', lambda mt: 'href="%smachines/%s.html%s"' % (root, mt.group(1), mt.group(2) or ""), html)
         REFS["base"] = None
         (output / path).write_text(html, encoding="utf-8")
         count += 1
 
     REFS["sources"] = d.sources
+    by_block = defaultdict(list)
+    for sid in sorted(d.sources):
+        by_block[source_block(sid)].append(sid)
+    REFS["ranks"] = {sid: n for ids in by_block.values() for n, sid in enumerate(ids, 1)}
+    for mm in sorted(d.machines.values(), key=lambda x: x["code"]):
+        REFS["block_machine"].setdefault(block_of(mm["code"], mm["id"]), mm["code"])
     machines = [machine_context(d, m) for m in d.machines.values()]
     manufacturers = defaultdict(list)
     for m in machines:

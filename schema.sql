@@ -1355,7 +1355,14 @@ CREATE TABLE action (
     code        TEXT    NOT NULL UNIQUE,          -- 'PLOT_LINE'
     name        TEXT    NOT NULL,
     group_id    INTEGER REFERENCES action_group(id),
-    description TEXT
+    description TEXT,
+    -- Family of an operation done on different media: TAPE_PROG_SAVE, DISK_PROG_SAVE and LINK_PROG_SAVE have the family
+    -- 'PROG_SAVE'. Two actions of the same family are the same operation on different devices: the views of the
+    -- translator give an exact equivalence for the same action and a near one (v_equivalence_near) for the same family.
+    family      TEXT,
+    -- Not NULL = the action is being replaced: the text says by which. The links of the generators move to the new
+    -- codes; view v_deprecated_action_use lists what still points here. The row is deleted when nothing does.
+    deprecated  TEXT
 ) STRICT;
 
 -- Tables of the dialect that an entry uses, found automatically (view
@@ -1845,6 +1852,10 @@ CREATE TABLE firmware_command (
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    -- The BASIC entry (statement) this command is the implementation of, when there is one (COMX-35: the 24 commands of the
+    -- disk card for the 20 'DOS xxx' entries; the 112 'USB xxx' entries of the Superboard). Several commands can lead to
+    -- the same entry; NULL = no entry (monitor commands). The site links the command to the entry.
+    entry_id     INTEGER REFERENCES entry(id) ON DELETE SET NULL,
     UNIQUE (firmware_id, position),
     UNIQUE (id, firmware_id)                      -- so that firmware_access can check that command and access have the same firmware
 ) STRICT;
@@ -1907,6 +1918,25 @@ CREATE TABLE firmware_command_action (
     PRIMARY KEY (firmware_command_id, action_id)
 ) STRICT;
 CREATE INDEX idx_firmware_command_action_action ON firmware_command_action(action_id);
+CREATE INDEX idx_firmware_command_entry ON firmware_command(entry_id) WHERE entry_id IS NOT NULL;
+
+-- The commands of a pseudo-language that a firmware reads from its input (COMX-35 plotter card PL-80: Text and Graphics
+-- commands read from the printer output). They are not entry points (no CARD/CALL, no firmware_access, no actions): the
+-- entry points are firmware_command. One row per command; group_name splits the list (NULL = no groups); position is
+-- the order shown (unique per firmware). syntax is the text as typed; description is Markdown.
+CREATE TABLE firmware_language_command (
+    id           INTEGER PRIMARY KEY,
+    firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    group_name   TEXT,                            -- 'Text', 'Graphics'
+    position     INTEGER NOT NULL,
+    name         TEXT    NOT NULL,                -- what it does, not the syntax (STYLE_SITE M18)
+    syntax       TEXT    NOT NULL,
+    description  TEXT,                            -- Markdown
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id    INTEGER REFERENCES source(id),
+    page         TEXT,
+    UNIQUE (firmware_id, position)
+) STRICT;
 
 -- A procedure: an operation that is not one statement (save a program with
 -- the monitor, load a tape, expand the memory...) and that an emulator or a
@@ -2520,6 +2550,36 @@ JOIN syntax_form fb  ON fb.id = xb.form_id
 JOIN v_dialect_entry t ON t.entry_id = fb.entry_id
 WHERE t.dialect_id <> fr.dialect_id
   AND xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT');  -- a token with no effect is equivalent to nothing
+
+-- Near equivalence: forms of different dialects whose actions are the same operation (same family) on a different
+-- medium (SAVE on tape of one dialect, SAVE on disk of another). Exact equivalences are in v_equivalence; a pair that
+-- is exact for another action of the same two forms is still listed here: the user of the view decides.
+CREATE VIEW v_equivalence_near AS
+SELECT fr.dialect_id AS from_dialect_id, fr.entry_id AS from_entry_id, fa.id AS from_form_id,
+       t.dialect_id  AS to_dialect_id,   t.entry_id  AS to_entry_id,   fb.id AS to_form_id,
+       aa.family,
+       xa.action_id AS from_action_id, xb.action_id AS to_action_id,
+       xa.coverage AS from_coverage, xb.coverage AS to_coverage
+FROM v_dialect_entry fr
+JOIN syntax_form fa  ON fa.entry_id = fr.entry_id
+JOIN form_action xa  ON xa.form_id = fa.id
+JOIN action aa       ON aa.id = xa.action_id AND aa.family IS NOT NULL
+JOIN action ab       ON ab.family = aa.family AND ab.id <> aa.id
+JOIN form_action xb  ON xb.action_id = ab.id
+JOIN syntax_form fb  ON fb.id = xb.form_id
+JOIN v_dialect_entry t ON t.entry_id = fb.entry_id
+WHERE t.dialect_id <> fr.dialect_id;
+
+-- What still uses a deprecated action: kind FORM (owner = form id), FIRMWARE_COMMAND (command id) or PROCEDURE (id).
+CREATE VIEW v_deprecated_action_use AS
+SELECT a.id AS action_id, a.code, a.deprecated, 'FORM' AS kind, x.form_id AS owner_id
+FROM action a JOIN form_action x ON x.action_id = a.id WHERE a.deprecated IS NOT NULL
+UNION ALL
+SELECT a.id, a.code, a.deprecated, 'FIRMWARE_COMMAND', x.firmware_command_id
+FROM action a JOIN firmware_command_action x ON x.action_id = a.id WHERE a.deprecated IS NOT NULL
+UNION ALL
+SELECT a.id, a.code, a.deprecated, 'PROCEDURE', x.procedure_id
+FROM action a JOIN procedure_action x ON x.action_id = a.id WHERE a.deprecated IS NOT NULL;
 
 -- Actions of a form that have no equivalent in the target dialect.
 CREATE VIEW v_uncovered_action AS

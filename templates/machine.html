@@ -53,11 +53,11 @@
 <summary>Description</summary>
 {% set desc = sec.text %}
 {% if desc %}{{ desc|compact }}{% endif %}
-{% if sec.host_name or sec.requires or sec.dialects %}
+{% if sec.kind == 'module' %}
 <dl class="facts">
-  {% if sec.host_name %}<dt>Connected to</dt><dd>{% if sec.host_id %}<a href="#{{ sec.host_id }}">{{ sec.host_name }}</a>{% else %}{{ sec.host_name }}{% endif %}</dd>{% endif %}
-  {% if sec.requires %}<dt>Requires</dt><dd>{% for name, anchor in sec.requires %}{% if anchor %}<a href="#{{ anchor }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
-  {% if sec.dialects %}<dt>Enables the dialect</dt><dd>{% for x in sec.dialects %}<a href="{{ root }}{{ dialect_url(x) }}">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+  <dt>Connected to</dt><dd>{% if sec.host_name %}{% if sec.host_id %}<a href="#{{ sec.host_id }}">{{ sec.host_name }}</a>{% else %}{{ sec.host_name }}{% endif %}{% else %}<span class="none">Not recorded</span>{% endif %}</dd>
+  <dt>Requires</dt><dd>{% if sec.requires %}{% for name, anchor in sec.requires %}{% if anchor %}<a href="#{{ anchor }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="none">Nothing</span>{% endif %}</dd>
+  <dt>Enables the dialect</dt><dd>{% if sec.dialects %}{% for x in sec.dialects %}<a href="{{ root }}{{ dialect_url(x) }}">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="none">None recorded</span>{% endif %}</dd>
 </dl>
 {% endif %}
 <table class="small rom">
@@ -68,21 +68,20 @@
 
 {% set v = fx.view if fx else none %}
 {% set ui = v and (v.ui_intro or v.edit_keys or v.error) %}
-<details class="sub">
+{% if ui %}<details class="sub">
 <summary>UI</summary>
-{% if v and v.ui_intro %}<p>{{ v.ui_intro|join(' ') }}</p>{% endif %}
+{% if v and v.ui_intro %}<p>{{ v.ui_intro|join(' ')|mdi }}</p>{% endif %}
 {% if v and v.edit_keys %}
 <table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody>{% for k in v.edit_keys %}<tr><td>{% if k.label.text %}{% for n in k.label.names %}<kbd{% if loop.first and k.label.title %} title="{{ k.label.title }}"{% endif %}>{{ n }}</kbd>{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}<code>${{ '%02X'|format(k.code) }}</code>{% endif %}</td><td>{{ k.effect|mdi }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for k in v.edit_keys %}<tr><td>{% if k.label.text %}{% for n in k.label.names %}{{ n|keycaps(k.label.title if loop.first else none) }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}<code>${{ '%02X'|format(k.code) }}</code>{% endif %}</td><td>{{ k.effect|mdi }}</td></tr>{% endfor %}</tbody>
 </table>
 {% endif %}
 {% if v and v.error %}<p>{{ v.error|mdi }}</p>{% endif %}
-{% if not ui %}<p class="none">None</p>{% endif %}
-</details>
+</details>{% endif %}
 
-{% set syn = (v and (v.intro or v.value_types or v.special or v.state_text)) or (sec.fx and sec.fx.no_run) %}
-<details class="sub">
+{% set syn = (v and (v.intro or v.value_types or v.special)) %}
+{% if syn %}<details class="sub">
 <summary>General syntax</summary>
 {% if v and v.intro %}<p>{{ v.intro|mdi }}</p>{% endif %}
 {% if v and v.value_types %}
@@ -99,30 +98,26 @@
   <tbody>{% for r in v.special %}<tr><td>{% for x in r.chars %}<code>{{ x }}</code>{% if not loop.last %} {% endif %}{% endfor %}</td><td>{{ r.role|mdi }}</td></tr>{% endfor %}</tbody>
 </table>
 {% endif %}
-{% if v and v.state_text %}
-<h4>What the firmware remembers</h4>
-{{ v.state_text|readable }}
-{% if v.states %}
-<table class="small">
-  <thead><tr><th>Kept</th><th>Set by</th><th>Used by</th><th>Starts as</th></tr></thead>
-  <tbody>{% for r in v.states %}<tr><td>{{ r.name }}{% if r.evidence %} {{ ev_mark(r.evidence) }}{% endif %}{% if r.kept %} <span class="note">({{ r.kept|mdi }})</span>{% endif %}</td><td>{{ r.set_by }}</td><td>{{ r.used_by }}</td><td>{{ r.initial|mdi }}</td></tr>{% endfor %}</tbody>
-</table>
-{% endif %}
-{% elif v and v.state_missing %}<!-- state-description-missing: {{ v.state_missing }} -->
-{% endif %}
-{% if sec.fx and sec.fx.no_run %}
-<h4>Calls that run no command</h4>
-<table class="small">
-  <thead><tr><th>Syntax</th><th>Result</th></tr></thead>
-  <tbody>{% for r in sec.fx.no_run %}<tr><td><code>{{ r.syntax }}</code></td><td>{{ r.result|mdi }}{% if r.note %} {{ r.note|mdi }}{% endif %}</td></tr>{% endfor %}</tbody>
-</table>
-{% endif %}
-{% if not syn %}<p class="none">None</p>{% endif %}
-</details>
+
+
+</details>{% endif %}
 
 <details class="sub">
 <summary>Commands{% if sec.commands %} <small>{{ sec.commands|length }}</small>{% endif %}</summary>
-{% if sec.commands %}
+{% if v and v.state_text %}<div class="md note">{{ v.state_text|readable }}</div>
+{% elif v and v.state_missing %}<!-- state-description-missing: {{ v.state_missing }} -->
+{% endif %}
+{% set noruns = sec.fx.no_run if sec.fx and sec.fx.no_run else [] %}
+{% if v and v.language %}
+{% for g in v.language %}
+<h4>{{ g.name }}{% if g.name %} commands{% else %}Commands of the language{% endif %}</h4>
+<table class="small commands">
+  <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
+  <tbody>{% for r in g.rows %}<tr><td>{{ r.name }} {{ ev_mark(r.evidence) }}</td><td><code>{{ r.syntax }}</code></td><td>{{ (r.description or '')|mdi }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endfor %}
+{% endif %}
+{% if sec.commands or noruns %}
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th>{% if sec.show_actions %}<th>Action</th>{% endif %}</tr></thead>
   <tbody>
@@ -132,11 +127,14 @@
       <td>{% if c.lead %}{{ c.lead|mdi }}{% endif %}</td>
       {% if sec.show_actions %}<td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code" title="{{ a.name }}">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endif %}</tr>
   {% endfor %}
+  {% for r in noruns %}
+  <tr class="no-run"><td class="cmd-name">{{ r.name }}</td><td>{% for sx in r.syntaxes %}<code>{{ sx }}</code>{% endfor %}</td><td>{% if r.lead %}{{ r.lead|mdi }}{% endif %}</td>{% if sec.show_actions %}<td></td>{% endif %}</tr>
+  {% endfor %}
   </tbody>
 </table></div>
 {% set evs = sec.commands|map(attribute='evidence')|list %}
 <p class="legend">{% if 'MANUAL' in evs %}{{ ev_mark('MANUAL') }} from the manual{% endif %}{% if 'MANUAL' in evs and ('INFERRED' in evs or 'TESTED' in evs) %} · {% endif %}{% if 'INFERRED' in evs %}{{ ev_mark('INFERRED') }} inferred, not tested{% endif %}{% if 'INFERRED' in evs and 'TESTED' in evs %} · {% endif %}{% if 'TESTED' in evs %}{{ ev_mark('TESTED') }} tested{% endif %}</p>
-{% else %}<p class="none">None</p>{% endif %}
+{% elif not (v and v.language) %}<p class="none">None</p>{% endif %}
 </details>
 
 </div>
@@ -159,14 +157,14 @@
 {% if t.derived %}<p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p>{% endif %}
 {% if t.table_note %}<div class="md note">{{ t.table_note|mdi }}</div>{% endif %}
 <div class="table-wrap"><table class="small">
-  <thead><tr><th class="num">Code</th><th>Colour{% for k in t.header.get('Colour', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th>RGB{% for k in t.header.get('RGB', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <thead><tr><th class="num">{{ "Tone" if t.tone else "Code" }}</th><th>Colour{% for k in t.header.get('Colour', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th>RGB{% for k in t.header.get('RGB', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th>{% if t|has_notes %}<th>Notes</th>{% endif %}</tr></thead>
   <tbody>
   {% for r in t.rows %}
-  <tr><td class="num">{{ r.c.code }}</td>
+  <tr><td class="num">{{ r.no if t.tone else r.c.code }}</td>
       <td>{% if r.c.rgb %}<span class="swatch" style="background:{{ r.c.rgb }}"></span> {% endif %}{{ r.c.name }}</td>
       <td>{% if r.c.rgb %}<code>{{ r.c.rgb }}</code>{% endif %}</td>
       <td class="num">{% if r.lum is not none %}{{ r.lum }} %{% endif %}</td>
-      <td>{% if r.note.text %}{{ r.note.text|mdi }}{% endif %}{% for k in r.note.refs %}<sup>{{ k }}</sup>{% endfor %}</td></tr>
+      {% if t|has_notes %}<td>{% if r.note.text %}{{ r.note.text|mdi }}{% endif %}{% for k in r.note.refs %}<sup>{{ k }}</sup>{% endfor %}</td>{% endif %}</tr>
   {% endfor %}
   </tbody>
 </table></div>
@@ -217,6 +215,18 @@
 </div>
 </details>
 {% endif %}
+{# ---------------------------------------------------------------- sources: always the last section and the last table #}
+<details class="sec" id="sources">
+<summary><span class="sec-title">Sources</span></summary>
+<div class="sec-body">
+{% set srcs = page_sources() %}
+<table class="small sources">
+  <thead><tr><th class="num">#</th><th>Title</th><th>Author</th><th>Publisher</th><th class="num">Year</th><th>URL</th></tr></thead>
+  <tbody>{% for n, x in srcs %}{% set nd = (not x.year) and ((x.kind == 'WEB' and x.url) or ('year not stated' in ((x.notes or '')|lower))) %}<tr id="source-{{ n }}"{% if nd %} data-nd="1"{% endif %}><td class="num">[{{ n }}]</td><td>{{ x.title }}</td><td>{{ x.author or '' }}</td><td>{{ x.publisher or '' }}</td><td class="num">{{ x.year or 'n.d.' }}</td><td>{% if x.url %}{{ x.url }}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6"><span class="none">No source cited</span></td></tr>{% endfor %}</tbody>
+</table>
+</div>
+</details>
 {% endblock %}
 {% block script %}
 <script src="{{ root }}static/sections.js?v={{ asset_version }}"></script>

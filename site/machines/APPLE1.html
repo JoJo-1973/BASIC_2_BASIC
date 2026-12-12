@@ -6,8 +6,8 @@
 <title>Apple-1 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,9 +45,9 @@
 <dl class="facts">
 <dt>Manufacturer</dt><dd>Apple Computer Company</dd><dt>Year</dt><dd>1976</dd><dt>CPU</dt><dd>MOS Technology 6502 (1.023 MHz)</dd>  <dt>Video</dt><dd>Black-and-white screen, text only; built in</dd>
   <dt>Sound</dt><dd>None</dd>
-  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(on an expansion card)</small> — Apple Cassette Interface (ACI): BASIC is loaded from tape with it <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>.</li></ul></dd>
+  <dt>Peripherals</dt><dd><ul class="plain"><li>Cassette interface <small>(on an expansion card)</small> — Apple Cassette Interface (ACI): BASIC is loaded from tape with it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>.</li></ul></dd>
 </dl>
-<div class="readable"><p>Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 characters on the video output <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>. BASIC is not in ROM: it is loaded from a cassette tape with the cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, $FF00) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>.</p></div></div>
+<div class="readable"><p>Sold as a board (keyboard and video terminal to add): 4K of RAM supplied, 8K on the board, 40 x 24 characters on the video output <a class="ref" href="../machines/APPLE1.html#source-2">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>. BASIC is not in ROM: it is loaded from a cassette tape with the cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, $FF00) <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>.</p></div></div>
 </details>
 
 <details class="sec" id="dialects">
@@ -68,7 +68,7 @@
 <span class="tag solid">default</span></td>
       <td>tape</td><td class="num">55</td><td></td>
       <td><a href="../dialects/APPLE1_BASIC_HUSTON-diagnostics.html#machine-data">Machine data</a></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s Patch</a>
 <span class="tag solid">default</span></td>
       <td>tape</td><td class="num">55</td><td></td>
       <td><a href="../dialects/APPLE1_BASIC_NELSON-diagnostics.html#machine-data">Machine data</a></td></tr>
@@ -78,12 +78,12 @@
 </details>
 
 <span id="firmware"></span><details class="sec" id="fw-APPLE1_WOZ_MONITOR">
-<summary><span class="sec-title">Firmware: System monitor (WozMon)</span> <small>monitor · 4 commands</small></summary>
+<summary><span class="sec-title">Firmware: System Monitor (WozMon)</span> <small>monitor · 4 commands</small></summary>
 <div class="sec-body">
 
 <details class="sub">
 <summary>Description</summary>
-<p>The resident monitor of the Apple-1 <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></span>: the <kbd>RESET</kbd> key enters it. BASIC is started from it (<code>E000R</code>, or <code>E2B3R</code> to keep the program) and programs are saved and loaded with the cassette firmware that it starts (<code>C100R</code>) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 1-2</span></span>.</p><table class="small rom">
+<p>The resident monitor of the Apple-1 <a class="ref" href="../machines/APPLE1.html#source-2">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>: the <kbd>RESET</kbd> key enters it. From it you examine and change memory, run programs, start BASIC and start the cassette interface firmware.</p><table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
   <tbody><tr><td><code>$FF00-$FFFF</code></td><td>WozMon, the resident monitor</td></tr></tbody>
 </table>
@@ -93,10 +93,9 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: a backslash and a carriage return. When the line reaches 128 characters it is aborted, as for an error (backslash and carriage return).</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL + M</kbd></td><td>Ends the line and executes it.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line: prints a backslash and a carriage return.</td></tr><tr><td><kbd>_</kbd><br><kbd>SHIFT + (blank key at X4/Y3)</kbd></td><td>Erases the previous character (the underscore stays on the screen: RUM_N means RUN); erasing more than typed cancels the line and prints the prompt again.</td></tr></tbody>
+  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL</kbd> + <kbd>M</kbd></td><td>Ends the line and executes it.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line: prints a backslash and a carriage return.</td></tr><tr><td><kbd>_</kbd><br><kbd>SHIFT</kbd> + <kbd>(blank key at X4/Y3)</kbd></td><td>Erases the previous character (the underscore stays on the screen: RUM_N means RUN); erasing more than typed cancels the line and prints the prompt again.</td></tr></tbody>
 </table>
 <p>Stops the line: prints a backslash and a carriage return (the prompt). The commands recognized before the error have already been executed and the two addresses are unchanged.</p></details>
-
 <details class="sub">
 <summary>General syntax</summary>
 <p>What is typed before <kbd>RETURN</kbd>: any number of the four commands, one after the other. The commands are executed as they are recognized; an error stops the line. The ignored codes are not part of the grammar.</p><h4>Values</h4>
@@ -109,32 +108,28 @@
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
   <tbody><tr><td><code>.</code></td><td>Reserved: show up to an address</td></tr><tr><td><code>:</code></td><td>Reserved: store bytes</td></tr><tr><td><code>R</code></td><td>Reserved: run</td></tr><tr><td><code>space</code> <code>!</code> <code>&#34;</code> <code>#</code> <code>$</code> <code>%</code> <code>&amp;</code> <code>&#39;</code> <code>(</code> <code>)</code> <code>*</code> <code>+</code> <code>,</code> <code>-</code></td><td>Ignored: They separate two numbers.</td></tr></tbody>
 </table>
-<h4>What the firmware remembers</h4>
-<div class="readable"><p>A command that reads, writes or runs memory needs an address, and you do not have to type it every time.</p>
-<p>Typing an address <em>opens</em> that location; a command that follows without an address acts on the open location: <code>.</code> shows bytes starting from it, <code>:</code> stores bytes starting from it, <code>R</code> runs the program stored there.</p>
-<p>The monitor keeps two open locations, one for examining and running and one for storing.</p>
-<p>They are equal right after an address is typed and move apart later: <code>.</code> moves the first to the last byte shown, <code>:</code> moves the second past the last byte stored.</p></div>
-<table class="small">
-  <thead><tr><th>Kept</th><th>Set by</th><th>Used by</th><th>Starts as</th></tr></thead>
-  <tbody><tr><td>Examine/run address <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="note">(Where <code>.&lt;address&gt;</code> goes on from and what <code>R</code> runs (zero-page $24-$25).)</span></td><td>Examine a location, Show up to an address</td><td>Show up to an address, Run</td><td>not initialized</td></tr><tr><td>Store address <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <span class="note">(Where <code>:</code> writes the next byte (zero-page $26-$27).)</span></td><td>Examine a location, Store bytes</td><td>Store bytes</td><td>not initialized</td></tr></tbody>
-</table>
-</details>
 
+
+</details>
 <details class="sub">
 <summary>Commands <small>4</small></summary>
+<div class="md note"><div class="readable"><p>A command that reads, writes or runs memory needs an address, and you do not have to type it every time.</p>
+<p>Typing an address <em>opens</em> that location; a command that follows without an address acts on the open location: <code>.</code> shows bytes starting from it, <code>:</code> stores bytes starting from it, <code>R</code> runs the program stored there.</p>
+<p>The monitor keeps two open locations, one for examining and running and one for storing.</p>
+<p>They are equal right after an address is typed and move apart later: <code>.</code> moves the first to the last byte shown, <code>:</code> moves the second past the last byte stored.</p></div></div>
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
   <tbody>
   <tr><td class="cmd-name" title="Apple-1 monitor ROM (WozMon), commented disassembly">Examine a location <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
-      <td><code>&lt;address&gt;</code></td>
+      <td><code>address</code></td>
       <td>In the normal mode, prints a line with the address and the byte stored there; the address becomes both the examine/run address and the store address.</td>
 </tr>
   <tr><td class="cmd-name" title="Apple-1 monitor ROM (WozMon), commented disassembly">Show up to an address <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
-      <td><code>.&lt;address&gt;</code></td>
+      <td><code>.address</code></td>
       <td>Prints the bytes that follow the examine/run address, up to the address typed, eight to a line, each line starting with its address (a new line is started at every address that is a multiple of 8); that address becomes the last byte shown.</td>
 </tr>
   <tr><td class="cmd-name" title="Apple-1 monitor ROM (WozMon), commented disassembly">Store bytes <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
-      <td><code>:&lt;byte&gt; [&lt;byte&gt;]...</code></td>
+      <td><code>:byte [byte]...</code></td>
       <td>Stores the numbers that follow, up to the end of the line (or a <code>.</code>, <code>:</code> or <code>R</code>), at the store address and the ones after it, one byte each: only the last two digits count, and a number that looks like an address is a byte too.</td>
 </tr>
   <tr><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, 1">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -149,12 +144,12 @@
 </div>
 </details>
 <details class="sec" id="fw-APPLE1_ACI">
-<summary><span class="sec-title">Firmware: Cassette interface (ACI) firmware</span> <small>loader · 2 commands</small></summary>
+<summary><span class="sec-title">Firmware: Cassette Interface (ACI) Firmware</span> <small>loader · 2 commands</small></summary>
 <div class="sec-body">
 
 <details class="sub">
 <summary>Description</summary>
-<p>The 256-byte PROM of the cassette interface board <span class="ref" tabindex="0">[15]<span class="ref-tip"><b>The Apple-1 Cassette Interface PROM, disassembled</b></span></span>. It is started from the monitor with <code>C100R</code> and has its own command line, not the one of the monitor.</p><table class="small rom">
+<p>The firmware of the cassette interface board <a class="ref" href="../machines/APPLE1.html#source-15">[15]<span class="ref-tip"><b>The Apple-1 Cassette Interface PROM, disassembled</b><br>Unknown</span></a>, in a 256-byte PROM: it saves ranges of memory to a cassette tape and loads them back. The monitor starts it.</p><table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
   <tbody><tr><td><code>$C100-$C1FF</code></td><td>ACI, the cassette interface PROM</td></tr></tbody>
 </table>
@@ -164,10 +159,9 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: an asterisk and a carriage return. Not checked: more than 256 characters overwrite the start of the line.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL + M</kbd></td><td>Ends the line: the commands on it are run and the control returns to the monitor.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line and prints the asterisk prompt again.</td></tr></tbody>
+  <tbody><tr><td><kbd>RETURN</kbd><br><kbd>CTRL</kbd> + <kbd>M</kbd></td><td>Ends the line: the commands on it are run and the control returns to the monitor.</td></tr><tr><td><kbd title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</kbd></td><td>Cancels the line and prints the asterisk prompt again.</td></tr></tbody>
 </table>
 <p>A bad command cancels the rest of the line and prints the asterisk prompt again; the commands run before it stay run.</p></details>
-
 <details class="sub">
 <summary>General syntax</summary>
 <p>What is typed before <kbd>RETURN</kbd>: any number of reads and writes, one after the other, run in order as soon as each is recognized: <code>4A.00FFR 800.FFFR</code> reads two ranges. The space is the only ignored code (the comma is an error). <kbd>ESC</kbd> cancels the line and <kbd>RETURN</kbd> ends it and returns to the monitor.</p><h4>Values</h4>
@@ -180,21 +174,22 @@
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
   <tbody><tr><td><code>.</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>R</code></td><td>Reserved: read a range from tape</td></tr><tr><td><code>W</code></td><td>Reserved: write a range to tape</td></tr><tr><td><code>space</code></td><td>Ignored: Only the space; any other character that is not a digit, <code>.</code>, <code>R</code>, <code>W</code> or <kbd>RETURN</kbd> is a bad command.</td></tr></tbody>
 </table>
-</details>
 
+
+</details>
 <details class="sub">
 <summary>Commands <small>2</small></summary>
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
   <tbody>
   <tr><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, 1">Read a range from tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>&lt;start&gt;.&lt;end&gt;R</code></td>
+      <td><code>start.endR</code></td>
       <td>Reads a memory range, not a named program: the line is entered (nothing happens before <kbd>RETURN</kbd>), the tape is played, and the interface waits for the header of the tape.</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code" title="Load the memory from tape">TAPE_MEMORY_LOAD</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, 2">Write a range to tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>&lt;start&gt;.&lt;end&gt;W</code></td>
+      <td><code>start.endW</code></td>
       <td>Writes a memory range: start the recording, then press <kbd>RETURN</kbd>. A backslash is printed when finished (the control is back in the monitor).</td>
-<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code" title="Save the memory on tape">TAPE_MEMORY_SAVE</a> <span class="tag">partial</span></td></tr>
   </tbody>
 </table></div>
 <p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
@@ -204,10 +199,34 @@
 </details>
 
 
+<details class="sec" id="sources">
+<summary><span class="sec-title">Sources</span></summary>
+<div class="sec-body">
+<table class="small sources">
+  <thead><tr><th class="num">#</th><th>Title</th><th>Author</th><th>Publisher</th><th class="num">Year</th><th>URL</th></tr></thead>
+  <tbody><tr id="source-1"><td class="num">[1]</td><td>Preliminary Apple BASIC Users Manual</td><td>Apple Computer Company</td><td>Apple Computer Company</td><td class="num">1976</td><td></td></tr>
+<tr id="source-2"><td class="num">[2]</td><td>Apple-1 Operation Manual</td><td>Apple Computer Company</td><td>Apple Computer Company</td><td class="num">1976</td><td></td></tr>
+<tr id="source-3" data-nd="1"><td class="num">[3]</td><td>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</td><td>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</td><td></td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-4" data-nd="1"><td class="num">[4]</td><td>Apple I BASIC versions</td><td>W. Sander</td><td>apple1notes.com</td><td class="num">n.d.</td><td>https://apple1notes.com/?page_id=42</td></tr>
+<tr id="source-5"><td class="num">[5]</td><td>Apple I BASIC versions: Larry Nelson&#39;s and Achim Breidenbach&#39;s copy, it seems, have an early patch</td><td>C. Howell and others</td><td>Applefritter</td><td class="num">2017</td><td>https://www.applefritter.com/content/apple-i-basic-versions-larry-nelsons-and-achim-breidenbachs-copy-it-seems-have-early-patch-l</td></tr>
+<tr id="source-6" data-nd="1"><td class="num">[6]</td><td>Apple I BASIC (Huston)</td><td></td><td>apple1software.com</td><td class="num">n.d.</td><td>https://apple1software.com/programming/basic/huston/</td></tr>
+<tr id="source-7"><td class="num">[7]</td><td>Apple BASIC</td><td></td><td>6502.org forum</td><td class="num">2005</td><td>https://6502.org/forum/viewtopic.php?t=726</td></tr>
+<tr id="source-8"><td class="num">[8]</td><td>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</td><td>chat &#34;Apple I&#34;</td><td></td><td class="num">2026</td><td></td></tr>
+<tr id="source-9"><td class="num">[9]</td><td>Datanetics Rev B Keyboard (page, schematic and blog)</td><td>M. Willegal</td><td>willegal.net</td><td class="num">2010</td><td>https://www.willegal.net/appleii/apple1-datanetics.htm</td></tr>
+<tr id="source-10"><td class="num">[10]</td><td>MM5740/AAE keyboard encoder: contents of the code ROM</td><td>editor of the project (decoded from the National Semiconductor MOS/LSI data book)</td><td>National Semiconductor</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-11"><td class="num">[11]</td><td>Apple-1 character set: screenshot of a program that prints the 256 codes</td><td>editor of the project</td><td></td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-12"><td class="num">[12]</td><td>Signetics 2513 character generator, version CM2140: glyph page of the datasheet</td><td>Signetics</td><td>Signetics</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-13"><td class="num">[13]</td><td>Apple I BASIC: the cassette dump (Pagetable, post 28)</td><td>M. Steil</td><td>pagetable.com</td><td class="num">2008</td><td>https://www.pagetable.com/28</td></tr>
+<tr id="source-14"><td class="num">[14]</td><td>Apple-1 monitor ROM (WozMon), commented disassembly</td><td></td><td></td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-15" data-nd="1"><td class="num">[15]</td><td>The Apple-1 Cassette Interface PROM, disassembled</td><td>Unknown</td><td></td><td class="num">n.d.</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
-<script src="../static/sections.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/sections.js?v=1797091150"></script>
 </body>
 </html>

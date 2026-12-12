@@ -79,7 +79,7 @@ SOURCES = [
      1964, "MANUAL", "https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf",
      "The 2nd edition manual, 57 pages: 15 statements, error stops (appendix A), limitations (appendix B); "
      "chapter IV describes Card BASIC with MAT."),
-    (SRC_GE67, "BASIC Language Reference Manual (June 1965, rev. January 1967)", None,
+    (SRC_GE67, "BASIC Language Reference Manual (June 1965, rev. January 1967)", "General Electric",
      "General Electric Information Service Department", 1967, "MANUAL",
      "https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf",
      "Dartmouth's BASIC on the GE-235 as sold by GE (publication IPC-202026A). Used for the 3rd edition, whose "
@@ -87,7 +87,7 @@ SOURCES = [
     (SRC_4ED, "BASIC, 4th Edition (January 1968)", "Dartmouth College", "Dartmouth Publications", 1968, "MANUAL",
      "https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt",
      "GE-635 version. Read in the text version; local copy of the scan: data/sources/dartmouth/BASIC_4th_Edition_Jan68.pdf."),
-    (SRC_WIKI, "Dartmouth BASIC", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Dartmouth_BASIC",
+    (SRC_WIKI, "Dartmouth BASIC", "Wikipedia contributors", "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Dartmouth_BASIC",
      "History of the editions: what each one added."),
     (SRC_KURTZ, "Dartmouth BASIC: summary of language and commands", "Thomas E. Kurtz", "Dartmouth College", 2005,
      "WEB", "https://www.dartmouth.edu/basicfifty/commands.html",
@@ -114,7 +114,7 @@ SOURCES = [
      "Kurtz's paper for the ACM HOPL conference of 1978, pp. 515-537: the design of each edition from the 1st to the "
      "6th. It quotes the complete 1st edition manual (June 1964, with Part II: pages 25, 31, 37, 39), the 3rd "
      "edition manual (1966) and its Supplement (1967). Local copy: data/sources/dartmouth/Kurtz.pdf."),
-    (SRC_TTY33, "Teletype Model 33", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Teletype_Model_33",
+    (SRC_TTY33, "Teletype Model 33", "Wikipedia contributors", "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Teletype_Model_33",
      "Typewheel of 64 characters; the keyboard sends 7-bit ASCII but only its upper-case subset: no lower case, no "
      "` { | } ~."),
     (SRC_TTYKB, "33 Keyboard: general description and principles of operation (Section 574-121-100TC, issue 4, "
@@ -211,22 +211,22 @@ LAYERS = [
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default)
-    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", name="Dartmouth BASIC (1st edition)", version="1st edition",
+    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", name="Dartmouth BASIC (1st Edition)", version="1st edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The original BASIC, compiled (compile and go) on the Dartmouth Time-Sharing System and used from "
                 "Teletype terminals. Only numbers: strings can be printed as labels, not stored."),
      [L1], [(GE225, 1), (GE235, 0)]),
-    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", name="Dartmouth BASIC (2nd edition)", version="2nd edition",
+    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", name="Dartmouth BASIC (2nd Edition)", version="2nd edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The October 1964 version. The same manual describes Card BASIC (batch, with MAT), entered as its own dialect."),
      [L1, L2], [(GE235, 1)]),
-    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", name="Dartmouth BASIC (3rd edition)", version="3rd edition",
+    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", name="Dartmouth BASIC (3rd Edition)", version="3rd edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1966,
           notes="The first version called an \"edition\"; INPUT makes programs interactive. GE-235 only: Dartmouth "
                 "stopped developing it in 1965, knowing it would move to the GE-635, and it stayed in use until "
                 "autumn 1967 [9]."),
      [L1, L2, L3], [(GE235, 1)]),
-    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", name="Dartmouth BASIC (4th edition)", version="4th edition",
+    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", name="Dartmouth BASIC (4th Edition)", version="4th edition",
           author="Dartmouth College", year=1968,
           notes="The version most later BASICs descend from: string variables, ON...GO TO, TAB, RANDOMIZE."),
      [L1, L2, L3, L4], [(GE635, 1)]),
@@ -894,7 +894,7 @@ def C_(name, syntax, actions, descr, ev, src, page):
 
 FIRMWARE_DTSS = [
     dict(id=FW_MAY64, machine=GE225, code="DTSS_EXEC_MAY1964", name="Dartmouth Time-Sharing System (May 1964)",
-         error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
+         error_effect=None, prompt="READY. (at the end of the `HELLO` dialogue)",
          keys=[(13, "RETURN: the computer ignores a typed line until this key is pushed, after each line of the "
                     "program and after each command [1] p. 16."),
                (95, "← ([[SHIFT]] + [[O]]): erases the last character typed; pushed several times, several characters "
@@ -908,7 +908,7 @@ FIRMWARE_DTSS = [
                "system, so the system was not only for BASIC.",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None),
-                                             ("TAPE_LOAD", "PARTIAL", "The answer {{OLD}} to {{TYPE OR OLD}}")],
+                                             ("DISK_PROG_LOAD", "PARTIAL", "The answer {{OLD}} to {{TYPE OR OLD}}")],
                 "Starts the dialogue in which the system asks for the user number, the problem name, the system "
                 "and whether the program is new or old (the user's answers after the dashes):\n\n"
                 "```\nUSER NO.--446425\nPROBLEM NO.--M36-2\nSYSTEM--BASIC\nTYPE OR OLD--TYPE\nREADY.\n```\n\n"
@@ -921,7 +921,7 @@ FIRMWARE_DTSS = [
                 "are printed instead of the answers.", "MANUAL", SRC_MAY64, "17"),
              C_("List", "LIST", [("PROG_LIST", "FULL", None)], "Types the current version of the program.",
                 "MANUAL", SRC_MAY64, "18"),
-             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+             C_("Save", "SAVE", [("DISK_PROG_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Keeps the program on the disk, under its problem name. A saved program stays available for about "
                 "a month; it is called back with `HELLO` and the answer {{OLD}}.", "MANUAL", SRC_MAY64, "18"),
              C_("Stop", "STOP", [("PROG_BREAK", "FULL", None)],
@@ -929,7 +929,7 @@ FIRMWARE_DTSS = [
                 "show until the typing has stopped, but the command works.", "MANUAL", SRC_MAY64, "18"),
          ]),
     dict(id=FW_OCT64, machine=GE235, code="DTSS_EXEC_OCT1964", name="Dartmouth Time-Sharing System (October 1964)",
-         error_effect=None, prompt="READY. (at the end of the HELLO dialogue)",
+         error_effect=None, prompt="READY. (at the end of the `HELLO` dialogue)",
          keys=[(ord("S"), S_KEY_STOP),
                (95, "← ([[SHIFT]] + [[O]]): the computer ignores the character typed before it; pushed several times, as "
                     "many characters, but only back to the start of the line [2] p. 16."),
@@ -956,33 +956,33 @@ FIRMWARE_DTSS = [
                 "alone is enough, without [[RETURN]]. The manual describes S as a key pressed while the computer is typing; it does "
                 "not say whether a line with S alone is accepted as a command, so S is not listed as a reserved character "
                 "of this firmware (not verified).", "MANUAL", SRC_OCT64, "18"),
-             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+             C_("List", "LIST [-line]", [("PROG_LIST", "FULL", None)],
                 "Types a complete listing of the program with all the corrections; `LIST-70` starts at line 70 and "
                 "goes on to the end. Typing S stops the listing.", "MANUAL", SRC_OCT64, "18, 20"),
-             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+             C_("Save", "SAVE", [("DISK_PROG_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Saves the program; later `OLD` retrieves exactly what was saved.", "MANUAL", SRC_OCT64, "20"),
-             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
+             C_("Unsave", "UNSAVE", [("DOS_DELETE", "FULL", None)],
                 "Destroys the saved program, making room for other saved programs. Users are asked to unsave the "
                 "programs they no longer need.", "MANUAL", SRC_OCT64, "20"),
-             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+             C_("Catalog", "CATALOG", [("DOS_DIRECTORY", "FULL", None)],
                 "Lists the names of all the programs saved by the user.", "MANUAL", SRC_OCT64, "20"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
                 "Starts a new problem at any time: erases the previous program (unless it was saved) and asks for the "
                 "name of the new problem. `NEW` or `OLD` is also the answer in the `HELLO` sequence (typed by the user).",
                 "MANUAL", SRC_OCT64, "20"),
-             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+             C_("Old problem", "OLD", [("DISK_PROG_LOAD", "FULL", "From the disk of the time-sharing system")],
                 "Like `NEW`, but retrieves the named saved program, which can then be added to. The saved copy stays "
                 "until it is unsaved or replaced by a new version saved under the same name.",
                 "MANUAL", SRC_OCT64, "20"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the problem name")],
                 "Erases the previous work like `NEW`, but keeps the name of the problem instead of asking for a new "
                 "one.", "MANUAL", SRC_OCT64, "20"),
-             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+             C_("Rename", "RENAME", [("DOS_RENAME", "FULL", None)],
                 "Gives the current work a new problem name without erasing it: useful to save two versions of a "
                 "program.", "MANUAL", SRC_OCT64, "20"),
          ]),
     dict(id=FW_1965, machine=GE235, code="DTSS_D30_EXEC_1965",
-         name="Dartmouth Time-Sharing System, Datanet-30 executive (1965)",
+         name="Dartmouth Time-Sharing System, Datanet-30 Executive (1965)",
          error_effect="An unknown command is answered {{WHAT?}} (decoded from the listing [12] lines 2882-2886); a "
                       "command typed before the `HELLO` sequence is answered {{YOU HAVE FORGOTTEN TO TYPE -HELLO-...}} "
                       "([12] line 3421).",
@@ -1043,28 +1043,28 @@ FIRMWARE_DTSS = [
                 "Begins the computation of a program. Typed during a computation it tells that a program is running "
                 "and how much machine time has elapsed since the run began ({{RUNNING TIME ... SECONDS}} in the "
                 "listing [12] line 3523).", "MANUAL", SRC_GE67, "41"),
-             C_("Stop", "STOP | S", [("PROG_BREAK", "FULL", None)],
+             C_("Stop", "< STOP | S >", [("PROG_BREAK", "FULL", None)],
                 "Stops the computation at once. It can be typed even when the Teletype is typing at full speed. The "
                 "executive answers {{STOP.}} and {{READY.}} ([12] line 5147); S alone does the same.",
                 "MANUAL", SRC_GE67, "41"),
-             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+             C_("List", "LIST [-line]", [("PROG_LIST", "FULL", None)],
                 "Types an up-to-date listing of the program; `LIST--xxxxx` (as printed in [3]) starts at line xxxxx "
                 "and goes on to the end.", "MANUAL", SRC_GE67, "41"),
-             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+             C_("Save", "SAVE", [("DISK_PROG_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Saves the program intact for later use (`OLD` retrieves it).", "MANUAL", SRC_GE67, "41"),
-             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)],
+             C_("Unsave", "UNSAVE", [("DOS_DELETE", "FULL", None)],
                 "Erases a saved program from memory, to free space for the programs of other users.",
                 "MANUAL", SRC_GE67, "42"),
-             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+             C_("Catalog", "CATALOG", [("DOS_DIRECTORY", "FULL", None)],
                 "Types the names of all the programs saved by the user.", "MANUAL", SRC_GE67, "41"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
                 "Erases the program being worked on and asks {{NEW PROBLEM NAME--}}.", "MANUAL", SRC_GE67, "41"),
-             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+             C_("Old problem", "OLD", [("DISK_PROG_LOAD", "FULL", "From the disk of the time-sharing system")],
                 "Erases the program being worked on and asks {{OLD PROBLEM NAME--}}.", "MANUAL", SRC_GE67, "41"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
                 "Destroys the problem being worked on but leaves the user number and the problem name: a clean "
                 "sheet.", "MANUAL", SRC_GE67, "41"),
-             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+             C_("Rename", "RENAME", [("DOS_RENAME", "FULL", None)],
                 "Changes the problem name of the program being worked on without destroying it.",
                 "MANUAL", SRC_GE67, "41"),
              C_("Length", "LENGTH", [("PROG_LENGTH", "FULL", None)],
@@ -1073,7 +1073,7 @@ FIRMWARE_DTSS = [
              C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
                 "Changes the language system (BASIC, ALGOL...) without the sign-on sequence; it asks "
                 "{{ENTER SYSTEM NAME--}} ([12] line 3395).", "MANUAL", SRC_GE67, "41"),
-             C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
+             C_("End the session", "< GOODBYE | BYE >", [("SESSION_END", "FULL", None)],
                 "Disconnects from the computer; if that fails, push CLR [3] p. 40. The executive erases the user "
                 "number and the problem name, types {{OFF AT}} and the time, and feeds 14 lines of paper ([12] lines "
                 "3341-3370).", "MANUAL", SRC_GE67, "40"),
@@ -1101,28 +1101,28 @@ FIRMWARE_DTSS = [
                 "types {{READY.}} While it is typing, pressing the S key gives an express stop. The manual does not say whether a "
                 "line with S alone is accepted as a command, so S is not listed as a reserved character (not verified).", "MANUAL", SRC_4ED,
                 "26, 81"),
-             C_("List", "LIST [-<line>]", [("PROG_LIST", "FULL", None)],
+             C_("List", "LIST [-line]", [("PROG_LIST", "FULL", None)],
                 "Types an up-to-date listing of the program; `LIST-XXXXX` starts at line XXXXX and goes on to the end.",
                 "MANUAL", SRC_4ED, "80"),
-             C_("List without heading", "LISTNH [<line>]", [("PROG_LIST", "PARTIAL", "Without the heading")],
+             C_("List without heading", "LISTNH [line]", [("PROG_LIST", "PARTIAL", "Without the heading")],
                 "Types a listing without the heading; `LISTNHXXXXX` starts at line XXXXX.", "MANUAL", SRC_4ED, "80"),
-             C_("Save", "SAVE", [("TAPE_SAVE", "FULL", "On the disk of the time-sharing system")],
+             C_("Save", "SAVE", [("DISK_PROG_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Saves the program intact for later use.", "MANUAL", SRC_4ED, "31, 80"),
-             C_("Replace", "REPLACE", [("TAPE_SAVE", "PARTIAL", "Replaces the saved copy")],
+             C_("Replace", "REPLACE", [("DISK_PROG_SAVE", "PARTIAL", "Replaces the saved copy")],
                 "Saves the current program, erasing the saved program with the same name.", "MANUAL", SRC_4ED, "80"),
-             C_("Unsave", "UNSAVE", [("DISK_DELETE", "FULL", None)], "Erases a saved program from memory.",
+             C_("Unsave", "UNSAVE", [("DOS_DELETE", "FULL", None)], "Erases a saved program from memory.",
                 "MANUAL", SRC_4ED, "81"),
-             C_("Catalog", "CATALOG", [("DISK_DIRECTORY", "FULL", None)],
+             C_("Catalog", "CATALOG", [("DOS_DIRECTORY", "FULL", None)],
                 "Types the names of all the programs saved by the user.", "MANUAL", SRC_4ED, "80"),
              C_("New problem", "NEW", [("PROG_NEW", "FULL", None)],
                 "Erases the program being worked on and asks for a {{NEW PROBLEM NAME}}.", "MANUAL", SRC_4ED, "80"),
-             C_("Old problem", "OLD", [("TAPE_LOAD", "FULL", "From the disk of the time-sharing system")],
+             C_("Old problem", "OLD", [("DISK_PROG_LOAD", "FULL", "From the disk of the time-sharing system")],
                 "Erases the program being worked on and asks for an {{OLD PROBLEM NAME}}; the name must be exact.",
                 "MANUAL", SRC_4ED, "80"),
              C_("Scratch", "SCRATCH", [("PROG_NEW", "PARTIAL", "Keeps the user number and the problem name")],
                 "Destroys the problem being worked on but leaves the user number and the problem name.",
                 "MANUAL", SRC_4ED, "80"),
-             C_("Rename", "RENAME", [("PROG_RENAME", "FULL", None)],
+             C_("Rename", "RENAME", [("DOS_RENAME", "FULL", None)],
                 "Changes the problem name of the program being worked on without destroying it.",
                 "MANUAL", SRC_4ED, "80"),
              C_("Length", "LENGTH", [("PROG_LENGTH", "FULL", None)],
@@ -1130,9 +1130,9 @@ FIRMWARE_DTSS = [
                 "MANUAL", SRC_4ED, "80"),
              C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
                 "Changes the system (BASIC, ALGOL...).", "MANUAL", SRC_4ED, "81"),
-             C_("End the session", "GOODBYE | BYE", [("SESSION_END", "FULL", None)],
+             C_("End the session", "< GOODBYE | BYE >", [("SESSION_END", "FULL", None)],
                 "Disconnects: the computer types the time and advances the paper.", "MANUAL", SRC_4ED, "26, 78-79"),
-             C_("Paper tape", "TAPE", [("TAPE_LOAD", "PARTIAL", "A program from the paper tape reader of the Teletype")],
+             C_("Paper tape", "TAPE", [("TAPE_PROG_LOAD", "PARTIAL", "A program from the paper tape reader of the Teletype")],
                 "Type `TAPE` and turn on the tape unit: the program is read from punched paper tape.",
                 "MANUAL", SRC_4ED, "81"),
              C_("Keyboard", "KEY", [], "Returns the control to the keyboard after `TAPE`.", "MANUAL", SRC_4ED, "81"),
@@ -1147,7 +1147,7 @@ FW_D30_NOTE = "The executive compares only the first three characters of the lin
 
 
 def fw_tree(fw_id, syntax):
-    """Syntax tree of a firmware command, from its syntax text: WORD, WORD | WORD, WORD [-<line>], WORD [<line>].
+    """Syntax tree of a firmware command, from its syntax text: WORD, < WORD | WORD >, WORD [-line], WORD [line].
     Returns (parameters [(name, description)], tree). Nodes: dict(kind, text, name, notes, children)."""
     def n(kind, *children, **kw):
         return dict(kind=kind, children=list(children), **kw)
@@ -1160,13 +1160,13 @@ def fw_tree(fw_id, syntax):
         return n("LITERAL", text=w, notes=note)
     params = []
     if "|" in syntax:
-        tree = n("SEQUENCE", n("CHOICE", *[word(w.strip()) for w in syntax.split("|")]))
-    elif syntax.endswith("[-<line>]"):
+        tree = n("SEQUENCE", n("CHOICE", *[word(w.strip()) for w in syntax.strip("<> ").split("|")]))
+    elif syntax.endswith("[-line]"):
         params.append(("line", "The first line to list; the listing goes on to the end."))
         tree = n("SEQUENCE", word(syntax.split()[0]),
                  n("OPTIONAL", n("SEQUENCE", n("LITERAL", text="-", notes=FW_DASH_NOTE),
                                  n("PARAMETER", name="line"))))
-    elif syntax.endswith("[<line>]"):
+    elif syntax.endswith("[line]"):
         params.append(("line", "The first line to list, typed right after the word: `LISTNH100`."))
         tree = n("SEQUENCE", word(syntax.split()[0]), n("OPTIONAL", n("PARAMETER", name="line")))
     else:

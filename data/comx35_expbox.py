@@ -37,7 +37,7 @@ SOURCES = [
      "CARD T and CARD P tables, parameters)."),
     (SRC_ROM, "COMX-35 expansion box firmware expansion.bin", "COMX World Operations", "Emma 02 project (data/Comx)", None,
      "OTHER", None, "4,096 bytes, md5 6bf6b4f4bcb51e4691f133eef15e68b1. File offsets $000-$7FF = BASIC ROM $1000-$17FF with 8 "
-                    "bytes changed ($1227-$122A POUT -> CARD, $1558-$155B handlers of DOS and CARD -> $E817); offsets "
+                    "bytes changed ($1227-$122A `POUT` -> `CARD`, $1558-$155B handlers of `DOS` and `CARD` -> $E817); offsets "
                     "$800-$FFF = firmware at $E800-$EFFF (the manual says it is $5A6 bytes long)."),
 ]
 LAYER = dict(id=L_EXP, code="COMX35_EXPBOX_layer", name="COMX-35 expansion box", kind="LAYER", author="COMX World Operations",
@@ -69,27 +69,29 @@ MESSAGES = [  # code, text, cause
 ]
 ERR_ID = {m[0]: D + 600 + k for k, m in enumerate(MESSAGES, start=1)}
 
+BOXL = "[the expansion box](machine:COMX35#module-COMX35_EXPANSION_BOX)"
 CARD_FORMS = [  # tree, orig, title, descr, page, actions
-    (S(K("CARD"), L("S"), P("slot", "SLOT_NUMBER")), "CARD Sn", "CARD S: select a slot",
-     "Selects the interface card in slot n (1 to 4) as the current card. With an empty slot the message EMPTY SLOT is shown.", "p. 4",
+    (S(K("CARD"), L("S"), P("slot", "SLOT_NUMBER")), "CARD Sn", "Select a slot",
+     "Selects the interface card in slot n as the current card. n is the number of the slot, 1 to 4. How the slots and the cards work: " + BOXL + ".", "p. 4",
      [("SYS_CARD_SELECT", "FULL", None)]),
-    (S(K("CARD"), L("T"), P("function", "THERMAL_FUNCTION")), "CARD Tm", "CARD T: thermal printer card",
-     "Searches the thermal printer card in the slots, makes it the current card and runs function m (0 preselection, 1 off with 8 line feeds, 2 text mode, "
-     "3 printer and TV display, 4 keyboard input off, 5 memory dump, 6 no line space, 7 self test, 8 screen image). See the table *CARD T and CARD P functions*.",
-     "p. 4", [("IO_PRINTER", "PARTIAL", "Selects and drives the thermal printer card.")]),
-    (S(K("CARD"), L("P"), P("function", "PRINTER_FUNCTION")), "CARD Pm", "CARD P: standard printer card",
-     "Searches the standard printer card and runs function m (0 selection, 1 off, 2 on with control characters suppressed, 3 on, 4 and 5 on with TV "
-     "display, 6 keyboard input off, 8 memory dump, 10 self test).", "p. 5", [("IO_PRINTER", "PARTIAL", "Selects and drives the standard printer card.")]),
-    (S(K("CARD"), L("B"), P("bank", "BANK_NUMBER")), "CARD Bm", "CARD B: RAM card bank",
-     "Searches the RAM card and selects bank m (0 to 3). WHO (`$EAD0`) tells the current bank.", "p. 5", [("MEM_BANK_SELECT", "FULL", None)]),
-    (S(K("CARD"), L("Q")), "CARD Q", "CARD Q: quit the 80-column display",
-     "Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done.", "p. 6", [("SCREEN_80COL_QUIT", "FULL", None)]),
-    (S(K("CARD"), L("M")), "CARD M", "CARD M: move a block of memory",
-     "Moves a block of memory. First poke the source address into `$BF45-$BF46`, the target into `$BF47-$BF48` and the length into "
-     "`$BF49-$BF4A` (high byte first).", "p. 5", [("MEM_MOVE", "FULL", None)]),
-    (S(K("CARD"), L("V")), "CARD V", "CARD V: compare two blocks of memory",
-     "Compares two blocks of memory; the addresses and the length are poked into the same locations as for CARD M. The messages are MEMORY MATCH "
-     "and MEMORY NOT MATCH.", "p. 6", [("MEM_COMPARE", "FULL", None)]),
+    (S(K("CARD"), L("T"), P("function", "THERMAL_FUNCTION")), "CARD Tm", "Run a function of the thermal printer card",
+     "Searches the thermal printer card in the slots, makes it the current card and runs one of its functions. m is the number of the function, 0 to 8; another number, or none, is a syntax error. "
+     "What each function does and the other ways to run it: [the thermal printer card](machine:COMX35#fw-COMX35_THERMAL_PRINTER_CARD).",
+     "p. 4", [("HW_PRINTER_MODE", "PARTIAL", "Selects and drives the thermal printer card.")]),
+    (S(K("CARD"), L("P"), P("function", "PRINTER_FUNCTION")), "CARD Pm", "Run a function of the standard printer card",
+     "Searches the standard printer card and runs one of its functions. m is the number of the function, 0 to 11; another number, or none, is a syntax error. "
+     "What each function does and the other ways to run it: [the printer interface card](machine:COMX35#fw-COMX35_PARALLEL_PRINTER_CARD).",
+     "p. 5", [("HW_PRINTER_MODE", "PARTIAL", "Selects and drives the standard printer card.")]),
+    (S(K("CARD"), L("B"), P("bank", "BANK_NUMBER")), "CARD Bm", "Select a bank of the RAM card",
+     "Searches the RAM card and selects bank m, 0 to 3. The box routine WHO tells the current bank. About the card: [the RAM card](machine:COMX35#fw-COMX35_RAM_CARD_FIRMWARE).",
+     "p. 5", [("MEM_BANK_SELECT", "FULL", None)]),
+    (S(K("CARD"), L("Q")), "CARD Q", "Quit the 80-column display",
+     "Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done. See " + BOXL + ".", "p. 6", [("SCREEN_80COL_QUIT", "FULL", None)]),
+    (S(K("CARD"), L("M")), "CARD M", "Move a block of memory",
+     "Moves a block of memory. The source address, the target address and the length (two bytes each, high byte first) are poked beforehand into the parameter area of the box. "
+     "The locations and how to use them: " + BOXL + ".", "p. 5", [("MEM_MOVE", "FULL", None)]),
+    (S(K("CARD"), L("V")), "CARD V", "Compare two blocks of memory",
+     "Compares two blocks of memory; the addresses and the length are given as for `CARD M`. The computer says whether the blocks match. See " + BOXL + ".", "p. 6", [("MEM_COMPARE", "FULL", None)]),
 ]
 FORM_ERRORS = {1: ["EXP_EMPTY_SLOT", "EXP_SYNTAX_ERROR"], 2: ["EXP_NO_THERMAL_PRINTER_CARD"], 3: ["EXP_NO_PRINTER_CARD"],
                4: ["EXP_NO_RAM_CARD"], 5: [], 6: [], 7: []}
@@ -145,7 +147,7 @@ TABLES = [
     ("COMX35_EXPBOX_ROM_LAYOUT", "Layout of expansion.bin",
      "The EPROM (2732) is chip-selected at `$E800-$EFFF` and at `$1600-$17FF` (manual 3.1). INFERRED from comparing the file with the BASIC ROM `comx35.bin`.",
      ("File offsets", "CPU address", "Contents"),
-     [("$000-$7FF", "$1000-$17FF", "Copy of the BASIC ROM with 8 bytes changed: `$1227-$122A` POUT becomes CARD (`$AD`), `$1558-$155B` handlers of DOS and CARD both become `$E817`"),
+     [("$000-$7FF", "$1000-$17FF", "Copy of the BASIC ROM with 8 bytes changed: `$1227-$122A` `POUT` becomes `CARD` (`$AD`), `$1558-$155B` handlers of `DOS` and `CARD` both become `$E817`"),
       ("$800-$FFF", "$E800-$EFFF", "Box firmware (code up to about `$EDA5`, then `$FF`)")]),
 ]
 OPEN_QUESTIONS = [

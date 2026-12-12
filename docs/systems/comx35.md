@@ -2,7 +2,7 @@
 owner: chat "COMX-35"
 scope: COMX-35 and its derivatives (core BASIC V1.00, expansion box, DOS, printer cards, 80-column board, F&M BASIC V2.00, Superboard V1.2): state, live rules, open questions, analyses, generators; not the content of the analyses
 status: draft
-last_review: 2026-12-06
+last_review: 2026-12-12
 cap: 15 KB
 ---
 
@@ -30,20 +30,12 @@ Test build of 2026-12-06 (`python3 build_database.py --file /tmp/dostest.db`): `
 - Taxonomy stays with the chat "Tassonomia"; the Superboard is node 25 of the tree ("Superboard BASIC"), COMX V1.01-V1.03 and F&M V3.10/V3.20 are ROM variants, not nodes.
 - Id blocks: see `docs/rules/id-blocks.md`. `syntax_node` ids start at `(block + 150000) * 10`, except `zzcards` and `zzusb` at `(block + 300000) * 10`.
 - Keyboard codes of the Superboard screen editor are the codes the keyboard sends: CNTL-R is `$8C` and CNTL-S is `$87` (manual A.2), the other CNTL keys are letter - 64. Texts follow `docs/STYLE_SITE.md`: keys to press in `[[...]]`, typed commands in backticks.
+- Card firmware (blocks 530000-590000): every firmware command has at least one action (storage and device codes `TAPE_`/`DISK_`/`LINK_` x `PROG`/`DATA`/`MEMORY`, `DOS_`, `HW_`, `PRINTER_`, `NET_`, `NVRAM_`, `SYS_`). An unused slot of a printer card table is a command ("Unused entry n", `SYS_NO_EFFECT`) with the same three calls as aliases (`CARD Pm`, `CALL (@C040,n)`, `CALL (@C0x0)`), sorted by the `CARD` number. Firmware commands link to their entry with `entry_id`. The plotter (540010) keeps its Text and Graphics commands in `firmware_language_command` and its transport in the Values table. Superboard V1.0 words are read from the routines of `usb_super.bin` (messages and ports); only `OLD` and `SELECT` stay inferred.
 - The chat never rebuilds the real database or the site; it runs only test builds.
 
-## 3. Open questions
+## 3. Open questions and test items
 
-Details are in the table `open_question` (layers 500001-590001); the real blockers:
-
-- **R8 at `CALL (@C040)`.** The handler at `$2C00` loads R8/RA only for 2- and 3-argument forms, so with no argument R8 keeps its previous value. An emulator run would settle it; the CPU emulator `tools/1802/emu1802.py` has no keyboard input path and the typed keys never reach `$2C00`. Blocked on a working tokenised-input path. Who: COMX chat.
-- **DOS parser forms and READ with addresses (questions 1 and 5).** The routines at `$B600/$B700` (handler, table at `$B72C`) are RAM and are in neither `fdc.bin` (8 KB at `$C000`) nor the BOOT block of the disk images. A dump of the card RAM, or a DOS ROM that includes it, is needed. Who: the user.
-- **Printer cards.** Thermal entries `$C100/$C103/$C106` (to `$C1D7/$C2BB/$C12E`) and serial entries (`$C216/$C1CA/$C20F`) are not traced, so they are unnamed. Serial card: banner `V1.00` against the manual's `V2.00` cannot be tied; the manual's 200 baud is a misprint (code table 110, 300, 600, 1200). Memory-copy example `CALL (@C10C, 12FF, 52FF)`: which number is source or target.
-- **F&M BASIC V2.00.** Image offset below `$5D74` (above it the run-time table address + `$8D` is the image address); how the new words are stored; handlers of READY, LIST, DEFUS, COLOR, EDIT; syntax of JOY1, JOY2, TYP; error numbers 79/80 against the printer card's use of 80; the author's name cut by padding; whether TEXT (X) sets the colour for input and output; which machine and ROM V2.00 needs. V3 vocabulary is not compared with V2.00.
-- **Box.** Does the box ROM change more of `$1600-$17FF` than the one difference seen; BANK entry `$EA5D` (manual) against `$EA6D` (dispatch of `$E817`); slot pin-out text (OCR unreliable) not entered.
-- **80 columns.** How CNTL-Q and CNTL-T reach the output routine while CARD hooks are installed; how the BASIC reads `DOSCAT` typed without the space.
-- **Superboard.** `CARD B` without a number has no access row (the schema asks for a parameter with CARD); the error code of `CARD B15`; the behaviour of `CARD S0` (manual only); the entries of the language (expressions as arguments, text errors) are not written; the 112 USB statements have no examples.
-- **Core.** The flag bytes `$4298` and `$429D` were 0 in every dump (the ROM sets `$4298` to `$FF` at `$054D`); which BASIC hooks use the driver entries `$C100/$C103/$C106`; how `CHARACTER` uses R8.
+Moved to `docs/systems/comx35-open.md` (open questions by area; the items to demonstrate in the COMX-35 test suite). The table `open_question` (layers 500001-590001) holds the details.
 
 ## 4. Analyses and sources
 

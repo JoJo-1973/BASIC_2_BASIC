@@ -146,6 +146,28 @@
           r.appendChild(syntax(fb));
           box.appendChild(r);
         });
+        // same operation on another device (same action family): shown after the exact equivalents
+        if (act.fam) {
+          Object.keys(D.forms).forEach(function (fid2) {
+            var fb = D.forms[fid2];
+            if (D.ed[fb.e].indexOf(to) < 0 || fid2 === String(fid)) return;
+            fb.a.forEach(function (y) {
+              var a2 = D.actions[y[0]];
+              if (!a2 || a2.fam !== act.fam || y[0] === x[0]) return;
+              var r = el("div", "equivalent near");
+              var t = el("p");
+              t.appendChild(el("span", "tag", "device changes"));
+              t.appendChild(document.createTextNode(" "));
+              t.appendChild(entryLink(fb.e));
+              if (fb.t) t.appendChild(el("small", null, " (" + fb.t + ")"));
+              var c2 = el("a", "action-code", a2.c); c2.href = root + "actions.html#" + a2.c;
+              t.appendChild(document.createTextNode(" ")); t.appendChild(c2);
+              r.appendChild(t);
+              r.appendChild(syntax(fb));
+              box.appendChild(r);
+            });
+          });
+        }
         sec.appendChild(box);
       });
       result.appendChild(sec);

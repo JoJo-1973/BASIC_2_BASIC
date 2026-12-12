@@ -61,8 +61,8 @@ DIALECTS = [
     # The family of the expansion box (id fixed by comx35_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
     # because comx35_dos.sql (procedures) loads before comx35_expbox.sql; the box layer and the optional layers of the
     # cards (DOS, printer, 80 columns) are stacked on it by comx35_expbox.py and comx35_zmodules.py.
-    (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX-35 BASIC V1.00 with the expansion box and its cards",
-          version="V1.00 + expansion box", author=None, year=None,
+    (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX-35 BASIC V1.00 with the Expansion Box and Its Cards",
+          version="V1.00 + Expansion Box", author=None, year=None,
           notes="A family: the core BASIC V1.00 plus the expansion box (required), and the layers of the cards that can be "
                 "put in it, each OPTIONAL: DOS (disk controller), printer interface, 80-column board. One dialect for every "
                 "combination; the optional layers are stacked in comx35_zmodules.py. Items that an optional layer replaces "
@@ -943,17 +943,17 @@ ENTRIES += [
       examples=[X("Set the alarm subroutine", "TIMOUT(1000)", None, None, manual=True)]),
     E("PSAVE", "STATEMENT",
       "Saves the program to cassette from the start of the user space ($4200), machine code included.",
-      [F(S(K("PSAVE")), actions=[("TAPE_SAVE", "FULL", None)], orig="PSAVE")], usage=None),
+      [F(S(K("PSAVE")), actions=[("TAPE_PROG_SAVE", "FULL", None)], orig="PSAVE")], usage=None),
     E("PLOAD", "STATEMENT",
       "Loads a program from cassette after clearing the user memory; if the load fails the original program should remain.",
-      [F(S(K("PLOAD")), actions=[("TAPE_LOAD", "FULL", None)], orig="PLOAD")],
+      [F(S(K("PLOAD")), actions=[("TAPE_PROG_LOAD", "FULL", None)], orig="PLOAD")],
       errors=[EE(57, "The file is not a BASIC program.")], usage=None),
     E("DSAVE", "STATEMENT", "Saves the data (numbers, strings and arrays) to cassette.",
-      [F(S(K("DSAVE")), actions=[("TAPE_SAVE_DATA", "FULL", None)], orig="DSAVE")], usage=None),
+      [F(S(K("DSAVE")), actions=[("TAPE_DATA_SAVE", "FULL", None)], orig="DSAVE")], usage=None),
     E("DLOAD", "STATEMENT",
       "Loads data from cassette after the program, overwriting the existing data and dimensioning the saved arrays; "
       "editing the program afterwards wipes the data.",
-      [F(S(K("DLOAD")), actions=[("TAPE_LOAD_DATA", "FULL", None)], orig="DLOAD")],
+      [F(S(K("DLOAD")), actions=[("TAPE_DATA_LOAD", "FULL", None)], orig="DLOAD")],
       errors=[EE(57, "The file is not a BASIC program.")], usage=None),
     E("TOUT", "STATEMENT", "Not described in the Introduction manual; the token is in the ROM table (INFERRED).",
       [F(S(K("TOUT")), orig=None, ev="INFERRED")], notes="Purpose unknown: to read in the ROM handler.", usage=None),
@@ -1193,9 +1193,7 @@ for code, name, lum in ((0, "Black", 0), (1, "Green", 59), (2, "Blue", 11), (3, 
     r, b, g = (code >> 2) & 1, (code >> 1) & 1, code & 1
     COLOR_ROWS.append(dict(id=cid, machine_id=COMX35, code=code, name=name,
                            rgb="#%02X%02X%02X" % (r * 255, g * 255, b * 255), rgb_source="DERIVED",
-                           notes="Hardware code R*4+B*2+G (datasheet Table 5); luminance %d %% of the maximum "
-                                 "(datasheet and manual Table 2.3.1). The RGB is the 0/255 rule applied to the three "
-                                 "bits: the datasheet gives no RGB values." % lum))
+                           notes=None))
 
 # ---------------------------------------------------------------------
 # Palettes: what the glyph colour index (bits 7-6 of the row byte = CCB1 CCB0) means.
@@ -1253,25 +1251,27 @@ for _i in range(8):
 # ---------------------------------------------------------------------
 # Luminances of the datasheet (Table 5: blue 11, red 30, magenta 41, green 59, cyan 70, yellow 89 %), not of the emulator
 # (the emulator shows 76 % where the datasheet says 70 %; decision of the user, 2026-12-04).
-CTONE_LEVEL = {pc: int(pc * 255 / 100 + 0.5) for pc in (11, 30, 41, 59, 70, 89)}      # percent -> channel value
-# (PCB, color index 0-3) -> level in percent (0 = black, 100 = the hue itself)
-CTONE_INDEX_LEVEL = {(0, 0): 0, (0, 1): 30, (0, 2): 11, (0, 3): 41, (1, 0): 59, (1, 1): 89, (1, 2): 70, (1, 3): 100}
-CTONE_COLOR = {}                      # (hue code, percent) -> color id
-for _hue in range(1, 8):
-    for _k, _pc in enumerate(sorted(CTONE_LEVEL)):
-        _cid = ID + 120 + _hue * 8 + _k
+# The eight tones of each background (the primary colours in the order of their luminance: Black 0, Blue 11, Red 30, Magenta 41, Green 59,
+# Cyan 70, Yellow 89, White 100 %). With CTONE (1) each primary colour of the screen is shown as the tone of the background hue that has
+# the same luminance; Black is black and White is the background colour itself. On a black background the emulator shows white at the
+# complement of the luminance (100 - x). 8 backgrounds x 8 tones = 64 colours, one group for each background.
+TONE_PRIMARIES = (("Black", 0), ("Blue", 11), ("Red", 30), ("Magenta", 41), ("Green", 59), ("Cyan", 70), ("Yellow", 89), ("White", 100))
+CTONE_COLOR = {}                      # (hue code, level in percent) -> color id
+for _hue in range(8):
+    _bg = COLOR_ROWS[_hue]["name"]
+    for _k, (_pname, _lum) in enumerate(TONE_PRIMARIES):
+        _pc = _lum if _hue else 100 - _lum
+        _cid = ID + 9000 + _hue * 8 + _k
         CTONE_COLOR[(_hue, _pc)] = _cid
-        _v = CTONE_LEVEL[_pc]
-        _r, _b, _g = (_hue >> 2) & 1, (_hue >> 1) & 1, _hue & 1
-        _name = COLOR_ROWS[_hue]["name"]
-        COLOR_ROWS.append(dict(id=_cid, machine_id=COMX35, code=16 + _hue * 8 + _k, name="%s tone %d %%" % (_name, _pc),
-                               rgb="#%02X%02X%02X" % (_r * _v, _g * _v, _b * _v), rgb_source="DERIVED", group_name="CTONE tones",
-                               notes="Colour of a dot with CTONE (1) on a %s background: the hue of the background at %d %% "
-                                     "luminance (datasheet Table 5); the channel value is %d %% of 255 (rule applied to the "
-                                     "datasheet luminance, not a measure). The Emma emulator shows the same value except for "
-                                     "70 %% (it draws 76 %%)." % (_name.lower(), _pc, _pc)))
-    CTONE_COLOR[(_hue, 0)] = COLORS[0]
-    CTONE_COLOR[(_hue, 100)] = COLORS[_hue]
+        _v = int(_pc * 255 / 100 + 0.5)
+        _r, _b, _g = ((_hue >> 2) & 1, (_hue >> 1) & 1, _hue & 1) if _hue else (1, 1, 1)
+        _what = "White" if _hue == 0 else _bg
+        COLOR_ROWS.append(dict(id=_cid, machine_id=COMX35, code=100 + _hue * 8 + _k, name="%s tone %d %%" % (_what, _pc),
+                               rgb="#%02X%02X%02X" % (_r * _v, _g * _v, _b * _v), rgb_source="DERIVED",
+                               group_name="CTONE tones on %s background" % _bg.lower(),
+                               notes=_pname))
+# (PCB, color index 0-3) -> level in percent for a background that is not black (0 = black, 100 = the hue itself)
+CTONE_INDEX_LEVEL = {(0, 0): 0, (0, 1): 30, (0, 2): 11, (0, 3): 41, (1, 0): 59, (1, 1): 89, (1, 2): 70, (1, 3): 100}
 CTONE_PALETTE_ID = {}
 _pid = ID + 240
 for _hue in range(1, 8):
@@ -1280,26 +1280,24 @@ for _hue in range(1, 8):
         _name = COLOR_ROWS[_hue]["name"]
         CTONE_PALETTE_ID[(_hue, _ctx)] = _pid
         PALETTES.append(dict(
-            id=_pid, machine_id=COMX35, code="COMX_CTONE_%s_%s" % (_name.upper(), _ctx), 
+            id=_pid, machine_id=COMX35, code="COMX_CTONE_%s_%s" % (_name.upper(), _ctx),
             name="CTONE (1), %s background, %s" % (_name.lower(), "computer output" if _pcb == 0 else "keyboard echo"),
             selector="CTONE (1) with SCREEN (%d)" % (_hue + 1), context=_ctx, entry_id=None, evidence="MANUAL",
             background_color_id=COLORS[_hue],
             source_id=SRC_CDP, page="Tables 4 and 5; Emma screenshots data/sources/comx35/ctone_s%d_t1.png" % (_hue + 1),
-            notes="Luminances from the datasheet (Table 5). Which luminance each index gets (R = CCB0, B = CCB1, G = PCB) was "
-                  "seen in the Emma emulator with COLOR (12) only, not on a real machine. The dots take the hue of the "
-                  "background. Index 0 of the output palette "
-                  "is black (not with a black background) and index 3 of the keyboard palette is the colour of the background (invisible). Whether the "
-                  "other COLOR (X) values: with COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with "
-                  "COLOR (12), so for these groups the level follows the displayed colour, not (CCB0, CCB1, PCB): the palettes here "
-                  "follow the datasheet reading (levels by CCB0, CCB1, PCB) and are exact for COLOR (9)-(12) only as the emulator draws them."))
+            notes="Each of the four indexes shows the hue of the background at the luminance of the colour that the index has without CTONE; "
+                  "the luminances are those of the datasheet (Table 5). Which index gets which luminance was seen in the Emma emulator with COLOR (12) only; "
+                  "it was not checked on a real machine. The dots take the hue of the background, so index 0 of the output palette is black "
+                  "and index 3 of the keyboard palette has the colour of the background (it cannot be seen). With COLOR (1) and COLOR (5) the emulator gives "
+                  "each displayed colour the same level as with COLOR (12), so for these two groups the level follows the displayed colour and not the index: "
+                  "the palettes here follow the datasheet reading and are exact only for COLOR (9) to COLOR (12)."))
         for _idx in range(4):
             PALETTE_ENTRIES.append(dict(palette_id=_pid, idx=_idx, color_id=CTONE_COLOR[(_hue, CTONE_INDEX_LEVEL[(_pcb, _idx)])],
                                         role=None, notes=None))
 
 # SCREEN (1), black background: the Emma emulator draws the dots in white at the complement of the level of the other
-# backgrounds (255 - x: output 100, 70, 89, 59 %, echo 41, 11, 30, 0 %). The measured values of the emulator are 255, 178, 227, 150
-# (output) and 105, 28, 61 (24 % instead of 30 %, the complement of the 76 % the emulator draws for yellow), 0 (echo); the palettes
-# use the datasheet luminances like the others. Not known on a real machine.
+# backgrounds (100 minus x: output 100, 70, 89, 59 %, echo 41, 11, 30, 0 %). The emulator measures 255, 178, 227, 150 (output) and
+# 105, 28, 61, 0 (echo) out of 255; the palettes use the datasheet luminances like the others. Not known on a real machine.
 for _ctx, _pcb, _levels in (("OUTPUT", 0, (100, 70, 89, 59)), ("KEYBOARD_ECHO", 1, (41, 11, 30, 0))):
     _pid += 1
     CTONE_PALETTE_ID[(0, _ctx)] = _pid
@@ -1309,14 +1307,13 @@ for _ctx, _pcb, _levels in (("OUTPUT", 0, (100, 70, 89, 59)), ("KEYBOARD_ECHO", 
         selector="CTONE (1) with SCREEN (1)", context=_ctx, entry_id=None, evidence="TESTED",
         background_color_id=COLORS[0],
         source_id=SRC_CDP, page="Tables 4 and 5; Emma screenshots data/sources/comx35/ctone_s1_t0.png and ctone_s1_t1.png",
-        notes="Only seen in the Emma emulator with COLOR (12): with a black background the dots are white and the scale is the "
-              "complement of the one of the other backgrounds (index 0 of the output palette is full white, not black; index 3 of "
-              "the echo palette is black, the colour of the background). The levels are the complement of the datasheet luminances "
-              "(Table 5) of the indexes; the emulator draws 24 %% instead of 30 %% for echo index 2 (the complement of its 76 %% "
-              "yellow). Whether the real chip does the same is not known (the datasheet does not describe a black background)."))
+        notes="Seen only in the Emma emulator with COLOR (12). On a black background the dots are white and the scale is the opposite of the one of "
+              "the other backgrounds: each index shows white at 100 minus the luminance it has on the other backgrounds, so index 0 of the output palette "
+              "is full white and index 3 of the keyboard palette is black, the colour of the background. The levels use the datasheet luminances (Table 5); "
+              "the emulator draws 24 % instead of 30 % for index 2 of the keyboard palette, because it draws the 70 % tone at 76 %. "
+              "The datasheet does not describe a black background, so it is not known whether the real chip does the same."))
     for _idx, _pc in enumerate(_levels):
-        PALETTE_ENTRIES.append(dict(palette_id=_pid, idx=_idx, color_id=(COLORS[0] if _pc == 0 else CTONE_COLOR[(7, _pc)] if _pc < 100 else COLORS[7]),
-                                    role=None, notes=None))
+        PALETTE_ENTRIES.append(dict(palette_id=_pid, idx=_idx, color_id=CTONE_COLOR[(0, _pc)], role=None, notes=None))
 
 DEFAULT_PALETTE = PALETTE_ID[(2, "OUTPUT")]       # COLOR (12), computer output
 

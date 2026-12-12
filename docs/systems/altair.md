@@ -2,7 +2,7 @@
 owner: chat "Altair"
 scope: Altair BASIC in the database (machine ALTAIR_8800, dialects 1.0 and 8K 2.0); not the later versions (3.x-5.0, DOS, disk BASIC), which are not entered yet
 status: draft
-last_review: 2026-12-06
+last_review: 2026-12-11
 cap: 15 KB
 ---
 
@@ -21,10 +21,12 @@ cap: 15 KB
 - **Family and layers.** One family: 1.0 is the CORE layer; 2.0 is a layer on top with ADD / REPLACE / REMOVE (every 1.0 keyword REPLACEd for its new token, SCRATCH REMOVEd; OC, FN and NP errors REMOVEd). Later versions follow the same pattern.
 - **Perimeter.** Only versions that show a real evolution of the language enter; the 2SIO tape of 1.0 is not a dialect (it differs in 24 bytes of console I/O and is a variant made by the archive's curator).
 - **Public and local.** In the public repository only the two memory maps of `data/sources/altair/` are published (whitelist in `.gitignore`, GitHub/SQL, 2026-12-06); the tapes, the manuals, the notes and the `.lst` listings stay local. The listings are reproducible from the tapes with `tools/8080/`. A new file of this folder stays local unless its name is on the whitelist: ask `github-sql` to add it. Long passages of manuals are not copied into the maps.
+- **Texts.** A key to press is written `[[KEY]]`, one key cap per key (`[[CTRL]] + [[C]]`); what the computer answers is written `{{READY}}`; what the user types is in backticks (G7, G10, G11).
+- **Source rows.** The two tape images have author and year (G13): "Micro-Soft (software); image and readme by the archive's curator (name not stated)" and "Micro-Soft (software); tape image provided by Dave Williams", year 1975 = the year of the software; the dates of the image files are TO VERIFY.
 - **Sources.** Only the disassemblies of the tapes in `data/sources/altair/`, plus the 1.0 readme. The 1975 manual in the same folder describes later versions (OK, NEW) and is not used for 1.0. Nothing from Gemini.
 - **Console.** The Altair has no video: input and output go through a Teletype ASR-33 on a serial board (statement of the editor, 2026-11-29). `video_kind` = TELEPRINTER, `video_graphics` = TEXT_ONLY, `video_provided` = EXPANSION; sound and peripherals are NULL until a source is read. GLYPHS, SCREEN_CODES, COLORS and FIRMWARE_COMMANDS are NOT_APPLICABLE.
 - **Character and key codes.** CHARACTER_CODES (128 rows) and KEYBOARD_CODES (106 rows, the ASR-33 non-parity keyboard copied from `data/dartmouth.py`) are COMPLETE. `character_code.kind` follows the code: back arrow `5FH` (deletes the last character) and `@` `40H` (cancels the line) are CONTROL, CR and LF are CONTROL, `5EH` stays PRINTABLE (it is the power operator), `60H`-`7EH` are UNUSED. The 2.0 layer REPLACEs only `00H`-`1FH` and `7DH`-`7FH`; `5FH` and `40H` are inherited.
-- **Hardware modules.** `ALTAIR_88_SIO` and `ALTAIR_88_2SIO` (kind CARD, connection BUS "S-100 bus", evidence INFERRED) exist because they change the console I/O, not the language: no layer. Peripherals, memory boards, cassette and disk boards are added with the versions that use them. Dialect rows are never renamed without warning the chat "Tassonomia".
+- **Hardware modules.** `ALTAIR_88_SIO` ("MITS 88-SIO Serial Interface Board") and `ALTAIR_88_2SIO` ("MITS 88-2SIO Dual Serial Interface Board"; kind CARD, connection BUS "S-100 bus", evidence INFERRED) exist because they change the console I/O, not the language: no layer. Names are in Title Case (M20) and the descriptions only describe the board: no ports, bit values or addresses (M16). Peripherals, memory boards, cassette and disk boards are added with the versions that use them. Dialect rows are never renamed without warning the chat "Tassonomia".
 - **Operators and types (checked in the code, `verified` = 0).** `RELATIONAL_COMPOUND` = sequence of the single tokens; `RELATIONAL_REVERSED` = Yes (any order, any number of characters, blanks allowed: CHRGET skips them; `<=>` is always true). `DEFAULT_NUMERIC_TYPE` = Floating point, `TYPE_DECLARATION` = None (no DEFxxx), `MIXED_NUMERIC_MODES` = Not applicable. No `&H` or `&O` constants in either version: no `parameter_kind_base_mark` row and no note.
 - **Actions.** The five actions added to the catalogue are linked: OUT -> IO_PORT_OUT, INP -> IO_PORT_IN, WAIT -> IO_PORT_WAIT, NULL -> IO_PADDING, FRE -> MEM_FREE.
 - **Examples.** Every entry has at least one example. No manual of 1.0 exists, so all are written by Claude from the disassembly (`verified` 0, no `source_id`, not run); they show the quirks read in the code.

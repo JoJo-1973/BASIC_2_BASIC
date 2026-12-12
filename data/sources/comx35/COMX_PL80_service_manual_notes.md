@@ -3,3 +3,19 @@ Source: `PL80servicemanual.pdf` (16 scanned sheets of two printed pages, 1st edi
 - **No BASIC content**: the plotter command set is in the PL-80 Operation Manual (not in the folder; the service manual only refers to it). No statement, keyword or table for the encyclopedia: **no layer written**.
 - ROM images in `Emma_02/data/Comx`: `pl80.bin` (3,584 bytes), `pl80.tiny.bin` (1 KB, string `2120 CHAR`), `pl80.it.em.ou.bin` (8 KB, menu `1. ITALIC 2. EMPHASIZED 3. OUTLINE 4. MSX 0/31 5. MSX 32/255`: font ROM-pack). They are the printer's firmware and character data, not 1802 code.
 - If the encyclopedia ever documents the PL-80 as a device, the handshake and the ROM-pack fonts are the usable parts; the command language needs the operation manual.
+
+## API read from the demonstration programs (2026-12-12)
+
+- **Transport**: each demo is 1802 code that loads a pointer to its data and sends every byte with `SEP R4` to the BASIC output routine (`$428E`); the bytes reach the plotter when the printer is on on the card. The only card entry called is `$C050` (printer off, text back to the screen) at the end; `Comx Turtle` also calls `$C070`. No demo switches the printer on: it is on before the program starts (da verificare).
+- **Syntax**: lines ended by CR; a line may hold several commands with no separator (`M50,-50O`, `Q3PROTATE`); `P` takes the rest of the line as text.
+- **Argument counts seen** (line-level parse): `D x,y` (5215 times), `M x,y` (1798), `I x,y` (172), `R x,y` (148), `H` (22), `O` (36), `T` (13), `J n` n = 0-4 (112), `L n` n = 0-1 (14), `B n` n = 0-16 (36), `S n` n = 0-1 (4), `Q n` n = 0-3, `X a,b,c` (3: `0,20,10`, `0,50,5`, `1,60,8`), `C0` (once, not in the brochure).
+- **Ranges**: D x -150..925, y -250..677; M x -560..906, y -900..666.
+- **Not established**: the meaning of the three numbers of `X`; the direction of `Q`; whether `J0` lifts the pen; `C`.
+- The plotter ROMs are microcontroller data, not 1802 code (see `COMX_PL80_service_manual_notes.md`).
+
+## Related sources read (2026-12-12)
+
+- `dpl-400_operation-manual_3259628.pdf` (Daewoo DPL-400, MSX four-pen plotter, 37 pages): same family, different letters (`A` returns to text, `C` chooses the pen 0-3, `I` sets the origin, `J` draws relative). Gives: `X axis,step,interval` (axis 1 = X, 0 = Y; step -999..999; interval 1..255), `S n` 0-63 with characters per line = 80/(n+1), `Q n` 0 left to right, 1 top to bottom, 2 right to left, 3 bottom to top, `L n` 0-15 (0 solid), 480 steps across, 0.2 mm per step, Y positive up.
+- Emma 02 `src/printer.cpp` (PL-80 simulation; the whole file was read from the copy in Downloads): `J` pen 1 black, 2 red, 3 green, 4 blue (default 1); `L` 0 solid, other dashed; `B` chooses one of 16 dash rows; `S` size n+1; `Q` turns the characters by quarter turns; `O` origin; `T` back to text mode; `X` is not drawn (it skips the rest of the line); `FF` and `ESC` take decimal digits right after the code (`FF n` set number, `ESC n` line spacing, +5); `C` ignored; in text mode `CR` also feeds a line. Text codes as the brochure (8, 10, 11, 12, 13, 14, 15, 18, 20, 27).
+- Conclusion: the `C0` of one demo is a leftover (ignored by the emulator); the meaning of `X`, `Q`, `S` is taken from the related plotter, not confirmed on the PL-80.
+- ROM images: the emulator reads the built-in `pl80.bin` (first 3 KB) and the font packs as **stroke data**: one byte = pen down bit, direction (3 bits, eight directions), length 0-7, and a flag bit that ends the character; a pack starts with the number of sets and a directory of 6-byte entries. So the three images are character data, as the service-manual notes say; the rest of `pl80.bin` (0x200 bytes beyond the first 3 KB) is not used by the emulator.

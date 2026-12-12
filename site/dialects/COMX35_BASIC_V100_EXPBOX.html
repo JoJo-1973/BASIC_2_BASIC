@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box · BASIC 2 BASIC</title>
+<title>COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,7 +37,7 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/COMX35.html">COMX-35</a> ›</p>
-<h1>COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</h1>
+<h1>COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</h1>
 <p class="dialect-header">
   <code>COMX35_BASIC_V100_EXPBOX</code>
   · <a href="../machines/COMX35.html">COMX-35</a> (other)</p>
@@ -46,16 +46,16 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>102</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>2</small></a><a href="#notes" data-panel>Musical notes</a><a href="#procedures" data-panel>Procedures <small>6</small></a><a href="#custom-COMX35_DOS_FILE_DESCRIPTOR" data-panel>DOS file descriptor ($BC00, 42 bytes)</a><a href="#custom-COMX35_80COL_CONTROL_KEYS" data-panel>80-column control keys (manual)</a><a href="#custom-COMX35_EXPBOX_CARD_FUNCTIONS" data-panel>CARD T and CARD P functions (call addresses of the cards)</a><a href="#custom-COMX35_PRINTER_SETTINGS_RAM" data-panel>Printer settings in RAM (RS-232C card, V2.00)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_1" data-panel>DOS system parameter 1 ($BE50)</a><a href="#custom-COMX35_80COL_OUTPUT_CODES" data-panel>Codes handled by the 80-column output routine ($C24A)</a><a href="#custom-COMX35_EXPBOX_ROUTINES" data-panel>Firmware routines of the expansion box</a><a href="#custom-COMX35_PRINTER_SERIAL_PARAMETERS" data-panel>Serial interface parameters (RS-232C)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_2" data-panel>DOS system parameter 2 ($BF00)</a><a href="#custom-COMX35_80COL_INPUT" data-panel>How the 80-column input routine ($C0E9) treats the keys</a><a href="#custom-COMX35_EXPBOX_ROM_LAYOUT" data-panel>Layout of expansion.bin</a><a href="#custom-COMX35_PRINTER_MESSAGES" data-panel>Messages of the card</a><a href="#custom-COMX35_DOS_DRIVER_BLOCK" data-panel>DOS driver communication block ($BF30-$BF3C)</a><a href="#custom-COMX35_80COL_KEYWORD_MODE" data-panel>Keyword mode (CNTL-F): words typed by CNTL-letter</a><a href="#custom-COMX35_PRINTER_PARALLEL_START" data-panel>Start conditions of a parallel printer</a><a href="#custom-COMX35_DOS_HANDLER_BLOCK" data-panel>DOS handler block ($BE00)</a><a href="#custom-COMX35_80COL_RAM" data-panel>Firmware variables: manual and ROM</a><a href="#custom-COMX35_PRINTER_EXAMPLES" data-panel>Examples in the manual</a><a href="#custom-COMX35_DOS_HANDLER_ROUTINES" data-panel>DOS handler routines</a><a href="#custom-COMX35_80COL_CRTC_REGISTERS" data-panel>MC6845 register values loaded by the firmware ($C4E0)</a><a href="#custom-COMX35_PRINTER_ROM_MESSAGES" data-panel>Strings of the programs in printer.bin</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1292</small></a>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1319</small></a>
 </nav>
 
 
-<h2 id="entries">Entries <small>95</small></h2>
+<h2 id="entries">Entries <small>115</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (54)</option>
+<option value="STATEMENT">Statements (74)</option>
 <option value="FUNCTION">Functions (25)</option>
 <option value="OPERATOR">Operators (16)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:LOGICAL">&nbsp;&nbsp;&nbsp;Logical (4)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -135,10 +135,110 @@
 </td>
     <td>Loads data from cassette after the program, overwriting the existing data and dimensioning the saved arrays; editing the program afterwards wipes the data.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
-  <tr data-text="DOS Gives a command to the disk operating system. The word after `DOS` selects the command: CAT, SAVE, LOAD, RUN, URUN, DEL, REN, NEW for the disk, and CREATE, OPEN, CLOSE, WRITE, READ, WRALT, RDALT, APPF, PUTRD, GETRD, PUTWR, GETWR for the text files." data-entry="551000">
+  <tr data-text="DOS Gives a command to the disk operating system. The word after `DOS` selects the command, and each command has an entry of its own: `DOS CAT`, `DOS SAVE`, `DOS LOAD`, `DOS RUN`, `DOS URUN`, `DOS DEL`, `DOS REN`, `DOS NEW` for the disk, and `DOS CREATE`, `DOS OPEN`, `DOS CLOSE`, `DOS WRITE`, `DOS READ`, `DOS WRALT`, `DOS RDALT`, `DOS APPF`, `DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files." data-entry="551000">
     <td class="name"><a href="../entries/DOS-551000.html">DOS</a>
 <span class="tag">redefined</span></td>
-    <td>Gives a command to the disk operating system. The word after <code>DOS</code> selects the command: CAT, SAVE, LOAD, RUN, URUN, DEL, REN, NEW for the disk, and CREATE, OPEN, CLOSE, WRITE, READ, WRALT, RDALT, APPF, PUTRD, GETRD, PUTWR, GETWR for the text files.</td>
+    <td>Gives a command to the disk operating system. The word after <code>DOS</code> selects the command, and each command has an entry of its own: <code>DOS CAT</code>, <code>DOS SAVE</code>, <code>DOS LOAD</code>, <code>DOS RUN</code>, <code>DOS URUN</code>, <code>DOS DEL</code>, <code>DOS REN</code>, <code>DOS NEW</code> for the disk, and <code>DOS CREATE</code>, <code>DOS OPEN</code>, <code>DOS CLOSE</code>, <code>DOS WRITE</code>, <code>DOS READ</code>, <code>DOS WRALT</code>, <code>DOS RDALT</code>, <code>DOS APPF</code>, <code>DOS PUTRD</code>, <code>DOS GETRD</code>, <code>DOS PUTWR</code>, <code>DOS GETWR</code> for the text files.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS APPF Opens a text file and sets its pointers to the end, so that new data is added after the old." data-entry="551016">
+    <td class="name"><a href="../entries/DOS-APPF-551016.html">DOS APPF</a>
+</td>
+    <td>Opens a text file and sets its pointers to the end, so that new data is added after the old.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS CAT Lists the files of a disk: the disk name, the free blocks and, for each file, its number, name, type, size and protection." data-entry="551001">
+    <td class="name"><a href="../entries/DOS-CAT-551001.html">DOS CAT</a>
+</td>
+    <td>Lists the files of a disk: the disk name, the free blocks and, for each file, its number, name, type, size and protection.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS CLOSE Closes one text file, or all of them when no work number is given." data-entry="551011">
+    <td class="name"><a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE</a>
+</td>
+    <td>Closes one text file, or all of them when no work number is given.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS CREATE Creates a text file, sequential or with fixed-length records, and opens it under a work number." data-entry="551009">
+    <td class="name"><a href="../entries/DOS-CREATE-551009.html">DOS CREATE</a>
+</td>
+    <td>Creates a text file, sequential or with fixed-length records, and opens it under a work number.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS DEL Deletes a file of the disk." data-entry="551006">
+    <td class="name"><a href="../entries/DOS-DEL-551006.html">DOS DEL</a>
+</td>
+    <td>Deletes a file of the disk.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS GETRD Gives the value of the read pointer of a text file." data-entry="551018">
+    <td class="name"><a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a>
+</td>
+    <td>Gives the value of the read pointer of a text file.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS GETWR Gives the value of the write pointer of a text file." data-entry="551020">
+    <td class="name"><a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a>
+</td>
+    <td>Gives the value of the write pointer of a text file.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS LOAD Loads a program file of the disk into memory without running it." data-entry="551003">
+    <td class="name"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a>
+</td>
+    <td>Loads a program file of the disk into memory without running it.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS NEW Reinitialises the DOS: needed after a reset and after an error." data-entry="551008">
+    <td class="name"><a href="../entries/DOS-NEW-551008.html">DOS NEW</a>
+</td>
+    <td>Reinitialises the DOS: needed after a reset and after an error.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS OPEN Opens an existing text file under a work number." data-entry="551010">
+    <td class="name"><a href="../entries/DOS-OPEN-551010.html">DOS OPEN</a>
+</td>
+    <td>Opens an existing text file under a work number.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS PUTRD Sets the read pointer of a random-access text file." data-entry="551017">
+    <td class="name"><a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD</a>
+</td>
+    <td>Sets the read pointer of a random-access text file.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS PUTWR Sets the write pointer of a random-access text file." data-entry="551019">
+    <td class="name"><a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR</a>
+</td>
+    <td>Sets the write pointer of a random-access text file.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS RDALT Reads arrays from an open text file one element of each array at a time." data-entry="551015">
+    <td class="name"><a href="../entries/DOS-RDALT-551015.html">DOS RDALT</a>
+</td>
+    <td>Reads arrays from an open text file one element of each array at a time.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS READ Reads whole arrays from an open text file." data-entry="551014">
+    <td class="name"><a href="../entries/DOS-READ-551014.html">DOS READ</a>
+</td>
+    <td>Reads whole arrays from an open text file.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS REN Gives a new name to a file of the disk." data-entry="551007">
+    <td class="name"><a href="../entries/DOS-REN-551007.html">DOS REN</a>
+</td>
+    <td>Gives a new name to a file of the disk.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS RUN Loads a BASIC program file of the disk and runs it." data-entry="551004">
+    <td class="name"><a href="../entries/DOS-RUN-551004.html">DOS RUN</a>
+</td>
+    <td>Loads a BASIC program file of the disk and runs it.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS SAVE Writes the program in memory or a block of memory to a file of the disk; the form decides the type of the file (BASIC, assembler, Forth, assembler and BASIC, binary)." data-entry="551002">
+    <td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a>
+</td>
+    <td>Writes the program in memory or a block of memory to a file of the disk; the form decides the type of the file (BASIC, assembler, Forth, assembler and BASIC, binary).</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS URUN Loads an assembler program file of the disk and runs it; the utilities of the DOS disk (formatting, protection, copy, merge, help) are started this way." data-entry="551005">
+    <td class="name"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a>
+</td>
+    <td>Loads an assembler program file of the disk and runs it; the utilities of the DOS disk (formatting, protection, copy, merge, help) are started this way.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS WRALT Writes arrays to an open text file one element of each array at a time." data-entry="551013">
+    <td class="name"><a href="../entries/DOS-WRALT-551013.html">DOS WRALT</a>
+</td>
+    <td>Writes arrays to an open text file one element of each array at a time.</td>
+<td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
+  <tr data-text="DOS WRITE Writes whole arrays to an open text file." data-entry="551012">
+    <td class="name"><a href="../entries/DOS-WRITE-551012.html">DOS WRITE</a>
+</td>
+    <td>Writes whole arrays to an open text file.</td>
 <td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
   <tr data-text="DSAVE Saves the data (numbers, strings and arrays) to cassette." data-entry="501082">
     <td class="name"><a href="../entries/DSAVE-501082.html">DSAVE</a>
@@ -597,6 +697,8 @@
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><ol class="stack">
+  <li class="layer"><span class="pos">6</span>
+    <strong>COMX-35 Thermal Printer Interface Card</strong> <code>COMX35_THERMAL_layer</code></li>
   <li class="layer"><span class="pos">5</span>
     <strong>COMX-35 80-column board</strong> <code>COMX35_80COL_layer</code></li>
   <li class="layer"><span class="pos">4</span>
@@ -2881,49 +2983,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500256" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, keyboard echo</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 3 Black</span></p>
+<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 3 White tone 0 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500244" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, keyboard echo</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue</span></p>
+<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue tone 100 % · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500246" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, keyboard echo</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan</span></p>
+<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan tone 100 % · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500242" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, keyboard echo</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green</span></p>
+<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green tone 100 % · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500252" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, keyboard echo</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta</span></p>
+<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta tone 100 % · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500248" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, keyboard echo</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red</span></p>
+<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red tone 100 % · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500254" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, keyboard echo</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White</span></p>
+<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500250" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, keyboard echo</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow</span></p>
+<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow tone 100 % · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -2947,49 +3049,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500255" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, computer output</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
+<span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White tone 100 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500243" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, computer output</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
+<span class="pal-item" title="Blue tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Blue tone 0 %</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500245" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, computer output</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
+<span class="pal-item" title="Cyan tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Cyan tone 0 %</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500241" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, computer output</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
+<span class="pal-item" title="Green tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Green tone 0 %</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500251" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, computer output</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
+<span class="pal-item" title="Magenta tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Magenta tone 0 %</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500247" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, computer output</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
+<span class="pal-item" title="Red tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Red tone 0 %</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500253" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, computer output</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
+<span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 White tone 0 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500301" data-palette-id="500249" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, computer output</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
+<span class="pal-item" title="Yellow tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Yellow tone 0 %</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -3857,49 +3959,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500256" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, keyboard echo</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 3 Black</span></p>
+<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 3 White tone 0 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500244" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, keyboard echo</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue</span></p>
+<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue tone 100 % · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500246" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, keyboard echo</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan</span></p>
+<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan tone 100 % · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500242" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, keyboard echo</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green</span></p>
+<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green tone 100 % · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500252" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, keyboard echo</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta</span></p>
+<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta tone 100 % · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500248" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, keyboard echo</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red</span></p>
+<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red tone 100 % · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500254" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, keyboard echo</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White</span></p>
+<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500250" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, keyboard echo</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow</span></p>
+<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow tone 100 % · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -3923,49 +4025,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500255" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, computer output</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
+<span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White tone 100 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500243" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, computer output</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
+<span class="pal-item" title="Blue tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Blue tone 0 %</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500245" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, computer output</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
+<span class="pal-item" title="Cyan tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Cyan tone 0 %</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500241" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, computer output</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
+<span class="pal-item" title="Green tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Green tone 0 %</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500251" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, computer output</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
+<span class="pal-item" title="Magenta tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Magenta tone 0 %</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500247" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, computer output</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
+<span class="pal-item" title="Red tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Red tone 0 %</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500253" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, computer output</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
+<span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 White tone 0 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500302" data-palette-id="500249" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, computer output</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
+<span class="pal-item" title="Yellow tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Yellow tone 0 %</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -4833,49 +4935,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500256" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, keyboard echo</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 3 Black</span></p>
+<span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 0 White tone 41 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 1 White tone 11 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 2 White tone 30 %</span><span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 3 White tone 0 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500244" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, keyboard echo</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue</span></p>
+<span class="pal-item" title="Blue tone 59 % · RGB derived"><span class="swatch" style="background:#000096"></span> 0 Blue tone 59 %</span><span class="pal-item" title="Blue tone 89 % · RGB derived"><span class="swatch" style="background:#0000E3"></span> 1 Blue tone 89 %</span><span class="pal-item" title="Blue tone 70 % · RGB derived"><span class="swatch" style="background:#0000B3"></span> 2 Blue tone 70 %</span><span class="pal-item" title="Blue tone 100 % · RGB derived"><span class="swatch" style="background:#0000FF"></span> 3 Blue tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500246" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, keyboard echo</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan</span></p>
+<span class="pal-item" title="Cyan tone 59 % · RGB derived"><span class="swatch" style="background:#009696"></span> 0 Cyan tone 59 %</span><span class="pal-item" title="Cyan tone 89 % · RGB derived"><span class="swatch" style="background:#00E3E3"></span> 1 Cyan tone 89 %</span><span class="pal-item" title="Cyan tone 70 % · RGB derived"><span class="swatch" style="background:#00B3B3"></span> 2 Cyan tone 70 %</span><span class="pal-item" title="Cyan tone 100 % · RGB derived"><span class="swatch" style="background:#00FFFF"></span> 3 Cyan tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500242" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, keyboard echo</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green</span></p>
+<span class="pal-item" title="Green tone 59 % · RGB derived"><span class="swatch" style="background:#009600"></span> 0 Green tone 59 %</span><span class="pal-item" title="Green tone 89 % · RGB derived"><span class="swatch" style="background:#00E300"></span> 1 Green tone 89 %</span><span class="pal-item" title="Green tone 70 % · RGB derived"><span class="swatch" style="background:#00B300"></span> 2 Green tone 70 %</span><span class="pal-item" title="Green tone 100 % · RGB derived"><span class="swatch" style="background:#00FF00"></span> 3 Green tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500252" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, keyboard echo</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta</span></p>
+<span class="pal-item" title="Magenta tone 59 % · RGB derived"><span class="swatch" style="background:#960096"></span> 0 Magenta tone 59 %</span><span class="pal-item" title="Magenta tone 89 % · RGB derived"><span class="swatch" style="background:#E300E3"></span> 1 Magenta tone 89 %</span><span class="pal-item" title="Magenta tone 70 % · RGB derived"><span class="swatch" style="background:#B300B3"></span> 2 Magenta tone 70 %</span><span class="pal-item" title="Magenta tone 100 % · RGB derived"><span class="swatch" style="background:#FF00FF"></span> 3 Magenta tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500248" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, keyboard echo</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red</span></p>
+<span class="pal-item" title="Red tone 59 % · RGB derived"><span class="swatch" style="background:#960000"></span> 0 Red tone 59 %</span><span class="pal-item" title="Red tone 89 % · RGB derived"><span class="swatch" style="background:#E30000"></span> 1 Red tone 89 %</span><span class="pal-item" title="Red tone 70 % · RGB derived"><span class="swatch" style="background:#B30000"></span> 2 Red tone 70 %</span><span class="pal-item" title="Red tone 100 % · RGB derived"><span class="swatch" style="background:#FF0000"></span> 3 Red tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500254" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, keyboard echo</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White</span></p>
+<span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 0 White tone 59 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 1 White tone 89 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 2 White tone 70 %</span><span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 3 White tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500250" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, keyboard echo</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow</span></p>
+<span class="pal-item" title="Yellow tone 59 % · RGB derived"><span class="swatch" style="background:#969600"></span> 0 Yellow tone 59 %</span><span class="pal-item" title="Yellow tone 89 % · RGB derived"><span class="swatch" style="background:#E3E300"></span> 1 Yellow tone 89 %</span><span class="pal-item" title="Yellow tone 70 % · RGB derived"><span class="swatch" style="background:#B3B300"></span> 2 Yellow tone 70 %</span><span class="pal-item" title="Yellow tone 100 % · RGB derived"><span class="swatch" style="background:#FFFF00"></span> 3 Yellow tone 100 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -4899,49 +5001,49 @@
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500255" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), black background, computer output</em> <small>(CTONE (1) with SCREEN (1))</small> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span>:
-<span class="pal-item" title="White · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
+<span class="pal-item" title="White tone 100 % · RGB derived"><span class="swatch" style="background:#FFFFFF"></span> 0 White tone 100 %</span><span class="pal-item" title="White tone 70 % · RGB derived"><span class="swatch" style="background:#B3B3B3"></span> 1 White tone 70 %</span><span class="pal-item" title="White tone 89 % · RGB derived"><span class="swatch" style="background:#E3E3E3"></span> 2 White tone 89 %</span><span class="pal-item" title="White tone 59 % · RGB derived"><span class="swatch" style="background:#969696"></span> 3 White tone 59 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500243" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), blue background, computer output</em> <small>(CTONE (1) with SCREEN (3))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
+<span class="pal-item" title="Blue tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Blue tone 0 %</span><span class="pal-item" title="Blue tone 30 % · RGB derived"><span class="swatch" style="background:#00004D"></span> 1 Blue tone 30 %</span><span class="pal-item" title="Blue tone 11 % · RGB derived"><span class="swatch" style="background:#00001C"></span> 2 Blue tone 11 %</span><span class="pal-item" title="Blue tone 41 % · RGB derived"><span class="swatch" style="background:#000069"></span> 3 Blue tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500245" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), cyan background, computer output</em> <small>(CTONE (1) with SCREEN (4))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
+<span class="pal-item" title="Cyan tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Cyan tone 0 %</span><span class="pal-item" title="Cyan tone 30 % · RGB derived"><span class="swatch" style="background:#004D4D"></span> 1 Cyan tone 30 %</span><span class="pal-item" title="Cyan tone 11 % · RGB derived"><span class="swatch" style="background:#001C1C"></span> 2 Cyan tone 11 %</span><span class="pal-item" title="Cyan tone 41 % · RGB derived"><span class="swatch" style="background:#006969"></span> 3 Cyan tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500241" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), green background, computer output</em> <small>(CTONE (1) with SCREEN (2))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
+<span class="pal-item" title="Green tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Green tone 0 %</span><span class="pal-item" title="Green tone 30 % · RGB derived"><span class="swatch" style="background:#004D00"></span> 1 Green tone 30 %</span><span class="pal-item" title="Green tone 11 % · RGB derived"><span class="swatch" style="background:#001C00"></span> 2 Green tone 11 %</span><span class="pal-item" title="Green tone 41 % · RGB derived"><span class="swatch" style="background:#006900"></span> 3 Green tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500251" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), magenta background, computer output</em> <small>(CTONE (1) with SCREEN (7))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
+<span class="pal-item" title="Magenta tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Magenta tone 0 %</span><span class="pal-item" title="Magenta tone 30 % · RGB derived"><span class="swatch" style="background:#4D004D"></span> 1 Magenta tone 30 %</span><span class="pal-item" title="Magenta tone 11 % · RGB derived"><span class="swatch" style="background:#1C001C"></span> 2 Magenta tone 11 %</span><span class="pal-item" title="Magenta tone 41 % · RGB derived"><span class="swatch" style="background:#690069"></span> 3 Magenta tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500247" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), red background, computer output</em> <small>(CTONE (1) with SCREEN (5))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
+<span class="pal-item" title="Red tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Red tone 0 %</span><span class="pal-item" title="Red tone 30 % · RGB derived"><span class="swatch" style="background:#4D0000"></span> 1 Red tone 30 %</span><span class="pal-item" title="Red tone 11 % · RGB derived"><span class="swatch" style="background:#1C0000"></span> 2 Red tone 11 %</span><span class="pal-item" title="Red tone 41 % · RGB derived"><span class="swatch" style="background:#690000"></span> 3 Red tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500253" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), white background, computer output</em> <small>(CTONE (1) with SCREEN (8))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
+<span class="pal-item" title="White tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 White tone 0 %</span><span class="pal-item" title="White tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D4D"></span> 1 White tone 30 %</span><span class="pal-item" title="White tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C1C"></span> 2 White tone 11 %</span><span class="pal-item" title="White tone 41 % · RGB derived"><span class="swatch" style="background:#696969"></span> 3 White tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
 <div class="palette-legend" data-legend-for="glyphs-500303" data-palette-id="500249" hidden>
   <p><strong>Colours</strong> (index in the bits of each row), palette <em>CTONE (1), yellow background, computer output</em> <small>(CTONE (1) with SCREEN (6))</small> <span class="evm evm-manual" title="Stated by a source, not tested">M</span>:
-<span class="pal-item" title="Black · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Black</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
+<span class="pal-item" title="Yellow tone 0 % · RGB derived"><span class="swatch" style="background:#000000"></span> 0 Yellow tone 0 %</span><span class="pal-item" title="Yellow tone 30 % · RGB derived"><span class="swatch" style="background:#4D4D00"></span> 1 Yellow tone 30 %</span><span class="pal-item" title="Yellow tone 11 % · RGB derived"><span class="swatch" style="background:#1C1C00"></span> 2 Yellow tone 11 %</span><span class="pal-item" title="Yellow tone 41 % · RGB derived"><span class="swatch" style="background:#696900"></span> 3 Yellow tone 41 %</span></p>
   <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
 <p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>  <p class="note"><a href="../machines/COMX35.html#palettes">Colours and palettes of COMX-35</a></p>
 </div>
@@ -12701,7 +12803,7 @@
   <header><h2 id="custom-COMX35_EXPBOX_ROM_LAYOUT-title">Layout of expansion.bin</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>The EPROM (2732) is chip-selected at <code>$E800-$EFFF</code> and at <code>$1600-$17FF</code> (manual 3.1). INFERRED from comparing the file with the BASIC ROM <code>comx35.bin</code>.</p></div><table>
   <thead><tr><th>File offsets</th><th>CPU address</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$000-$7FF</td><td>$1000-$17FF</td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> POUT becomes CARD (<code>$AD</code>), <code>$1558-$155B</code> handlers of DOS and CARD both become <code>$E817</code></td></tr><tr><td>$800-$FFF</td><td>$E800-$EFFF</td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>)</td></tr></tbody>
+  <tbody><tr><td>$000-$7FF</td><td>$1000-$17FF</td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> <code>POUT</code> becomes <code>CARD</code> (<code>$AD</code>), <code>$1558-$155B</code> handlers of <code>DOS</code> and <code>CARD</code> both become <code>$E817</code></td></tr><tr><td>$800-$FFF</td><td>$E800-$EFFF</td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>)</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -12850,7 +12952,7 @@
   <tr><td rowspan="1">Glyphs</td>      <td><code>COMX35</code></td>
       <td class="st-complete">complete</td>
       <td>Five glyph tables (40-column V1.00, V1.01-V1.03, V1.04; 80-column v1.0 and v1.1).</td></tr>
-  <tr><td rowspan="5">Character codes</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="6">Character codes</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-complete">complete</td>
       <td>Codes 0-255 from manual A.2 and the ROM print routine; two output control codes disagree with the manual (see notes).</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12865,10 +12967,13 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-complete">complete</td>
       <td>Only the codes whose behaviour differs from the core layer are listed (REPLACE rows); all others print the glyph of the same code.</td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>COMX35</code></td>
       <td class="st-complete">complete</td>
       <td>Codes 0-255 -&gt; glyph code &amp; $7F; bit 7 selects the colour half (INFERRED from the manual, not tested).</td></tr>
-  <tr><td rowspan="5">Keyboard codes</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="6">Keyboard codes</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12883,7 +12988,10 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-complete">complete</td>
       <td>The board adds no key; the control keys and the keyword mode are in custom tables.</td></tr>
-  <tr><td rowspan="5">Error messages</td>      <td><code>COMX35_V100_core</code></td>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr><td rowspan="6">Error messages</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-complete">complete</td>
       <td>Errors 0-84 of the manual's appendix; per-entry errors in entry_error.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12898,7 +13006,10 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>The manual lists no message of the board.</td></tr>
-  <tr><td rowspan="5">Operator precedence</td>      <td><code>COMX35_V100_core</code></td>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr><td rowspan="6">Operator precedence</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-complete">complete</td>
       <td>Manual 5.3; relational operators INFERRED; AND/OR above them seen in Emma.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12913,7 +13024,10 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
-  <tr><td rowspan="5">Variables in memory</td>      <td><code>COMX35_V100_core</code></td>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr><td rowspan="6">Variables in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>Sizes of the values from the manual; array header, string storage and number formats not read.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12928,7 +13042,10 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
-  <tr><td rowspan="5">Program in memory</td>      <td><code>COMX35_V100_core</code></td>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr><td rowspan="6">Program in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-complete">complete</td>
       <td>Line format and end marker from the Technical Manual dump.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12943,10 +13060,13 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   <tr><td rowspan="1">Color codes and attributes</td>      <td><code>COMX35</code></td>
       <td class="st-complete">complete</td>
       <td>Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute.</td></tr>
-  <tr><td rowspan="5">Musical notes</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="6">Musical notes</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12961,10 +13081,13 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>COMX35</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No monitor or loader commands in the BASIC V1.00 machine (the DOS and F&amp;M layers come later).</td></tr>
-  <tr><td rowspan="5">Loops and subroutines in memory</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="6">Loops and subroutines in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -12979,16 +13102,19 @@
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 95 of 95 entries have at least one usage example; 127 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 112 of 115 entries have at least one usage example; 127 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
-<script src="../static/dialect.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/dialect.js?v=1797091150"></script>
 </body>
 </html>

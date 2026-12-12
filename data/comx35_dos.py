@@ -16,6 +16,7 @@ images of Emma 02 (directory and block map, INFERRED from the images). Nothing w
 disk controller: examples written here start with verified = 0.
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,7 +56,7 @@ LAYER = dict(id=L_DOS, code="COMX35_DOS_layer", name="COMX-35 DOS 1.3", kind="LA
 # --- actions: the 12 DOS actions live in data/base.sql (group 9 'Tape and disk', ids 230-241) -----
 _DOS_ACTIONS = ["FILE_CREATE", "FILE_OPEN", "FILE_CLOSE", "FILE_WRITE", "FILE_READ", "FILE_APPEND",
                 "FILE_SET_READ_POINTER", "FILE_SET_WRITE_POINTER", "FILE_GET_READ_POINTER",
-                "FILE_GET_WRITE_POINTER", "DISK_SAVE_MEMORY", "DISK_RESET"]
+                "FILE_GET_WRITE_POINTER"]
 ACT = {code: 230 + k for k, code in enumerate(_DOS_ACTIONS)}
 
 # --- parameter kinds of the layer --------------------------------------------------------------
@@ -160,7 +161,7 @@ ERRS_COMMON = [("D125", "A comma is missing after the sub-command or between the
 
 FORMS = [
     fm(S(K("DOS"), L("CAT"), DRV), "DOS CAT [/DR]", "CAT: list the disk",
-       [("DISK_DIRECTORY", "FULL", None)],
+       [("DOS_DIRECTORY", "FULL", None)],
        "Shows the disk name and creation date, the free blocks, the density and sides and then each file: entry number, "
        "name, type (BAS, ASM, A&B, FTH, BIN, TEX), size in kilobytes (rounded up) and protection (`W` write, `D` delete, "
        "`D,W` both).\n\n"
@@ -170,40 +171,40 @@ FORMS = [
        "can be changed; `W` that it cannot be changed (the DOS manual says write protection is meant for text files).",
        "p. 18; NL p. 6-7"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), DRV), 'DOS SAVE,<"F.N."> [/DR]', "SAVE a BASIC program",
-       [("TAPE_SAVE", "FULL", "Saves to disk: the program in memory, type BAS.")],
+       [("DISK_PROG_SAVE", "FULL", "Saves to disk: the program in memory, type BAS.")],
        "Creates the file on the disk, or asks `OVERWRITE FILE(Y/N) ?` when it exists (ROM text). Dutch manual (p. 7): "
        "like PSAVE but with a name of at most 18 characters, spaces allowed; the file always takes a whole number of "
        "1 KB blocks, at least one. Only for programs written entirely in BASIC.", "p. 19-20; NL p. 7"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), L(","), P("sadr", "HEX_ADDRESS"), L(","), P("eadr", "HEX_ADDRESS"), DRV),
        'DOS SAVE,<"F.N.">,@SADR,@EADR [/DR]', "SAVE an assembler program",
-       [("DISK_SAVE_MEMORY", "FULL", "Type ASM: the bytes from the starting to the ending address.")],
+       [("DISK_MEMORY_SAVE", "FULL", "Type ASM: the bytes from the starting to the ending address.")],
        None, "p. 20"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), L(","), L("F"), DRV), 'DOS SAVE,<"F.N.">,F [/DR]', "SAVE a Forth program",
-       [("DISK_SAVE_MEMORY", "FULL", "Type FTH.")], None, "p. 20"),
+       [("DISK_MEMORY_SAVE", "FULL", "Type FTH.")], None, "p. 20"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), L(","), P("sadr", "HEX_ADDRESS"), DRV), 'DOS SAVE,<"F.N.">,@SADR [/DR]',
        "SAVE an assembler and BASIC program",
-       [("TAPE_SAVE", "PARTIAL", "The BASIC part."), ("DISK_SAVE_MEMORY", "PARTIAL", "The assembler part.")],
+       [("DISK_PROG_SAVE", "PARTIAL", "The BASIC part."), ("DISK_MEMORY_SAVE", "PARTIAL", "The assembler part.")],
        "Type A&B (`B&A` in the Dutch manual's catalogue). The starting address of the assembler part must be lower than the "
        "start of the BASIC program ($4400); the Dutch manual suggests `@4400`, the first user address, for a program "
        "loaded from tape (p. 8). Such a program is loaded again with LOAD.", "p. 20; NL p. 8"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), L(","), P("sadr", "HEX_ADDRESS"), L(","), P("eadr", "HEX_ADDRESS"), L(","), L("B"), DRV),
        'DOS SAVE,<"F.N.">,@SADR,@EADR,B [/DR]', "SAVE a binary file",
-       [("DISK_SAVE_MEMORY", "FULL", "Type BIN.")], None, "p. 20"),
+       [("DISK_MEMORY_SAVE", "FULL", "Type BIN.")], None, "p. 20"),
     fm(S(K("DOS"), L("LOAD"), L(","), FN(), DRV), 'DOS LOAD,<"F.N."> [/DR]', "LOAD a program",
-       [("TAPE_LOAD", "FULL", "From disk.")], "Not for text files: the manual says it causes a SYSTEM CRASH.", "p. 21"),
+       [("DISK_PROG_LOAD", "FULL", "From disk.")], "Not for text files: the manual says it causes a SYSTEM CRASH.", "p. 21"),
     fm(S(K("DOS"), K("RUN"), L(","), FN(), DRV), 'DOS RUN,<"F.N."> [/DR]', "RUN a BASIC program",
-       [("TAPE_LOAD", "FULL", "From disk."), ("PROG_RUN", "FULL", "Runs the BASIC part only.")],
+       [("DISK_PROG_LOAD", "FULL", "From disk."), ("PROG_RUN", "FULL", "Runs the BASIC part only.")],
        "`RUN` here is the BASIC token $83 (the DOS ROM table keeps the token, not the letters).", "p. 21"),
     fm(S(K("DOS"), L("URUN"), L(","), FN(), DRV), 'DOS URUN,<"F.N."> [/DR]', "URUN an assembler program",
-       [("TAPE_LOAD", "FULL", "From disk."), ("MEM_CALL", "FULL", "Runs the loaded assembler program.")],
+       [("DISK_MEMORY_LOAD", "FULL", "From disk."), ("MEM_CALL", "FULL", "Runs the loaded assembler program.")],
        "Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.", "p. 23"),
     fm(S(K("DOS"), L("DEL"), L(","), FN(), DRV), 'DOS DEL,<"F.N."> [/DR]', "DEL a file",
-       [("DISK_DELETE", "FULL", None)], "Refused if the file is delete protected (`D` in the catalogue; error 107).", "p. 21"),
+       [("DOS_DELETE", "FULL", None)], "Refused if the file is delete protected (`D` in the catalogue; error 107).", "p. 21"),
     fm(S(K("DOS"), L("REN"), L(","), P("old_name", "FILE_NAME"), L(","), P("new_name", "FILE_NAME"), DRV),
        'DOS REN,<"OLD F.N."> ,<"NEW F.N."> [/DR]', "REN: rename a file",
-       [("PROG_RENAME", "FULL", "Any kind of file; the contents are not touched.")], None, "p. 24"),
+       [("DOS_RENAME", "FULL", "Any kind of file; the contents are not touched.")], None, "p. 24"),
     fm(S(K("DOS"), K("NEW")), "DOS NEW", "NEW: reinitialise the DOS",
-       [("DISK_RESET", "FULL", None)],
+       [("DOS_RESET", "FULL", None)],
        "Needed before opening a file after a reset, and after an error message from RUN, SAVE or LOAD. "
        "`NEW` is the BASIC token $82.\n\nDutch manual (p. 6): give it every time you start working with the disk, "
        "after every DOS error (code above 100) and after a reset. It prints `COMX DOS V1.2` and `COPYRIGHT BY COMX - 1984` "
@@ -493,6 +494,34 @@ TABLES = [
 ]
 
 
+def sub_of(f):
+    return re.match(r"DOS ([A-Z]+)", f["orig"]).group(1)
+
+
+SUB_DESCR = {
+    "CAT": "Lists the files of a disk: the disk name, the free blocks and, for each file, its number, name, type, size and protection.",
+    "SAVE": "Writes the program in memory or a block of memory to a file of the disk; the form decides the type of the file (BASIC, assembler, Forth, assembler and BASIC, binary).",
+    "LOAD": "Loads a program file of the disk into memory without running it.",
+    "RUN": "Loads a BASIC program file of the disk and runs it.",
+    "URUN": "Loads an assembler program file of the disk and runs it; the utilities of the DOS disk (formatting, protection, copy, merge, help) are started this way.",
+    "DEL": "Deletes a file of the disk.",
+    "REN": "Gives a new name to a file of the disk.",
+    "NEW": "Reinitialises the DOS: needed after a reset and after an error.",
+    "CREATE": "Creates a text file, sequential or with fixed-length records, and opens it under a work number.",
+    "OPEN": "Opens an existing text file under a work number.",
+    "CLOSE": "Closes one text file, or all of them when no work number is given.",
+    "WRITE": "Writes whole arrays to an open text file.",
+    "WRALT": "Writes arrays to an open text file one element of each array at a time.",
+    "READ": "Reads whole arrays from an open text file.",
+    "RDALT": "Reads arrays from an open text file one element of each array at a time.",
+    "APPF": "Opens a text file and sets its pointers to the end, so that new data is added after the old.",
+    "PUTRD": "Sets the read pointer of a random-access text file.",
+    "GETRD": "Gives the value of the read pointer of a text file.",
+    "PUTWR": "Sets the write pointer of a random-access text file.",
+    "GETWR": "Gives the value of the write pointer of a text file.",
+}
+
+
 def generate():
     out = ["-- " + "=" * 69, "--  BASIC 2 BASIC - COMX-35 DOS layer",
            "--  GENERATED FILE from data/comx35_dos.py: edit that file and regenerate.", "-- " + "=" * 69, "",
@@ -518,9 +547,10 @@ def generate():
     eid = D + 1000
     w(row("entry", dict(id=eid, layer_id=L_DOS, name="DOS", category_id=c.CATEGORY["STATEMENT"], operation="REPLACE",
                         redefines_id=core_dos,
-                        description="Gives a command to the disk operating system. The word after `DOS` selects the "
-                                    "command: CAT, SAVE, LOAD, RUN, URUN, DEL, REN, NEW for the disk, and CREATE, OPEN, "
-                                    "CLOSE, WRITE, READ, WRALT, RDALT, APPF, PUTRD, GETRD, PUTWR, GETWR for the text files.",
+                        description="Gives a command to the disk operating system. The word after `DOS` selects the command, and each "
+                                    "command has an entry of its own: `DOS CAT`, `DOS SAVE`, `DOS LOAD`, `DOS RUN`, `DOS URUN`, `DOS DEL`, `DOS REN`, `DOS NEW` "
+                                    "for the disk, and `DOS CREATE`, `DOS OPEN`, `DOS CLOSE`, `DOS WRITE`, `DOS READ`, `DOS WRALT`, `DOS RDALT`, `DOS APPF`, "
+                                    "`DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files.",
                         difference_notes="The core entry only knows the token `DOS` (error 62 without the ROM card); "
                                          "with the DOS card the statement takes a sub-command and its arguments.",
                         notes="Sub-command table of the ROM (file offset $1200, CPU address $D200; INFERRED): "
@@ -569,12 +599,25 @@ def generate():
             names(ch, acc)
         return acc
 
+    sub_entry, entry_of = {}, {}
+    for k, f in enumerate(FORMS, start=1):
+        sub = sub_of(f)
+        if sub not in sub_entry:
+            sub_entry[sub] = D + 1000 + len(sub_entry) + 1
+            w(row("entry", dict(id=sub_entry[sub], layer_id=L_DOS, name="DOS " + sub, category_id=c.CATEGORY["STATEMENT"],
+                                operation="ADD", redefines_id=None, description=SUB_DESCR[sub], difference_notes=None,
+                                notes=None, usage_mode="BOTH", implemented=1)))
+            w(row("entry_source", dict(entry_id=sub_entry[sub], source_id=SRC_DOS, page=f["page"].split(";")[0])))
+            w(row("entry_source", dict(entry_id=sub_entry[sub], source_id=SRC_FDC, page="$D200")))
+        entry_of[k] = sub_entry[sub]
+    form_pos = {}
     form_ids = {}
     for k, f in enumerate(FORMS, start=1):
         counter["form"] += 1
         fid = counter["form"]
         form_ids[k] = fid
-        w(row("syntax_form", dict(id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"],
+        form_pos[entry_of[k]] = form_pos.get(entry_of[k], 0) + 1
+        w(row("syntax_form", dict(id=fid, entry_id=entry_of[k], position=form_pos[entry_of[k]], title=f["title"], description=f["descr"],
                                   original_syntax=f["orig"], source_id=SRC_DOS, page=f["page"], return_type_id=None,
                                   return_min=None, return_max=None, precedence=None, associativity=None,
                                   operator_class_id=None, evidence=f["ev"])))
@@ -600,17 +643,26 @@ def generate():
             pos += 1
             cause = dict(DOS_ERRORS).get(int(code[1:]))
             common = dict(ERRS_COMMON).get(code)
-            w(row("entry_error", dict(entry_id=eid, form_id=form_ids[k], parameter_id=None, error_code=code,
+            w(row("entry_error", dict(entry_id=entry_of[k], form_id=form_ids[k], parameter_id=None, error_code=code,
                                       operation="ADD", cause=common or "Manual message: %s. Which commands raise it is read "
                                                                           "from the meaning of the message (not tested)." % cause.lower(),
                                       verified=0, position=pos)))
-    w(row("entry_error", dict(entry_id=eid, form_id=form_ids[1], parameter_id=None, error_code="E62", operation="ADD",
-                              cause="The DOS ROM card is not present.", verified=0, position=pos + 1)))
+    seen_e = set()
+    for k in sorted(entry_of):
+        if entry_of[k] in seen_e:
+            continue
+        seen_e.add(entry_of[k])
+        pos += 1
+        w(row("entry_error", dict(entry_id=entry_of[k], form_id=form_ids[k], parameter_id=None, error_code="E62", operation="ADD",
+                                  cause="The DOS ROM card is not present.", verified=0, position=pos)))
     for pos, ex in enumerate(EXAMPLES, start=1):
         fk, title, code, expected, page = ex[:5]
-        w(row("example", dict(entry_id=eid, form_id=form_ids[fk], machine_id=None, position=pos, title=title,
+        w(row("example", dict(entry_id=entry_of[fk], form_id=form_ids[fk], machine_id=None, position=pos, title=title,
                               description=None, code=code, expected_result=expected, verified=0,
                               source_id=ex[5] if len(ex) > 5 else SRC_DOS, page=page)))
+    def step_entry(text):
+        m = re.match(r"DOS (\w+)", text)
+        return sub_entry.get(m.group(1)) if m else None
     # procedures
     for pn, (pcode, pname, pdescr, steps) in enumerate(PROCEDURES, start=1):
         pid = D + 4000 + pn
@@ -619,8 +671,8 @@ def generate():
         for k, (kind, text, result) in enumerate(steps, start=1):
             assert k <= 4
             w(row("procedure_step", dict(procedure_id=pid, position=k, kind=kind, text=text, firmware_command_id=None,
-                                         entry_id=eid if kind == "BASIC" else None, expected_result=result)))
-    w("INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'DISK_DIRECTORY' AND 0;" % (D + 4001))
+                                         entry_id=step_entry(text) if kind == "BASIC" else None, expected_result=result)))
+    w("INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'DOS_DIRECTORY' AND 0;" % (D + 4001))
     # open questions
     for k, (text, res, nt) in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=L_DOS, machine_id=None, position=k, question=text, resolved=res, notes=nt)))

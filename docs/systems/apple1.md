@@ -12,7 +12,7 @@ The hardware side (WozMon and ACI firmware commands, keyboard, character codes, 
 
 ## 1. State
 
-- Four dialects, all in `data/apple1.py` (ids from 300001): *Apple I BASIC C* [core C], *Apple I BASIC D* [C, D], *Apple I BASIC Huston* [C, D, Huston], *Apple I BASIC, Nelson's patch* [C, D, Nelson]. Huston and Nelson both branch from D. The dialect names equal the lineage node names. Versions A and B (W. Sander) have no known copy: lineage nodes only.
+- Four dialects, all in `data/apple1.py` (ids from 300001): *Apple I BASIC C* [core C], *Apple I BASIC D* [C, D], *Apple I BASIC Huston* [C, D, Huston], *Apple I BASIC, Nelson's Patch* [C, D, Nelson]. Huston and Nelson both branch from D. The dialect names equal the lineage node names. Versions A and B (W. Sander) have no known copy: lineage nodes only.
 - Machines: Apple-1 (default medium TAPE, hosts all four dialects) and Replica 1 (Nelson's patch only).
 - Entries (checked in the database built on 2026-12-06): core C 57 (46 documented + 11 undocumented tokens; 9 with `implemented = 0`), D 15 (6 REMOVE), Huston 6, Nelson 7. Examples: 76 (C), 11 (D), 7 (Huston), 7 (Nelson); every entry has an action and at least one example. Features 25, errors per entry 46 rows. Keyword tokens: 105 rows in C and 20 in D (70 with a context). Unused slots of the syntax table ($02, $21, $2B, $2C, $41, $4A-$4C, $73, $75-$77) have no entry; $74 is an internal marker written by INPUT.
 - Control structures (2 rows: FOR, GOSUB) and memory pointers (11 rows) are in the core layer; `table_status` CONTROL_STRUCTURES, PROGRAM_LAYOUT and VARIABLE_LAYOUT are COMPLETE.

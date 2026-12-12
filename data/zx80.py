@@ -734,10 +734,10 @@ ENTRIES = [
             "until the screen is full (report {{5/20}} in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
             "or a new RUN reaching CONTINUE, resumes from the same line (see the examples).\n\nIt is not one of the System commands of the ROM, but it can be used in a program."),
     E("SAVE", "COMMAND", "Saves system variables, program and variables to tape, preceded by 5 seconds of silence.", [
-        F(S(K("SAVE")), actions=[("TAPE_SAVE", "FULL", "No file name: it also saves the variables")], orig="SAVE")],
+        F(S(K("SAVE")), actions=[("TAPE_PROG_SAVE", "FULL", "No file name: it also saves the variables")], orig="SAVE")],
       notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_SAVE),
     E("LOAD", "COMMAND", "Loads from tape system variables, program and variables saved with SAVE.", [
-        F(S(K("LOAD")), actions=[("TAPE_LOAD", "FULL", "No file name: it loads the first program found")], orig="LOAD")],
+        F(S(K("LOAD")), actions=[("TAPE_PROG_LOAD", "FULL", "No file name: it loads the first program found")], orig="LOAD")],
       notes="[[BREAK]] during the leader keeps the program in memory; [[BREAK]] after the data has started is the same as NEW.\n\nCan also be used in a program (tested on the machine)."+SYS_NOTE_LOAD),
     # ---------------------------------------------------------- statements
     E("LET", "STATEMENT", "Assigns a value to a variable.", [

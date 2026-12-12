@@ -23,7 +23,7 @@ SRC_MAN, SRC_ROM = D + 2, D + 3
 
 SOURCES = [
     (SRC_MAN, "Gebruiksaanwijzing COMX printer interface kaart", "COMX World Operations", "COMX World Operations", None, "MANUAL",
-     None, "Dutch, 4 scanned sheets of two printed pages (local copy data/sources/comx35/comxprinterinterfacemanual.pdf): "
+     None, "Year not stated. Dutch, 4 scanned sheets of two printed pages (local copy data/sources/comx35/comxprinterinterfacemanual.pdf): "
           "connecting the printer, the CALL commands, parallel printers (chapter 3), version numbers (4), RS-232C serial printers (5), "
           "the RAM settings, the appendix with the three machine code programs. Describes version V2.00. Read on the page images."),
     (SRC_ROM, "COMX-35 printer interface card firmware printer.bin", "COMX World Operations", "Emma 02 project (data/Comx)", None,
@@ -111,6 +111,9 @@ OPEN_QUESTIONS = [
     "The manual's `V2.00` cannot be tied to the banner `V1.00` of the driver: the images are the serial driver, `printer.bin` is the older parallel one.",
     "The manual lists the baud rates 110, 200, 600, 1200 but the code table 110, 300, 600, 1200: the prompt of `rs232.bin` says `C)300` (`$C56A`), so 200 is a misprint for 300.",
     "Manual 3.d says a zero byte (ASCII 0) is sent first and 37 ms are awaited for the acknowledge; the ROM routine was not read to check the time.",
+    "F&M turbo tape: does F&M BASIC call the entries `PSAVE+`, `PLOAD+`, `DSAVE+` and `DLOAD+` of the F&M printer card ROM? F&M BASIC has the words `TOS PSAVE`, `TOS PLOAD`, `TOS DSAVE`, `TOS DLOAD` and `TOS NEW` "
+    "(numbers 64-72, strings in the ROM) and the first routine checks for a plus sign after the word, but the handler of `TOS` was not traced and the F&M manual (4 scanned Dutch pages) was not readable by OCR. "
+    "Until it is known the four entries stay machine routines of the card.",
 ]
 
 
