@@ -47,8 +47,10 @@ def exists(rel):
     return os.path.exists(os.path.join(ROOT, rel.rstrip('/')))
 
 for p in files:
+    if p.startswith('docs/_inbox/'): continue   # messages are working files and move while the chats work
     full = os.path.join(ROOT, p)
-    t = open(full, encoding='utf-8', errors='replace').read()
+    try: t = open(full, encoding='utf-8', errors='replace').read()
+    except FileNotFoundError: continue
     if p.startswith('docs/') and not p.startswith(LOOSE) and p != 'docs/TEMPLATE_DOSSIER.md':
         fm = front(t)
         if fm is None: err(p, 'no front matter')

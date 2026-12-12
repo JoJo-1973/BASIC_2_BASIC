@@ -102,6 +102,15 @@
       {% endfor %}
     </ul>
     {% endif %}
+    {% if a.near %}
+    <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
+    <ul class="equivalents near">
+      {% for dia, items in a.near %}
+      <li><span class="dia">{{ dialect_name(dia) }}</span>
+        {% for q in items %}<div class="eq-item"><a href="{{ root }}{{ entry_url(q.entry) }}">{{ q.entry.name }}</a>{% if q.form.title %} <small>({{ q.form.title }})</small>{% endif %} <a href="{{ root }}actions.html#{{ q.action.code }}" class="action-code" title="{{ q.action.name }}">{{ q.action.code }}</a></div>{% endfor %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     {% if a.uncovered %}<p class="uncovered">No equivalent in: {% for dia in a.uncovered %}{{ dialect_name(dia) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   </div>
   {% endfor %}

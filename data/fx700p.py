@@ -126,21 +126,21 @@ SOURCES = [
      "source: it was read against the generator on 2026-12-06 and agrees with it; it adds that FOR I=1 TO 2 STEP -1 "
      "runs the body once and leaves I=0, that rounding to d decimals is RND(x,-d-1), that character arrays A$(...) exist "
      "and that the printer is an FA-3 with an FP-12S (the manual, p. 64, names no model). It is not a test on the machine."),
-    (ID + 12, "Casio PB-100 Instruction Manual", None, "Casio", None, "MANUAL", "https://www.manualslib.com/manual/3495998/Casio-Pb-100.html",
+    (ID + 12, "Casio PB-100 Instruction Manual", "Casio", "Casio", None, "MANUAL", "https://www.manualslib.com/manual/3495998/Casio-Pb-100.html",
      "67 pages (local copy data/sources/fx700p/Casio-PB-100-Instruction-Manual.pdf, text layer). 544 steps and 26 memories, "
      "expandable to 94 (222 with the OR-1 RAM pack, 1,568 steps; the specifications page reads 1,668 in the text layer); "
-     "cassette interface FA-3; \"an exclusive mini printer\" with no model named."),
-    (ID + 13, "TRS-80 PC-4 Owner's Manual (Cat. No. 26-3650A)", None, "Tandy / Radio Shack", None, "MANUAL", None,
+     "cassette interface FA-3; \"an exclusive mini printer\" with no model named (year not stated)."),
+    (ID + 13, "TRS-80 PC-4 Owner's Manual (Cat. No. 26-3650A)", "Tandy / Radio Shack", "Tandy / Radio Shack", None, "MANUAL", None,
      "Local copy data/sources/fx700p/PC-4_Owners_Manual_19xx_Tandy_text.pdf (72 pages, text layer). The PB-100 manual under the "
      "Radio Shack name: Shift In and Shift Out modes, numeric arrays only, RAM Expansion Pack Cat. No. 26-3653A, \"exclusive "
-     "mini printer\" with no model named. The character arrays K$(0)-K$(9) are not in it (see source [8])."),
+     "mini printer\" with no model named. The character arrays K$(0)-K$(9) are not in it (see source [8]) (year not stated)."),
     (ID + 14, "TRS-80 PC-4 Computer and Cassette Service Manual", None, "Tandy / Radio Shack", None, "MANUAL", None,
      "Local copy data/sources/fx700p/PC-4_Computer_and_Cassette_Service_Manual_19xx_Tandy_text.pdf (34 pages). CPU HD61913 "
      "(100,864 bits of ROM, 400 kHz clock), RAM HD61914 of 1 K byte each, memory map: system $000-$21F, user area $220-$7FF "
      "(RAM 1) and $800-$FFF (RAM 2, optional pack); 544 steps, 1,568 with the pack."),
-    (ID + 15, "TRS-80 PC-4 Cassette Interface Owner's Manual (Cat. No. 26-3651)", None, "Tandy / Radio Shack", None, "MANUAL", None,
+    (ID + 15, "TRS-80 PC-4 Cassette Interface Owner's Manual (Cat. No. 26-3651)", "Tandy / Radio Shack", "Tandy / Radio Shack", None, "MANUAL", None,
      "Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette "
-     "interface sold with the PC-4."),
+     "interface sold with the PC-4 (year not stated)."),
 ]
 
 DATA_TYPES = [
@@ -251,12 +251,13 @@ ERROR_RULES = [
     ("PARAMETER_KIND", "NUM_VAR", "VARIABLE", "The letter is in use as a character variable.", False),
     ("PARAMETER_KIND", "STR_VAR", "VARIABLE", "The letter is in use as a numeric variable.", False),
     ("OPERATOR_CLASS", "ARITHMETIC", "MATHEMATICAL", "The result is 1E100 or more, or it is indefinite or impossible.", False),
-    ("ACTION", "TAPE_SAVE", "OPTION", "No tape recorder connected.", False),
-    ("ACTION", "TAPE_LOAD", "OPTION", "No tape recorder connected.", False),
-    ("ACTION", "TAPE_VERIFY", "OPTION", "No tape recorder connected.", False),
-    ("ACTION", "TAPE_SAVE_DATA", "OPTION", "No tape recorder connected.", False),
-    ("ACTION", "TAPE_LOAD_DATA", "OPTION", "No tape recorder connected.", False),
-    ("ACTION", "IO_PRINTER", "OPTION", "No printer connected.", False),
+    ("ACTION", "TAPE_PROG_SAVE", "OPTION", "No tape recorder connected.", False),
+    ("ACTION", "TAPE_PROG_LOAD", "OPTION", "No tape recorder connected.", False),
+    ("ACTION", "TAPE_PROG_VERIFY", "OPTION", "No tape recorder connected.", False),
+    ("ACTION", "TAPE_DATA_SAVE", "OPTION", "No tape recorder connected.", False),
+    ("ACTION", "TAPE_DATA_LOAD", "OPTION", "No tape recorder connected.", False),
+    ("ACTION", "HW_PRINTER_ON", "OPTION", "No printer connected.", False),
+    ("ACTION", "HW_PRINTER_OFF", "OPTION", "No printer connected.", False),
 ]
 
 
@@ -669,9 +670,9 @@ ENTRIES = [
             " Tried with `10 DEFM 5`.", page="8"),
     E("SAVE", "COMMAND", "Records on tape the program of the current area, or (SAVE A) the programs of all areas.", [
         F(S(K("SAVE"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
-          [("TAPE_SAVE", "PARTIAL", "Only the current program area")], orig='SAVE ["filename"]', title="Current area"),
+          [("TAPE_PROG_SAVE", "PARTIAL", "Only the current program area")], orig='SAVE ["filename"]', title="Current area"),
         F(S(K("SAVE"), L("A", meaning="All program areas P0-P9"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
-          [("TAPE_SAVE", "FULL", None)], orig='SAVE A ["filename"]', title="All areas")],
+          [("TAPE_PROG_SAVE", "FULL", None)], orig='SAVE A ["filename"]', title="All areas")],
       notes=A_NOTE + "\n\nOnly manually. On tape a program file is a header ($D0 plus the length of the name, 8 characters of "
             "name, number of the first line) and the program lines in segments of up to 63 bytes, each started "
             "by $02 and ended by $F1; the last ends with $F0. Each byte is sent with a start bit, an even parity "
@@ -681,16 +682,16 @@ ENTRIES = [
     E("LOAD", "COMMAND", "Loads from tape a program into the current area, or (LOAD A) the programs of all areas "
                          "recorded with SAVE A.", [
         F(S(K("LOAD"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
-          [("TAPE_LOAD", "FULL", None)], orig='LOAD ["filename"]', title="Current area",
+          [("TAPE_PROG_LOAD", "FULL", None)], orig='LOAD ["filename"]', title="Current area",
           descr="The display shows {{PF:}} and the file name. The old program is erased from the first line number "
                 "of the loaded one."),
         F(S(K("LOAD"), L("A", meaning="All program areas P0-P9"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
-          [("TAPE_LOAD", "FULL", None)], orig='LOAD A ["filename"]', title="All areas",
+          [("TAPE_PROG_LOAD", "FULL", None)], orig='LOAD A ["filename"]', title="All areas",
           descr="Only manually. The display shows {{AF:}} and the file name; all the old programs are cleared.")],
       notes=A_NOTE, page="63"),
     E("VER", "COMMAND", "Checks that a program or data file has been recorded correctly on tape.", [
         F(S(K("VER"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
-          [("TAPE_VERIFY", "FULL", None)], orig='VER ["filename"]')],
+          [("TAPE_PROG_VERIFY", "FULL", None)], orig='VER ["filename"]')],
       notes=IN_PROGRAM_IGNORED + " Tried with `10 VER`.", page="64"),
     # ---------------------------------------------------------- statements
     E("=", "STATEMENT", "Assignment: gives a variable the value of an expression.", [
@@ -775,7 +776,7 @@ ENTRIES = [
           [("MATH_ANGLE_UNIT", "FULL", None)], orig="MODE {4|5|6}", title="Angle unit"),
         F(S(K("MODE"), P("n", "NUM_LITERAL")),
           {"n": dict(descr="Printer.", allowed=[("7", "printing on (PRT)"), ("8", "printing off")])},
-          [("IO_PRINTER", "FULL", None)], title="Printer")],
+          [("HW_PRINTER_ON", "FULL", "MODE 7"), ("HW_PRINTER_OFF", "FULL", "MODE 8")], title="Printer")],
       notes="With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small "
             "letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.",
       page="47"),
@@ -790,13 +791,13 @@ ENTRIES = [
           {"filename": FILENAME,
            "first": dict(descr="First variable; with $, write it first."),
            "last": dict(descr="Last variable: all the memories from the first to the last are recorded.")},
-          [("TAPE_SAVE_DATA", "FULL", None)], orig='PUT ["filename"] variable')],
+          [("TAPE_DATA_SAVE", "FULL", None)], orig='PUT ["filename"] variable')],
       notes="On tape the file starts with $E0 plus the length of the name; the variables follow, separated by $FF, "
             "without their names (source [7]).", page="64"),
     E("GET", "STATEMENT", "Loads variables from tape.", [
         F(S(K("GET"), O(P("filename", "STR_LITERAL")), P("first", "ANY_VAR"), O(S(L(","), P("last", "ANY_VAR")))),
           {"filename": FILENAME, "first": dict(descr="First variable."), "last": dict(descr="Last variable.")},
-          [("TAPE_LOAD_DATA", "FULL", None)], orig='GET ["filename"] variable')], page="64"),
+          [("TAPE_DATA_LOAD", "FULL", None)], orig='GET ["filename"] variable')], page="64"),
     # ----------------------------------------------------------- functions
     E("KEY", "FUNCTION", "Character of the key being pressed, without waiting; empty if no key is pressed.", [
         F(S(K("KEY")), {}, [("IO_KEY", "FULL", None)], orig="Character variable = KEY", ret=("STRING", None, None))],

@@ -47,12 +47,13 @@ SOURCES = [
      "Disassembly of the tape image [2], made with tools/8080/mklst.py (static trace, Intel mnemonics, hex and octal "
      "addresses). Label names are working names, not those of a MITS listing. Local copy: "
      "data/sources/altair/BASIC_Ver_1-0.lst."),
-    (SRC_TAPE, "Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)", None,
-     "deramp.com", None, "OTHER", None,
+    (SRC_TAPE, "Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)",
+     "Micro-Soft (software); image and readme by the archive's curator (name not stated)",
+     "deramp.com", 1975, "OTHER", None,
      "Memory dump of 4480 bytes loaded at 0000H, after 27 NUL bytes and the sync byte 6AH. The archive's curator patched "
      "it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), ESC after {{BYTES FREE}} "
      "replaced by NUL (readme). A second patched copy for the 88-2SIO differs in 24 bytes, all for the serial board. "
-     "Local copies in data/sources/altair/ (amateur source)."),
+     "Local copies in data/sources/altair/ (amateur source). Year: that of the software; the dates of the image file and of the readme are not stated (the PDF metadata says 2018) (da verificare)."),
     (SRC_MAP, "Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md)", "BASIC 2 BASIC, chat \"Altair BASIC\"",
      None, 2026, "OTHER", None,
      "Memory map, number format, error codes, stack frames and language features read from the disassembly [1]. "
@@ -80,22 +81,22 @@ MACHINE = dict(id=ID + 1, code="ALTAIR_8800", name="MITS Altair 8800", manufactu
 # the console I/O, not the language, so there is no layer. Peripherals, memories, cassette and disk boards will come with
 # the versions that use them. Descriptions come from the disassemblies (INFERRED).
 MODULES = [
-    dict(id=ID + 1, code="ALTAIR_88_SIO", name="MITS 88-SIO serial interface board", kind="CARD", hardware_id=None,
-         description="Serial board of the console. The 1.0 tape reads and writes it on ports 00H (status) and 01H (data): "
-                     "transmit ready is bit 80H and receive ready is bit 01H, both tested active low. The 8K 2.0 tape "
-                     "reads the front-panel switches (`IN 0FFH`) at cold start: with bit 6 set the status tests become "
-                     "bit 20H (input ready) and bit 02H (output ready), active high. The readme mentions rev 0 and rev 1 "
-                     "of the board; which revision each setting matches is not stated by the code.",
+    dict(id=ID + 1, code="ALTAIR_88_SIO", name="MITS 88-SIO Serial Interface Board", kind="CARD", hardware_id=None,
+         description="Serial interface board that connects the console terminal to the Altair 8800. Altair BASIC 1.0 "
+                     "talks to it through one status port and one data port, and its ready flags are active low. 8K BASIC "
+                     "2.0 reads the front-panel switches at start-up to choose between those flags and active-high "
+                     "ones. The readme mentions two revisions of the board (rev 0 and rev 1); which setting matches "
+                     "which revision is not stated by the code.",
          evidence="INFERRED", source_id=SRC_MAP, page=None,
-         notes="Source: memory maps of 1.0 and 8K 2.0 (sections on the console and on cold start). The 1.0 tape of the "
-               "archive is patched for rev 1 by its curator."),
-    dict(id=ID + 2, code="ALTAIR_88_2SIO", name="MITS 88-2SIO dual serial interface board", kind="CARD", hardware_id=None,
-         description="Serial board with a 6850 ACIA. The variant of the 1.0 tape made for it uses ports 10H (control and "
-                     "status) and 11H (data); transmit ready is bit 02H and receive ready is bit 01H, tested active "
-                     "high. At cold start the routine at 113AH writes 03H (reset) and then 11H (serial mode) to port 10H.",
+         notes="Read from the disassemblies of 1.0 [3] and 8K 2.0 [8]. The 1.0 tape of the archive is patched for rev 1 "
+               "by its curator [2]."),
+    dict(id=ID + 2, code="ALTAIR_88_2SIO", name="MITS 88-2SIO Dual Serial Interface Board", kind="CARD", hardware_id=None,
+         description="Dual serial interface board built around the 6850 ACIA. The variant of the Altair BASIC 1.0 tape "
+                     "made for it uses the first port as the console, with active-high ready flags, and sets the "
+                     "6850 up at cold start.",
          evidence="INFERRED", source_id=SRC_MAP, page=None,
-         notes="Source: memory map of 1.0, section 8. The 2SIO tape is a variant of the archive's curator, not a MITS "
-               "version; the readme of the main tape says it does not support the 88-2SIO."),
+         notes="Read from the memory map of 1.0 [3]. The 2SIO tape is a variant of the archive's curator, not a MITS "
+               "version [2]; the readme of the 8K 2.0 tape says that version does not support the 88-2SIO [7]."),
 ]
 MACHINE_MODULES = [
     dict(machine_id=MACHINE["id"], hardware_module_id=ID + 1, connection="BUS", port="S-100 bus", slot=None,
@@ -1195,10 +1196,10 @@ SOURCES += [
      None, 2026, "LISTING", None,
      "Disassembly of the tape image [7], made with tools/8080/mklst20.py (reproducible). Label and RAM names are working "
      "names. Local copy: data/sources/altair/BASIC_8K_Ver_2-0.lst."),
-    (SRC_TAPE2, "Altair 8K BASIC 2.0 paper tape image (8K BASIC Ver 2-0.tap) and readme (8K BASIC Ver 2-0.txt)", None,
-     "deramp.com", None, "OTHER", None,
+    (SRC_TAPE2, "Altair 8K BASIC 2.0 paper tape image (8K BASIC Ver 2-0.tap) and readme (8K BASIC Ver 2-0.txt)",
+     "Micro-Soft (software); tape image provided by Dave Williams", "deramp.com", 1975, "OTHER", None,
      "MITS checksum format: leader, checksum loader, 26 records (all checksums correct), image 0000H-1947H. Tape of Dave "
-     "Williams. Supports the 88-SIO (rev 0 or 1) and the 88-ACR, not the 88-2SIO (readme). Amateur source."),
+     "Williams. Supports the 88-SIO (rev 0 or 1) and the 88-ACR, not the 88-2SIO (readme). Amateur source. Year: that of the software; the date of the image file is not stated (da verificare)."),
     (SRC_MAP2, "Altair 8K BASIC 2.0 - memory layout and language (BASIC_8K_Ver_2-0_memory_map.md)",
      "BASIC 2 BASIC, chat \"Altair BASIC\"", None, 2026, "OTHER", None,
      "Memory map, strings, stack frames, errors and features read from the disassembly [6]."),

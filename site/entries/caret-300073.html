@@ -6,8 +6,8 @@
 <title>^ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -90,23 +90,23 @@
 <div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">Apple I BASIC D</span>
 <div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
 <div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
       <li><span class="dia">COMX-35 BASIC V1.00</span>
 <div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
 <div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
 <div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/x-100046.html">↑</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
 <div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
 <div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
 <div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
 <div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
 <div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
@@ -151,11 +151,11 @@
 </figcaption></figure>
 <figure class="example">
 <h3>Left to right <span class="tag warning">to verify</span></h3>  <pre>PRINT 2*3^2</pre>
-<pre class="output" title="Expected result">18</pre><figcaption>Huston copy: ^ binds tighter than * but chains from left to right (emulator, INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>).
+<pre class="output" title="Expected result">18</pre><figcaption>Huston copy: ^ binds tighter than * but chains from left to right (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Not in the manual. Evaluated left to right and with the same precedence as the unary operators, so it binds tighter than * (2*3^2 = 18) but a minus sign binds tighter than it (-2^2 = 4, 2^3^2 = 64) and 2^-1 = -1 (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>). The author of the change is not stated.</p></div>
+<div class="md"><p>Not in the manual. Evaluated left to right and with the same precedence as the unary operators, so it binds tighter than * (2*3^2 = 18) but a minus sign binds tighter than it (-2^2 = 4, 2^3^2 = 64) and 2^-1 = -1 (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). The author of the change is not stated.</p></div>
 
 <h2>Sources</h2>
 <ul><li><a href="https://apple1software.com/programming/basic/huston/">Apple I BASIC (Huston)</a></li></ul>
@@ -165,8 +165,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

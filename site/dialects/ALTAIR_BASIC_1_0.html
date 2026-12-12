@@ -6,8 +6,8 @@
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -41,7 +41,7 @@
 <p class="dialect-header">
   <code>ALTAIR_BASIC_1_0</code>
  · Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff) · 1975  · <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> (tape)</p>
-<div class="md"><p>The first BASIC for the Altair, announced in the April 1975 issue of "Computer Notes" (readme <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>deramp.com</span></span>); start-up banner <samp class="answer">8080 BASIC VER 1.0</samp> <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>. Prompt <samp class="answer">READY</samp>, SCRATCH instead of NEW. Numbers only (no string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; for 1.0 in particular they are not stated by the sources read.</p></div>
+<div class="md"><p>The first BASIC for the Altair, announced in the April 1975 issue of "Computer Notes" (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>); start-up banner <samp class="answer">8080 BASIC VER 1.0</samp> <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Prompt <samp class="answer">READY</samp>, SCRATCH instead of NEW. Numbers only (no string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; for 1.0 in particular they are not stated by the sources read.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>43</small></a>
@@ -813,7 +813,7 @@
   <tr><td>Floating point</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>The only type. 4 bytes: exponent (signed byte, two's complement), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^exponent. Normalised: |mantissa| / 2^23 in [0.5, 1); zero has a zero mantissa. Not Microsoft Binary Format. Examples: 01 40 00 00 = 1, FF 80 00 00 = -0.5, 00 58 B9 0C = LN 2 (all the constant tables of the ROM decode to the expected values) <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>. Overflow gives OV; the smallest normalised magnitude is 0.5 * 2^-128.</td></tr>
+      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>The only type. 4 bytes: exponent (signed byte, two's complement), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^exponent. Normalised: |mantissa| / 2^23 in [0.5, 1); zero has a zero mantissa. Not Microsoft Binary Format. Examples: 01 40 00 00 = 1, FF 80 00 00 = -0.5, 00 58 B9 0C = LN 2 (all the constant tables of the ROM decode to the expected values) <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Overflow gives OV; the smallest normalised magnitude is 0.5 * 2^-128.</td></tr>
   </tbody>
 </table>
 </div>
@@ -829,13 +829,13 @@
       <td></td>
       <td>2</td>
       <td><code>A, B1, XY</code></td>
-      <td>Only the first two characters count: names that start with the same two are the same variable <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
+      <td>Only the first two characters count: names that start with the same two are the same variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
   <tr><td>Numeric array</td><td>Floating point</td><td class="num">1</td>
       <td>same names as the numeric variables; an element is written with one subscript in parentheses</td>
       <td></td>
       <td>2</td>
       <td><code>A(5), B1(I)</code></td>
-      <td>One dimension. Without DIM an array is created with 11 elements (0 to 10) the first time it is used; DIM A(n) creates n+1 elements. Arrays and simple variables with the same name are separate <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>.</td></tr>
+      <td>One dimension. Without DIM an array is created with 11 elements (0 to 10) the first time it is used; DIM A(n) creates n+1 elements. Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   </tbody>
 </table>
 <h3>Variables area in memory</h3>
@@ -1348,7 +1348,7 @@
 <dialog class="panel" id="program" aria-labelledby="program-title">
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p><strong>Before:</strong> <code>$00 (the byte before TXTTAB)</code>.
-<strong>After:</strong> <code>$00, $00 (a link of zero)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program starts where the interpreter ends, according to the answer to <samp class="answer">WANT SIN-COS-ATN?</samp> at cold start: 117FH (<code>Y</code>), 1016H (<code>A</code>: ATN removed), 0FA0H (otherwise: SIN, COS and ATN removed) <span class="ref" tabindex="0">[3]<span class="ref-tip"><b>Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span>.</p>
+<strong>After:</strong> <code>$00, $00 (a link of zero)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> The program starts where the interpreter ends, according to the answer to <samp class="answer">WANT SIN-COS-ATN?</samp> at cold start: 117FH (<code>Y</code>), 1016H (<code>A</code>: ATN removed), 0FA0H (otherwise: SIN, COS and ATN removed) <a class="ref" href="../machines/ALTAIR_8800.html#source-3">[3]<span class="ref-tip"><b>Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</p>
 <h3>Pointers and boundaries</h3>
 <table class="pointers">
   <thead><tr><th>Name</th><th>Kind</th><th>Where</th><th>Holds</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
@@ -1501,7 +1501,7 @@
       <td>No video output of its own: BASIC writes to a serial terminal chosen by the user (decision of Tassonomia, 2026-11-28).</td></tr>
   <tr><td rowspan="1">Character codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Codes 0-127: what BASIC 1.0 does with each one <span class="ref" tabindex="0">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></span> and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
+      <td>Codes 0-127: what BASIC 1.0 does with each one <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No video memory.</td></tr>
@@ -1528,7 +1528,7 @@
       <td>No sound statements.</td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
-      <td>No monitor: the boot loader is entered from the front panel (readme <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>deramp.com</span></span>).</td></tr>
+      <td>No monitor: the boot loader is entered from the front panel (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>).</td></tr>
   <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not tested on an emulator and not checked against a manual.</td></tr>
@@ -1540,8 +1540,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
-<script src="../static/dialect.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/dialect.js?v=1797091150"></script>
 </body>
 </html>

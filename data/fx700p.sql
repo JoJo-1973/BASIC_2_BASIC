@@ -1098,10 +1098,10 @@ INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100009, 'PokecomGO2 (pokecom2)', 'digihori (Horiuchi)', NULL, NULL, 'WEB', 'https://github.com/digihori/pokecom2', 'Android PB-100 simulator: the BASIC is rewritten in Java (SBasic.java), the ROM is not used. Its results show what its author implemented, not what the machine does: the FOR stack has no limit, NEXT without FOR and RETURN without GOSUB give error 2, commands it does not run in a program (LIST, DEFM, VER, LOAD, SAVE, RUN) are skipped, CLEAR in a program works like VAC, READ/DATA/RESTORE/ON/BEEP/LET are added.');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100010, 'digihori - PB-100 (PokecomGO2 and tape tools)', 'digihori (Horiuchi)', NULL, NULL, 'WEB', 'https://digihori.jimdofree.com/index/pb100/', 'Page of the PokecomGO2 author. It calls the program a PB-100 simulator, not a true emulator. It describes how the simulator handles special characters (PB-SIM escape codes such as \LE, \NE, \GE, \PI), the READ-DATA limit it raised from 64 to 512 items, source files with [P0] sections, and the LOAD A sound data it produces (WAV 22,050 Hz, 8 bit, mono). It offers a Perl script, pbsavea.pl, that converts a .bas text file into a WAV file for a real PB-100, and modified bas730.c and list730.c from the CASsette IO Utilities (source [3]). These are the simulator author''s own conventions, not facts about the real machine.');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100011, 'BASIC Comparison Sheet', 'Marcus von Cube', NULL, NULL, 'WEB', 'http://www.mvcsys.de/doc/basic-compare.html', 'Table comparing the BASIC of Casio, Sharp, HP and other pocket computers (last history entry 2012; local copy data/sources/fx700p/basic-compare.ods). The column of the PB-100, PB-300, FX-700P and FX-710P is a secondary source: it was read against the generator on 2026-12-06 and agrees with it; it adds that FOR I=1 TO 2 STEP -1 runs the body once and leaves I=0, that rounding to d decimals is RND(x,-d-1), that character arrays A$(...) exist and that the printer is an FA-3 with an FP-12S (the manual, p. 64, names no model). It is not a test on the machine.');
-INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100012, 'Casio PB-100 Instruction Manual', NULL, 'Casio', NULL, 'MANUAL', 'https://www.manualslib.com/manual/3495998/Casio-Pb-100.html', '67 pages (local copy data/sources/fx700p/Casio-PB-100-Instruction-Manual.pdf, text layer). 544 steps and 26 memories, expandable to 94 (222 with the OR-1 RAM pack, 1,568 steps; the specifications page reads 1,668 in the text layer); cassette interface FA-3; "an exclusive mini printer" with no model named.');
-INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100013, 'TRS-80 PC-4 Owner''s Manual (Cat. No. 26-3650A)', NULL, 'Tandy / Radio Shack', NULL, 'MANUAL', NULL, 'Local copy data/sources/fx700p/PC-4_Owners_Manual_19xx_Tandy_text.pdf (72 pages, text layer). The PB-100 manual under the Radio Shack name: Shift In and Shift Out modes, numeric arrays only, RAM Expansion Pack Cat. No. 26-3653A, "exclusive mini printer" with no model named. The character arrays K$(0)-K$(9) are not in it (see source [8]).');
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100012, 'Casio PB-100 Instruction Manual', 'Casio', 'Casio', NULL, 'MANUAL', 'https://www.manualslib.com/manual/3495998/Casio-Pb-100.html', '67 pages (local copy data/sources/fx700p/Casio-PB-100-Instruction-Manual.pdf, text layer). 544 steps and 26 memories, expandable to 94 (222 with the OR-1 RAM pack, 1,568 steps; the specifications page reads 1,668 in the text layer); cassette interface FA-3; "an exclusive mini printer" with no model named (year not stated).');
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100013, 'TRS-80 PC-4 Owner''s Manual (Cat. No. 26-3650A)', 'Tandy / Radio Shack', 'Tandy / Radio Shack', NULL, 'MANUAL', NULL, 'Local copy data/sources/fx700p/PC-4_Owners_Manual_19xx_Tandy_text.pdf (72 pages, text layer). The PB-100 manual under the Radio Shack name: Shift In and Shift Out modes, numeric arrays only, RAM Expansion Pack Cat. No. 26-3653A, "exclusive mini printer" with no model named. The character arrays K$(0)-K$(9) are not in it (see source [8]) (year not stated).');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100014, 'TRS-80 PC-4 Computer and Cassette Service Manual', NULL, 'Tandy / Radio Shack', NULL, 'MANUAL', NULL, 'Local copy data/sources/fx700p/PC-4_Computer_and_Cassette_Service_Manual_19xx_Tandy_text.pdf (34 pages). CPU HD61913 (100,864 bits of ROM, 400 kHz clock), RAM HD61914 of 1 K byte each, memory map: system $000-$21F, user area $220-$7FF (RAM 1) and $800-$FFF (RAM 2, optional pack); 544 steps, 1,568 with the pack.');
-INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100015, 'TRS-80 PC-4 Cassette Interface Owner''s Manual (Cat. No. 26-3651)', NULL, 'Tandy / Radio Shack', NULL, 'MANUAL', NULL, 'Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette interface sold with the PC-4.');
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (100015, 'TRS-80 PC-4 Cassette Interface Owner''s Manual (Cat. No. 26-3651)', 'Tandy / Radio Shack', 'Tandy / Radio Shack', NULL, 'MANUAL', NULL, 'Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette interface sold with the PC-4 (year not stated).');
 
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (100001, 2, 'REAL', 'Real number', NULL, 3, -9.999999999e+99, 9.999999999e+99, NULL, 'Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits, the display shows 10 (8 with an exponent). Below 1E-99 the result becomes 0; above the range: error 3. A memory takes the place of 8 program steps. In a program a number is stored as its characters; the exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent (source [5]).');
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (100002, 2, 'STRING', 'Character string', '$', 4, NULL, NULL, NULL, 'Up to 7 characters in a character variable (A$-Z$), up to 30 in the exclusive character variable $. Only joining (+) and comparison are possible.');
@@ -1194,12 +1194,13 @@ INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, v
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'PARAMETER_KIND', 'NUM_VAR', 'VARIABLE', 'The letter is in use as a character variable.', 0);
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'PARAMETER_KIND', 'STR_VAR', 'VARIABLE', 'The letter is in use as a numeric variable.', 0);
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'OPERATOR_CLASS', 'ARITHMETIC', 'MATHEMATICAL', 'The result is 1E100 or more, or it is indefinite or impossible.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_SAVE', 'OPTION', 'No tape recorder connected.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_LOAD', 'OPTION', 'No tape recorder connected.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_VERIFY', 'OPTION', 'No tape recorder connected.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_SAVE_DATA', 'OPTION', 'No tape recorder connected.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_LOAD_DATA', 'OPTION', 'No tape recorder connected.', 0);
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'IO_PRINTER', 'OPTION', 'No printer connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_PROG_SAVE', 'OPTION', 'No tape recorder connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_PROG_LOAD', 'OPTION', 'No tape recorder connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_PROG_VERIFY', 'OPTION', 'No tape recorder connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_DATA_SAVE', 'OPTION', 'No tape recorder connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'TAPE_DATA_LOAD', 'OPTION', 'No tape recorder connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'HW_PRINTER_ON', 'OPTION', 'No printer connected.', 0);
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (2, 'ACTION', 'HW_PRINTER_OFF', 'OPTION', 'No printer connected.', 0);
 
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (100001, 2, 'INPUT', NULL);
 INSERT INTO abbreviation (keyword_id, machine_id, text) VALUES (100001, 2, 'S + M');
@@ -1573,7 +1574,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000022, 100007, 1000021, 1, 'KEYWORD', 0, NULL, 100026);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000023, 100007, 1000021, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000024, 100007, 1000023, 1, 'PARAMETER', 0, NULL, 100004, 100002);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100007, id, 'PARTIAL', 'Only the current program area' FROM action WHERE code = 'TAPE_SAVE';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100007, id, 'PARTIAL', 'Only the current program area' FROM action WHERE code = 'TAPE_PROG_SAVE';
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100008, 100005, 2, 'All areas', NULL, 'SAVE A ["filename"]', 100001, '63', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100005, 100008, 'filename', 'NONE', NULL, NULL, 'Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000025, 100008, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1581,7 +1582,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000027, 100008, 1000025, 2, 'LITERAL', 0, 'All program areas P0-P9', 'A');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000028, 100008, 1000025, 3, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000029, 100008, 1000028, 1, 'PARAMETER', 0, NULL, 100005, 100002);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100008, id, 'FULL', NULL FROM action WHERE code = 'TAPE_SAVE';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100008, id, 'FULL', NULL FROM action WHERE code = 'TAPE_PROG_SAVE';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100005, 100007, 1, 'Record a program', 'The tape recorder must be recording.', 'SAVE "ABC"', NULL, 0, 100001, '63');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100005, 100008, 2, 'Record all programs', NULL, 'SAVE A "FX-700P"', NULL, 0, 100001, '63');
 
@@ -1594,7 +1595,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000031, 100009, 1000030, 1, 'KEYWORD', 0, NULL, 100027);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000032, 100009, 1000030, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000033, 100009, 1000032, 1, 'PARAMETER', 0, NULL, 100006, 100002);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100009, id, 'FULL', NULL FROM action WHERE code = 'TAPE_LOAD';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100009, id, 'FULL', NULL FROM action WHERE code = 'TAPE_PROG_LOAD';
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100010, 100006, 2, 'All areas', 'Only manually. The display shows {{AF:}} and the file name; all the old programs are cleared.', 'LOAD A ["filename"]', 100001, '63', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100007, 100010, 'filename', 'NONE', NULL, NULL, 'Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000034, 100010, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1602,7 +1603,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000036, 100010, 1000034, 2, 'LITERAL', 0, 'All program areas P0-P9', 'A');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000037, 100010, 1000034, 3, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000038, 100010, 1000037, 1, 'PARAMETER', 0, NULL, 100007, 100002);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100010, id, 'FULL', NULL FROM action WHERE code = 'TAPE_LOAD';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100010, id, 'FULL', NULL FROM action WHERE code = 'TAPE_PROG_LOAD';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100006, 100009, 1, 'Load a program', 'Shown while loading.', 'LOAD "ABC"', 'PF:ABC', 0, 100001, '63');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100006, 100010, 2, 'Load all programs', 'Shown while loading.', 'LOAD A "FX-700P"', 'AF:FX-700P', 0, 100001, '63');
 
@@ -1615,7 +1616,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000040, 100011, 1000039, 1, 'KEYWORD', 0, NULL, 100030);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000041, 100011, 1000039, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000042, 100011, 1000041, 1, 'PARAMETER', 0, NULL, 100008, 100002);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100011, id, 'FULL', NULL FROM action WHERE code = 'TAPE_VERIFY';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100011, id, 'FULL', NULL FROM action WHERE code = 'TAPE_PROG_VERIFY';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100007, NULL, 1, 'Check a recording', 'Works like LOAD, without changing the memory.', 'VER "ABC"', NULL, 0, NULL, NULL);
 
 -- = (STATEMENT)
@@ -1919,7 +1920,8 @@ INSERT INTO allowed_value (parameter_id, value, meaning, evidence) VALUES (10003
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000145, 100028, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000146, 100028, 1000145, 1, 'KEYWORD', 0, NULL, 100019);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000147, 100028, 1000145, 2, 'PARAMETER', 0, NULL, 100030, 100001);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100028, id, 'FULL', NULL FROM action WHERE code = 'IO_PRINTER';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100028, id, 'FULL', 'MODE 7' FROM action WHERE code = 'HW_PRINTER_ON';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100028, id, 'FULL', 'MODE 8' FROM action WHERE code = 'HW_PRINTER_OFF';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100020, 100027, 1, 'Degrees', NULL, '10 MODE 4
 20 PRINT SIN 30', '0.5', 0, 100001, '62');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100020, 100028, 2, 'Print a result', 'A is printed too.', '100 MODE 7
@@ -1967,7 +1969,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000164, 100030, 1000163, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000165, 100030, 1000164, 1, 'LITERAL', 0, NULL, ',');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000166, 100030, 1000164, 2, 'PARAMETER', 0, NULL, 100034, 100008);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100030, id, 'FULL', NULL FROM action WHERE code = 'TAPE_SAVE_DATA';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100030, id, 'FULL', NULL FROM action WHERE code = 'TAPE_DATA_SAVE';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100022, NULL, 1, 'Record variables', 'Records the variables from A to Z.', 'PUT "1-2" A,Z', NULL, 0, 100001, '64');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100022, NULL, 2, 'Record $ and an array', '$ must come first.', 'PUT "DT" $,A,Z(10)', NULL, 0, 100001, '64');
 
@@ -1987,7 +1989,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000173, 100031, 1000172, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000174, 100031, 1000173, 1, 'LITERAL', 0, NULL, ',');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000175, 100031, 1000173, 2, 'PARAMETER', 0, NULL, 100037, 100008);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100031, id, 'FULL', NULL FROM action WHERE code = 'TAPE_LOAD_DATA';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100031, id, 'FULL', NULL FROM action WHERE code = 'TAPE_DATA_LOAD';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100023, NULL, 1, 'Load variables', 'Loads the variables from A to Z.', 'GET "1-2" A,Z', NULL, 0, NULL, NULL);
 
 -- KEY (FUNCTION)

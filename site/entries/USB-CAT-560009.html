@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB CAT · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/USB-BSAVE-560096.html" title="Previous entry (←)">‹ <span>USB BSAVE</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">86 / 226</a>
+<a class="next" rel="next" href="../entries/USB-CD-560010.html" title="Next entry (→)"><span>USB CD</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<h1><span class="entry-name">USB CAT</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Shows the content of the current PC directory in the format of the COMX DOS catalogue. With <code>/W</code> the list is condensed to two names per line and the directories are marked with <code>*</code>.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="lit">USB</span> <span class="lit">CAT</span> <span class="meta">[</span><span class="lit">/</span> <span class="lit">W</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 11):
+    <code>USB CAT [/W]</code>
+</p>
+
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#DOS_DIRECTORY" class="action-code">DOS_DIRECTORY</a> Show the directory
+<small>— The directory of the PC.</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">List the disk</a> <code>DOS CAT [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">List the PC directory</a> <code>USB CAT</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Same word as in V1.2; the arguments of the V1.0 word were not read.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">List the PC directory</a> <code>USB CAT [/W]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— The directory of the PC.</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/DOS-CAT-551001.html">DOS CAT</a> <small>(CAT: list the disk)</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">List the disk</a> <code>DOS CAT [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">List the PC directory</a> <code>USB CAT</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Same word as in V1.2; the arguments of the V1.0 word were not read.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">List the PC directory</a> <code>USB CAT [/W]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— The directory of the PC.</small></div></li>
+      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Catalog</a> <code>CATALOG</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">List the disk</a> <code>DOS CAT [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">List the PC directory</a> <code>USB CAT</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+ <span class="tag">partial</span> <small>— Same word as in V1.2; the arguments of the V1.0 word were not read.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">List the PC directory</a> <code>USB CAT [/W]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— The directory of the PC.</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+
+
+
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 11</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C051</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/USB-BSAVE-560096.html" title="Previous entry (←)">‹ <span>USB BSAVE</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">86 / 226</a>
+<a class="next" rel="next" href="../entries/USB-CD-560010.html" title="Next entry (→)"><span>USB CD</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

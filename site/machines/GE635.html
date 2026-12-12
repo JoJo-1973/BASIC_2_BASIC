@@ -6,8 +6,8 @@
 <title>General Electric GE-635 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -47,7 +47,7 @@
   <dt>Sound</dt><dd><span class="none">Not recorded</span></dd>
   <dt>Peripherals</dt><dd><span class="none">None recorded</span></dd>
 </dl>
-<div class="readable"><p>Installed at Dartmouth in late 1966 and early 1967; GE's Phase I operating system ran on it from September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of spring 1967, was the BASIC of this machine <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></span>. The 3rd edition stayed on the GE-235.</p></div></div>
+<div class="readable"><p>Installed at Dartmouth in late 1966 and early 1967; GE's Phase I operating system ran on it from September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of spring 1967, was the BASIC of this machine <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a>. The 3rd edition stayed on the GE-235.</p></div></div>
 </details>
 
 <details class="sec" id="dialects">
@@ -56,7 +56,7 @@
 <table>
   <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
   <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th edition)</a>
+  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a>
 <span class="tag solid">default</span></td>
       <td>other</td><td class="num">54</td><td>Compiler on the time-sharing system.</td>
       <td><a href="../dialects/DARTMOUTH_BASIC_4-diagnostics.html#machine-data">Machine data</a></td></tr>
@@ -71,7 +71,7 @@
 
 <details class="sub">
 <summary>Description</summary>
-<p>The commands of the time-sharing system of the 4th edition <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></span> appendix A ("Using the time-sharing system", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system types a heading (<samp class="answer">GE 600-LINE T/S FROM DARTMOUTH</samp>, the Teletype number and the time) before USER NUMBER; it no longer asks for the system.</p><table class="small rom">
+<p>The commands of the time-sharing system of the 4th edition <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> appendix A ("Using the time-sharing system", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system types a heading (<samp class="answer">GE 600-LINE T/S FROM DARTMOUTH</samp>, the Teletype number and the time) before USER NUMBER; it no longer asks for the system.</p><table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
   <tbody><tr><td>not recorded</td><td>Dartmouth Time-Sharing System on the GE-635 (1968)</td></tr></tbody>
 </table>
@@ -81,10 +81,9 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: READY..</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>SHIFT + CTRL + P</kbd></td><td>"will always give you a new start" when in serious trouble <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></span> (code 0 on the ASR-33 keyboard).</td></tr><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command). The S is not printed <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 26</span></span>.</td></tr></tbody>
+  <tbody><tr><td><kbd>SHIFT</kbd> + <kbd>CTRL</kbd> + <kbd>P</kbd></td><td>"will always give you a new start" when in serious trouble <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> (code 0 on the ASR-33 keyboard).</td></tr><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command). The S is not printed <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 26.</span></a></td></tr></tbody>
 </table>
 </details>
-
 <details class="sub">
 <summary>General syntax</summary>
 <p>whole line: the line is analyzed completely before anything is executed</p><h4>Values</h4>
@@ -97,8 +96,9 @@
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
   <tbody><tr><td><code>-</code></td><td>Reserved: list</td></tr></tbody>
 </table>
-</details>
 
+
+</details>
 <details class="sub">
 <summary>Commands <small>18</small></summary>
 <div class="table-wrap"><table class="small commands">
@@ -106,7 +106,7 @@
   <tbody>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 24-25, 80">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>HELLO</code></td>
-      <td>To be typed when a new user takes over on a Teletype that is already connected <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 80</span></span>.</td>
+      <td>To be typed when a new user takes over on a Teletype that is already connected <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 80.</span></a></td>
 <td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 10, 80">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RUN</code></td>
@@ -117,29 +117,29 @@
       <td>Stops the computation at once, even when the Teletype is typing at full speed; the computer then types <samp class="answer">READY.</samp> While it is typing, pressing the S key gives an express stop.</td>
 <td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>LIST [-&lt;line&gt;]</code></td>
+      <td><code>LIST [-line]</code></td>
       <td>Types an up-to-date listing of the program; <code>LIST-XXXXX</code> starts at line XXXXX and goes on to the end.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List without heading <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>LISTNH [&lt;line&gt;]</code></td>
+      <td><code>LISTNH [line]</code></td>
       <td>Types a listing without the heading; <code>LISTNHXXXXX</code> starts at line XXXXX.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 31, 80">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SAVE</code></td>
       <td>Saves the program intact for later use.</td>
-<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a></td></tr>
+<td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Replace <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>REPLACE</code></td>
       <td>Saves the current program, erasing the saved program with the same name.</td>
-<td><a href="../actions.html#TAPE_SAVE" class="action-code" title="Save the program">TAPE_SAVE</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>UNSAVE</code></td>
       <td>Erases a saved program from memory.</td>
-<td><a href="../actions.html#DISK_DELETE" class="action-code" title="Delete a saved program">DISK_DELETE</a></td></tr>
+<td><a href="../actions.html#DOS_DELETE" class="action-code" title="Delete a file">DOS_DELETE</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CATALOG</code></td>
       <td>Types the names of all the programs saved by the user.</td>
-<td><a href="../actions.html#DISK_DIRECTORY" class="action-code" title="Show the disk contents">DISK_DIRECTORY</a></td></tr>
+<td><a href="../actions.html#DOS_DIRECTORY" class="action-code" title="Show the directory">DOS_DIRECTORY</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>NEW</code></td>
       <td>Erases the program being worked on and asks for a <samp class="answer">NEW PROBLEM NAME</samp>.</td>
@@ -147,7 +147,7 @@
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>OLD</code></td>
       <td>Erases the program being worked on and asks for an <samp class="answer">OLD PROBLEM NAME</samp>; the name must be exact.</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a></td></tr>
+<td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SCRATCH</code></td>
       <td>Destroys the problem being worked on but leaves the user number and the problem name.</td>
@@ -155,23 +155,23 @@
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RENAME</code></td>
       <td>Changes the problem name of the program being worked on without destroying it.</td>
-<td><a href="../actions.html#PROG_RENAME" class="action-code" title="Rename the program">PROG_RENAME</a></td></tr>
+<td><a href="../actions.html#DOS_RENAME" class="action-code" title="Rename a file">DOS_RENAME</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Length <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LENGTH</code></td>
-      <td>Gives the length of the program by printing the number of characters (section 2.9 of <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></span>).</td>
+      <td>Gives the length of the program by printing the number of characters (section 2.9 of <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>).</td>
 <td><a href="../actions.html#PROG_LENGTH" class="action-code" title="Size of the program">PROG_LENGTH</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Change system <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SYSTEM</code></td>
       <td>Changes the system (BASIC, ALGOL...).</td>
 <td><a href="../actions.html#SYSTEM_SELECT" class="action-code" title="Choose the language system">SYSTEM_SELECT</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 26, 78-79">End the session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>GOODBYE | BYE</code></td>
+      <td><code>&lt; GOODBYE | BYE &gt;</code></td>
       <td>Disconnects: the computer types the time and advances the paper.</td>
 <td><a href="../actions.html#SESSION_END" class="action-code" title="End a session">SESSION_END</a></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Paper tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>TAPE</code></td>
       <td>Type <code>TAPE</code> and turn on the tape unit: the program is read from punched paper tape.</td>
-<td><a href="../actions.html#TAPE_LOAD" class="action-code" title="Load the program">TAPE_LOAD</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Keyboard <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>KEY</code></td>
       <td>Returns the control to the keyboard after <code>TAPE</code>.</td>
@@ -185,10 +185,33 @@
 </details>
 
 
+<details class="sec" id="sources">
+<summary><span class="sec-title">Sources</span></summary>
+<div class="sec-body">
+<table class="small sources">
+  <thead><tr><th class="num">#</th><th>Title</th><th>Author</th><th>Publisher</th><th class="num">Year</th><th>URL</th></tr></thead>
+  <tbody><tr id="source-1"><td class="num">[1]</td><td>BASIC Instruction Manual, May 1964 (First Draft)</td><td>John G. Kemeny, Thomas E. Kurtz</td><td>Dartmouth College Computation Center</td><td class="num">1964</td><td>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</td></tr>
+<tr id="source-2"><td class="num">[2]</td><td>BASIC (1 October 1964)</td><td>John G. Kemeny, Thomas E. Kurtz</td><td>Dartmouth College Computation Center</td><td class="num">1964</td><td>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</td></tr>
+<tr id="source-3"><td class="num">[3]</td><td>BASIC Language Reference Manual (June 1965, rev. January 1967)</td><td>General Electric</td><td>General Electric Information Service Department</td><td class="num">1967</td><td>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</td></tr>
+<tr id="source-4"><td class="num">[4]</td><td>BASIC, 4th Edition (January 1968)</td><td>Dartmouth College</td><td>Dartmouth Publications</td><td class="num">1968</td><td>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</td></tr>
+<tr id="source-5" data-nd="1"><td class="num">[5]</td><td>Dartmouth BASIC</td><td>Wikipedia contributors</td><td>Wikipedia</td><td class="num">n.d.</td><td>https://en.wikipedia.org/wiki/Dartmouth_BASIC</td></tr>
+<tr id="source-6"><td class="num">[6]</td><td>Dartmouth BASIC: summary of language and commands</td><td>Thomas E. Kurtz</td><td>Dartmouth College</td><td class="num">2005</td><td>https://www.dartmouth.edu/basicfifty/commands.html</td></tr>
+<tr id="source-7"><td class="num">[7]</td><td>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</td><td>transcribed by Thomas E. Kurtz</td><td></td><td class="num">1965</td><td>https://dtss.dartmouth.edu/proofed/BASIC/</td></tr>
+<tr id="source-8"><td class="num">[8]</td><td>DTSS-Win simulator</td><td>Thomas E. Kurtz</td><td>Dartmouth College</td><td class="num">2007</td><td>https://dtss.dartmouth.edu/DTSS-Win.zip</td></tr>
+<tr id="source-9"><td class="num">[9]</td><td>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</td><td>Thomas E. Kurtz</td><td>Academic Press</td><td class="num">1981</td><td>https://doi.org/10.1145/800025.1198404</td></tr>
+<tr id="source-10" data-nd="1"><td class="num">[10]</td><td>Teletype Model 33</td><td>Wikipedia contributors</td><td>Wikipedia</td><td class="num">n.d.</td><td>https://en.wikipedia.org/wiki/Teletype_Model_33</td></tr>
+<tr id="source-11"><td class="num">[11]</td><td>33 Keyboard: general description and principles of operation (Section 574-121-100TC, issue 4, June 1974)</td><td></td><td>Teletype Corporation</td><td class="num">1974</td><td></td></tr>
+<tr id="source-12"><td class="num">[12]</td><td>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</td><td>Michael D. Busch</td><td>Dartmouth College</td><td class="num">1965</td><td></td></tr>
+<tr id="source-13"><td class="num">[13]</td><td>DTSS Commands: the Original-Original Version</td><td>Thomas E. Kurtz</td><td>Dartmouth College</td><td class="num">2007</td><td>https://dtss.dartmouth.edu/DTSS-Win.zip</td></tr>
+<tr id="source-14"><td class="num">[14]</td><td>GE-235 Central Processor Reference Manual (CPB-374, March 1964)</td><td></td><td>General Electric</td><td class="num">1964</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
-<script src="../static/sections.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/sections.js?v=1797091150"></script>
 </body>
 </html>

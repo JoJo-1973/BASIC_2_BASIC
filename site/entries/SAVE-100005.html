@@ -6,8 +6,8 @@
 <title>SAVE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -71,86 +71,36 @@
 
   <h3>Equivalents in other dialects</h3>
   <div class="action">
-    <p><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a> Save the program
+    <p><a href="../actions.html#TAPE_PROG_SAVE" class="action-code">TAPE_PROG_SAVE</a> Save the program on tape
 <span class="tag">partial</span><small>— Only the current program area</small></p>
     <ul class="equivalents">
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
       <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a BASIC program)</small> <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler and BASIC program)</small> <span class="tag">partial</span> <small>— The BASIC part.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a BASIC program)</small> <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler and BASIC program)</small> <span class="tag">partial</span> <small>— The BASIC part.</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (May 1964), General Electric GE-225</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Replace</a> <code>REPLACE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Replaces the saved copy</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/USB-TSAVE-560044.html">USB TSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
       <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/BSAVE-591007.html">BSAVE</a> <span class="tag">partial</span> <small>— Only the BASIC part is saved.</small></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <span class="tag">partial</span> <small>— TOS PSAVE and TOS DSAVE write at the TURBO speed; TOS PLOAD and TOS DLOAD read it.</small></div></li>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/BSAVE-591007.html">BSAVE</a> <span class="tag">partial</span> <small>— Only the BASIC part is saved.</small></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <span class="tag">partial</span> <small>— TOS PSAVE writes the program at the TURBO speed.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/SAVE-5.html">SAVE</a> <small>— No file name: it also saves the variables</small></div></li>
     </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0</p>  </div>
+    <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
+    <ul class="equivalents near">
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
+<div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a> <small>(Save the BASIC program)</small> <a href="../actions.html#LINK_PROG_SAVE" class="action-code" title="Save the program on link">LINK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a> <small>(Save a block of memory)</small> <a href="../actions.html#LINK_PROG_SAVE" class="action-code" title="Save the program on link">LINK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-RSAVE-560083.html">USB RSAVE</a> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 <section class="form">
   <h2>All areas</h2>
@@ -174,91 +124,41 @@
 
   <h3>Equivalents in other dialects</h3>
   <div class="action">
-    <p><a href="../actions.html#TAPE_SAVE" class="action-code">TAPE_SAVE</a> Save the program
+    <p><a href="../actions.html#TAPE_PROG_SAVE" class="action-code">TAPE_PROG_SAVE</a> Save the program on tape
 </p>
     <ul class="equivalents">
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_C.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_D.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
-<div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Save a BASIC program on tape</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span> <small>— the whole program and its variables</small><ol class="steps">
-  <li><code>C100R</code> <small>monitor</small></li>
-  <li><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
-  <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
-  <li><code>E2B3R</code> <small>monitor</small> <small>→ <blockquote>
-<p>(back in BASIC, the program is kept)</p>
-</blockquote></small></li>
-</ol>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <code>&lt;start&gt;.&lt;end&gt;W</code> <small>Cassette interface (ACI) firmware, Apple-1</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span></div></li>
       <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a BASIC program)</small> <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler and BASIC program)</small> <span class="tag">partial</span> <small>— The BASIC part.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE a BASIC program)</small> <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(SAVE an assembler and BASIC program)</small> <span class="tag">partial</span> <small>— The BASIC part.</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (May 1964), General Electric GE-225</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Replace</a> <code>REPLACE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Replaces the saved copy</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/USB-TSAVE-560044.html">USB TSAVE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
       <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/BSAVE-591007.html">BSAVE</a> <span class="tag">partial</span> <small>— Only the BASIC part is saved.</small></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <span class="tag">partial</span> <small>— TOS PSAVE and TOS DSAVE write at the TURBO speed; TOS PLOAD and TOS DLOAD read it.</small></div></li>
+<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a></div><div class="eq-item"><a href="../entries/BSAVE-591007.html">BSAVE</a> <span class="tag">partial</span> <small>— Only the BASIC part is saved.</small></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <span class="tag">partial</span> <small>— TOS PSAVE writes the program at the TURBO speed.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to tape, turbo</a> <code>USB TSAVE [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PSAVE+</a> <code>CALL (@C800)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
+</div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/SAVE-5.html">SAVE</a> <small>— No file name: it also saves the variables</small></div></li>
     </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0</p>  </div>
+    <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
+    <ul class="equivalents near">
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
+<div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a> <small>(Save the BASIC program)</small> <a href="../actions.html#LINK_PROG_SAVE" class="action-code" title="Save the program on link">LINK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a> <small>(Save a block of memory)</small> <a href="../actions.html#LINK_PROG_SAVE" class="action-code" title="Save the program on link">LINK_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/USB-RSAVE-560083.html">USB RSAVE</a> <a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 <h2>Tables</h2>
 <ul class="entry-tables">
-  <li><a href="../dialects/CASIO_FX700P.html#program">Program in memory</a>      <small>— action TAPE_SAVE</small></li>
+  <li><a href="../dialects/CASIO_FX700P.html#program">Program in memory</a>      <small>— action TAPE_PROG_SAVE</small></li>
 </ul>
 
 <h2>Errors</h2>
@@ -291,9 +191,9 @@
 <small>Form: All areas.</small><small>Source: FX-700P Instruction Manual, 63.</small></figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <span class="ref" tabindex="0">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></span> have only LIST, CLEAR, SAVE and LOAD).</p>
-<p>Only manually. On tape a program file is a header ($D0 plus the length of the name, 8 characters of name, number of the first line) and the program lines in segments of up to 63 bytes, each started by $02 and ended by $F1; the last ends with $F0. Each byte is sent with a start bit, an even parity bit and stop bits (source <span class="ref" tabindex="0">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></span>).</p>
-<p>SAVE A: on tape the file starts with $F0 plus the length of the name; the ten programs follow in one segment, each ended by $E0 (an empty program is $E0 alone) (source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span>).</p></div>
+<div class="md"><p>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> have only LIST, CLEAR, SAVE and LOAD).</p>
+<p>Only manually. On tape a program file is a header ($D0 plus the length of the name, 8 characters of name, number of the first line) and the program lines in segments of up to 63 bytes, each started by $02 and ended by $F1; the last ends with $F0. Each byte is sent with a start bit, an even parity bit and stop bits (source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a>).</p>
+<p>SAVE A: on tape the file starts with $F0 plus the length of the name; the ten programs follow in one segment, each ended by $E0 (an empty program is $E0 alone) (source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>).</p></div>
 <h2>Related entries</h2>
 <ul><li>See also: <a href="../entries/LOAD-100006.html">LOAD</a></li></ul>
 
@@ -305,8 +205,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

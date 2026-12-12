@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOS READ · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box">
+<a class="prev" rel="prev" href="../entries/DOS-RDALT-551015.html" title="Previous entry (←)">‹ <span>DOS RDALT</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box · 28 / 115</a>
+<a class="next" rel="next" href="../entries/DOS-REN-551007.html" title="Next entry (→)"><span>DOS REN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/DOS-RDALT-551015.html" title="Previous entry (←)">‹ <span>DOS RDALT</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200 · 33 / 226</a>
+<a class="next" rel="next" href="../entries/DOS-REN-551007.html" title="Next entry (→)"><span>DOS REN</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a> ›</p>
+<h1><span class="entry-name">DOS READ</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Reads whole arrays from an open text file.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_DOS_layer</code> — COMX-35 DOS 1.3</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>READ arrays</h2>
+<div class="md"><p><code>READ</code> is the BASIC token $9C. Use READ only for files written with WRITE. The array name and the work number need not be the same as when the file was written; the number in brackets is how many elements are read (Dutch manual p. 12: asking for more than were written, then printing them, gives BASIC error 54).</p></div>  <pre class="syntax"><span class="kw">DOS</span> <span class="kw">READ</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual (COMX 35 DOS Technical Manual, p. p. 31; NL p. 12):
+    <code>DOS READ,*WN,A$(X),B$(X+Y),...</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">work</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>Work number of the text file, 1 to 6 (the manual's text says six files can be open).</td>
+    </tr>
+    <tr>
+      <td><code class="par">string_array</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>string array</td>
+      <td></td>
+      <td>A string array element: the array and its size.</td>
+    </tr>
+    <tr>
+      <td><code class="par">numeric_array</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric array</td>
+      <td></td>
+      <td>A numeric array element: the array and its size.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#FILE_READ" class="action-code">FILE_READ</a> Read arrays from a text file
+<small>— Dimensions the arrays by itself (no DIM needed).</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Read arrays from a text file</a> <code>DOS READ,*work,array [, array ...]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Dimensions the arrays by itself (no DIM needed).</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Read arrays alternately</a> <code>DOS RDALT,*work,array [, array ...]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Pairs with WRALT; do not mix with WRITE and READ.</small></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Read arrays from a text file</a> <code>DOS READ,*work,array [, array ...]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Dimensions the arrays by itself (no DIM needed).</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Read arrays alternately</a> <code>DOS RDALT,*work,array [, array ...]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Pairs with WRALT; do not mix with WRITE and READ.</small></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th>Error</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">62 <code>E62</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>The DOS ROM card is not present. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">101 <code>D101</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">103 <code>D103</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: read or write pointer exceeds file size. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">112 <code>D112</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">114 <code>D114</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">115 <code>D115</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">121 <code>D121</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">125 <code>D125</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>A comma is missing after the sub-command or between the arguments. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">126 <code>D126</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>The word after DOS is not one of the sub-commands. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">128 <code>D128</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>A closing quotation mark of a file name is missing. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">133 <code>D133</code></a> <small>(COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200)</small></td>
+      <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">62 <code>E62</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>The DOS ROM card is not present. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">101 <code>D101</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: record number exceeds file size. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">103 <code>D103</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: read or write pointer exceeds file size. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">112 <code>D112</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">114 <code>D114</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">115 <code>D115</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">121 <code>D121</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">125 <code>D125</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>A comma is missing after the sub-command or between the arguments. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">126 <code>D126</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>The word after DOS is not one of the sub-commands. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">128 <code>D128</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>A closing quotation mark of a file name is missing. <span class="tag warning">to verify</span></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">133 <code>D133</code></a> <small>(COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box)</small></td>
+      <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DOS-500445.html">DOS</a></td>
+      <td class="tokens"><code>$AC</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../keywords/READ-500429.html">READ</a></td>
+      <td class="tokens"><code>$9C</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+<h3>Read ten names <span class="tag warning">to verify</span></h3>  <pre>10 REM DEMO PROGRAM
+20 DOS OPEN,*1,&#34;DEMO&#34;
+30 DOS READ,*1,Y$(10)
+40 DOS CLOSE,*1
+50 FOR H=1 TO 10
+60 PRINT Y$(H)
+70 NEXT H
+80 END</pre>
+<pre class="output" title="Expected result">The ten names in the file.</pre><figcaption>
+<small>Form: READ arrays.</small><small>Source: COMX 35 DOS Technical Manual, p. 31.</small></figcaption></figure>
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX 35 DOS Technical Manual, COMX World Operations, p. p. 31</li><li>COMX-35 DOS controller ROM fdc.bin, COMX World Operations, p. $D200</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box">
+<a class="prev" rel="prev" href="../entries/DOS-RDALT-551015.html" title="Previous entry (←)">‹ <span>DOS RDALT</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box · 28 / 115</a>
+<a class="next" rel="next" href="../entries/DOS-REN-551007.html" title="Next entry (→)"><span>DOS REN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/DOS-RDALT-551015.html" title="Previous entry (←)">‹ <span>DOS RDALT</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200 · 33 / 226</a>
+<a class="next" rel="next" href="../entries/DOS-REN-551007.html" title="Next entry (→)"><span>DOS REN</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

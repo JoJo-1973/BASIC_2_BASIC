@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB BIN · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/USB-AIBO-560108.html" title="Previous entry (←)">‹ <span>USB AIBO</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">81 / 226</a>
+<a class="next" rel="next" href="../entries/USB-BLOAD-560097.html" title="Next entry (→)"><span>USB BLOAD</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<h1><span class="entry-name">USB BIN</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Gives the binary text of a number or variable, in 8, 16 or 24 bits; the largest value is 8388607.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+<div class="md"><p>Returns a string.</p></div>  <pre class="syntax"><span class="lit">USB</span> <span class="lit">BIN</span> <span class="lit">(</span><span class="par">value</span><span class="lit">)</span></pre>
+  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 50):
+    <code>STR = USB BIN (value)</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">value</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td></td>
+      <td>The value to send or store.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#STR_FROM_NUM" class="action-code">STR_FROM_NUM</a> Number converted to a string
+<span class="tag">partial</span><small>— The number comes back as binary text.</small></p>
+    <ul class="equivalents">
+      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
+<div class="eq-item"><a href="../entries/STRS-400077.html">STR$</a></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><a href="../entries/STRS-501057.html">STR$</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to hexadecimal</a> <code>USB HEX (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as hexadecimal text.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to binary</a> <code>USB BIN (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as binary text.</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/STRS-501057.html">STR$</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to hexadecimal</a> <code>USB HEX (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as hexadecimal text.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to binary</a> <code>USB BIN (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as binary text.</small></div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><a href="../entries/STRS-501057.html">STR$</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to hexadecimal</a> <code>USB HEX (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as hexadecimal text.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Convert a number to binary</a> <code>USB BIN (value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <span class="tag">partial</span> <small>— The number comes back as binary text.</small></div></li>
+      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
+<div class="eq-item"><a href="../entries/STRS-28.html">STR$</a></div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
+</section>
+
+
+
+
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 50</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C15B</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/USB-AIBO-560108.html" title="Previous entry (←)">‹ <span>USB AIBO</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">81 / 226</a>
+<a class="next" rel="next" href="../entries/USB-BLOAD-560097.html" title="Next entry (→)"><span>USB BLOAD</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

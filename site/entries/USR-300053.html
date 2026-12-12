@@ -6,8 +6,8 @@
 <title>USR · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -44,17 +44,17 @@
 <nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
 <a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 37 / 55</a>
 <a class="next" rel="next" href="../entries/star-300031.html" title="Next entry (→)"><span>*</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
-<a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 37 / 55</a>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
+<a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch · 37 / 55</a>
 <a class="next" rel="next" href="../entries/star-300031.html" title="Next entry (→)"><span>*</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch</a> ›</p>
 <h1><span class="entry-name">USR</span> <span class="category">Function</span> <span class="tag unimpl">not implemented</span></h1>
 <p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>Undocumented keyword (not in the manual). USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000).</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd><em>not known</em></dd>
   <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s patch</a></dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s Patch</a></dd>
 </dl>
 
 
@@ -86,17 +86,21 @@
       <li><span class="dia">Altair BASIC 1.0</span>
 <div class="eq-item"><a href="../entries/USR-400028.html">USR</a> <span class="tag">partial</span> <small>— Through a fixed jump that the user must patch</small></div></li>
       <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
-<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(URUN an assembler program)</small> <small>— Runs the loaded assembler program.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
-<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><a href="../entries/DOS-551000.html">DOS</a> <small>(URUN an assembler program)</small> <small>— Runs the loaded assembler program.</small></div></li>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Run an assembler program</a> <code>DOS URUN,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Runs the loaded assembler program.</small></div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a> <small>(URUN an assembler program)</small> <small>— Runs the loaded assembler program.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Run an assembler program</a> <code>DOS URUN,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Runs the loaded assembler program.</small></div></li>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a> <small>(URUN an assembler program)</small> <small>— Runs the loaded assembler program.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Run an assembler program</a> <code>DOS URUN,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Runs the loaded assembler program.</small></div></li>
       <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div></li>
+<div class="eq-item"><a href="../entries/USR-501051.html">USR</a></div><div class="eq-item"><a href="../entries/CALL-501077.html">CALL</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Run an assembler program</a> <code>DOS URUN,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+ <small>— Runs the loaded assembler program.</small></div></li>
       <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
 <div class="eq-item"><a href="../entries/USR-30.html">USR</a> <small>— Returns HL, or n if HL does not change</small></div></li>
     </ul>
-<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964</p>  </div>
+<p class="uncovered">No equivalent in: Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
 
@@ -110,7 +114,7 @@
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">expr</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">expr</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s patch)</small></td>
+  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s Patch)</small></td>
       <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">expr</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
@@ -138,7 +142,7 @@
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>All versions: the program crashes (INFERRED <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></span>; the manual does not describe it.)</p></div>
+<div class="md"><p>All versions: the program crashes (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the manual does not describe it.)</p></div>
 
 <h2>Sources</h2>
 <ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)</li></ul>
@@ -151,14 +155,14 @@
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
 <a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 37 / 55</a>
 <a class="next" rel="next" href="../entries/star-300031.html" title="Next entry (→)"><span>*</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s patch">
-<a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s patch · 37 / 55</a>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
+<a class="prev" rel="prev" href="../entries/SGN-300062.html" title="Previous entry (←)">‹ <span>SGN</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch · 37 / 55</a>
 <a class="next" rel="next" href="../entries/star-300031.html" title="Next entry (→)"><span>*</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

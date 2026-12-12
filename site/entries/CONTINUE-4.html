@@ -6,8 +6,8 @@
 <title>CONTINUE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -80,7 +80,7 @@
   <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
 </ol>
 </div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
 <div class="eq-item"><span class="tag mark" title="Procedure">P</span> <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Resume an interrupted program</a> <small>(Apple-1)</small> <span class="tag warning" title="Not yet verified">to verify</span><ol class="steps">
   <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
 </ol>
@@ -88,7 +88,7 @@
       <li><span class="dia">Casio FX-700P BASIC</span>
 <div class="eq-item"><a href="../entries/STOP-100017.html">STOP</a> <span class="tag">partial</span> <small>— With the <kbd>EXE</kbd> key</small></div></li>
     </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box, COMX-35 Superboard BASIC SB BASIC ROM, FW build 200, Dartmouth BASIC (1st edition), Dartmouth BASIC (2nd edition), Dartmouth BASIC (3rd edition), Dartmouth BASIC (4th edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00</p>  </div>
+<p class="uncovered">No equivalent in: Altair BASIC 1.0, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00</p>  </div>
 </section>
 
 <h2>Tables</h2>
@@ -133,7 +133,7 @@ AGAIN</pre><figcaption>RUN stops at line 10 with report <samp class="answer">9/1
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p>Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. The line it jumps to is the system variable OLDPPC, which the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span> (MAIN-ERR) sets after every report except 0 (normal end of a program): to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report <samp class="answer">5/20</samp> in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).</p>
+<div class="md"><p>Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. The line it jumps to is the system variable OLDPPC, which the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a> (MAIN-ERR) sets after every report except 0 (normal end of a program): to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report <samp class="answer">5/20</samp> in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).</p>
 <p>It is not one of the System commands of the ROM, but it can be used in a program.</p></div>
 <h2>Related entries</h2>
 <ul><li>See also: <a href="../entries/STOP-16.html">STOP</a></li></ul>
@@ -146,8 +146,8 @@ AGAIN</pre><figcaption>RUN stops at line 10 with report <samp class="answer">9/1
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

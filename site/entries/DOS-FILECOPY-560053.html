@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOS FILECOPY · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/DOS-DISKCOPY-560082.html" title="Previous entry (←)">‹ <span>DOS DISKCOPY</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">21 / 226</a>
+<a class="next" rel="next" href="../entries/DOS-GETRD-551018.html" title="Next entry (→)"><span>DOS GETRD</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<h1><span class="entry-name">DOS FILECOPY</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Copies one file of a disk. It destroys RAM banks 13 and 14, which hold the BASIC memory in use during the copy; that memory is restored only if the command ends well.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">DOS</span> <span class="lit">FILECOPY</span></pre>
+  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 49):
+    <code>DOS FILECOPY</code>
+</p>
+
+
+
+  <h3>Equivalents in other dialects</h3>
+  <div class="action">
+    <p><a href="../actions.html#DOS_COPY_FILE" class="action-code">DOS_COPY_FILE</a> Copy a file
+</p>
+    <ul class="equivalents">
+      <li><span class="dia">COMX-35 BASIC V1.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Copy a file</a> <code>DOS FILECOPY</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Copy a file</a> <code>DOS FILECOPY</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+      <li><span class="dia">F&amp;M BASIC V2.00</span>
+<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Copy a file</a> <code>DOS FILECOPY</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
+</div></li>
+    </ul>
+<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
+</section>
+
+
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../keywords/DOS-500445.html">DOS</a></td>
+      <td class="tokens"><code>$AC</code></td>
+      <td></td></tr>
+  </tbody>
+</table>
+
+
+
+
+<h2>Sources</h2>
+<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 49</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C1C4</li></ul>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<a class="prev" rel="prev" href="../entries/DOS-DISKCOPY-560082.html" title="Previous entry (←)">‹ <span>DOS DISKCOPY</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">21 / 226</a>
+<a class="next" rel="next" href="../entries/DOS-GETRD-551018.html" title="Next entry (→)"><span>DOS GETRD</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script>
+// ← and → move to the previous and next entry (first dialect), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

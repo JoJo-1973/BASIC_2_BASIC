@@ -6,8 +6,8 @@
 <title>REM · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -84,21 +84,21 @@
 <div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
       <li><span class="dia">Apple I BASIC Huston</span>
 <div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s patch</span>
+      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
 <div class="eq-item"><a href="../entries/REM-300015.html">REM</a></div></li>
       <li><span class="dia">COMX-35 BASIC V1.00</span>
 <div class="eq-item"><a href="../entries/REM-501029.html">REM</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the expansion box and its cards V1.00 + expansion box</span>
+      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
 <div class="eq-item"><a href="../entries/REM-501029.html">REM</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW build 200</span>
+      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
 <div class="eq-item"><a href="../entries/REM-501029.html">REM</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st edition)</span>
+      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
 <div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd edition)</span>
+      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
 <div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd edition)</span>
+      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
 <div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th edition)</span>
+      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
 <div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div><div class="eq-item"><a href="../entries/apos-200073.html">&#39;</a></div></li>
       <li><span class="dia">Dartmouth Card BASIC October 1964</span>
 <div class="eq-item"><a href="../entries/REM-200014.html">REM</a></div></li>
@@ -134,7 +134,7 @@
 </figcaption></figure>
 
 <h2>Notes</h2>
-<div class="md"><p><strong>ROM bug</strong>: a REM with no text after it swallows the next line. The routine starts with a zero in the accumulator instead of the character after REM, so the first character it meets (here the NEWLINE that ends the line) is skipped without being compared, and the search for the end of the line goes on through the next program line, whose binary line number is skipped too (commented in the ROM listing <span class="ref" tabindex="0">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></span>; seen on the machine). The next line is therefore never executed (and not even syntax-checked as a line of its own). The search stops early only if a byte $76 is met in that line number, i.e. when the low byte is 118 (lines 118, 374, 630...). By the ROM any text after REM, even one space, avoids it (not tested).</p></div>
+<div class="md"><p><strong>ROM bug</strong>: a REM with no text after it swallows the next line. The routine starts with a zero in the accumulator instead of the character after REM, so the first character it meets (here the NEWLINE that ends the line) is skipped without being compared, and the search for the end of the line goes on through the next program line, whose binary line number is skipped too (commented in the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>; seen on the machine). The next line is therefore never executed (and not even syntax-checked as a line of its own). The search stops early only if a byte $76 is met in that line number, i.e. when the low byte is 118 (lines 118, 374, 630...). By the ROM any text after REM, even one space, avoids it (not tested).</p></div>
 
 <h2>Sources</h2>
 <ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
@@ -144,8 +144,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
 <script>
 // ← and → move to the previous and next entry (first dialect), unless typing in a field
 document.addEventListener("keydown", function (e) {

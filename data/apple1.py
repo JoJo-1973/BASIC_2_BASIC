@@ -65,7 +65,7 @@ SOURCES = [
     (SRC_DISASM, "Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s",
      "Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others", None, None, "OTHER", None,
      "Six listings 01_a1_basic_c_incomplete ... 06_a1_basic_pom1 and a1basic.s (ca65), supplied by the editor. "
-     "03 Briel = 06 Pom1 = a1basic.s byte for byte (Nelson's patch with the display port at $D012)."),
+     "03 Briel = 06 Pom1 = a1basic.s byte for byte (Nelson's patch with the display port at $D012). Year not stated: the listings are of different dates (year not stated for the source as a whole)."),
     (SRC_SANDER, "Apple I BASIC versions", "W. Sander", "apple1notes.com", None, "WEB",
      "https://apple1notes.com/?page_id=42",
      "Versions A to D, the Huston copy, Larry Nelson's patch; page read in full. A and B: testimony only, no known copy."),
@@ -115,8 +115,8 @@ SOURCES = [
      "Local copy data/sources/apple1/apple1-rom.txt: the 256 bytes at $FF00-$FFFF with names for variables and routines and comments "
      "on the commands (author not stated in the file). Assembled with the tools of tools/6502/ (it starts D8 58 A0 7F, as in "
      "the comments) and run in the emulator to check the commands: INFERRED."),
-    (SRC_ACI, "The Apple-1 Cassette Interface PROM, disassembled", None, None, None, "OTHER", None,
-     "Local copy data/sources/apple1/acidisassemble1.jpg ... acidisassemble4.jpg (images of a web page; author not stated): the 256 "
+    (SRC_ACI, "The Apple-1 Cassette Interface PROM, disassembled", "Unknown", None, None, "OTHER", None,
+     "Local copy data/sources/apple1/acidisassemble1.jpg ... acidisassemble4.jpg (images of a web page; author, year and address not stated in the images: year not stated): the 256 "
      "bytes at $C100-$C1FF with comments on the hardware, on the command parser and on the tape format. Read by eye, not run: "
      "INFERRED."),
 ]
@@ -165,7 +165,7 @@ LAYERS = [
          notes="Late 1977 / early 1978 [4][6]: version D plus 69 bytes. The operator ^ works (new code at $EEA6, "
                "token $20); the code overwrites part of the dead handlers ($EE3F-$EE5D, $EEA7-$EECA). The author of "
                "the change is not stated. A checksum program at $0300-$035F is not part of the image [3]."),
-    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC, Nelson's patch", kind="LAYER", author="Larry Nelson",
+    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC, Nelson's Patch", kind="LAYER", author="Larry Nelson",
          year=1980,
          notes="About 1980, a private modification (C. Howell [5], from Nelson's letters of 1980 and 1981): version D "
                "plus 68 bytes in $EE53-$EE62, $EEA6-$EEC7 and $EF86-$EFB2. HIMEM= and LOMEM= no longer destroy the "
@@ -183,7 +183,7 @@ DIALECTS = [
     (dict(id=ID + 3, code="APPLE1_BASIC_HUSTON", name="Apple I BASIC Huston", version="Huston", author=None, year=1977,
           notes="Version D with a working ^ operator."),
      [L_C, L_D, L_H], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", name="Apple I BASIC, Nelson's patch", version="Nelson's patch",
+    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", name="Apple I BASIC, Nelson's Patch", version="Nelson's patch",
           author="Larry Nelson", year=1980,
           notes="Version D patched so that HIMEM= and LOMEM= keep the program; the image used by Pagetable, the "
                 "Replica 1 and POM1 (with the display port at $D012)."),
@@ -1716,12 +1716,14 @@ def apple1_character_codes():
 # Firmware and procedures
 # ---------------------------------------------------------------------
 FIRMWARE = [
-    dict(id=ID + 1, machine=APPLE1, code="APPLE1_WOZ_MONITOR", name="System monitor (WozMon)", kind="MONITOR",
+    dict(id=ID + 1, machine=APPLE1, code="APPLE1_WOZ_MONITOR", name="System Monitor (WozMon)", kind="MONITOR",
          rom_range="$FF00-$FFFF (WozMon, the resident monitor)", parse_mode="IMMEDIATE",
          error_effect="Stops the line: prints a backslash and a carriage return (the prompt). The commands recognized before "
                       "the error have already been executed and the two addresses are unchanged.",
          prompt="a backslash and a carriage return", input_buffer_size=128,
          overflow_effect="When the line reaches 128 characters it is aborted, as for an error (backslash and carriage return).",
+         description="The resident monitor of the Apple-1 [2]: the [[RESET]] key enters it. From it you examine and change "
+                     "memory, run programs, start BASIC and start the cassette interface firmware.",
          state_description="A command that reads, writes or runs memory needs an address, and you do not have to type it every time. "
                            "Typing an address *opens* that location; a command that follows without an address acts on the open "
                            "location: `.` shows bytes starting from it, `:` stores bytes starting from it, `R` runs the program "
@@ -1738,14 +1740,16 @@ FIRMWARE = [
                "state machine (INFERRED from the listing and an emulator run [14]): a number is an examination in the normal "
                "mode, the end of a range after `.`, and a byte after `:`; the monitor keeps an examine/run address and a store "
                "address between lines, and the mode within a line."),
-    dict(id=ID + 2, machine=APPLE1, code="APPLE1_ACI", name="Cassette interface (ACI) firmware", kind="LOADER",
+    dict(id=ID + 2, machine=APPLE1, code="APPLE1_ACI", name="Cassette Interface (ACI) Firmware", kind="LOADER",
          rom_range="$C100-$C1FF (ACI, the cassette interface PROM)", parse_mode="IMMEDIATE",
          error_effect="A bad command cancels the rest of the line and prints the asterisk prompt again; the commands run before "
                       "it stay run.",
          prompt="an asterisk and a carriage return", input_buffer_size=256,
          overflow_effect="Not checked: more than 256 characters overwrite the start of the line.",
+         description="The firmware of the cassette interface board [15], in a 256-byte PROM: it saves ranges of memory to a "
+                     "cassette tape and loads them back. The monitor starts it.",
          notes="The 256-byte PROM of the cassette interface board [15]. It is started from the monitor with `C100R` and has its "
-               "own command line, not the one of the monitor. The commands are `<start>.<end>R` and `<start>.<end>W`, which "
+               "own command line, not the one of the monitor. The commands are `start.endR` and `start.endW`, which "
                "can be chained on one line and are run in order; [[RETURN]] ends the line and the control goes back to the "
                "monitor (backslash prompt). Format of the tape: a header of about 10 seconds (8192 half-cycle pairs and a "
                "sync bit), then the bytes from the low to the high address, most significant bit first; a 0 bit is about 2050 "
@@ -1754,17 +1758,17 @@ FIRMWARE = [
 ]
 FIRMWARE_COMMANDS = [
     # firmware, position, name, syntax, action, coverage, description, evidence, source, page
-    (ID + 1, 1, "Examine a location", "<address>", None, "FULL",
+    (ID + 1, 1, "Examine a location", "address", None, "FULL",
      "In the normal mode, prints a line with the address and the byte stored there; the address becomes both the examine/run "
      "address and the store address. Example: `300` shows `0300: 00`. After a `.` the number is the end of a range (see "
-     "`.<address>`), after a `:` it is a byte.", "INFERRED", SRC_WOZ, None),
-    (ID + 1, 2, "Show up to an address", ".<address>", None, "FULL",
+     "`.address`), after a `:` it is a byte.", "INFERRED", SRC_WOZ, None),
+    (ID + 1, 2, "Show up to an address", ".address", None, "FULL",
      "Prints the bytes that follow the examine/run address, up to the address typed, eight to a line, each line starting with "
      "its address (a new line is started at every address that is a multiple of 8); that address becomes the last byte shown. "
      "If the address is not greater than the examine/run address nothing more is shown. `300.310` is `300` (it shows $0300) "
      "followed by `.310` (it shows $0301-$0310); after it, `.320` shows $0311-$0320. The store address is not changed.",
      "INFERRED", SRC_WOZ, None),
-    (ID + 1, 3, "Store bytes", ":<byte> [<byte>]...", None, "FULL",
+    (ID + 1, 3, "Store bytes", ":byte [byte]...", None, "FULL",
      "Stores the numbers that follow, up to the end of the line (or a `.`, `:` or `R`), at the store address and the ones "
      "after it, one byte each: only the last two digits count, and a number that looks like an address is a byte too. The store "
      "address becomes the address after the last byte written; the examine/run address is not changed. Examples: `300: A9` is "
@@ -1776,18 +1780,18 @@ FIRMWARE_COMMANDS = [
      "shown). `300R` is `300` (it shows the byte there) followed by `R`. `E000R` starts BASIC with a clean program; `E2B3R` "
      "re-enters BASIC without losing the program (for instance after pressing [[RESET]] by mistake); `C100R` starts the cassette "
      "firmware [1] pp. 1-2. `FF00R` restarts the monitor.", "MANUAL", SRC_MANUAL, "1"),
-    (ID + 1, 5, "Line", "<line>", None, "FULL",
+    (ID + 1, 5, "Line", "line", None, "FULL",
      "What is typed before [[RETURN]]: any number of the four commands, one after the other. The commands are executed as they "
      "are recognized; an error stops the line. The ignored codes are not part of the grammar.", "INFERRED", SRC_WOZ, None),
-    (ID + 2, 1, "Read a range from tape", "<start>.<end>R", "TAPE_LOAD", "PARTIAL",
+    (ID + 2, 1, "Read a range from tape", "start.endR", "TAPE_MEMORY_LOAD", "PARTIAL",
      "Reads a memory range, not a named program: the line is entered (nothing happens before [[RETURN]]), the tape is played, "
      "and the interface waits for the header of the tape. `E000.EFFFR` loads BASIC in about 30 seconds; a BASIC program is "
      "read with `4A.00FFR 800.FFFR` [1] p. 2.", "MANUAL", SRC_MANUAL, "1"),
-    (ID + 2, 2, "Write a range to tape", "<start>.<end>W", "TAPE_SAVE", "PARTIAL",
+    (ID + 2, 2, "Write a range to tape", "start.endW", "TAPE_MEMORY_SAVE", "PARTIAL",
      "Writes a memory range: start the recording, then press [[RETURN]]. A backslash is printed when finished (the control is back "
      "in the monitor). `E000.EFFFW` copies BASIC; a BASIC program is written with `4A.00FFW 800.FFFW` [1] p. 2.",
      "MANUAL", SRC_MANUAL, "2"),
-    (ID + 2, 3, "Line", "<line>", None, "FULL",
+    (ID + 2, 3, "Line", "line", None, "FULL",
      "What is typed before [[RETURN]]: any number of reads and writes, one after the other, run in order as soon as each is "
      "recognized: `4A.00FFR 800.FFFR` reads two ranges. The space is the only ignored code (the comma is an error). [[ESC]] cancels "
      "the line and [[RETURN]] ends it and returns to the monitor.", "INFERRED", SRC_ACI, None),
@@ -1814,7 +1818,7 @@ FW_KEYS = [
 ]
 FW_STATES = [
     # firmware, code, name, description, lifetime, initial value
-    (ID + 1, "EXAMINE_ADDRESS", "Examine/run address", "Where `.<address>` goes on from and what `R` runs (zero-page $24-$25).",
+    (ID + 1, "EXAMINE_ADDRESS", "Examine/run address", "Where `.address` goes on from and what `R` runs (zero-page $24-$25).",
      "PERSISTENT", "not initialized"),
     (ID + 1, "STORE_ADDRESS", "Store address", "Where `:` writes the next byte (zero-page $26-$27).", "PERSISTENT",
      "not initialized"),
@@ -1884,7 +1888,7 @@ PROCEDURES = [
                 ("FIRMWARE", "4A.00FFW 800.FFFW (do not hit RETURN yet)", (ID + 2, 2), None, None),
                 ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (back in BASIC, the program is kept)")],
-         actions=[("TAPE_SAVE", "FULL", "the whole program and its variables")]),
+         actions=[("TAPE_MEMORY_SAVE", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_LOAD_PROGRAM", name="Load a BASIC program from tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC "
                      "or later, by exiting BASIC, loading and re-entering it at E2B3 [1] p. 2.",
@@ -1892,7 +1896,7 @@ PROCEDURES = [
                 ("FIRMWARE", "4A.00FFR 800.FFFR (do not hit RETURN yet)", (ID + 2, 1), None, None),
                 ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when finished.", None, None, "\\"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (the program is loaded)")],
-         actions=[("TAPE_LOAD", "FULL", "the whole program and its variables")]),
+         actions=[("TAPE_MEMORY_LOAD", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_REENTER_BASIC", name="Re-enter BASIC without losing the program", machine=APPLE1, source=SRC_MANUAL, page="1",
          description="After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program [1] p. 1.",
          steps=[("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (the prompt: the program is intact)")], actions=[]),
@@ -2248,7 +2252,7 @@ def generate():
         w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"], kind=fw["kind"],
                                rom_range=fw["rom_range"], parse_mode=fw["parse_mode"], error_effect=fw["error_effect"],
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
-                               overflow_effect=fw["overflow_effect"], state_description=fw.get("state_description"), notes=fw["notes"])))
+                               overflow_effect=fw["overflow_effect"], state_description=fw.get("state_description"), description=fw.get("description"), notes=fw["notes"])))
     for fwid, first, last, notes in FW_IGNORED:
         w(row("firmware_ignored_code", dict(firmware_id=fwid, first_code=first, last_code=last, notes=notes)))
     for fwid, code, effect in FW_KEYS:

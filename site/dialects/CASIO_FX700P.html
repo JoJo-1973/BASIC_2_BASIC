@@ -6,8 +6,8 @@
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1796854866">
-<script src="../static/theme.js?v=1796854866"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797091150">
+<script src="../static/theme.js?v=1797091150"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>58</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>916</small></a>
+  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>917</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -1739,7 +1739,7 @@
   <tr><td>Real number</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1e+100, 1e+100]</td>
-      <td></td><td class="num"></td><td>Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits, the display shows 10 (8 with an exponent). Below 1E-99 the result becomes 0; above the range: error 3. A memory takes the place of 8 program steps. In a program a number is stored as its characters; the exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent (source <span class="ref" tabindex="0">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></span>).</td></tr>
+      <td></td><td class="num"></td><td>Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits, the display shows 10 (8 with an exponent). Below 1E-99 the result becomes 0; above the range: error 3. A memory takes the place of 8 program steps. In a program a number is stored as its characters; the exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent (source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a>).</td></tr>
   <tr><td>Character string</td><td><code>$</code></td>
       <td>string</td>
       <td class="nowrap"></td>
@@ -1783,7 +1783,7 @@
       <td>1</td>
       <td>all</td>
       <td><code>A$(5), K$(9)</code></td>
-      <td>Like the numeric array, a view of the memories: A$(0) = A$, A$(1) = B$, ...; an element uses the memory of the numeric element with the same letter and subscript, and holds up to 7 characters. Source <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></span> (PC-4 guide): <code>K$(0)</code> to <code>K$(9)</code> are the memories K to T, so they cannot be used together with K(0)-K(9). The FX-700P manual shows numeric arrays only: not tested.</td></tr>
+      <td>Like the numeric array, a view of the memories: A$(0) = A$, A$(1) = B$, ...; an element uses the memory of the numeric element with the same letter and subscript, and holds up to 7 characters. Source <a class="ref" href="../machines/FX700P.html#source-8">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></a> (PC-4 guide): <code>K$(0)</code> to <code>K$(9)</code> are the memories K to T, so they cannot be used together with K(0)-K(9). The FX-700P manual shows numeric arrays only: not tested.</td></tr>
   </tbody>
 </table>
 <h3>Variables area in memory</h3>
@@ -1923,7 +1923,7 @@
       <td></td></tr>
   <tr><td>Character array element</td><td>array element</td>
       <td>character array</td>
-      <td>E.g. K$(3). Source <span class="ref" tabindex="0">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></span> (PDF pages 125-138: K$(0)-K$(9) are the memories K-T, A(0)-A(9) are A-J); a PC-4 guide, not tested on the FX-700P.</td></tr>
+      <td>E.g. K$(3). Source <a class="ref" href="../machines/FX700P.html#source-8">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></a> (PDF pages 125-138: K$(0)-K$(9) are the memories K-T, A(0)-A(9) are A-J); a PC-4 guide, not tested on the FX-700P.</td></tr>
   </tbody>
 </table>
 </div>
@@ -2003,11 +2003,11 @@
   <tr><th colspan="3">FOR loops</th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>From the PokecomGO2 simulator (source <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></span>): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</td>
+      <td>From the PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>): <code>FOR I=5 TO 1</code> executes the body once. Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</td>
 </tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>From the PokecomGO2 simulator (source <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></span>): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</td>
+      <td>From the PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>): <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. Not tested on the real machine.</td>
 </tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
@@ -2019,7 +2019,7 @@
 </tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
       <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
-      <td>The FOR stack entry holds the value of TO and the value of STEP (source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span>), so they are computed once.</td>
+      <td>The FOR stack entry holds the value of TO and the value of STEP (source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>), so they are computed once.</td>
 </tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
       <td><em>not entered</em></td>
@@ -2070,7 +2070,7 @@
   <tr><th colspan="3">Subroutines</th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Up to 8 levels (manual; the GOSUB stack of source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span> has 8 places).</td>
+      <td>Up to 8 levels (manual; the GOSUB stack of source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> has 8 places).</td>
 </tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
@@ -6364,7 +6364,7 @@
     <td><code>PRINTER_DATA</code></td>
     <td>other</td>
     <td class="nowrap"><span class="tag solid" title="A constant address: there is no pointer">fixed</span> <code>$0132</code></td>
-    <td>2 nibbles ($0132-$0133): the data sent to the printer (source <span class="ref" tabindex="0">[4]<span class="ref-tip"><b>Casio FX-700P - hardware</b><br>Piotr Piatek<br>https://calculators.pdp-11.ru/hardware.htm</span></span>).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+    <td>2 nibbles ($0132-$0133): the data sent to the printer (source <a class="ref" href="../machines/FX700P.html#source-4">[4]<span class="ref-tip"><b>Casio FX-700P - hardware</b><br>Piotr Piatek<br>https://calculators.pdp-11.ru/hardware.htm</span></a>).</td><td></td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
 <h3>Program line</h3>
@@ -6448,16 +6448,16 @@
   <tbody>
   <tr><td rowspan="3">Glyphs</td>      <td><code>FX700P</code></td>
       <td class="st-complete">complete</td>
-      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></span>; 14 of them are blank.</td></tr>
+      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <a class="ref" href="../machines/FX700P.html#source-6">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></a>; 14 of them are blank.</td></tr>
   <tr>      <td><code>PB100</code></td>
       <td class="st-complete">complete</td>
-      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></span>; 14 of them are blank.</td></tr>
+      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <a class="ref" href="../machines/FX700P.html#source-6">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></a>; 14 of them are blank.</td></tr>
   <tr>      <td><code>TRS80_PC4</code></td>
       <td class="st-complete">complete</td>
-      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></span>; 14 of them are blank.</td></tr>
+      <td>128 glyphs of 5x7 dots for the codes 0-127, from the image <a class="ref" href="../machines/FX700P.html#source-6">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></a>; 14 of them are blank.</td></tr>
   <tr><td rowspan="1">Character codes</td>      <td><code>FX700P_core</code></td>
       <td class="st-partial">partial</td>
-      <td>From bas2fx70 <span class="ref" tabindex="0">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></span> and the image of the glyphs <span class="ref" tabindex="0">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></span>: the code of a character is the position of its glyph. $00-$7F characters, $80-$C6 tokens, $FE and $FF control codes. Codes with a blank glyph, and the @ and \ of bas2fx70, to be checked.</td></tr>
+      <td>From bas2fx70 <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> and the image of the glyphs <a class="ref" href="../machines/FX700P.html#source-6">[6]<span class="ref-tip"><b>FX-700P character set (image)</b></span></a>: the code of a character is the position of its glyph. $00-$7F characters, $80-$C6 tokens, $FE and $FF control codes. Codes with a blank glyph, and the @ and \ of bas2fx70, to be checked.</td></tr>
   <tr><td rowspan="3">Screen codes</td>      <td><code>FX700P</code></td>
       <td class="st-partial">partial</td>
       <td>Assumed: the display shows for each code 0-127 the glyph with the same number.</td></tr>
@@ -6475,13 +6475,13 @@
       <td>Shown as <samp class="answer">ERRn Pa-l</samp>: n = error code, a = program area, l = line number (in manual calculation only <samp class="answer">ERRn</samp>). There is no error 8.</td></tr>
   <tr><td rowspan="1">Operator precedence</td>      <td><code>FX700P_core</code></td>
       <td class="st-partial">partial</td>
-      <td>From p. 10: functions, power, multiplication and division, addition and subtraction; left to right at the same level (the manual's example <code>2+3*SIN(17+13)↑2</code> = 2.75 puts the function before the power). The change of sign is placed before the power as in the PokecomGO2 simulator (source <span class="ref" tabindex="0">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></span>: <code>-2↑2</code> = 4); not tested on the real machine.</td></tr>
+      <td>From p. 10: functions, power, multiplication and division, addition and subtraction; left to right at the same level (the manual's example <code>2+3*SIN(17+13)↑2</code> = 2.75 puts the function before the power). The change of sign is placed before the power as in the PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>: <code>-2↑2</code> = 4); not tested on the real machine.</td></tr>
   <tr><td rowspan="1">Variables in memory</td>      <td><code>FX700P_core</code></td>
       <td class="st-complete">complete</td>
-      <td>From source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span>. The RAM has 4-bit words, so the fields are given in nibbles. Each memory takes 16 nibbles (8 steps). Memory map of the FX-700P: $0000-$00FF buffers, $0100 ANS, $0110 seed of RAN#, $0120 position for MID, $0140-$01BF FOR stack (4 entries), $01C0-$01DF GOSUB stack (8 entries), $01E0-$021F $, $0220-$0E5F programs, $0E60-$0FFF memories Z to A.</td></tr>
+      <td>From source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>. The RAM has 4-bit words, so the fields are given in nibbles. Each memory takes 16 nibbles (8 steps). Memory map of the FX-700P: $0000-$00FF buffers, $0100 ANS, $0110 seed of RAN#, $0120 position for MID, $0140-$01BF FOR stack (4 entries), $01C0-$01DF GOSUB stack (8 entries), $01E0-$021F $, $0220-$0E5F programs, $0E60-$0FFF memories Z to A.</td></tr>
   <tr><td rowspan="1">Program in memory</td>      <td><code>FX700P_core</code></td>
       <td class="st-complete">complete</td>
-      <td>From source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span>, confirmed by bas2fx70 <span class="ref" tabindex="0">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></span> and by the step counts of p. 22. The end of each program area ($E0) is assumed.</td></tr>
+      <td>From source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>, confirmed by bas2fx70 <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> and by the step counts of p. 22. The end of each program area ($E0) is assumed.</td></tr>
   <tr><td rowspan="3">Color codes and attributes</td>      <td><code>FX700P</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>Monochrome LCD.</td></tr>
@@ -6505,7 +6505,7 @@
       <td>No monitor: the machine runs BASIC only.</td></tr>
   <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>FX700P_core</code></td>
       <td class="st-complete">complete</td>
-      <td>FOR and GOSUB only, from the table layouts of source <span class="ref" tabindex="0">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></span>. The order of the fields in the FOR entry and the details of how NEXT finds its entry are not stated.</td></tr>
+      <td>FOR and GOSUB only, from the table layouts of source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>. The order of the fields in the FOR entry and the details of how NEXT finds its entry are not stated.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -6514,8 +6514,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1796854866"></script>
-<script src="../static/search.js?v=1796854866"></script>
-<script src="../static/dialect.js?v=1796854866"></script>
+<script src="../static/search_index.js?v=1797091150"></script>
+<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/dialect.js?v=1797091150"></script>
 </body>
 </html>

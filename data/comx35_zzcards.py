@@ -19,11 +19,15 @@ sys.path.insert(0, HERE)
 import comx35 as c
 import comx35_printer as pr
 import comx35_80col as col
+import comx35_dos as dos
 import comx35_firmware as fwm
 from comx35 import q, row
 
 D = c.ID + 40000
-FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10, FW_DOS = D + 1, D + 2, D + 3, D + 4, D + 5, D + 6
+FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10, FW_DOS, FW_RAM = D + 1, D + 2, D + 3, D + 4, D + 5, D + 6, D + 7
+FW_EPS, FW_EPS_SB, FW_PLOT = D + 8, D + 9, D + 10
+SRC_PL_FOLDER, SRC_PL_DEMO, SRC_PL_EMMA, SRC_PL_DPL = D + 105, D + 106, D + 107, D + 108
+SRC_EPS = fwm.SRC_EPS
 SRC_RS232, SRC_FMPR, SRC_USB10 = D + 101, D + 102, D + 103
 SRC_BOX_ROM = c.ID + 70003          # expansion.bin
 SRC_PRN_MAN = pr.SRC_MAN            # printer interface manual (Dutch, 4 sheets)
@@ -34,6 +38,16 @@ FW_SB = fwm.FW_SB
 INTEGER = c.TYPE_CLASS["INTEGER"]
 
 SOURCES = [
+    (SRC_PL_EMMA, "Emma 02 source code, src/printer.cpp (plotter simulation)", "Marcel van Tongeren", "GitHub (etxmato/emma_02)", None, "WEB", "https://github.com/etxmato/emma_02/blob/master/src/printer.cpp",
+     "Functions `doGraphics()` and `doText()` of the COMX PL-80 simulation: command letters, arguments, pen numbers and defaults. The whole file (2,216 lines) was read from a copy on disk. The year is not stated."),
+    (SRC_PL_DPL, "Daewoo DPL-400 4 color printer plotter operation manual", "Daewoo", "Daewoo", None, "MANUAL", None,
+     "MSX plotter of the same family, local copy data/sources/comx35/dpl-400_operation-manual_3259628.pdf (37 pages): its Graphic commands use other letters than the PL-80 (A, C, I, J), but `X`, `S`, `Q`, `L` and the 480-step width agree. Used only to explain arguments. The year is not stated."),
+    (SRC_PL_FOLDER, "COMX PL-80 plotter brochure (PL80folder.pdf)", "COMX World Operations", "COMX World Operations", None, "MANUAL", None,
+     "Two scanned pages (local copy data/sources/comx35/PL80folder.pdf, no text layer, read on the page images): specifications and the two tables of commands, Text (control codes) and Graphics (letters). "
+     "The tables give the name and the function of each command, not its arguments. The year is not stated."),
+    (SRC_PL_DEMO, "COMX-35 plotter demonstration programs (Plotter folder of the Emma 02 distribution)", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
+     "17 machine-code programs (`.comx` files) that send to the printer card a stream of ASCII text made of a command letter and comma-separated numbers, one command per line (for example `M200,-400`). "
+     "The arguments of the Graphics commands were read from these streams; not run."),
     (SRC_RS232, "COMX-35 serial printer interface card firmware rs232.bin", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
      "2,048 bytes at `$C000-$C7FF`, md5 742d71f8acb8e5c2f0e394a9ddc0d009; title `001 RS-232C SERIAL OUTPUT INTERFACE`, `SERIAL INTERFACE  V1.00`; the last "
      "four bytes `$C7FC-$C7FF` are `02 16 08 05` (the V2.00 defaults of the manual). Disassembled, not run."),
@@ -49,67 +63,59 @@ SOURCES = [
 # The command catalogue of the printer cards: key -> (name, syntax address, description, evidence, page, action, coverage, action note)
 MAN = "sheet "
 CAT = {
-    "PSEL": ("Select code (PSEL)", None,
-             "Entry that runs one of the functions of the table from a number n: `CALL (@C040,n)` runs the routine at `$C050 + 16 x n` for n = 0 to 10 "
+    "PSEL": ("Select a function by its number", None,
+             "Runs one of the functions of the table from a number n, the second argument of `CALL`: n = 0 to 10 runs the routine at `$C050 + 16 x n` "
              "(R8 must be below 11, otherwise the message of the ROM). `CARD P0` is this entry with no number.", "INFERRED", None, None, None, None),
-    "OFF": ("Printer off (PMODE0)", 0xC050,
-            "Switches the printer off; the text goes back to the screen only (manual 1.a).", "MANUAL", MAN + "1 (1.a)", "IO_PRINTER", "PARTIAL", "Output goes back to the screen only."),
-    "ON": ("Printer on, special characters as hex (PMODE1)", 0xC060,
-           "Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by `#` and their hexadecimal value (manual 1.b).",
-           "MANUAL", MAN + "1 (1.b)", "IO_PRINTER", "PARTIAL", "Output to the printer."),
-    "ON_SPEC": ("Printer on, special characters sent (PMODE2)", 0xC070,
-                "As `$C060`, but the special characters are sent to the printer too (manual 1.c).",
-                "MANUAL", MAN + "1 (1.c)", "IO_PRINTER", "PARTIAL", "Output to the printer, special characters included."),
-    "ON_TV": ("Printer on with TV display (PMODE3)", 0xC080,
-              "As `$C060`, but the text is also shown on the TV (manual 1.d).", "MANUAL", MAN + "1 (1.d)", "IO_PRINTER", "PARTIAL", "Output to the printer and the screen."),
-    "ON_TV_SPEC": ("Printer on with TV display, special characters sent (PMODE4)", 0xC090,
-                   "As `$C070`, with the text also on the TV (manual 1.e).", "MANUAL", MAN + "1 (1.e)", "IO_PRINTER", "PARTIAL", "Output to the printer and the screen."),
-    "KEYB_OFF": ("Keyboard echo off (PMODE5)", 0xC0A0,
-                 "Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) (manual 1.f).",
+    "OFF": ("Switch the printer off", 0xC050,
+            "Switches the printer off; the text goes back to the screen only [80002].", "MANUAL", MAN + "1 (1.a)", "HW_PRINTER_OFF", "PARTIAL", "Output goes back to the screen only."),
+    "ON": ("Switch the printer on, special characters as hex", 0xC060,
+           "Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by `#` and their hexadecimal value [80002].",
+           "MANUAL", MAN + "1 (1.b)", "HW_PRINTER_ON", "PARTIAL", "Output to the printer."),
+    "ON_SPEC": ("Switch the printer on, special characters sent", 0xC070,
+                "As the printer on with hexadecimal characters, but the special characters are sent to the printer too [80002].",
+                "MANUAL", MAN + "1 (1.c)", "HW_PRINTER_ON", "PARTIAL", "Output to the printer, special characters included."),
+    "ON_TV": ("Switch the printer on with TV display", 0xC080,
+              "As the printer on with hexadecimal characters, but the text is also shown on the TV [80002].", "MANUAL", MAN + "1 (1.d)", "HW_PRINTER_ON", "PARTIAL", "Output to the printer and the screen."),
+    "ON_TV_SPEC": ("Switch the printer on with TV display, special characters sent", 0xC090,
+                   "As the printer on with special characters sent, with the text also on the TV [80002].", "MANUAL", MAN + "1 (1.e)", "HW_PRINTER_ON", "PARTIAL", "Output to the printer and the screen."),
+    "KEYB_OFF": ("Switch the keyboard echo off", 0xC0A0,
+                 "Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) [80002].",
                  "MANUAL", MAN + "1 (1.f)", None, None, None),
-    "PSET": ("Settings of the serial interface (PSET)", 0xC0B0,
+    "PSET": ("Set the serial interface", 0xC0B0,
              "Program that asks the settings of the serial printer on the screen: baud rate (A 1200, B 600, C 300, D 110), data bits (8-5), parity (even, odd, none), "
-             "suppress line feed (N/Y), stop bits (0-63), pause after CR (0-255); the answers go to RAM `$41B0-$41B3` (manual 1.g and 5).",
+             "suppress line feed (N/Y), stop bits (0-63), pause after CR (0-255); the answers go to RAM `$41B0-$41B3` [80002].",
              "MANUAL", MAN + "1 (1.g), 2", None, None, None),
-    "MDUMP": ("Memory dump (MDUMP)", 0xC0C0,
-              "Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines "
-              "(manual appendix; `CALL (@C109)` or `CALL (@C040,7)`).", "MANUAL", MAN + "4 (appendix)", "IO_PRINTER", "PARTIAL", "Dump of memory on the screen or the printer."),
-    "PTEST": ("Self test of the card (PTEST)", 0xC0E0,
-              "Test of the interface card: it prints three times a number of characters and the alphabet (manual 1.h).",
+    "MDUMP": ("Dump memory", 0xC0C0,
+              "Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines [80002].",
+              "MANUAL", MAN + "4 (appendix)", "PRINTER_DUMP", "PARTIAL", "Dump of memory on the screen or the printer."),
+    "PTEST": ("Test the card", 0xC0E0,
+              "Test of the interface card: it prints three times a number of characters and the alphabet [80002].",
               "MANUAL", MAN + "3 (1.h)", None, None, None),
-    "MCOPY": ("Memory copy", 0xC10C,
-              "Copies 256 bytes at a time from a start address to another address (`CALL (@C10C, 12FF, 52FF)` in the manual's example); the copy is checked "
-              "(`WRITE FAIL AT`, `WRITE=`, `READ=`) (manual appendix).", "MANUAL", MAN + "4 (appendix)", "MEM_MOVE", "PARTIAL", "With a check of the copy."),
+    "MCOPY": ("Copy memory", 0xC10C,
+              "Copies 256 bytes at a time from a source address to a destination address; the ROM asks both itself ({{SOURCE=}}, {{DEST=}}, {{COPY(Y/N) ?}}) and checks the copy ({{WRITE FAIL AT}}, {{WRITE=}}, {{READ=}}). "
+              "The manual's example writes three numbers after the address, `12FF` and `52FF` among them; what they are for is not clear, and the code shows no need for them (**da verificare**) [80002].",
+              "MANUAL", MAN + "4 (appendix)", "MEM_MOVE", "PARTIAL", "With a check of the copy."),
     "MMOD": ("Look at and change memory", 0xC10F,
-             "Shows memory locations (address, contents in hexadecimal) and changes them: `MODIFY ADDRESS:`; space bar leaves a location, `.` goes back, `ESC` ends (manual appendix).",
+             "Shows memory locations (address, contents in hexadecimal) and changes them: the prompt is {{MODIFY ADDRESS:}}; the [[SPACE]] bar leaves a location, `.` goes back, [[ESC]] ends [80002].",
              "MANUAL", MAN + "4 (appendix)", "MEM_POKE", "PARTIAL", "Interactive."),
-    "U100": ("Print a character (driver entry $C100)", 0xC100,
-             "Driver entry for machine code, not in the manual: the character in RF.1 is sent to the printer, and also to the screen through `$0010` when bit 7 of `$41B0` is set "
-             "(the TV flag of PMODE3/4); line feed and carriage return get the special treatment of the card. Read from the code, not run.", "INFERRED", None, None, None, None),
-    "U103": ("Read a key and print it (driver entry $C103)", 0xC103,
-             "Driver entry, not in the manual: reads a key with the ROM routine `$000D` and sends it to the printer through `$C106` (the keyboard echo that PMODE5 switches off); "
-             "a carriage return also sends a line feed unless the settings forbid it. Read from the code, not run.", "INFERRED", None, None, None, None),
-    "U106": ("Print a character, printer only (driver entry $C106)", 0xC106,
-             "Driver entry, not in the manual: sends the character in RF.1 to the printer only (the same routine as `$C100` without the screen). Read from the code, not run.",
-             "INFERRED", None, None, None, None),
-    "SDUMP": ("Memory dump (serial ROM)", 0xC109,
-              "Jump in the table at `$C100` to `$C4C0`: the routine takes the range from the registers R8 and RA (the `CALL` arguments; `$C525` compares them), "
-              "prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line. The prompts of the parallel ROM (`START:`, `END  :`) are not here. "
-              "Same function as the manual's `$C109`; not run.", "INFERRED", None, "IO_PRINTER", "PARTIAL", "Dump of memory on the screen or the printer."),
-    "SCOPY": ("Memory copy (serial ROM)", 0xC10C,
-              "Jump in the table at `$C100` to `$C7A5`: the routine prints inline prompts `S=`, ` D=` and ` Y/N?` and, on a mismatch, `ERR: ` with the addresses; it is the memory copy (and compare) "
-              "of the manual's `$C10C`, in a shorter form than the parallel ROM (no `SOURCE=` / `DEST=` strings). Not run.", "INFERRED", None, "MEM_MOVE", "PARTIAL", "With a check of the copy."),
-    "TABELSEL": ("Choice table (TABELSEL)", 0xC030,
+    "SDUMP": ("Dump memory, serial ROM", 0xC109,
+              "Jump in the table at `$C100` to `$C4C0`: the routine takes the range from the registers R8 and RA (the arguments of `CALL`; `$C525` compares them), "
+              "prints the address, eight bytes in hexadecimal and eight characters (a dot for a code that is not printable) per line. The prompts of the parallel ROM ({{START:}}, {{END  :}}) are not here. "
+              "Same function as the manual's `$C109`; not run.", "INFERRED", None, "PRINTER_DUMP", "PARTIAL", "Dump of memory on the screen or the printer."),
+    "SCOPY": ("Copy memory, serial ROM", 0xC10C,
+              "Jump in the table at `$C100` to `$C7A5`: the routine prints inline prompts {{S=}}, {{ D=}} and {{ Y/N?}} and, on a mismatch, {{ERR: }} with the addresses; it is the memory copy (and compare) "
+              "of the manual's `$C10C`, in a shorter form than the parallel ROM (no {{SOURCE=}} / {{DEST=}} strings). Not run.", "INFERRED", None, "MEM_MOVE", "PARTIAL", "With a check of the copy."),
+    "TABELSEL": ("Choose from the menu", 0xC030,
                  "F&M menu {{CHOICE ?}} with the letters A-K: {{A PR OFF}}, {{B PR ON}}, {{C PR ON TV ON}}, {{D NORMAL CHAR}}, {{E SMALL CHAR UNDER SHIFT}}, {{F CAPS UNDER SHIFT}}, {{G RECALL}}, "
                  "{{H TURBO PSAVE}}, {{I TURBO PLOAD}}, {{J TURBO PSAVE+}}, {{K TURBO PLOAD+}}. Not in the manual of the printer card.", "INFERRED", None, None, None, None),
-    "CHARACTER": ("Character choice (CHARACTER)", 0xC0D0, "F&M entry for the three keyboard modes of the menu ({{D NORMAL CHAR}}, {{E SMALL CHAR UNDER SHIFT}}, {{F CAPS UNDER SHIFT}}): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine `$0C80`; "
+    "CHARACTER": ("Choose the character mode", 0xC0D0, "F&M entry for the three keyboard modes of the menu ({{D NORMAL CHAR}}, {{E SMALL CHAR UNDER SHIFT}}, {{F CAPS UNDER SHIFT}}): it reads R8.0 (1, 2 or any other value) and copies 26-byte tables with the ROM routine `$0C80`; "
                  "not traced further.", "INFERRED", None, None, None, None),
-    "RECALL": ("Recall (RECALL)", 0xC0F0, "F&M entry that gets back a BASIC program after NEW: it rebuilds the pointers at `$4283` and `$4292-$429A` from the program start `$4400` and writes a new end of program, "
-                 "which is what the BASIC program `Recall Basic.txt` of the Emma 02 folder does with POKEs. Read from the code, not run.", "INFERRED", None, None, None, None),
-    "PSAVEP": ("Turbo PSAVE+ (PSAVE+)", 0xC800, "F&M turbo tape routine (the TOS words of F&M BASIC: `TOS PSAVE`...): it checks that the next token is the plus sign (`$C8`), saves the registers (`$CFD5`) and runs the save at `$CDEB`; not traced further.", "INFERRED", None, None, None, None),
-    "PLOADP": ("Turbo PLOAD+ (PLOAD+)", 0xC810, "F&M turbo tape routine; not traced.", "INFERRED", None, None, None, None),
-    "DSAVEP": ("Turbo DSAVE+ (DSAVE+)", 0xC820, "F&M turbo tape routine; not traced.", "INFERRED", None, None, None, None),
-    "DLOADP": ("Turbo DLOAD+ (DLOAD+)", 0xC830, "F&M turbo tape routine; not traced.", "INFERRED", None, None, None, None),
+    "RECALL": ("Recall a program", 0xC0F0, "F&M entry that gets back a BASIC program after `NEW`: it rebuilds the pointers at `$4283` and `$4292-$429A` from the program start `$4400` and writes a new end of program, "
+                 "which is what the BASIC program `Recall Basic.txt` of the Emma 02 folder does with `POKE`. Read from the code, not run.", "INFERRED", None, None, None, None),
+    "PSAVEP": ("Turbo PSAVE+", 0xC800, "F&M turbo tape routine for saving a program: it checks that the next token is the plus sign (`$C8`), saves the registers (`$CFD5`) and runs the save at `$CDEB`. It is an entry of the card ROM, reached by `CALL` and by the choice menu (letter J); that the `TOS` words of F&M BASIC call it was not traced, so it is kept here as a machine routine (da verificare).", "INFERRED", None, None, None, None),
+    "PLOADP": ("Turbo PLOAD+", 0xC810, "F&M turbo tape routine for loading a program; an entry of the card ROM reached by `CALL` and by the choice menu (letter K); whether a BASIC word calls it was not traced (da verificare).", "INFERRED", None, None, None, None),
+    "DSAVEP": ("Turbo DSAVE+", 0xC820, "F&M turbo tape routine for saving data; an entry of the card ROM reached by `CALL`, with no letter in the choice menu; whether a BASIC word calls it was not traced (da verificare).", "INFERRED", None, None, None, None),
+    "DLOADP": ("Turbo DLOAD+", 0xC830, "F&M turbo tape routine for loading data; an entry of the card ROM reached by `CALL`, with no letter in the choice menu; whether a BASIC word calls it was not traced (da verificare).", "INFERRED", None, None, None, None),
 }
 
 # slots of the table at $C050 + 16 x n (n = 0..10) for every ROM: the command key or None (DUMMY)
@@ -119,9 +125,9 @@ SLOTS = {
     "FM":  ["OFF", "ON", "ON_SPEC", "ON_TV", "ON_TV_SPEC", "KEYB_OFF", "TABELSEL", "MDUMP", "CHARACTER", "PTEST", "RECALL"],
 }
 JUMPS = {  # address of the 3-byte jump -> command key (None = same routine as another entry, see ALIAS)
-    "PAR": {0xC100: "U100", 0xC103: "U103", 0xC106: "U106", 0xC109: "MDUMP", 0xC10C: "MCOPY", 0xC10F: "MMOD"},
-    "SER": {0xC100: "U100", 0xC103: "U103", 0xC106: "U106", 0xC109: "SDUMP", 0xC10C: "SCOPY"},
-    "FM":  {0xC100: "U100", 0xC103: "U103", 0xC106: "U106", 0xC109: "MDUMP", 0xC10C: "MCOPY", 0xC10F: "MMOD"},
+    "PAR": {0xC109: "MDUMP", 0xC10C: "MCOPY", 0xC10F: "MMOD"},
+    "SER": {0xC109: "SDUMP", 0xC10C: "SCOPY"},
+    "FM":  {0xC109: "MDUMP", 0xC10C: "MCOPY", 0xC10F: "MMOD"},
 }
 EXTRA_CALL = {"FM": {0xC030: "TABELSEL", 0xC800: "PSAVEP", 0xC810: "PLOADP", 0xC820: "DSAVEP", 0xC830: "DLOADP"}}
 MSG = {"PAR": "<NO-SUCH-COMMAND>", "SER": "<NO SUCH COMMAND>", "FM": "<NO-SUCH-COMMAND>"}
@@ -131,39 +137,138 @@ VARIANT = {"PAR": (FW_PAR, SRC_PRN_ROM), "SER": (FW_SER, SRC_RS232), "FM": (FW_F
 MANUAL_N = {0, 1, 2, 3, 4, 5, 6, 7, 9}
 
 FIRMWARE = [
-    dict(id=FW_PAR, code="COMX35_PARALLEL_PRINTER_CARD", name="Printer interface card firmware, parallel (printer.bin)", rom_range="$C000-$C7FF", module="COMX35_PRINTER_CARD",
-         description="ROM of the printer interface card (card id 1) with the Centronics parallel driver, version `V1.00` in the ROM (the manual describes V2.00): 2 KB at `$C000-$C7FF`. "
-                     "No command line: the card is driven by entries of its ROM, from BASIC with `CARD Pm` (the expansion box ROM) or `CALL (@C0x0)`, or by the selector `CALL (@C040,n)`.",
-         notes="Table of 16-byte entries from `$C040` (`LBR addr`, `$01`, name, `$FF`) and a table of 3-byte jumps at `$C100`. `CARD Pm` runs `$C040 + 16 x m` for m = 0-11; `CALL (@C040,n)` runs "
-               "`$C050 + 16 x n` for n = 0-10, so `CARD Pm` = `CALL (@C040,m-1)`. The entries `$C0B0`, `$C0D0` and `$C0F0` are `DUMMY` (the message `<NO-SUCH-COMMAND>`). Messages: `PARALLEL INTERFACE  V1.00`, "
-               "`<DEVICE  BUSY OR OFF>`, `<ACKNOWLEDGE FAULT>`, `<DEVICE BUSY>`, `<PAPER EMPTY>`, `<DEVICE NOT SELECTED>`, `<CHECK DEVICE & HIT ANY KEY TO CONTINUE>`. Analysis: COMX_card_api_analysis.md."),
-    dict(id=FW_SER, code="COMX35_SERIAL_PRINTER_CARD", name="Printer interface card firmware, serial RS-232C (rs232.bin)", rom_range="$C000-$C7FF", module="COMX35_PRINTER_CARD",
-         description="ROM of the printer interface card (card id 1) with the RS-232C serial driver, `SERIAL INTERFACE  V1.00`: 2 KB at `$C000-$C7FF`. Same entry table as the parallel ROM; "
-                     "`$C0B0` is the program of the serial settings. The dump (`$C109`) and the copy (`$C10C`) are in this ROM in a shorter form than in the parallel one; the modify program of the manual (`$C10F`) is not.",
-         notes="`CARD Pm` runs `$C040 + 16 x m`, `CALL (@C040,n)` runs `$C050 + 16 x n` (n = 0-10), as in the parallel ROM. The defaults of the settings are the four bytes `$C7FC-$C7FF` = `02 16 08 05` "
-               "(2 stop bits, 600 baud, 8 data bits, pause 50 ms). Messages: `<DEVICE NOT READY>`, `<NO SUCH COMMAND>`, `ERR: `. The jump table at `$C100` holds five jumps (`$C216, $C1CA, $C20F` unnamed, `$C4C0` dump, `$C7A5` copy)."),
-    dict(id=FW_FM, code="COMX35_FM_PRINTER_CARD", name="Printer interface card firmware of F&M (f&m.printer.1.2.bin)", rom_range="$C000-$CFFF", module="COMX35_PRINTER_CARD",
-         description="F&M variant of the parallel printer card ROM (card id 1): 4 KB. The first 2 KB are `printer.bin` plus three more entries (`TABELSEL`, `CHARACTER`, `RECALL`); the second 2 KB hold turbo tape routines "
-                     "(`PSAVE+`, `PLOAD+`, `DSAVE+`, `DLOAD+`) used by the TOS commands of F&M BASIC. The text in the ROM says `V1.00` although the file is called 1.2.",
-         notes="The entry `$C030` (TABELSEL) is outside the table that PSEL uses, so it is reached by `CALL (@C030)` only; the same routine is also at `$C0B0`. The tape entries `$C800-$C830` have no `CARD` form and no select code."),
-    dict(id=FW_USB10, code="COMX35_USB_CARD_V10", name="Superboard card firmware V1.0 (usb_super.bin)", rom_range="$C000-$DFFF", module="COMX35_SUPERBOARD",
-         description="Early firmware of the USB card (the Superboard before V1.2): one 8 KB ROM image with the header `USB CARD V1.0` and three jump entries at `$C010`. "
-                     "The commands of this version are not listed in the manual (which describes V1.2); only the entries are read.",
-         notes="Different from the V1.2 banks (`sb.c000-0.bin` ... `-7.bin` in `Usb FW`), where `$C010` of bank 0 is `LBR $C915`."),
-    dict(id=FW_DOS, code="COMX35_DISK_CONTROLLER_CARD_FIRMWARE", name="Disk controller card firmware (fdc.bin)",
-         rom_range="$C000-$C9FF (card header and disk driver), $CA00-$CFFF (directory listing text), $D000-$DFFF (DOS command parser, file routines and messages)",
+    dict(id=FW_PAR, code="COMX35_PARALLEL_PRINTER_CARD", name="COMX-35 Printer Interface Card (Parallel)",
+         rom_range="$C000-$C03F (Card header and banner), $C040-$C0FF (Table of entries: 16 bytes for each function), $C100-$C10F (Table of 3-byte jumps: the first three are entries for machine-code programs that pass the character in a register, then the memory dump, copy and look-at-memory programs), $C110-$C7FF (Driver, memory programs and messages)",
+         module="COMX35_PRINTER_CARD",
+         description="ROM of the printer interface card (card id 1) with the Centronics parallel driver, version V1.00 in the ROM (the manual describes V2.00): 2 KB. "
+                     "The card takes no typed commands: each function is an entry of its ROM, reached from BASIC with the statement `CARD P` of the expansion box, "
+                     "with `CALL`, or by number through a selector.",
+         notes="A function can be run in three ways: through its own entry, through the selector with the number of the function, or with `CARD P` of the box, which gives the same function as the selector with a number one less. "
+               "Some entries are not used: the card answers them with its 'no such command' message."),
+    dict(id=FW_SER, code="COMX35_SERIAL_PRINTER_CARD", name="COMX-35 Printer Interface Card (Serial RS-232C)",
+         rom_range="$C000-$C03F (Card header and banner), $C040-$C0FF (Table of entries: 16 bytes for each function; `$C0B0` is the program of the serial settings), $C100-$C10F (Table of five jumps: three entries for machine-code programs that pass the character in a register, the dump and the copy), $C110-$C7FB (Driver, dump, copy and messages), $C7FC-$C7FF (Default settings: `02 16 08 05`)",
+         module="COMX35_PRINTER_CARD",
+         description="ROM of the printer interface card (card id 1) with the RS-232C serial driver, version V1.00: 2 KB. Same entries as the parallel ROM; "
+                     "one of them is the program of the serial settings. The memory dump and the memory copy are in this ROM in a shorter form than in the parallel one; the program that looks at and changes memory is not.",
+         notes="The functions are run as in the parallel ROM: through their own entry, through the selector with a number from 0 to 10, or with `CARD P` of the box. "
+               "The default settings are the last four bytes of the ROM (2 stop bits, 600 baud, 8 data bits, pause 50 ms)."),
+    dict(id=FW_FM, code="COMX35_FM_PRINTER_CARD", name="COMX-35 Printer Interface Card (F&M)",
+         rom_range="$C000-$C7FF (Parallel printer ROM with three more entries: the choice table `$C030`, the character choice and the recall; the first three jumps of the table at `$C100` are entries for machine-code programs), $C800-$CFFF (Turbo tape routines)",
+         module="COMX35_PRINTER_CARD",
+         description="F&M variant of the parallel printer card ROM (card id 1): 4 KB. The first 2 KB are the parallel ROM plus three more entries (choice table, character choice and recall); the second 2 KB hold turbo tape routines "
+                     "(`PSAVE+`, `PLOAD+`, `DSAVE+`, `DLOAD+`) used by the TOS commands of F&M BASIC. The version printed by the ROM is V1.00.",
+         notes="The choice table lies outside the table that the selector uses, so it can be run only with `CALL`; the same routine is also one of the ordinary entries. The tape entries have no `CARD` form and no select code."),
+    dict(id=FW_USB10, code="COMX35_USB_CARD_V10", name="Superboard Firmware V1.0",
+         rom_range="$C000-$C025 (Header with the card id and the banner text, then three jumps from `$C010`: the first is the start-up entry, the other two are internal), $C026-$C17F (Table of the 22 `USB` words, each with a jump to its routine), $C180-$DFFF (Routines and messages of the commands)",
+         module="COMX35_SUPERBOARD",
+         description="Early firmware of the `USB` card (the Superboard before V1.2): one 8 KB ROM image with the banner `USB CARD V1.0`, a jump entry after the header (followed by two internal ones) and a table of 22 command words "
+                     "(`USB` followed by `PSAVE`, `PLOAD`, `CAT`, `CD` and so on). The manual describes V1.2 only: what each word does is inferred from the same word in V1.2 and from the routine in the ROM (the messages it holds and the ports it uses); `OLD` and `SELECT` were not traced further (da verificare).",
+         notes="Different from the V1.2 banks, where the first entry of bank 0 jumps to the routine that handles the `USB` statement. The boundaries of the three blocks are approximate (the table ends at the word `SCREEN`). In the table each word is preceded by the jump to its routine and, for some words, by a token byte. "
+               "The words are the ones the table holds; the arguments of each command were not read."),
+    dict(id=FW_DOS, code="COMX35_DISK_CONTROLLER_CARD_FIRMWARE", name="Disk Controller Card Firmware",
+         rom_range="$C000-$C9FF (Card header and disk driver: the subroutine DRIVER at `$C002` reads and writes one sector), $CA00-$CFFF (Directory listing text), $D000-$DFFF (DOS command parser, file routines and messages)",
          module="COMX35_DISK_CONTROLLER_CARD",
-         description="ROM of the disk controller card (card id 3): 8 KB at `$C000-$DFFF`. It holds the DRIVER subroutine (`$C002`) that reads and writes one sector, the text of the `DOS CAT` listing, "
-                     "and the parser and file routines of the `DOS` statement of the expansion box; the layer of the DOS describes the commands.",
-         notes="The three blocks of the range are INFERRED from the positions of the code and of the texts in `fdc.bin` (the boundaries are approximate); nothing was run. "
-               "The routine numbers `CALL $B700` of the parser point to a handler in RAM that is not in this ROM (see the DOS layer)."),
-    dict(id=FW_80, code="COMX35_80COL_CARD_FIRMWARE", name="80-column card firmware (80column.1.0 / 1.1)", rom_range="$C000-$CFFF", module="COMX35_80COL_CARD",
-         description="ROM of the 80-column video card (card id 4): code and tables in `$C000-$C5FF`, the font in `$C800-$CFFF`. The only entry that BASIC reaches is the start-up at `$C010`, "
-                     "called by `CARD Sn` of the box; the card then works through the keyboard and screen hooks.",
-         notes="`CARD Sn` stores the slot in `$BF44` and calls `$C010` (box handler `$EB57`, id 4). `CARD Q` (box) restores the 40-column hooks. The title text `80-COLUMN V1.x` ends at `$C00F`; the code starts at `$C010` with `SEX R2` (the manual gives `$C011`, which skips it: the CALL handler already has X = R2). "
-               "Details of the layer: COMX_80col_analysis.md."),
+         description="ROM of the disk controller card (card id 3): 8 KB. It holds the routine that reads and writes one sector, the text of the `DOS CAT` listing, "
+                     "and the parser and file routines of the `DOS` statement of the expansion box. Its commands are the forms of the `DOS` statement; each has an entry in the dialect.",
+         notes="The three blocks of the range are inferred from the position of the code and of the texts (the boundaries are approximate); nothing was run. "
+               "The parser calls a handler in RAM that is not in this ROM (see the DOS layer)."),
+    dict(id=FW_80, code="COMX35_80COL_CARD_FIRMWARE", name="80-Column Card Firmware (Versions 1.0 and 1.1)",
+         rom_range="$C000-$C5BF (Code and tables: the title text ends at `$C00F` and the start-up entry is `$C010`; the key dispatch is at `$C29B`; the words of the keyword mode start at `$C4F0`), $C5C0-$C7FE (Not used: blank bytes), $C7FF (One byte, `$5E`: purpose not known), $C800-$CFFF (Character generator: 256 characters of 8 bytes)",
+         module="COMX35_80COL_CARD",
+         description="ROM of the 80-column video card (card id 4): 4 KB. The only entry that BASIC reaches is the start-up, called by `CARD S` of the box; "
+                     "the card then works through the keyboard and screen hooks. The two versions have the same code and the same functions: "
+                     "version 1.1 differs from version 1.0 only in the version digit of the title text and in the shape of 11 characters of the character generator "
+                     "(for example `$5E` is an arrow pointing up in 1.0 and a caret in 1.1); no other difference was found (the reason for the change is not stated).",
+         notes="`CARD S` stores the slot of the card and starts it; `CARD Q` of the box restores the 40-column hooks. The code starts right after the title text: the manual gives a start one byte later, "
+               "which skips the first instruction, and both work because the start routine of the box already sets the register that instruction sets."),
+    dict(id=FW_RAM, code="COMX35_RAM_CARD_FIRMWARE", name="Bank-Switched RAM Card Routines",
+         rom_range="$E800-$EFFF (Expansion box ROM: the routines that select the RAM bank and tell which one is selected)", module="COMX35_RAM_CARD",
+         description="The RAM card has no ROM of its own: choosing its bank is done by routines in the ROM of the expansion box. The box looks for the card by writing a test value in the card window of each slot "
+                     "and reading it back, so the card needs no identification number; the bank number (0 to 3) goes to the bank latch.",
+         notes="Read in the ROM of the box (`expansion.bin`) and in the box manual; nothing was run. The text `NO RAM CARD` is printed when no slot answers. The routine table of the box manual gives `WHO` and `BANK` at addresses that differ from the routines in the ROM image by 32 and 16 bytes (the same bytes are in the F&M box ROM 3.2): the image is taken as correct and the manual as misprinted (da verificare)."),
+    dict(id=FW_EPS, code="COMX35_FM_EPROM_SWITCHBOARD_FIRMWARE", name="F&M EPROM Switchboard Program (Versions 1.1 and 1.2)",
+         rom_range="$C000-$C0FF (Code and texts: saving of the registers, the lines `CURRENT EPROM = ` and `EPROM NOT AVAILABLE`), $C100-$C1FF (Selection of an EPROM and the messages `PROGRAM NOT FOUND` and `PROGRAM LOADED / START WITH RUN`), $C200-$C47F (List of the available EPROMs: title, size, file name and use of RAM), $C480-$C7FF (Number tables, program loading and the words `CLOCK-ON` and `CLOCK-OFF`)",
+         module="COMX35_FM_EPROM_SWITCHBOARD",
+         description="Program of the EPROM switchboard of F&M, 2 KB. It starts by saving the registers of the computer, shows the EPROM selected at the moment (`CURRENT EPROM =`), lists the EPROMs "
+                     "of the card (size in K, file name and the use of RAM, or NONE), selects another one and, for the programs that the card holds, copies the program into memory and tells the person to start it with `RUN`. "
+                     "The messages are in English; `NO DISK CARD` is printed when the program needs the disk card and does not find it. The two versions are identical except for one byte at `$C100`, "
+                     "the target of a branch (`$D4` in 1.1, `$DA` in 1.2); what that branch changes was not traced.",
+         notes="The header of the ROM is not that of a card of the box (it begins with the saving of the registers, with no id byte), so `CARD S` does not reach it: how the program is started was not documented; the box handler tested letters are `S`, `T`, `P`, `B` and `Q` and the program is entered at its first address (da verificare). "
+               "The three blocks of the range are inferred from the position of the code and of the texts (approximate). Nothing was run."),
+    dict(id=FW_EPS_SB, code="COMX35_FM_EPROM_SWITCHBOARD_SUPERBOARD_FIRMWARE", name="F&M EPROM Switchboard Program (Superboard Variant)",
+         rom_range="$C000-$C002 (A jump to `$E330`, in the firmware of the Superboard), $C003-$C03F (Blank bytes: the part that saves the registers in the other versions), $C040-$C7FF (Same program as the other versions, without the line `CURRENT EPROM =`, with `NO RAM FOUND` and without `CLOCK-ON` and `CLOCK-OFF`)",
+         module="COMX35_FM_EPROM_SWITCHBOARD",
+         description="Variant of the program of the EPROM switchboard that begins with a jump into the firmware of the Superboard instead of saving the registers itself, so that the Superboard firmware does that part. "
+                     "About 343 bytes differ from version 1.2: the opening code, the missing line `CURRENT EPROM =` and the words `CLOCK-ON` and `CLOCK-OFF`, and the message `NO RAM FOUND` that the other versions do not have. "
+                     "The list of the EPROMs and the messages of loading are the same.",
+         notes="Which version is older, and what the Superboard firmware does for this program, were not established (da verificare). Nothing was run."),
+    dict(id=FW_PLOT, code="COMX35_PLOTTER_CARD", name="COMX-35 Printer Interface Card (Plotter)",
+         rom_range="Not on the card (The PL-80 plotter has its own microcontroller ROMs with the strokes of its characters, the built-in Pica set and the optional font packs; no code of the COMX-35 card is specific to it)",
+         module="COMX35_PRINTER_CARD",
+         description="The PL-80 is a four-pen plotter connected to the printer interface card (Centronics parallel). It is driven by a stream of characters: in text mode the control codes of the Text list move the paper "
+                     "and the pen and choose the print size, and the code 18 switches to graphics mode, where each command is a letter followed by numbers separated by commas and ended by a line feed. "
+                     "The plotting area is 192 mm wide with a step of 0.2 mm and a top speed of 92 mm/s; the pens are black, red, green and blue; in text mode it prints 80 characters per line (40 enlarged) at 10 characters per second.",
+         notes="The brochure gives the names, codes and functions; the arguments of the Graphics commands come from the demonstration programs and are inferred. The operation manual of the plotter is not in the folder. The ROM images of the plotter hold the strokes of the characters: each byte gives a direction (eight), a length (up to 7 steps) and whether the pen is down, and a flag ends the character; the optional font packs begin with the number of sets and a directory. "
+               "**How the programs drive it**: every demonstration sends its bytes one at a time through the output routine of BASIC, so the characters reach the plotter when the printer is switched on on the card; at the end each one calls the printer-off entry of the card. Commands are written one per line, ended by a carriage return, but several may follow each other on a line without any separator (for example `M50,-50` and `O`, or `Q3` and `PROTATE`); `P` takes the rest of the line as text. Coordinates are whole numbers, positive or negative, in steps of 0.2 mm; the pen lines in the demonstrations run from about -900 to +930. One more letter, `C`, is sent once (`C0`): it is not in the brochure and the emulator ignores it, so it is probably a leftover of programs written for a related plotter, where `C` chooses the pen. "
+               "The card needs no command of its own for the plotter: the characters are sent with the ordinary `PRINT` once the card is on, and the functions of the card are those of the parallel printer firmware."),
 ]
 
+
+DOS_COMMANDS = [  # name, syntax (symbolic), description: one per form of dos.FORMS, in the same order
+    ("List the disk", "DOS CAT [/drive]", "Lists the files of the disk: disk name, free blocks and, for each file, number, name, type, size and protection."),
+    ("Save a BASIC program", "DOS SAVE,file [/drive]", "Saves the BASIC program in memory to a file of type BAS."),
+    ("Save an assembler program", "DOS SAVE,file,start,end [/drive]", "Saves the bytes between a start and an end address to a file of type ASM."),
+    ("Save a Forth program", "DOS SAVE,file,F [/drive]", "Saves a Forth program to a file of type FTH."),
+    ("Save an assembler and BASIC program", "DOS SAVE,file,start [/drive]", "Saves an assembler part and the BASIC program together, to a file of type A&B."),
+    ("Save a binary file", "DOS SAVE,file,start,end,B [/drive]", "Saves a block of memory to a file of type BIN."),
+    ("Load a program", "DOS LOAD,file [/drive]", "Loads a program file into memory without running it."),
+    ("Run a BASIC program", "DOS RUN,file [/drive]", "Loads a BASIC program file and runs it."),
+    ("Run an assembler program", "DOS URUN,file [/drive]", "Loads an assembler program file and runs it; the utilities of the DOS disk are started this way."),
+    ("Delete a file", "DOS DEL,file [/drive]", "Deletes a file; refused when the file is protected against deletion."),
+    ("Rename a file", "DOS REN,old file,new file [/drive]", "Gives a new name to a file; the contents are not touched."),
+    ("Reinitialise the DOS", "DOS NEW", "Resets the DOS; needed after a reset and after a DOS error."),
+    ("Create a text file", "DOS CREATE,*work,file [,/R(length)] [/drive]", "Creates a text file, sequential or with fixed-length records, and opens it under a work number."),
+    ("Open a text file", "DOS OPEN,*work,file [/drive]", "Opens an existing text file under a work number."),
+    ("Close a text file", "DOS CLOSE [,*work]", "Closes one text file, or all of them when no work number is given."),
+    ("Write arrays to a text file", "DOS WRITE,*work,array [, array ...]", "Writes whole arrays to an open text file, the first array first."),
+    ("Write arrays alternately", "DOS WRALT,*work,array [, array ...]", "Writes one element of each array in turn."),
+    ("Read arrays from a text file", "DOS READ,*work,array [, array ...]", "Reads whole arrays from an open text file."),
+    ("Read arrays alternately", "DOS RDALT,*work,array [, array ...]", "Reads one element of each array in turn; pairs with the alternate write."),
+    ("Append to a text file", "DOS APPF,*work,file [/drive]", "Opens a text file with its pointers at the end, so that new data follows the old."),
+    ("Set the read pointer", "DOS PUTRD,[*work,] pointer", "Sets the read pointer of a random-access text file."),
+    ("Get the read pointer", "DOS GETRD,[*work,] variable", "Puts the value of the read pointer in a numeric variable."),
+    ("Set the write pointer", "DOS PUTWR,[*work,] pointer", "Sets the write pointer of a random-access text file."),
+    ("Get the write pointer", "DOS GETWR,[*work,] variable", "Puts the value of the write pointer in a numeric variable."),
+]
+assert len(DOS_COMMANDS) == len(dos.FORMS)
+
+
+PLOTTER_COMMANDS = [  # group, name, syntax, description, evidence, page
+    ("Text", "Backspace", "BS (code 8)", "Moves the pen one character back.", "MANUAL", "table Text"),
+    ("Text", "Line feed", "LF (code 10)", "Moves the paper up by one row.", "MANUAL", "table Text"),
+    ("Text", "Reverse line feed", "VT (code 11)", "Moves the paper down by one row.", "MANUAL", "table Text"),
+    ("Text", "Select character sets", "FF n (code 12)", "Selects the character set to print with: n is written as decimal digits right after the code, 0 for the built-in Pica set and 1 and up for the sets of the optional font ROM (Italic, Emphasized, Outline, French, German, Japanese, Indian); a number above the sets present gives set 0. The digits are read by the emulator that way; not confirmed on the real plotter.", "MANUAL", "table Text; Emma 02 printer.cpp"),
+    ("Text", "Carriage return", "CR (code 13)", "Moves the pen to the left margin.", "MANUAL", "table Text"),
+    ("Text", "Set enlarged printing", "SO (code 14)", "Switches on the enlarged mode, 40 characters per line.", "MANUAL", "table Text"),
+    ("Text", "Change pen", "SI (code 15)", "Changes the pen to the next colour.", "MANUAL", "table Text"),
+    ("Text", "Select graphics mode", "DC2 (code 18)", "Switches from text mode to graphics mode: what follows is read as Graphics commands.", "MANUAL", "table Text"),
+    ("Text", "Cancel enlarged printing", "DC4 (code 20)", "Goes back to normal size, 80 characters per line.", "MANUAL", "table Text"),
+    ("Text", "Select line spacing", "ESC n (code 27)", "Chooses the size of the line spacing: n is written as decimal digits right after the code and the rest of the line is ignored. The emulator adds 5 to n and uses the result between the lines; not confirmed on the real plotter.", "MANUAL", "table Text; Emma 02 printer.cpp"),
+    ("Graphics", "Move the pen home", "H", "Moves the pen to the origin defined at the moment. No argument was seen in the demonstration programs.", "INFERRED", "table Graphics; demos"),
+    ("Graphics", "Draw a line", "D x,y", "Draws a straight line from the pen to the absolute coordinates x,y (whole numbers, which may be negative).", "INFERRED", "table Graphics; demos"),
+    ("Graphics", "Move the pen", "M x,y", "Moves the pen, without drawing, to the absolute coordinates x,y.", "INFERRED", "table Graphics; demos"),
+    ("Graphics", "Draw a line relative to the pen", "I x,y", "Draws a straight line to the point that is x steps and y steps away from the pen.", "INFERRED", "table Graphics; demos"),
+    ("Graphics", "Move the pen relative to its position", "R x,y", "Moves the pen, without drawing, by x steps and y steps.", "INFERRED", "table Graphics; demos"),
+    ("Graphics", "Choose the line type", "L n", "Chooses between a solid line (0) and a broken one (any other value). The brochure says only \"solid or broken\"; the demonstration programs and the emulator use 0 and 1. The pitch of the broken line comes from the line scale.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Set the pitch of a broken line", "B n", "Sets the pitch of the broken line (the brochure calls it the line scale): it chooses one of 16 dash patterns, which is why the demonstration of the 16 line types sends the values 0 to 15.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Draw an axis", "X axis,step,interval", "Draws a coordinate axis from the pen position, with marks. The first number is 1 for the X axis and 0 for the Y axis, the second is the distance between two marks (a negative value draws the axis in the opposite direction) and the third is the number of marks (1 to 255). The meaning comes from the manual of a related four-pen plotter and agrees with the three uses in the demonstration programs (`X0,20,10`, `X0,50,5`, `X1,60,8`); the emulator does not draw axes. Not confirmed on the PL-80: da verificare.", "INFERRED", "table Graphics; demos; DPL-400 manual"),
+    ("Graphics", "Print characters", "P text", "Prints the characters that follow, up to the end of the line, at the pen position, in graphics mode. A line such as `PROTATE` prints ROTATE.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Set the character size", "S n", "Sets the size of the characters printed with `P`: n from 0 (the smallest, 80 characters per line) to 63; the brochure says there are 64 sizes. The width of a character grows with n + 1. Seen in the demonstration programs: 0 and 1.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Rotate the characters", "Q n", "Sets the direction in which `P` prints, n from 0 to 3: 0 left to right, 1 top to bottom, 2 right to left (upside down), 3 bottom to top (the directions come from the manual of a related plotter; the emulator turns the characters by a quarter turn for each step). The demonstration of the rotation uses 3, 2, 1 and then 0.", "INFERRED", "table Graphics; demos; DPL-400 manual"),
+    ("Graphics", "Select the pen", "J n", "Selects the pen: 1 black, 2 red, 3 green, 4 blue (the emulator starts with 1). The demonstration programs also send 0, whose effect was not found: da verificare.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Set the origin", "O", "Sets the origin at the present position of the pen; `H` and the absolute coordinates refer to it afterwards. No argument.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+    ("Graphics", "Select text mode", "T", "Goes back to text mode and moves the pen to the left margin. No argument.", "INFERRED", "table Graphics; demos; Emma 02 printer.cpp"),
+]
 
 def generate():
     out = ["-- " + "=" * 69, "--  BASIC 2 BASIC - COMX-35 cards: entries and ways to reach them (CARD / CALL / PSEL)",
@@ -217,7 +322,14 @@ def generate():
                                      digits_kept=None, notes="Number n of `CALL (@C040,n)`: 0 to 10 (the ROM refuses 11 and more).")))
         # commands: PSEL first, then the table slots in order, then the jumps, then the extra entries
         pos = 0
-        keys = ["PSEL"] + [k for k in SLOTS[var] if k]
+        # the unused (DUMMY) entries of the table are commands too (they print the message of "no such command"): each is
+        # listed with its CARD number, between the others, and its three ways of calling it are aliases
+        for n_, k_ in enumerate(SLOTS[var]):
+            if k_ is None:
+                CAT["DUMMY%d" % n_] = ("Unused entry %d" % (n_ + 1), 0xC050 + 16 * n_,
+                                       "The table of the card has a slot for this number but no routine in this ROM: the entry is a `DUMMY` that only prints the message `%s`." % MSG[var],
+                                       "INFERRED", "entry table at $C040-$C0FF", None, None, None)
+        keys = ["PSEL"] + [k if k else "DUMMY%d" % n_ for n_, k in enumerate(SLOTS[var])]
         for addr, k in JUMPS[var].items():
             if k not in keys:
                 keys.append(k)
@@ -240,6 +352,8 @@ def generate():
                src=rom, page="entry table at $C040")
         access(fw, "CARD", "CARD P0", "PSEL", par_=0, notes="The box calls `$C040` without loading R8 (**da verificare**: as `CALL (@C040)`).", src=SRC_BOX_ROM, page="box handler $E9AA")
         for n, key in enumerate(SLOTS[var]):
+            if key is None:
+                key = "DUMMY%d" % n
             addr = 0xC050 + 16 * n
             m = n + 1
             if key:
@@ -255,10 +369,6 @@ def generate():
                 access(fw, "CALL", "CALL (@%04X)" % addr, None, outcome="NOT_ASSIGNED", msg=MSG[var], notes="`DUMMY` entry of the ROM table.", src=rom, page="entry table at $C040-$C0FF")
                 access(fw, "CARD", "CARD P%d" % m, None, par_=m, outcome="NOT_ASSIGNED", msg=MSG[var], notes="The box calls the `DUMMY` entry `$%04X`." % addr, src=SRC_BOX_ROM, page="box handler $E9AA")
                 access(fw, "CALL_SELECT", "CALL (@C040,%d)" % n, None, par_=n, outcome="NOT_ASSIGNED", msg=MSG[var], notes="PSEL jumps to the `DUMMY` entry.", src=rom, page="PSEL $%04X" % PSEL_ADDR[var])
-        access(fw, "CALL_SELECT", "CALL (@C040,11 to 65535)", None, par_=11, last=65535, outcome="ERROR", msg=MSG[var],
-               notes="PSEL refuses a number whose high byte is not 0 or whose low byte is 11 or more (the ROM message).", src=rom, page="PSEL $%04X" % PSEL_ADDR[var])
-        access(fw, "CARD", "CARD P12 to P255", None, par_=12, last=255, outcome="ERROR", msg="SYNTAX ERROR",
-               notes="The box accepts m = 0-11 only; a bigger number, or no number, is a syntax error of the box.", src=SRC_BOX_ROM, page="box handler $E9AA")
         for addr, key in list(JUMPS[var].items()) + list(EXTRA_CALL.get(var, {}).items()):
             note = None
             if key in ("SDUMP", "SCOPY"):
@@ -279,8 +389,8 @@ def generate():
     cid = D + 4000 + 1
     cmd_id[(FW_80, "START")] = cid
     w(row("firmware_command", dict(id=cid, firmware_id=FW_80, position=1, name="Start-up of the board", syntax="CALL (@C010)",
-                                   description="Initialises the board: loads the registers of the MC6845 from `$C4E0`, clears the screen memory `$D000-$D7FF`, zeroes the variables `$41D8-$41DF` "
-                                               "and puts the two hooks (`$428A` input, `$428E` output) on the routines of the board.",
+                                   description="Initialises the board: loads the registers of the video controller, clears the screen memory, zeroes the variables of the board "
+                                               "and puts the keyboard and the screen hooks of the BASIC on the routines of the board.",
                                    evidence="INFERRED", source_id=SRC_80_ROM, page="`$C010`")))
     node += 1
     w(row("syntax_node", dict(id=node, firmware_command_id=cid, parent_id=None, position=1, kind="SEQUENCE")))
@@ -295,10 +405,10 @@ def generate():
            notes="The manual gives `$C011` as the start. The byte at `$C010` is `SEX R2` and the CALL handler (`$2C07`, `STXD`) already runs with X = R2, so starting at `$C011` has the same effect as `$C010` (checked in the code of both versions 1.0 and 1.1, not run).")
 
     # ---- Superboard V1.2 (manual appendix B + sb.e000.bin): the CARD sub-commands of its expansion ROM and the bank 0 entry
-    def plain_command(fw, cid, pos, name, syntax, descr, ev, src, page, toks):
+    def plain_command(fw, cid, pos, name, syntax, descr, ev, src, page, toks, entry_id=None):
         nonlocal node
         w(row("firmware_command", dict(id=cid, firmware_id=fw, position=pos, name=name, syntax=syntax, description=descr, evidence=ev,
-                                       source_id=src, page=page)))
+                                       source_id=src, page=page, entry_id=entry_id)))
         node += 1
         root = node
         w(row("syntax_node", dict(id=root, firmware_command_id=cid, parent_id=None, position=1, kind="SEQUENCE")))
@@ -307,23 +417,58 @@ def generate():
             w(row("syntax_node", dict(id=node, firmware_command_id=cid, parent_id=root, position=j, kind="LITERAL", text=t, attached=1 if j > 1 else 0)))
         cmd_id[(fw, name)] = cid
 
+    plain_command(FW_80, D + 4002, 2, "Leave the 80-column display", "CARD Q",
+                  "Statement of the expansion box that gives up the 80-column display: the BASIC goes back to the 40-column keyboard and screen routines (the same as the [[CNTL + Q]] key of the board). "
+                  "Until it is done the 80-column display has priority over the 40-column one.",
+                  "MANUAL", col.SRC_MAN80, "2.2.6", ["CARD", "Q"])  # no access row: the schema asks a number for CARD
+    w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'SCREEN_80COL_QUIT';" % (D + 4002))
+    # keys of the board (the codes are CNTL + letter); the keyword mode types a word from a CNTL + letter key
+    KW = {1: "INPUT", 4: "DOSCAT", 5: "EDIT", 7: "LIST", 14: "NEW", 15: "PEEK", 16: "PR", 17: "POKE", 20: "CALL", 21: "CARD", 22: "DOSSAVE", 23: "DOSDEL", 24: "RUN", 25: "READ", 26: "RETURN"}
+    OWN = {2: "Inverse display: new characters are dark on a bright background; pressed again, back to normal.",
+           6: "Keyword mode on or off (not in the manual).",
+           8: "Home: clears the screen and puts the cursor at the top left.",
+           12: "Shift lock: lower case letters become upper case and the other way round; pressed again, back to normal.",
+           17: "Back to the 40-column display.", 20: "Self test of the board (ends with [[CNTL + Q]])."}
+    for code in sorted(set(KW) | set(OWN)):
+        eff = OWN.get(code, "")
+        if code in KW:
+            eff = (eff + " " if eff else "") + "In keyword mode, types the word `%s`." % KW[code]
+        w(row("firmware_input_key", dict(firmware_id=FW_80, code=code, effect=eff)))
+    # ---- disk controller card: one command per form of the `DOS` statements (the entries of the DOS layer carry the details)
+    for k, (name, syn, descr) in enumerate(DOS_COMMANDS, start=1):
+        form = dos.FORMS[k - 1]
+        subs = []
+        for f_ in dos.FORMS:
+            if dos.sub_of(f_) not in subs:
+                subs.append(dos.sub_of(f_))
+        eid_ = dos.D + 1000 + subs.index(dos.sub_of(form)) + 1
+        plain_command(FW_DOS, D + 6500 + k, k, name, syn, descr, "MANUAL", c.SRC_DOS, form["page"], [syn], entry_id=eid_)
+        for acode, cov, anote in form["actions"]:
+            w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, %s, %s FROM action WHERE code = %s;"
+              % (D + 6500 + k, q(cov), q(anote), q(acode)))
     SBP = "Slot And Card Access (p. 46)"
     plain_command(FW_SB, D + 5001, 1, "Select the bank of slot 4", "CARD Bx",
-                  "Selects ROM bank (0-7, USB firmware) or RAM bank (8-14) of the Superboard in slot 4; bank 15 is reserved for the firmware and is refused. `()` are optional for a constant "
-                  "and mandatory for a variable or an expression. Without x (`CARD B`) it prints the current bank (0-15), or returns it in `INT = CARD B`. The code (`$EA69`, in `sb.e000.bin`) "
-                  "puts the bank bits in the slot latch (output 1) and the slot byte `$BF42`; it does not call the card.",
+                  "Selects a bank of the Superboard in slot 4: banks 0 to 7 are ROM banks that hold the `USB` firmware and banks 8 to 14 are RAM banks of 8 KB. The bank appears in the card window of the memory. "
+                  "Bank 15 is refused, because the firmware keeps its own data in it. The number can follow the letter (`CARD B7`) or be in brackets (`CARD B(7)`); a variable or an expression must be in brackets. "
+                  "`CARD B` with no number tells the bank selected now, 0 to 15: it is printed, or given to an integer variable (`INT = CARD B`).\n\n"
+                  "The command only selects the bank; it runs nothing on the card. In the code (`$EA69`, in `sb.e000.bin`) the bank bits go to the slot latch (output 1) and to the slot byte `$BF42`.",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Bx"])
+    w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'MEM_BANK_SELECT';" % (D + 5001))
     plain_command(FW_SB, D + 5002, 2, "Select the slot", "CARD Sx",
-                  "Selects slot x (1-4; the code accepts 0-4). Slot 0 and slot 4 do what `USB` does. `INT = CARD S` returns the selected slot. The code (`$EB57`) keeps the bank bits, "
-                  "selects the slot, reads the card id at `$C001` and, for an id of 5 or more, calls `$C010` of the selected bank (as the original expansion box ROM).",
+                  "Selects slot x (1 to 4) so that its card appears in the card window; the number can follow the letter or be in brackets, as for `CARD B`. `CARD S` with no number tells the slot selected now (`INT = CARD S`). "
+                  "`CARD S0` and `CARD S4` do the same as `USB`: they select the Superboard in slot 4 with bank 0. When the card found has an identification number of 5 or more (the Superboard has 33), its start-up routine is run.\n\n"
+                  "In the code (`$EB57`) the bank bits are kept, the slot is selected, the card id is read at `$C001` and, for an id of 5 or more, `$C010` of the selected bank is called, as in the original box ROM. The code accepts 0 to 4.",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Sx"])
+    w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'SYS_CARD_SELECT';" % (D + 5002))
     plain_command(FW_SB, D + 5003, 3, "Find and select a card type", "CARD Fx",
-                  "Searches the slots for the card with id x (0 to 254) and selects it; returns the slot (0 if not found) in `INT = CARD Fx`. Known ids: 1 standard printer, 2 thermal printer, "
-                  "3 floppy disk, 4 80 column, 5 EPROM programmer, 6 network, 33 USB firmware (always slot 4). Handler `$EBD5`, search routine `$E655`.",
+                  "Searches the four slots for a card of type x and selects it. With an integer variable in front (`INT = CARD F1`) it gives the slot where the card was found, or 0 when there is none. "
+                  "The types are: 1 standard printer card, 2 thermal printer card, 3 floppy disk card, 4 80-column card, 5 EPROM programmer, 6 network card and 33 the Superboard (always in slot 4). "
+                  "The number can follow the letter or be in brackets, as for `CARD B`.\n\nIn the code the handler is at `$EBD5` and the search routine at `$E655`; the code accepts 0 to 254.",
                   "MANUAL", SRC_SB, SBP, ["CARD", "Fx"])
+    w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'SYS_CARD_SELECT';" % (D + 5003))
     plain_command(FW_SB, D + 5004, 4, "USB command handler of bank 0", "CALL (@C010)",
                   "Bank 0 of the card ROM, at `$C010`: `LBR $C915`, the routine that handles the `USB` statement; it is meant to be reached with `USB`, `CARD S0` or `CARD S4` "
-                  "(the other banks have their own `LBR` at `$C010`: bank 1 errors, bank 2 help, ...). The USB command table starts at `$C013`.",
+                  "(the other banks have their own `LBR` at `$C010`: bank 1 errors, bank 2 help, ...). The `USB` command table starts at `$C013`.",
                   "MANUAL", SRC_SB, "Appendix B, SB ROM Bank 0", ["CALL", "(@C010)"])
     access(FW_SB, "CARD", "CARD Bx", "Select the bank of slot 4", par_=0, last=14, ev="MANUAL", src=SRC_SB, page=SBP,
            notes="Box handler `$EA69`; x from 0 to 14 (`$EA9B`).")
@@ -338,16 +483,83 @@ def generate():
            notes="Only with the Superboard bank 0 selected.")
 
     # ---- Superboard card ROM V1.0 (usb_super.bin, 8 KB, header `USB CARD V1.0`): older firmware, three jumps
-    for k, (addr, tgt, name, descr) in enumerate([
-            (0xC010, 0xC742, "Start-up of the card (V1.0)", "Called by `CARD S4` of the box (card id 33, an id of 5 or more calls `$C010`); jumps to `$C742`. Not traced."),
-            (0xC013, 0xC453, "Entry at $C013 (V1.0)", "Second jump after the header (target `$C453`); not traced."),
-            (0xC016, 0xCD00, "Entry at $C016 (V1.0)", "Third jump after the header (target `$CD00`); not traced.")], start=1):
-        cid = D + 6000 + k
-        plain_command(FW_USB10, cid, k, name, "CALL (@%04X)" % addr, descr, "INFERRED", SRC_USB10, None, ["CALL", "(@%04X)" % addr])
-        access(FW_USB10, "CALL", "CALL (@%04X)" % addr, name, ev="INFERRED", src=SRC_USB10, page="header of usb_super.bin",
-               notes="Jump `LBR $%04X` read in the ROM image (8 KB at `$C000`)." % tgt)
+    # only the first entry is kept: `$C013` is the routine that compares the typed word with the command table (it copies
+    # the table header to RAM and walks the words) and `$C016` is a short stub that saves RE, stores R9 and jumps back to
+    # `$C010`: neither is meant to be called by the user.
+    plain_command(FW_USB10, D + 6001, 1, "Start-up of the card (V1.0)", "CALL (@C010)",
+                  "Called by `CARD S4` of the box (card id 33, an id of 5 or more calls the first entry of the card); the entry jumps to the start-up routine of the card.",
+                  "INFERRED", SRC_USB10, None, ["CALL", "(@C010)"])
+    access(FW_USB10, "CALL", "CALL (@C010)", "Start-up of the card (V1.0)", ev="INFERRED", src=SRC_USB10, page="header of usb_super.bin",
+           notes="Jump `LBR $C742` read in the ROM image (8 KB at `$C000`).")
+    V10 = [  # word, jump target, name, description
+        ("PSAVE", 0xC2D9, "Save a program to the PC", "Saves the program to a file of the PC; same word as in V1.2."),
+        ("PLOAD", 0xC631, "Load a program from the PC", "Loads a program from a file of the PC; same word as in V1.2."),
+        ("DSAVE", 0xC2D9, "Save the variables to the PC", "Saves the strings and arrays to a file of the PC; same word as in V1.2."),
+        ("DLOAD", 0xC8C4, "Load the variables from the PC", "Loads the strings and arrays from a file of the PC; same word as in V1.2."),
+        ("CAT", 0xC829, "List the PC directory", "Lists the directory of the PC; same word as in V1.2. The routine holds the heading of the directory list (`DIRECTORY :`, `FILE NAME TYPE SIZE`)."),
+        ("CD", 0xC604, "Change the PC directory", "Changes the directory of the PC; same word as in V1.2. The routine holds the message `INVALID DIRECTORY`."),
+        ("SAVE", 0xC614, "Save to the PC", "Sends a fixed block of 5,760 bytes of memory to the PC through the USB port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card. The word is not in V1.2."),
+        ("LOAD", 0xCBA2, "Load from the PC", "Receives a block of 5,760 bytes from the PC through the USB port into the same fixed area of memory as `USB SAVE`, with no file name. The word is not in V1.2."),
+        ("ROM", 0xC6C2, "Work with a ROM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). Without a parameter it prints `CURRENT EPROM =` and `RAM BANK =` with the numbers; with a parameter it hands over to a routine of the Super Box ROM that was not traced, so it probably chooses the EPROM of the box. The word is not in V1.2."),
+        ("RAM", 0xC65E, "Work with a RAM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). `USB RAM (n)` selects RAM bank n, 0 to 7; a bigger number prints `INVALID RAM BANK`. Without a number it prints the current EPROM and RAM bank, as `USB ROM` does. The word is not in V1.2, which has `CARD Bx`."),
+        ("VER", 0xC88B, "Show the version", "Shows the version and the credits of the firmware (the routine holds the build text and the names of the designers); same word as in V1.2."),
+        ("MKDIR", 0xCA8F, "Create a PC directory", "Creates a directory on the PC; same word as in V1.2. The routine holds the message `COULD NOT CREATE DIRECTORY`."),
+        ("RMDIR", 0xCAF6, "Remove a PC directory", "Removes a directory on the PC; same word as in V1.2. The routine holds the message `COULD NOT DELETE DIRECTORY`."),
+        ("DEL", 0xC010, "Delete a file on the PC", "Deletes a file of the PC; same word as in V1.2. The routine holds the message `COULD NOT DELETE FILE`."),
+        ("SELECT", 0xCB9A, "Select a bank or slot", "A word that V1.2 does not have (it has `CARD Bx` and `CARD Sx`). Its table entry leads to the start-up routine of the card, the one that saves the registers and reads the word after `USB`, so `USB SELECT` probably runs like `CARD S4` (not run: da verificare)."),
+        ("OLD", 0xCB2C, "Restore the old program", "Restores the program that `NEW` or a reset cleared; same word as in V1.2. After checking for the Super Box the routine jumps into the ROM of the box, to a routine that copies a block of 96 bytes into the system variables of the computer, which fits a restore of the program pointers (not run: da verificare)."),
+        ("CLOCKON", 0xCB39, "Show the clock", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). The routine changes the interrupt vector of the processor to the routine of the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
+        ("CLOCKOFF", 0xCB4B, "Hide the clock", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). The routine puts the normal interrupt vector back, which removes the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
+        ("JOYA", 0xCB6B, "Read joystick A", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). It reads the joystick input ports of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
+        ("JOYB", 0xCC56, "Read joystick B", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). It reads the second set of joystick inputs of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
+        ("LINE", 0xCC78, "Use the line editor", "Same word as in V1.2, where without arguments it switches to the line editor of the COMX (and with five arguments it draws a line). The V1.0 routine sets a flag in RAM to 1 (the F&M screen editor tests a flag of this kind); what the V1.0 word accepts was not traced."),
+        ("SCREEN", None, "Use the screen editor", "Same word as in V1.2, where without an argument it activates the F&M screen editor (and with a colour number it sets the background). The V1.0 routine clears the same flag in RAM and shows the text `CURRENT`; what the V1.0 word accepts was not traced."),
+    ]
+    for k, (word, tgt, name, descr) in enumerate(V10, start=1):
+        cid = D + 6100 + k
+        d10 = descr
+        plain_command(FW_USB10, cid, 1 + k, name, "USB " + word, d10, "INFERRED", SRC_USB10, "table of usb_super.bin", ["USB", word])
+    # actions of the words that V1.2 documents with the same meaning (taken over as PARTIAL: the V1.0 arguments were not read)
+    for word, act in (("PSAVE", "LINK_PROG_SAVE"), ("PLOAD", "LINK_PROG_LOAD"), ("DSAVE", "LINK_DATA_SAVE"), ("DLOAD", "LINK_DATA_LOAD"),
+                      ("CAT", "DOS_DIRECTORY"), ("DEL", "DOS_DELETE")):
+        k = [w_[0] for w_ in V10].index(word) + 1
+        w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'PARTIAL', 'Same word as in V1.2; the arguments of the V1.0 word were not read.' FROM action WHERE code = '%s';" % (D + 6100 + k, act))
     access(FW_USB10, "CARD", "CARD S4", "Start-up of the card (V1.0)", par_=4, src=SRC_BOX_ROM, page="box handler $EB57",
            notes="Slot 4 of the box: the handler calls `$C010` (card id 33).")
+    # ---- bank-switched RAM card: the routines of the expansion box
+    plain_command(FW_RAM, D + 7001, 1, "Select a bank", "CARD Bm",
+                  "Finds the RAM card and selects bank m, 0 to 3. The box tries each slot in turn: it selects the slot, writes a test byte at the start of the card window and reads it back; the first slot that answers holds the card. The bank number goes into two bits of the slot latch (port 1) and is also kept in the box RAM. A number of 4 or more is a syntax error, and `NO RAM CARD` is printed when no slot answers.",
+                  "INFERRED", SRC_BOX_ROM, "box handler $EA6D", ["CARD", "Bm"])
+    w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'MEM_BANK_SELECT';" % (D + 7001))
+    plain_command(FW_RAM, D + 7002, 2, "Show the current bank", "CARD B",
+                  "With no number after the letter the box prints the number of the bank selected now, as one digit from 0 to 3 (read from the copy of the slot latch kept in the box RAM). The box manual lists a routine `WHO` for the same job, at an address that falls in the middle of the routine of `CARD Bm`; the routine that prints the bank starts elsewhere, so the manual address is probably wrong or belongs to another ROM version: da verificare.",
+                  "INFERRED", SRC_BOX_ROM, "box handler $EAF0", ["CARD", "B"])
+    access(FW_RAM, "CARD", "CARD Bm", "Select a bank", par_=0, last=3, ev="INFERRED", src=SRC_BOX_ROM, page="box handler $EA6D",
+           notes="m is 0 to 3; a bigger number is a syntax error.")
+    # ---- EPROM switchboard programs: the image starts with code at the first address of the card window
+    for fw, cid, src_page, tail in ((FW_EPS, D + 8001, "image start",
+                                     "The program begins by saving the registers and then shows the menu."),
+                                    (FW_EPS_SB, D + 8101, "image start",
+                                     "The first bytes of the image are a jump into the firmware of the Superboard, which does the opening part.")):
+        plain_command(fw, cid, 1, "Start the switchboard program", "CALL (@C000)",
+                      "Runs the program of the switchboard from the first address of the card window. " + tail + " The ROM has no card header and the `CARD` letters of the box (`S`, `T`, `P`, `B`, `Q`) do not lead to it, "
+                      "so a call of the first address is the entry that fits the code; how the person normally starts it was not documented in the sources read: da verificare.",
+                      "INFERRED", fwm.SRC_EPS, src_page, ["CALL", "(@C000)"])
+        access(fw, "CALL", "CALL (@C000)", "Start the switchboard program", ev="INFERRED", src=fwm.SRC_EPS, page=src_page,
+               notes="With the switchboard selected, so that its EPROM is in the card window.")
+    # ---- plotter: the Text and Graphics commands of the PL-80
+    for k, (grp, name, syn, descr, ev, page) in enumerate(PLOTTER_COMMANDS, start=1):
+        src = SRC_PL_FOLDER if ev == "MANUAL" else SRC_PL_DPL if "DPL" in page else SRC_PL_EMMA if "Emma" in page else SRC_PL_DEMO
+        w(row("firmware_language_command", dict(id=D + 8000 + k, firmware_id=FW_PLOT, group_name=grp, position=k, name=name, syntax=syn,
+                                                description=descr, evidence=ev, source_id=src, page=page)))
+    # General syntax of the plotter: how a command reaches it (shown as the table of values)
+    for k_, (nm, notes_) in enumerate((
+            ("Sending a command", "1. Switch the printer on with `CALL (@C070)`, so that the control codes are sent as they are (`CALL (@C060)` shows them as hex). 2. Send the codes of the Text commands, for example with `PRINT CHR$(18)`; the code 18 enters graphics mode. "
+                                  "3. In graphics mode send one command per line: a letter, its numbers separated by commas, and a line feed. 4. Send `T` to return to text mode. 5. Switch the printer off with `CALL (@C050)`. Inferred from the demonstration programs."),
+            ("Text command", "A control code sent as one character: `CHR$(n)` with n from 8 to 27 (see the list of the Text commands). `FF` and `ESC` are followed by a number written in decimal digits."),
+            ("Graphics command", "One letter followed by numbers separated by commas and ended by a line feed, for example `D 100,50`; the letters are listed in the Graphics commands.")), start=1):
+        w(row("parameter_kind", dict(id=D + 900 + 10 * (FW_PLOT - D) + k_, firmware_id=FW_PLOT, code=["SEQUENCE", "TEXT_CODE", "GRAPHICS_COMMAND"][k_ - 1], name=nm,
+                                     nature="FREE_TEXT", type_class_id=None, radix=None, digits_kept=None, notes=notes_)))
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

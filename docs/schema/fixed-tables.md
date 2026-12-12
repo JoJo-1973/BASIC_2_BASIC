@@ -32,7 +32,7 @@ Found automatically for entries (not keywords); the entry page lists them under 
 5. sound statements with an encoding of the notes -> musical notes (parameter `table_kind_id`);
 6. operators -> operator precedence (forms with `precedence`);
 7. variable assignment (LET, =, READ, INPUT), the FOR loop variable, creation and deletion of variables (DIM, CLEAR) -> variables in memory (actions VAR_LET, IO_INPUT, FLOW_FOR, FLOW_NEXT, VAR_DIM, VAR_CLEAR);
-8. jumps to program lines (also RUN n, LIST n, CONTINUE, RETURN) and saving/loading programs, not generic memory blocks -> program in memory (actions FLOW_GOTO, FLOW_GOSUB, PROG_RUN, PROG_LIST, FLOW_CONTINUE, FLOW_RETURN, TAPE_SAVE, TAPE_LOAD).
+8. jumps to program lines (also RUN n, LIST n, CONTINUE, RETURN) and saving/loading programs, not generic memory blocks -> program in memory (actions FLOW_GOTO, FLOW_GOSUB, PROG_RUN, PROG_LIST, FLOW_CONTINUE, FLOW_RETURN, TAPE_PROG_SAVE, TAPE_PROG_LOAD, DISK_PROG_SAVE, DISK_PROG_LOAD, LINK_PROG_SAVE, LINK_PROG_LOAD).
 
 The action rules are in `action_table_kind` (`data/base.sql`, 25 rows); `form_table_kind` adds the links the rules cannot see (empty today). FOR, GOSUB and DEF FN entries show CONTROL_STRUCTURES by the same rule (`control-structures.md`).
 

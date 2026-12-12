@@ -61,7 +61,7 @@ INSERT INTO action_group (id, code, name) VALUES
  (6,'VARIABLES','Variables and arrays'),
  (7,'SCREEN','Screen'),
  (8,'MEMORY','Memory and machine code'),
- (9,'TAPE','Tape and disk'),
+ (9,'STORAGE','Storage and devices'),
  (10,'RANDOM','Random numbers'),
  (11,'STRING','Strings'),
  (12,'LOGIC','Logical operators'),
@@ -80,14 +80,13 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (4,'PLOT_BOX','Draw a filled rectangle',1,NULL),
  (5,'PLOT_CIRCLE','Draw a circle',1,NULL),
  (6,'PLOT_ELLIPSE','Draw an ellipse',1,NULL),
- (7,'DISK_DIRECTORY','Show the disk contents',9,NULL),
+ (7,'DOS_DIRECTORY','Show the directory',9,'Disk operating system command.'),
  (8,'IO_INPUT','Read values from the keyboard',2,NULL),
  (9,'MATH_SIN','Sine',3,NULL),
  -- input/output
  (20,'IO_PRINT','Write to the screen',2,NULL),
  (21,'IO_KEY','Read a key without waiting',2,'Gives the character of the key pressed, or nothing'),
  (22,'IO_FORMAT','Format of the displayed numbers',2,'Number of significant digits or decimal places'),
- (23,'IO_PRINTER','Send the output to the printer',2,NULL),
  (24,'IO_POSITION','Output from a given position',2,'Position of the next item on the display'),
  -- flow control
  (30,'FLOW_GOTO','Jump to a line',4,NULL),
@@ -116,11 +115,6 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (71,'MEM_PEEK','Read a byte from memory',8,NULL),
  (72,'MEM_CALL','Call a machine code routine',8,NULL),
  -- tape
- (80,'TAPE_SAVE','Save the program',9,NULL),
- (81,'TAPE_LOAD','Load the program',9,NULL),
- (82,'TAPE_VERIFY','Verify a recording',9,NULL),
- (83,'TAPE_SAVE_DATA','Save variables',9,NULL),
- (84,'TAPE_LOAD_DATA','Load variables',9,NULL),
  -- random numbers
  (90,'RND_SEED','Seed the random numbers',10,NULL),
  (91,'RND_VALUE','Random number',10,NULL),
@@ -183,8 +177,6 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (169,'STR_FROM_CODES','String built from character codes',11,'All the characters at once, e.g. from an array'),
  -- program, disk and session
  (170,'PROG_BREAK','Interrupt the running program',5,NULL),
- (171,'PROG_RENAME','Rename the program',5,NULL),
- (172,'DISK_DELETE','Delete a saved program',9,NULL),
  (173,'SESSION_START','Start a session',16,'Sign on to a time-sharing system'),
  (174,'SESSION_END','End a session',16,NULL),
  (175,'PROG_LENGTH','Size of the program',5,NULL),
@@ -256,8 +248,6 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (237,'FILE_SET_WRITE_POINTER','Set the write pointer',9,'Sets the write pointer of a random-access text file.'),
  (238,'FILE_GET_READ_POINTER','Get the read pointer',9,'Puts the read pointer in a variable.'),
  (239,'FILE_GET_WRITE_POINTER','Get the write pointer',9,'Puts the write pointer in a variable.'),
- (240,'DISK_SAVE_MEMORY','Save a memory range to disk',9,'Saves a machine-code program or a block of memory.'),
- (241,'DISK_RESET','Reset the disk system',9,'Initialises the DOS after a reset or an error.'),
  -- COMX expansion box (CARD command)
  (242,'SYS_CARD_SELECT','Select an expansion card slot',17,'Makes the card in a given slot (1-4) the current one: printer, RAM, 80-column or disk interface; an empty slot is an error'),
  (243,'MEM_BANK_SELECT','Select a memory bank',8,'Chooses one of the banks of a bank-switched RAM card'),
@@ -273,8 +263,135 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (252,'SYS_MONITOR','Enter the machine-code monitor',17,'Calls the monitor program of the machine'),
  (253,'SCREEN_CASE_MODE','Choose how upper and lower case are used',7,'Selects whether letters are typed and shown in upper or lower case, and which of the two is obtained with the shift key'),
  (254,'IO_FUNCTION_KEYS_ON','Switch the function keys on',2,'Activates the keys that type a whole word each'),
- (255,'IO_FUNCTION_KEYS_OFF','Switch the function keys off',2,'Deactivates the keys that type a whole word each: they give their normal characters again'),
- (256,'IO_JOYSTICK_ENABLE','Switch the joysticks on',2,'Activates the joystick interface so that the joystick functions can be read');
+ (255,'IO_FUNCTION_KEYS_OFF','Switch the function keys off',2,'Deactivates the keys that type a whole word each: they give their normal characters again');
+
+-- Storage and devices (2026-12-12): TAPE_/DISK_/LINK_ x PROG/DATA/MEMORY x SAVE/LOAD/VERIFY (27), DOS_*, HW_*.
+INSERT INTO action (id, code, name, group_id, description) VALUES
+ (257,'TAPE_PROG_SAVE','Save the program on tape',9,'Save the program to a sequential-access device (cassette, punched tape). Family PROG_SAVE.'),
+ (258,'TAPE_PROG_LOAD','Load the program from tape',9,'Load the program from a sequential-access device (cassette, punched tape). Family PROG_LOAD.'),
+ (259,'TAPE_PROG_VERIFY','Verify the program on tape',9,'Verify the program from a sequential-access device (cassette, punched tape). Family PROG_VERIFY.'),
+ (260,'TAPE_DATA_SAVE','Save the variables on tape',9,'Save the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) to a sequential-access device (cassette, punched tape). Family DATA_SAVE.'),
+ (261,'TAPE_DATA_LOAD','Load the variables from tape',9,'Load the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a sequential-access device (cassette, punched tape). Family DATA_LOAD.'),
+ (262,'TAPE_DATA_VERIFY','Verify the variables on tape',9,'Verify the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a sequential-access device (cassette, punched tape). Family DATA_VERIFY.'),
+ (263,'TAPE_MEMORY_SAVE','Save the memory on tape',9,'Save a range of memory to a sequential-access device (cassette, punched tape). Family MEMORY_SAVE.'),
+ (264,'TAPE_MEMORY_LOAD','Load the memory from tape',9,'Load a range of memory from a sequential-access device (cassette, punched tape). Family MEMORY_LOAD.'),
+ (265,'TAPE_MEMORY_VERIFY','Verify the memory on tape',9,'Verify a range of memory from a sequential-access device (cassette, punched tape). Family MEMORY_VERIFY.'),
+ (266,'DISK_PROG_SAVE','Save the program on disk',9,'Save the program to a random-access device (floppy, microdrive, hard disk). Family PROG_SAVE.'),
+ (267,'DISK_PROG_LOAD','Load the program from disk',9,'Load the program from a random-access device (floppy, microdrive, hard disk). Family PROG_LOAD.'),
+ (268,'DISK_PROG_VERIFY','Verify the program on disk',9,'Verify the program from a random-access device (floppy, microdrive, hard disk). Family PROG_VERIFY.'),
+ (269,'DISK_DATA_SAVE','Save the variables on disk',9,'Save the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) to a random-access device (floppy, microdrive, hard disk). Family DATA_SAVE.'),
+ (270,'DISK_DATA_LOAD','Load the variables from disk',9,'Load the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a random-access device (floppy, microdrive, hard disk). Family DATA_LOAD.'),
+ (271,'DISK_DATA_VERIFY','Verify the variables on disk',9,'Verify the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a random-access device (floppy, microdrive, hard disk). Family DATA_VERIFY.'),
+ (272,'DISK_MEMORY_SAVE','Save the memory on disk',9,'Save a range of memory to a random-access device (floppy, microdrive, hard disk). Family MEMORY_SAVE.'),
+ (273,'DISK_MEMORY_LOAD','Load the memory from disk',9,'Load a range of memory from a random-access device (floppy, microdrive, hard disk). Family MEMORY_LOAD.'),
+ (274,'DISK_MEMORY_VERIFY','Verify the memory on disk',9,'Verify a range of memory from a random-access device (floppy, microdrive, hard disk). Family MEMORY_VERIFY.'),
+ (275,'LINK_PROG_SAVE','Save the program on link',9,'Save the program to a device that is neither (network, modem, PC link). Family PROG_SAVE.'),
+ (276,'LINK_PROG_LOAD','Load the program from link',9,'Load the program from a device that is neither (network, modem, PC link). Family PROG_LOAD.'),
+ (277,'LINK_PROG_VERIFY','Verify the program on link',9,'Verify the program from a device that is neither (network, modem, PC link). Family PROG_VERIFY.'),
+ (278,'LINK_DATA_SAVE','Save the variables on link',9,'Save the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) to a device that is neither (network, modem, PC link). Family DATA_SAVE.'),
+ (279,'LINK_DATA_LOAD','Load the variables from link',9,'Load the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a device that is neither (network, modem, PC link). Family DATA_LOAD.'),
+ (280,'LINK_DATA_VERIFY','Verify the variables on link',9,'Verify the variables area, unstructured (like SAVE ... DATA of the ZX Spectrum, not file access) from a device that is neither (network, modem, PC link). Family DATA_VERIFY.'),
+ (281,'LINK_MEMORY_SAVE','Save the memory on link',9,'Save a range of memory to a device that is neither (network, modem, PC link). Family MEMORY_SAVE.'),
+ (282,'LINK_MEMORY_LOAD','Load the memory from link',9,'Load a range of memory from a device that is neither (network, modem, PC link). Family MEMORY_LOAD.'),
+ (283,'LINK_MEMORY_VERIFY','Verify the memory on link',9,'Verify a range of memory from a device that is neither (network, modem, PC link). Family MEMORY_VERIFY.'),
+ (284,'DOS_DELETE','Delete a file',9,'Disk operating system command.'),
+ (286,'DOS_RESET','Reset the disk system',9,'Disk operating system command.'),
+ (287,'DOS_RENAME','Rename a file',9,'Disk operating system command.'),
+ (288,'HW_PRINTER_ON','Switch the printer on',9,'Switches the printer on, so that the output goes to it; variants (line feed, TV display, special characters) in the notes of the form.'),
+ (289,'HW_PRINTER_OFF','Switch the printer off',9,'Switches the printer off; variants (with or without line feed) in the notes of the form.'),
+ (290,'HW_PRINTER_MODE','Set the mode of the printer',9,'Selects a mode of the printer (text, special characters, TV display).'),
+ (291,'HW_PRINTER_TEST','Test the printer',9,'Runs the self-test of the printer.'),
+ (292,'HW_JOYSTICK_ENABLE','Switch the joysticks on',9,'Activates the joystick interface so that the joystick functions can be read');
+INSERT INTO action (id, code, name, group_id, description) VALUES
+ (293,'PRINTER_PRINT','Print text on the printer',9,'Writes values to the printer (LPRINT, PRINT# to the printer), as IO_PRINT does on the screen.'),
+ (294,'PRINTER_LIST','List the program on the printer',9,'Prints the listing of the program (LLIST, LIST# to the printer).'),
+ (295,'PRINTER_DUMP','Dump memory on the printer',9,'Prints the contents of a range of memory.'),
+ (296,'PRINTER_COPY_SCREEN','Copy the screen to the printer',9,'Hardcopy of the screen on paper (COPY).');
+-- Actions requested by the COMX-35 chat for the Superboard 2.0 (2026-12-12).
+INSERT INTO action (id, code, name, group_id, description) VALUES
+ (297,'DOS_CHDIR','Change the current directory',9,'Disk or PC file system.'),
+ (298,'DOS_MKDIR','Create a directory',9,NULL),
+ (299,'DOS_RMDIR','Remove a directory',9,NULL),
+ (300,'DOS_PROTECT','Protect files against writing and deletion',9,NULL),
+ (301,'DOS_UNPROTECT','Remove the protection of files',9,NULL),
+ (302,'DOS_FORMAT','Format a disk',9,NULL),
+ (303,'DOS_LABEL','Set the name of a disk',9,NULL),
+ (304,'DOS_COPY_FILE','Copy a file',9,NULL),
+ (305,'DOS_COPY_DISK','Copy a whole disk',9,NULL),
+ (306,'DOS_COMPARE_FILES','Compare two files',9,NULL),
+ (307,'PROG_RECALL','Restore the program erased by NEW or by a reset',5,NULL),
+ (308,'PLOT_POINT','Plot a point',1,NULL),
+ (309,'MEM_DUMP','Show a dump of memory on the screen',8,NULL),
+ (310,'NVRAM_PUT','Store a value under a key in the non-volatile RAM',9,'Keyed storage in the non-volatile RAM of a card.'),
+ (311,'NVRAM_GET','Read a value from the non-volatile RAM',9,NULL),
+ (312,'NVRAM_DELETE','Delete a key from the non-volatile RAM',9,NULL),
+ (313,'NVRAM_CLEAR','Clear the non-volatile RAM',9,NULL),
+ (314,'NVRAM_LIST','List the contents of the non-volatile RAM',9,NULL),
+ (315,'NVRAM_SET_START','Choose what the non-volatile RAM starts at power-on',9,NULL),
+ (316,'NVRAM_BACKUP','Save the non-volatile RAM to a file',9,NULL),
+ (317,'NVRAM_RESTORE','Restore the non-volatile RAM from a file',9,NULL),
+ (318,'NET_URL_GET','Fetch the contents of a URL',9,NULL),
+ (319,'NET_URL_SHOW','Show a URL',9,NULL),
+ (320,'NET_BROWSER','Open the browser',9,NULL),
+ (321,'NET_EMAIL','Send or read e-mail',9,NULL),
+ (322,'NET_ONLINE','Set or read the online state',9,NULL),
+ (323,'TIME_CLOCK_SHOW','Show the clock on the screen',18,NULL),
+ (324,'TIME_DATE_SET','Set the date',18,NULL),
+ (325,'TIME_DATE_GET','Read the date',18,NULL),
+ (326,'TIME_TIME_SET','Set the time of day',18,NULL),
+ (327,'TIME_TIME_GET','Read the time of day',18,NULL),
+ (328,'SYS_HELP','Show the help',17,NULL),
+ (329,'SYS_HISTORY','Show or recall the lines typed before',17,NULL),
+ (330,'SYS_SETTINGS_SHOW','Show the system settings',17,NULL),
+ (331,'SYS_SETTINGS_SET','Change a system setting',17,'Display, start-up message, tune, character set.'),
+ (332,'SYS_SETTINGS_RESET','Restore the default system settings',17,NULL),
+ (333,'SYS_RUN_PROGRAM','Run a program built into the firmware',17,'A game or a utility held in the ROM.'),
+ (334,'SYS_EASTER_EGG','Print a hidden text',17,'A token that only prints a message of the authors.'),
+ (335,'IO_Q_SET','Set the Q output line of the processor',2,NULL),
+ (336,'IO_Q_GET','Read the Q output line of the processor',2,NULL),
+ (337,'IO_EF_READ','Read an EF input flag of the processor',2,NULL),
+ (338,'SCREEN_REM_LIGHT','Change the colour of the REM lines',7,NULL),
+ (339,'SCREEN_REM_HIDE','Hide the numbers of the REM lines',7,NULL),
+ (340,'SCREEN_FLASH_MODE','Choose whether the screen is switched off while the display is changed',7,NULL);
+INSERT INTO action (id, code, name, group_id, description) VALUES
+ (341,'NET_HIGHSCORE_SYNC','Synchronise the high scores with the server',9,NULL),
+ (342,'DOS_IMAGE_WRITE','Write a disk image to a floppy',9,NULL),
+ (343,'DOS_IMAGE_READ','Read a floppy into a disk image',9,NULL),
+ (344,'DOS_IMAGE_CHECK','Check a disk image',9,NULL),
+ (345,'HW_CLOCK_SET_BIT','Set a bit of the register of the clock chip',9,NULL),
+ (346,'SYS_VERSION_SHOW','Show the version of the firmware',17,NULL),
+ (347,'SYS_FUNCTION_SELECT','Run a function of a card chosen by a number',17,'Selector call: the number says which routine of the card runs.'),
+ (348,'SYS_CARD_START','Start the firmware of a card',17,'Initialises the card or starts its handler.'),
+ (349,'SCREEN_GRAPHIC_MODE','Choose the graphic screen or go back to text',7,NULL),
+ (350,'SCREEN_VIDEO_SWITCH','Switch the TV picture on or off',7,NULL),
+ (351,'MEM_BANK_GET','Read the number of the selected memory bank',8,NULL);
+UPDATE action SET family = 'PROG_SAVE' WHERE id = 257;
+UPDATE action SET family = 'PROG_LOAD' WHERE id = 258;
+UPDATE action SET family = 'PROG_VERIFY' WHERE id = 259;
+UPDATE action SET family = 'DATA_SAVE' WHERE id = 260;
+UPDATE action SET family = 'DATA_LOAD' WHERE id = 261;
+UPDATE action SET family = 'DATA_VERIFY' WHERE id = 262;
+UPDATE action SET family = 'MEMORY_SAVE' WHERE id = 263;
+UPDATE action SET family = 'MEMORY_LOAD' WHERE id = 264;
+UPDATE action SET family = 'MEMORY_VERIFY' WHERE id = 265;
+UPDATE action SET family = 'PROG_SAVE' WHERE id = 266;
+UPDATE action SET family = 'PROG_LOAD' WHERE id = 267;
+UPDATE action SET family = 'PROG_VERIFY' WHERE id = 268;
+UPDATE action SET family = 'DATA_SAVE' WHERE id = 269;
+UPDATE action SET family = 'DATA_LOAD' WHERE id = 270;
+UPDATE action SET family = 'DATA_VERIFY' WHERE id = 271;
+UPDATE action SET family = 'MEMORY_SAVE' WHERE id = 272;
+UPDATE action SET family = 'MEMORY_LOAD' WHERE id = 273;
+UPDATE action SET family = 'MEMORY_VERIFY' WHERE id = 274;
+UPDATE action SET family = 'PROG_SAVE' WHERE id = 275;
+UPDATE action SET family = 'PROG_LOAD' WHERE id = 276;
+UPDATE action SET family = 'PROG_VERIFY' WHERE id = 277;
+UPDATE action SET family = 'DATA_SAVE' WHERE id = 278;
+UPDATE action SET family = 'DATA_LOAD' WHERE id = 279;
+UPDATE action SET family = 'DATA_VERIFY' WHERE id = 280;
+UPDATE action SET family = 'MEMORY_SAVE' WHERE id = 281;
+UPDATE action SET family = 'MEMORY_LOAD' WHERE id = 282;
+UPDATE action SET family = 'MEMORY_VERIFY' WHERE id = 283;
 
 COMMIT;
 
@@ -334,7 +451,7 @@ SELECT a.id, k.id FROM action a JOIN table_kind k ON
   OR (a.code IN ('VAR_LET', 'IO_INPUT', 'FLOW_FOR', 'FLOW_NEXT', 'VAR_DIM', 'VAR_CLEAR', 'DATA_READ')
       AND k.code = 'VARIABLE_LAYOUT')
   OR (a.code IN ('FLOW_GOTO', 'FLOW_GOSUB', 'FLOW_ON_GOTO', 'PROG_RUN', 'PROG_LIST', 'FLOW_CONTINUE', 'FLOW_RETURN',
-                 'TAPE_SAVE', 'TAPE_LOAD') AND k.code = 'PROGRAM_LAYOUT')
+                 'TAPE_PROG_SAVE', 'TAPE_PROG_LOAD', 'DISK_PROG_SAVE', 'DISK_PROG_LOAD', 'LINK_PROG_SAVE', 'LINK_PROG_LOAD') AND k.code = 'PROGRAM_LAYOUT')
   OR (a.code IN ('FLOW_FOR', 'FLOW_NEXT', 'FLOW_GOSUB', 'FLOW_RETURN', 'FN_DEFINE', 'FN_CALL', 'FN_END')
       AND k.code = 'CONTROL_STRUCTURES');
 
