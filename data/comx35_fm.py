@@ -41,7 +41,7 @@ SOURCES = [
 LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind="LAYER", author="F&M",
              year=None,
              notes="An extension of the COMX-35 BASIC V1.00 written by F&M (copyright text and name `S.T.J. DE BRUYN` in the program), loaded from "
-                   "tape or EPROM and started with `CALL (@5000)`; `RT` and the space bar restart the BASIC without it, `CALL (@5000)` brings it back "
+                   "tape or EPROM and started with `CALL (@5000)`; `RT` and the [[SPACE]] bar restart the BASIC without it, `CALL (@5000)` brings it back "
                    "with the program that is in memory. It adds 29 words (numbers 1-34 in the manual's list, with gaps for the changed words "
                    "READY, LIST, DEFUS, COLOR and EDIT), a screen editor with joystick cursor, [[CNTL]] function keys and the commands for the "
                    "printer, the TURBO tape system (TOS) and the F&M JOY-CARD. **Storage (INFERRED from the three example tape files and from the "
@@ -49,7 +49,7 @@ LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind=
                    "`USR (@hhhh)` (the functions POINT, TYP, JOY1 and JOY2, which carry a flag byte `$01` in the word table), where hhhh is the handler address of the word table, and shown again as the word when the program is listed.** The "
                    "COMX words keep their values (128 REM... 240 KEY). Programs written with the COMX BASIC load with BLOAD; a program saved with "
                    "BSAVE holds the BASIC part only, not F&M BASIC (which must be loaded again).")
-DIALECT = dict(id=DIALECT_FM, code="COMX35_FM_BASIC_V200", name="F&M BASIC V2.00", version="V2.00", author="F&M", year=None,
+DIALECT = dict(id=DIALECT_FM, code="COMX35_FM_BASIC_V200", name="F&M BASIC", version="V2.00", author="F&M", year=None,
                notes="The COMX-35 BASIC V1.00 core plus the F&M layer. A dialect derived from COMX BASIC V1.00 (the taxonomy chat decides its place in the tree).")
 
 # (number in the manual's list, word, handler address from the table at $4BC7, kind, storage)
@@ -96,25 +96,24 @@ def paren(*params):
 # Calls of the printer card ROM that the handlers make (read in the image 2026-12-05, INFERRED). The handler addresses of the word table are run-time
 # addresses: in the image the code of the words from MON to CDUMP lies `$8D` higher (image address = table address + `$8D`).
 CARD_CALLS = {
-    "MON": "Its handler is a call of the card entry `$C10F` (memory modify).",
-    "PTEST": "Its handler is a call of the card entry `$C0E0` (PTEST).",
-    "P-OFF": "Standard card (id 1): call of `$C050` (PMODE0); thermal card: call of `$C106`.",
-    "P-ON": "Its handler is a call of the card entry `$C060` (PMODE1).",
-    "PLIST": "Calls `$C080` (printer and TV), then the LIST handler `$5AF8`, then `$C050` (thermal card: `$C106`).",
-    "CLIST": "Thermal card (the compressed list): calls `$C0D0`.",
-    "PT-ON": "Its handler is a call of the card entry `$C080` (PMODE3).",
-    "PC-ON": "Thermal card only (it looks for card id 2 first): calls `$C0D0`.",
-    "DUMP": "Calls `$C0C0` (the memory dump of the parallel card).",
-    "CDUMP": "Calls the thermal ROM routine `$C1D7` (the target of the entry `$C100`) directly.",
-    "CARD": "Parses the sub-command and calls the expansion box handler `$E817` (the box CARD statement).",
+    "MON": "It calls the memory-modify routine of the printer card ROM.",
+    "PTEST": "It calls the test routine of the printer card ROM.",
+    "P-OFF": "Standard card (id 1): switches the printer off through the card ROM (PMODE0); thermal card: its own routine.",
+    "P-ON": "It calls the PMODE1 routine of the printer card ROM.",
+    "PLIST": "Switches the printer and TV on through the card ROM, runs LIST, then switches the printer off again (thermal card: its own routine).",
+    "CLIST": "Thermal card (the compressed list): it calls the card ROM.",
+    "PT-ON": "It calls the PMODE3 routine of the printer card ROM.",
+    "PC-ON": "Thermal card only (it looks for card id 2 first): it calls the card ROM.",
+    "DUMP": "It calls the memory dump of the parallel card ROM.",
+    "CDUMP": "It calls the screen dump routine of the thermal printer ROM directly.",
+    "CARD": "Parses the sub-command and hands it to the CARD statement of the expansion box.",
 }
 
 
 def word_note(word):
     w = next(x for x in WORD_TABLE if x[1] == word)
-    st = {"CALL": "CALL (@%04X)" % w[2], "USR": "USR (@%04X)" % w[2]}.get(w[4], "the handler at $%04X" % w[2])
-    note = ("Number %d in the manual's word list (LIJST 2); handler at `$%04X` in the word table of the program (read in the image). "
-            "Stored in a program as `%s` (INFERRED, see the layer notes)." % (w[0], w[2], st))
+    st = {"CALL": "a `CALL` of the handler of the word", "USR": "a `USR` of the handler of the word"}.get(w[4], "the handler of the word")
+    note = ("Number %d in the manual's word list (LIJST 2). Stored in a program as %s (INFERRED, see the layer notes)." % (w[0], st))
     if word in CARD_CALLS:
         note += " " + CARD_CALLS[word]
     return note
@@ -134,7 +133,7 @@ ENTRIES = [
     E("EDIT", "STATEMENT",
       "Brings line X back for correction: the line is shown with the cursor on its first digit and can be corrected with the joystick and the [[CNTL]] keys; "
       "CR puts the line back in memory.", None, notes="REPLACE"),  # filled below from the core entry
-    E("LIST", "STATEMENT", "Lists the program as the COMX LIST does; the listing stops and goes on again with the space bar.", None, notes="REPLACE"),
+    E("LIST", "STATEMENT", "Lists the program as the COMX LIST does; the listing stops and goes on again with the [[SPACE]] bar.", None, notes="REPLACE"),
     E("POINT", "FUNCTION", "Gives the ASCII code of the character that is on the screen at position x,y.",
       [F(S(K("POINT"), *paren(P("x", NUM, att=True), P("y", NUM))), ret=INTR, actions=[("SCREEN_READ_CHAR", "FULL", None)], orig="POINT (X,Y)",
          par=dict(x=dict(descr="Column.", error="E74"), y=dict(descr="Row.")))],
@@ -194,7 +193,7 @@ ENTRIES = [
     E("F-ON", "STATEMENT", "Switches the function keys ([[CNTL]]) on.", [F(S(K("F-ON")), actions=[("IO_FUNCTION_KEYS_ON", "FULL", None)], orig="F-ON")], notes=word_note("F-ON"), usage=None),
     E("MON", "STATEMENT", "Calls the monitor (for the owners of a printer card with a monitor).", [F(S(K("MON")), actions=[("SYS_MONITOR", "FULL", None)], orig="MON")],
       notes=word_note("MON"), usage=None),
-    E("CARD", "STATEMENT", "Appears in the list as the word that replaces POUT of the COMX BASIC; the manual does not describe it.",
+    E("CARD", "STATEMENT", "Takes the place of POUT of the COMX BASIC; it is the CARD statement of the expansion box (`CARD Sn` selects a slot).",
       [F(S(K("CARD")), actions=[("SYS_CARD_SELECT", "PARTIAL", "Syntax not described in the F&M manual; the expansion box CARD Sn selects a slot.")], orig="CARD", ev="INFERRED")],
       notes=word_note("CARD") + " The syntax and effect are not described (open question): the card statement of the expansion box is `CARD Sn`, `CARD Tm`...", usage=None),
     E("PTEST", "STATEMENT", "Self test of the printer.", [F(S(K("PTEST")), actions=[("HW_PRINTER_TEST", "PARTIAL", "Test of the printer card.")], orig="PTEST")],
@@ -277,14 +276,14 @@ TABLES = [
       ("CNTL-U", "RUN", "$44B5"), ("CNTL-V", "VOLUME", "$44B6"), ("CNTL-X", "BLOAD", "$44B8"), ("CNTL-Y", "COLOR", "$44B9"), ("CNTL-Z", "BSAVE", "$44BA")]),
 ]
 POINTERS = [  # name, address (fixed), points_to
-    ("START", 0x5000, "Entry of F&M BASIC: `CALL (@5000)` starts it, after loading and after RT and the space bar."),
+    ("START", 0x5000, "Entry of F&M BASIC: `CALL (@5000)` starts it, after loading and after RT and the [[SPACE]] bar."),
     ("IMAGE_START", 0x4800, "Start of the 8 KB image of the program in RAM (`$4800-$67FF`; INFERRED from the position of the banner in the image)."),
     ("WORD_TABLE", 0x4BC7, "Table of the 34 words: four hex digits (handler address) and the word, 10 bytes each."),
     ("FUNCTION_KEYS", 0x44A1, "Table of the words of the function keys, one byte per key [[CNTL + A]] (`$44A1`) to [[CNTL + Z]] (`$44BA`)."),
 ]
 OPEN_QUESTIONS = [
     ("How exactly are the new words stored? The three example tape files show `CALL (@6265)`, `CALL (@5E01)` and `USR (@5E8D)`, so the numbers 1-34 of the manual's list seem to be only an index of the word table, not tokens. The word table marks POINT, TYP, JOY1 and JOY2 with a byte `$01` after the word (the functions: they use USR); only TYP is confirmed by an example file. Does the listing show the word again, and what are the other bytes after the words (`$00 $01` after TYP)?", 0, None),
-    ("The word table also has READY, LIST, DEFUS, COLOR and EDIT with handlers of their own: what do the handlers of DEFUS and COLOR change? Only LIST (stops with the space bar) and EDIT are described in the manual.", 0, None),
+    ("The word table also has READY, LIST, DEFUS, COLOR and EDIT with handlers of their own: what do the handlers of DEFUS and COLOR change? Only LIST (stops with the [[SPACE]] bar) and EDIT are described in the manual.", 0, None),
     ("CARD replaces POUT in the list of the manual but is not described. Is it the card statement of the expansion box (CARD Sn, T, P, B...), and what happened to POUT and TOUT of the COMX BASIC (not in the manual's list)?", 1,
      "The handler of CARD (`$5D5F`) parses its argument and calls the box handler `$E817`, so it is the statement of the expansion box. What happened to POUT and TOUT is not known."),
     ("Syntax of JOY1, JOY2 and TYP in a program: the manual gives no argument for them; the example file of TYP stores `USR (@5E8D)` without argument.", 0, None),
@@ -367,10 +366,10 @@ def generate():
         rep = e.get("_core")
         cat = c.CATEGORY[e["cat"]]
         if rep:
-            idx, addr = next((x[0], x[2]) for x in WORD_TABLE if x[1] == e["name"])
-            note = ("Number %d in the manual's word list; the table of the program has its own handler at `$%04X` for this COMX word. " % (idx, addr))
+            idx = next(x[0] for x in WORD_TABLE if x[1] == e["name"])
+            note = ("Number %d in the manual's word list; the program has its own handler for this COMX word. " % idx)
             if e["name"] == "LIST":
-                diffn = "The listing stops and goes on again with the space bar."
+                diffn = "The listing stops and goes on again with the [[SPACE]] bar."
             else:
                 diffn = ("Shows line X with the cursor on its first digit and corrects it with the joystick and the [[CNTL]] keys of the screen editor; CR puts the line back "
                          "in memory (the COMX EDIT opens the line for character editing).")
@@ -389,7 +388,7 @@ def generate():
             form_ids[k] = fid
             ret = f["ret"]
             w(row("syntax_form", dict(id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"], original_syntax=f["orig"],
-                                      source_id=SRC_MAN, page=f["page"], return_type_id=c.DATA_TYPE_ID[ret[0]] if ret else None,
+                                      source_id=SRC_MAN, page=f["page"] or "p. 1-4", return_type_id=c.DATA_TYPE_ID[ret[0]] if ret else None,
                                       return_min=ret[1] if ret else None, return_max=ret[2] if ret else None, precedence=None,
                                       associativity=None, operator_class_id=None, evidence=f["ev"])))
             par_ids = {}
@@ -411,7 +410,7 @@ def generate():
                                       cause=er["cause"], verified=0, position=pos)))
         for pos, ex in enumerate(e["examples"], start=1):
             w(row("example", dict(entry_id=eid, form_id=form_ids[ex["form"] or 1], machine_id=None, position=pos, title=ex["title"],
-                                  description=ex["description"], code=ex["code"], expected_result=ex["expected"], verified=0,
+                                  description=ex["description"] or ex["title"].rstrip(".") + ".", code=ex["code"], expected_result=ex["expected"], verified=0,
                                   source_id=SRC_MAN, page=ex["page"])))
     for k, (text, res, nt) in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=L_FM, machine_id=None, position=k, question=text, resolved=res, notes=nt)))

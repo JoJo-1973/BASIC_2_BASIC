@@ -6,8 +6,8 @@
 <title>Diagnostics · Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,11 +45,11 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">7</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">80</td></tr>
+      <td class="num">88</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">178</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">47</td></tr>
+      <td class="num">50</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">484</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
@@ -57,9 +57,9 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">87</td></tr>
+      <td class="num">1</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">917</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">842</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>7</small></h2>
@@ -93,8 +93,8 @@
   <p class="note">Casio FX-700P BASIC</p>
 </div>
 
-<h2 id="examples">Examples <small>80</small></h2>
-<h3>Examples to verify <small>80</small></h3>
+<h2 id="examples">Examples <small>88</small></h2>
+<h3>Examples to verify <small>88</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -140,7 +140,7 @@
 50 PRINT B</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></td>
       <td>Count down</td>
-      <td><code class="diag-code">10 FOR I=10 TO 1 STEP -1
+      <td><code class="diag-code">10 FOR I=3 TO 1 STEP -1
 20 PRINT I
 30 NEXT I</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></td>
@@ -166,6 +166,11 @@
 40 END
 100 A=A*A
 110 RETURN</code></td></tr>
+  <tr><td class="name"><a href="../entries/GOSUB-100013.html">GOSUB</a></td>
+      <td>Subroutine in another area <small>(Program area)</small></td>
+      <td><code class="diag-code">10 GOSUB #1
+20 PRINT &#34;BACK&#34;
+30 END</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-100011.html">GOTO</a></td>
       <td>Computed jump <small>(Line)</small></td>
       <td><code class="diag-code">10 INPUT A
@@ -372,6 +377,10 @@ TAN 45</code></td></tr>
   <tr><td class="name"><a href="../entries/plus-100050.html">+</a></td>
       <td>Addition <small>(Addition)</small></td>
       <td><code class="diag-code">741+852</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-100050.html">+</a></td>
+      <td>Joining strings <small>(Joining)</small></td>
+      <td><code class="diag-code">10 A$=&#34;AB&#34;:B$=&#34;CD&#34;
+20 PRINT A$+B$</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-100047.html">-</a></td>
       <td>Subtraction <small>(Subtraction)</small></td>
       <td><code class="diag-code">2431-1593</code></td></tr>
@@ -393,6 +402,18 @@ TAN 45</code></td></tr>
 20 IF A&lt;10 THEN 40
 30 END
 40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-100056.html">&lt;</a></td>
+      <td>Less strings <small>(Between strings)</small></td>
+      <td><code class="diag-code">10 A$=&#34;A&#34;:B$=&#34;B&#34;
+20 IF A$&lt;B$ THEN 40
+30 END
+40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-100052.html">=</a></td>
+      <td>Equal numbers <small>(Between numbers)</small></td>
+      <td><code class="diag-code">10 A=5
+20 IF A=5 THEN 40
+30 END
+40 PRINT &#34;SAME&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-100052.html">=</a></td>
       <td>Equal strings <small>(Between strings)</small></td>
       <td><code class="diag-code">10 A$=&#34;XYZ&#34;
@@ -405,12 +426,24 @@ TAN 45</code></td></tr>
 20 IF A&gt;10 THEN 40
 30 END
 40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-100054.html">&gt;</a></td>
+      <td>Greater strings <small>(Between strings)</small></td>
+      <td><code class="diag-code">10 A$=&#34;B&#34;:B$=&#34;A&#34;
+20 IF A$&gt;B$ THEN 40
+30 END
+40 PRINT &#34;YES&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/x-100046.html">↑</a></td>
       <td>Power</td>
       <td><code class="diag-code">2↑10</code></td></tr>
   <tr><td class="name"><a href="../entries/x-100046.html">↑</a></td>
       <td>Negative exponent</td>
       <td><code class="diag-code">2↑-2</code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100053.html">≠</a></td>
+      <td>Different numbers <small>(Between numbers)</small></td>
+      <td><code class="diag-code">10 A=5
+20 IF A≠6 THEN 40
+30 END
+40 PRINT &#34;DIFF&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/x-100053.html">≠</a></td>
       <td>Different strings <small>(Between strings)</small></td>
       <td><code class="diag-code">10 P$=&#34;A&#34;:Q$=&#34;B&#34;
@@ -423,10 +456,22 @@ TAN 45</code></td></tr>
 20 IF A≤10 THEN 40
 30 END
 40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100057.html">≤</a></td>
+      <td>Less or equal strings <small>(Between strings)</small></td>
+      <td><code class="diag-code">10 A$=&#34;A&#34;:B$=&#34;A&#34;
+20 IF A$≤B$ THEN 40
+30 END
+40 PRINT &#34;YES&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/x-100055.html">≥</a></td>
       <td>Greater or equal <small>(Between numbers)</small></td>
       <td><code class="diag-code">10 X=5:Y=5
 20 IF X≥Y THEN 40
+30 END
+40 PRINT &#34;YES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100055.html">≥</a></td>
+      <td>Greater or equal strings <small>(Between strings)</small></td>
+      <td><code class="diag-code">10 A$=&#34;AB&#34;:B$=&#34;AB&#34;
+20 IF A$≥B$ THEN 40
 30 END
 40 PRINT &#34;YES&#34;</code></td></tr>
   </tbody>
@@ -482,31 +527,31 @@ TAN 45</code></td></tr>
         <td>More than 4 nested FOR loops (manual; the FOR stack of source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> has 4 places). The PokecomGO2 simulator has no limit.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e1</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e2</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e3</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">incr</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">v</code></small></td>
+        <td><small>NUM_VAR · <code class="par">var</code></small></td>
         <td>The letter is in use as a character variable.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e1</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e2</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">limit</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e3</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">incr</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/GET-100023.html">GET</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
@@ -518,23 +563,23 @@ TAN 45</code></td></tr>
         <td>More than 8 subroutine levels.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">4 <code>ERR4</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>n · <code class="par">n</code> (Line)</small></td>
+        <td><small>line · <code class="par">line</code> (Line)</small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Line)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Line)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Program area)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Program area)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Line)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Line)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Program area)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Program area)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/GOTO-100011.html">GOTO</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
         <td><small>manual</small></td>
@@ -542,59 +587,59 @@ TAN 45</code></td></tr>
         <td>Program area outside 0-9 (inferred).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">4 <code>ERR4</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>n · <code class="par">n</code> (Line)</small></td>
+        <td><small>line · <code class="par">line</code> (Line)</small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Line)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Line)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Program area)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Program area)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Line)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Line)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Program area)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Program area)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="9"><a href="../entries/IF-100012.html">IF</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">4 <code>ERR4</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>n · <code class="par">n</code> (Jump)</small></td>
+        <td><small>line · <code class="par">line</code> (Jump)</small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">comparison</code> (Jump)</small></td>
+        <td><small>CONDITION · <code class="par">condition</code> (Jump)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Jump)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Jump)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Jump)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Jump)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">comparison</code> (Statement)</small></td>
+        <td><small>CONDITION · <code class="par">condition</code> (Statement)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">comparison</code> (Jump)</small></td>
+        <td><small>CONDITION · <code class="par">condition</code> (Jump)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Jump)</small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code> (Jump)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">p</code> (Jump)</small></td>
+        <td><small>NUM_EXPR · <code class="par">area</code> (Jump)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>CONDITION · <code class="par">comparison</code> (Statement)</small></td>
+        <td><small>CONDITION · <code class="par">condition</code> (Statement)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/INPUT-100009.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">2 <code>ERR2</code></a></td>
         <td><small>manual</small></td>
@@ -638,11 +683,11 @@ TAN 45</code></td></tr>
         <td>NEXT outside a FOR loop (manual; the PokecomGO2 simulator gives error 2).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">v</code></small></td>
+        <td><small>NUM_VAR · <code class="par">var</code></small></td>
         <td>The letter is in use as a character variable.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/PRINT-100010.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">position</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -650,7 +695,7 @@ TAN 45</code></td></tr>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">position</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -679,7 +724,7 @@ TAN 45</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/SET-100021.html">SET</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>n outside 0-9 (inferred).</td></tr>
+        <td>digits outside 0-9 (inferred).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/VER-100007.html">VER</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>TAPE_PROG_VERIFY</small></td>
@@ -742,11 +787,11 @@ TAN 45</code></td></tr>
         <td>Position outside 0-11 (inferred).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">position</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">position</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/FRAC-100040.html">FRAC</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -766,7 +811,7 @@ TAN 45</code></td></tr>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/LEN-100026.html">LEN</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_VAR · <code class="par">v</code></small></td>
+        <td><small>STR_VAR · <code class="par">variable</code></small></td>
         <td>The letter is in use as a numeric variable.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/LN-100037.html">LN</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter</small></td>
@@ -795,22 +840,22 @@ TAN 45</code></td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/MID-100027.html">MID</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>m or n outside 1-30, or m+n greater than the number of characters plus 1 (inferred).</td></tr>
+        <td>start or count outside 1-30, or start+count greater than the number of characters plus 1 (inferred).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">m</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">count</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">m</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">count</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/RND-100043.html">RND</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -878,15 +923,15 @@ TAN 45</code></td></tr>
         <td>The string holds no number (e.g. "ABC"); in a program the message is <samp class="answer">ERR 2</samp> without program area and line.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_VAR · <code class="par">v</code></small></td>
+        <td><small>STR_VAR · <code class="par">variable</code></small></td>
         <td>The letter is in use as a numeric variable.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lparen-rparen-100051.html">( )</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">e</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/star-100048.html">*</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -894,19 +939,19 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="7"><a href="../entries/plus-100050.html">+</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -914,27 +959,27 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Addition)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Addition)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Addition)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Addition)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Joining)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Joining)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Joining)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Joining)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="8"><a href="../entries/minus-100047.html">-</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -942,7 +987,7 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td><small>NUM_EXPR · <code class="par">value</code> (Change of sign)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -950,23 +995,23 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Subtraction)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Subtraction)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Change of sign)</small></td>
+        <td><small>NUM_EXPR · <code class="par">value</code> (Change of sign)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Subtraction)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Subtraction)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/slash-100049.html">/</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -974,91 +1019,91 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/lt-100056.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/eq-100052.html">=</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/gt-100054.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/x-100046.html">↑</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>operator_class</small></td>
@@ -1066,117 +1111,119 @@ TAN 45</code></td></tr>
         <td>The result is 1E100 or more, or it is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">base</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">exponent</code></small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">base</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">exponent</code></small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/x-100053.html">≠</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/x-100057.html">≤</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/x-100055.html">≥</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">3 <code>ERR3</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A calculation in the expression goes out of range, or its result is indefinite or impossible.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">a</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">left</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">6 <code>ERR6</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>STR_EXPR · <code class="par">b</code> (Between strings)</small></td>
+        <td><small>STR_EXPR · <code class="par">right</code> (Between strings)</small></td>
         <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter.</td></tr>
   </tbody>
 </table>
 <h3>Errors of the dialect that no entry uses <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="syntax">Syntax <small>47</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>23</small></h3>
+<h2 id="syntax">Syntax <small>50</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>26</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/eq-100008.html">=</a></td>
       <td><code class="syntax"><span class="par">variable</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>Variable = Numeric Expression</code></td></tr>
+  <tr><td class="name"><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></td>
+      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR v=e1 TO e2 [STEP e3]</code></td></tr>
   <tr><td class="name"><a href="../entries/GET-100023.html">GET</a></td>
       <td><code class="syntax"><span class="kw">GET</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span> <span class="par">first</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>GET [&#34;filename&#34;] variable</code></td></tr>
   <tr><td class="name"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Line)</small></td>
-      <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">n</span></code></td><td><code>GOSUB {line number | variable}</code></td></tr>
+      <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB {line number | variable}</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Line)</small></td>
-      <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">n</span></code></td><td><code>GOTO {line number | variable}</code></td></tr>
+      <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO {line number | variable}</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-100012.html">IF</a> <small>(Jump)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">comparison</span> <span class="kw">THEN</span> <span class="meta">&lt;</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">#</span><span class="par">p</span><span class="meta">&gt;</span></code></td><td><code>IF comparison THEN line number</code></td></tr>
+      <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="meta">&lt;</span><span class="par">line</span> <span class="meta">|</span> <span class="lit">#</span><span class="par">area</span><span class="meta">&gt;</span></code></td><td><code>IF comparison THEN line number</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-100012.html">IF</a> <small>(Statement)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">comparison</span><span class="lit">;</span> <span class="par">statement</span></code></td><td><code>IF comparison ; command</code></td></tr>
+      <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span><span class="lit">;</span> <span class="par">statement</span></code></td><td><code>IF comparison ; command</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-100009.html">INPUT</a></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">message</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">[</span>,<span class="meta">[</span><span class="par">message</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT variable string</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">[</span>,<span class="meta">[</span><span class="par">prompt</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT variable string</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-100002.html">LIST</a> <small>(Current area)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>LIST [line number]</code></td></tr>
   <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(Current area)</small></td>
@@ -1184,9 +1231,11 @@ TAN 45</code></td></tr>
   <tr><td class="name"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(All areas)</small></td>
       <td><code class="syntax"><span class="kw">LOAD</span> <span class="lit">A</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>LOAD A [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Angle unit)</small></td>
-      <td><code class="syntax"><span class="kw">MODE</span> <span class="par">n</span></code></td><td><code>MODE {4|5|6}</code></td></tr>
+      <td><code class="syntax"><span class="kw">MODE</span> <span class="par">unit</span></code></td><td><code>MODE {4|5|6}</code></td></tr>
+  <tr><td class="name"><a href="../entries/NEXT-100016.html">NEXT</a></td>
+      <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span></code></td><td><code>NEXT v</code></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-100010.html">PRINT</a></td>
-      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">n</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">]</span></code></td><td><code>PRINT output control function {;|,} output element [{;|,} ...]</code></td></tr>
+      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">position</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="kw">CSR</span> <span class="par">position</span> <span class="meta">|</span> <span class="par">item</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">;</span> <span class="meta">|</span> <span class="lit">,</span><span class="meta">]</span></code></td><td><code>PRINT output control function {;|,} output element [{;|,} ...]</code></td></tr>
   <tr><td class="name"><a href="../entries/PUT-100022.html">PUT</a></td>
       <td><code class="syntax"><span class="kw">PUT</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span> <span class="par">first</span> <span class="meta">[</span><span class="lit">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>PUT [&#34;filename&#34;] variable</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-100001.html">RUN</a></td>
@@ -1196,19 +1245,21 @@ TAN 45</code></td></tr>
   <tr><td class="name"><a href="../entries/SAVE-100005.html">SAVE</a> <small>(All areas)</small></td>
       <td><code class="syntax"><span class="kw">SAVE</span> <span class="lit">A</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>SAVE A [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/SET-100021.html">SET</a></td>
-      <td><code class="syntax"><span class="kw">SET</span> <span class="meta">&lt;</span><span class="lit">E</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">F</span><span class="par">n</span> <span class="meta">|</span> <span class="lit">N</span><span class="meta">&gt;</span></code></td><td><code>SET {En|Fn|N}</code></td></tr>
+      <td><code class="syntax"><span class="kw">SET</span> <span class="meta">&lt;</span><span class="lit">E</span><span class="par">digits</span> <span class="meta">|</span> <span class="lit">F</span><span class="par">digits</span> <span class="meta">|</span> <span class="lit">N</span><span class="meta">&gt;</span></code></td><td><code>SET {En|Fn|N}</code></td></tr>
   <tr><td class="name"><a href="../entries/VER-100007.html">VER</a></td>
       <td><code class="syntax"><span class="kw">VER</span> <span class="meta">[</span><span class="par">filename</span><span class="meta">]</span></code></td><td><code>VER [&#34;filename&#34;]</code></td></tr>
   <tr><td class="name"><a href="../entries/CSR-100025.html">CSR</a></td>
-      <td><code class="syntax"><span class="kw">CSR</span> <span class="par">n</span></code></td><td><code>CSR n {;|,}</code></td></tr>
+      <td><code class="syntax"><span class="kw">CSR</span> <span class="par">position</span></code></td><td><code>CSR n {;|,}</code></td></tr>
   <tr><td class="name"><a href="../entries/KEY-100024.html">KEY</a></td>
       <td><code class="syntax"><span class="kw">KEY</span></code></td><td><code>Character variable = KEY</code></td></tr>
   <tr><td class="name"><a href="../entries/LEN-100026.html">LEN</a></td>
-      <td><code class="syntax"><span class="kw">LEN(</span><span class="par">v</span><span class="lit">)</span></code></td><td><code>LEN (character variable)</code></td></tr>
+      <td><code class="syntax"><span class="kw">LEN(</span><span class="par">variable</span><span class="lit">)</span></code></td><td><code>LEN (character variable)</code></td></tr>
+  <tr><td class="name"><a href="../entries/MID-100027.html">MID</a></td>
+      <td><code class="syntax"><span class="kw">MID(</span><span class="par">start</span> <span class="meta">[</span><span class="lit">,</span><span class="par">count</span><span class="meta">]</span><span class="lit">)</span></code></td><td><code>MID (m [, n])</code></td></tr>
   <tr><td class="name"><a href="../entries/VAL-100028.html">VAL</a></td>
-      <td><code class="syntax"><span class="kw">VAL(</span><span class="par">v</span><span class="lit">)</span></code></td><td><code>VAL (character variable)</code></td></tr>
+      <td><code class="syntax"><span class="kw">VAL(</span><span class="par">variable</span><span class="lit">)</span></code></td><td><code>VAL (character variable)</code></td></tr>
   <tr><td class="name"><a href="../entries/x-100046.html">↑</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">↑</span> <span class="par">b</span></code></td><td><code>x↑y</code></td></tr>
+      <td><code class="syntax"><span class="par">base</span> <span class="kw">↑</span> <span class="par">exponent</span></code></td><td><code>x↑y</code></td></tr>
   </tbody>
 </table>
 <h3>Forms without the manual's syntax <small>24</small></h3>
@@ -1217,29 +1268,29 @@ TAN 45</code></td></tr>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/DEFM-100004.html">DEFM</a></td><td><code class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOSUB</span> <span class="lit">#</span><span class="par">p</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOTO</span> <span class="lit">#</span><span class="par">p</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Printer)</small></td><td><code class="syntax"><span class="kw">MODE</span> <span class="par">n</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOSUB</span> <span class="lit">#</span><span class="par">area</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Program area)</small></td><td><code class="syntax"><span class="kw">GOTO</span> <span class="lit">#</span><span class="par">area</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/MODE-100020.html">MODE</a> <small>(Printer)</small></td><td><code class="syntax"><span class="kw">MODE</span> <span class="par">printer</span></code></td></tr>
   <tr><td class="name"><a href="../entries/x-100045.html">π</a></td><td><code class="syntax"><span class="kw">π</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/lparen-rparen-100051.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">e</span><span class="lit">)</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/star-100048.html">*</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-100050.html">+</a> <small>(Addition)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-100050.html">+</a> <small>(Joining)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/minus-100047.html">-</a> <small>(Change of sign)</small></td><td><code class="syntax"><span class="kw">-</span><span class="par">a</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/slash-100049.html">/</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">/</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≠</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≠</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≤</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≤</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≥</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">≥</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-100051.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">expression</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/star-100048.html">*</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-100050.html">+</a> <small>(Addition)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-100050.html">+</a> <small>(Joining)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-100047.html">-</a> <small>(Change of sign)</small></td><td><code class="syntax"><span class="kw">-</span><span class="par">value</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/slash-100049.html">/</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≠</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≠</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≤</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≤</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≥</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">≥</span> <span class="par">right</span></code></td></tr>
   </tbody>
 </table>
 
@@ -1277,31 +1328,31 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · expression</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · v</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · e1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · e2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · e3</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · var</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · start</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · limit</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · incr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · first</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · p</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · p</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · comparison</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · p</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · comparison</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · area</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · area</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · condition</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · area</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · condition</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · statement</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · message</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · prompt</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area) · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-100016.html">NEXT · v</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-100016.html">NEXT · var</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · position</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · item</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · first</a></li>
@@ -1309,87 +1360,87 @@ TAN 45</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-100001.html">RUN · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (Current area) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (All areas) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · digits</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VER-100007.html">VER · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-100041.html">ABS · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-100034.html">ATN · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS · x</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · position</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FRAC-100040.html">FRAC · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-100039.html">INT · x</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-100026.html">LEN · v</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-100026.html">LEN · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LN-100037.html">LN · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-100038.html">LOG · x</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · m</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · start</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · count</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-100043.html">RND · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-100043.html">RND · y</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-100042.html">SGN · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAN-100031.html">TAN · x</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VAL-100028.html">VAL · v</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-100051.html">( ) · e</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100046.html">↑ · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-100048.html">* · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-100048.html">* · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Addition) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Addition) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Joining) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Joining) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Change of sign) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Subtraction) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Subtraction) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-100049.html">/ · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-100049.html">/ · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between strings) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100046.html">↑ · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between strings) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between strings) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between strings) · a</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between strings) · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VAL-100028.html">VAL · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-100051.html">( ) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100046.html">↑ · base</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-100048.html">* · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-100048.html">* · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Addition) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Addition) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Joining) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-100050.html">+ (Joining) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Change of sign) · value</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Subtraction) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-100047.html">- (Subtraction) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-100049.html">/ · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-100049.html">/ · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/eq-100052.html">= (Between strings) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100046.html">↑ · exponent</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100053.html">≠ (Between strings) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100057.html">≤ (Between strings) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · right</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between strings) · left</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/x-100055.html">≥ (Between strings) · right</a></li>
 </ul>
 <h3 id="ev-parameter_limit">Parameter limits <small>20 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · n [0, 196]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · n [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · p [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · n [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · p [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · n [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · p [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · n [0, 11]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · n [0, 9]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · line [1, 9999]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · area [0, 9]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · line [1, 9999]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · area [0, 9]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · line [1, 9999]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · area [0, 9]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · position [0, 11]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · digits [0, 9]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · x [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN · x [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS · x (-1440, 1440)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · n [0, 11]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · position [0, 11]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LN-100037.html">LN · x (0, ∞)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-100038.html">LOG · x (0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · m [1, 30]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · n [1, 30]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · start [1, 30]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · count [1, 30]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN · x (-1440, 1440)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR · x [0, ∞)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAN-100031.html">TAN · x (-1440, 1440)</a></li>
@@ -1397,11 +1448,11 @@ TAN 45</code></td></tr>
 <h3 id="ev-allowed_value">Allowed values <small>5 not tested</small></h3>
 
 <ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · n = 4</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · n = 5</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · n = 6</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · n = 7</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · n = 8</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 4</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 5</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 6</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer = 7</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer = 8</a></li>
 </ul>
 <h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>73 not tested</small></h3>
 
@@ -1572,15 +1623,14 @@ TAN 45</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>87</small></h2>
-<h3>Parameters without description <small>36</small></h3>
-
-<p class="diag-list"><a href="../entries/star-100048.html">*</a> <code class="par">a</code> · <a href="../entries/star-100048.html">*</a> <code class="par">b</code> · <a href="../entries/plus-100050.html">+</a> <small>(Addition)</small> <code class="par">a</code> · <a href="../entries/plus-100050.html">+</a> <small>(Addition)</small> <code class="par">b</code> · <a href="../entries/plus-100050.html">+</a> <small>(Joining)</small> <code class="par">a</code> · <a href="../entries/plus-100050.html">+</a> <small>(Joining)</small> <code class="par">b</code> · <a href="../entries/minus-100047.html">-</a> <small>(Change of sign)</small> <code class="par">a</code> · <a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small> <code class="par">a</code> · <a href="../entries/minus-100047.html">-</a> <small>(Subtraction)</small> <code class="par">b</code> · <a href="../entries/slash-100049.html">/</a> <code class="par">a</code> · <a href="../entries/slash-100049.html">/</a> <code class="par">b</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/lt-100056.html">&lt;</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/eq-100052.html">=</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/gt-100054.html">&gt;</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100046.html">↑</a> <code class="par">b</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100053.html">≠</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small> <code class="par">b</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small> <code class="par">a</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between numbers)</small> <code class="par">b</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small> <code class="par">a</code> · <a href="../entries/x-100055.html">≥</a> <small>(Between strings)</small> <code class="par">b</code></p><h3>Forms without actions <small>0</small></h3>
+<h2 id="gaps">Gaps <small>1</small></h2>
+<h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Entries without usage mode <small>50</small></h3>
-
-<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
-<ul><li>Statements <small>16</small>: <a href="../entries/eq-100008.html">=</a> · <a href="../entries/END-100018.html">END</a> · <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> · <a href="../entries/GET-100023.html">GET</a> · <a href="../entries/GOSUB-100013.html">GOSUB</a> · <a href="../entries/GOTO-100011.html">GOTO</a> · <a href="../entries/IF-100012.html">IF</a> · <a href="../entries/INPUT-100009.html">INPUT</a> · <a href="../entries/MODE-100020.html">MODE</a> · <a href="../entries/NEXT-100016.html">NEXT</a> · <a href="../entries/PRINT-100010.html">PRINT</a> · <a href="../entries/PUT-100022.html">PUT</a> · <a href="../entries/RETURN-100014.html">RETURN</a> · <a href="../entries/SET-100021.html">SET</a> · <a href="../entries/STOP-100017.html">STOP</a> · <a href="../entries/VAC-100019.html">VAC</a></li><li>Functions <small>22</small>: <a href="../entries/ABS-100041.html">ABS</a> · <a href="../entries/ACS-100033.html">ACS</a> · <a href="../entries/ASN-100032.html">ASN</a> · <a href="../entries/ATN-100034.html">ATN</a> · <a href="../entries/COS-100030.html">COS</a> · <a href="../entries/CSR-100025.html">CSR</a> · <a href="../entries/EXP-100036.html">EXP</a> · <a href="../entries/FRAC-100040.html">FRAC</a> · <a href="../entries/INT-100039.html">INT</a> · <a href="../entries/KEY-100024.html">KEY</a> · <a href="../entries/LEN-100026.html">LEN</a> · <a href="../entries/LN-100037.html">LN</a> · <a href="../entries/LOG-100038.html">LOG</a> · <a href="../entries/MID-100027.html">MID</a> · <a href="../entries/RAN-100044.html">RAN#</a> · <a href="../entries/RND-100043.html">RND</a> · <a href="../entries/SGN-100042.html">SGN</a> · <a href="../entries/SIN-100029.html">SIN</a> · <a href="../entries/SQR-100035.html">SQR</a> · <a href="../entries/TAN-100031.html">TAN</a> · <a href="../entries/VAL-100028.html">VAL</a> · <a href="../entries/x-100045.html">π</a></li><li>Operators <small>12</small>: <a href="../entries/lparen-rparen-100051.html">( )</a> · <a href="../entries/star-100048.html">*</a> · <a href="../entries/plus-100050.html">+</a> · <a href="../entries/minus-100047.html">-</a> · <a href="../entries/slash-100049.html">/</a> · <a href="../entries/lt-100056.html">&lt;</a> · <a href="../entries/eq-100052.html">=</a> · <a href="../entries/gt-100054.html">&gt;</a> · <a href="../entries/x-100046.html">↑</a> · <a href="../entries/x-100053.html">≠</a> · <a href="../entries/x-100057.html">≤</a> · <a href="../entries/x-100055.html">≥</a></li></ul><h3>Procedures to verify <small>0</small></h3>
+<h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Procedures to verify <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Firmware commands without evidence <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1591,6 +1641,8 @@ TAN 45</code></td></tr>
 <h3>Firmware states without lifetime <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Firmware without parsing mode <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Problems of the block structures <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1684,7 +1736,7 @@ TAN 45</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 </body>
 </html>

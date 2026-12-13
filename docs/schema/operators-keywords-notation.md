@@ -23,12 +23,13 @@ cap: 15 KB
 
 On machines where a keyword is entered with a base key and modifiers (ZX80, ZX81, ZX Spectrum...), the `abbreviation` of the keyword is the key combination that types it:
 
-1. single key: the main symbol of the key, in upper case (`L`);
-2. modified key: modifier name ` + ` key (`SHIFT + L`);
-3. modified key with a change of mode: the mode-change combination, `, `, then the modified key (ZX Spectrum INVERSE: `CAPS SHIFT + SYMBOL SHIFT, SYMBOL SHIFT + M`).
+1. single key: the key between the marks of keys, `[[L]]`;
+2. modified key: modifier and key joined by ` + `, each between the marks, `[[SHIFT]] + [[L]]`;
+3. modified key with a change of mode: the mode-change combination, `, `, then the modified key (ZX Spectrum INVERSE: `[[CAPS SHIFT]] + [[SYMBOL SHIFT]], [[SYMBOL SHIFT]] + [[M]]`).
 
+- The keys use the marks of rule G7 of `docs/STYLE_SITE.md` (`[[KEY]]`), the commands typed use backticks (an abbreviation made of letters, like `PR.`, is a BASIC command); the generators write the marks, the site shows them as keys.
 - The abbreviation belongs to the **keyword**, not to the entry: FOR...TO has one abbreviation for FOR and one for TO. Every keyword, symbols included, can have one.
-- Where a keyword has no abbreviation (e.g. ZX80 functions, typed letter by letter), its abbreviation is the **empty string**; the site shows it as "none".
+- No abbreviation is the **empty string**, also for a keyword of one character and for an abbreviation equal to the keyword (ZX80 functions, typed letter by letter, are the case); the site shows "None" for a keyword with several characters and an empty cell for one character (rule A13 of `docs/site/style-entry-sections.md`).
 
 ## Repeat notation
 

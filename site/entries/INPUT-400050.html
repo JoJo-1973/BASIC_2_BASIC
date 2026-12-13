@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,26 +35,40 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
-<a class="prev" rel="prev" href="../entries/IF-400051.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">11 / 65</a>
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/IF-THEN-400051.html" title="Previous entry (←)">‹ <span>IF...THEN</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">11 / 66</a>
 <a class="next" rel="next" href="../entries/LET-400048.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair 8K BASIC 2.0 2.0 (8K)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair BASIC 2.0 (8K)</a> ›</p>
 <h1><span class="entry-name">INPUT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Reads numbers or strings typed at the terminal.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>ALTAIR_BASIC_2_0_8K_layer</code> — Altair 8K BASIC 2.0</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair 8K BASIC 2.0 2.0 (8K)</a></dd>
+  <dt>Layer</dt><dd>Altair BASIC 2.0 (8K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/INPUT-400007.html">INPUT</a> of the previous layer.
-<br><strong>Differences:</strong> Prompt text, string variables, <samp class="answer">??</samp> for the rest of the values, <samp class="answer">?REDO FROM START</samp> and <samp class="answer">?EXTRA IGNORED</samp>; refused in direct mode (ID); an empty answer stops the program.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/INPUT-400007.html">Altair BASIC 1.0</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Altair BASIC 2.0 (8K)</b><br><small>this page</small></td>
+    <td>Prompt text, string variables, <samp class="answer">??</samp> for the rest of the values, <samp class="answer">?REDO FROM START</samp> and <samp class="answer">?EXTRA IGNORED</samp>; refused in direct mode (ID); an empty answer stops the program.</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="lit">;</span><span class="meta">]</span><span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
 
 
   <table class="parameters">
@@ -63,113 +77,135 @@
     <tr>
       <td><code class="par">prompt</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>string literal</td>
-      <td></td>
-      <td>Text printed before the question mark.</td>
+      <td>Whole range</td>
+      <td>Text shown before the question mark.</td>
     </tr>
     <tr>
       <td><code class="par">variable</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric variable name<br><small>or</small> array element<br><small>or</small> string variable name<br><small>or</small> string array element</td>
-      <td></td>
-      <td>Numeric or string variable, or an array element.</td>
+      <td>Whole range</td>
+      <td>Variable that receives the typed value.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/INPUT-400007.html">INPUT</a> <span class="tag">partial</span> <small>— No prompt text</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/INPUT-300022.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/INPUT-100009.html">INPUT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/INPUT-200043.html">INPUT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/INPUT-200063.html">INPUT</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span> <small>— One variable only, no prompt</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Variables in memory</a>      <small>— action IO_INPUT</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
-      <td>The name does not start with a letter. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
-      <td>No room for a new variable. <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
-      <td>The array is created the first time and there is no room. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>OM</code></a></td>
-      <td>A new variable is created and there is no room for it. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">16 <code>BS</code></a></td>
-      <td>Subscript below 0 or above the last element. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">16 <code>BS</code></a></td>
-      <td>Subscript out of range. <small>Parameter: <code class="par">variable</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">22 <code>ID</code></a></td>
-      <td>INPUT in direct mode. <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>INPUT</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/INPUT-300022.html">Apple I BASIC</a>, <a href="../entries/INPUT-300064.html">D</a>, <a href="../entries/INPUT-300064.html">D (Huston Version)</a>, <a href="../entries/INPUT-300064.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/INPUT-100009.html">Casio FX-700P BASIC</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/INPUT-200043.html">3rd Edition</a>, <a href="../entries/INPUT-200063.html">4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code> <small>(Numeric variables)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/INPUT-501033.html">V1.00</a>, <a href="../entries/INPUT-501033.html">V1.00 (Expansion Box)</a>, <a href="../entries/INPUT-501033.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/INPUT-501033.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/INPUT-501033.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code> <small>(String variable)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/INPUT-501033.html">V1.00</a>, <a href="../entries/INPUT-501033.html">V1.00 (Expansion Box)</a>, <a href="../entries/INPUT-501033.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/INPUT-501033.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/INPUT-501033.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code><span class="tag">partial</span><br><small>No prompt text</small></td>
+        <td><span class="fam"><a href="../entries/INPUT-400007.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code><span class="tag">partial</span><br><small>One variable only, no prompt</small></td>
+        <td><span class="fam"><a href="../entries/INPUT-9.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/INPUT-400049.html">INPUT</a></td>
-      <td class="tokens"><code>$84</code> <small>(MITS Altair 8800)</small></td>
-      <td></td></tr>
+  <tr><td><span class="kw">INPUT</span></td>
+      <td class="tokens"><code>$84</code></td>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Prompt and string <span class="tag warning">to verify</span></h3>  <pre>10 INPUT &#34;NAME&#34;;N$
-20 PRINT &#34;HI &#34;;N$
-RUN</pre>
-<pre class="output" title="Expected result">NAME? BOB
-HI BOB</pre><figcaption>The user types BOB. Written from the disassembly of 2.0, not run yet.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>?SN ERROR</code></td>
+      <td>The name does not start with a letter. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>12</td>
+      <td><code>?OM ERROR</code></td>
+      <td>No room for a new variable. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>12</td>
+      <td><code>?OM ERROR</code></td>
+      <td>The array is created the first time and there is no room. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>12</td>
+      <td><code>?OM ERROR</code></td>
+      <td>A new variable is created and there is no room for it. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>16</td>
+      <td><code>?BS ERROR</code></td>
+      <td>Subscript out of range. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>16</td>
+      <td><code>?BS ERROR</code></td>
+      <td>Subscript below 0 or above the last element. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>22</td>
+      <td><code>?ID ERROR</code></td>
+      <td>INPUT in direct mode. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Variables in memory<br><small>action IO_INPUT</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Prints <samp class="answer">?</samp> and a space (after the prompt, if any) and reads a line of up to 71 characters. A string can be typed with or without quotes. An empty line stops the program like END (CONT resumes it).</p></div>
+<ol class="form-notes"><li>Prints <samp class="answer">?</samp> and a space (after the prompt, if any) and reads a line of up to 71 characters. A string can be typed with or without quotes. An empty line stops the program like END (CONT resumes it).</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Prompt and string <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">INPUT</b> &quot;NAME&quot;;N$
+20 <b class="kw">PRINT</b> &quot;HI &quot;;N$
+<b class="kw">RUN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">NAME? BOB</samp>
+<samp class="answer">HI BOB</samp></pre><figcaption>The user types BOB.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair 8K BASIC 2.0 2.0 (8K)">
-<a class="prev" rel="prev" href="../entries/IF-400051.html" title="Previous entry (←)">‹ <span>IF</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">11 / 65</a>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/IF-THEN-400051.html" title="Previous entry (←)">‹ <span>IF...THEN</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">11 / 66</a>
 <a class="next" rel="next" href="../entries/LET-400048.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -49,3 +49,24 @@ Errors are named by code and found in each dialect through `v_dialect_error`. So
 3. `error_rule` (DIALECT scope: a rule applies in the dialects that contain its layer; no REPLACE/REMOVE): errors common to many entries, chosen by parameter kind (e.g. NUM_EXPR), action or operator class (e.g. ARITHMETIC). ZX80 rules: numeric expressions, string expressions and conditions -> 2 (undefined variable), 3 (subscript), 6 (overflow); array elements -> 2 (not dimensioned), 3; arithmetic operators -> 6.
 
 The entry page has an "Errors" section: one line per error and cause, with the parameters and forms it comes from (forms named only if the error does not concern all of them), "automatic" for errors from rules or parameters, "to verify" if not verified; with no cause the error description is shown. ZX80 data are in `ERROR_RULES` and `ENTRY_ERRORS` of `data/zx80.py` (see `docs/systems/zx80.md` for what is verified).
+
+## Action collections (rule of 2026-12-13)
+
+`action_collection` (code, name) and `action_collection_member` (collection, action, position) hold hand-curated sets of related actions (`TRIGONOMETRIC`, `TRANSCENDENTAL`, `ROUNDING`, `GRAPHIC_PRIMITIVES`). A set has 2 to 10 actions (view `v_action_collection_problem` must be empty); an action may be in several sets. A set is not derived from the action code prefix: a new set is added by hand in `data/base.sql`. The entry page lists the other entries of the same dialect whose action is in a set of the entry. The `reference` links (SEE_ALSO) are kept and hidden by the site until the user rates them.
+
+## Actions SYS_MONITOR and ERR_TRAP
+
+`SYS_MONITOR` (enter the machine-code monitor) uses the table kind `FIRMWARE_COMMANDS` (the monitor commands of the machine); the rule is by action, so it applies to the entries of a form with that action; the dialect page shows it only if a procedure of the dialect covers the action (the site decides). `ERR_TRAP` (id 353, group FLOW; ON ERROR GOTO, ONERR GOTO) uses `ERRORS`. The generators link the forms to the action.
+
+## Entries that cannot cause errors
+
+`entry.no_errors = 1` says that the statement cannot cause errors (checked on a source). 0 (default) means "errors not recorded" or recorded in `entry_error`. An entry with 1 and recorded errors is a problem (view `v_entry_no_errors_problem`, must be empty).
+
+## Commands of the operating system (rule of 2026-12-13)
+
+BBC `*FX`, `*TAPE`, Amstrad `|DISC`, MSX `CALL _...` are commands of the firmware, not words of BASIC. Two layers:
+
+- The firmware tables (`firmware_command`, table kind `FIRMWARE_COMMANDS`, machine scope) hold the complete list of the commands, each with its parameters and description.
+- The entry of the word that hands the command over (`*`, `OSCLI`, `|`, `CALL _`) has the action `SYS_OS_COMMAND` (id 354, group SYSTEM; `action_table_kind` to `FIRMWARE_COMMANDS`, as `SYS_MONITOR`). A command that changes the behaviour of BASIC (`*FX`, `*KEY`, `*TAPE`) may have an entry of its own that lists only the parameters that alter BASIC (keyboard, escape, errors, default device); the other parameters stay in the firmware table.
+- Where such a command can be used (program and direct mode) goes in `usage_mode` of the entry.
+

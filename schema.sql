@@ -81,7 +81,9 @@ CREATE TABLE hardware_module (
     id           INTEGER PRIMARY KEY,
     code         TEXT    NOT NULL UNIQUE,         -- 'COMX35_EXPANSION_BOX', 'CBM_1541'
     name         TEXT    NOT NULL,
-    kind         TEXT    NOT NULL CHECK (kind IN ('EXPANSION_UNIT','CARD','CARTRIDGE','ROM_REPLACEMENT','EXTERNAL_DEVICE')),
+    kind         TEXT    NOT NULL CHECK (kind IN ('EXPANSION_UNIT','CARD','CARTRIDGE','ROM_REPLACEMENT','EXTERNAL_DEVICE','ROM')),
+    -- ROM = the ROM of the machine itself that several machines carry unchanged (the monitor of the Apple-1 and the Replica 1):
+    -- installed on each machine as BUILT_IN; its firmware has hardware_module_id and no machine_id.
     hardware_id  INTEGER CHECK (hardware_id >= 0),-- id read from the hardware (the byte $C001 of the COMX cards); NULL = none or not known
     description  TEXT,                            -- Markdown: what it is and does, a few lines
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
@@ -1042,6 +1044,10 @@ CREATE TABLE entry (
     -- goes in description/notes. Differences between versions pass through the
     -- layers: each layer's entry has its own value.  1 = implemented (default).
     implemented       INTEGER NOT NULL DEFAULT 1 CHECK (implemented IN (0,1)),
+    -- 1 = the statement cannot cause errors (checked on the source): the site writes "This statement cannot cause
+    -- errors." 0 = errors not recorded or recorded in entry_error. An entry with no_errors = 1 must have no
+    -- entry_error row (view v_entry_no_errors_problem).
+    no_errors         INTEGER NOT NULL DEFAULT 0 CHECK (no_errors IN (0,1)),
     UNIQUE (layer_id, name, category_id),
     CHECK (operation = 'ADD' OR redefines_id IS NOT NULL)
 ) STRICT;
@@ -1140,6 +1146,43 @@ CREATE TABLE control_structure_field (
     evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     UNIQUE (control_structure_id, position)
 ) STRICT;
+
+-- Block structures (DIALECT scope, follows the layers): keywords written on several lines or in several statements
+-- that open and close a block or a choice (FOR...NEXT, GOSUB...RETURN, IF...ELSE...ENDIF, SELECT CASE...END SELECT).
+-- Not the same as control_structure, which says where the running program keeps the open structure.
+-- A part is an entry (the keyword starts a statement: NEXT, ENDIF, CASE); words inside a statement (TO, STEP, THEN)
+-- are nodes of the syntax tree and are not parts. Entries in the same position are alternatives (FOR...TO and
+-- FOR...TO...STEP open the same structure; LOOP, LOOP WHILE and LOOP UNTIL close DO). A part can name the form of
+-- the entry that belongs to the structure (the block form of IF, the GOSUB form of ON).
+CREATE TABLE block_structure (
+    id           INTEGER PRIMARY KEY,
+    layer_id     INTEGER NOT NULL REFERENCES layer(id),
+    code         TEXT    NOT NULL,                   -- 'FOR_NEXT', 'GOSUB_RETURN', 'IF_BLOCK', 'SELECT_CASE'
+    name         TEXT    NOT NULL,                   -- 'FOR...NEXT loop'
+    kind_id      INTEGER REFERENCES control_structure_kind(id),   -- how it is kept in memory, when it is
+    description  TEXT,                               -- Markdown
+    operation    TEXT    NOT NULL DEFAULT 'ADD'
+                 CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id INTEGER REFERENCES block_structure(id),
+    CHECK (operation = 'ADD' OR redefines_id IS NOT NULL),
+    UNIQUE (layer_id, code)
+) STRICT;
+
+CREATE TABLE block_structure_part (
+    id           INTEGER PRIMARY KEY,
+    structure_id INTEGER NOT NULL REFERENCES block_structure(id) ON DELETE CASCADE,
+    position     INTEGER NOT NULL CHECK (position >= 1),
+    role         TEXT    NOT NULL CHECK (role IN ('OPEN','MIDDLE','CLOSE')),
+    entry_id     INTEGER NOT NULL REFERENCES entry(id),
+    form_id      INTEGER REFERENCES syntax_form(id),  -- only this form of the entry belongs to the structure
+    optional     INTEGER NOT NULL DEFAULT 0 CHECK (optional IN (0,1)),    -- may be missing (ELSE)
+    repeatable   INTEGER NOT NULL DEFAULT 0 CHECK (repeatable IN (0,1)),  -- may appear more than once (ELSEIF, CASE)
+    notes        TEXT,
+    CHECK ((position = 1) = (role = 'OPEN')),
+    CHECK (role <> 'OPEN' OR (optional = 0 AND repeatable = 0)),
+    UNIQUE (structure_id, position, entry_id, form_id)
+) STRICT;
+CREATE INDEX idx_block_structure_part_entry ON block_structure_part(entry_id);
 
 -- ---------------------------------------------------------------------
 -- 7. PARAMETERS (meaning: limits, conversion, error)
@@ -1430,12 +1473,12 @@ CREATE TABLE example (
     page             TEXT
 ) STRICT;
 
--- OPENS_BLOCK: the entry opens, the related entry closes (FOR -> NEXT).
+-- Related entries (SEE_ALSO). The keywords that open and close a block are in block_structure / block_structure_part.
 CREATE TABLE reference (
     entry_id          INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
     related_entry_id  INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
     kind              TEXT    NOT NULL DEFAULT 'SEE_ALSO'
-                      CHECK (kind IN ('SEE_ALSO','OPENS_BLOCK')),
+                      CHECK (kind IN ('SEE_ALSO')),
     PRIMARY KEY (entry_id, related_entry_id, kind)
 ) STRICT;
 
@@ -1487,6 +1530,8 @@ CREATE TABLE lineage_node (
                 CHECK (status IN ('VERIFIED','UNVERIFIED','DOUBT')),
     verified_on TEXT,                             -- ISO date
     dialect_id  INTEGER UNIQUE REFERENCES dialect(id),
+    name_basis  TEXT    CHECK (name_basis IN ('MANUAL','BANNER','COMMON_USE','ASSIGNED')),
+                                                  -- what the node name rests on: title page or text of a manual, start-up banner, use in the literature or community, a name we chose
     source_note TEXT,                             -- free text: sources of the row
     notes       TEXT,
     CHECK (dialect_id IS NULL OR level <> 'STANDARD'),
@@ -2334,6 +2379,41 @@ WITH candidates AS (
 )
 SELECT dialect_id, control_structure_id, layer_id, kind_id FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
 
+-- Block structures in each dialect: key (code); the last layer wins, REMOVE deletes.
+CREATE VIEW v_dialect_block_structure AS
+WITH candidates AS (
+    SELECT dl.dialect_id, b.id AS block_structure_id, b.layer_id, b.code, b.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, b.code ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN block_structure b ON b.layer_id = dl.layer_id
+)
+SELECT dialect_id, block_structure_id, layer_id, code FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- The structure and the role of an entry (for the entry page and the keywords table): one row per part.
+CREATE VIEW v_entry_block_structure AS
+SELECT p.entry_id, p.form_id, b.id AS block_structure_id, b.layer_id, b.code AS structure_code, b.name AS structure_name,
+       p.position, p.role, p.optional, p.repeatable
+FROM block_structure_part p JOIN block_structure b ON b.id = p.structure_id;
+
+-- Problems of the block structures (empty when all is well).
+CREATE VIEW v_block_structure_problem AS
+SELECT b.id AS block_structure_id, b.code, 'no CLOSE part' AS problem
+FROM block_structure b WHERE b.operation <> 'REMOVE'
+  AND NOT EXISTS (SELECT 1 FROM block_structure_part p WHERE p.structure_id = b.id AND p.role = 'CLOSE')
+UNION ALL
+SELECT b.id, b.code, 'last position is not CLOSE'
+FROM block_structure b WHERE b.operation <> 'REMOVE'
+  AND EXISTS (SELECT 1 FROM block_structure_part p WHERE p.structure_id = b.id AND p.role = 'CLOSE')
+  AND (SELECT role FROM block_structure_part p WHERE p.structure_id = b.id ORDER BY position DESC LIMIT 1) <> 'CLOSE'
+UNION ALL
+SELECT b.id, b.code, 'one position with different roles'
+FROM block_structure b WHERE EXISTS (SELECT 1 FROM block_structure_part p WHERE p.structure_id = b.id
+  GROUP BY p.position HAVING COUNT(DISTINCT p.role) > 1)
+UNION ALL
+SELECT b.id, b.code, 'form does not belong to the entry of the part'
+FROM block_structure b JOIN block_structure_part p ON p.structure_id = b.id
+JOIN syntax_form f ON f.id = p.form_id WHERE f.entry_id <> p.entry_id;
+
 -- What each character code shows on each machine that hosts the dialect,
 -- in each of its character sets: character code -> screen code -> glyph.
 CREATE VIEW v_character AS
@@ -2674,3 +2754,32 @@ WHERE a.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
   AND NOT EXISTS (
     SELECT 1 FROM v_action_cover b WHERE b.dialect_id = d.id AND b.action_id = a.action_id
 );
+
+
+-- Hand-curated sets of related actions ("trigonometric functions", "graphic primitives"): the entry page lists the
+-- others of its set in the same dialect. At most 10 actions per set; an action may be in several sets.
+CREATE TABLE action_collection (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT NOT NULL UNIQUE,            -- 'TRIGONOMETRIC'
+    name        TEXT NOT NULL,                   -- 'Trigonometric functions'
+    description TEXT
+) STRICT;
+
+CREATE TABLE action_collection_member (
+    collection_id INTEGER NOT NULL REFERENCES action_collection(id) ON DELETE CASCADE,
+    action_id     INTEGER NOT NULL REFERENCES action(id),
+    position      INTEGER NOT NULL,
+    PRIMARY KEY (collection_id, action_id),
+    UNIQUE (collection_id, position)
+) STRICT;
+
+-- Must be empty: sets with more than 10 actions or with fewer than 2.
+CREATE VIEW v_action_collection_problem AS
+SELECT c.code, COUNT(m.action_id) AS actions FROM action_collection c
+LEFT JOIN action_collection_member m ON m.collection_id = c.id
+GROUP BY c.id HAVING COUNT(m.action_id) > 10 OR COUNT(m.action_id) < 2;
+
+-- Must be empty: an entry marked "cannot cause errors" that has recorded errors.
+CREATE VIEW v_entry_no_errors_problem AS
+SELECT e.id AS entry_id, e.name FROM entry e
+WHERE e.no_errors = 1 AND EXISTS (SELECT 1 FROM entry_error x WHERE x.entry_id = e.id);

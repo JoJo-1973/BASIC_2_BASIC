@@ -75,7 +75,7 @@ def generate():
                         notes="SB BASIC ROM (COMX BASIC V1.01-V1.03 family with about 1,900 bytes changed, FW build 200) and the `USB` firmware of the Superboard card "
                               "(slot 4): see the firmware COMX35_SUPERBOARD_FW and COMX_Superboard_firmware_analysis.md. The `USB` and `DOS` statements that the card adds are the entries of this layer.")))
     w("UPDATE layer SET hardware_module_id = (SELECT id FROM hardware_module WHERE code = 'COMX35_SUPERBOARD') WHERE id = %d;" % L_SB)
-    w(row("dialect", dict(id=DIALECT_SB, code="COMX35_SUPERBOARD_BASIC", name="COMX-35 Superboard BASIC", version="SB BASIC ROM, FW Build 200", author="Ed Keefe, Marcel van Tongeren",
+    w(row("dialect", dict(id=DIALECT_SB, code="COMX35_SUPERBOARD_BASIC", name="COMX BASIC", version="V1.02 (Super Board V1.2, Build 200)", author="Ed Keefe, Marcel van Tongeren",
                           year=2016, notes="The COMX-35 BASIC with the patches and additions of the Superboard card (USB statements, text errors, expressions as arguments). "
                                            "Derives from the COMX BASIC V1.01-V1.03 family (closest comx35.1.1.bin)." )))
     w(row("dialect_layer", dict(dialect_id=DIALECT_SB, layer_id=c.L_CORE, position=1, presence="REQUIRED")))

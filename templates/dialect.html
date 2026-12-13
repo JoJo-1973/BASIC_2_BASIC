@@ -162,12 +162,13 @@
 <table>
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
     {% for x in machines %}<th>Token{% if machines|length > 1 %} {{ x.m.name }}{% endif %}</th>{% endfor %}
-    {% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
+    <th>Used in</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   <tbody>
   {% for k in keywords %}
-  <tr><td><a class="kw" href="{{ root }}{{ keyword_url(k.k) }}">{{ k.k.text }}</a>{% if k.unimpl %} <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}</td>
+  <tr><td>{% set ku = keyword_url(k.k, None, None, dia) %}{% if ku %}<a class="kw" href="{{ root }}{{ ku }}">{{ k.k.text }}</a>{% else %}<span class="kw">{{ k.k.text }}</span>{% endif %}{% if k.unimpl %} <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}</td>
       <td>{% for a in k.abbr %}{% if a.text %}<code>{{ a.text }}</code>{% else %}<em>none</em>{% endif %}{% if a.machine %} <small>({{ a.machine.name }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
       {% for toks in k.tokens %}<td class="tokens">{% for t in toks %}<code>${{ t.hex }}</code>{% if t.context %} <small>{{ t.context }}</small>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endfor %}
+      {% set ku2 = keyword_uses(k.k, dia) %}<td>{% for name, role in ku2.own_roles %}{{ name }} <small>({{ role }})</small>{% if not loop.last or ku2.used %}<br>{% endif %}{% endfor %}{% for x, rl in ku2.used %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% for name, role in rl %} <small>({{ name }}: {{ role }})</small>{% endfor %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       {% if stack|length > 1 %}<td class="layer"><code>{{ k.layer.code }}</code></td>{% endif %}</tr>
   {% endfor %}
   </tbody>
@@ -186,7 +187,7 @@
   <tr><th>{{ '%X'|format(row.high) }}_</th>
     {% for c in row.cells %}
     <td class="{{ 't-unimpl' if c.unimpl else ('t-used' if c.uses else ('t-internal' if c.internal else 't-free')) }}" title="${{ '%02X'|format(c.code) }} ({{ c.code }}){% for i in c.uses %} — {{ i.k.text }}{% if i.context %} ({{ i.context }}){% endif %}{% endfor %}{% for i in c.internal %} — internal token: {{ i.name }}{% if i.payload %} ({{ i.payload }}){% endif %}{% endfor %}{% if not c.uses %} — no token{% elif c.unimpl %} — not implemented{% endif %}">
-      {% for k in c.keywords %}<a class="tk" href="{{ root }}{{ keyword_url(k) }}">{{ k.text }}</a>{% endfor %}
+      {% for k in c.keywords %}{% set kt = keyword_target(k, dia) %}{% if kt.url %}<a class="tk" href="{{ root }}{{ kt.url }}"{% if kt.tip %} title="{{ kt.tip }}"{% endif %}>{{ k.text }}</a>{% elif kt.panel %}<a class="tk" href="#keywords" data-panel title="{{ kt.tip }}">{{ k.text }}</a>{% else %}<span class="tk">{{ k.text }}</span>{% endif %}{% endfor %}
       {% for i in c.internal %}<span class="tk-int">{{ i.name }}</span>{% endfor %}
       <span class="code-num">${{ '%02X'|format(c.code) }}</span>
       {% if c.uses|length > 1 %}<span class="tk-n" title="Used {{ c.uses|length }} times, depending on the context">×{{ c.uses|length }}</span>{% endif %}

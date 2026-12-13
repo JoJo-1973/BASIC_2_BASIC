@@ -6,8 +6,8 @@
 <title>PRINT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,35 +35,57 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (2nd Edition)">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC 2nd Edition">
 <a class="prev" rel="prev" href="../entries/NEXT-200039.html" title="Previous entry (←)">‹ <span>NEXT</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">11 / 38</a>
 <a class="next" rel="next" href="../entries/READ-200009.html" title="Next entry (→)"><span>READ</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC 2nd Edition</a> ›</p>
 <h1><span class="entry-name">PRINT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Types the values of formulas and labels on a line.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_2ED_layer</code> — Dartmouth BASIC, 2nd edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC (2nd Edition)</a></dd>
-  <dt>In Dartmouth BASIC (3rd Edition)</dt>
-  <dd>replaced by <a href="../entries/PRINT-200059.html">PRINT</a> of <code>DARTMOUTH_3ED_layer</code></dd>
-  <dt>In Dartmouth BASIC (4th Edition)</dt>
-  <dd>replaced by <a href="../entries/PRINT-200062.html">PRINT</a> of <code>DARTMOUTH_4ED_layer</code></dd>
-  <dt>In Dartmouth Card BASIC October 1964</dt>
-  <dd>replaced by <a href="../entries/PRINT-200099.html">PRINT</a> of <code>DARTMOUTH_CARD_layer</code></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 2nd edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/PRINT-200002.html">PRINT</a> of the previous layer.
-<br><strong>Differences:</strong> The semicolon packs the output: the next item starts at the next multiple of three characters.</p><p>Redefined in a later layer: <a href="../entries/PRINT-200059.html">PRINT</a> — Packed zones of 6, 9 or 12 characters.</p><p>Redefined in a later layer: <a href="../entries/PRINT-200099.html">PRINT</a> — Labels between single quotes; the semicolon is punched as a multiple punch 5-8; 8 numbers per line on the printer.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/PRINT-200002.html">Dartmouth BASIC, 1st edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 2nd edition</b><br><small>this page</small></td>
+    <td>The semicolon packs the output: the next item starts at the next multiple of three characters.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/PRINT-200059.html">Dartmouth BASIC, 3rd edition</a></td>
+    <td>Packed zones of 6, 9 or 12 characters.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC 3rd Edition</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/PRINT-200099.html">Card BASIC</a></td>
+    <td>Labels between single quotes; the semicolon is punched as a multiple punch 5-8; 8 numbers per line on the printer.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/PRINT-200062.html">Dartmouth BASIC, 4th edition</a></td>
+    <td>Strings and TAB(n).</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
-<div class="md"><p>',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves to the next multiple of three characters, at least six per number. A PRINT ending with a comma or semicolon does not end the line; PRINT alone skips a line.</p></div>  <pre class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">]</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 31-35):
+  <pre class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">]</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 31-35</span></a>, p. 31-35:
     <code>PRINT</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -72,189 +94,189 @@
     <tr>
       <td><code class="par">label</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>label</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Text in quotes, typed as it is; it fills whole zones.</td>
     </tr>
     <tr>
       <td><code class="par">formula</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Any formula: its value is typed.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> Write to the screen
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/PRINT-400049.html">PRINT</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/PRINT-400006.html">PRINT</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/PRINT-300010.html">PRINT</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/PRINT-501001.html">PRINT</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/PRINT-501001.html">PRINT</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/PRINT-501001.html">PRINT</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/PRINT-100010.html">PRINT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/PRINT-200002.html">PRINT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/PRINT-200059.html">PRINT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/PRINT-200062.html">PRINT</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/PRINT-200099.html">PRINT</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PRINT-501001.html">PRINT</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/PRINT-8.html">PRINT</a></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>PRINT</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/PRINT-400006.html">1.0</a>, <a href="../entries/PRINT-400049.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/PRINT-300010.html">Apple I BASIC</a>, <a href="../entries/PRINT-300010.html">D</a>, <a href="../entries/PRINT-300010.html">D (Huston Version)</a>, <a href="../entries/PRINT-300010.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PRINT-501001.html">V1.00</a>, <a href="../entries/PRINT-501001.html">V1.00 (Expansion Box)</a>, <a href="../entries/PRINT-501001.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/PRINT-501001.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/PRINT-501001.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/PRINT-8.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>TOO_MANY_LABELS</code></a></td>
-      <td>The labels of the program are too long altogether (from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>INCORRECT_FORMAT</code></a></td>
-      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
-      <td>The formula is not written correctly. <small>Parameter: <code class="par">formula</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
-      <td>The formula uses an FN function that is never defined. <small>Parameter: <code class="par">formula</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/PRINT-200002.html">PRINT</a></td>
+  <tr><td><a class="kw" href="../entries/PRINT-200002.html">PRINT</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>ILLEGAL FORMULA</code></td>
+      <td>The formula is not written correctly.</td></tr>
+  <tr><td>—</td>
+      <td><code>INCORRECT FORMAT</code></td>
+      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>TOO MANY LABELS</code></td>
+      <td>The labels of the program are too long altogether (from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED FUNCTION</code></td>
+      <td>The formula uses an FN function that is never defined.</td></tr>
+  </tbody>
+</table>
+
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves to the next multiple of three characters, at least six per number. A PRINT ending with a comma or semicolon does not end the line; PRINT alone skips a line.</li><li>Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, numbers below 0.1 as <code>X.XXXXXE-Y</code> unless they fit in six decimal places; integers without a decimal point <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 31-35.</span></a> On DTSS-Win (compiler of February 1965) the exponent is printed after a space (<code>5.82077 E-9</code>, <code>1.71799 E 8</code>), and a value that rounds to an integer without being one keeps the point (<code>1.</code>, <code>-45.</code>). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 (ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on <code>OVERFLOW IN 0</code>, so the 2^30 - 1 limit holds only for computed values; <code>PRINT 1E6</code> gives 1000000, <code>PRINT 1E-7</code> gives <code>1.00000 E-7</code>; the values of RND below 0.1 print in E form (<code>4.12519 E-2</code>, <code>5.02632 E-2</code>), so a number below 0.1 is not printed in plain form here.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Variable tab stops</a></td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Dartmouth BASIC 2nd Edition</a></span></td></tr>
+  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Width of the fixed tabulation zones</a></td>
+      <td><code>15 columns</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Dartmouth BASIC 2nd Edition</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
 <figure class="example">
-<h3>Zones and packed output</h3>  <pre>10 PRINT 1, 2, 3
-20 PRINT 1; 2; 3
-30 END</pre>
-<pre class="output" title="Expected result"> 1             2             3
- 1    2    3</pre><figcaption>Comma: zones of 15; semicolon: multiples of 3.
-</figcaption></figure>
+  <h4>Zones and packed output</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> 1, 2, 3
+20 <b class="kw">PRINT</b> 1; 2; 3
+30 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 1             2             3</samp>
+<samp class="answer"> 1    2    3</samp></pre><figcaption>Comma: zones of 15; semicolon: multiples of 3.</figcaption>
+</figure>
 <figure class="example">
-<h3>Element 0 of a list</h3>  <pre>10 DIM A(5)
-20 LET A(0) = 1
-30 PRINT A(0)
-40 END</pre>
-<pre class="output" title="Expected result">1</pre><figcaption>Subscripts start at 0 from the 2nd edition. Checked on DTSS-Win (compiler of February 1965).
-</figcaption></figure>
+  <h4>Element 0 of a list</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(5)
+20 <b class="kw">LET</b> A(0) = 1
+30 <b class="kw">PRINT</b> A(0)
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">1</samp></pre><figcaption>Subscripts start at 0 from the 2nd edition.</figcaption>
+</figure>
 <figure class="example">
-<h3>Semicolon</h3>  <pre>10 PRINT 2; 3
-20 END</pre>
-<pre class="output" title="Expected result"> 2     3</pre><figcaption>From the DTSS-Win simulator files (BASSEM). Output checked on DTSS-Win (compiler of February 1965).
-<small>Source: DTSS-Win simulator, BASSEM.</small></figcaption></figure>
+  <h4>Semicolon</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> 2; 3
+20 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 2     3</samp></pre><figcaption>A semicolon prints the two values close together. <small>Source: DTSS-Win simulator, BASSEM.</small></figcaption>
+</figure>
 <figure class="example">
-<h3>A list from element 0</h3>  <pre>10 FOR I = 0 TO 10
-20 LET X(I) = I
-30 NEXT I
-40 FOR I = 0 TO 10
-50 PRINT X(I);
-60 NEXT I
-70 END</pre>
-<pre class="output" title="Expected result"> 0     1     2     3     4     5     6     7     8     9     10</pre><figcaption>From the DTSS-Win simulator files (BASLIS). Element 0 and the default size of 10, without DIM. Output checked on DTSS-Win (compiler of February 1965).
-<small>Source: DTSS-Win simulator, BASLIS.</small></figcaption></figure>
-<figure class="example">
-<h3>Plot of the normal curve</h3>  <pre>100 REM PLOT A NORMAL DISTRIBUTION CURVE
+  <h4>Plot of the normal curve</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">100 <b class="kw">REM</b> PLOT A NORMAL DISTRIBUTION CURVE
 110
-120 DEF FNN(X) = EXP(-(X↑2/2))/SQR(2*3.14159265)
+120 <b class="kw">DEF</b> FNN(X) = <b class="kw">EXP</b>(-(X↑2/2))/<b class="kw">SQR</b>(2*3.14159265)
 130
-140 FOR X = -2 TO 2 STEP .1
-150 LET Y = FNN(X)
-160 LET Y = INT(100*Y)
-170 FOR Z = 1 TO Y
-180 PRINT &#34; &#34;;
-190 NEXT Z
-200 PRINT &#34;*&#34;
-210 NEXT X
-220 END</pre>
-<pre class="output" title="Expected result">     *
-      *
-       *
-         *
-           *
-            *
-              *
-                 *
-                   *
-                     *
-                        *
-                          *
-                            *
-                               *
-                                 *
-                                   *
-                                    *
-                                      *
-                                       *
-                                       *
-                                       *
-                                       *
-                                       *
-                                      *
-                                    *
-                                   *
-                                 *
-                               *
-                            *
-                          *
-                        *
-                     *
-                   *
-                 *
-              *
-            *
-           *
-         *
-       *
-      *</pre><figcaption>From the DTSS-Win simulator files (LIB/NORMAL). The file writes the power as ^, the ASCII character with the code of ↑ (94). Lines 110 and 130 are empty. Output checked on DTSS-Win (compiler of February 1965). Only 40 lines for the 41 values from -2 to 2: the sum of the steps of .1 passes 2 by a little, so the last value is lost.
-<small>Source: DTSS-Win simulator, LIB/NORMAL.</small></figcaption></figure>
+140 <b class="kw">FOR</b> X = -2 <b class="kw">TO</b> 2 <b class="kw">STEP</b> .1
+150 <b class="kw">LET</b> Y = FNN(X)
+160 <b class="kw">LET</b> Y = <b class="kw">INT</b>(100*Y)
+170 <b class="kw">FOR</b> Z = 1 <b class="kw">TO</b> Y
+180 <b class="kw">PRINT</b> &quot; &quot;;
+190 <b class="kw">NEXT</b> Z
+200 <b class="kw">PRINT</b> &quot;*&quot;
+210 <b class="kw">NEXT</b> X
+220 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">     *</samp>
+<samp class="answer">      *</samp>
+<samp class="answer">       *</samp>
+<samp class="answer">         *</samp>
+<samp class="answer">           *</samp>
+<samp class="answer">            *</samp>
+<samp class="answer">              *</samp>
+<samp class="answer">                 *</samp>
+<samp class="answer">                   *</samp>
+<samp class="answer">                     *</samp>
+<samp class="answer">                        *</samp>
+<samp class="answer">                          *</samp>
+<samp class="answer">                            *</samp>
+<samp class="answer">                               *</samp>
+<samp class="answer">                                 *</samp>
+<samp class="answer">                                   *</samp>
+<samp class="answer">                                    *</samp>
+<samp class="answer">                                      *</samp>
+<samp class="answer">                                       *</samp>
+<samp class="answer">                                       *</samp>
+<samp class="answer">                                       *</samp>
+<samp class="answer">                                       *</samp>
+<samp class="answer">                                       *</samp>
+<samp class="answer">                                      *</samp>
+<samp class="answer">                                    *</samp>
+<samp class="answer">                                   *</samp>
+<samp class="answer">                                 *</samp>
+<samp class="answer">                               *</samp>
+<samp class="answer">                            *</samp>
+<samp class="answer">                          *</samp>
+<samp class="answer">                        *</samp>
+<samp class="answer">                     *</samp>
+<samp class="answer">                   *</samp>
+<samp class="answer">                 *</samp>
+<samp class="answer">              *</samp>
+<samp class="answer">            *</samp>
+<samp class="answer">           *</samp>
+<samp class="answer">         *</samp>
+<samp class="answer">       *</samp>
+<samp class="answer">      *</samp></pre><figcaption>Plots the normal curve with one asterisk for each value of X, using a function defined by DEF. <small>Source: DTSS-Win simulator, LIB/NORMAL.</small></figcaption>
+</figure>
 
-<h2>Notes</h2>
-<div class="md"><p>Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, numbers below 0.1 as <code>X.XXXXXE-Y</code> unless they fit in six decimal places; integers without a decimal point <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 31-35.</span></a> On DTSS-Win (compiler of February 1965) the exponent is printed after a space (<code>5.82077 E-9</code>, <code>1.71799 E 8</code>), and a value that rounds to an integer without being one keeps the point (<code>1.</code>, <code>-45.</code>). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 (ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on <code>OVERFLOW IN 0</code>, so the 2^30 - 1 limit holds only for computed values; <code>PRINT 1E6</code> gives 1000000, <code>PRINT 1E-7</code> gives <code>1.00000 E-7</code>; the values of RND below 0.1 print in E form (<code>4.12519 E-2</code>, <code>5.02632 E-2</code>), so a number below 0.1 is not printed in plain form here.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Width of the fixed tabulation zones</a>: <code>15 columns</code> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Variable tab stops</a>: <code>No</code> <span class="tag warning">to verify</span></li>
-</ul>
 
 <h2>Sources</h2>
-<ul><li><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 31-35</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (2nd Edition)">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>31-35</span></a></td>
+      <td><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
+      <td>p. 31-35</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 2nd Edition">
 <a class="prev" rel="prev" href="../entries/NEXT-200039.html" title="Previous entry (←)">‹ <span>NEXT</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">11 / 38</a>
 <a class="next" rel="next" href="../entries/READ-200009.html" title="Next entry (→)"><span>READ</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -25,9 +25,10 @@ cap: 15 KB
 | 200000 | Dartmouth BASIC (`data/dartmouth.py`) | `ID = 200000` |
 | 300000 | Apple I BASIC (`data/apple1.py`) | `ID = 300000` |
 | 400000 | Altair BASIC (`data/altair.py`) | `ID = 400000` |
-| 500000 | COMX-35 (`data/comx35.py`) | `ID = 500000`; 500000-519999 is reserved for the core (machine, BASIC V1.00 core layer, dialect 500001, character codes; its real extent is not verified); sub-blocks below |
+| 500000 | COMX-35 (`data/comx35.py`) | `ID = 500000`; 500000-509999 is reserved for the core (machine, BASIC V1.00 core layer, dialect 500001, character codes; its real extent is not verified); sub-blocks below |
 | 600000 | Sinclair ZX81 (generator data/zx81.py, to be written by the chat ZX80/ZX81) | `ID = 600000`; the ZX81 has its own block although it is handled with the ZX80 (new tokens, character codes and variable types; decision 2026-12-06) |
-| 700000... | next dialects | one block each |
+| 700000 | not used | block of the transitional conversion of the block structures, removed on 2026-12-13; do not reuse the numbers |
+| 800000... | next dialects | one block each |
 | 900000+ | lineage generator (`data/lineage.py`, `SOURCE_ID = 900000`) | the rows of `source` that it writes (lineage sources are 900001+); reserved, no dialect may use it |
 
 ## COMX-35 sub-blocks
@@ -36,6 +37,7 @@ The generator of each sub-block is in `data/`; ids are explicit unless stated.
 
 | Sub-block | Content | Generator |
 |---|---|---|
+| 510000+ | COMX BASIC V1.04 (HSDC): dialect 510001, layer 510002, sources 510101-510102, entries 512000-512004, forms 512000+; syntax nodes from 6,600,001 (`(block + 150000) * 10`) | `comx35_v104.py` |
 | 520000+ | hardware modules (11 modules in the COMX block: expansion box, cards, SUPERBOARD...), connections, layers | `comx35_zmodules.py` |
 | 530000+ | firmware with its own ROM: firmware 530001 (thermal printer card) and 530002 (Superboard V1.2), commands 531000+, sources 530101-530102 | `comx35_firmware.py` |
 | 540000+ | cards reached by CARD/CALL: CARD/CALL entries of the printer, serial, F&M, 80-column and USB V1.0 variants, firmware 540001-540005, sources 540101-540103, commands and accesses (`firmware_access` without a fixed id), and the Superboard V1.2 block | `comx35_zzcards.py` |
@@ -49,7 +51,7 @@ The generator of each sub-block is in `data/`; ids are explicit unless stated.
 
 ## Load order
 
-- The COMX-35 files load in alphabetical order: comx35, 80col, dos, expbox, firmware, fm, printer, zmodules, zzcards, zzusb.
+- The COMX-35 files load in alphabetical order: comx35, 80col, dos, expbox, firmware, fm, printer, v104, zmodules, zzcards, zzusb (confirm the position of v104 with the COMX chat).
 - A source must exist before the rows that cite it: the firmware sheets of the printer cards are in `zzcards`, which loads after `printer`.
 
 ## See also

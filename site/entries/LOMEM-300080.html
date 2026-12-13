@@ -6,8 +6,8 @@
 <title>LOMEM= · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,29 +35,42 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D (Nelson&#39;s Patch)">
 <a class="prev" rel="prev" href="../entries/LIST-300001.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">17 / 55</a>
 <a class="next" rel="next" href="../entries/NEXT-300019.html" title="Next entry (→)"><span>NEXT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC D (Nelson&#39;s Patch)</a> ›</p>
 <h1><span class="entry-name">LOMEM=</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Sets the low memory boundary for user programs (decimal). It initializes to 2048. The program is not destroyed; the variables are cleared.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
-  <dt>Layer</dt><dd><code>APPLE1_NELSON_layer</code> — Apple I BASIC, Nelson&#39;s Patch</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s Patch</a></dd>
+  <dt>Layer</dt><dd>Apple I BASIC D (Nelson&#39;s Patch)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/LOMEM-300008.html">LOMEM=</a> of the previous layer.
-<br><strong>Differences:</strong> The program is kept; the variables are cleared.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/LOMEM-300008.html">Apple I BASIC C</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Apple I BASIC</b>: <a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">D (Huston Version)</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Apple I BASIC D (Nelson&#39;s Patch)</b><br><small>this page</small></td>
+    <td>The program is kept; the variables are cleared.</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">LOMEM=</span> <span class="par">expr</span></pre>
-  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 10):
+  <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></a>, p. 10:
     <code>LOMEM = (expr)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -66,70 +79,84 @@
     <tr>
       <td><code class="par">expr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>The new lower limit, in decimal.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#MEM_SET_LOMEM" class="action-code">MEM_SET_LOMEM</a> Set the low memory limit
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/LOMEM-300008.html">LOMEM=</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/LOMEM-300008.html">LOMEM=</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/LOMEM-300008.html">LOMEM=</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameter: <code class="par">expr</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>LOMEM=</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/LOMEM-300008.html">Apple I BASIC</a>, <a href="../entries/LOMEM-300008.html">D</a>, <a href="../entries/LOMEM-300008.html">D (Huston Version)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/LOMEM-300011.html">LOMEM=</a></td>
+  <tr><td><a class="kw" href="../entries/LOMEM-300008.html">LOMEM=</a></td>
       <td class="tokens"><code>$11</code></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Keeps the program <span class="tag warning">to verify</span></h3>  <pre>10 PRINT 1
-LOMEM= 2100
-LIST</pre>
-<pre class="output" title="Expected result">   10 PRINT 1</pre><figcaption>Nelson's patch: the program is kept, the variables are cleared (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>*** &gt;32767 ERR</code></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>Nelson's patch (C. Howell <a class="ref" href="../machines/APPLE1.html#source-5">[5]<span class="ref-tip"><b>Apple I BASIC versions: Larry Nelson&#39;s and Achim Breidenbach&#39;s copy, it seems, have an early patch</b><br>C. Howell and others · Applefritter · 2017<br>https://www.applefritter.com/content/apple-i-basic-versions-larry-nelsons-and-achim-breidenbachs-copy-it-seems-have-early-patch-l</span></a>); behaviour from the code and the emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a> (INFERRED).</p></div>
+<ol class="form-notes"><li>Nelson's patch (C. Howell <a class="ref" href="../machines/APPLE1.html#source-5">[5]<span class="ref-tip"><b>Apple I BASIC versions: Larry Nelson&#39;s and Achim Breidenbach&#39;s copy, it seems, have an early patch</b><br>C. Howell and others · Applefritter · 2017<br>https://www.applefritter.com/content/apple-i-basic-versions-larry-nelsons-and-achim-breidenbachs-copy-it-seems-have-early-patch-l</span></a>); behaviour from the code and the emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a> (INFERRED).</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Keeps the program <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> 1
+<b class="kw">LOMEM</b>= 2100
+<b class="kw">LIST</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">   10 PRINT 1</samp></pre><figcaption>Nelson's patch: the program is kept, the variables are cleared (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 10</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>10</span></a></td>
+      <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
+      <td>p. 10</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D (Nelson&#39;s Patch)">
 <a class="prev" rel="prev" href="../entries/LIST-300001.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">17 / 55</a>
 <a class="next" rel="next" href="../entries/NEXT-300019.html" title="Next entry (→)"><span>NEXT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

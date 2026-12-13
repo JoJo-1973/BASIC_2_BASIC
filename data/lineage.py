@@ -6,7 +6,7 @@ Reads the exports of the taxonomy chat in data/sources/lineage/ (UTF-8, delimite
 ";", header row, cross references by code). Those files belong to the taxonomy
 chat: correct them there, not here. Files and tables:
     lineage_family.csv        lineage_family
-    lineage_node.csv          lineage_node (dialect_name: name of the linked dialect)
+    lineage_node.csv          lineage_node (dialect_code: code of the linked dialect; name_basis)
     party.csv                 party
     lineage_node_party.csv    lineage_node_party
     lineage_edge.csv          lineage_edge
@@ -21,7 +21,7 @@ chat: correct them there, not here. Files and tables:
 
 Ids are assigned here in file order (these tables are written by this generator
 only, so they need no id blocks). A node linked to a documented dialect gets its
-dialect_id from dialect.name (the build stops if the name matches no dialect), so
+dialect_id from dialect.code (the build stops if the code matches no dialect), so
 data/lineage.sql is loaded after the dialects (see build_database.py). If the folder is missing, an empty data/lineage.sql is
 written and the database is built without the lineage.
 """
@@ -37,6 +37,7 @@ TARGET = os.path.join(FOLDER, "lineage.sql")
 
 STATUS = {"VERIFIED", "UNVERIFIED", "DOUBT"}
 LEVEL = {"DIALECT", "VERSION", "EXTENSION", "STANDARD"}
+NAME_BASIS = {"MANUAL", "BANNER", "COMMON_USE", "ASSIGNED"}
 FACT = {"EXISTENCE", "YEAR", "AUTHOR", "PRODUCER", "OTHER"}
 PARTY_KIND = {"P_": "PERSON", "O_": "ORGANIZATION"}
 
@@ -141,23 +142,24 @@ def generate():
                       year_text=r["year_text"], status=status,
                       verified_on=r["verified_on"] if status == "VERIFIED" else None,
                       source_note=r["source_note"], notes=r["notes"])
-        if r["dialect_name"]:
-            linked.append((r["code"], r["dialect_name"]))
+        values["name_basis"] = check(r["name_basis"], NAME_BASIS, f"lineage_node {r['code']} name_basis") if r["name_basis"] else None
+        if r["dialect_code"]:
+            linked.append((r["code"], r["dialect_code"]))
             values["dialect_id"] = None
         w(row("lineage_node", values))
     counts["nodes"] = len(node.ids)
     counts["linked to a dialect"] = len(linked)
     w("")
 
-    # links to the documented dialects, by dialect.name: the build stops with a
-    # clear message if a name matches no dialect (or more than one)
+    # links to the documented dialects, by dialect.code: the build stops with a
+    # clear message if a code matches no dialect
     w("CREATE TEMP TABLE lineage_link_check (node_code TEXT, found INTEGER);")
     w("CREATE TEMP TRIGGER tr_lineage_link_check BEFORE INSERT ON lineage_link_check WHEN NEW.found <> 1")
-    w("BEGIN SELECT RAISE(ABORT, 'lineage: a node of lineage_node.csv names in dialect_name a dialect "
-      "that is not in the database (or more than one)'); END;")
+    w("BEGIN SELECT RAISE(ABORT, 'lineage: a node of lineage_node.csv names in dialect_code a dialect "
+      "that is not in the database'); END;")
     for code, name in linked:
-        w(f"INSERT INTO lineage_link_check VALUES ({q(code)}, (SELECT COUNT(*) FROM dialect WHERE name = {q(name)}));")
-        w(f"UPDATE lineage_node SET dialect_id = (SELECT id FROM dialect WHERE name = {q(name)}) WHERE code = {q(code)};")
+        w(f"INSERT INTO lineage_link_check VALUES ({q(code)}, (SELECT COUNT(*) FROM dialect WHERE code = {q(name)}));")
+        w(f"UPDATE lineage_node SET dialect_id = (SELECT id FROM dialect WHERE code = {q(name)}) WHERE code = {q(code)};")
     w("DROP TABLE lineage_link_check;")
     w("")
 

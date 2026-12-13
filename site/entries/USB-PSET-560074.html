@@ -6,8 +6,8 @@
 <title>USB PSET · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,98 +35,147 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-PSAVE-560003.html" title="Previous entry (←)">‹ <span>USB PSAVE</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">154 / 226</a>
 <a class="next" rel="next" href="../entries/USB-PTEST-560072.html" title="Next entry (→)"><span>USB PTEST</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a> ›</p>
 <h1><span class="entry-name">USB PSET</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Sets the configuration of the serial printer; it is kept in the NVRAM and used by the other printer commands.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Layer</dt><dd>COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="lit">USB</span> <span class="lit">PSET</span></pre>
-  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 34):
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. p. 34</span></a>, p. p. 34:
     <code>USB PSET</code>
 </p>
 
 
 
-  <h3>Equivalents in other dialects</h3>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#HW_PRINTER_MODE" class="action-code">HW_PRINTER_MODE</a> Set the mode of the printer
 <span class="tag">partial</span><small>— Sets the serial printer.</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Print text without line space</a> <code>CALL (@C0D0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Output to the thermal printer, lines without space.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Show the text on the screen while printing</a> <code>USB PTV (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Send the keyboard to the printer</a> <code>USB PKB (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Choose how control characters are printed</a> <code>USB PCNTL (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Set the serial printer</a> <code>USB PSET</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Sets the serial printer.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Switch the keyboard input off</a> <code>CALL (@C0A0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Set the serial interface</a> <code>CALL (@C0B0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— It asks and sets the serial line parameters.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose from the menu</a> <code>CALL (@C030)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Menu of the printer modes.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose the character mode</a> <code>CALL (@C0D0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/CARD-571000.html">CARD</a> <small>(Run a function of the thermal printer card)</small> <span class="tag">partial</span> <small>— Selects and drives the thermal printer card.</small></div><div class="eq-item"><a href="../entries/CARD-571000.html">CARD</a> <small>(Run a function of the standard printer card)</small> <span class="tag">partial</span> <small>— Selects and drives the standard printer card.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Print text without line space</a> <code>CALL (@C0D0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Output to the thermal printer, lines without space.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Show the text on the screen while printing</a> <code>USB PTV (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Send the keyboard to the printer</a> <code>USB PKB (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Choose how control characters are printed</a> <code>USB PCNTL (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Set the serial printer</a> <code>USB PSET</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Sets the serial printer.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Switch the keyboard input off</a> <code>CALL (@C0A0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Set the serial interface</a> <code>CALL (@C0B0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— It asks and sets the serial line parameters.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose from the menu</a> <code>CALL (@C030)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Menu of the printer modes.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose the character mode</a> <code>CALL (@C0D0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PC-ON-591024.html">PC-ON</a> <span class="tag">partial</span> <small>— Thermal printer compressed mode.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Print text without line space</a> <code>CALL (@C0D0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Output to the thermal printer, lines without space.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Show the text on the screen while printing</a> <code>USB PTV (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Send the keyboard to the printer</a> <code>USB PKB (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Choose how control characters are printed</a> <code>USB PCNTL (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Set the serial printer</a> <code>USB PSET</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Sets the serial printer.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Switch the keyboard input off</a> <code>CALL (@C0A0)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Switch the keyboard echo off</a> <code>CALL (@C0A0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">Set the serial interface</a> <code>CALL (@C0B0)</code> <small>COMX-35 Printer Interface Card (Serial RS-232C), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— It asks and sets the serial line parameters.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose from the menu</a> <code>CALL (@C030)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Menu of the printer modes.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Choose the character mode</a> <code>CALL (@C0D0)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Print text without line space</code> <code>CALL (@C0D0)</code> <span class="tag mark" title="Firmware command of Thermal Printer Interface Card Firmware">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Output to the thermal printer, lines without space.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Show the text on the screen while printing</code> <code>USB PTV (x)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Send the keyboard to the printer</code> <code>USB PKB (x)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Choose how control characters are printed</code> <code>USB PCNTL (x)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Set the serial printer</code> <code>USB PSET</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Sets the serial printer.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Switch the keyboard input off</code> <code>CALL (@C0A0)</code> <span class="tag mark" title="Firmware command of Thermal Printer Interface Card Firmware">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Switch the keyboard echo off</code> <code>CALL (@C0A0)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (Parallel)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Switch the keyboard echo off</code> <code>CALL (@C0A0)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (Serial RS-232C)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Switch the keyboard echo off</code> <code>CALL (@C0A0)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (F&amp;M)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Set the serial interface</code> <code>CALL (@C0B0)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (Serial RS-232C)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>It asks and sets the serial line parameters.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SERIAL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Choose from the menu</code> <code>CALL (@C030)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (F&amp;M)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Menu of the printer modes.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Choose the character mode</code> <code>CALL (@C0D0)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (F&amp;M)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>CARD</code> <small>(Run a function of the thermal printer card)</small><span class="tag">partial</span><br><small>Selects and drives the thermal printer card.</small></td>
+        <td><span class="fam"><a href="../entries/CARD-571000.html">COMX BASIC V1.00 (Expansion Box)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>CARD</code> <small>(Run a function of the standard printer card)</small><span class="tag">partial</span><br><small>Selects and drives the standard printer card.</small></td>
+        <td><span class="fam"><a href="../entries/CARD-571000.html">COMX BASIC V1.00 (Expansion Box)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PC-ON</code><span class="tag">partial</span><br><small>Thermal printer compressed mode.</small></td>
+        <td><span class="fam"><a href="../entries/PC-ON-591024.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 
 
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
 
 
 
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Set up the printer <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">USB PSET</pre>
+<figcaption>Set up the printer.</figcaption>
+</figure>
+
+<h2>Related entries</h2>
+<h3>Same action in the same dialect</h3>
+<table class="related"><tr><td><a href="../entries/USB-PCNTL-560073.html">USB PCNTL</a></td><td><a href="../actions.html#HW_PRINTER_MODE" class="action-code">HW_PRINTER_MODE</a></td></tr>
+<tr><td><a href="../entries/USB-PKB-560070.html">USB PKB</a></td><td><a href="../actions.html#HW_PRINTER_MODE" class="action-code">HW_PRINTER_MODE</a></td></tr>
+<tr><td><a href="../entries/USB-PTV-560068.html">USB PTV</a></td><td><a href="../actions.html#HW_PRINTER_MODE" class="action-code">HW_PRINTER_MODE</a></td></tr>
+</table>
 
 <h2>Sources</h2>
-<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 34</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C287</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 34</span></a></td>
+      <td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016)<br><small>Manual</small></td>
+      <td>p. 34</td></tr>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>table $C287</span></a></td>
+      <td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren</td>
+      <td>table $C287</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-PSAVE-560003.html" title="Previous entry (←)">‹ <span>USB PSAVE</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">154 / 226</a>
 <a class="next" rel="next" href="../entries/USB-PTEST-560072.html" title="Next entry (→)"><span>USB PTEST</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

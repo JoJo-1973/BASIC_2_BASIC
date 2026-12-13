@@ -265,7 +265,8 @@ item("URLDISP", "USB URLDISP", "Show the fetched screen",
 item("BROWSER", "USB BROWSER", "Start the text browser",
      [("USB BROWSER [,url]", None, None)],
      "Opens an address in the text browser, or the home page if none is given. The joystick moves between the links and follows them, `+` and `-` scroll, `G` goes to an address, `H` to the "
-     "home page, the digits to the bookmarks, `?` shows the help and [[CNTL + B]] goes back to BASIC.", "p. 27")
+     "home page, the digits to the bookmarks, `?` shows the help and [[CNTL + B]] goes back to BASIC.", "p. 27",
+     par={"url": "Address to open, as text; the home page when omitted."})
 item("EMAIL", "USB EMAIL", "Start the e-mail editor",
      [("USB EMAIL", None, None)],
      "Starts the e-mail editor: a form is filled in with the keys and the joystick, and aliases defined in the PC program can be used as recipients. [[CNTL + B]] goes back to BASIC.", "p. 30")
@@ -307,7 +308,7 @@ item("PSET", "USB PSET", "Set the serial printer",
 item("PLIST", "USB PLIST", "List the program on the printer",
      [("USB PLIST", None, None)], "Does the same as `LIST`, with the output sent to the printer.", "p. 34", [("PRINTER_LIST", "FULL", None)])
 item("PPR", "USB PPR", "Print on the printer",
-     [("USB PPR", None, None)], "Does the same as `PRINT`, with the output sent to the printer. The manual also names it `USB PPRINT`.", "p. 34", [("PRINTER_PRINT", "FULL", None)],
+     [("USB PPR", None, None)], "Does the same as `PRINT`, with the output sent to the printer.", "p. 34", [("PRINTER_PRINT", "FULL", None)],
      notes="The manual writes `USB PPR / USB PPRINT`; the command table of the ROM holds the word `PPR` (da verificare whether `PPRINT` is also accepted).")
 
 # ---- F&M monitor, games ---------------------------------------------------------------------------------
@@ -372,10 +373,10 @@ item("PLOT", "USB PLOT", "Plot a pixel or a character",
      par={"x": "Horizontal position.", "y": "Vertical position, from the bottom.", "character": "Character number (A is 65, lower case 97 to 122)."})
 item("CIRCLE", "USB CIRCLE", "Draw a circle",
      [("USB CIRCLE (x, y, color, radius)", None, None)], "Draws a circle with its centre at x, y, with the origin at the bottom left of the screen.", "p. 40", [("PLOT_CIRCLE", "FULL", None)],
-     par={"radius": "Radius in pixels."})
+     par={"x": "Horizontal position of the centre.", "y": "Vertical position of the centre.", "radius": "Radius in pixels."})
 item("ELLIPSE", "USB ELLIPSE", "Draw an ellipse",
      [("USB ELLIPSE (x, y, color, a, b)", None, None)], "Draws an ellipse with its centre at x, y, horizontal radius a and vertical radius b, with the origin at the bottom left of the screen.", "p. 40", [("PLOT_ELLIPSE", "FULL", None)],
-     par={"a": "Horizontal radius.", "b": "Vertical radius."})
+     par={"x": "Horizontal position of the centre.", "y": "Vertical position of the centre.", "a": "Horizontal radius.", "b": "Vertical radius."})
 item("DCHAR", "USB DCHAR", "Double the character lines",
      [("USB DCHAR (state)", None, None)],
      "Bit 0 chooses 16 lines per character instead of 9 (8 on NTSC); bit 1 clears the new lines. With 1 or 3 the graphic capacity almost doubles; lines 10 to 16 show random shapes until `USB SHAPE` sets them, "
@@ -434,7 +435,12 @@ item("POS", "USB POS", "Read a character from the screen",
 item("MEMDUMP", "USB MEMDUMP", "Show a memory dump",
      [("USB MEMDUMP (start, end)", None, None)], "Shows a memory dump on the screen. If the card window is included, the slot and bank selected with `CARD Sx` and `CARD Bx` are shown.", "p. 51")
 item("CLS", "USB CLS", "Clear the screen",
-     [("USB CLS", None, None)], "Clears the screen. It is in the command table of the ROM but not described in the manual: the effect is from the name and the start-up code, da verificare.", "p. 71", [("SCREEN_CLS", "FULL", None)],
+     [("USB CLS", None, None)], "Clears the screen.", "p. 71", [("SCREEN_CLS", "FULL", None)],
+     notes="It is in the command table of the ROM but not described in the manual: the effect is from the name and the start-up code, da verificare.",
      ev="INFERRED")
-item("AIBO", "USB AIBO", "Unknown command",
-     [("USB AIBO", None, None)], "A word of the command table that the manual does not describe. The routine holds a text and prints it: a tribute to a dog named Aibo, giving the meaning of the name in Japanese and a farewell from the authors. Run in the Emma 02 emulator with Super Board V1.2: the screen scrolls clear and the text appears; with an argument (`USB AIBO X`) the command answers `INVALID PARAMETER`. The ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.", None, ev="TESTED")
+item("AIBO", "USB AIBO", "Tribute text",
+     [("USB AIBO", None, None)],
+     "Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it answers `INVALID PARAMETER`.",
+     None,
+     notes="A word of the command table that the manual does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.",
+     ev="TESTED")

@@ -36,7 +36,7 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 
 ## Load order for a chat
 
-1. This file. 2. `docs/INDEX.md` (find the files of your topic). 3. `docs/DECISIONS.md` (decisions with dates; newest wins). 4. The files in the table below. 5. Your system dossier in `docs/systems/`, if you work on a system. 6. Your inbox: `python tools/inbox.py <slug>` (slugs in `docs/rules/chat-messages.md`); read open messages before you start, and again before you report.
+1. This file. 2. `docs/INDEX.md` (find the files of your topic). 3. `docs/DECISIONS.md` (the newest decisions and the list of the decision files by topic; read also the file of your topic in `docs/decisions/`; newest wins). 4. The files in the table below. 5. Your system dossier in `docs/systems/`, if you work on a system. 6. Your inbox: `python tools/inbox.py <slug>` (slugs in `docs/rules/chat-messages.md`); read open messages before you start, and again before you report; `python tools/inbox.py <slug>` reads and checks, `python tools/inbox.py <slug> --close` closes what you have read.
 
 ## If you work on X, read Y
 
@@ -57,11 +57,12 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 | Messages to or from another chat | `docs/rules/chat-messages.md`, `python tools/inbox.py` |
 | A system | `docs/systems/<system>.md` (ZX80 and ZX81, FX-700P, Dartmouth and GE-235, Apple I, Altair, COMX-35) |
 | Queries on the database | `docs/schema/typical-queries.md` |
+| Decisions of a topic | `docs/decisions/process.md`, `schema.md`, `site.md`, `systems.md`, `taxonomy.md`, `tests.md` |
 | Open questions | `docs/OPEN_QUESTIONS.md` and the dossier of the system |
 
 ## Id blocks (details in `docs/rules/id-blocks.md`)
 
-ZX80 from 1; FX-700P 100000; Dartmouth 200000; Apple I 300000; Altair 400000; COMX-35 500000 (sub-blocks 520000-590000; 500000-519999 reserved for the core); ZX81 600000; lineage and its sources 900001+ (assigned by `data/lineage.py` in file order). A chat uses only its own block.
+ZX80 from 1; FX-700P 100000; Dartmouth 200000; Apple I 300000; Altair 400000; COMX-35 500000 (sub-blocks 520000-590000; 500000-509999 reserved for the core, 510000 V1.04); ZX81 600000; lineage and its sources 900001+ (assigned by `data/lineage.py` in file order). A chat uses only its own block.
 
 ## Reporting to the documentation chat
 

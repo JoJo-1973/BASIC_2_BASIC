@@ -56,7 +56,7 @@ def usage_mode(e, explicit=None):
     time-sharing system are no longer entries: they are the firmware of the machines (FIRMWARE_DTSS)."""
     if explicit or e.get("usage"):
         return explicit or e["usage"]
-    return {"COMMAND": "DIRECT", "STATEMENT": "PROGRAM"}.get(e["cat"])
+    return "DIRECT" if e["cat"] == "COMMAND" else "PROGRAM"      # functions and operators are used in programs too
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
 
@@ -211,28 +211,28 @@ LAYERS = [
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default)
-    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", name="Dartmouth BASIC (1st Edition)", version="1st edition",
+    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", name="Dartmouth BASIC", version="1st Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The original BASIC, compiled (compile and go) on the Dartmouth Time-Sharing System and used from "
                 "Teletype terminals. Only numbers: strings can be printed as labels, not stored."),
      [L1], [(GE225, 1), (GE235, 0)]),
-    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", name="Dartmouth BASIC (2nd Edition)", version="2nd edition",
+    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", name="Dartmouth BASIC", version="2nd Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The October 1964 version. The same manual describes Card BASIC (batch, with MAT), entered as its own dialect."),
      [L1, L2], [(GE235, 1)]),
-    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", name="Dartmouth BASIC (3rd Edition)", version="3rd edition",
+    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", name="Dartmouth BASIC", version="3rd Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1966,
           notes="The first version called an \"edition\"; INPUT makes programs interactive. GE-235 only: Dartmouth "
                 "stopped developing it in 1965, knowing it would move to the GE-635, and it stayed in use until "
                 "autumn 1967 [9]."),
      [L1, L2, L3], [(GE235, 1)]),
-    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", name="Dartmouth BASIC (4th Edition)", version="4th edition",
+    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", name="Dartmouth BASIC", version="4th Edition",
           author="Dartmouth College", year=1968,
           notes="The version most later BASICs descend from: string variables, ON...GO TO, TAB, RANDOMIZE."),
      [L1, L2, L3, L4], [(GE635, 1)]),
-    (dict(id=ID + 5, code="DARTMOUTH_CARD_BASIC", name="Dartmouth Card BASIC", version="October 1964",
+    (dict(id=ID + 5, code="DARTMOUTH_CARD_BASIC", name="Dartmouth Card BASIC", version=None,
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
-          notes="A parallel version of the 2nd edition for decks of punched cards: longer programs, no limit on the "
+          notes="Released in October 1964. A parallel version of the 2nd edition for decks of punched cards: longer programs, no limit on the "
                 "data, faster output on the high-speed printer, matrix statements [2] p. 50."),
      [L1, L2, L5], [(GE235, 1)]),
 ]
@@ -499,8 +499,8 @@ KEYWORDS_1 = [
     ("<>", "Not equal (\"less or greater\")."),
 ]
 
-IF_NOTE = ("If the relation is false the program goes on with the next statement. GO TO and IF...THEN may jump "
-           "to a REM or DATA line, which does nothing [2] p. 45.")
+IF_NOTE = ("If the relation is false the program goes on with the next statement. GO TO and IF...THEN may "
+           "transfer control to a REM or DATA line, which does nothing [2] p. 45.")
 PRINT_ITEM_1 = C(P("label", "LABEL"), P("formula"), S(P("label", "LABEL"), P("formula")))
 
 ENTRIES_1 = [
@@ -532,10 +532,10 @@ ENTRIES_1 = [
         F(S(K("END")), {}, [("FLOW_END", "FULL", None)], orig="END")], page="4"),
     E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the first value to the second in "
                                       "steps of 1 or of the STEP value.", [
-        F(S(K("FOR"), P("v", "NUM_VAR"), K("="), P("f1"), K("TO"), P("f2"), O(S(K("STEP"), P("f3")))),
-          {"v": dict(descr="A single letter (manual p. 10): N, X; not N5."),
-           "f1": dict(descr="First value: a number or a formula."), "f2": dict(descr="Final value: a number or a formula."),
-           "f3": dict(descr="Step; 1 when STEP is omitted.")},
+        F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
+          {"var": dict(descr="Loop control variable."),
+           "start": dict(descr="Initial value."), "limit": dict(descr="Final value."),
+           "incr": dict(descr="Increment; defaults to 1 if STEP is omitted.")},
           [("FLOW_FOR", "FULL", None)], orig="FOR V = F1 TO F2")],
       notes="The loop is closed by NEXT with the same variable. Steps that are not integers worked because the "
             "GE-225 truncated its binary results: .1 was slightly less, so `FOR X = 1 TO 10 STEP .1` reached 10, "
@@ -657,12 +657,10 @@ ENTRIES_1 = [
     E("/", "OPERATOR", "Division.", [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], prec=3, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       notes="`A/B/C` is `(A/B)/C` [2] p. 10. Division by zero is not described in [1] or [2]; the compiler of "
-            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The cause is not a defect of the simulator "
-            "(INFERRED, emulator of the object code, 2026-12-01): the compiler does not test the divisor and the "
-            "floating-point unit of the GE-235, when the divisor is zero, sets the divide check and leaves the dividend "
-            "in the accumulator, hence 1. The trap routine (BA-3 lines 499-531) would print DIVISION BY ZERO, give the "
-            "largest positive number as the result and go on, as [3] p. 36 describes; the run sets the trap mode, but "
-            "DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW).", page="5"),
+            "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The GE manual [3] p. 36 describes another "
+            "behaviour: DIVISION BY ZERO is printed, the largest positive number is the result and the program goes "
+            "on; DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW). The cause of the 1 "
+            "is in the dossier docs/systems/ge235-compiler-analysis.md (INFERRED, 2026-12-01).", page="5"),
     E("+", "OPERATOR", "Addition.", [
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
       page="5"),
@@ -812,8 +810,7 @@ EXAMPLES_1 = {
         "Written by Claude from the rule of the relation, not run yet.")],
 }
 
-REFERENCES_1 = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"),
-                ("READ", "DATA", "SEE_ALSO"), ("DEF", "FN", "SEE_ALSO"), ("GO TO", "IF...THEN", "SEE_ALSO")]
+REFERENCES_1 = [("READ", "DATA", "SEE_ALSO"), ("DEF", "FN", "SEE_ALSO"), ("GO TO", "IF...THEN", "SEE_ALSO")]
 
 OPEN_QUESTIONS_1 = [
     "Part II of the May 1964 manual is missing: GOSUB, RETURN, DIM, REM, RND, INT and the arrays are taken from the "
@@ -911,7 +908,7 @@ FIRMWARE_DTSS = [
                                              ("DISK_PROG_LOAD", "PARTIAL", "The answer {{OLD}} to {{TYPE OR OLD}}")],
                 "Starts the dialogue in which the system asks for the user number, the problem name, the system "
                 "and whether the program is new or old (the user's answers after the dashes):\n\n"
-                "```\nUSER NO.--446425\nPROBLEM NO.--M36-2\nSYSTEM--BASIC\nTYPE OR OLD--TYPE\nREADY.\n```\n\n"
+                "```dialogue\n{{USER NO.--}}446425\n{{PROBLEM NO.--}}M36-2\n{{SYSTEM--}}BASIC\n{{TYPE OR OLD--}}TYPE\n{{READY.}}\n```\n\n"
                 "The problem name has up to 6 letters, digits or symbols. TYPE starts a new program, `OLD` brings back "
                 "a saved one. `HELLO` is typed only to start a new problem, not to correct a program.",
                 "MANUAL", SRC_MAY64, "16-18"),
@@ -943,7 +940,7 @@ FIRMWARE_DTSS = [
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "Starts the `HELLO` sequence, which tells the computer who the user is and what he wishes to do "
                 "(the answers after the dashes):\n\n"
-                "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--LINEAR\nREADY.\n```\n\n"
+                "```dialogue\n{{USER NUMBER--}}999999\n{{SYSTEM--}}BASIC\n{{NEW OR OLD--}}NEW\n{{NEW PROBLEM NAME--}}LINEAR\n{{READY.}}\n```\n\n"
                 "The user number is the six-digit student number, or a letter and five digits given by the "
                 "Computation Center. The problem name is any six letters, digits or characters; for an old program "
                 "it must be typed exactly as when it was saved.", "MANUAL", SRC_OCT64, "17, 19"),
@@ -1034,7 +1031,7 @@ FIRMWARE_DTSS = [
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "Asks for the user number, the system, {{NEW OR OLD}} and the problem name [3] p. 40:\n\n"
-                "```\nUSER NUMBER--999999\nSYSTEM--BASIC\nNEW OR OLD--NEW\nNEW PROBLEM NAME--M36-2\nREADY.\n```\n\n"
+                "```dialogue\n{{USER NUMBER--}}999999\n{{SYSTEM--}}BASIC\n{{NEW OR OLD--}}NEW\n{{NEW PROBLEM NAME--}}M36-2\n{{READY.}}\n```\n\n"
                 "From the listing [12] lines 3200-3310: the user number must be a letter and five digits or six "
                 "digits (not 000000), else {{ILLEGAL USER NUMBER/RETYPE IT--}}; of the system name the first three "
                 "letters are kept, and EDI is refused; `HELLO` or `STOP` typed as an answer restarts or abandons the "
@@ -1048,7 +1045,7 @@ FIRMWARE_DTSS = [
                 "executive answers {{STOP.}} and {{READY.}} ([12] line 5147); S alone does the same.",
                 "MANUAL", SRC_GE67, "41"),
              C_("List", "LIST [-line]", [("PROG_LIST", "FULL", None)],
-                "Types an up-to-date listing of the program; `LIST--xxxxx` (as printed in [3]) starts at line xxxxx "
+                "Types an up-to-date listing of the program; {{LIST--}}`xxxxx` (as printed in [3]) starts at line xxxxx "
                 "and goes on to the end.", "MANUAL", SRC_GE67, "41"),
              C_("Save", "SAVE", [("DISK_PROG_SAVE", "FULL", "On the disk of the time-sharing system")],
                 "Saves the program intact for later use (`OLD` retrieves it).", "MANUAL", SRC_GE67, "41"),
@@ -1086,7 +1083,7 @@ FIRMWARE_DTSS = [
          notes="The commands of the time-sharing system of the 4th edition [4] appendix A (\"Using the time-sharing "
                "system\", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system "
                "types a heading ({{GE 600-LINE T/S FROM DARTMOUTH}}, the Teletype number and the time) before "
-               "USER NUMBER; it no longer asks for the system.\n\n"
+               "{{USER NUMBER--}}; it no longer asks for the system.\n\n"
                "Commands not used by BASIC, named only to say that they exist: EDIT (see appendix C of [4]), STATUS "
                "and TTY (state of the Teletype) [4] pp. 80-81.",
          commands=[
@@ -1258,10 +1255,11 @@ PRINT_SEP_2 = C(L(","), L(";"))
 _for1, _next1 = find(ENTRIES_1, "FOR...TO...STEP", "STATEMENT"), find(ENTRIES_1, "NEXT", "STATEMENT")
 ENTRIES_2 = [
     redo(_for1, "The loop variable can be any unsubscripted variable (FOR X1).",
-         forms=[F(S(K("FOR"), P("v", "NUM_VAR"), K("="), P("f1"), K("TO"), P("f2"), O(S(K("STEP"), P("f3")))),
-                  {"v": dict(descr="An unsubscripted variable: X, X1."),
-                   "f1": dict(descr="First value."), "f2": dict(descr="Final value."),
-                   "f3": dict(descr="Step; 1 when STEP is omitted; it can be negative or a fraction.")},
+         forms=[F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
+                  {"var": dict(descr="Loop control variable."),
+                   "start": dict(descr="Initial value."),
+                   "limit": dict(descr="Final value."),
+                   "incr": dict(descr="Increment; defaults to 1 if STEP is omitted.")},
                   [("FLOW_FOR", "FULL", None)], orig="FOR <unsubscripted variable> = <expression> TO <expression> "
                                                      "STEP <expression>")],
          notes="If the first value is already past the final one the body is skipped: after `50 FOR Z = 2 TO -2` "
@@ -1831,7 +1829,7 @@ ENTRIES_4 = [
     E("RANDOMIZE", "STATEMENT", "Starts RND from an unpredictable point.", [
         F(S(K("RANDOMIZE")), {}, [("RND_SEED", "PARTIAL", "No seed value: an unpredictable start")], orig="RANDOMIZE")],
       notes="Without it RND gives the same numbers at every run: leave it out while debugging [4] p. 45.", page="45"),
-    E("CHANGE", "STATEMENT", "Turns a string into a list of character codes, or a list of codes into a string.", [
+    E("CHANGE...TO", "STATEMENT", "Turns a string into a list of character codes, or a list of codes into a string.", [
         F(S(K("CHANGE"), P("s", "STR_VAR"), K("TO"), P("v", "ARRAY_NAME")),
           {"s": dict(descr="A string variable."), "v": dict(descr="A numeric list: element 0 gets the length, the "
                                                                   "others the codes.")},
@@ -1913,7 +1911,7 @@ ENTRY_ERRORS_4 = {
             EE("ILLEGAL_MAT_TRANSPOSE", "MAT A = TRN(A).", form=8, verified=True),
             EE("ILLEGAL_MAT_FUNCTION", "A MAT function other than the legal ones of chapter 2 [4] p. 72.", verified=True)],
     "MAT INPUT": [EE("INPUT_FORMAT", "The values typed are not in the right form.")],
-    "CHANGE": [EE("MISMATCHED_STRING", "The two sides are not a string and a list.")],
+    "CHANGE...TO": [EE("MISMATCHED_STRING", "The two sides are not a string and a list.")],
 }
 EXAMPLES_4 = {
     "LET": [X("Several at once", "10 LET X = Y = 1\n20 LET A$ = \"YES\"\n30 PRINT X; Y; A$\n40 END", " 1  1 YES")],
@@ -1930,7 +1928,7 @@ EXAMPLES_4 = {
                      "Type 2: TWO is printed.")],
     "RANDOMIZE": [X("Dice", "10 RANDOMIZE\n20 FOR I = 1 TO 5\n30 PRINT INT(6*RND+1);\n40 NEXT I\n50 END", None,
                     "Different numbers at every run.")],
-    "CHANGE": [X("Codes to string", "10 DIM A(5)\n20 FOR I = 0 TO 5\n30 READ A(I)\n40 NEXT I\n50 CHANGE A TO A$\n"
+    "CHANGE...TO": [X("Codes to string", "10 DIM A(5)\n20 FOR I = 0 TO 5\n30 READ A(I)\n40 NEXT I\n50 CHANGE A TO A$\n"
                                     "60 PRINT A$\n70 DATA 5, 65, 66, 67, 68, 69\n80 END", "ABCDE", form=2, manual=True,
                  page="68-69"),
                X("String to codes", '10 DIM A(10)\n20 LET A$ = "A"\n30 CHANGE A$ TO A\n40 PRINT A(0); A(1)\n50 END',
@@ -1951,7 +1949,7 @@ EXAMPLES_4 = {
     "MAT INPUT": [X("A list from the keyboard", "10 MAT INPUT V\n20 PRINT NUM\n30 END", "?", "Type 1,2,3: 3 is printed.")],
 }
 REFERENCES_4 = [("ON...GO TO", "GO TO", "SEE_ALSO"), ("RANDOMIZE", "RND", "SEE_ALSO"), ("TAB", "PRINT", "SEE_ALSO"),
-                ("DEF", "FNEND", "OPENS_BLOCK"), ("MAT INPUT", "NUM", "SEE_ALSO"), ("MAT", "DET", "SEE_ALSO"),
+                ("MAT INPUT", "NUM", "SEE_ALSO"), ("MAT", "DET", "SEE_ALSO"),
                 ("'", "REM", "SEE_ALSO"), ("COT", "TAN", "SEE_ALSO")]
 OPEN_QUESTIONS_4 = [
     "DEF: can a function have more than one argument in the 4th edition? Maximum string length (strings over 60 "
@@ -2456,7 +2454,7 @@ EXAMPLES_2.setdefault('PRINT', []).extend([
     X('Plot of the normal curve', '100 REM PLOT A NORMAL DISTRIBUTION CURVE\n110\n120 DEF FNN(X) = EXP(-(X↑2/2))/SQR(2*3.14159265)\n130\n140 FOR X = -2 TO 2 STEP .1\n150 LET Y = FNN(X)\n160 LET Y = INT(100*Y)\n170 FOR Z = 1 TO Y\n180 PRINT " ";\n190 NEXT Z\n200 PRINT "*"\n210 NEXT X\n220 END', None, 'From the DTSS-Win simulator files (LIB/NORMAL). The file writes the power as ^, the ASCII character with the code of ↑ (94). Lines 110 and 130 are empty.', manual=True, src=SRC_DTSSWIN, page='LIB/NORMAL'),
 ])
 EXAMPLES_2.setdefault('STOP', []).extend([
-    X('Compiling long expressions', '005 STOP\n010 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n020 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n030 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n040 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n999 END', None, 'From the DTSS-Win simulator files (BASTIM). A test of the compiler: STOP ends the run before the long LETs, which are only compiled.', manual=True, src=SRC_DTSSWIN, page='BASTIM', form=2),
+    X('Compiling long expressions', '005 STOP\n010 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n020 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n030 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n040 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X\n999 END', None, 'From the DTSS-Win simulator files (BASTIM). A test of the compiler: STOP ends the run before the long LETs, which are only compiled.', manual=True, src=SRC_DTSSWIN, page='BASTIM'),
 ])
 EXAMPLES_3.setdefault('INPUT', []).extend([
     X('Ask for a move', '10 PRINT "YOUR MOVE";\n20 INPUT N\n30 PRINT N\n40 END', 'YOUR MOVE?', 'From the DTSS-Win simulator files (BASINP).', manual=True, src=SRC_DTSSWIN, page='BASINP'),
@@ -2777,6 +2775,22 @@ def card_code_rows(layer_id):
     return rows
 
 
+# Block structures (docs/schema/control-structures.md, rule of 2026-12-13): (code, name, control_structure_kind, parts);
+# a part is (role, entry, form position or None). A later layer that REPLACEs one of the entries writes the structure again
+# with operation REPLACE (the 2nd edition FOR and NEXT, the 3rd edition GOSUB and RETURN, Card BASIC FOR, NEXT, GOSUB, RETURN).
+# ON...GO TO is a computed jump, not a structure. The one-line DEF of layers 1-3 is not a structure: only the several-lines
+# form of the 4th edition DEF is (form 2).
+_FOR_NEXT = ("FOR_NEXT", "FOR...NEXT loop", "FOR", [("OPEN", "FOR...TO...STEP", None), ("CLOSE", "NEXT", None)])
+_GOSUB_RETURN = ("GOSUB_RETURN", "GOSUB...RETURN subroutine call", "GOSUB", [("OPEN", "GOSUB", None), ("CLOSE", "RETURN", None)])
+BLOCK_STRUCTURES = {
+    L1: [_FOR_NEXT, _GOSUB_RETURN],
+    L2: [_FOR_NEXT],
+    L3: [_GOSUB_RETURN],
+    L4: [("DEF_FNEND", "DEF...FNEND multi-line function", "USER_FUNCTION",
+          [("OPEN", "DEF", 2), ("CLOSE", "FNEND", None)])],
+    L5: [_FOR_NEXT, _GOSUB_RETURN],
+}
+
 LAYER_DATA = [
     dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
          parameter_kinds=PARAMETER_KINDS_1, features=FEATURES_1,
@@ -2820,6 +2834,32 @@ def q(v):
 def row(table, values):
     columns = ", ".join(values)
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
+
+
+_REL_OPS = {"=", "<>", "<", "<=", ">", ">=", "EQU", "NQU", "LSS", "LQU", "GRT", "GQU"}
+
+
+def default_par_descr(ename, f, name):
+    """Description of a parameter that the data do not describe: the operands of the operators and of the MAT statements."""
+    def has(text):
+        def walk(n):
+            return (n["kind"] == "KEYWORD" and n.get("text") == text) or any(walk(c) for c in n["children"])
+        return walk(f["tree"])
+    if has("MAT"):
+        if name == "c":
+            return "Matrix that receives the result."
+        if name == "a":
+            return "Matrix to transform." if (has("TRN") or has("INV")) else "Matrix used as the first operand."
+        if name == "b":
+            return "Matrix used as the second operand."
+    if name in ("a", "b") and ename in _REL_OPS:
+        return "Left side of the comparison." if name == "a" else "Right side of the comparison."
+    if name in ("a", "b"):
+        n_par = sum(1 for _ in [c for c in f["tree"]["children"] if c["kind"] == "PARAMETER"])
+        if n_par == 1:
+            return "Number whose sign is changed."
+        return "Number on the left of the operator." if name == "a" else "Number on the right of the operator."
+    return None
 
 
 def generate():
@@ -2947,6 +2987,9 @@ def generate():
             parameter_names(c, acc)
         return acc
 
+    base_of = {x["layer"]["id"]: x["base"] for x in LAYER_DATA}
+    struct_ids = {}
+    counter.update(bs=ID + 8000, bsp=ID + 8100)
     snapshots = {}               # layer id -> state after that layer (stacks can branch: Card BASIC)
     for ld in LAYER_DATA:
         lid = ld["layer"]["id"]
@@ -3047,7 +3090,7 @@ def generate():
         first_of_name = {}
         for e in ld["entries"]:
             first_of_name.setdefault(e["name"], (e["name"], e["cat"]))
-        layer_entry_ids = {}
+        layer_entry_ids, layer_forms = {}, {}
         for e in ld["entries"]:
             key = (e["name"], e["cat"])
             prev = entry_latest.get(key)
@@ -3094,7 +3137,8 @@ def generate():
                     w(row("parameter", dict(
                         id=counter["par"], form_id=fid, name=name,
                         conversion=d.get("conversion", "NONE"), error_code=d.get("error"),
-                        missing_line=d.get("missing_line"), description=d.get("descr"), evidence=pev)))
+                        missing_line=d.get("missing_line"),
+                        description=d.get("descr") or default_par_descr(e["name"], f, name), evidence=pev)))
                     if "limit" in d:
                         lim = d["limit"]
                         w(row("parameter_limit", dict(parameter_id=counter["par"], minimum=lim[0], maximum=lim[1],
@@ -3109,6 +3153,7 @@ def generate():
                 for code, coverage, note in f["actions"]:
                     w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
                       f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+            layer_forms.setdefault(e["name"], (eid, dict(form_ids)))
             # errors and examples: those of this layer, or (for a REPLACE) those of the previous version;
             # a name shared by two categories (=) gives them to the first one only
             is_first = first_of_name[e["name"]] == key
@@ -3131,7 +3176,7 @@ def generate():
                                               error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
                                               cause=x["cause"], verified=x["verified"], position=k)))
             for k, x in enumerate(examples, start=1):
-                w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"]) if x["form"] else None,
+                w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"] or (1 if len(form_ids) == 1 else 0)),
                                       position=k, title=x["title"], description=x["description"],
                                       code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
                                       source_id=(x["src"] or examples_src) if x["manual"] else None,
@@ -3143,6 +3188,22 @@ def generate():
             ida = layer_entry_ids.get(a) or next(v["id"] for (n, c), v in entry_latest.items() if n == a)
             idb = layer_entry_ids.get(b) or next(v["id"] for (n, c), v in entry_latest.items() if n == b)
             w(row("reference", dict(entry_id=ida, related_entry_id=idb, kind=kind)))
+        for code, sname, kcode, parts in BLOCK_STRUCTURES.get(lid, []):
+            counter["bs"] += 1
+            sid = counter["bs"]
+            prev_sid, b = None, ld["base"]
+            while b is not None and prev_sid is None:
+                prev_sid = struct_ids.get((b, code))
+                b = base_of[b]
+            struct_ids[(lid, code)] = sid
+            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, operation, redefines_id) "
+              f"SELECT {sid}, {lid}, {q(code)}, {q(sname)}, id, {q('REPLACE' if prev_sid else 'ADD')}, "
+              f"{prev_sid if prev_sid else 'NULL'} FROM control_structure_kind WHERE code = {q(kcode)};")
+            for pos, (role, ename, fpos) in enumerate(parts, start=1):
+                counter["bsp"] += 1
+                peid, pforms = layer_forms[ename]
+                w(row("block_structure_part", dict(id=counter["bsp"], structure_id=sid, position=pos, role=role,
+                                                   entry_id=peid, form_id=pforms[fpos] if fpos else None)))
         for k, text in enumerate(ld["open_questions"], start=1):
             w(row("open_question", dict(layer_id=lid, position=k, question=text)))
         snapshots[lid] = copy.deepcopy((type_id, vkind_id, pkind_id, feature_id, error_id, error_msg, keyword_id,
@@ -3185,6 +3246,263 @@ def _apply_verified_20261201():
 
 
 _apply_verified_20261201()
+
+# ---------------------------------------------------------------------
+# A17 (interface rules): captions, at most 4 examples per form, examples for every form.
+# Captions are one specific sentence of at most 200 characters; where the example comes from the
+# DTSS-Win files the source and the page are already in the example record, so the caption does not repeat them.
+# Applied after _apply_verified_20261201, which numbers the examples by position.
+_CAPTIONS_20261213 = {
+    "1|LET|1": "Adds 2 to X and prints the new value, 4.",
+    "1|PRINT|1": "Prints a label, then three sines; the commas put each value in its own zone.",
+    "1|PRINT|3": "Prints one integer constant; the number is preceded by a space for its sign.",
+    "1|END|2": "The program of the previous example with the line numbers the compiler needs; it prints 5.",
+    "1|FOR...TO...STEP|1": "Adds the fifth powers of 1 to 100 in a loop and prints the sum.",
+    "1|FOR...TO...STEP|2": "STEP 2 adds the fifth powers of the even numbers from 2 to 100 only.",
+    "1|FOR...TO...STEP|3": "Prints the loop variable for 1, 2 and 3.",
+    "1|FOR...TO...STEP|4": "Approximates pi with polygons whose sides are halved at every pass of the loop.",
+    "1|NEXT|1": "Prints a table of X and EXP(X) for X from 0 to 20.",
+    "1|NEXT|2": "An inner loop inside an outer one: each NEXT closes the variable it names, the inner loop first.",
+    "1|IF...THEN|1": "Looks for the largest sine by keeping the larger value found at each step of the loop.",
+    "1|IF...THEN|2": "At the first pass the IF jumps to line 50, so the loop prints ONE and then TWO.",
+    "1|RETURN|1": "The same subroutine is called twice; each RETURN goes back to the line after its own GOSUB.",
+    "1|DIM|1": "DIM A(20) makes a list of 20 elements; the program fills it with squares and prints the last, 400.",
+    "1|REM|1": "The REM line is ignored: the program prints 9.",
+    "1|SIN|1": "The sine of an angle of pi/6 radians is .5.",
+    "1|SIN|2": "Prints the sine of every 10 degrees from 0 to 180.",
+    "1|COS|1": "The cosine of 0 is 1.",
+    "1|COS|2": "Prints the cosine of every 10 degrees from 0 to 180.",
+    "1|TAN|2": "Prints the tangent of every 10 degrees from 0 to 180.",
+    "1|ATN|1": "Four times the arc tangent of 1 gives pi, printed as 3.14159.",
+    "1|ATN|2": "Prints the arc tangent of the numbers from -5 to 5, converted to degrees.",
+    "1|EXP|1": "EXP(1) is the number e, 2.71828.",
+    "1|EXP|2": "Prints EXP(X) for X from -1 to 1 in steps of .5.",
+    "1|LOG|2": "Prints the natural and the common logarithm of the numbers from 1 to 10.",
+    "1|SQR|2": "Prints the square root of the numbers from 0 to 10.",
+    "1|ABS|1": "ABS drops the sign: the absolute value of -3.5 is 3.5.",
+    "1|ABS|2": "Prints the thirds from -3.33333 to 3.33333 with their absolute values.",
+    "1|RND|2": "Prints three random numbers; the third is shown as 4.12519 E-2, the form used below .1.",
+    "1|INT|2": "Prints the thirds from -3.33333 to 3.33333 with their integer parts.",
+    "1|FN|1": "Finds the root of a function by halving the step until the value is small enough: .837585.",
+    "1|-|2": "Subtracts 5 from 2 and prints -3.",
+    "1|*|1": "Multiplies 6 by 7 and prints 42.",
+    "1|/|1": "Divisions are done from the left: 24/4/2 is 3.",
+    "1|+|1": "Adds two numbers and prints 1593.",
+    "1|( )|1": "Parentheses force the addition before the division: (7+8)/3 is 5.",
+    "1|=|1": "The relation is true when the two values are equal, so the program jumps to line 50 and prints YES.",
+    "1|<|1": "The relation is true when the first value is smaller, so the program prints YES.",
+    "1|<=|1": "The relation is true when the first value is smaller or equal: 2 <= 2 prints YES.",
+    "1|>|1": "The relation is true when the first value is larger: 3 > 2 prints YES.",
+    "1|>=|1": "The relation is true when the first value is larger or equal: 2 >= 2 prints YES.",
+    "1|<>|1": "The relation is true when the values differ: 1 <> 2 prints YES.",
+    "2|FOR...TO...STEP|7": "The 14th open loop is refused while compiling, and the program does not run; 13 open loops are accepted.",
+    "2|STOP|1": "STOP ends the run in the middle of the program: it prints 4 and not NEGATIVE.",
+    "2|PRINT|3": "A semicolon prints the two values close together.",
+    "2|PRINT|5": "Plots the normal curve with one asterisk for each value of X, using a function defined by DEF.",
+    "3|INPUT|2": "A prompt ending in a semicolon is followed by the question mark; the typed 42 is then printed.",
+    "3|INPUT|3": "A guessing game: the computer picks a number and answers TOO SMALL or TOO LARGE; the run shown stops at the last INPUT.",
+    "3|RESTORE|1": "RESTORE makes READ start again from the first number: C is 1.",
+    "3|SGN|1": "SGN gives -1, 0 or 1 for a negative number, zero or a positive number.",
+    "3|MAT READ|1": "Reads six numbers into a matrix of 2 rows and 3 columns and prints it.",
+    "3|MAT PRINT|1": "A semicolon after the matrix name prints the elements close together.",
+    "3|MAT|1": "Multiplies two 2 by 2 matrices read from DATA and prints the product.",
+    "3|MAT|2": "The inverse of a diagonal matrix has the inverse of each element on the diagonal.",
+    "3|INT|1": "From the 3rd edition INT gives the largest integer not above the number: -2.35 gives -3.",
+    "3|-|1": "In the 3rd edition the power comes first: -X↑2 with X = 3 is -9.",
+    "3|↑|1": "A negative base with an integer exponent keeps the sign: (-3)↑3 is -27.",
+    "3|GOSUB|1": "One subroutine calls another; the program prints DEEP.",
+    "3|GOSUB|4": "A subroutine that calls itself without end stops with an error after 161 levels; only the start of the output is shown.",
+    "4|LET|1": "One LET gives the same value to X and Y; the string variable A$ takes a quoted text.",
+    "4|INPUT|1": "A string variable asks for text: the program greets the name typed by the user.",
+    "4|READ|1": "READ takes a string and a number from the same DATA line.",
+    "4|DATA|1": "A string in DATA needs no quotes unless it holds a comma.",
+    "4|RESTORE|1": "RESTORE$ rewinds only the strings: C$ is X again while the numbers go on, so N is 5.",
+    "4|CHANGE...TO|1": "Turns a list of character codes into a string: the codes 65 to 69 give ABCDE.",
+    "4|CHANGE...TO|2": "Turns a string into a list of codes: element 0 holds the length, 1, and element 1 the code 65.",
+    "4|DEF|1": "A function of several lines ends with FNEND and returns the value given to its name: ABS of -4 is 4.",
+    "4|DEF|2": "A function can have no argument: FNA gives the area of a circle with the current R.",
+    "4|FNEND|1": "FNEND closes a function of several lines: FNS(3) is 9.",
+    "4|'|1": "An apostrophe starts a remark at the end of a line.",
+    "4|RND|1": "INT(6*RND+1) gives a whole number from 1 to 6, like a die; the number changes at every run.",
+    "4|COT|1": "The cotangent of an angle of .785398 radians (45 degrees) is 1.",
+    "4|TAB|1": "TAB(20) moves the printing position to column 20 before the asterisk.",
+    "4|NUM|1": "NUM tells how many values were typed with the last MAT INPUT, so the program can average them.",
+    "1|PRINT|2": "No separator is needed between a label and a formula: the program prints ROOTS = 3.",
+    "1|SQR|1": "The manual says the absolute value is used silently; DTSS-Win prints SQUARE ROOT OF NEGATIVE NUMBER IN 10 and then 2.",
+    "1|↑|1": "The manual says the absolute value of the base is used; DTSS-Win keeps the sign and prints -8.",
+    "1|INT|1": "INT cuts off the decimals in the first two editions: 7.8 gives 7 and -7.8 gives -7.",
+    "1|-|1": "In the first two editions the minus sign is applied before the power: -X↑2 with X = 3 is (-X)↑2, 9.",
+    "1|LOG|1": "Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.",
+    "3|LOG|1": "Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.",
+    "3|GOSUB|2": "The outer subroutine calls the inner one; each prints a line and the returns go back in order to the main program.",
+    "2|FOR...TO...STEP|2": "From the 2nd edition the loop variable can be a letter followed by a digit, like X1.",
+    "4|DET|1": "After MAT INV, DET holds the determinant of the matrix that was inverted: -2.",
+}
+_DROP_20261213 = {
+    "2|FOR...TO...STEP": {"Limit computed once", "A FOR inside a FOR on the same variable", "Thirteen nested loops"},
+    "2|PRINT": {"A list from element 0"},
+    "C|FOR...TO...STEP": {"A FOR inside a FOR on the same variable"},
+}
+
+
+def _clean_descr_20261213(s):
+    if not s:
+        return ""
+    s = _re.sub(r"From the DTSS-Win simulator files \([^)]*\)\.\s*", "", s)
+    s = _re.sub(r"(Output )?[Cc]hecked on DTSS-Win \([^)]*\)( \(\w+\))?\.\s*", "", s)
+    s = _re.sub(r"\(?(DTSS-Win, )?test suite of [0-9-]+\)?\.?\s*", "", s)
+    return s.strip()
+
+
+def _apply_captions_20261213():
+    g = globals()
+    tabs = (("1", "EXAMPLES_1"), ("2", "EXAMPLES_2"), ("3", "EXAMPLES_3"), ("4", "EXAMPLES_4"))
+    for tag, tab in tabs:
+        for entry, items in g[tab].items():
+            for k, x in enumerate(items, start=1):
+                x["description"] = (_CAPTIONS_20261213.get("%s|%s|%d" % (tag, entry, k))
+                                    or _clean_descr_20261213(x.get("description") or ""))
+    for entry, items in EXAMPLES_C.items():
+        for x in items:
+            base = None
+            for src in (EXAMPLES_2, EXAMPLES_1):
+                base = next((y for y in src.get(entry, []) if y["title"] == x["title"]), None)
+                if base:
+                    break
+            key = "%s|%s" % (entry, x["title"])
+            if key in _CAPTIONS_C_20261213:
+                x["description"] = _CAPTIONS_C_20261213[key]
+            elif base:
+                x["description"] = "In card form: " + base["description"]
+    for tag, tab in tabs + (("C", "EXAMPLES_C"),):
+        for entry, items in g[tab].items():
+            drop = _DROP_20261213.get("%s|%s" % (tag, entry))
+            if drop:
+                items[:] = [x for x in items if x["title"] not in drop]
+
+
+_CAPTIONS_C_20261213 = {
+    "EQU|Equal": "Reads A from the data card and jumps to line 50 when A EQU 2, so the program prints YES.",
+    "LSS|Less than": "LSS is the relation less than: 1 LSS 2 is true and the program prints YES.",
+    "LQU|Less than or equal": "LQU is the relation less than or equal: 2 LQU 2 is true and the program prints YES.",
+    "GRT|Greater than": "GRT is the relation greater than: 3 GRT 2 is true and the program prints YES.",
+    "GQU|Greater than or equal": "GQU is the relation greater than or equal: 2 GQU 2 is true and the program prints YES.",
+    "NQU|Not equal": "NQU is the relation not equal: 1 NQU 2 is true and the program prints YES.",
+    "PRINT|Label in single quotes": "On cards a label is written between single quotes; the program prints it followed by the square root of 2.",
+    "READ|Data deck": "The data card after END holds 3 and 4; READ takes them and the program prints 7.",
+    "PAGE|Two pages": "PAGE ends the first page of the printer: FIRST is on one page and SECOND on the next.",
+    "MAT READ|Square matrix of any size": "The first data number sets the size M; MAT READ A(M,M) then reads the 2 by 2 matrix from the data deck.",
+    "MAT PRINT|Packed": "A semicolon after the matrix name prints the elements of the 3 by 3 identity matrix close together.",
+    "MAT|Inverse": "Reads a 2 by 2 diagonal matrix from the data deck and prints its inverse.",
+}
+
+
+def _matout_20261213(rows):
+    """Text of MAT PRINT for integer matrices: zones of 15 characters, a blank line between the rows."""
+    lines = []
+    for r in rows:
+        toks = [(" %d" % v if v >= 0 else "%d" % v) for v in r]
+        lines.append("".join(t.ljust(15) for t in toks[:-1]) + toks[-1])
+    return "\n\n".join(lines)
+
+
+def _new_examples_20261213():
+    g = globals()
+    E3, E4, EC = g["EXAMPLES_3"], g["EXAMPLES_4"], g["EXAMPLES_C"]
+    # 1st edition: the subtraction belongs to the second form of the minus sign
+    for x in g["EXAMPLES_1"]["-"]:
+        if x["title"] == "Subtraction":
+            x["form"] = 2
+    E3.setdefault("-", []).append(X(
+        "Subtraction", "10 LET S = 2 - 5\n20 PRINT S\n30 END", "-3",
+        "Subtracts 5 from 2 and prints -3, as in the 1st edition.", form=2))
+
+    A22, B22 = [[1, 2], [3, 4]], [[10, 20], [30, 40]]
+    data = "1,2,3,4,10,20,30,40"
+
+    def mat_set(card):
+        q = "" if card else ""
+        out = []
+        pr = "MAT PRINT C"
+
+        def prog(body, dims, readers=None, deck=None):
+            lines = ["DIM " + dims] if dims else []
+            lines += body
+            if card:
+                text = "\n".join("%d %s" % (10 * (i + 1), s) for i, s in enumerate(lines + ["END"]))
+                return text + ("\n" + deck if deck else "")
+            lines2 = list(lines)
+            if deck:
+                lines2.append("DATA " + deck)
+            lines2.append("END")
+            return "\n".join("%d %s" % (10 * (i + 1), s) for i, s in enumerate(lines2))
+
+        rd = "MAT READ A(2,2), B(2,2)" if card else "MAT READ A, B"
+        rd1 = "MAT READ A(2,2)" if card else "MAT READ A"
+        out.append(X("Sum", prog([rd, "MAT C = A + B", pr], "A(2,2), B(2,2), C(2,2)", deck=data),
+                     _matout_20261213([[11, 22], [33, 44]]),
+                     "Adds two 2 by 2 matrices read from the data and prints the sum.", form=1 if not card else 1))
+        out.append(X("Difference", prog([rd, "MAT C = B - A", pr], "A(2,2), B(2,2), C(2,2)", deck=data),
+                     _matout_20261213([[9, 18], [27, 36]]),
+                     "Subtracts the first matrix from the second element by element and prints the difference.", form=2))
+        out.append(X("Multiple", prog([rd1, "MAT C = (2) * A", pr], "A(2,2), C(2,2)", deck="1,2,3,4"),
+                     _matout_20261213([[2, 4], [6, 8]]),
+                     "Multiplies every element of the matrix by 2 with MAT C = (2) * A.", form=4))
+        out.append(X("Zero matrix", prog(["MAT C = ZER(2,3)", pr], "C(2,3)"),
+                     _matout_20261213([[0, 0, 0], [0, 0, 0]]),
+                     "ZER(2,3) fills a matrix of 2 rows and 3 columns with zeros.", form=5))
+        out.append(X("Ones", prog(["MAT C = CON(2,2)", pr], "C(2,2)"),
+                     _matout_20261213([[1, 1], [1, 1]]),
+                     "CON(2,2) fills a 2 by 2 matrix with ones.", form=6))
+        out.append(X("Identity", prog(["MAT C = IDN(3)", pr], "C(3,3)"),
+                     _matout_20261213([[1, 0, 0], [0, 1, 0], [0, 0, 1]]),
+                     "IDN(3) makes the 3 by 3 identity matrix: ones on the diagonal, zeros elsewhere.", form=7))
+        out.append(X("Transpose", prog(["MAT READ A(2,3)" if card else "MAT READ A", "MAT C = TRN(A)", pr], "A(2,3), C(3,2)",
+                                       deck="1,2,3,4,5,6"),
+                     _matout_20261213([[1, 4], [2, 5], [3, 6]]),
+                     "TRN turns the 2 by 3 matrix into a 3 by 2 one: the rows become columns.", form=8))
+        return out
+
+    # 3rd edition: forms 1, 2, 4, 5, 6, 7, 8 (Product and Inverse have an example)
+    E3["MAT"] = E3["MAT"] + mat_set(False)
+    # 4th edition: same forms and the copy (form 10); it keeps the examples of the 3rd edition
+    copy4 = copy.deepcopy(E3["MAT"])
+    E4["MAT"] = copy4 + [X("Copy", "10 DIM A(2,2), B(2,2)\n20 MAT READ A\n30 MAT B = A\n40 MAT PRINT B\n50 DATA 1,2,3,4\n60 END",
+                           _matout_20261213([[1, 2], [3, 4]]),
+                           "MAT B = A copies every element of A into B.", form=10)]
+    # Card BASIC: the product (form 3) and the other forms, with the data deck after END
+    cm = mat_set(True)
+    EC["MAT"] = EC["MAT"] + cm + [X(
+        "Product", "10 DIM A(2,2), B(2,2), C(2,2)\n20 MAT READ A(2,2), B(2,2)\n30 MAT C = A * B\n40 MAT PRINT C\n50 END\n1,2,3,4,0,1,1,0",
+        _matout_20261213([[2, 1], [4, 3]]),
+        "Multiplies a 2 by 2 matrix by the matrix that swaps its columns and prints the product.", form=3)]
+
+    # 4th edition: RESTORE with the other two forms
+    E4["RESTORE"] = E4["RESTORE"] + [
+        X("Both lists", '10 READ A, A$\n20 RESTORE\n30 READ B, B$\n40 PRINT B; B$\n50 DATA 5, "Z"\n60 END', " 5 Z",
+          "RESTORE rewinds the numbers and the strings together, so B and B$ read the first values again.", form=1),
+        X("Numbers", '10 READ A, B$\n20 RESTORE*\n30 READ C\n40 PRINT A; C; B$\n50 DATA 1, "X"\n60 END', " 1  1 X",
+          "RESTORE* rewinds only the numbers: C reads 1 again while B$ keeps the string it read.", form=2)]
+
+    # 4th edition: each relation holds between numbers (form 1) and between strings (form 2)
+    rels = {"=": ('"ABC "', '"ABC"', "Equal", "Trailing blanks do not count, so \"ABC \" equals \"ABC\" and the program prints YES."),
+            "<>": ('"ABC"', '"ABD"', "Not equal", "Strings that differ in the last letter are not equal, so the program prints YES."),
+            ">": ('"B"', '"A"', "Greater than", "B comes after A in alphabetical order, so A$ > B$ is true and the program prints YES."),
+            ">=": ('"B"', '"B"', "Greater than or equal", "Equal strings satisfy >=, so the program prints YES."),
+            "<": ('"A"', '"B"', "Less than", "A comes before B in alphabetical order, so A$ < B$ is true and the program prints YES."),
+            "<=": ('"A"', '"A"', "Less than or equal", "Equal strings satisfy <=, so the program prints YES.")}
+    num = {"=": (2, 2), "<>": (1, 2), ">": (3, 2), ">=": (2, 2), "<": (1, 2), "<=": (2, 2)}
+    for op, (a, b, title, cap) in rels.items():
+        n1, n2 = num[op]
+        E4[op] = [
+            X(title, "10 IF %d %s %d THEN 40\n20 PRINT \"NO\"\n30 GO TO 99\n40 PRINT \"YES\"\n99 END" % (n1, op, n2), "YES",
+              "The relation holds between the numbers %d and %d, so the program prints YES." % (n1, n2), form=1),
+            X("%s, strings" % title, "10 LET A$ = %s\n20 LET B$ = %s\n30 IF A$ %s B$ THEN 60\n40 PRINT \"NO\"\n50 GO TO 99\n60 PRINT \"YES\"\n99 END" % (a, b, op),
+              "YES", cap, form=2)]
+
+
+_apply_captions_20261213()
+_new_examples_20261213()
 
 
 if __name__ == "__main__":

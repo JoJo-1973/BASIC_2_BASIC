@@ -6,8 +6,8 @@
 <title>GOSUB · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,192 +43,209 @@
 <h1><span class="entry-name">GOSUB</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Calls a subroutine; RETURN goes back to the statement after GOSUB.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Line</h2>
-  <pre class="syntax"><span class="kw">GOSUB</span> <span class="par">n</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 56):
+  <pre class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 56</span></a>, p. 56:
     <code>GOSUB {line number | variable}</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td>numeric expression<br><small>truncated to integer</small></td>
-      <td><code>[1, 9999]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br><small>Range of line numbers:</small> <code>1-9999</code> <span class="tag warning">to verify</span><br><small>missing line: error</small><br><small>otherwise <a href="../dialects/CASIO_FX700P.html#errors">error 4</a> <code>ERR4</code></small></td>
-      <td>Line number: numeric expression, decimal part cut off; 1 to 9999.</td>
+      <td><code class="par">line</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
+      <td><code>[1, 9999]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br><small>Range of line numbers:</small> <code>1-9999</code> <span class="tag warning">to verify</span><br></td>
+      <td>Target line number.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
-<small>— Accepts an expression</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/GOSUB-200108.html">GOSUB</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/GO-SUB-12.html">GO SUB</a> <small>— Accepts an expression</small></div></li>
-    </ul>
-  </div>
 </section>
 <section class="form">
   <h2>Program area</h2>
-  <pre class="syntax"><span class="kw">GOSUB</span> <span class="lit">#</span><span class="par">p</span></pre>
+  <pre class="syntax"><span class="kw">GOSUB</span> <span class="lit">#</span><span class="par">area</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">p</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td>numeric expression<br><small>truncated to integer</small></td>
+      <td><code class="par">area</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>numeric expression</td>
       <td><code>[0, 9]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Program area: numeric expression, decimal part cut off; 0 to 9. Execution goes to the first line of that area.</td>
+      <td>Program area whose first line is the target.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
-<span class="tag">partial</span><small>— Subroutine at the start of program area P0-P9</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/GOSUB-200108.html">GOSUB</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/GO-SUB-12.html">GO SUB</a> <small>— Accepts an expression</small></div></li>
-    </ul>
-  </div>
 </section>
 
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/CASIO_FX700P.html#program">Program in memory</a>      <small>— action FLOW_GOSUB</small></li>
-  <li><a href="../dialects/CASIO_FX700P.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_GOSUB</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">3 <code>MATHEMATICAL</code></a></td>
-      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <small>Parameters: <code class="par">n</code>, <code class="par">p</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">4 <code>UNDEFINED_LINE</code></a></td>
-      <td>Undefined line number: the line of a GOTO or GOSUB does not exist. <small>Parameter: <code class="par">n</code>.</small> <small>Form: Line.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <small>Parameters: <code class="par">n</code>, <code class="par">p</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">7 <code>NESTING</code></a></td>
-      <td>More than 8 subroutine levels. <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">Line</h3>  <div class="action">
+    <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
+<small>— Accepts an expression</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>GOSUB</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/GOSUB-400010.html">1.0</a>, <a href="../entries/GOSUB-400010.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/GOSUB-300020.html">Apple I BASIC</a>, <a href="../entries/GOSUB-300020.html">D</a>, <a href="../entries/GOSUB-300020.html">D (Huston Version)</a>, <a href="../entries/GOSUB-300020.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/GOSUB-501008.html">V1.00</a>, <a href="../entries/GOSUB-501008.html">V1.00 (Expansion Box)</a>, <a href="../entries/GOSUB-501008.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/GOSUB-501008.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/GOSUB-200011.html">1st Edition</a>, <a href="../entries/GOSUB-200011.html">2nd Edition</a>, <a href="../entries/GOSUB-200057.html">3rd Edition</a>, <a href="../entries/GOSUB-200057.html">4th Edition</a></span><span class="fam"><a href="../entries/GOSUB-200108.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/GOSUB-501008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TIMOUT</code><span class="tag">partial</span><br><small>Called when the time has elapsed.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/TIMOUT-501079.html">V1.00</a>, <a href="../entries/TIMOUT-501079.html">V1.00 (Expansion Box)</a>, <a href="../entries/TIMOUT-501079.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/TIMOUT-501079.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/TIMOUT-501079.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GO SUB</code><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GO-SUB-12.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Program area</h3>  <div class="action">
+    <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
+<span class="tag">partial</span><small>— Subroutine at the start of program area P0-P9</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>GOSUB</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/GOSUB-400010.html">1.0</a>, <a href="../entries/GOSUB-400010.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/GOSUB-300020.html">Apple I BASIC</a>, <a href="../entries/GOSUB-300020.html">D</a>, <a href="../entries/GOSUB-300020.html">D (Huston Version)</a>, <a href="../entries/GOSUB-300020.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/GOSUB-501008.html">V1.00</a>, <a href="../entries/GOSUB-501008.html">V1.00 (Expansion Box)</a>, <a href="../entries/GOSUB-501008.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/GOSUB-501008.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/GOSUB-200011.html">1st Edition</a>, <a href="../entries/GOSUB-200011.html">2nd Edition</a>, <a href="../entries/GOSUB-200057.html">3rd Edition</a>, <a href="../entries/GOSUB-200057.html">4th Edition</a></span><span class="fam"><a href="../entries/GOSUB-200108.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/GOSUB-501008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TIMOUT</code><span class="tag">partial</span><br><small>Called when the time has elapsed.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/TIMOUT-501079.html">V1.00</a>, <a href="../entries/TIMOUT-501079.html">V1.00 (Expansion Box)</a>, <a href="../entries/TIMOUT-501079.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/TIMOUT-501079.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/TIMOUT-501079.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GO SUB</code><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GO-SUB-12.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/GOSUB-100007.html">GOSUB</a></td>
+  <tr><td><span class="kw">GOSUB</span></td>
       <td class="tokens"><code>$A3</code></td>
-      <td><code>S + A</code> <small>(Casio FX-700P)</small>, <code>S + A</code> <small>(Casio PB-100)</small>, <code>S + A</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>A</kbd></td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">GOSUB...RETURN <small>in <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></h3>
+<p class="struct-desc"><small>Subroutine call: jumps to a routine and comes back after the call.</small></p><ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>GOSUB</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/RETURN-100014.html">RETURN</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>3</td>
+      <td><code>ERR3</code></td>
+      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>4</td>
+      <td><code>ERR4</code></td>
+      <td><span class="tag">Line</span> Undefined line number: the line of a GOTO or GOSUB does not exist. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>7</td>
+      <td><code>ERR7</code></td>
+      <td>More than 8 subroutine levels. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#program">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#control">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li><span class="tag">Line</span> If the line <code>line</code> does not exist, an error is reported.</li><li>Up to 8 levels.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">A subroutine can call itself</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">Nested subroutine calls</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
-<figure class="example">
-<h3>Call a subroutine <span class="tag warning">to verify</span></h3>  <pre>10 A=2
-20 GOSUB 100
-30 PRINT A
-40 END
+<h3 class="ex-form">Line</h3><figure class="example">
+  <h4>Call a subroutine <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 A=2
+20 <b class="kw">GOSUB</b> 100
+30 <b class="kw">PRINT</b> A
+40 <b class="kw">END</b>
 100 A=A*A
-110 RETURN</pre>
-<pre class="output" title="Expected result">4</pre><figcaption>
-<small>Form: Line.</small></figcaption></figure>
+110 <b class="kw">RETURN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">4</samp></pre><figcaption>The subroutine at line 100 squares A, then line 30 prints 4.</figcaption>
+</figure>
+<h3 class="ex-form">Program area</h3><figure class="example">
+  <h4>Subroutine in another area <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">GOSUB</b> #1
+20 <b class="kw">PRINT</b> &quot;BACK&quot;
+30 <b class="kw">END</b></pre>
+<figcaption>Calls the subroutine that starts at the first line of program area P1, which must end with RETURN.</figcaption>
+</figure>
 
-<h2>Notes</h2>
-<div class="md"><p>Up to 8 levels.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/CASIO_FX700P.html#features">Nested subroutine calls</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/CASIO_FX700P.html#features">A subroutine can call itself</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
-</ul>
-<h2>Related entries</h2>
-<ul><li>Closed by: <a href="../entries/RETURN-100014.html">RETURN</a></li></ul>
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 56</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>56</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 56</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/GET-100023.html" title="Previous entry (←)">‹ <span>GET</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">7 / 58</a>
 <a class="next" rel="next" href="../entries/GOTO-100011.html" title="Next entry (→)"><span>GOTO</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

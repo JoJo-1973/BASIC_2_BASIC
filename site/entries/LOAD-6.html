@@ -6,8 +6,8 @@
 <title>LOAD · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,106 +35,170 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/LIST-1.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">12 / 42</a>
 <a class="next" rel="next" href="../entries/NEW-3.html" title="Next entry (→)"><span>NEW</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC (4K)</a> ›</p>
 <h1><span class="entry-name">LOAD</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Loads from tape system variables, program and variables saved with SAVE.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+  <dt>Layer</dt><dd>Sinclair ZX80 BASIC (4K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">LOAD</span></pre>
-  <p class="manual">In the manual (Sinclair ZX80 Operating Manual - A Course in BASIC Programming, p. Appendix II):
+  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>p. Appendix II</span></a>, p. Appendix II:
     <code>LOAD</code>
 </p>
 
 
 
-  <h3>Equivalents in other dialects</h3>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#TAPE_PROG_LOAD" class="action-code">TAPE_PROG_LOAD</a> Load the program from tape
 <small>— No file name: it loads the first program found</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/PLOAD-501081.html">PLOAD</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Load a program from tape, turbo</a> <code>USB TLOAD [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PLOAD+</a> <code>CALL (@C810)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/PLOAD-501081.html">PLOAD</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Load a program from tape, turbo</a> <code>USB TLOAD [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PLOAD+</a> <code>CALL (@C810)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/PLOAD-501081.html">PLOAD</a></div><div class="eq-item"><a href="../entries/USB-TLOAD-560045.html">USB TLOAD</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Load a program from tape, turbo</a> <code>USB TLOAD [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PLOAD+</a> <code>CALL (@C810)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(Current area)</small></div><div class="eq-item"><a href="../entries/LOAD-100006.html">LOAD</a> <small>(All areas)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Paper tape</a> <code>TAPE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— A program from the paper tape reader of the Teletype</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PLOAD-501081.html">PLOAD</a></div><div class="eq-item"><a href="../entries/BLOAD-591008.html">BLOAD</a> <span class="tag">partial</span> <small>— Loads the BASIC part into the memory left by F&amp;M BASIC.</small></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <span class="tag">partial</span> <small>— TOS PLOAD reads it.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Load a program from tape, turbo</a> <code>USB TLOAD [+]</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Turbo PLOAD+</a> <code>CALL (@C810)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
-</div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Load a program from tape, turbo</code> <code>USB TLOAD [+]</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Turbo PLOAD+</code> <code>CALL (@C810)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (F&amp;M)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PLOAD</code></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PLOAD-501081.html">V1.00</a>, <a href="../entries/PLOAD-501081.html">V1.00 (Expansion Box)</a>, <a href="../entries/PLOAD-501081.html">V1.02 (Super Board V1.2, Build 200)</a></span><span class="fam"><a href="../entries/PLOAD-501081.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>BLOAD</code><span class="tag">partial</span><br><small>Loads the BASIC part into the memory left by F&amp;M BASIC.</small></td>
+        <td><span class="fam"><a href="../entries/BLOAD-591008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LOAD</code> <small>(Current area)</small></td>
+        <td><span class="fam"><a href="../entries/LOAD-100006.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LOAD</code> <small>(All areas)</small></td>
+        <td><span class="fam"><a href="../entries/LOAD-100006.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TOS</code><span class="tag">partial</span><br><small>TOS PLOAD reads it.</small></td>
+        <td><span class="fam"><a href="../entries/TOS-591031.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB TLOAD</code></td>
+        <td><span class="fam"><a href="../entries/USB-TLOAD-560045.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Paper tape</code> <code>TAPE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>A program from the paper tape reader of the Teletype</small></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
     <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
-    <ul class="equivalents near">
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a> <small>(LOAD a program)</small> <a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></div><div class="eq-item"><a href="../entries/DOS-RUN-551004.html">DOS RUN</a> <small>(RUN a BASIC program)</small> <a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a> <small>(LOAD a program)</small> <a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></div><div class="eq-item"><a href="../entries/DOS-RUN-551004.html">DOS RUN</a> <small>(RUN a BASIC program)</small> <a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></div><div class="eq-item"><a href="../entries/USB-PLOAD-560006.html">USB PLOAD</a> <small>(Load a program file)</small> <a href="../actions.html#LINK_PROG_LOAD" class="action-code" title="Load the program from link">LINK_PROG_LOAD</a></div><div class="eq-item"><a href="../entries/USB-PLOAD-560006.html">USB PLOAD</a> <small>(Load a binary file)</small> <a href="../actions.html#LINK_PROG_LOAD" class="action-code" title="Load the program from link">LINK_PROG_LOAD</a></div><div class="eq-item"><a href="../entries/USB-RLOAD-560084.html">USB RLOAD</a> <a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#program">Program in memory</a>      <small>— action TAPE_PROG_LOAD</small></li>
-</ul>
-
+    <table class="eq-table near">
+      <thead><tr><th>Command</th><th>Device</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>DOS LOAD</code> <small>(LOAD a program)</small></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/DOS-LOAD-551003.html">V1.00 (Expansion Box)</a>, <a href="../entries/DOS-LOAD-551003.html">V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DOS RUN</code> <small>(RUN a BASIC program)</small></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/DOS-RUN-551004.html">V1.00 (Expansion Box)</a>, <a href="../entries/DOS-RUN-551004.html">V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB RLOAD</code></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/USB-RLOAD-560084.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PLOAD</code> <small>(PLOAD)</small></td>
+        <td><a href="../actions.html#LINK_PROG_LOAD" class="action-code" title="Load the program from link">LINK_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/PLOAD-511002.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB PLOAD</code> <small>(Load a program file)</small></td>
+        <td><a href="../actions.html#LINK_PROG_LOAD" class="action-code" title="Load the program from link">LINK_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/USB-PLOAD-560006.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB PLOAD</code> <small>(Load a binary file)</small></td>
+        <td><a href="../actions.html#LINK_PROG_LOAD" class="action-code" title="Load the program from link">LINK_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/USB-PLOAD-560006.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/LOAD-38.html">LOAD</a></td>
+  <tr><td><span class="kw">LOAD</span></td>
       <td class="tokens"><code>$FC</code></td>
-      <td><code>W</code></td></tr>
+      <td><kbd>W</kbd></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Load from tape</h3>  <pre>LOAD</pre>
-<figcaption>Start the tape recorder in play: the first program found is loaded with its variables.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action TAPE_PROG_LOAD</small></td>
+    <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#program">Sinclair ZX80 BASIC (4K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p><kbd>BREAK</kbd> during the leader keeps the program in memory; <kbd>BREAK</kbd> after the data has started is the same as NEW.</p>
-<p>Can also be used in a program (tested on the machine). In the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a> it is one of the System commands: it discards the return address and jumps to the main loop, so in a program it is executed and the run then stops (no report).</p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/SAVE-5.html">SAVE</a></li></ul>
+<ol class="form-notes"><li><kbd>BREAK</kbd> during the leader keeps the program in memory; <kbd>BREAK</kbd> after the data has started is the same as NEW.</li><li>Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Load from tape</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">LOAD</b></pre>
+<figcaption>Start the tape recorder in play: the first program found is loaded with its variables.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>Appendix II</span></a></td>
+      <td>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980)<br><small>Manual</small></td>
+      <td>Appendix II</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/LIST-1.html" title="Previous entry (←)">‹ <span>LIST</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">12 / 42</a>
 <a class="next" rel="next" href="../entries/NEW-3.html" title="Next entry (→)"><span>NEW</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

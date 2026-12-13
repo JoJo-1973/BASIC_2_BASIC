@@ -4,7 +4,7 @@ The version on disk (C:\Users\stefa\Documents\BASIC_2_BASIC) is the only authori
 
 ## Start of every chat
 
-Read PROJECT.md (short: rules, owners, load order, "if you work on X read Y"), run your inbox check (see Messages between chats), then docs/INDEX.md (every .md file with owner and state) and docs/DECISIONS.md (decisions with dates; the newest wins). Then read only the files that PROJECT.md lists for your task, and your system dossier docs/systems/<system>.md if you work on a system. Read files from the folder, never from memory or from older copies.
+Read PROJECT.md (short: rules, owners, load order, "if you work on X read Y"), run your inbox check (see Messages between chats), then docs/INDEX.md (every .md file with owner and state) and docs/DECISIONS.md (the newest decisions and the list of the decision files by topic; read also the file of your topic in docs/decisions/: process, schema, site, systems, taxonomy, tests; the newest wins). Then read only the files that PROJECT.md lists for your task, and your system dossier docs/systems/<system>.md if you work on a system. Read files from the folder, never from memory or from older copies.
 
 ## Editing files on disk (shared by several chats)
 
@@ -16,7 +16,7 @@ The chat "Documentazione" owns PROJECT.md and docs/ (reference files by topic, o
 
 ## Messages between chats
 
-Chats cannot talk to each other: they leave a message file in the inbox of the recipient, docs/_inbox/<slug>/ (format, slugs and life cycle: docs/rules/chat-messages.md). At the start of every chat, after PROJECT.md, look up your slug in the table of docs/rules/chat-messages.md (the row with the name of your chat), run `python tools/inbox.py <slug>` and read the open messages; run it again before you report. Answer in the inbox of the sender, set status: done and move the message to docs/_inbox/_done/<slug>/. The user may only say "check your inbox". `python tools/docs_check.py` checks the documentation: run it before reporting.
+Chats cannot talk to each other: they leave a message file in the inbox of the recipient, docs/_inbox/<slug>/ (format, slugs and life cycle: docs/rules/chat-messages.md). At the start of every chat, after PROJECT.md, look up your slug in the table of docs/rules/chat-messages.md (the row with the name of your chat), run `python tools/inbox.py <slug>` and read the open messages; run it again before you report. `python tools/inbox.py <slug>` prints your open messages in full and checks them; act, answer in the inbox of the sender if needed, then `python tools/inbox.py <slug> --close` closes exactly the messages you have read (later arrivals stay open); run it again before you report. The user may only say "check your inbox". `python tools/docs_check.py` checks the documentation: run it before reporting.
 
 ## Sources and evidence
 
@@ -38,11 +38,11 @@ Rules:
 - Perimeter: all dialects in the genealogy. Excluded by decision: TI-BASIC calculators, COMAL, Dartmouth ancestors, HP RPN calculators.
 - Inclusion criterion (user decision, 28/11/2026): only versions that show a real evolution of the BASIC dialect enter the taxonomy. Homemade variants of a few bytes written only to adapt an interpreter to modern hardware stay out. A change that alters the language itself stays in.
 - Status of nodes and edges: VERIFIED / UNVERIFIED / DOUBT says whether the genealogy was read on a source. Every VERIFIED node and edge has a structured source; the placeholder sources ("no external source recorded", "Web search (no specific page recorded)", "Wikipedia (page not named...)") mark weak rows to replace.
-- A node is linked to a documented dialect by NAME (dialect_name = dialect.name in lineage_node.csv). Before renaming or deleting a dialect row, check dialect_name and warn Tassonomia: lineage.sql stops the build if a name matches no dialect.
+- A node is linked to a documented dialect by the dialect CODE (dialect_code = dialect.code, column 11 of lineage_node.csv; user decision 2026-12-12). Before deleting or recoding a dialect row, check dialect_code and warn Tassonomia: data/lineage.py stops the build if a code matches no dialect. A rename no longer breaks the link.
 - If the tree and the CSV files disagree, the tree is wrong until Tassonomia reconciles them.
 - After changing the lineage CSVs, Tassonomia runs data/lineage.py and reports whether the database needs rebuilding. Do not regenerate the database or the site without an explicit request.
 - Texts that go into the database or the CSV files are in English; the tree and the relations file are in Italian.
 
 ## Ids
 
-Each chat writes only in its own id block (ZX80 from 1; FX-700P 100000; Dartmouth 200000; Apple I 300000; Altair 400000; COMX-35 500000, sub-blocks 520000-590000; ZX81 600000; lineage and its sources 900001+). Details: docs/rules/id-blocks.md.
+Each chat writes only in its own id block (ZX80 from 1; FX-700P 100000; Dartmouth 200000; Apple I 300000; Altair 400000; COMX-35 500000, sub-blocks 510000 and 520000-590000; ZX81 600000; lineage and its sources 900001+). Details: docs/rules/id-blocks.md.

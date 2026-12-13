@@ -15,6 +15,7 @@ tables, `code`, **bold**. Raw HTML in the texts is shown as text.
 """
 
 import argparse
+import html as H
 import json
 import re
 import shutil
@@ -58,7 +59,29 @@ def md_block(text):
         _markdown = markdown_lib.Markdown(extensions=["tables", "sane_lists", "fenced_code"], output_format="html")
         _markdown.preprocessors.deregister("html_block")     # no raw HTML blocks
         _markdown.inlinePatterns.deregister("html")          # no raw HTML tags
-    return Markup(link_answers(link_keys(link_refs(_markdown.reset().convert(text)))))
+    return Markup(link_answers(link_keys(link_refs(dialogue_blocks(_markdown.reset().convert(text))))))
+
+
+DIALOGUE = re.compile(r'<pre><code class="language-dialogue">(.*?)</code></pre>', re.S)
+
+
+def dialogue_blocks(html):
+    """A dialogue between the computer and the user is a fenced block marked dialogue: what the computer says is between
+    double braces ({{USER NUMBER--}}), the rest of the line is what the user types (site rule G15)."""
+    def block(mt):
+        lines = []
+        for ln in mt.group(1).rstrip("\n").split("\n"):
+            out, pos = [], 0
+            for a in re.finditer(r"\{\{(.*?)\}\}", ln):
+                if ln[pos:a.start()]:
+                    out.append('<code class="typed">%s</code>' % ln[pos:a.start()])
+                out.append('<samp class="answer">%s</samp>' % a.group(1))
+                pos = a.end()
+            if ln[pos:]:
+                out.append('<code class="typed">%s</code>' % ln[pos:])
+            lines.append("".join(out))
+        return '<pre class="dialogue">%s</pre>' % "\n".join(lines)
+    return DIALOGUE.sub(block, html) if "language-dialogue" in html else html
 
 
 ANSWER_MARK = re.compile(r"\{\{([^{}<>]{1,80})\}\}")
@@ -197,7 +220,13 @@ def lead_rest(text, short=110):
     """A description for a table cell: its first sentence (two if the first is short) and the rest."""
     if not text or not str(text).strip():
         return None, None
-    sentences = _sentences(" ".join(str(text).split()))
+    # a fenced block (the dialogue of HELLO) keeps its lines and is never cut into sentences
+    fences = re.findall(r"```.*?```", str(text), flags=re.S)
+    flat = str(text)
+    for n, fnc in enumerate(fences):
+        flat = flat.replace(fnc, "\nFENCE%dEND\n" % n, 1)
+    sentences = _sentences(" ".join(flat.split()))
+    sentences = [re.sub(r"FENCE(\d+)END", lambda mt: "\n\n" + fences[int(mt.group(1))] + "\n\n", x) for x in sentences]
     lead = sentences[0]
     take = 1
     if len(lead) < short and len(sentences) > 1 and len(lead) + len(sentences[1]) < 2 * short:
@@ -375,8 +404,306 @@ def entry_url(e):
     return f"entries/{slug(e['name'])}-{e['id']}.html"
 
 
-def keyword_url(k):
-    return f"keywords/{slug(k['text'])}-{k['id']}.html"
+def block_structures(d):
+    """The block structures of the database (tables block_structure and block_structure_part, rule of 2026-12-13), by id:
+    {"id", "code", "name", "layer_id", "parts": [{position, role, optional, repeatable, items: [(entry, form|None)]}]},
+    and the structures of each dialect (the last layer wins)."""
+    if "bs" in _SITE:
+        return _SITE["bs"]
+    out = {"by_id": {}, "by_dialect": defaultdict(list), "problems": []}
+    try:
+        for b in d.q("SELECT * FROM block_structure"):
+            out["by_id"][b["id"]] = {"id": b["id"], "code": b["code"], "name": b["name"], "layer_id": b["layer_id"], "parts": [],
+                                     "description": b["description"]}
+        pos = {}
+        for r in d.q("SELECT * FROM block_structure_part ORDER BY structure_id, position, id"):
+            st = out["by_id"].get(r["structure_id"])
+            if st is None:
+                continue
+            key = (r["structure_id"], r["position"])
+            if key not in pos:
+                pos[key] = {"position": r["position"], "role": r["role"], "optional": r["optional"], "repeatable": r["repeatable"],
+                            "items": []}
+                st["parts"].append(pos[key])
+            pos[key]["items"].append((d.entries[r["entry_id"]], d.forms.get(r["form_id"])))
+        for r in d.q("SELECT dialect_id, block_structure_id FROM v_dialect_block_structure"):
+            out["by_dialect"][r["dialect_id"]].append(r["block_structure_id"])
+        out["problems"] = d.q("SELECT * FROM v_block_structure_problem")
+    except sqlite3.OperationalError:          # database without block structures
+        pass
+    _SITE["bs"] = out
+    return out
+
+
+def entry_block_structures(d, e):
+    """The structures that the entry is part of, in the dialects where the entry is: one item for each structure."""
+    bs = block_structures(d)
+    seen, out = set(), []
+    for did in d.entry_dialects[e["id"]]:
+        for sid in bs["by_dialect"].get(did, []):
+            st = bs["by_id"][sid]
+            if sid in seen or not any(x[0]["id"] == e["id"] for part in st["parts"] for x in part["items"]):
+                continue
+            seen.add(sid)
+            out.append(dict(st, dialects=[d.dialects[x] for x in d.entry_dialects[e["id"]] if sid in bs["by_dialect"].get(x, [])]))
+    return out
+
+
+def entry_structure_blocks(d, e):
+    """Section Structures (rule A16): the structures of the entry as each dialect sees them, one block for each distinct structure
+    (same name and same parts); the dialects of a block are grouped by family. Block: {"name", "description", "parts", "families"}."""
+    groups = {}
+    for st in entry_block_structures(d, e):
+        sig = (st["name"], tuple((p["role"], p["optional"], p["repeatable"], tuple((x["id"], f["id"] if f else None) for x, f in p["items"]))
+                                 for p in st["parts"]))
+        g = groups.setdefault(sig, {"name": st["name"], "description": st.get("description"), "parts": st["parts"], "dialects": []})
+        g["dialects"] += [x for x in st["dialects"] if x not in g["dialects"]]
+        if not g["description"]:
+            g["description"] = st.get("description")
+    out = []
+    for g in groups.values():
+        fams = {}
+        for x in sorted(g["dialects"], key=lambda x: (x["name"], x["version"] or "")):
+            fams.setdefault(x["name"], []).append(x)
+        g["families"] = [(fam, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m],
+                          len(m) == 1) for fam, m in fams.items()]
+        out.append(g)
+    return sorted(out, key=lambda g: (g["name"], g["families"][0][0] if g["families"] else ""))
+
+
+# Actions of the statements that open or close a block: their pages always have the section Structures (rule A16)
+STRUCTURE_ACTIONS = {"FLOW_FOR", "FLOW_NEXT", "FLOW_GOSUB", "FLOW_RETURN", "FN_DEFINE", "FN_END"}
+
+
+def example_listing(d, code, dids):
+    """The listing of an example (rule A17): the code as typed, the keywords of the dialects in bold, the strings left alone."""
+    kws = sorted({d.keywords[k]["text"] for did in dids for k in d.dialect_keywords[did] if d.keywords[k]["text"].replace(" ", "").isalpha()},
+                 key=lambda t: -len(t))
+    rx = re.compile(r'("[^"\n]*"?)|(?<![A-Za-z0-9$])(%s)(?![A-Za-z0-9$])' % "|".join(re.escape(t) for t in kws)) if kws else None
+    def line(ln):
+        if rx is None:
+            return H.escape(ln)
+        return _mark(rx, ln)
+    return Markup("\n".join(line(ln) for ln in code.rstrip("\n").split("\n")))
+
+
+def _mark(rx, ln):
+    out, pos = [], 0
+    for m in rx.finditer(ln):
+        out.append(H.escape(ln[pos:m.start()]))
+        out.append('<b class="kw">%s</b>' % H.escape(m.group(2)) if m.group(2) else H.escape(m.group(0)))
+        pos = m.end()
+    out.append(H.escape(ln[pos:]))
+    return "".join(out)
+
+
+def example_dialogue(code, result):
+    """The output of an example as a dialogue (rule A17, G15): RUN typed when the code is a program, what the computer writes as
+    answer; for a direct statement the statement is what is typed."""
+    if not result:
+        return None
+    lines = ['<code class="typed">RUN</code>'] if re.match(r"\s*\d+\s", code) else \
+            ['<code class="typed">%s</code>' % H.escape(ln) for ln in code.rstrip("\n").split("\n")]
+    lines += ['<samp class="answer">%s</samp>' % H.escape(ln) for ln in result.rstrip("\n").split("\n")]
+    return Markup('<pre class="dialogue">%s</pre>' % "\n".join(lines))
+
+
+def entry_example_groups(d, e, forms):
+    """Section Examples (rule A17): the examples grouped by form (the example without form belongs to the only form of the
+    statement; with several forms it is shown first, as general), the dialects of each example (the dialects of its machine, or all
+    those of the entry) grouped by family, the gap "no example" for every form without one. At most 4 for each form (the test)."""
+    all_ids = sorted(d.entry_dialects[e["id"]], key=lambda i: (d.dialects[i]["name"], d.dialects[i]["version"] or ""))
+    def fams(dids):
+        g = {}
+        for i in dids:
+            g.setdefault(d.dialects[i]["name"], []).append(d.dialects[i])
+        return [(fam, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m],
+                 len(m) == 1) for fam, m in g.items()]
+    def item(x):
+        dids = [r["dialect_id"] for r in d.machine_dialect if r["machine_id"] == x["machine_id"] and r["dialect_id"] in all_ids] if x["machine_id"] else []
+        dids = dids or all_ids
+        return {"x": x, "all": dids == all_ids, "families": fams(dids), "source": d.sources.get(x["source_id"]),
+                "listing": example_listing(d, x["code"], dids), "dialogue": example_dialogue(x["code"], x["expected_result"])}
+    many = len(forms) > 1
+    by_form = defaultdict(list)
+    for x in d.examples[e["id"]]:
+        by_form[x["form_id"] if (x["form_id"] or many) else (forms[0]["f"]["id"] if forms else None)].append(x)
+    groups = []
+    if many and by_form.get(None):
+        groups.append({"form": None, "title": "General", "items": [item(x) for x in by_form[None]], "gap": False})
+    for i, f in enumerate(forms, 1):
+        its = by_form.get(f["f"]["id"], [])
+        groups.append({"form": f["f"], "title": (f["f"].get("title") or "Form %d" % i) if many else None,
+                       "items": [item(x) for x in its], "gap": not its})
+    if not forms and by_form.get(None):
+        groups.append({"form": None, "title": None, "items": [item(x) for x in by_form[None]], "gap": False})
+    elif not forms:
+        groups.append({"form": None, "title": None, "items": [], "gap": True})
+    return groups
+
+
+def entry_layer_chain(d, e, replacements):
+    """The chain of the entries that redefine one another (rule A20), the oldest first: the entries before this one, this one, the
+    entries after it (and those that replace it in a dialect without being linked). Empty when the entry is alone.
+    Row: {"entry", "layer", "current", "change", "families"}."""
+    before, x = [], e
+    while x.get("redefines_id") and x["redefines_id"] in d.entries and d.entries[x["redefines_id"]] not in before:
+        x = d.entries[x["redefines_id"]]
+        before.insert(0, x)
+    after, todo = [], [e]
+    while todo:
+        cur = todo.pop(0)
+        for o in sorted((o for o in d.entries.values() if o.get("redefines_id") == cur["id"]), key=lambda o: (o["layer_id"], o["id"])):
+            if o not in after:
+                after.append(o)
+                todo.append(o)
+    for r in replacements:
+        if r["entry"] not in after and r["entry"]["id"] != e["id"]:
+            after.append(r["entry"])
+    chain = before + [e] + after
+    if len(chain) == 1:
+        return []
+    rows = []
+    for i, x in enumerate(chain):
+        fams = {}
+        for did in sorted(d.entry_dialects[x["id"]], key=lambda i: (d.dialects[i]["name"], d.dialects[i]["version"] or "")):
+            fams.setdefault(d.dialects[did]["name"], []).append(d.dialects[did])
+        change = "Removed" if x.get("operation") == "REMOVE" else ("First definition" if i == 0 and not x.get("redefines_id") else x.get("difference_notes"))
+        rows.append({"entry": x, "layer": d.layers[x["layer_id"]], "current": x["id"] == e["id"], "change": change,
+                     "families": [(fam, [(y, dialect_name(y) if len(m) == 1 or not y["version"] or dialect_name(y) == y["name"] else y["version"]) for y in m],
+                                   len(m) == 1) for fam, m in fams.items()]})
+    return rows
+
+
+def precedence_rows(forms):
+    """Row Precedence of an operator (rule A21): one item for each form with a class of operators ({"form", "text", "missing"});
+    the grouping (parentheses) has none. Empty when the entry is not an operator."""
+    rows = []
+    for x in forms:
+        c, f = x["op_class"], x["f"]
+        if not c:
+            continue
+        title = (f.get("title") or "Form %s" % f["position"]) if len(forms) > 1 else None
+        if f.get("precedence"):
+            side = {"LEFT": ", left to right", "RIGHT": ", right to left"}.get(f.get("associativity"), "")
+            rows.append({"form": title, "text": "%s%s" % (f["precedence"], side), "missing": False})
+        elif c["code"] != "GROUPING":
+            rows.append({"form": title, "text": None, "missing": True})
+    return rows
+
+
+def nav_rows(nav):
+    """Navigation between the entries (rule A22): the dialects with the same previous and next entry and the same position are
+    one row; the rows in the alphabetical order of the family. Row: {"families", "prev", "next", "position", "total"}."""
+    groups = {}
+    for n in nav:
+        key = (n["prev"]["id"] if n["prev"] else None, n["next"]["id"] if n["next"] else None, n["position"], n["total"])
+        groups.setdefault(key, {"prev": n["prev"], "next": n["next"], "position": n["position"], "total": n["total"], "dialects": []})["dialects"].append(n["dialect"])
+    rows = []
+    for g in groups.values():
+        fams = {}
+        for x in sorted(g["dialects"], key=lambda x: (x["name"], x["version"] or "")):
+            fams.setdefault(x["name"], []).append(x)
+        g["families"] = [(fam, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m],
+                          len(m) == 1) for fam, m in fams.items()]
+        rows.append(g)
+    shown = lambda g: "; ".join(("" if alone else fam + " ") + ", ".join(lb for _x, lb in m) for fam, m, alone in g["families"])
+    return sorted(rows, key=shown)
+
+
+def own_entry(d, k, did=None):
+    """The entry of the same name as the keyword: the one active in the dialect `did`, or in a dialect of the keyword."""
+    want = {did} if did else {x for x in d.dialects if k["id"] in d.dialect_keywords[x]}
+    name = k["text"].upper().replace(" ", "")
+    for e in sorted(d.entries.values(), key=lambda e: e["id"]):
+        if e["name"].upper().replace(" ", "") == name and want & set(d.entry_dialects[e["id"]]):
+            return e
+    return None
+
+
+def keyword_uses(d, k, dia):
+    """What the column "Used in" of the keywords table of the dialect shows: the structure and the role of the entry of the
+    keyword, then the entries of the dialect that use the keyword (once for each name), each with its structure and role."""
+    did = dia["id"]
+    ke = keyword_entries(d, k)
+    roles = lambda e: [(st["name"], part["role"].lower()) for st in entry_block_structures(d, e) if did in [x["id"] for x in st["dialects"]]
+                       for part in st["parts"] if any(x[0]["id"] == e["id"] for x in part["items"])]
+    own = own_entry(d, k, did)
+    used, seen = [], set()
+    for e in ke["used_in"]:
+        if did not in d.entry_dialects[e["id"]] or e["name"] in seen or (own and e["id"] == own["id"]):
+            continue
+        seen.add(e["name"])
+        used.append((e, roles(e)))
+    return {"own_roles": roles(own) if own and did in d.entry_dialects[own["id"]] else [], "used": used}
+
+
+_KW_CACHE = {}
+
+
+def keyword_entries(d, k):
+    """Entries that use the keyword in their syntax (tree, otherwise the words of the entry name). There are no pages of
+    keywords: the keyword leads to its own entry or, if it has none, it lists the entries that use it (site rule A5)."""
+    key = (id(d), k["id"])
+    if key in _KW_CACHE:
+        return _KW_CACHE[key]
+    if (id(d), "all") not in _KW_CACHE:
+        by_kw = defaultdict(set)
+        for fid, kids in d.form_keywords.items():
+            for kid in kids:
+                by_kw[kid].add(d.forms[fid]["entry_id"])
+        with_tree = {d.forms[f]["entry_id"] for f in d.form_keywords}
+        by_text = defaultdict(list)
+        for kw in d.keywords.values():
+            by_text[kw["text"].upper()].append(kw)
+        for e in d.entries.values():
+            if e["id"] in with_tree:
+                continue
+            for piece in (x.strip().upper() for x in e["name"].split("...")):
+                for kw in by_text.get(piece, []):
+                    if any(kw["id"] in d.dialect_keywords[x] for x in d.entry_dialects[e["id"]]):
+                        by_kw[kw["id"]].add(e["id"])
+        _KW_CACHE[(id(d), "all")] = by_kw
+    ids = _KW_CACHE[(id(d), "all")].get(k["id"], set())
+    mine = [x for x in ids if d.entries[x]["name"].upper().replace(" ", "") == k["text"].upper().replace(" ", "")]
+    others = sorted((d.entries[x] for x in ids if x not in mine), key=lambda e: (e["category_id"], e["name"].upper()))
+    own = None
+    for x in sorted(mine):          # the entry of the same name that belongs to a dialect of the keyword
+        if set(d.entry_dialects[x]) & {did for did in d.dialects if k["id"] in d.dialect_keywords[did]}:
+            own = d.entries[x]
+            break
+    _KW_CACHE[key] = {"own": own, "used_in": others}
+    return _KW_CACHE[key]
+
+
+def keyword_url(k, d=None, here=None, dia=None):
+    """Address of what a keyword leads to: its own entry (the one of the dialect `dia`, if given), or None (no pages of
+    keywords). `here` = the entry of the page, to avoid a link to the same page."""
+    d = d or _SITE["d"]
+    own = own_entry(d, k, dia["id"] if dia else None)
+    if own is None or (here is not None and own["id"] == here["id"]):
+        return None
+    return entry_url(own)
+
+
+def keyword_target(k, dia):
+    """Where a keyword leads in the token grid and in the search (rule A5, updated): its own entry; without one, the only entry
+    of the dialect that uses it (the tip says which); without one, when several entries use it, the keywords table of the
+    dialect ("panel"); when no entry uses it, nothing. Returns {"url", "panel", "tip"}."""
+    d = _SITE["d"]
+    own = keyword_url(k, d, None, dia)
+    if own:
+        return {"url": own, "panel": False, "tip": None}
+    used = [e for e, _roles in keyword_uses(d, k, dia)["used"]]
+    names = sorted({e["name"] for e in used})
+    if len(names) == 1:
+        return {"url": entry_url(used[0]), "panel": False, "tip": "Used in " + names[0]}
+    if names:
+        return {"url": None, "panel": True, "tip": "Used in " + ", ".join(names[:6]) + (" and others" if len(names) > 6 else "")}
+    return {"url": None, "panel": False, "tip": None}
+
+
+_SITE = {}
 
 
 def dialect_url(d):
@@ -403,7 +730,9 @@ class SiteData:
         self.q = q
 
         self.machines = by_id(q("SELECT * FROM machine ORDER BY manufacturer, year, name"))
-        self.dialects = by_id(q("SELECT * FROM dialect ORDER BY name, version"))
+        # order of the dialects: by name (case-insensitive), then by version in natural order (1.0, 2.0, 10.0; 1st before 2nd edition)
+        self.dialects = by_id(sorted(q("SELECT * FROM dialect"),
+                                     key=lambda r: ((r["name"] or "").lower(), natural_key(r["version"] or ""), r["id"])))
         self.layers = by_id(q("SELECT * FROM layer"))
         self.categories = by_id(q("SELECT * FROM category ORDER BY id"))
         try:
@@ -844,8 +1173,25 @@ def usage_mode(e):
 
 
 def keyword_abbreviations(d, kid):
-    return [{"text": a["text"], "machine": d.machines.get(a["machine_id"]), "notes": a["notes"]}
+    return [{"text": a["text"], "machine": d.machines.get(a["machine_id"]), "notes": a["notes"], "kind": a.get("kind")}
             for a in d.abbreviations[kid]]
+
+
+def group_by_machine(items, value_key, all_ids):
+    """Rule A13: the values that are equal on several machines are written once. items: [{"machine": dict or None, ...}];
+    value_key(item) is what makes two items equal. Group: {"item", "machines"}; machines is empty when the value is valid
+    everywhere (no machine, or all the machines of the dialects of the entry)."""
+    groups = {}
+    for it in items:
+        g = groups.setdefault(value_key(it), {"item": it, "machines": [], "all": False})
+        if it["machine"] is None:
+            g["all"] = True
+        else:
+            g["machines"].append(it["machine"])
+    for g in groups.values():
+        if g["all"] or (all_ids and {m["id"] for m in g["machines"]} >= all_ids):
+            g["machines"] = []
+    return list(groups.values())
 
 
 def keyword_unimplemented(d, did):
@@ -924,10 +1270,8 @@ def entry_context(d, e):
                 equivalents[r["dialect_id"]].append(d.cover_item(r))
             for items in equivalents.values():
                 items.sort(key=lambda q: COVER_ORDER[q["kind"]])
-            uncovered = [x for x in d.dialects.values()
-                         if x["id"] not in equivalents and x["id"] not in d.entry_dialects[e["id"]]]
             if d.actions[fa["action_id"]]["code"] == "SYS_NO_EFFECT":      # never an equivalence
-                equivalents, uncovered = {}, []
+                equivalents = {}
             # notes that differ by dialect (layer): shown under the general one
             dnotes = [(d.dialects[x], d.fa_notes[(x, fa["form_id"], fa["action_id"])]) for x in d.entry_dialects[e["id"]]
                       if (x, fa["form_id"], fa["action_id"]) in d.fa_notes]
@@ -945,10 +1289,11 @@ def entry_context(d, e):
                                 near[did].append({"entry": d.entries[f2["entry_id"]], "form": f2, "action": a2})
             actions.append({
                 "near": [(d.dialects[k], near[k]) for k in d.dialects if k in near],
+                "near_rows": near_rows(d, near),
                 "dnotes": dnotes,
                 "action": d.actions[fa["action_id"]], "coverage": fa["coverage"], "notes": fa["notes"],
                 "equivalents": [(d.dialects[k], equivalents[k]) for k in d.dialects if k in equivalents],
-                "uncovered": uncovered,
+                "eq_rows": equivalent_rows(d, equivalents),
             })
         forms.append({
             "f": f,
@@ -963,6 +1308,7 @@ def entry_context(d, e):
             "op_class": d.operator_classes.get(f.get("operator_class_id")),
             "feature_returns": [n for n in feature_notes if n["target"] == "RETURN" and n["form_id"] == f["id"]],
             "parameters": parameters,
+            "notes": form_notes(f, parameters),
             "actions": actions,
         })
 
@@ -979,43 +1325,251 @@ def entry_context(d, e):
                 if d.keywords[kid]["text"].upper() in pieces and kid not in kids:
                     kids.append(kid)
         kids.sort(key=lambda k: pieces.index(d.keywords[k]["text"].upper()))
-    keywords = [{"k": d.keywords[k], "tokens": keyword_tokens(d, k), "abbr": keyword_abbreviations(d, k)}
-                for k in kids]
+    all_machines = {m["machine_id"] for did in d.entry_dialects[e["id"]] for m in d.dialect_machines(did)}
+    keywords = []
+    for k in kids:
+        kw = d.keywords[k]
+        abbr = []
+        for g in group_by_machine(keyword_abbreviations(d, k), lambda a: (a["text"], a["kind"]), all_machines):
+            text = (g["item"]["text"] or "").strip()
+            if text.upper() == kw["text"].upper():            # the keyword itself is the same as no abbreviation
+                text = ""
+            abbr.append({"text": text, "kind": g["item"]["kind"], "machines": g["machines"], "notes": g["item"]["notes"]})
+        if len(kw["text"]) == 1:                            # one character: nothing to abbreviate
+            abbr = [a for a in abbr if a["text"]]
+        elif not abbr or all(not a["text"] for a in abbr) and len(abbr) == 1:
+            abbr = [{"text": "", "kind": None, "machines": [], "notes": None}]
+        keywords.append({"k": kw, "abbr": abbr,
+                         "tokens": [{"t": g["item"], "machines": g["machines"]} for g in
+                                    group_by_machine(keyword_tokens(d, k), lambda t: (t["hex"], t["context"]), all_machines)]})
 
-    references = []
-    for r in d.references:
-        if r["entry_id"] == e["id"]:
-            label = "Closed by" if r["kind"] == "OPENS_BLOCK" else "See also"
-            references.append((label, d.entries[r["related_entry_id"]]))
-        elif r["related_entry_id"] == e["id"]:
-            label = "Opened by" if r["kind"] == "OPENS_BLOCK" else "See also"
-            references.append((label, d.entries[r["entry_id"]]))
+    structures = entry_block_structures(d, e)
+    structure_blocks = entry_structure_blocks(d, e)
+    structure_gap = not structure_blocks and bool(entry_action_codes(d, e["id"]) & STRUCTURE_ACTIONS)
+    references = []          # kind SEE_ALSO only: the block structures are in block_structure
+    if SHOW_MANUAL_REFERENCES:
+        for r in d.references:
+            if r["entry_id"] == e["id"]:
+                references.append(("See also", d.entries[r["related_entry_id"]]))
+            elif r["related_entry_id"] == e["id"]:
+                references.append(("See also", d.entries[r["entry_id"]]))
+    shown = {x["id"] for _, x in references} | {x["id"] for st in structures for part in st["parts"] for x, _f in part["items"]}
+    same_action, same_action_more = related_by_action(d, e, shown)
 
-    examples = [{"x": x, "machine": d.machines.get(x["machine_id"]), "form": d.forms.get(x["form_id"]),
-                 "source": d.sources.get(x["source_id"])}
-                for x in d.examples[e["id"]]]
-    sources = [{"source": d.sources[x["source_id"]], "page": x["page"], "notes": x["notes"]}
-               for x in d.entry_sources[e["id"]]]
+    example_groups = entry_example_groups(d, e, forms)
+    sources = []
+    for x in sorted(d.entry_sources[e["id"]], key=lambda r: (REFS["ranks"].get(r["source_id"], 10 ** 9), r["source_id"])):
+        src = d.sources[x["source_id"]]
+        kind = (src["kind"] or "").upper()
+        sources.append({"source": src, "page": x["page"], "notes": x["notes"], "mark": source_mark(src, x["page"]),
+                        "kind": {"LISTING": "Listing", "IMAGE": "Image", "WEB": "Web page"}.get(kind, kind.capitalize() if kind and kind != "OTHER" else ""),
+                        "needs_page": kind in ("MANUAL", "BOOK", "MAGAZINE")})
 
     return {
         "e": e,
         "category": d.categories[e["category_id"]],
+        "op_classes": [c["name"] for c in sorted({f["op_class"]["id"]: f["op_class"] for f in forms if f["op_class"]}.values(),
+                                                key=lambda c: c["position"])],
         "usage": usage_mode(e),
         "layer": d.layers[e["layer_id"]],
         "previous": d.entries.get(e["redefines_id"]),
         "later": [x for x in d.entries.values() if x["redefines_id"] == e["id"]],
         "dialects": active_dialects,
-        "replacements": replacements,
+        "layer_chain": entry_layer_chain(d, e, replacements),
+        "precedence_rows": precedence_rows(forms),
         "forms": forms,
         "keywords": keywords,
+        "structures": structures,
+        "structure_blocks": structure_blocks,
+        "structure_gap": structure_gap,
         "references": references,
-        "examples": examples,
+        "same_action": same_action,
+        "same_action_more": same_action_more,
+        "example_groups": example_groups,
         "sources": sources,
         "tables": entry_tables(d, e, active_dialects),
-        "feature_notes": [n for n in feature_notes if n["target"] == "NOTE"],
+        "notes_list": notes_context(d, e, forms, [n for n in feature_notes if n["target"] == "NOTE"])[0],
+        "features": notes_context(d, e, forms, [n for n in feature_notes if n["target"] == "NOTE"])[1],
         "many_dialects": many,
         "errors": entry_errors(d, e),
+        "error_groups": error_groups(d, entry_errors(d, e)),
     }
+
+
+def near_rows(d, near):
+    """Near equivalents of an action (rule A10): one row for each different command and device (action), with the dialects
+    grouped by family like the equivalents. near = {dialect_id: [{"entry", "form", "action"}]}."""
+    rows = {}
+    for did in d.dialects:
+        for q in near.get(did, []):
+            key = (q["entry"]["name"], (q["form"] or {}).get("title"), q["action"]["code"])
+            rows.setdefault(key, {"q": q, "items": []})["items"].append((d.dialects[did], q))
+    out = []
+    for key, r in rows.items():
+        fams = {}
+        for x, q in r["items"]:
+            fams.setdefault(x["name"], []).append((x, q))
+        families = [(name, [(x, q, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"])
+                            for x, q in m], len(m) == 1) for name, m in fams.items()]
+        out.append({"q": r["q"], "families": families, "count": len(r["items"])})
+    out.sort(key=lambda r: (r["q"]["action"]["code"], -r["count"], r["q"]["entry"]["name"]))
+    return out
+
+
+def equivalent_rows(d, equivalents):
+    """Equivalents of an action (rule A9): one row for each different equivalent (same name, form, coverage and note), with
+    the dialects that have it grouped by family (the name of the dialect without the version). equivalents = {dialect_id: [item]}.
+    Row: {"q": a representative item, "families": [(family name, [(dialect, item, short label)])], "count"}."""
+    rows = {}
+    for did in d.dialects:
+        for q in equivalents.get(did, []):
+            if q["kind"] == "ENTRY":
+                key = ("E", q["entry"]["name"], (q["form"] or {}).get("title"), q["coverage"], q["notes"])
+            elif q["kind"] == "PROCEDURE":
+                key = ("P", q["procedure"]["name"], q["coverage"], q["notes"], q["verified"])
+            else:
+                key = ("F", q["command"]["name"], q["command"].get("syntax"), q["firmware"]["id"], q["coverage"], q["notes"])
+            rows.setdefault(key, {"q": q, "items": []})["items"].append((d.dialects[did], q))
+    out = []
+    for key, r in rows.items():
+        fams = {}
+        for x, q in r["items"]:
+            fams.setdefault(x["name"], []).append((x, q))
+        families = []
+        for name, members in fams.items():
+            alone = len(members) == 1
+            families.append((name, [(x, q, dialect_name(x) if alone or not x["version"] or dialect_name(x) == x["name"]
+                                     else x["version"]) for x, q in members], alone))
+        out.append({"q": r["q"], "families": families, "count": len(r["items"])})
+    out.sort(key=lambda r: (-r["count"], (r["q"]["entry"]["name"] if r["q"]["kind"] == "ENTRY" else "~")))
+    return out
+
+
+# Entries linked by hand (table reference, kind SEE_ALSO) are hidden for now (user decision 2026-12-13): the automatic related
+# entries of the same action are shown first; the hand-made links are rated one by one and the useful ones are shown again.
+SHOW_MANUAL_REFERENCES = False
+RELATED_LIMIT = 10
+
+
+def entry_action_codes(d, entry_id):
+    cache = _SITE.setdefault("entry_actions", {})
+    if entry_id not in cache:
+        cache[entry_id] = {d.actions[fa["action_id"]]["code"] for f in d.entry_forms[entry_id] for fa in d.form_actions[f["id"]]
+                           if d.actions[fa["action_id"]]["code"] != "SYS_NO_EFFECT"}
+    return cache[entry_id]
+
+
+def related_by_action(d, e, exclude):
+    """Related entries (rule A15): the entries of the same dialect with an action of this entry (not those already shown on the
+    page). Returns ([{"entry", "action"}] up to RELATED_LIMIT, alphabetical, the number of the others)."""
+    mine = entry_action_codes(d, e["id"])
+    if not mine:
+        return [], 0
+    found = {}
+    for did in d.entry_dialects[e["id"]]:
+        for r in d.dialect_entries[did]:
+            o = r["entry_id"]
+            if o == e["id"] or o in exclude or o in found:
+                continue
+            shared = mine & entry_action_codes(d, o)
+            if shared:
+                found[o] = sorted(shared)[0]
+    rows = sorted(({"entry": d.entries[o], "action": a} for o, a in found.items()), key=lambda x: x["entry"]["name"].upper())
+    return rows[:RELATED_LIMIT], max(0, len(rows) - RELATED_LIMIT)
+
+
+def split_notes(text):
+    """The notes of a text: each paragraph, or each item of a list, is a note."""
+    items = []
+    for block in re.split(r"\n\s*\n", (text or "").strip()):
+        lines = [ln for ln in block.splitlines() if ln.strip()]
+        if lines and all(re.match(r"^\s*(?:[-*+]|\d+\.)\s+", ln) for ln in lines):
+            items += [re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", ln).strip() for ln in lines]
+        elif lines:
+            items.append(" ".join(ln.strip() for ln in lines))
+    return items
+
+
+def form_notes(f, parameters):
+    """Notes of a form (rules A8 and A14): the paragraphs or list items of its description and the rule of the missing line of
+    its parameters."""
+    items = split_notes(f.get("description"))
+    for p in parameters:
+        if p["p"].get("missing_line") == "NEXT_LINE":
+            items.append("If the line `%s` does not exist, the next existing line is used." % p["p"]["name"])
+        elif p["p"].get("missing_line") == "ERROR":
+            items.append("If the line `%s` does not exist, an error is reported." % p["p"]["name"])
+    return items
+
+
+def notes_context(d, e, forms, feature_rows):
+    """Section Notes (rule A14): the notes of the forms (with the form when the statement has several), then those of the entry;
+    the features that apply, one row for each feature and value, with the dialects grouped by family."""
+    notes = []
+    for x in forms:
+        title = (x["f"].get("title") or "Form %s" % x["f"]["position"]) if len(forms) > 1 else None
+        notes += [{"text": t, "form": title} for t in x["notes"]]
+    notes += [{"text": t, "form": None} for t in split_notes(e.get("notes"))]
+    cond = next((x["op_class"] for x in forms if x["op_class"] and x["op_class"]["code"] == "CONDITIONAL"), None)
+    if cond and cond["description"]:
+        notes.append({"text": cond["description"].rstrip(".") + ".", "form": None})      # rule A21: the explanation of the class
+    rows = {}
+    for n in feature_rows:
+        rows.setdefault((n["name"], n["value"], bool(n["verified"])), []).append(n)
+    features = []
+    for (name, value, verified), items in rows.items():
+        fams = {}
+        for n in items:
+            fams.setdefault(n["dialect"]["name"], []).append(n["dialect"])
+        features.append({"name": name, "value": value, "verified": verified, "first": items[0]["dialect"], "count": len(items),
+                         "families": [(fam, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m], len(m) == 1)
+                                      for fam, m in fams.items()]})
+    features.sort(key=lambda r: (r["name"], r["value"]))
+    return notes, features
+
+
+def source_mark(src, pages=None):
+    """The reference [n] of a source (rule A8): the number of the source in the list of its system, a link to that
+    list on the machine page, the details of the source over it. Empty when there is no source."""
+    if not src:
+        return ""
+    sid = src["id"]
+    label = str(REFS["ranks"].get(sid, sid))
+    tip = ref_tip(src, pages)
+    mach = REFS["block_machine"].get(source_block(sid))
+    if mach:
+        return Markup('<a class="ref" href="%smachines/%s.html#source-%s">[%s]<span class="ref-tip">%s</span></a>' % (REFS["root"], mach, label, label, tip))
+    return Markup('<span class="ref" tabindex="0">[%s]<span class="ref-tip">%s</span></span>' % (label, tip))
+
+
+def error_groups(d, errors):
+    """Errors of an entry (rule A11): one table for each set of dialects that have the same rows (code, message, cause, forms,
+    verified); the dialects of a set are grouped by family. Group: {"families", "rows", "count"}."""
+    by_dialect = {}
+    for g in sorted(errors, key=lambda g: g["automatic"]):         # the rows written by hand win over the derived ones
+        cause = re.sub(r"\s+", " ", (g["cause"] or "").strip()).rstrip(". ").lower()
+        key = (g["error"]["number"], g["error"]["message"], cause, tuple(g["forms"]))
+        rows = by_dialect.setdefault(g["dialect"]["id"], {})
+        if key in rows:               # the same error and cause (the parameter does not count): one row, verified only if all are
+            rows[key] = dict(rows[key], verified=bool(rows[key]["verified"]) and bool(g["verified"]))
+        else:
+            rows[key] = g
+    sets = {}
+    for did in d.dialects:
+        if did in by_dialect:
+            sets.setdefault(frozenset((k, bool(g["verified"])) for k, g in by_dialect[did].items()), []).append(did)
+    groups = []
+    for keys, dids in sets.items():
+        rows = sorted((by_dialect[dids[0]][k] for k, _ in keys),
+                      key=lambda g: (g["error"]["number"] is None, g["error"]["number"] or 0, g["error"]["message"] or ""))
+        fams = {}
+        for did in dids:
+            fams.setdefault(d.dialects[did]["name"], []).append(d.dialects[did])
+        families = [(name, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m], len(m) == 1)
+                    for name, m in fams.items()]
+        groups.append({"families": families, "rows": rows, "count": len(dids)})
+    groups.sort(key=lambda g: -g["count"])
+    return groups
 
 
 def entry_errors(d, e):
@@ -1059,17 +1613,41 @@ TABLE_PANELS = {"GLYPHS": "characters", "CHARACTER_CODES": "characters", "SCREEN
 RULE_TEXT = {"PARAMETER": "parameter {}", "ACTION": "action {}", "OPERATOR": "operator", "MANUAL": "{}"}
 
 
+def dialect_has_table(d, kind, dia):
+    """False only when the dialect (its layers, or its machines for a table of the machines) declares the table as not applicable."""
+    if kind["scope"] == "DIALECT":
+        states = [d.table_status.get((kind["id"], "L", s["layer_id"])) for s in d.stacks[dia["id"]]]
+    else:
+        states = [d.table_status.get((kind["id"], "M", m["machine_id"])) for m in d.dialect_machines(dia["id"])]
+    states = [x for x in states if x]
+    return not (states and all(x["status"] == "NOT_APPLICABLE" for x in states))
+
+
 def entry_tables(d, e, dialects):
-    """Tables of the dialect used by the entry (view v_entry_table_kind), in the order of table_kind."""
+    """Tables of the dialects used by the entry (view v_entry_table_kind), in the order of table_kind (rule A12): for each table
+    the dialects that have it grouped by family; the reason is given only when it is an action."""
     try:
         rows = d.q("SELECT * FROM v_entry_table_kind WHERE entry_id = ?", e["id"])
     except sqlite3.OperationalError:          # database without the view
         return []
-    why = defaultdict(list)
+    why = defaultdict(set)
     for r in rows:
-        why[r["table_kind_id"]].append(RULE_TEXT[r["rule"]].format(r["detail"] or "").strip())
-    kinds = sorted((d.table_kinds[k] for k in why), key=lambda k: k["position"])
-    return [{"k": k, "why": sorted(set(why[k["id"]])), "panel": TABLE_PANELS.get(k["code"], "tables")} for k in kinds]
+        if r["rule"] == "ACTION":
+            why[r["table_kind_id"]].add(RULE_TEXT["ACTION"].format(r["detail"] or "").strip())
+        else:
+            why[r["table_kind_id"]]
+    out = []
+    for kid in sorted(why, key=lambda k: d.table_kinds[k]["position"]):
+        k = d.table_kinds[kid]
+        has = [x for x in dialects if dialect_has_table(d, k, x)]
+        fams = {}
+        for x in has:
+            fams.setdefault(x["name"], []).append(x)
+        families = [(name, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m], len(m) == 1)
+                    for name, m in fams.items()]
+        out.append({"k": k, "why": sorted(why[kid]), "panel": TABLE_PANELS.get(k["code"], "tables"), "families": families,
+                    "all": len(has) == len(dialects) and len(dialects) > 1, "n": len(has)})
+    return out
 
 
 def dialect_context(d, dia):
@@ -1733,6 +2311,9 @@ def diagnostics_context(d, dia):
 
     evidence_todo = sum(len(g["rows"]) if g["name"] != "character_code"
                         else g["total"] - g["counts"]["TESTED"] for g in evidence)
+    bsd = block_structures(d)
+    mine = set(bsd["by_dialect"].get(did, []))
+    bs_problems = [p for p in bsd["problems"] if p["block_structure_id"] in mine]
     sections = [
         ("open-questions", "Open questions", len(open_questions)),
         ("examples", "Examples", len(examples_todo) + len(no_examples)),
@@ -1744,7 +2325,8 @@ def diagnostics_context(d, dia):
         ("gaps", "Gaps", len(params_no_description) + len(forms_no_action) + len(keywords_no_token)
                          + len(kinds_no_length) + len(areas_missing)
                          + sum(len(items) for _, items in no_usage)
-                         + len(procedures_todo) + len(commands_no_evidence) + (fw_gaps["total"] if fw_gaps else 0)),
+                         + len(procedures_todo) + len(commands_no_evidence) + (fw_gaps["total"] if fw_gaps else 0)
+                         + len(bs_problems)),
     ]
     return {"dia": dia, "machine_diag": [machine_diagnostics(d, d.machines[i]) for i in machine_ids],
             "sections": sections, "total": sum(n for _, _, n in sections),
@@ -1755,39 +2337,10 @@ def diagnostics_context(d, dia):
             "features_missing": features_missing, "features_todo": features_todo,
             "tables_todo": tables_todo, "tables_no_status": tables_no_status,
             "params_no_description": params_no_description, "forms_no_action": forms_no_action,
-            "keywords_no_token": keywords_no_token, "kinds_no_length": kinds_no_length,
+            "keywords_no_token": keywords_no_token, "kinds_no_length": kinds_no_length, "bs_problems": bs_problems,
             "areas_missing": areas_missing, "no_usage": no_usage,
             "procedures_todo": procedures_todo, "commands_no_evidence": commands_no_evidence,
             "fw_gaps": fw_gaps}
-
-
-def keyword_context(d, k):
-    """Entries that use the keyword in their syntax tree."""
-    dialects = [d.dialects[did] for did in d.dialects if k["id"] in d.dialect_keywords[did]]
-    forms_by_entry = defaultdict(list)
-    for fid, kids in d.form_keywords.items():
-        if k["id"] in kids:
-            forms_by_entry[d.forms[fid]["entry_id"]].append(d.forms[fid])
-    # entries without a syntax tree: recognized by their name (FOR...TO -> FOR, TO)
-    with_tree = {d.forms[f]["entry_id"] for f in d.form_keywords}
-    for e in d.entries.values():
-        if e["id"] in with_tree or e["id"] in forms_by_entry:
-            continue
-        pieces = [x.strip().upper() for x in e["name"].split("...")]
-        if k["text"].upper() in pieces and any(k["id"] in d.dialect_keywords[x] for x in d.entry_dialects[e["id"]]):
-            forms_by_entry[e["id"]] = list(d.entry_forms[e["id"]])
-    entries = []
-    for eid, forms in forms_by_entry.items():
-        e = d.entries[eid]
-        items = []
-        for f in sorted(forms, key=lambda f: f["position"]):
-            raw, _, _ = d.form_syntax(f["id"])
-            items.append({"f": f, "syntax": syntax_html(raw)})
-        entries.append({"e": e, "category": d.categories[e["category_id"]], "forms": items,
-                        "dialects": [d.dialects[x] for x in d.entry_dialects[eid]]})
-    entries.sort(key=lambda x: (x["category"]["id"], x["e"]["name"].upper()))
-    return {"k": k, "layer": d.layers[k["layer_id"]], "dialects": dialects,
-            "tokens": keyword_tokens(d, k["id"]), "abbr": keyword_abbreviations(d, k["id"]), "entries": entries}
 
 
 PARSE_MODES = {"IMMEDIATE": "immediate: each command is executed as soon as it is recognized, without checking the rest "
@@ -1802,7 +2355,7 @@ def code_label(d, machine_id, code):
         return {"hex": "$%02X" % code, "text": a["abbreviation"], "title": a["title"]}
     c = code & 0x7F
     if c == 0x20:
-        return {"hex": "$%02X" % code, "text": "space", "title": "space"}
+        return {"hex": "$%02X" % code, "text": "SPACE", "title": "space bar"}
     return {"hex": "$%02X" % code, "text": chr(c) if 0x20 < c < 0x7F else "", "title": None}
 
 
@@ -1910,7 +2463,12 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
     if f.get("prompt") or keys:
         ui_intro.append("Typed on the keyboard.")
     if f.get("prompt"):
-        ui_intro.append("Prompt: %s." % f["prompt"])
+        # the prompt is what the computer types (G10): the text before a comment in parentheses is an answer mark
+        pr = f["prompt"].strip()
+        mt = re.match(r"^([^({`]+?)\s*(\(.*)?$", pr)
+        word, rest = (mt.group(1), mt.group(2)) if mt and "{{" not in pr else (None, None)
+        pr = ("{{%s}}%s" % (word, " " + rest if rest else "")) if word else pr
+        ui_intro.append("Prompt: %s%s" % (pr, "" if pr.endswith((".", ")", "}}")) else "."))
     if f.get("overflow_effect"):
         ui_intro.append(f["overflow_effect"])
     elif f.get("input_buffer_size"):
@@ -2288,7 +2846,7 @@ def rom_from_layout(table):
     return rows
 
 
-MODULE_ORDER = {"EXPANSION_UNIT": 0, "CARD": 1, "CARTRIDGE": 2, "ROM_REPLACEMENT": 3, "EXTERNAL_DEVICE": 4}
+MODULE_ORDER = {"EXPANSION_UNIT": 0, "CARD": 1, "CARTRIDGE": 2, "ROM_REPLACEMENT": 3, "EXTERNAL_DEVICE": 4, "ROM": 5}
 VIDEO_TEXT = {"NONE": "no video output", "TELEPRINTER": "printing terminal (teleprinter)",
               "TERMINAL_BW": "black-and-white screen", "TERMINAL_COLOR": "colour screen"}
 PROVIDED_TEXT = {"NATIVE": "built in", "EXPANSION": "on an expansion card or a separate terminal"}
@@ -2307,14 +2865,19 @@ def machine_sections(d, m, dialects):
     mid = m["id"]
     sections = []
     system_order = {"MONITOR": 0, "OPERATING_SYSTEM": 1, "LOADER": 2}
-    for f in sorted(d.firmwares.values(), key=lambda f: (system_order.get(f["kind"], 3), natural_key(f["name"]), f["code"])):
-        if f["machine_id"] == mid and f.get("hardware_module_id") is None:
-            sections.append(("system", f, None))
     rows = []
     try:
         rows = d.q("SELECT * FROM v_machine_module WHERE machine_id = ?", mid)
     except sqlite3.OperationalError:          # database without hardware modules
         pass
+    # a module of kind ROM is the ROM that several machines carry unchanged (Apple-1 and Replica 1): its firmware is the
+    # system firmware of each machine that has it, not a module section
+    rom_modules = {r["hardware_module_id"] for r in rows if r["module_kind"] == "ROM"}
+    for f in sorted(d.firmwares.values(), key=lambda f: (system_order.get(f["kind"], 3), natural_key(f["name"]), f["code"])):
+        if (f["machine_id"] == mid and f.get("hardware_module_id") is None) or \
+                (f.get("hardware_module_id") in rom_modules and f.get("machine_id") is None):
+            sections.append(("system", f, None))
+    rows = [r for r in rows if r["module_kind"] != "ROM"]
     mods = {}
     for r in rows:
         x = mods.setdefault(r["hardware_module_id"], dict(r))
@@ -2450,7 +3013,7 @@ def machine_context(d, m):
     dialects = [{"d": d.dialects[r["dialect_id"]], "r": r,
                  "n_entries": len(d.dialect_entries[r["dialect_id"]])}
                 for r in d.machine_dialect if r["machine_id"] == m["id"]]
-    dialects.sort(key=lambda x: (-x["r"]["is_default"], x["d"]["name"]))
+    dialects.sort(key=lambda x: (-x["r"]["is_default"], x["d"]["name"].lower(), natural_key(x["d"]["version"] or "")))
     sections = machine_sections(d, m, dialects)
     section_ids = {}
     for x in sections:
@@ -2562,10 +3125,6 @@ def search_index(d):
             for x in d.dialects.values()]
     out += [{"t": a["code"], "k": "Action", "d": a["name"], "u": "actions.html#" + a["code"]}
             for a in d.actions.values()]
-    for k in d.keywords.values():
-        dial = [x["code"] for x in d.dialects.values() if k["id"] in d.dialect_keywords[x["id"]]]
-        if dial:
-            out.append({"t": k["text"], "k": "Keyword", "d": ", ".join(dial), "u": keyword_url(k)})
     seen = set()
     for r in d.cover:
         if r["kind"] == "PROCEDURE" and r["procedure_id"] not in seen:
@@ -2605,7 +3164,7 @@ def search_index(d):
                                  + (f" ({t['context']})" if t.get("context") else "")
                                  + f" — {x['code']}"
                                  + (f" ({d.machines[t['machine_id']]['name']})" if t["machine_id"] else ""),
-                            "u": keyword_url(k)})
+                            "u": (keyword_target(k, x)["url"] or dialect_url(x) + "#keywords")})
     return out
 
 
@@ -2744,7 +3303,10 @@ def plural(name):
 
 
 def dialect_name(x):
-    return x["name"] + (" " + x["version"] if x["version"] and x["version"].lower() not in x["name"].lower() else "")
+    """Title of a dialect: the product (name) and the version with its diversifier; several dialects can share one name."""
+    n, v = x["name"].lower(), (x["version"] or "").lower()
+    repeated = not v or n.endswith(v) or n.endswith("(%s)" % v)      # old names that already end with the version
+    return x["name"] + ("" if repeated else " " + x["version"])
 
 
 # ---------------------------------------------------------------------
@@ -2759,11 +3321,12 @@ def main():
     if not Path(args.database).exists():
         sys.exit(f"Database not found: {args.database}")
     d = SiteData(sqlite3.connect(args.database))
+    _SITE["d"] = d
 
     env = Environment(loader=FileSystemLoader(FOLDER / "templates"),
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
     env.globals.update(entry_url=entry_url, dialect_url=dialect_url, machine_url=machine_url,
-                       dialect_name=dialect_name, plural=plural, keyword_url=keyword_url,
+                       dialect_name=dialect_name, plural=plural, keyword_url=keyword_url, keyword_target=keyword_target, keyword_entries=lambda k: keyword_entries(d, k), keyword_uses=lambda k, dia: keyword_uses(d, k, dia),
                        diagnostics_url=diagnostics_url)
     # added to the addresses of CSS and JS (?v=...), so the browser loads them again after every build
     env.globals["asset_version"] = str(int(time.time()))
@@ -2775,6 +3338,7 @@ def main():
     env.filters["readable"] = md_readable
     env.filters["compact"] = md_compact
     env.filters["mdi"] = md_inline
+    env.globals["source_mark"] = source_mark
     env.filters["mdm"] = md_of_machine
     env.filters["keycaps"] = key_caps
     env.filters["has_notes"] = lambda t: any(r["note"]["text"] or r["note"]["refs"] for r in t["rows"])
@@ -2787,7 +3351,7 @@ def main():
         if not (output / "index.html").exists():
             sys.exit(f"{output} exists and does not look like a generated site: not deleting it.")
         shutil.rmtree(output)
-    for sub in ("entries", "dialects", "machines", "keywords") + (("lineage",) if L else ()):
+    for sub in ("entries", "dialects", "machines") + (("lineage",) if L else ()):
         (output / sub).mkdir(parents=True)
     shutil.copytree(FOLDER / "static", output / "static")
 
@@ -2839,9 +3403,7 @@ def main():
                                  "prev": order[i - 1] if i > 0 else None,
                                  "next": order[i + 1] if i + 1 < len(order) else None})
     for e in d.entries.values():
-        write_page(entry_url(e), "entry.html", nav=nav[e["id"]], **entry_context(d, e))
-    for k in d.keywords.values():
-        write_page(keyword_url(k), "keyword.html", **keyword_context(d, k))
+        write_page(entry_url(e), "entry.html", nav=nav[e["id"]], nav_rows=nav_rows(nav[e["id"]]), **entry_context(d, e))
     write_page("actions.html", "actions.html", **actions_context(d))
     if L:
         write_page("lineage/index.html", "lineage_index.html", L=L)

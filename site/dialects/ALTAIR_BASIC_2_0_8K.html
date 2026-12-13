@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Altair 8K BASIC 2.0 2.0 (8K) · BASIC 2 BASIC</title>
+<title>Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,7 +37,7 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> ›</p>
-<h1>Altair 8K BASIC 2.0 2.0 (8K)</h1>
+<h1>Altair BASIC 2.0 (8K)</h1>
 <p class="dialect-header">
   <code>ALTAIR_BASIC_2_0_8K</code>
  · Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff) · 1975  · <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> (tape)</p>
@@ -46,16 +46,30 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>68</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1179</small></a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1081</small></a>
 </nav>
 
+<section class="lineage-block">
+<h2 id="lineage">Ancestors and descendants</h2>
+<p>In the genealogy: <a href="../lineage/family-6a.html#n-ALTAIR-BASIC-2-0">Altair BASIC 2.0 (8K)</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span>
+  <small>· <a href="../lineage/family-6a.html">Microsoft: 8080/Z80 and CP/M branch</a> · 1 July 1975 (Wikipedia)</small></p>
+<div class="lineage-cols">
+  <div><h3>Ancestors <small>2</small></h3>
+<ul><li><a href="../lineage/family-6a.html#n-ALTAIR-BASIC">Altair BASIC</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>2 generations up · 1975</small></li><li><a href="../dialects/ALTAIR_BASIC_1_0.html"><strong>Altair BASIC 1.0</strong></a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>parent · announced April 1975</small></li></ul>
+</div>
+  <div><h3>Descendants <small>0</small></h3>
+<p class="note">None recorded.</p></div>
+</div>
+<p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
 
-<h2 id="entries">Entries <small>64</small></h2>
+</section>
+
+<h2 id="entries">Entries <small>65</small></h2>
 <form class="filters" onsubmit="return false">
   <label>Category
     <select id="filter-category">
       <option value="">All</option>
-<option value="STATEMENT">Statements (27)</option>
+<option value="STATEMENT">Statements (28)</option>
 <option value="FUNCTION">Functions (25)</option>
 <option value="OPERATOR">Operators (12)</option>
 <option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
@@ -80,18 +94,18 @@
 </td>
     <td>Resumes a program stopped by STOP, END, <kbd>CTRL</kbd> + <kbd>C</kbd> or an empty INPUT.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="DATA Holds numbers and strings for READ; skipped when executed." data-entry="400058">
-    <td class="name"><a href="../entries/DATA-400058.html">DATA</a>
+  <tr data-text="DATA Holds numbers and strings for READ; skipped when executed." data-entry="400059">
+    <td class="name"><a href="../entries/DATA-400059.html">DATA</a>
 <span class="tag">redefined</span></td>
     <td>Holds numbers and strings for READ; skipped when executed.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="DEF Defines a one-line function of one numeric parameter." data-entry="400060">
-    <td class="name"><a href="../entries/DEF-400060.html">DEF</a>
+  <tr data-text="DEF FN Defines a one-line function of one numeric parameter." data-entry="400061">
+    <td class="name"><a href="../entries/DEF-FN-400061.html">DEF FN</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Defines a one-line function of one numeric parameter.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="DIM Creates arrays with subscripts from 0 to n in each dimension." data-entry="400056">
-    <td class="name"><a href="../entries/DIM-400056.html">DIM</a>
+  <tr data-text="DIM Creates arrays with subscripts from 0 to n in each dimension." data-entry="400057">
+    <td class="name"><a href="../entries/DIM-400057.html">DIM</a>
 <span class="tag">redefined</span></td>
     <td>Creates arrays with subscripts from 0 to n in each dimension.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -100,8 +114,8 @@
 <span class="tag">redefined</span></td>
     <td>Ends the program and returns to <samp class="answer">OK</samp>.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="FOR Starts a loop: the variable goes from the start value to the limit by the step." data-entry="400054">
-    <td class="name"><a href="../entries/FOR-400054.html">FOR</a>
+  <tr data-text="FOR...TO...STEP Starts a loop: the variable goes from the start value to the limit by the step." data-entry="400055">
+    <td class="name"><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>
 <span class="tag">redefined</span></td>
     <td>Starts a loop: the variable goes from the start value to the limit by the step.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -115,8 +129,8 @@
 </td>
     <td>Jumps to a line.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="IF If the expression is not 0, goes to a line or executes the rest of the line." data-entry="400051">
-    <td class="name"><a href="../entries/IF-400051.html">IF</a>
+  <tr data-text="IF...THEN If the expression is not 0, goes to a line or executes the rest of the line." data-entry="400051">
+    <td class="name"><a href="../entries/IF-THEN-400051.html">IF...THEN</a>
 <span class="tag">redefined</span></td>
     <td>If the expression is not 0, goes to a line or executes the rest of the line.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -140,28 +154,33 @@
 </td>
     <td>Erases program and variables.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="NEXT Ends a loop: adds the step and repeats while the limit is not passed." data-entry="400055">
-    <td class="name"><a href="../entries/NEXT-400055.html">NEXT</a>
+  <tr data-text="NEXT Ends a loop: adds the step and repeats while the limit is not passed." data-entry="400056">
+    <td class="name"><a href="../entries/NEXT-400056.html">NEXT</a>
 <span class="tag">redefined</span></td>
     <td>Ends a loop: adds the step and repeats while the limit is not passed.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="NULL Sets how many NUL characters follow each new line." data-entry="400064">
-    <td class="name"><a href="../entries/NULL-400064.html">NULL</a>
+  <tr data-text="NULL Sets how many NUL characters follow each new line." data-entry="400065">
+    <td class="name"><a href="../entries/NULL-400065.html">NULL</a>
 </td>
     <td>Sets how many NUL characters follow each new line.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="ON Goes to, or calls, the n-th line of a list." data-entry="400053">
-    <td class="name"><a href="../entries/ON-400053.html">ON</a>
-<span class="tag">redefined</span></td>
-    <td>Goes to, or calls, the n-th line of a list.</td>
+  <tr data-text="ON...GOSUB Calls the subroutine at the n-th line of a list; RETURN comes back after the ON statement." data-entry="400054">
+    <td class="name"><a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a>
+</td>
+    <td>Calls the subroutine at the n-th line of a list; RETURN comes back after the ON statement.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="OUT Sends a byte to an I/O port." data-entry="400062">
-    <td class="name"><a href="../entries/OUT-400062.html">OUT</a>
+  <tr data-text="ON...GOTO Goes to the n-th line of a list." data-entry="400053">
+    <td class="name"><a href="../entries/ON-GOTO-400053.html">ON...GOTO</a>
+<span class="tag">redefined</span></td>
+    <td>Goes to the n-th line of a list.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
+  <tr data-text="OUT Sends a byte to an I/O port." data-entry="400063">
+    <td class="name"><a href="../entries/OUT-400063.html">OUT</a>
 </td>
     <td>Sends a byte to an I/O port.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="POKE Writes a byte into memory." data-entry="400061">
-    <td class="name"><a href="../entries/POKE-400061.html">POKE</a>
+  <tr data-text="POKE Writes a byte into memory." data-entry="400062">
+    <td class="name"><a href="../entries/POKE-400062.html">POKE</a>
 </td>
     <td>Writes a byte into memory.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -170,13 +189,13 @@
 <span class="tag">redefined</span></td>
     <td>Prints numbers, strings and spaces on the terminal.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="READ Assigns the next DATA items to variables." data-entry="400057">
-    <td class="name"><a href="../entries/READ-400057.html">READ</a>
+  <tr data-text="READ Assigns the next DATA items to variables." data-entry="400058">
+    <td class="name"><a href="../entries/READ-400058.html">READ</a>
 <span class="tag">redefined</span></td>
     <td>Assigns the next DATA items to variables.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="REM Comment up to the end of the line." data-entry="400059">
-    <td class="name"><a href="../entries/REM-400059.html">REM</a>
+  <tr data-text="REM Comment up to the end of the line." data-entry="400060">
+    <td class="name"><a href="../entries/REM-400060.html">REM</a>
 <span class="tag">redefined</span></td>
     <td>Comment up to the end of the line.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -200,8 +219,8 @@
 <span class="tag">redefined</span></td>
     <td>Stops the program with the message <samp class="answer">BREAK IN n</samp>; CONT resumes it.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="WAIT Waits until an I/O port shows given bits." data-entry="400063">
-    <td class="name"><a href="../entries/WAIT-400063.html">WAIT</a>
+  <tr data-text="WAIT Waits until an I/O port shows given bits." data-entry="400064">
+    <td class="name"><a href="../entries/WAIT-400064.html">WAIT</a>
 </td>
     <td>Waits until an I/O port shows given bits.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -218,23 +237,23 @@
 </td>
     <td>Absolute value.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="ASC Code of the first character of a string." data-entry="400079">
-    <td class="name"><a href="../entries/ASC-400079.html">ASC</a>
+  <tr data-text="ASC Code of the first character of a string." data-entry="400080">
+    <td class="name"><a href="../entries/ASC-400080.html">ASC</a>
 </td>
     <td>Code of the first character of a string.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="ATN Arctangent of x, in radians." data-entry="400067">
-    <td class="name"><a href="../entries/ATN-400067.html">ATN</a>
+  <tr data-text="ATN Arctangent of x, in radians." data-entry="400068">
+    <td class="name"><a href="../entries/ATN-400068.html">ATN</a>
 <span class="tag">redefined</span></td>
     <td>Arctangent of x, in radians.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="CHR$ One-character string from its code." data-entry="400080">
-    <td class="name"><a href="../entries/CHRS-400080.html">CHR$</a>
+  <tr data-text="CHR$ One-character string from its code." data-entry="400081">
+    <td class="name"><a href="../entries/CHRS-400081.html">CHR$</a>
 </td>
     <td>One-character string from its code.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="COS Cosine of x (radians)." data-entry="400065">
-    <td class="name"><a href="../entries/COS-400065.html">COS</a>
+  <tr data-text="COS Cosine of x (radians)." data-entry="400066">
+    <td class="name"><a href="../entries/COS-400066.html">COS</a>
 <span class="tag">redefined</span></td>
     <td>Cosine of x (radians).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -243,18 +262,18 @@
 </td>
     <td>e to the power x.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="FN Calls a function defined with DEF." data-entry="400084">
-    <td class="name"><a href="../entries/FN-400084.html">FN</a>
+  <tr data-text="FN Calls a function defined with DEF." data-entry="400085">
+    <td class="name"><a href="../entries/FN-400085.html">FN</a>
 </td>
     <td>Calls a function defined with DEF.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="FRE Free memory." data-entry="400072">
-    <td class="name"><a href="../entries/FRE-400072.html">FRE</a>
+  <tr data-text="FRE Free memory." data-entry="400073">
+    <td class="name"><a href="../entries/FRE-400073.html">FRE</a>
 </td>
     <td>Free memory.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="INP Reads a byte from an I/O port." data-entry="400074">
-    <td class="name"><a href="../entries/INP-400074.html">INP</a>
+  <tr data-text="INP Reads a byte from an I/O port." data-entry="400075">
+    <td class="name"><a href="../entries/INP-400075.html">INP</a>
 </td>
     <td>Reads a byte from an I/O port.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -263,13 +282,13 @@
 </td>
     <td>Largest integer not greater than x.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="LEFT$ The first n characters of a string." data-entry="400081">
-    <td class="name"><a href="../entries/LEFTS-400081.html">LEFT$</a>
+  <tr data-text="LEFT$ The first n characters of a string." data-entry="400082">
+    <td class="name"><a href="../entries/LEFTS-400082.html">LEFT$</a>
 </td>
     <td>The first n characters of a string.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="LEN Length of a string." data-entry="400076">
-    <td class="name"><a href="../entries/LEN-400076.html">LEN</a>
+  <tr data-text="LEN Length of a string." data-entry="400077">
+    <td class="name"><a href="../entries/LEN-400077.html">LEN</a>
 </td>
     <td>Length of a string.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -278,28 +297,28 @@
 </td>
     <td>Natural logarithm.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="MID$ Part of a string from position p, of length m or to the end." data-entry="400083">
-    <td class="name"><a href="../entries/MIDS-400083.html">MID$</a>
+  <tr data-text="MID$ Part of a string from position p, of length m or to the end." data-entry="400084">
+    <td class="name"><a href="../entries/MIDS-400084.html">MID$</a>
 </td>
     <td>Part of a string from position p, of length m or to the end.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="PEEK Reads a byte from memory." data-entry="400075">
-    <td class="name"><a href="../entries/PEEK-400075.html">PEEK</a>
+  <tr data-text="PEEK Reads a byte from memory." data-entry="400076">
+    <td class="name"><a href="../entries/PEEK-400076.html">PEEK</a>
 </td>
     <td>Reads a byte from memory.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="POS Column of the terminal head." data-entry="400073">
-    <td class="name"><a href="../entries/POS-400073.html">POS</a>
+  <tr data-text="POS Column of the terminal head." data-entry="400074">
+    <td class="name"><a href="../entries/POS-400074.html">POS</a>
 </td>
     <td>Column of the terminal head.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="RIGHT$ The last n characters of a string." data-entry="400082">
-    <td class="name"><a href="../entries/RIGHTS-400082.html">RIGHT$</a>
+  <tr data-text="RIGHT$ The last n characters of a string." data-entry="400083">
+    <td class="name"><a href="../entries/RIGHTS-400083.html">RIGHT$</a>
 </td>
     <td>The last n characters of a string.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="RND Pseudo-random number between 0 and 1." data-entry="400070">
-    <td class="name"><a href="../entries/RND-400070.html">RND</a>
+  <tr data-text="RND Pseudo-random number between 0 and 1." data-entry="400071">
+    <td class="name"><a href="../entries/RND-400071.html">RND</a>
 <span class="tag">redefined</span></td>
     <td>Pseudo-random number between 0 and 1.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -308,33 +327,33 @@
 </td>
     <td>Sign: -1, 0 or 1.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  <tr data-text="SIN Sine of x (radians)." data-entry="400066">
-    <td class="name"><a href="../entries/SIN-400066.html">SIN</a>
+  <tr data-text="SIN Sine of x (radians)." data-entry="400067">
+    <td class="name"><a href="../entries/SIN-400067.html">SIN</a>
 <span class="tag">redefined</span></td>
     <td>Sine of x (radians).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="SQR Square root." data-entry="400069">
-    <td class="name"><a href="../entries/SQR-400069.html">SQR</a>
+  <tr data-text="SQR Square root." data-entry="400070">
+    <td class="name"><a href="../entries/SQR-400070.html">SQR</a>
 </td>
     <td>Square root.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="STR$ Number converted to a string, as PRINT writes it." data-entry="400077">
-    <td class="name"><a href="../entries/STRS-400077.html">STR$</a>
+  <tr data-text="STR$ Number converted to a string, as PRINT writes it." data-entry="400078">
+    <td class="name"><a href="../entries/STRS-400078.html">STR$</a>
 </td>
     <td>Number converted to a string, as PRINT writes it.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="TAN Tangent of x (radians)." data-entry="400068">
-    <td class="name"><a href="../entries/TAN-400068.html">TAN</a>
+  <tr data-text="TAN Tangent of x (radians)." data-entry="400069">
+    <td class="name"><a href="../entries/TAN-400069.html">TAN</a>
 </td>
     <td>Tangent of x (radians).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="USR Calls a machine code routine through its dispatch entry." data-entry="400071">
-    <td class="name"><a href="../entries/USR-400071.html">USR</a>
+  <tr data-text="USR Calls a machine code routine through its dispatch entry." data-entry="400072">
+    <td class="name"><a href="../entries/USR-400072.html">USR</a>
 <span class="tag">redefined</span></td>
     <td>Calls a machine code routine through its dispatch entry.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="VAL String converted to a number." data-entry="400078">
-    <td class="name"><a href="../entries/VAL-400078.html">VAL</a>
+  <tr data-text="VAL String converted to a number." data-entry="400079">
+    <td class="name"><a href="../entries/VAL-400079.html">VAL</a>
 </td>
     <td>String converted to a number.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -348,28 +367,28 @@
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <tbody>
-  <tr data-text="* Multiplication." data-entry="400088">
-    <td class="name"><a href="../entries/star-400088.html">*</a>
+  <tr data-text="* Multiplication." data-entry="400089">
+    <td class="name"><a href="../entries/star-400089.html">*</a>
 <span class="tag">redefined</span></td>
     <td>Multiplication.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400087">
-    <td class="name"><a href="../entries/plus-400087.html">+</a>
+  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
+    <td class="name"><a href="../entries/plus-400088.html">+</a>
 <small>unary plus, addition</small><span class="tag">redefined</span></td>
     <td>Unary plus, addition and joining of strings.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="- Change of sign and subtraction." data-entry="400086">
-    <td class="name"><a href="../entries/minus-400086.html">-</a>
+  <tr data-text="- Change of sign and subtraction." data-entry="400087">
+    <td class="name"><a href="../entries/minus-400087.html">-</a>
 <span class="tag">redefined</span></td>
     <td>Change of sign and subtraction.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="/ Division." data-entry="400089">
-    <td class="name"><a href="../entries/slash-400089.html">/</a>
+  <tr data-text="/ Division." data-entry="400090">
+    <td class="name"><a href="../entries/slash-400090.html">/</a>
 <span class="tag">redefined</span></td>
     <td>Division.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="^ Power." data-entry="400085">
-    <td class="name"><a href="../entries/caret-400085.html">^</a>
+  <tr data-text="^ Power." data-entry="400086">
+    <td class="name"><a href="../entries/caret-400086.html">^</a>
 <span class="tag">redefined</span></td>
     <td>Power.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -381,18 +400,18 @@
     <h4 title="AND, OR, NOT and similar when they work on single bits">Bitwise</h4>
     <table class="entries" data-class="BITWISE">
   <tbody>
-  <tr data-text="AND Bitwise AND of two 16-bit integers." data-entry="400091">
-    <td class="name"><a href="../entries/AND-400091.html">AND</a>
+  <tr data-text="AND Bitwise AND of two 16-bit integers." data-entry="400092">
+    <td class="name"><a href="../entries/AND-400092.html">AND</a>
 </td>
     <td>Bitwise AND of two 16-bit integers.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="NOT Bitwise complement of a 16-bit integer." data-entry="400090">
-    <td class="name"><a href="../entries/NOT-400090.html">NOT</a>
+  <tr data-text="NOT Bitwise complement of a 16-bit integer." data-entry="400091">
+    <td class="name"><a href="../entries/NOT-400091.html">NOT</a>
 </td>
     <td>Bitwise complement of a 16-bit integer.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="OR Bitwise OR of two 16-bit integers." data-entry="400092">
-    <td class="name"><a href="../entries/OR-400092.html">OR</a>
+  <tr data-text="OR Bitwise OR of two 16-bit integers." data-entry="400093">
+    <td class="name"><a href="../entries/OR-400093.html">OR</a>
 </td>
     <td>Bitwise OR of two 16-bit integers.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -404,18 +423,18 @@
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <tbody>
-  <tr data-text="&lt; Less than: relational sign, gives -1 (true) or 0 (false)." data-entry="400093">
-    <td class="name"><a href="../entries/lt-400093.html">&lt;</a>
+  <tr data-text="&lt; Less than: relational sign, gives -1 (true) or 0 (false)." data-entry="400094">
+    <td class="name"><a href="../entries/lt-400094.html">&lt;</a>
 <span class="tag">redefined</span></td>
     <td>Less than: relational sign, gives -1 (true) or 0 (false).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="= Equal: relational sign, gives -1 (true) or 0 (false)." data-entry="400094">
-    <td class="name"><a href="../entries/eq-400094.html">=</a>
+  <tr data-text="= Equal: relational sign, gives -1 (true) or 0 (false)." data-entry="400095">
+    <td class="name"><a href="../entries/eq-400095.html">=</a>
 <span class="tag">redefined</span></td>
     <td>Equal: relational sign, gives -1 (true) or 0 (false).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  <tr data-text="&gt; Greater than: relational sign, gives -1 (true) or 0 (false)." data-entry="400095">
-    <td class="name"><a href="../entries/gt-400095.html">&gt;</a>
+  <tr data-text="&gt; Greater than: relational sign, gives -1 (true) or 0 (false)." data-entry="400096">
+    <td class="name"><a href="../entries/gt-400096.html">&gt;</a>
 <span class="tag">redefined</span></td>
     <td>Greater than: relational sign, gives -1 (true) or 0 (false).</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -427,8 +446,8 @@
     <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
     <table class="entries" data-class="STRING">
   <tbody>
-  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400087">
-    <td class="name"><a href="../entries/plus-400087.html">+</a>
+  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
+    <td class="name"><a href="../entries/plus-400088.html">+</a>
 <small>joining strings</small><span class="tag">redefined</span></td>
     <td>Unary plus, addition and joining of strings.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
@@ -456,7 +475,7 @@
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><ol class="stack">
   <li class="layer"><span class="pos">2</span>
-    <strong>Altair 8K BASIC 2.0</strong> <code>ALTAIR_BASIC_2_0_8K_layer</code></li>
+    <strong>Altair BASIC 2.0 (8K)</strong> <code>ALTAIR_BASIC_2_0_8K_layer</code></li>
   <li class="core"><span class="pos">1</span>
     <strong>Altair BASIC 1.0</strong> <code>ALTAIR_BASIC_1_0_core</code></li>
 </ol>
@@ -468,212 +487,280 @@
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th><th>Layer</th></tr></thead>
+<th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/star-400081.html">*</a></td>
+  <tr><td><a class="kw" href="../entries/star-400089.html">*</a></td>
+      <td></td>
+<td class="tokens"><code>$A4</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/plus-400088.html">+</a></td>
+      <td></td>
+<td class="tokens"><code>$A2</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/minus-400087.html">-</a></td>
+      <td></td>
+<td class="tokens"><code>$A3</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/slash-400090.html">/</a></td>
+      <td></td>
+<td class="tokens"><code>$A5</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/lt-400094.html">&lt;</a></td>
+      <td></td>
+<td class="tokens"><code>$AB</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/eq-400095.html">=</a></td>
+      <td></td>
+<td class="tokens"><code>$AA</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a><br><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-400048.html">LET</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/gt-400096.html">&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$A9</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/ABS-400024.html">ABS</a></td>
+      <td></td>
+<td class="tokens"><code>$AE</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/AND-400092.html">AND</a></td>
+      <td></td>
+<td class="tokens"><code>$A7</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/ASC-400080.html">ASC</a></td>
+      <td></td>
+<td class="tokens"><code>$BF</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/ATN-400068.html">ATN</a></td>
+      <td></td>
+<td class="tokens"><code>$B9</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/CHRS-400081.html">CHR$</a></td>
+      <td></td>
+<td class="tokens"><code>$C0</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/CLEAR-400044.html">CLEAR</a></td>
+      <td></td>
+<td class="tokens"><code>$99</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/CONT-400047.html">CONT</a></td>
+      <td></td>
+<td class="tokens"><code>$97</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/COS-400066.html">COS</a></td>
+      <td></td>
+<td class="tokens"><code>$B6</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/DATA-400059.html">DATA</a></td>
+      <td></td>
+<td class="tokens"><code>$83</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">DEF</span></td>
+      <td></td>
+<td class="tokens"><code>$96</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/DIM-400057.html">DIM</a></td>
+      <td></td>
+<td class="tokens"><code>$85</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/END-400045.html">END</a></td>
+      <td></td>
+<td class="tokens"><code>$80</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/EXP-400026.html">EXP</a></td>
+      <td></td>
+<td class="tokens"><code>$B3</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/FN-400085.html">FN</a></td>
+      <td></td>
+<td class="tokens"><code>$9E</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">FOR</span></td>
+      <td></td>
+<td class="tokens"><code>$81</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/FRE-400073.html">FRE</a></td>
+      <td></td>
+<td class="tokens"><code>$B0</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/GOSUB-400010.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"><code>$8C</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small><br><a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a> <small>(GOSUB...RETURN subroutine call: open)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/GOTO-400009.html">GOTO</a></td>
+      <td></td>
+<td class="tokens"><code>$88</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a><br><a href="../entries/ON-GOTO-400053.html">ON...GOTO</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">IF</span></td>
+      <td></td>
+<td class="tokens"><code>$8A</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/INP-400075.html">INP</a></td>
+      <td></td>
+<td class="tokens"><code>$BA</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/INPUT-400050.html">INPUT</a></td>
+      <td></td>
+<td class="tokens"><code>$84</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/INT-400023.html">INT</a></td>
+      <td></td>
+<td class="tokens"><code>$AD</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/LEFTS-400082.html">LEFT$</a></td>
+      <td></td>
+<td class="tokens"><code>$C1</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/LEN-400077.html">LEN</a></td>
+      <td></td>
+<td class="tokens"><code>$BC</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/LET-400048.html">LET</a></td>
+      <td></td>
+<td class="tokens"><code>$87</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/LIST-400043.html">LIST</a></td>
+      <td></td>
+<td class="tokens"><code>$98</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/LOG-400025.html">LOG</a></td>
+      <td></td>
+<td class="tokens"><code>$B2</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/MIDS-400084.html">MID$</a></td>
+      <td></td>
+<td class="tokens"><code>$C3</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/NEW-400042.html">NEW</a></td>
+      <td></td>
+<td class="tokens"><code>$9A</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/NEXT-400056.html">NEXT</a></td>
+      <td></td>
+<td class="tokens"><code>$82</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/NOT-400091.html">NOT</a></td>
+      <td></td>
+<td class="tokens"><code>$A0</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/NULL-400065.html">NULL</a></td>
+      <td></td>
+<td class="tokens"><code>$92</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">ON</span></td>
+      <td></td>
+<td class="tokens"><code>$8E</code></td><td><a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/ON-GOTO-400053.html">ON...GOTO</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/OR-400093.html">OR</a></td>
+      <td></td>
+<td class="tokens"><code>$A8</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/OUT-400063.html">OUT</a></td>
+      <td></td>
+<td class="tokens"><code>$91</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/PEEK-400076.html">PEEK</a></td>
+      <td></td>
+<td class="tokens"><code>$BB</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/POKE-400062.html">POKE</a></td>
       <td></td>
-<td class="tokens"><code>$A4</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-400079.html">+</a></td>
+<td class="tokens"><code>$94</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/POS-400074.html">POS</a></td>
       <td></td>
-<td class="tokens"><code>$A2</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-400080.html">-</a></td>
+<td class="tokens"><code>$B1</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/PRINT-400049.html">PRINT</a></td>
       <td></td>
-<td class="tokens"><code>$A3</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-400082.html">/</a></td>
+<td class="tokens"><code>$95</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/READ-400058.html">READ</a></td>
       <td></td>
-<td class="tokens"><code>$A5</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-400088.html">&lt;</a></td>
+<td class="tokens"><code>$86</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/REM-400060.html">REM</a></td>
       <td></td>
-<td class="tokens"><code>$AB</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-400087.html">=</a></td>
+<td class="tokens"><code>$8F</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/RESTORE-400020.html">RESTORE</a></td>
       <td></td>
-<td class="tokens"><code>$AA</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-400086.html">&gt;</a></td>
+<td class="tokens"><code>$8B</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/RETURN-400052.html">RETURN</a></td>
       <td></td>
-<td class="tokens"><code>$A9</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-400091.html">ABS</a></td>
+<td class="tokens"><code>$8D</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/RIGHTS-400083.html">RIGHT$</a></td>
       <td></td>
-<td class="tokens"><code>$AE</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/AND-400084.html">AND</a></td>
+<td class="tokens"><code>$C2</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/RND-400071.html">RND</a></td>
       <td></td>
-<td class="tokens"><code>$A7</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ASC-400108.html">ASC</a></td>
+<td class="tokens"><code>$B5</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/RUN-400001.html">RUN</a></td>
       <td></td>
-<td class="tokens"><code>$BF</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ATN-400102.html">ATN</a></td>
+<td class="tokens"><code>$89</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/SGN-400022.html">SGN</a></td>
       <td></td>
-<td class="tokens"><code>$B9</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CHRS-400109.html">CHR$</a></td>
+<td class="tokens"><code>$AC</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/SIN-400067.html">SIN</a></td>
       <td></td>
-<td class="tokens"><code>$C0</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLEAR-400070.html">CLEAR</a></td>
+<td class="tokens"><code>$B7</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">SPC(</span></td>
       <td></td>
-<td class="tokens"><code>$99</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CONT-400068.html">CONT</a></td>
+<td class="tokens"><code>$9D</code></td><td><a href="../entries/PRINT-400049.html">PRINT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/SQR-400070.html">SQR</a></td>
       <td></td>
-<td class="tokens"><code>$97</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COS-400099.html">COS</a></td>
+<td class="tokens"><code>$B4</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">STEP</span></td>
       <td></td>
-<td class="tokens"><code>$B6</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DATA-400048.html">DATA</a></td>
+<td class="tokens"><code>$A1</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/STOP-400046.html">STOP</a></td>
       <td></td>
-<td class="tokens"><code>$83</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEF-400067.html">DEF</a></td>
+<td class="tokens"><code>$90</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/STRS-400078.html">STR$</a></td>
       <td></td>
-<td class="tokens"><code>$96</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-400050.html">DIM</a></td>
+<td class="tokens"><code>$BD</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">TAB(</span></td>
       <td></td>
-<td class="tokens"><code>$85</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-400045.html">END</a></td>
+<td class="tokens"><code>$9B</code></td><td><a href="../entries/PRINT-400049.html">PRINT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/TAN-400069.html">TAN</a></td>
       <td></td>
-<td class="tokens"><code>$80</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXP-400096.html">EXP</a></td>
+<td class="tokens"><code>$B8</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">THEN</span></td>
       <td></td>
-<td class="tokens"><code>$B3</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FN-400075.html">FN</a></td>
+<td class="tokens"><code>$9F</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><span class="kw">TO</span></td>
       <td></td>
-<td class="tokens"><code>$9E</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-400046.html">FOR</a></td>
+<td class="tokens"><code>$9C</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/USR-400072.html">USR</a></td>
       <td></td>
-<td class="tokens"><code>$81</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FRE-400093.html">FRE</a></td>
+<td class="tokens"><code>$AF</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/VAL-400079.html">VAL</a></td>
       <td></td>
-<td class="tokens"><code>$B0</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-400057.html">GOSUB</a></td>
+<td class="tokens"><code>$BE</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/WAIT-400064.html">WAIT</a></td>
       <td></td>
-<td class="tokens"><code>$8C</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOTO-400053.html">GOTO</a></td>
+<td class="tokens"><code>$93</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr><td><a class="kw" href="../entries/caret-400086.html">^</a></td>
       <td></td>
-<td class="tokens"><code>$88</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-400055.html">IF</a></td>
-      <td></td>
-<td class="tokens"><code>$8A</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INP-400103.html">INP</a></td>
-      <td></td>
-<td class="tokens"><code>$BA</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPUT-400049.html">INPUT</a></td>
-      <td></td>
-<td class="tokens"><code>$84</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INT-400090.html">INT</a></td>
-      <td></td>
-<td class="tokens"><code>$AD</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LEFTS-400110.html">LEFT$</a></td>
-      <td></td>
-<td class="tokens"><code>$C1</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LEN-400105.html">LEN</a></td>
-      <td></td>
-<td class="tokens"><code>$BC</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-400052.html">LET</a></td>
-      <td></td>
-<td class="tokens"><code>$87</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-400069.html">LIST</a></td>
-      <td></td>
-<td class="tokens"><code>$98</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOG-400095.html">LOG</a></td>
-      <td></td>
-<td class="tokens"><code>$B2</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MIDS-400112.html">MID$</a></td>
-      <td></td>
-<td class="tokens"><code>$C3</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEW-400071.html">NEW</a></td>
-      <td></td>
-<td class="tokens"><code>$9A</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-400047.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"><code>$82</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NOT-400077.html">NOT</a></td>
-      <td></td>
-<td class="tokens"><code>$A0</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NULL-400063.html">NULL</a></td>
-      <td></td>
-<td class="tokens"><code>$92</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ON-400059.html">ON</a></td>
-      <td></td>
-<td class="tokens"><code>$8E</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OR-400085.html">OR</a></td>
-      <td></td>
-<td class="tokens"><code>$A8</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OUT-400062.html">OUT</a></td>
-      <td></td>
-<td class="tokens"><code>$91</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PEEK-400104.html">PEEK</a></td>
-      <td></td>
-<td class="tokens"><code>$BB</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/POKE-400065.html">POKE</a></td>
-      <td></td>
-<td class="tokens"><code>$94</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/POS-400094.html">POS</a></td>
-      <td></td>
-<td class="tokens"><code>$B1</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-400066.html">PRINT</a></td>
-      <td></td>
-<td class="tokens"><code>$95</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/READ-400051.html">READ</a></td>
-      <td></td>
-<td class="tokens"><code>$86</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-400060.html">REM</a></td>
-      <td></td>
-<td class="tokens"><code>$8F</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RESTORE-400056.html">RESTORE</a></td>
-      <td></td>
-<td class="tokens"><code>$8B</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-400058.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"><code>$8D</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RIGHTS-400111.html">RIGHT$</a></td>
-      <td></td>
-<td class="tokens"><code>$C2</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-400098.html">RND</a></td>
-      <td></td>
-<td class="tokens"><code>$B5</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-400054.html">RUN</a></td>
-      <td></td>
-<td class="tokens"><code>$89</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SGN-400089.html">SGN</a></td>
-      <td></td>
-<td class="tokens"><code>$AC</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIN-400100.html">SIN</a></td>
-      <td></td>
-<td class="tokens"><code>$B7</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SPC-400074.html">SPC(</a></td>
-      <td></td>
-<td class="tokens"><code>$9D</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SQR-400097.html">SQR</a></td>
-      <td></td>
-<td class="tokens"><code>$B4</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-400078.html">STEP</a></td>
-      <td></td>
-<td class="tokens"><code>$A1</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STOP-400061.html">STOP</a></td>
-      <td></td>
-<td class="tokens"><code>$90</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STRS-400106.html">STR$</a></td>
-      <td></td>
-<td class="tokens"><code>$BD</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAB-400072.html">TAB(</a></td>
-      <td></td>
-<td class="tokens"><code>$9B</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAN-400101.html">TAN</a></td>
-      <td></td>
-<td class="tokens"><code>$B8</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-400076.html">THEN</a></td>
-      <td></td>
-<td class="tokens"><code>$9F</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-400073.html">TO</a></td>
-      <td></td>
-<td class="tokens"><code>$9C</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/USR-400092.html">USR</a></td>
-      <td></td>
-<td class="tokens"><code>$AF</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/VAL-400107.html">VAL</a></td>
-      <td></td>
-<td class="tokens"><code>$BE</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/WAIT-400064.html">WAIT</a></td>
-      <td></td>
-<td class="tokens"><code>$93</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/caret-400083.html">^</a></td>
-      <td></td>
-<td class="tokens"><code>$A6</code></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td class="tokens"><code>$A6</code></td><td></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -688,216 +775,216 @@
   <tbody>
   <tr><th>8_</th>
     <td class="t-used" title="$80 (128) — END">
-<a class="tk" href="../keywords/END-400045.html">END</a>      <span class="code-num">$80</span>
+<a class="tk" href="../entries/END-400045.html">END</a>      <span class="code-num">$80</span>
     </td>
     <td class="t-used" title="$81 (129) — FOR">
-<a class="tk" href="../keywords/FOR-400046.html">FOR</a>      <span class="code-num">$81</span>
+<a class="tk" href="../entries/FOR-TO-STEP-400055.html" title="Used in FOR...TO...STEP">FOR</a>      <span class="code-num">$81</span>
     </td>
     <td class="t-used" title="$82 (130) — NEXT">
-<a class="tk" href="../keywords/NEXT-400047.html">NEXT</a>      <span class="code-num">$82</span>
+<a class="tk" href="../entries/NEXT-400056.html">NEXT</a>      <span class="code-num">$82</span>
     </td>
     <td class="t-used" title="$83 (131) — DATA">
-<a class="tk" href="../keywords/DATA-400048.html">DATA</a>      <span class="code-num">$83</span>
+<a class="tk" href="../entries/DATA-400059.html">DATA</a>      <span class="code-num">$83</span>
     </td>
     <td class="t-used" title="$84 (132) — INPUT">
-<a class="tk" href="../keywords/INPUT-400049.html">INPUT</a>      <span class="code-num">$84</span>
+<a class="tk" href="../entries/INPUT-400050.html">INPUT</a>      <span class="code-num">$84</span>
     </td>
     <td class="t-used" title="$85 (133) — DIM">
-<a class="tk" href="../keywords/DIM-400050.html">DIM</a>      <span class="code-num">$85</span>
+<a class="tk" href="../entries/DIM-400057.html">DIM</a>      <span class="code-num">$85</span>
     </td>
     <td class="t-used" title="$86 (134) — READ">
-<a class="tk" href="../keywords/READ-400051.html">READ</a>      <span class="code-num">$86</span>
+<a class="tk" href="../entries/READ-400058.html">READ</a>      <span class="code-num">$86</span>
     </td>
     <td class="t-used" title="$87 (135) — LET">
-<a class="tk" href="../keywords/LET-400052.html">LET</a>      <span class="code-num">$87</span>
+<a class="tk" href="../entries/LET-400048.html">LET</a>      <span class="code-num">$87</span>
     </td>
     <td class="t-used" title="$88 (136) — GOTO">
-<a class="tk" href="../keywords/GOTO-400053.html">GOTO</a>      <span class="code-num">$88</span>
+<a class="tk" href="../entries/GOTO-400009.html">GOTO</a>      <span class="code-num">$88</span>
     </td>
     <td class="t-used" title="$89 (137) — RUN">
-<a class="tk" href="../keywords/RUN-400054.html">RUN</a>      <span class="code-num">$89</span>
+<a class="tk" href="../entries/RUN-400001.html">RUN</a>      <span class="code-num">$89</span>
     </td>
     <td class="t-used" title="$8A (138) — IF">
-<a class="tk" href="../keywords/IF-400055.html">IF</a>      <span class="code-num">$8A</span>
+<a class="tk" href="../entries/IF-THEN-400051.html" title="Used in IF...THEN">IF</a>      <span class="code-num">$8A</span>
     </td>
     <td class="t-used" title="$8B (139) — RESTORE">
-<a class="tk" href="../keywords/RESTORE-400056.html">RESTORE</a>      <span class="code-num">$8B</span>
+<a class="tk" href="../entries/RESTORE-400020.html">RESTORE</a>      <span class="code-num">$8B</span>
     </td>
     <td class="t-used" title="$8C (140) — GOSUB">
-<a class="tk" href="../keywords/GOSUB-400057.html">GOSUB</a>      <span class="code-num">$8C</span>
+<a class="tk" href="../entries/GOSUB-400010.html">GOSUB</a>      <span class="code-num">$8C</span>
     </td>
     <td class="t-used" title="$8D (141) — RETURN">
-<a class="tk" href="../keywords/RETURN-400058.html">RETURN</a>      <span class="code-num">$8D</span>
+<a class="tk" href="../entries/RETURN-400052.html">RETURN</a>      <span class="code-num">$8D</span>
     </td>
     <td class="t-used" title="$8E (142) — ON">
-<a class="tk" href="../keywords/ON-400059.html">ON</a>      <span class="code-num">$8E</span>
+<a class="tk" href="#keywords" data-panel title="Used in ON...GOSUB, ON...GOTO">ON</a>      <span class="code-num">$8E</span>
     </td>
     <td class="t-used" title="$8F (143) — REM">
-<a class="tk" href="../keywords/REM-400060.html">REM</a>      <span class="code-num">$8F</span>
+<a class="tk" href="../entries/REM-400060.html">REM</a>      <span class="code-num">$8F</span>
     </td>
   </tr>
   <tr><th>9_</th>
     <td class="t-used" title="$90 (144) — STOP">
-<a class="tk" href="../keywords/STOP-400061.html">STOP</a>      <span class="code-num">$90</span>
+<a class="tk" href="../entries/STOP-400046.html">STOP</a>      <span class="code-num">$90</span>
     </td>
     <td class="t-used" title="$91 (145) — OUT">
-<a class="tk" href="../keywords/OUT-400062.html">OUT</a>      <span class="code-num">$91</span>
+<a class="tk" href="../entries/OUT-400063.html">OUT</a>      <span class="code-num">$91</span>
     </td>
     <td class="t-used" title="$92 (146) — NULL">
-<a class="tk" href="../keywords/NULL-400063.html">NULL</a>      <span class="code-num">$92</span>
+<a class="tk" href="../entries/NULL-400065.html">NULL</a>      <span class="code-num">$92</span>
     </td>
     <td class="t-used" title="$93 (147) — WAIT">
-<a class="tk" href="../keywords/WAIT-400064.html">WAIT</a>      <span class="code-num">$93</span>
+<a class="tk" href="../entries/WAIT-400064.html">WAIT</a>      <span class="code-num">$93</span>
     </td>
     <td class="t-used" title="$94 (148) — POKE">
-<a class="tk" href="../keywords/POKE-400065.html">POKE</a>      <span class="code-num">$94</span>
+<a class="tk" href="../entries/POKE-400062.html">POKE</a>      <span class="code-num">$94</span>
     </td>
     <td class="t-used" title="$95 (149) — PRINT">
-<a class="tk" href="../keywords/PRINT-400066.html">PRINT</a>      <span class="code-num">$95</span>
+<a class="tk" href="../entries/PRINT-400049.html">PRINT</a>      <span class="code-num">$95</span>
     </td>
     <td class="t-used" title="$96 (150) — DEF">
-<a class="tk" href="../keywords/DEF-400067.html">DEF</a>      <span class="code-num">$96</span>
+<a class="tk" href="../entries/DEF-FN-400061.html" title="Used in DEF FN">DEF</a>      <span class="code-num">$96</span>
     </td>
     <td class="t-used" title="$97 (151) — CONT">
-<a class="tk" href="../keywords/CONT-400068.html">CONT</a>      <span class="code-num">$97</span>
+<a class="tk" href="../entries/CONT-400047.html">CONT</a>      <span class="code-num">$97</span>
     </td>
     <td class="t-used" title="$98 (152) — LIST">
-<a class="tk" href="../keywords/LIST-400069.html">LIST</a>      <span class="code-num">$98</span>
+<a class="tk" href="../entries/LIST-400043.html">LIST</a>      <span class="code-num">$98</span>
     </td>
     <td class="t-used" title="$99 (153) — CLEAR">
-<a class="tk" href="../keywords/CLEAR-400070.html">CLEAR</a>      <span class="code-num">$99</span>
+<a class="tk" href="../entries/CLEAR-400044.html">CLEAR</a>      <span class="code-num">$99</span>
     </td>
     <td class="t-used" title="$9A (154) — NEW">
-<a class="tk" href="../keywords/NEW-400071.html">NEW</a>      <span class="code-num">$9A</span>
+<a class="tk" href="../entries/NEW-400042.html">NEW</a>      <span class="code-num">$9A</span>
     </td>
     <td class="t-used" title="$9B (155) — TAB(">
-<a class="tk" href="../keywords/TAB-400072.html">TAB(</a>      <span class="code-num">$9B</span>
+<a class="tk" href="../entries/PRINT-400049.html" title="Used in PRINT">TAB(</a>      <span class="code-num">$9B</span>
     </td>
     <td class="t-used" title="$9C (156) — TO">
-<a class="tk" href="../keywords/TO-400073.html">TO</a>      <span class="code-num">$9C</span>
+<a class="tk" href="../entries/FOR-TO-STEP-400055.html" title="Used in FOR...TO...STEP">TO</a>      <span class="code-num">$9C</span>
     </td>
     <td class="t-used" title="$9D (157) — SPC(">
-<a class="tk" href="../keywords/SPC-400074.html">SPC(</a>      <span class="code-num">$9D</span>
+<a class="tk" href="../entries/PRINT-400049.html" title="Used in PRINT">SPC(</a>      <span class="code-num">$9D</span>
     </td>
     <td class="t-used" title="$9E (158) — FN">
-<a class="tk" href="../keywords/FN-400075.html">FN</a>      <span class="code-num">$9E</span>
+<a class="tk" href="../entries/FN-400085.html">FN</a>      <span class="code-num">$9E</span>
     </td>
     <td class="t-used" title="$9F (159) — THEN">
-<a class="tk" href="../keywords/THEN-400076.html">THEN</a>      <span class="code-num">$9F</span>
+<a class="tk" href="../entries/IF-THEN-400051.html" title="Used in IF...THEN">THEN</a>      <span class="code-num">$9F</span>
     </td>
   </tr>
   <tr><th>A_</th>
     <td class="t-used" title="$A0 (160) — NOT">
-<a class="tk" href="../keywords/NOT-400077.html">NOT</a>      <span class="code-num">$A0</span>
+<a class="tk" href="../entries/NOT-400091.html">NOT</a>      <span class="code-num">$A0</span>
     </td>
     <td class="t-used" title="$A1 (161) — STEP">
-<a class="tk" href="../keywords/STEP-400078.html">STEP</a>      <span class="code-num">$A1</span>
+<a class="tk" href="../entries/FOR-TO-STEP-400055.html" title="Used in FOR...TO...STEP">STEP</a>      <span class="code-num">$A1</span>
     </td>
     <td class="t-used" title="$A2 (162) — +">
-<a class="tk" href="../keywords/plus-400079.html">+</a>      <span class="code-num">$A2</span>
+<a class="tk" href="../entries/plus-400088.html">+</a>      <span class="code-num">$A2</span>
     </td>
     <td class="t-used" title="$A3 (163) — -">
-<a class="tk" href="../keywords/minus-400080.html">-</a>      <span class="code-num">$A3</span>
+<a class="tk" href="../entries/minus-400087.html">-</a>      <span class="code-num">$A3</span>
     </td>
     <td class="t-used" title="$A4 (164) — *">
-<a class="tk" href="../keywords/star-400081.html">*</a>      <span class="code-num">$A4</span>
+<a class="tk" href="../entries/star-400089.html">*</a>      <span class="code-num">$A4</span>
     </td>
     <td class="t-used" title="$A5 (165) — /">
-<a class="tk" href="../keywords/slash-400082.html">/</a>      <span class="code-num">$A5</span>
+<a class="tk" href="../entries/slash-400090.html">/</a>      <span class="code-num">$A5</span>
     </td>
     <td class="t-used" title="$A6 (166) — ^">
-<a class="tk" href="../keywords/caret-400083.html">^</a>      <span class="code-num">$A6</span>
+<a class="tk" href="../entries/caret-400086.html">^</a>      <span class="code-num">$A6</span>
     </td>
     <td class="t-used" title="$A7 (167) — AND">
-<a class="tk" href="../keywords/AND-400084.html">AND</a>      <span class="code-num">$A7</span>
+<a class="tk" href="../entries/AND-400092.html">AND</a>      <span class="code-num">$A7</span>
     </td>
     <td class="t-used" title="$A8 (168) — OR">
-<a class="tk" href="../keywords/OR-400085.html">OR</a>      <span class="code-num">$A8</span>
+<a class="tk" href="../entries/OR-400093.html">OR</a>      <span class="code-num">$A8</span>
     </td>
     <td class="t-used" title="$A9 (169) — &gt;">
-<a class="tk" href="../keywords/gt-400086.html">&gt;</a>      <span class="code-num">$A9</span>
+<a class="tk" href="../entries/gt-400096.html">&gt;</a>      <span class="code-num">$A9</span>
     </td>
     <td class="t-used" title="$AA (170) — =">
-<a class="tk" href="../keywords/eq-400087.html">=</a>      <span class="code-num">$AA</span>
+<a class="tk" href="../entries/eq-400095.html">=</a>      <span class="code-num">$AA</span>
     </td>
     <td class="t-used" title="$AB (171) — &lt;">
-<a class="tk" href="../keywords/lt-400088.html">&lt;</a>      <span class="code-num">$AB</span>
+<a class="tk" href="../entries/lt-400094.html">&lt;</a>      <span class="code-num">$AB</span>
     </td>
     <td class="t-used" title="$AC (172) — SGN">
-<a class="tk" href="../keywords/SGN-400089.html">SGN</a>      <span class="code-num">$AC</span>
+<a class="tk" href="../entries/SGN-400022.html">SGN</a>      <span class="code-num">$AC</span>
     </td>
     <td class="t-used" title="$AD (173) — INT">
-<a class="tk" href="../keywords/INT-400090.html">INT</a>      <span class="code-num">$AD</span>
+<a class="tk" href="../entries/INT-400023.html">INT</a>      <span class="code-num">$AD</span>
     </td>
     <td class="t-used" title="$AE (174) — ABS">
-<a class="tk" href="../keywords/ABS-400091.html">ABS</a>      <span class="code-num">$AE</span>
+<a class="tk" href="../entries/ABS-400024.html">ABS</a>      <span class="code-num">$AE</span>
     </td>
     <td class="t-used" title="$AF (175) — USR">
-<a class="tk" href="../keywords/USR-400092.html">USR</a>      <span class="code-num">$AF</span>
+<a class="tk" href="../entries/USR-400072.html">USR</a>      <span class="code-num">$AF</span>
     </td>
   </tr>
   <tr><th>B_</th>
     <td class="t-used" title="$B0 (176) — FRE">
-<a class="tk" href="../keywords/FRE-400093.html">FRE</a>      <span class="code-num">$B0</span>
+<a class="tk" href="../entries/FRE-400073.html">FRE</a>      <span class="code-num">$B0</span>
     </td>
     <td class="t-used" title="$B1 (177) — POS">
-<a class="tk" href="../keywords/POS-400094.html">POS</a>      <span class="code-num">$B1</span>
+<a class="tk" href="../entries/POS-400074.html">POS</a>      <span class="code-num">$B1</span>
     </td>
     <td class="t-used" title="$B2 (178) — LOG">
-<a class="tk" href="../keywords/LOG-400095.html">LOG</a>      <span class="code-num">$B2</span>
+<a class="tk" href="../entries/LOG-400025.html">LOG</a>      <span class="code-num">$B2</span>
     </td>
     <td class="t-used" title="$B3 (179) — EXP">
-<a class="tk" href="../keywords/EXP-400096.html">EXP</a>      <span class="code-num">$B3</span>
+<a class="tk" href="../entries/EXP-400026.html">EXP</a>      <span class="code-num">$B3</span>
     </td>
     <td class="t-used" title="$B4 (180) — SQR">
-<a class="tk" href="../keywords/SQR-400097.html">SQR</a>      <span class="code-num">$B4</span>
+<a class="tk" href="../entries/SQR-400070.html">SQR</a>      <span class="code-num">$B4</span>
     </td>
     <td class="t-used" title="$B5 (181) — RND">
-<a class="tk" href="../keywords/RND-400098.html">RND</a>      <span class="code-num">$B5</span>
+<a class="tk" href="../entries/RND-400071.html">RND</a>      <span class="code-num">$B5</span>
     </td>
     <td class="t-used" title="$B6 (182) — COS">
-<a class="tk" href="../keywords/COS-400099.html">COS</a>      <span class="code-num">$B6</span>
+<a class="tk" href="../entries/COS-400066.html">COS</a>      <span class="code-num">$B6</span>
     </td>
     <td class="t-used" title="$B7 (183) — SIN">
-<a class="tk" href="../keywords/SIN-400100.html">SIN</a>      <span class="code-num">$B7</span>
+<a class="tk" href="../entries/SIN-400067.html">SIN</a>      <span class="code-num">$B7</span>
     </td>
     <td class="t-used" title="$B8 (184) — TAN">
-<a class="tk" href="../keywords/TAN-400101.html">TAN</a>      <span class="code-num">$B8</span>
+<a class="tk" href="../entries/TAN-400069.html">TAN</a>      <span class="code-num">$B8</span>
     </td>
     <td class="t-used" title="$B9 (185) — ATN">
-<a class="tk" href="../keywords/ATN-400102.html">ATN</a>      <span class="code-num">$B9</span>
+<a class="tk" href="../entries/ATN-400068.html">ATN</a>      <span class="code-num">$B9</span>
     </td>
     <td class="t-used" title="$BA (186) — INP">
-<a class="tk" href="../keywords/INP-400103.html">INP</a>      <span class="code-num">$BA</span>
+<a class="tk" href="../entries/INP-400075.html">INP</a>      <span class="code-num">$BA</span>
     </td>
     <td class="t-used" title="$BB (187) — PEEK">
-<a class="tk" href="../keywords/PEEK-400104.html">PEEK</a>      <span class="code-num">$BB</span>
+<a class="tk" href="../entries/PEEK-400076.html">PEEK</a>      <span class="code-num">$BB</span>
     </td>
     <td class="t-used" title="$BC (188) — LEN">
-<a class="tk" href="../keywords/LEN-400105.html">LEN</a>      <span class="code-num">$BC</span>
+<a class="tk" href="../entries/LEN-400077.html">LEN</a>      <span class="code-num">$BC</span>
     </td>
     <td class="t-used" title="$BD (189) — STR$">
-<a class="tk" href="../keywords/STRS-400106.html">STR$</a>      <span class="code-num">$BD</span>
+<a class="tk" href="../entries/STRS-400078.html">STR$</a>      <span class="code-num">$BD</span>
     </td>
     <td class="t-used" title="$BE (190) — VAL">
-<a class="tk" href="../keywords/VAL-400107.html">VAL</a>      <span class="code-num">$BE</span>
+<a class="tk" href="../entries/VAL-400079.html">VAL</a>      <span class="code-num">$BE</span>
     </td>
     <td class="t-used" title="$BF (191) — ASC">
-<a class="tk" href="../keywords/ASC-400108.html">ASC</a>      <span class="code-num">$BF</span>
+<a class="tk" href="../entries/ASC-400080.html">ASC</a>      <span class="code-num">$BF</span>
     </td>
   </tr>
   <tr><th>C_</th>
     <td class="t-used" title="$C0 (192) — CHR$">
-<a class="tk" href="../keywords/CHRS-400109.html">CHR$</a>      <span class="code-num">$C0</span>
+<a class="tk" href="../entries/CHRS-400081.html">CHR$</a>      <span class="code-num">$C0</span>
     </td>
     <td class="t-used" title="$C1 (193) — LEFT$">
-<a class="tk" href="../keywords/LEFTS-400110.html">LEFT$</a>      <span class="code-num">$C1</span>
+<a class="tk" href="../entries/LEFTS-400082.html">LEFT$</a>      <span class="code-num">$C1</span>
     </td>
     <td class="t-used" title="$C2 (194) — RIGHT$">
-<a class="tk" href="../keywords/RIGHTS-400111.html">RIGHT$</a>      <span class="code-num">$C2</span>
+<a class="tk" href="../entries/RIGHTS-400083.html">RIGHT$</a>      <span class="code-num">$C2</span>
     </td>
     <td class="t-used" title="$C3 (195) — MID$">
-<a class="tk" href="../keywords/MIDS-400112.html">MID$</a>      <span class="code-num">$C3</span>
+<a class="tk" href="../entries/MIDS-400084.html">MID$</a>      <span class="code-num">$C3</span>
     </td>
     <td class="t-free" title="$C4 (196) — no token">
       <span class="code-num">$C4</span>
@@ -952,35 +1039,35 @@
   <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
   <tbody>
   <tr><td class="num">1</td>
-      <td><a class="op" href="../entries/caret-400085.html">^</a></td>
+      <td><a class="op" href="../entries/caret-400086.html">^</a></td>
       <td class="num">8</td>
       <td>left to right</td></tr>
   <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/minus-400086.html">-</a> <small>change of sign</small></td>
+      <td><a class="op" href="../entries/minus-400087.html">-</a> <small>change of sign</small></td>
       <td class="num">7</td>
       <td></td></tr>
   <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-400088.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-400089.html">/</a></td>
+      <td><a class="op" href="../entries/star-400089.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-400090.html">/</a></td>
       <td class="num">6</td>
       <td>left to right</td></tr>
   <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/minus-400086.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-400087.html">+</a></td>
+      <td><a class="op" href="../entries/minus-400087.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-400088.html">+</a></td>
       <td class="num">5</td>
       <td>left to right</td></tr>
   <tr><td class="num">5</td>
-      <td><a class="op" href="../entries/lt-400093.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/eq-400094.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-400095.html">&gt;</a></td>
+      <td><a class="op" href="../entries/lt-400094.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/eq-400095.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-400096.html">&gt;</a></td>
       <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">6</td>
-      <td><a class="op" href="../entries/NOT-400090.html">NOT</a></td>
+      <td><a class="op" href="../entries/NOT-400091.html">NOT</a></td>
       <td class="num">3</td>
       <td></td></tr>
   <tr><td class="num">7</td>
-      <td><a class="op" href="../entries/AND-400091.html">AND</a></td>
+      <td><a class="op" href="../entries/AND-400092.html">AND</a></td>
       <td class="num">2</td>
       <td>left to right</td></tr>
   <tr><td class="num">8</td>
-      <td><a class="op" href="../entries/OR-400092.html">OR</a></td>
+      <td><a class="op" href="../entries/OR-400093.html">OR</a></td>
       <td class="num">1</td>
       <td>left to right</td></tr>
   </tbody>
@@ -1909,13 +1996,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 64 of 64 entries have at least one usage example; 74 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 65 of 65 entries have at least one usage example; 75 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
-<script src="../static/dialect.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/dialect.js?v=1797202651"></script>
 </body>
 </html>

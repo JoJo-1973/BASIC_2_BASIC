@@ -6,8 +6,8 @@
 <title>TL$ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,26 +35,27 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/STRS-28.html" title="Previous entry (←)">‹ <span>STR$</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">29 / 42</a>
 <a class="next" rel="next" href="../entries/USR-30.html" title="Next entry (→)"><span>USR</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC (4K)</a> ›</p>
 <h1><span class="entry-name">TL$</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>The string without its first character.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Sinclair ZX80 BASIC (4K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">TL$</span><span class="kw">(</span><span class="par">s</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual (Sinclair ZX80 Operating Manual - A Course in BASIC Programming, p. Appendix II):
+  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>p. Appendix II</span></a>, p. Appendix II:
     <code>TL$(s)</code>
 </p>
+
 
   <p><strong>Returns:</strong> String (<code>$</code>)</p>
 
@@ -62,97 +63,123 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">s</code></td>
+      <td><code class="par">s</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>String whose first character is removed.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
 <span class="tag">partial</span><small>— Only removes the first character</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/LEFTS-400081.html">LEFT$</a></div><div class="eq-item"><a href="../entries/RIGHTS-400082.html">RIGHT$</a></div><div class="eq-item"><a href="../entries/MIDS-400083.html">MID$</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></div><div class="eq-item"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/MID-100027.html">MID</a> <span class="tag">partial</span> <small>— Only on the exclusive variable $</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
-      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
-      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
-      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">s</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MID$</code></td>
+        <td><span class="fam"><a href="../entries/MIDS-400084.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/MIDS-501056.html">V1.00</a>, <a href="../entries/MIDS-501056.html">V1.00 (Expansion Box)</a>, <a href="../entries/MIDS-501056.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/MIDS-501056.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/MIDS-501056.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Substring</code> <small>(From a position)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/Substring-300046.html">Apple I BASIC</a>, <a href="../entries/Substring-300046.html">D</a>, <a href="../entries/Substring-300046.html">D (Huston Version)</a>, <a href="../entries/Substring-300046.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Substring</code> <small>(Between two positions)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/Substring-300046.html">Apple I BASIC</a>, <a href="../entries/Substring-300046.html">D</a>, <a href="../entries/Substring-300046.html">D (Huston Version)</a>, <a href="../entries/Substring-300046.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LEFT$</code></td>
+        <td><span class="fam"><a href="../entries/LEFTS-400082.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>MID</code><span class="tag">partial</span><br><small>Only on the exclusive variable $</small></td>
+        <td><span class="fam"><a href="../entries/MID-100027.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>RIGHT$</code></td>
+        <td><span class="fam"><a href="../entries/RIGHTS-400083.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/TLS-47.html">TL$</a></td>
+  <tr><td><span class="kw">TL$</span></td>
       <td class="tokens"></td>
-      <td><em>none</em></td></tr>
-  <tr><td><a class="kw" href="../keywords/lparen-7.html">(</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">(</span></td>
       <td class="tokens"><code>$DA</code></td>
-      <td><code>SHIFT + I</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/rparen-6.html">)</a></td>
+      <td><kbd>SHIFT</kbd> + <kbd>I</kbd></td></tr>
+  <tr><td><span class="kw">)</span></td>
       <td class="tokens"><code>$D9</code></td>
-      <td><code>SHIFT + O</code></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>O</kbd></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Remove the first character</h3>  <pre>PRINT TL$(&#34;ZX80&#34;)</pre>
-<pre class="output" title="Expected result">X80</pre></figure>
-<figure class="example">
-<h3>Empty string</h3>  <pre>PRINT TL$(&#34;&#34;)</pre>
-<pre class="output" title="Expected result">An empty line.</pre><figcaption>The result is the empty string.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>2/m</code></td>
+      <td>A variable in the expression is not defined.</td></tr>
+  <tr><td>3</td>
+      <td><code>3/m</code></td>
+      <td>An array element in the expression has a subscript out of range.</td></tr>
+  <tr><td>6</td>
+      <td><code>6/m</code></td>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p><code>TL$("")</code> gives the empty string, without any error.</p></div>
+<ol class="form-notes"><li><code>TL$("")</code> gives the empty string, without any error.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Remove the first character</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> TL$(&quot;ZX80&quot;)</pre>
+<pre class="dialogue"><code class="typed">PRINT TL$(&quot;ZX80&quot;)</code>
+<samp class="answer">X80</samp></pre><figcaption>TL$ returns the string without its first character.</figcaption>
+</figure>
+<figure class="example">
+  <h4>Empty string</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> TL$(&quot;&quot;)</pre>
+<pre class="dialogue"><code class="typed">PRINT TL$(&quot;&quot;)</code>
+<samp class="answer">An empty line.</samp></pre><figcaption>The result is the empty string.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>Appendix II</span></a></td>
+      <td>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980)<br><small>Manual</small></td>
+      <td>Appendix II</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/STRS-28.html" title="Previous entry (←)">‹ <span>STR$</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">29 / 42</a>
 <a class="next" rel="next" href="../entries/USR-30.html" title="Next entry (→)"><span>USR</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

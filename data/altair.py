@@ -105,7 +105,7 @@ MACHINE_MODULES = [
          connects_to_id=None, notes=None),
 ]
 
-DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC 1.0", version="1.0",
+DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version="1.0",
                author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                notes="The first BASIC for the Altair, announced in the April 1975 issue of \"Computer Notes\" (readme [2]); "
                      "start-up banner {{8080 BASIC VER 1.0}} [1]. Prompt {{READY}}, SCRATCH instead of NEW. Numbers only (no "
@@ -365,10 +365,10 @@ ENTRY_ERRORS = {
     "GOSUB": [EE("US", "The line does not exist."),
               EE("OC", "The stack has grown over the sentinel at STREND (reported before the next statement).")],
     "RETURN": [EE("RG", "The frame on top of the stack is not a GOSUB frame.")],
-    "IF": [EE("SN", "No relational operator between the two expressions."),
+    "IF...THEN": [EE("SN", "No relational operator between the two expressions."),
            EE("US", "THEN is followed by a line that does not exist.")],
-    "ON": [EE("US", "The selected line does not exist.")],
-    "FOR": [EE("OC", "The stack has grown over the sentinel at STREND (reported before the next statement).")],
+    "ON...GOTO": [EE("US", "The selected line does not exist.")],
+    "FOR...TO...STEP": [EE("OC", "The stack has grown over the sentinel at STREND (reported before the next statement).")],
     "NEXT": [EE("NF", "The frame on top of the stack is not a FOR frame."),
              EE("FN", "The variable named is not the one of the FOR frame on top of the stack.")],
     "READ": [EE("OD", "No more DATA items.")],
@@ -448,7 +448,7 @@ LINE = dict(descr="Line number written in digits.", missing_line="ERROR")
 VAR = C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT"))
 LEFT = "LEFT"
 FLOAT = ("FLOAT32", None, None)
-STOPS_NOTE = ("It ends with a jump to {{READY}}, so in a program it also stops the run.")
+STOPS_NOTE = ("It ends by returning to {{READY}}, so in a program it also stops the run.")
 
 ENTRIES = [
     # ------------------------------------------------------------ program
@@ -494,7 +494,7 @@ ENTRIES = [
       notes="Prints {{?}} and a space, then reads a line; values are separated by commas. If the line has fewer values "
             "than the variables, another {{?}} asks for the rest. The input line holds at most 69 characters: the 70th "
             "cancels it. `_` deletes the last character, `@` cancels the line."),
-    E("IF", "STATEMENT", "Compares two expressions; if the relation is true, goes to a line or executes a statement.", [
+    E("IF...THEN", "STATEMENT", "Compares two expressions; if the relation is true, goes to a line or executes a statement.", [
         F(S(K("IF"), P("a"), R(C(K("<"), K("="), K(">")), min=1, max=3, meaning="relation"), P("b"), K("THEN"),
             C(P("n", "LINE_NUMBER"), P("statement", "STATEMENT"))),
           {"a": dict(descr="First expression."), "b": dict(descr="Second expression."),
@@ -511,14 +511,14 @@ ENTRIES = [
         F(S(K("GOSUB"), P("n", "LINE_NUMBER")), {"n": LINE}, [("FLOW_GOSUB", "FULL", None)])]),
     E("RETURN", "STATEMENT", "Returns from the last GOSUB.", [
         F(S(K("RETURN")), actions=[("FLOW_RETURN", "FULL", None)])]),
-    E("ON", "STATEMENT", "Goes to the n-th line of a list.", [
+    E("ON...GOTO", "STATEMENT", "Goes to the n-th line of a list.", [
         F(S(K("ON"), P("index"), K("GOTO"), R(P("n", "LINE_NUMBER"), sep=",")),
           {"index": dict(descr="Position in the list, rounded down; outside the list execution goes on with the next "
                                "statement.", conversion="TRUNCATE"),
            "n": LINE},
           [("FLOW_ON_GOTO", "FULL", "Only GOTO")])],
-      notes="ON accepts only GOTO: the syntax check after the index expects the GOTO token (90H)."),
-    E("FOR", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
+      notes="1.0 has no ON...GOSUB: the syntax check after the index expects the GOTO token (90H)."),
+    E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
         F(S(K("FOR"), P("variable", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
           {"variable": dict(descr="Simple numeric variable."), "start": dict(descr="Start value."),
            "limit": dict(descr="Evaluated once."), "step": dict(descr="Evaluated once; 1 if omitted; can be negative.")},
@@ -640,7 +640,7 @@ EXAMPLES = {
                 "moves to column 5. " + NOT_RUN)],
     "INPUT": [X("Two values on one line", "10 INPUT A,B\n20 PRINT A+B\nRUN", "? 3,4\n 7 ",
                 "INPUT prints {{?}} and a space; the user types `3,4`. " + NOT_RUN)],
-    "IF": [X("Relation combined from two signs", "10 A=3\n20 IF A>=3 THEN 40\n30 PRINT \"NO\"\n40 PRINT \"YES\"",
+    "IF...THEN": [X("Relation combined from two signs", "10 A=3\n20 IF A>=3 THEN 40\n30 PRINT \"NO\"\n40 PRINT \"YES\"",
              "YES", NOT_RUN),
            X("A false IF skips only up to the colon", "10 IF 1=2 THEN PRINT \"A\": PRINT \"B\"", "B",
              "When the relation is false only the statement after THEN is skipped, up to the `:` (SKIPST at 0503H); "
@@ -650,9 +650,9 @@ EXAMPLES = {
                 "SUB\nBACK", NOT_RUN)],
     "RETURN": [X("RETURN without GOSUB", "10 RETURN", "?RG ERROR IN 10",
                  "The top of the stack holds no GOSUB frame. " + NOT_RUN)],
-    "ON": [X("Choose a line", "10 N=2\n20 ON N GOTO 100,200\n100 PRINT \"ONE\"\n110 END\n200 PRINT \"TWO\"",
+    "ON...GOTO": [X("Choose a line", "10 N=2\n20 ON N GOTO 100,200\n100 PRINT \"ONE\"\n110 END\n200 PRINT \"TWO\"",
              "TWO", NOT_RUN)],
-    "FOR": [X("Count with a step", "10 FOR I=1 TO 7 STEP 3\n20 PRINT I;\n30 NEXT I", " 1  4  7 ", NOT_RUN)],
+    "FOR...TO...STEP": [X("Count with a step", "10 FOR I=1 TO 7 STEP 3\n20 PRINT I;\n30 NEXT I", " 1  4  7 ", NOT_RUN)],
     "NEXT": [X("Value after the loop", "10 FOR I=1 TO 3\n20 NEXT\n30 PRINT I", " 4 ",
                "NEXT without a variable closes the innermost loop; the variable is left one step past the limit. " + NOT_RUN)],
     "END": [X("End of the program", "10 PRINT 1\n20 END\n30 PRINT 2", " 1 \nREADY", NOT_RUN)],
@@ -700,7 +700,7 @@ OPEN_QUESTIONS = [
     "limits of the E format, RND distribution, USR argument passing.",
     "No manual of version 1.0 has been found: the 1975 manual in data/sources/altair describes later versions.",
 ]
-REFERENCES = [("FOR", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"), ("READ", "DATA", "SEE_ALSO"),
+REFERENCES = [("READ", "DATA", "SEE_ALSO"),
               ("RESTORE", "DATA", "SEE_ALSO"), ("END", "STOP", "SEE_ALSO"), ("SCRATCH", "CLEAR", "SEE_ALSO"),
               ("LOG", "EXP", "SEE_ALSO"), ("SIN", "COS", "SEE_ALSO")]
 
@@ -889,6 +889,18 @@ def row(table, values):
     return f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
+# Block structures (docs/schema/control-structures.md, rule of 2026-12-13): FOR...NEXT and GOSUB...RETURN. ON...GOTO is not a
+# structure (nothing closes it). parts: (position, role, [entry names that are alternatives], optional, repeatable).
+STRUCTURES = [
+    dict(code="FOR_NEXT", name="FOR...NEXT loop", kind="FOR",
+         description="Counted loop with a control variable.",
+         parts=[(1, "OPEN", ["FOR...TO...STEP"], 0, 0), (2, "CLOSE", ["NEXT"], 0, 0)]),
+    dict(code="GOSUB_RETURN", name="GOSUB...RETURN subroutine call", kind="GOSUB",
+         description="Subroutine call: jumps to a routine and comes back after the call.",
+         parts=[(1, "OPEN", ["GOSUB"], 0, 0), (2, "CLOSE", ["RETURN"], 0, 0)]),
+]
+
+
 L1 = dict(
     layer=LAYER, src=SRC_LST,
     character_codes=lambda lid: list(character_code_rows(lid, ID + 1000)),
@@ -901,9 +913,176 @@ L1 = dict(
     errors=[(c, n, f"?{c} ERROR IN n", d) for c, n, d in ERRORS], error_removes=[], error_rules=ERROR_RULES,
     control_structures=CONTROL_STRUCTURES, features=FEATURES,
     keywords=KEYWORDS, keyword_removes=[], keyword_note=KEYWORD_TABLE_NOTE,
-    entries=ENTRIES, entry_errors=ENTRY_ERRORS, examples=EXAMPLES,
+    entries=ENTRIES, entry_errors=ENTRY_ERRORS, examples=EXAMPLES, structures=STRUCTURES,
     open_questions=OPEN_QUESTIONS, references=REFERENCES)
 DIALECTS = [(DIALECT, [LAYER])]
+
+
+# ---------------------------------------------------------------------
+# Rules of the site (docs/site: A7, A8, A14, A16, A17), applied when the entries are written
+# ---------------------------------------------------------------------
+# A8: formulaic parameter names (docs/schema/syntax-forms-types-tree.md) and descriptions: {entry: {old name: new name}}
+PAR_RENAME = {
+    "RUN": {"n": "line"}, "LIST": {"n": "line"}, "GOTO": {"n": "line"}, "GOSUB": {"n": "line"},
+    "IF...THEN": {"n": "line"}, "ON...GOTO": {"n": "line_list"}, "ON...GOSUB": {"n": "line_list"},
+    "FOR...TO...STEP": {"variable": "var", "step": "incr"}, "DIM": {"n": "size"}, "NULL": {"n": "count"},
+    "DEF FN": {"parameter": "argument"}, "( )": {"e": "expression"},
+}
+# description of each parameter: {entry: {name after the renaming: text}}; "*" = any entry
+PAR_DESCR = {
+    "RUN": {"line": "Line where the run starts."},
+    "LIST": {"line": "First line to list; if it does not exist, the next one."},
+    "GOTO": {"line": "Target line number."}, "GOSUB": {"line": "Target line number."},
+    "LET": {"variable": "Variable that receives the value.", "expression": "Value assigned."},
+    "PRINT": {"item": "Value or text to print.", "text": "Text printed as it is, written between quotes.",
+              "column": "Column to move to; nothing happens if the head is already past it.",
+              "count": "Number of spaces to print."},
+    "INPUT": {"variable": "Variable that receives the typed value.", "prompt": "Text shown before the question mark."},
+    "IF...THEN": {"a": "Expression on the left of the relation.", "b": "Expression on the right of the relation.",
+                  "condition": "Expression tested.", "line": "Line to jump to when the condition is true.",
+                  "statement": "Statement run when the condition is true."},
+    "ON...GOTO": {"index": "Expression selecting the line.", "line_list": "List of target line numbers."},
+    "ON...GOSUB": {"index": "Expression selecting the line.", "line_list": "List of target line numbers."},
+    "FOR...TO...STEP": {"var": "Loop control variable.", "start": "Initial value.", "limit": "Final value.",
+                        "incr": "Increment; defaults to 1 if STEP is omitted."},
+    "NEXT": {"variable": "Control variable of the loop to close; it may be omitted."},
+    "DIM": {"array": "Name of the array.", "size": "Highest subscript."},
+    "READ": {"variable": "Variable that receives the next DATA value."},
+    "DATA": {"value": "Constant stored for READ."},
+    "REM": {"text": "Comment ignored by the interpreter."},
+    "POKE": {"address": "Memory address.", "value": "Byte to store."},
+    "PEEK": {"address": "Memory address read."},
+    "DEF FN": {"name": "Name of the function.", "argument": "Dummy argument.", "expression": "Definition."},
+    "OUT": {"port": "Number of the output port.", "value": "Byte sent to the port."},
+    "WAIT": {"port": "Number of the port read.", "mask": "Bits tested.", "invert": "Bits inverted before the test; 0 if omitted."},
+    "NULL": {"count": "Number of NUL characters sent after each new line."},
+    "INP": {"port": "Number of the input port."},
+    "SGN": {"x": "Number whose sign is returned."}, "INT": {"x": "Number rounded down."},
+    "ABS": {"x": "Number whose absolute value is returned."}, "LOG": {"x": "Number whose natural logarithm is returned."},
+    "EXP": {"x": "Exponent of e."}, "COS": {"x": "Angle in radians."}, "SIN": {"x": "Angle in radians."},
+    "TAN": {"x": "Angle in radians."}, "ATN": {"x": "Number whose arctangent is returned."},
+    "SQR": {"x": "Number whose square root is returned."},
+    "RND": {"x": "Selects the number returned; in 1.0 it is evaluated but not used."},
+    "USR": {"x": "Argument passed to the user routine."},
+    "FRE": {"x": "Dummy argument; its type selects the memory counted."}, "POS": {"x": "Dummy argument; it is not used."},
+    "LEN": {"s": "String whose length is returned."}, "STR$": {"x": "Number converted to a string."},
+    "VAL": {"s": "String converted to a number."}, "ASC": {"s": "String whose first character is read."},
+    "CHR$": {"n": "Character code."}, "LEFT$": {"s": "String the characters are taken from.", "n": "Number of characters taken."},
+    "RIGHT$": {"s": "String the characters are taken from.", "n": "Number of characters taken."},
+    "MID$": {"s": "String the characters are taken from.", "p": "Position of the first character taken.",
+             "m": "Number of characters taken; to the end if omitted."},
+    "FN": {"name": "Name of a defined function.", "x": "Argument passed to the function."},
+    "( )": {"expression": "Expression evaluated first."},
+}
+OPERAND_DESCR = {
+    "( )": {"expression": "Expression evaluated first."},
+    "^": {"left": "Base.", "right": "Exponent."},
+    "NOT": {"operand": "Number whose bits are inverted."},
+    "AND": {"left": "Left operand, converted to an integer.", "right": "Right operand, converted to an integer."},
+    "OR": {"left": "Left operand, converted to an integer.", "right": "Right operand, converted to an integer."},
+    "-": {"operand": "Number whose sign is changed.", "left": "Number the right operand is taken from.",
+          "right": "Number subtracted."},
+    "+": {"operand": "Number kept as it is.", "left": "First addend, or first string.", "right": "Second addend, or second string."},
+    "*": {"left": "Multiplicand.", "right": "Multiplier."}, "/": {"left": "Dividend.", "right": "Divisor."},
+    "<": {"left": "Value compared on the left.", "right": "Value compared on the right."},
+    "=": {"left": "Value compared on the left.", "right": "Value compared on the right."},
+    ">": {"left": "Value compared on the left.", "right": "Value compared on the right."},
+}
+# A14: notes about BASIC, not about the machine code: {("1" or "2" = layer, entry): text or None}
+NOTE_OVERRIDE = {
+    ("1", "LIST"): "Tokens are printed as their reserved words, the other bytes as they are. " + STOPS_NOTE,
+    ("1", "SCRATCH"): "Erases the program and then clears the variables. " + STOPS_NOTE,
+    ("1", "CLEAR"): STOPS_NOTE,
+    ("1", "PRINT"): "Numbers: 6 significant digits, no leading zero (`.5`), trailing zeros removed; outside 0.1 to 999999 the E format is used (`1E6`, `1E-5`: no plus sign). The terminal line is broken at column 70.",
+    ("1", "IF...THEN"): "The relation is any combination of `<`, `=` and `>`, so `<=`, `>=`, `<>`, `=<`, `=>` and `><` are all accepted. When the relation is false only the rest of the statement is skipped, up to the next `:` or the end of the line: the statements after a `:` are executed in both cases.",
+    ("1", "ON...GOTO"): "1.0 has no ON...GOSUB: only GOTO is accepted after the index.",
+    ("1", "END"): "Same as STOP: no message.",
+    ("1", "STOP"): "Same as END: no message, no way to continue.",
+    ("1", "DATA"): "Executed, it skips to the next `:` or the end of the line, like REM.",
+    ("1", "RND"): "The next number is computed from the previous one, so the sequence is always the same at cold start. There is no way to set the seed from BASIC.",
+    ("1", "USR"): "By default USR gives the FC error until the address of the machine-language program is set. How the argument is passed and the result returned is da verificare.",
+    ("2", "NEW"): "Erases the program and then clears the variables. Anything after the keyword gives SN.",
+    ("2", "LIST"): "Tokens are printed as their reserved words. In a program it ends by returning to {{OK}}, so it stops the run.",
+    ("2", "END"): "No message.",
+    ("2", "IF...THEN"): "When the condition is false the rest of the line is skipped like a REM.",
+    ("2", "ON...GOSUB"): "Keeps the same return information as GOSUB.",
+    ("2", "FOR...TO...STEP"): "See the control structure FOR for the way the loop is kept in memory.",
+    ("2", "POKE"): "The address is converted to an integer, so 32768 and more give FC.",
+    ("2", "OUT"): "The port number is a run-time value: it is patched into the instruction that sends the byte.",
+    ("2", "WAIT"): "Repeats `(INP(port) XOR invert) AND mask` until it is not 0.",
+    ("2", "NULL"): "For slow terminals: the NUL characters give the carriage time to return. More than 70 gives SN.",
+    ("2", "TAN"): "Computed as SIN(x)/COS(x). Removed at cold start by the answer `N` to {{WANT SIN-COS-TAN-ATN}}.",
+    ("2", "SQR"): "Computed as x^0.5: a negative argument gives FC like the power.",
+    ("2", "RND"): "Same generator as 1.0.",
+    ("2", "INP"): "The port number is a run-time value: it is patched into the instruction that reads the byte.",
+    ("2", "^"): "Equal precedences are evaluated from left to right.",
+    ("2", "-"): None, ("2", "*"): None, ("2", "/"): None, ("2", "OR"): None,
+    ("2", "NOT"): "The operand is converted to an integer from -32768 to 32767 (FC otherwise).",
+    ("2", "AND"): "With the truth values -1 and 0 it acts as a logical AND.",
+    ("2", "<"): "The three signs combine in any order.", ("2", "="): "The three signs combine in any order.",
+    ("2", ">"): "The three signs combine in any order.",
+}
+NOT_RUN_TAILS = ("Written from the disassembly of 2.0, not run yet.", "Written from the disassembly, not run yet.")
+
+
+def caption(x):
+    """A17: one specific sentence, at most 200 characters, ending with a full stop."""
+    d = x["description"] or ""
+    for t in NOT_RUN_TAILS:
+        d = d.replace(t, "")
+    d = re.sub(r" \(SKIPST at [0-9A-F]{4}H\)", "", d).strip()
+    if not d:
+        d = x["title"].rstrip(".") + "."
+    assert len(d) <= 200, d
+    return d
+
+
+def fix_entry(e, layer_key):
+    """Applies the renaming of the parameters, their descriptions and the notes of PAR_RENAME, PAR_DESCR and NOTE_OVERRIDE."""
+    import copy
+    e = copy.deepcopy(e)
+    ren = PAR_RENAME.get(e["name"], {})
+    if (layer_key, e["name"]) in NOTE_OVERRIDE:
+        e["notes"] = NOTE_OVERRIDE[(layer_key, e["name"])]
+    for f in e["forms"]:
+        names = []
+
+        def walk(n):
+            if n["kind"] == "PARAMETER" and n["name"] not in names:
+                names.append(n["name"])
+            for c in n["children"]:
+                walk(c)
+        walk(f["tree"])
+        mapping = {n: ren.get(n, n) for n in names}
+        if e["cat"] == "OPERATOR" and "a" in names:
+            mapping = {"a": "operand"} if names == ["a"] else {"a": "left", "b": "right"}
+        def rename(n):
+            if n["kind"] == "PARAMETER":
+                n["name"] = mapping.get(n["name"], n["name"])
+            for c in n["children"]:
+                rename(c)
+        rename(f["tree"])
+        newpar = {}
+        for old, d in f["par"].items():
+            newpar[mapping.get(old, old)] = dict(d)
+        for old, new in mapping.items():
+            newpar.setdefault(new, {})
+            table = OPERAND_DESCR.get(e["name"], {}) if e["cat"] == "OPERATOR" else PAR_DESCR.get(e["name"], {})
+            if new in table:
+                newpar[new]["descr"] = table[new]
+            assert newpar[new].get("descr"), (e["name"], new, "no description")
+        f["par"] = newpar
+    return e
+
+
+def fix_errors(errors, entries):
+    """Entry errors name the parameters: follow the renaming."""
+    out = {}
+    for name, lst in errors.items():
+        ren = PAR_RENAME.get(name, {})
+        out[name] = [dict(x, par=ren.get(x["par"], x["par"])) if x["par"] else x for x in lst]
+    return out
+
 
 
 def generate():
@@ -931,8 +1110,9 @@ def generate():
     w("")
 
     st = dict(type_id={}, vkind_id={}, pkind_id={}, error_id={}, keyword_id={}, entry_latest={}, cs_id={},
-              features=set(), pointers=set(), areas=set())
-    counter = dict(dt=ID, vk=ID, pk=ID, err=ID + 100, kw=ID, entry=ID, form=ID, par=ID, node=ID * 10, cs=ID)
+              features=set(), pointers=set(), areas=set(), struct_latest={})
+    counter = dict(dt=ID, vk=ID, pk=ID, err=ID + 100, kw=ID, entry=ID, form=ID, par=ID, node=ID * 10, cs=ID,
+                   bs=ID + 7000, bsp=ID + 7100)
     for spec in LAYER_SPECS:
         gen_layer(spec, st, counter, w)
     w("COMMIT;")
@@ -1078,7 +1258,9 @@ def gen_layer(spec, st, counter, w):
     w("")
 
     error_codes = set(error_id)
-    entries = spec["entries"]
+    layer_key = "1" if spec["layer"] is LAYER else "2"
+    entries = [fix_entry(e, layer_key) for e in spec["entries"]]
+    spec = dict(spec, entry_errors=fix_errors(spec["entry_errors"], entries))
     names = {e["name"] for e in entries}
     assert set(spec["entry_errors"]) <= names, set(spec["entry_errors"]) - names
     assert set(spec["examples"]) <= names, set(spec["examples"]) - names
@@ -1117,8 +1299,9 @@ def gen_layer(spec, st, counter, w):
         eid = counter["entry"]
         if e["remove"]:
             assert prev, key
-            w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]], operation="REMOVE",
-                                redefines_id=prev, difference_notes=e["diff"])))
+            w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]], description=e["descr"], usage_mode=e["usage"] or "BOTH",
+                                operation="REMOVE", redefines_id=prev, difference_notes=e["diff"])))
+            w(row("entry_source", dict(entry_id=eid, source_id=spec["src"], page=None)))
             del st["entry_latest"][key]
             continue
         assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -1127,7 +1310,7 @@ def gen_layer(spec, st, counter, w):
         st["entry_latest"][key] = eid
         w(f"-- {e['name']}")
         w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]], description=e["descr"],
-                            notes=e["notes"], usage_mode=e["usage"], operation="REPLACE" if prev else "ADD",
+                            notes=e["notes"], usage_mode=e["usage"] or "BOTH", operation="REPLACE" if prev else "ADD",
                             redefines_id=prev, difference_notes=e["diff"])))
         w(row("entry_source", dict(entry_id=eid, source_id=spec["src"], page=None)))
         entry_par_ids, form_ids = {}, {}
@@ -1155,8 +1338,10 @@ def gen_layer(spec, st, counter, w):
                 w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
                   f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
         for k, x in enumerate(spec["examples"][e["name"]], start=1):
-            w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]] if x["form"] else None, position=k,
-                                  title=x["title"], description=x["description"], code=x["code"],
+            xform = x["form"] or (1 if len(e["forms"]) == 1 else None)
+            assert xform or not e["forms"], (e["name"], x["title"], "example of an entry with several forms needs form=")
+            w(row("example", dict(entry_id=eid, form_id=form_ids[xform] if xform else None, position=k,
+                                  title=x["title"], description=caption(x), code=x["code"],
                                   expected_result=x["expected"], verified=0, source_id=None)))
         for k, x in enumerate(spec["entry_errors"].get(e["name"], []), start=1):
             assert x["code"] in error_codes, (e["name"], x["code"])
@@ -1169,6 +1354,23 @@ def gen_layer(spec, st, counter, w):
                                           error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
                                           cause=x["cause"], verified=x["verified"], position=k)))
         w("")
+
+    for sdef in spec.get("structures", []):
+        counter["bs"] += 1
+        sid_ = counter["bs"]
+        prev = st["struct_latest"].get(sdef["code"])
+        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES "
+          f"({sid_}, {lid}, {q(sdef['code'])}, {q(sdef['name'])}, "
+          f"(SELECT id FROM control_structure_kind WHERE code = {q(sdef['kind'])}), {q(sdef['description'])}, "
+          f"{q('REPLACE' if prev else 'ADD')}, {q(prev)});")
+        st["struct_latest"][sdef["code"]] = sid_
+        for position, role, names, optional, repeatable in sdef["parts"]:
+            for name in names:
+                eid_ = entry_id.get(name) or next(v for k, v in st["entry_latest"].items() if k[0] == name)
+                counter["bsp"] += 1
+                w(row("block_structure_part", dict(id=counter["bsp"], structure_id=sid_, position=position, role=role,
+                                                   entry_id=eid_, form_id=None, optional=optional, repeatable=repeatable)))
+    w("")
 
     for k, text in enumerate(spec["open_questions"], start=1):
         w(row("open_question", dict(layer_id=lid, position=k, question=text)))
@@ -1204,13 +1406,13 @@ SOURCES += [
      "BASIC 2 BASIC, chat \"Altair BASIC\"", None, 2026, "OTHER", None,
      "Memory map, strings, stack frames, errors and features read from the disassembly [6]."),
 ]
-DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair 8K BASIC 2.0", version="2.0 (8K)",
+DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", version="2.0 (8K)",
                 author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                 notes="Banner {{ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]}}; the authors are named in the copyright text "
                       "printed when `A` is the answer to {{MEMORY SIZE}} [6]. Year from the taxonomy node Altair BASIC "
                       "(Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt {{OK}}, strings, DEF FN, "
                       "multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).")
-LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair 8K BASIC 2.0", kind="LAYER",
+LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair BASIC 2.0 (8K)", kind="LAYER",
               author="Micro-Soft", year=1975,
               notes="Differences from 1.0, read from the disassembly of the 8K 2.0 tape [6][7]. The interpreter was "
                     "rewritten: every token changes (80H + index instead of 80H + 2 * index), so every keyword is "
@@ -1462,7 +1664,7 @@ def sfun(name, args, ret=FLOAT):
 
 
 ENTRIES2 = [
-    E("SCRATCH", "STATEMENT", None, [], remove=True, diff="Replaced by NEW."),
+    E("SCRATCH", "STATEMENT", "Erases the program and the variables.", [], remove=True, diff="Replaced by NEW."),
     E("NEW", "STATEMENT", "Erases program and variables.", [F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)])],
       notes="Writes an empty program at TXTTAB, then clears the variables (03A8H). Anything after the keyword gives SN."),
     E("LIST", "STATEMENT", "Lists the program to the end, from the start or from a given line.", [
@@ -1515,7 +1717,7 @@ ENTRIES2 = [
            "refused in direct mode (ID); an empty answer stops the program.",
       notes="Prints {{?}} and a space (after the prompt, if any) and reads a line of up to 71 characters. A string can be typed with or "
             "without quotes. An empty line stops the program like END (CONT resumes it)."),
-    E("IF", "STATEMENT", "If the expression is not 0, goes to a line or executes the rest of the line.", [
+    E("IF...THEN", "STATEMENT", "If the expression is not 0, goes to a line or executes the rest of the line.", [
         F(S(K("IF"), P("condition", "NUM_EXPR"), O(L(",")), C(S(K("THEN"), C(P("n", "LINE_NUMBER"), P("statement", "STATEMENT"))),
                                                           S(K("GOTO"), P("n", "LINE_NUMBER")))),
           {"condition": dict(descr="Any numeric expression, usually a relation: true when not 0."),
@@ -1527,13 +1729,19 @@ ENTRIES2 = [
       notes="When the condition is false the rest of the line is skipped like a REM (0787H)."),
     E("RETURN", "STATEMENT", "Returns from the last GOSUB.", [F(S(K("RETURN")), actions=[("FLOW_RETURN", "FULL", None)])],
       diff="Removes the open FOR loops of the subroutine before returning (1.0 gave RG)."),
-    E("ON", "STATEMENT", "Goes to, or calls, the n-th line of a list.", [
-        F(S(K("ON"), P("index", "INT_EXPR"), C(K("GOTO"), K("GOSUB")), R(P("n", "LINE_NUMBER"), sep=",")),
+    E("ON...GOTO", "STATEMENT", "Goes to the n-th line of a list.", [
+        F(S(K("ON"), P("index", "INT_EXPR"), K("GOTO"), R(P("n", "LINE_NUMBER"), sep=",")),
           {"index": dict(descr="Position in the list, 0-255; 0 or past the end: the next statement.", conversion="TRUNCATE"),
            "n": LINE2},
-          [("FLOW_ON_GOTO", "FULL", "GOTO or GOSUB")])],
-      diff="ON...GOSUB is accepted; the index must be 0-255 (FC otherwise)."),
-    E("FOR", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
+          [("FLOW_ON_GOTO", "FULL", None)])],
+      diff="The index must be 0-255 (FC otherwise); ON...GOSUB is a statement of its own."),
+    E("ON...GOSUB", "STATEMENT", "Calls the subroutine at the n-th line of a list; RETURN comes back after the ON statement.", [
+        F(S(K("ON"), P("index", "INT_EXPR"), K("GOSUB"), R(P("n", "LINE_NUMBER"), sep=",")),
+          {"index": dict(descr="Position in the list, 0-255; 0 or past the end: the next statement.", conversion="TRUNCATE"),
+           "n": LINE2},
+          [("FLOW_ON_GOSUB", "FULL", None)])],
+      notes="Pushes the same 6-byte GOSUB frame as GOSUB (marker 8CH)."),
+    E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
         F(S(K("FOR"), P("variable", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
           {"variable": dict(descr="Simple numeric variable."), "start": dict(descr="Start value."),
            "limit": dict(descr="Evaluated once."), "step": dict(descr="Evaluated once; 1 if omitted.")},
@@ -1564,7 +1772,7 @@ ENTRIES2 = [
     E("REM", "STATEMENT", "Comment up to the end of the line.", [
         F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")}, [("PROG_REM", "FULL", None)])],
       diff="The comment goes to the end of the line (1.0: up to the first colon)."),
-    E("DEF", "STATEMENT", "Defines a one-line function of one numeric parameter.", [
+    E("DEF FN", "STATEMENT", "Defines a one-line function of one numeric parameter.", [
         F(S(K("DEF"), K("FN"), P("name", "FN_NAME", att=True), L("(", att=True), P("parameter", "NUM_VAR", att=True),
             L(")", att=True), K("="), P("expression")),
           {"name": dict(descr="One letter, optionally a second letter or digit."),
@@ -1711,17 +1919,18 @@ for _op, _act, _sact, _name in (("<", ["OP_LT", "OP_LE", "OP_NE"], ["OP_STR_LT",
 ENTRY_ERRORS2 = {
     "CONT": [EE("CN", "Nothing to continue: after an error, an edit of the program, NEW or CLEAR.")],
     "INPUT": [EE("ID", "INPUT in direct mode."), EE("OM", "No room for a new variable.")],
-    "DEF": [EE("ID", "DEF in direct mode.")],
+    "DEF FN": [EE("ID", "DEF in direct mode.")],
     "FN": [EE("UF", "The function has not been defined.")],
     "LET": [EE("TM", "The expression is not of the type of the variable."), EE("OM", "No room for a new variable.")],
     "NEXT": [EE("NF", "No FOR frame of that variable on the stack.")],
     "RETURN": [EE("RG", "No GOSUB frame on the stack.")],
-    "FOR": [EE("OM", "No stack room for the 18-byte frame.")],
+    "FOR...TO...STEP": [EE("OM", "No stack room for the 18-byte frame.")],
     "READ": [EE("OD", "No more DATA items."), EE("SN", "A DATA item of the wrong kind (reported in the DATA line).")],
     "DIM": [EE("DD", "The array already exists."), EE("OM", "No room for the array."),
             EE("FC", "A size below 0 or of 32768 and more.")],
-    "IF": [EE("US", "THEN or GOTO is followed by a line that does not exist.")],
-    "ON": [EE("US", "The selected line does not exist."), EE("FC", "The index is negative or more than 255.")],
+    "IF...THEN": [EE("US", "THEN or GOTO is followed by a line that does not exist.")],
+    "ON...GOTO": [EE("US", "The selected line does not exist."), EE("FC", "The index is negative or more than 255.")],
+    "ON...GOSUB": [EE("US", "The selected line does not exist."), EE("FC", "The index is negative or more than 255.")],
     "NULL": [EE("SN", "More than 70.")],
     "ASC": [EE("FC", "Empty string.")],
     "LEFT$": [EE("FC", "Length 0.")], "RIGHT$": [EE("FC", "Length 0.")], "MID$": [EE("FC", "Position 0.")],
@@ -1757,13 +1966,14 @@ EXAMPLES2 = {
                 "A positive number gets a space in place of the sign. " + NR2)],
     "INPUT": [X("Prompt and string", "10 INPUT \"NAME\";N$\n20 PRINT \"HI \";N$\nRUN", "NAME? BOB\nHI BOB",
                 "The user types BOB. " + NR2)],
-    "IF": [X("Condition as a value", "10 A=3\n20 IF A THEN PRINT \"TRUE\"", "TRUE", NR2),
+    "IF...THEN": [X("Condition as a value", "10 A=3\n20 IF A THEN PRINT \"TRUE\"", "TRUE", NR2),
            X("A false IF skips the whole line", "10 IF 1=2 THEN PRINT \"A\": PRINT \"B\"\n20 PRINT \"C\"", "C",
              "Unlike 1.0, `PRINT \"B\"` is skipped too. " + NR2)],
     "RETURN": [X("RETURN from inside a loop", "10 GOSUB 100\n20 PRINT \"BACK\"\n30 END\n100 FOR I=1 TO 5\n110 RETURN",
                  "BACK", "RETURN removes the open FOR loop (1.0 gave RG). " + NR2)],
-    "ON": [X("ON...GOSUB", "10 ON 2 GOSUB 100,200\n20 END\n100 PRINT \"ONE\":RETURN\n200 PRINT \"TWO\":RETURN", "TWO", NR2)],
-    "FOR": [X("FOR on an open loop restarts it", "10 FOR I=1 TO 2\n20 FOR I=5 TO 6\n30 PRINT I;\n40 NEXT I",
+    "ON...GOTO": [X("Choose a line", "10 N=2\n20 ON N GOTO 100,200\n100 PRINT \"ONE\"\n110 END\n200 PRINT \"TWO\"", "TWO", NR2)],
+    "ON...GOSUB": [X("Choose a subroutine", "10 ON 2 GOSUB 100,200\n20 END\n100 PRINT \"ONE\":RETURN\n200 PRINT \"TWO\":RETURN", "TWO", NR2)],
+    "FOR...TO...STEP": [X("FOR on an open loop restarts it", "10 FOR I=1 TO 2\n20 FOR I=5 TO 6\n30 PRINT I;\n40 NEXT I",
               " 5  6 ", "The second FOR replaces the loop of I instead of opening a new one. " + NR2)],
     "NEXT": [X("Two loops closed at once", "10 FOR I=1 TO 2\n20 FOR J=1 TO 2\n30 PRINT I;J\n40 NEXT J,I",
                " 1  1 \n 1  2 \n 2  1 \n 2  2 ", NR2)],
@@ -1772,7 +1982,7 @@ EXAMPLES2 = {
     "DATA": [X("Quoted string with a comma", "10 READ A$\n20 PRINT A$\n30 DATA \"A,B\"", "A,B", NR2)],
     "REM": [X("A comment to the end of the line", "10 REM NOTE: PRINT 1\n20 PRINT 2", " 2 ",
               "Unlike 1.0, `PRINT 1` is part of the comment. " + NR2)],
-    "DEF": [X("A function of one parameter", "10 DEF FNA(X)=X*X+1\n20 PRINT FNA(3)", " 10 ", NR2)],
+    "DEF FN": [X("A function of one parameter", "10 DEF FNA(X)=X*X+1\n20 PRINT FNA(3)", " 10 ", NR2)],
     "POKE": [X("Write and read back a byte", "10 POKE 20000,65\n20 PRINT PEEK(20000)", " 65 ",
                "Address 20000 must be free RAM above the program. " + NR2)],
     "OUT": [X("Send a byte to a port", "OUT 255,0", "The byte 0 is sent to port 255; nothing is printed.", NR2)],
@@ -1879,8 +2089,17 @@ OPEN_QUESTIONS2 = [
     "Which revision of the 88-SIO matches each setting of bit 6 of the front-panel switches at cold start.",
     "The 4K version of 2.0 has no known tape: not entered.",
 ]
-REFERENCES2 = [("DEF", "FN", "SEE_ALSO"), ("CONT", "STOP", "SEE_ALSO"), ("PEEK", "POKE", "SEE_ALSO"),
+REFERENCES2 = [("DEF FN", "FN", "SEE_ALSO"), ("CONT", "STOP", "SEE_ALSO"), ("PEEK", "POKE", "SEE_ALSO"),
                ("INP", "OUT", "SEE_ALSO"), ("LEFT$", "MID$", "SEE_ALSO"), ("ASC", "CHR$", "SEE_ALSO")]
+
+STRUCTURES2 = [
+    dict(code="FOR_NEXT", name="FOR...NEXT loop", kind="FOR",
+         description="Counted loop with a control variable.",
+         parts=[(1, "OPEN", ["FOR...TO...STEP"], 0, 0), (2, "CLOSE", ["NEXT"], 0, 0)]),
+    dict(code="GOSUB_RETURN", name="GOSUB...RETURN subroutine call", kind="GOSUB",
+         description="Subroutine call: jumps to a routine and comes back after the call.",
+         parts=[(1, "OPEN", ["GOSUB", "ON...GOSUB"], 0, 0), (2, "CLOSE", ["RETURN"], 0, 0)]),
+]
 
 L2 = dict(
     layer=LAYER2, src=SRC_LST2,
@@ -1892,7 +2111,7 @@ L2 = dict(
     errors=[(c, n, f"?{c} ERROR", d) for c, n, d in ERRORS2], error_removes=ERROR_REMOVES2,
     error_rules=ERROR_RULES2, control_structures=CONTROL_STRUCTURES2, features=FEATURES2,
     keywords=KEYWORDS2, keyword_removes=["SCRATCH"], keyword_note=KEYWORD_TABLE_NOTE2,
-    entries=ENTRIES2, entry_errors=ENTRY_ERRORS2, examples=EXAMPLES2,
+    entries=ENTRIES2, entry_errors=ENTRY_ERRORS2, examples=EXAMPLES2, structures=STRUCTURES2,
     open_questions=OPEN_QUESTIONS2, references=REFERENCES2)
 
 LAYER_SPECS.append(L2)

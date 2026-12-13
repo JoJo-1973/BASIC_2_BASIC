@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apple I BASIC C · BASIC 2 BASIC</title>
+<title>Apple I BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,7 +37,7 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/APPLE1.html">Apple-1</a> ›</p>
-<h1>Apple I BASIC C</h1>
+<h1>Apple I BASIC</h1>
 <p class="dialect-header">
   <code>APPLE1_BASIC_C</code>
  · Steve Wozniak · 1976  · <a href="../machines/APPLE1.html">Apple-1</a> (tape)</p>
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>66</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>8</small></a><a href="#procedures" data-panel>Procedures <small>7</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>748</small></a>
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>735</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -58,7 +58,7 @@
 <ul><li><a href="../lineage/family-7.html#n-GAME-BASIC-DRAFT">Game BASIC (draft)</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>3 generations up · 1975</small></li><li><a href="../lineage/family-7.html#n-APPLE-I-BASIC">Apple I BASIC</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>2 generations up · 1976</small></li><li><a href="../lineage/family-7.html#n-APPLE-I-BASIC-A-B">Apple I BASIC A, B</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>parent · 1976</small></li></ul>
 </div>
   <div><h3>Descendants <small>4</small></h3>
-<ul><li><a href="../dialects/APPLE1_BASIC_D.html"><strong>Apple I BASIC D</strong></a> <small>child · 1976</small></li><li><a href="../dialects/APPLE1_BASIC_HUSTON.html"><strong>Apple I BASIC Huston</strong></a> <small>2 generations down · 1977–1978</small></li><li><a href="../dialects/APPLE1_BASIC_NELSON.html"><strong>Apple I BASIC, Nelson&#39;s Patch</strong></a> <small>2 generations down · 1980</small></li><li><a href="../lineage/family-7.html#n-INTEGER-BASIC">Integer BASIC</a> <small>2 generations down · 1977</small></li></ul>
+<ul><li><a href="../dialects/APPLE1_BASIC_D.html"><strong>Apple I BASIC D</strong></a> <small>child · 1976</small></li><li><a href="../dialects/APPLE1_BASIC_HUSTON.html"><strong>Apple I BASIC D (Huston Version)</strong></a> <small>2 generations down · 1977–1978</small></li><li><a href="../dialects/APPLE1_BASIC_NELSON.html"><strong>Apple I BASIC D (Nelson&#39;s Patch)</strong></a> <small>2 generations down · 1980</small></li><li><a href="../lineage/family-7.html#n-INTEGER-BASIC">Integer BASIC</a> <small>2 generations down · 1977</small></li></ul>
 </div>
 </div>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
@@ -100,10 +100,10 @@
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
     <td>Sets all variables to zero, cancels any pending FORs and GOSUBs and undimensions every array and string variable.</td>
   </tr>
-  <tr data-text="COLOR= Undocumented keyword (not in the manual). COLOR= (token $66) with a numeric expression: parsed, no effect." data-entry="300048">
+  <tr data-text="COLOR= COLOR= (token $66) with a numeric expression: parsed, no effect." data-entry="300048">
     <td class="name"><a href="../entries/COLOR-300048.html">COLOR=</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). COLOR= (token $66) with a numeric expression: parsed, no effect.</td>
+    <td>COLOR= (token $66) with a numeric expression: parsed, no effect.</td>
   </tr>
   <tr data-text="DEL Erases the program lines numbered from val1 to val2 inclusive, one line if val2 is omitted." data-entry="300003">
     <td class="name"><a href="../entries/DEL-300003.html">DEL</a>
@@ -140,10 +140,10 @@
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
     <td>Sets the high memory boundary for user programs (decimal). It initializes to 4096.</td>
   </tr>
-  <tr data-text="HLIN...AT Undocumented keyword (not in the manual). HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn." data-entry="300050">
+  <tr data-text="HLIN...AT HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn." data-entry="300050">
     <td class="name"><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.</td>
+    <td>HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.</td>
   </tr>
   <tr data-text="IF...THEN If the value of the expression is zero nothing happens and execution goes on with the next statement; if it is one the statement after THEN is executed, or a jump is made to the line number." data-entry="300012">
     <td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a>
@@ -175,20 +175,20 @@
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Ends the loop of the FOR with the same variable; NEXT I,J closes two loops.</td>
   </tr>
-  <tr data-text="OFF Undocumented keyword (not in the manual). The syntax table accepts OFF (token $0F), but nothing useful happens." data-entry="300047">
+  <tr data-text="OFF The syntax table accepts OFF (token $0F), but nothing useful happens." data-entry="300047">
     <td class="name"><a href="../entries/OFF-300047.html">OFF</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). The syntax table accepts OFF (token $0F), but nothing useful happens.</td>
+    <td>The syntax table accepts OFF (token $0F), but nothing useful happens.</td>
   </tr>
   <tr data-text="OUT Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D)." data-entry="300016">
     <td class="name"><a href="../entries/OUT-300016.html">OUT</a>
 </td>
     <td>Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D).</td>
   </tr>
-  <tr data-text="PLOT Undocumented keyword (not in the manual). PLOT x,y (tokens $67 and $68): parsed, no effect." data-entry="300049">
+  <tr data-text="PLOT PLOT x,y (tokens $67 and $68): parsed, no effect." data-entry="300049">
     <td class="name"><a href="../entries/PLOT-300049.html">PLOT</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). PLOT x,y (tokens $67 and $68): parsed, no effect.</td>
+    <td>PLOT x,y (tokens $67 and $68): parsed, no effect.</td>
   </tr>
   <tr data-text="PRINT Prints the items: variables, expressions or messages in quotation marks. Semicolons print with no space between; commas move to the next of the five columns of eight characters. A semicolon at the end keeps the cursor for the next PRINT; a terminating comma is illegal." data-entry="300010">
     <td class="name"><a href="../entries/PRINT-300010.html">PRINT</a>
@@ -220,15 +220,15 @@
 </td>
     <td>Prints a number of spaces equal to the value of the expression (modulo 256).</td>
   </tr>
-  <tr data-text="VLIN...AT Undocumented keyword (not in the manual). VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn." data-entry="300051">
+  <tr data-text="VLIN...AT VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn." data-entry="300051">
     <td class="name"><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.</td>
+    <td>VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.</td>
   </tr>
-  <tr data-text="VTAB Undocumented keyword (not in the manual). VTAB (token $6F) with a numeric expression: accepted, no effect." data-entry="300052">
+  <tr data-text="VTAB VTAB (token $6F) with a numeric expression: accepted, no effect." data-entry="300052">
     <td class="name"><a href="../entries/VTAB-300052.html">VTAB</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). VTAB (token $6F) with a numeric expression: accepted, no effect.</td>
+    <td>VTAB (token $6F) with a numeric expression: accepted, no effect.</td>
   </tr>
   </tbody>
 </table>
@@ -243,50 +243,50 @@
 </td>
     <td>The value of the expression when it is zero or positive, minus the expression when negative.</td>
   </tr>
-  <tr data-text="COLOR Undocumented keyword (not in the manual). COLOR without an argument (token $3C) as a function: the value is garbage." data-entry="300055">
+  <tr data-text="COLOR COLOR without an argument (token $3C) as a function: the value is garbage." data-entry="300055">
     <td class="name"><a href="../entries/COLOR-300055.html">COLOR</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). COLOR without an argument (token $3C) as a function: the value is garbage.</td>
+    <td>COLOR without an argument (token $3C) as a function: the value is garbage.</td>
   </tr>
-  <tr data-text="HIMEM Undocumented keyword (not in the manual). The current high memory limit (4096 at start-up). It works only in version C." data-entry="300056">
+  <tr data-text="HIMEM The current high memory limit (4096 at start-up). It works only in version C." data-entry="300056">
     <td class="name"><a href="../entries/HIMEM-300056.html">HIMEM</a>
 </td>
-    <td>Undocumented keyword (not in the manual). The current high memory limit (4096 at start-up). It works only in version C.</td>
+    <td>The current high memory limit (4096 at start-up). It works only in version C.</td>
   </tr>
   <tr data-text="INP Version C only: the value (0-255) of the memory location whose decimal address is the expression (PEEK in D)." data-entry="300026">
     <td class="name"><a href="../entries/INP-300026.html">INP</a>
 </td>
     <td>Version C only: the value (0-255) of the memory location whose decimal address is the expression (PEEK in D).</td>
   </tr>
-  <tr data-text="INPX Undocumented keyword (not in the manual). The keyword INPX (token $33) is in the syntax table, but every use is rejected (RNDX in D: same token)." data-entry="300054">
+  <tr data-text="INPX The keyword INPX (token $33) is in the syntax table, but every use is rejected (RNDX in D: same token)." data-entry="300054">
     <td class="name"><a href="../entries/INPX-300054.html">INPX</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). The keyword INPX (token $33) is in the syntax table, but every use is rejected (RNDX in D: same token).</td>
+    <td>The keyword INPX (token $33) is in the syntax table, but every use is rejected (RNDX in D: same token).</td>
   </tr>
   <tr data-text="LEN The number of characters currently assigned to the string variable." data-entry="300028">
     <td class="name"><a href="../entries/LEN-300028.html">LEN</a>
 </td>
     <td>The number of characters currently assigned to the string variable.</td>
   </tr>
-  <tr data-text="LOMEM Undocumented keyword (not in the manual). The current low memory limit (2048 at start-up). It works only in version C." data-entry="300057">
+  <tr data-text="LOMEM The current low memory limit (2048 at start-up). It works only in version C." data-entry="300057">
     <td class="name"><a href="../entries/LOMEM-300057.html">LOMEM</a>
 </td>
-    <td>Undocumented keyword (not in the manual). The current low memory limit (2048 at start-up). It works only in version C.</td>
+    <td>The current low memory limit (2048 at start-up). It works only in version C.</td>
   </tr>
-  <tr data-text="RND If the expression is positive, a random integer between 0 and expr-1. If it is negative, the manual says a random integer between 0 and expr+1." data-entry="300027">
+  <tr data-text="RND If the expression is positive, a random integer between 0 and expr-1. If it is negative, a random integer between 0 and expr+1." data-entry="300027">
     <td class="name"><a href="../entries/RND-300027.html">RND</a>
 </td>
-    <td>If the expression is positive, a random integer between 0 and expr-1. If it is negative, the manual says a random integer between 0 and expr+1.</td>
+    <td>If the expression is positive, a random integer between 0 and expr-1. If it is negative, a random integer between 0 and expr+1.</td>
   </tr>
   <tr data-text="SIGN Version C only: 0 if the expression is zero, 1 if positive, -1 if negative (SGN in D)." data-entry="300025">
     <td class="name"><a href="../entries/SIGN-300025.html">SIGN</a>
 </td>
     <td>Version C only: 0 if the expression is zero, 1 if positive, -1 if negative (SGN in D).</td>
   </tr>
-  <tr data-text="USR Undocumented keyword (not in the manual). USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000)." data-entry="300053">
+  <tr data-text="USR USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000)." data-entry="300053">
     <td class="name"><a href="../entries/USR-300053.html">USR</a>
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-    <td>Undocumented keyword (not in the manual). USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000).</td>
+    <td>USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000).</td>
   </tr>
   </tbody>
 </table>
@@ -323,10 +323,10 @@
 </td>
     <td>The remainder left after dividing the first expression by the second.</td>
   </tr>
-  <tr data-text="^ The power operator is accepted by the parser, but the handler of its token ($20) is $0000: using it crashes the program. It works only in the Huston copy." data-entry="300034">
+  <tr data-text="^ The power operator is accepted, but using it crashes the program. It works only in the Huston copy." data-entry="300034">
     <td class="name"><a href="../entries/caret-300034.html">^</a>
 </td>
-    <td>The power operator is accepted by the parser, but the handler of its token ($20) is $0000: using it crashes the program. It works only in the Huston copy.</td>
+    <td>The power operator is accepted, but using it crashes the program. It works only in the Huston copy.</td>
   </tr>
   </tbody>
 </table>
@@ -431,7 +431,7 @@
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><ol class="stack">
   <li class="core"><span class="pos">1</span>
-    <strong>Apple I BASIC, version C</strong> <code>APPLE1_C_core</code></li>
+    <strong>Apple I BASIC C</strong> <code>APPLE1_C_core</code></li>
 </ol>
 <p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
 </div>
@@ -441,206 +441,272 @@
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th></tr></thead>
+<th>Token</th>    <th>Used in</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/quote-300029.html">&#34;</a></td>
+  <tr><td><span class="kw">&#34;</span></td>
+      <td></td>
+<td class="tokens"><code>$28</code> <small>opening quote</small><br><code>$29</code> <small>closing quote</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/hash-300036.html">#</a></td>
+      <td></td>
+<td class="tokens"><code>$17</code> <small>numeric not-equal</small><br><code>$3A</code> <small>string not-equal</small></td><td></td>
+</tr>
+  <tr><td><span class="kw">$</span></td>
+      <td></td>
+<td class="tokens"><code>$40</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">(</span></td>
+      <td></td>
+<td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/INP-300026.html">INP</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SIGN-300025.html">SIGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
+</tr>
+  <tr><td><span class="kw">)</span></td>
+      <td></td>
+<td class="tokens"><code>$72</code></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/INP-300026.html">INP</a><br><a href="../entries/LEN-300028.html">LEN</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SIGN-300025.html">SIGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/star-300031.html">*</a></td>
+      <td></td>
+<td class="tokens"><code>$14</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/plus-300029.html">+</a></td>
+      <td></td>
+<td class="tokens"><code>$12</code> <small>binary</small><br><code>$35</code> <small>unary</small></td><td></td>
+</tr>
+  <tr><td><span class="kw">,</span></td>
+      <td></td>
+<td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small><br><code>$6D</code> <small>in VLIN</small></td><td><a href="../entries/AUTO-300006.html">AUTO</a><br><a href="../entries/DEL-300003.html">DEL</a><br><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a><br><a href="../entries/INPUT-300022.html">INPUT</a><br><a href="../entries/LIST-300001.html">LIST</a><br><a href="../entries/PLOT-300049.html">PLOT</a><br><a href="../entries/PRINT-300010.html">PRINT</a><br><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/minus-300030.html">-</a></td>
+      <td></td>
+<td class="tokens"><code>$13</code> <small>binary</small><br><code>$36</code> <small>unary</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/slash-300032.html">/</a></td>
+      <td></td>
+<td class="tokens"><code>$15</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">:</span></td>
+      <td></td>
+<td class="tokens"><code>$03</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">;</span></td>
+      <td></td>
+<td class="tokens"><code>$45</code> <small>in PRINT before a string</small><br><code>$46</code> <small>in PRINT before a number</small><br><code>$47</code> <small>at the end of PRINT</small></td><td><a href="../entries/PRINT-300010.html">PRINT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-300038.html">&lt;</a></td>
+      <td></td>
+<td class="tokens"><code>$1C</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-eq-300040.html">&lt;=</a></td>
+      <td></td>
+<td class="tokens"><code>$1A</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$1B</code> <small>numeric not-equal</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/eq-300035.html">=</a></td>
+      <td></td>
+<td class="tokens"><code>$16</code> <small>numeric comparison</small><br><code>$39</code> <small>string comparison</small><br><code>$56</code> <small>in FOR</small><br><code>$70</code> <small>string assignment</small><br><code>$71</code> <small>numeric assignment</small></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-300009.html">LET</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/gt-300039.html">&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$19</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/gt-eq-300041.html">&gt;=</a></td>
+      <td></td>
+<td class="tokens"><code>$18</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/ABS-300024.html">ABS</a></td>
+      <td></td>
+<td class="tokens"><code>$31</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/AND-300042.html">AND</a></td>
+      <td></td>
+<td class="tokens"><code>$1D</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">AT</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+      <td></td>
+<td class="tokens"><code>$6B</code> <small>in HLIN</small><br><code>$6E</code> <small>in VLIN</small></td><td><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a><br><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/AUTO-300006.html">AUTO</a></td>
+      <td></td>
+<td class="tokens"><code>$0D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CALL-300017.html">CALL</a></td>
+      <td></td>
+<td class="tokens"><code>$4D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CLR-300005.html">CLR</a></td>
+      <td></td>
+<td class="tokens"><code>$0C</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/COLOR-300055.html">COLOR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+      <td></td>
+<td class="tokens"><code>$3C</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/COLOR-300048.html">COLOR=</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+      <td></td>
+<td class="tokens"><code>$66</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DEL-300003.html">DEL</a></td>
+      <td></td>
+<td class="tokens"><code>$09</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DIM-300014.html">DIM</a></td>
+      <td></td>
+<td class="tokens"><code>$4E</code> <small>first a string</small><br><code>$4F</code> <small>first a numeric array</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/END-300023.html">END</a></td>
+      <td></td>
+<td class="tokens"><code>$51</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">FOR</span></td>
+      <td></td>
+<td class="tokens"><code>$55</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GOSUB-300020.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"><code>$5C</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GOTO-300013.html">GOTO</a></td>
+      <td></td>
+<td class="tokens"><code>$5F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/HIMEM-300056.html">HIMEM</a></td>
+      <td></td>
+<td class="tokens"><code>$3D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/HIMEM-300007.html">HIMEM=</a></td>
+      <td></td>
+<td class="tokens"><code>$10</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">HLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+      <td></td>
+<td class="tokens"><code>$69</code></td><td><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a></td>
+</tr>
+  <tr><td><span class="kw">IF</span></td>
+      <td></td>
+<td class="tokens"><code>$60</code></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INP-300026.html">INP</a></td>
+      <td></td>
+<td class="tokens"><code>$2E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INPUT-300022.html">INPUT</a></td>
+      <td></td>
+<td class="tokens"><code>$52</code> <small>first a string variable</small><br><code>$53</code> <small>with a prompt</small><br><code>$54</code> <small>first a numeric variable</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INPX-300054.html">INPX</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+      <td></td>
+<td class="tokens"><code>$33</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">LEN(</span></td>
+      <td></td>
+<td class="tokens"><code>$3B</code></td><td><a href="../entries/LEN-300028.html">LEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LET-300009.html">LET</a></td>
+      <td></td>
+<td class="tokens"><code>$5E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LIST-300001.html">LIST</a></td>
       <td></td>
-<td class="tokens"><code>$28</code> <small>opening quote</small><br><code>$29</code> <small>closing quote</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/hash-300017.html">#</a></td>
+<td class="tokens"><code>$04</code> <small>with line numbers</small><br><code>$06</code> <small>no argument</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LOMEM-300057.html">LOMEM</a></td>
       <td></td>
-<td class="tokens"><code>$17</code> <small>numeric not-equal</small><br><code>$3A</code> <small>string not-equal</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/S-300041.html">$</a></td>
+<td class="tokens"><code>$3E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LOMEM-300008.html">LOMEM=</a></td>
       <td></td>
-<td class="tokens"><code>$40</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lparen-300027.html">(</a></td>
+<td class="tokens"><code>$11</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/MOD-300033.html">MOD</a></td>
       <td></td>
-<td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/rparen-300066.html">)</a></td>
+<td class="tokens"><code>$1F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NEXT-300019.html">NEXT</a></td>
       <td></td>
-<td class="tokens"><code>$72</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/star-300014.html">*</a></td>
+<td class="tokens"><code>$59</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NOT-300044.html">NOT</a></td>
       <td></td>
-<td class="tokens"><code>$14</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-300012.html">+</a></td>
+<td class="tokens"><code>$37</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/OFF-300047.html">OFF</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
       <td></td>
-<td class="tokens"><code>$12</code> <small>binary</small><br><code>$35</code> <small>unary</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/comma-300003.html">,</a></td>
+<td class="tokens"><code>$0F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/OR-300043.html">OR</a></td>
       <td></td>
-<td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small><br><code>$6D</code> <small>in VLIN</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-300013.html">-</a></td>
+<td class="tokens"><code>$1E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/OUT-300016.html">OUT</a></td>
       <td></td>
-<td class="tokens"><code>$13</code> <small>binary</small><br><code>$36</code> <small>unary</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-300015.html">/</a></td>
+<td class="tokens"><code>$64</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PLOT-300049.html">PLOT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
       <td></td>
-<td class="tokens"><code>$15</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/colon-300001.html">:</a></td>
+<td class="tokens"><code>$67</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PRINT-300010.html">PRINT</a></td>
       <td></td>
-<td class="tokens"><code>$03</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/semicolon-300042.html">;</a></td>
+<td class="tokens"><code>$61</code> <small>first item a string</small><br><code>$62</code> <small>first item a number</small><br><code>$63</code> <small>no items</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/REM-300015.html">REM</a></td>
       <td></td>
-<td class="tokens"><code>$45</code> <small>in PRINT before a string</small><br><code>$46</code> <small>in PRINT before a number</small><br><code>$47</code> <small>at the end of PRINT</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-300022.html">&lt;</a></td>
+<td class="tokens"><code>$5D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RETURN-300021.html">RETURN</a></td>
       <td></td>
-<td class="tokens"><code>$1C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-eq-300020.html">&lt;=</a></td>
+<td class="tokens"><code>$5B</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RND-300027.html">RND</a></td>
       <td></td>
-<td class="tokens"><code>$1A</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-gt-300021.html">&lt;&gt;</a></td>
+<td class="tokens"><code>$2F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RUN-300002.html">RUN</a></td>
       <td></td>
-<td class="tokens"><code>$1B</code> <small>numeric not-equal</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-300016.html">=</a></td>
+<td class="tokens"><code>$07</code> <small>with a line number</small><br><code>$08</code> <small>no argument</small></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SCR-300004.html">SCR</a></td>
       <td></td>
-<td class="tokens"><code>$16</code> <small>numeric comparison</small><br><code>$39</code> <small>string comparison</small><br><code>$56</code> <small>in FOR</small><br><code>$70</code> <small>string assignment</small><br><code>$71</code> <small>numeric assignment</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-300019.html">&gt;</a></td>
+<td class="tokens"><code>$0B</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SIGN-300025.html">SIGN</a></td>
       <td></td>
-<td class="tokens"><code>$19</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-eq-300018.html">&gt;=</a></td>
+<td class="tokens"><code>$30</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">STEP</span></td>
       <td></td>
-<td class="tokens"><code>$18</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-300033.html">ABS</a></td>
+<td class="tokens"><code>$58</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TAB-300011.html">TAB</a></td>
       <td></td>
-<td class="tokens"><code>$31</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/AND-300023.html">AND</a></td>
+<td class="tokens"><code>$50</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">THEN</span></td>
       <td></td>
-<td class="tokens"><code>$1D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/AT-300063.html">AT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+<td class="tokens"><code>$24</code> <small>line number</small><br><code>$25</code> <small>statement</small></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
+</tr>
+  <tr><td><span class="kw">TO</span></td>
       <td></td>
-<td class="tokens"><code>$6B</code> <small>in HLIN</small><br><code>$6E</code> <small>in VLIN</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/AUTO-300008.html">AUTO</a></td>
+<td class="tokens"><code>$57</code><br><code>$65</code> <small>in OUT</small></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/OUT-300016.html">OUT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/USR-300053.html">USR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
       <td></td>
-<td class="tokens"><code>$0D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CALL-300043.html">CALL</a></td>
+<td class="tokens"><code>$32</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">VLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
       <td></td>
-<td class="tokens"><code>$4D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLR-300007.html">CLR</a></td>
+<td class="tokens"><code>$6C</code></td><td><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/VTAB-300052.html">VTAB</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
       <td></td>
-<td class="tokens"><code>$0C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COLOR-300038.html">COLOR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+<td class="tokens"><code>$6F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/caret-300034.html">^</a></td>
       <td></td>
-<td class="tokens"><code>$3C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COLOR-300060.html">COLOR=</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$66</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEL-300005.html">DEL</a></td>
-      <td></td>
-<td class="tokens"><code>$09</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-300044.html">DIM</a></td>
-      <td></td>
-<td class="tokens"><code>$4E</code> <small>first a string</small><br><code>$4F</code> <small>first a numeric array</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-300046.html">END</a></td>
-      <td></td>
-<td class="tokens"><code>$51</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-300048.html">FOR</a></td>
-      <td></td>
-<td class="tokens"><code>$55</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-300053.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"><code>$5C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOTO-300056.html">GOTO</a></td>
-      <td></td>
-<td class="tokens"><code>$5F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/HIMEM-300039.html">HIMEM</a></td>
-      <td></td>
-<td class="tokens"><code>$3D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/HIMEM-300010.html">HIMEM=</a></td>
-      <td></td>
-<td class="tokens"><code>$10</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/HLIN-300062.html">HLIN</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$69</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-300057.html">IF</a></td>
-      <td></td>
-<td class="tokens"><code>$60</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INP-300030.html">INP</a></td>
-      <td></td>
-<td class="tokens"><code>$2E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPUT-300047.html">INPUT</a></td>
-      <td></td>
-<td class="tokens"><code>$52</code> <small>first a string variable</small><br><code>$53</code> <small>with a prompt</small><br><code>$54</code> <small>first a numeric variable</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPX-300035.html">INPX</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$33</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LEN-300037.html">LEN(</a></td>
-      <td></td>
-<td class="tokens"><code>$3B</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-300055.html">LET</a></td>
-      <td></td>
-<td class="tokens"><code>$5E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-300002.html">LIST</a></td>
-      <td></td>
-<td class="tokens"><code>$04</code> <small>with line numbers</small><br><code>$06</code> <small>no argument</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOMEM-300040.html">LOMEM</a></td>
-      <td></td>
-<td class="tokens"><code>$3E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOMEM-300011.html">LOMEM=</a></td>
-      <td></td>
-<td class="tokens"><code>$11</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MOD-300025.html">MOD</a></td>
-      <td></td>
-<td class="tokens"><code>$1F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-300051.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"><code>$59</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NOT-300036.html">NOT</a></td>
-      <td></td>
-<td class="tokens"><code>$37</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OFF-300009.html">OFF</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$0F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OR-300024.html">OR</a></td>
-      <td></td>
-<td class="tokens"><code>$1E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OUT-300059.html">OUT</a></td>
-      <td></td>
-<td class="tokens"><code>$64</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PLOT-300061.html">PLOT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$67</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-300058.html">PRINT</a></td>
-      <td></td>
-<td class="tokens"><code>$61</code> <small>first item a string</small><br><code>$62</code> <small>first item a number</small><br><code>$63</code> <small>no items</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-300054.html">REM</a></td>
-      <td></td>
-<td class="tokens"><code>$5D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-300052.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"><code>$5B</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-300031.html">RND</a></td>
-      <td></td>
-<td class="tokens"><code>$2F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-300004.html">RUN</a></td>
-      <td></td>
-<td class="tokens"><code>$07</code> <small>with a line number</small><br><code>$08</code> <small>no argument</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/SCR-300006.html">SCR</a></td>
-      <td></td>
-<td class="tokens"><code>$0B</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIGN-300032.html">SIGN</a></td>
-      <td></td>
-<td class="tokens"><code>$30</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-300050.html">STEP</a></td>
-      <td></td>
-<td class="tokens"><code>$58</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAB-300045.html">TAB</a></td>
-      <td></td>
-<td class="tokens"><code>$50</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-300028.html">THEN</a></td>
-      <td></td>
-<td class="tokens"><code>$24</code> <small>line number</small><br><code>$25</code> <small>statement</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-300049.html">TO</a></td>
-      <td></td>
-<td class="tokens"><code>$57</code><br><code>$65</code> <small>in OUT</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/USR-300034.html">USR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$32</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/VLIN-300064.html">VLIN</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$6C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/VTAB-300065.html">VTAB</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
-<td class="tokens"><code>$6F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/caret-300026.html">^</a></td>
-      <td></td>
-<td class="tokens"><code>$20</code></td></tr>
+<td class="tokens"><code>$20</code></td><td></td>
+</tr>
   </tbody>
 </table>
 </div>
@@ -664,128 +730,128 @@
       <span class="code-num">$02</span>
     </td>
     <td class="t-used" title="$03 (3) — :">
-<a class="tk" href="../keywords/colon-300001.html">:</a>      <span class="code-num">$03</span>
+<span class="tk">:</span>      <span class="code-num">$03</span>
     </td>
     <td class="t-used" title="$04 (4) — LIST (with line numbers)">
-<a class="tk" href="../keywords/LIST-300002.html">LIST</a>      <span class="code-num">$04</span>
+<a class="tk" href="../entries/LIST-300001.html">LIST</a>      <span class="code-num">$04</span>
     </td>
     <td class="t-used" title="$05 (5) — , (in LIST)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$05</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$05</span>
     </td>
     <td class="t-used" title="$06 (6) — LIST (no argument)">
-<a class="tk" href="../keywords/LIST-300002.html">LIST</a>      <span class="code-num">$06</span>
+<a class="tk" href="../entries/LIST-300001.html">LIST</a>      <span class="code-num">$06</span>
     </td>
     <td class="t-used" title="$07 (7) — RUN (with a line number)">
-<a class="tk" href="../keywords/RUN-300004.html">RUN</a>      <span class="code-num">$07</span>
+<a class="tk" href="../entries/RUN-300002.html">RUN</a>      <span class="code-num">$07</span>
     </td>
     <td class="t-used" title="$08 (8) — RUN (no argument)">
-<a class="tk" href="../keywords/RUN-300004.html">RUN</a>      <span class="code-num">$08</span>
+<a class="tk" href="../entries/RUN-300002.html">RUN</a>      <span class="code-num">$08</span>
     </td>
     <td class="t-used" title="$09 (9) — DEL">
-<a class="tk" href="../keywords/DEL-300005.html">DEL</a>      <span class="code-num">$09</span>
+<a class="tk" href="../entries/DEL-300003.html">DEL</a>      <span class="code-num">$09</span>
     </td>
     <td class="t-used" title="$0A (10) — , (in DEL)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$0A</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$0A</span>
     </td>
     <td class="t-used" title="$0B (11) — SCR">
-<a class="tk" href="../keywords/SCR-300006.html">SCR</a>      <span class="code-num">$0B</span>
+<a class="tk" href="../entries/SCR-300004.html">SCR</a>      <span class="code-num">$0B</span>
     </td>
     <td class="t-used" title="$0C (12) — CLR">
-<a class="tk" href="../keywords/CLR-300007.html">CLR</a>      <span class="code-num">$0C</span>
+<a class="tk" href="../entries/CLR-300005.html">CLR</a>      <span class="code-num">$0C</span>
     </td>
     <td class="t-used" title="$0D (13) — AUTO">
-<a class="tk" href="../keywords/AUTO-300008.html">AUTO</a>      <span class="code-num">$0D</span>
+<a class="tk" href="../entries/AUTO-300006.html">AUTO</a>      <span class="code-num">$0D</span>
     </td>
     <td class="t-used" title="$0E (14) — , (in AUTO)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$0E</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$0E</span>
     </td>
     <td class="t-unimpl" title="$0F (15) — OFF — not implemented">
-<a class="tk" href="../keywords/OFF-300009.html">OFF</a>      <span class="code-num">$0F</span>
+<a class="tk" href="../entries/OFF-300047.html">OFF</a>      <span class="code-num">$0F</span>
     </td>
   </tr>
   <tr><th>1_</th>
     <td class="t-used" title="$10 (16) — HIMEM=">
-<a class="tk" href="../keywords/HIMEM-300010.html">HIMEM=</a>      <span class="code-num">$10</span>
+<a class="tk" href="../entries/HIMEM-300007.html">HIMEM=</a>      <span class="code-num">$10</span>
     </td>
     <td class="t-used" title="$11 (17) — LOMEM=">
-<a class="tk" href="../keywords/LOMEM-300011.html">LOMEM=</a>      <span class="code-num">$11</span>
+<a class="tk" href="../entries/LOMEM-300008.html">LOMEM=</a>      <span class="code-num">$11</span>
     </td>
     <td class="t-used" title="$12 (18) — + (binary)">
-<a class="tk" href="../keywords/plus-300012.html">+</a>      <span class="code-num">$12</span>
+<a class="tk" href="../entries/plus-300029.html">+</a>      <span class="code-num">$12</span>
     </td>
     <td class="t-used" title="$13 (19) — - (binary)">
-<a class="tk" href="../keywords/minus-300013.html">-</a>      <span class="code-num">$13</span>
+<a class="tk" href="../entries/minus-300030.html">-</a>      <span class="code-num">$13</span>
     </td>
     <td class="t-used" title="$14 (20) — *">
-<a class="tk" href="../keywords/star-300014.html">*</a>      <span class="code-num">$14</span>
+<a class="tk" href="../entries/star-300031.html">*</a>      <span class="code-num">$14</span>
     </td>
     <td class="t-used" title="$15 (21) — /">
-<a class="tk" href="../keywords/slash-300015.html">/</a>      <span class="code-num">$15</span>
+<a class="tk" href="../entries/slash-300032.html">/</a>      <span class="code-num">$15</span>
     </td>
     <td class="t-used" title="$16 (22) — = (numeric comparison)">
-<a class="tk" href="../keywords/eq-300016.html">=</a>      <span class="code-num">$16</span>
+<a class="tk" href="../entries/eq-300035.html">=</a>      <span class="code-num">$16</span>
     </td>
     <td class="t-used" title="$17 (23) — # (numeric not-equal)">
-<a class="tk" href="../keywords/hash-300017.html">#</a>      <span class="code-num">$17</span>
+<a class="tk" href="../entries/hash-300036.html">#</a>      <span class="code-num">$17</span>
     </td>
     <td class="t-used" title="$18 (24) — &gt;=">
-<a class="tk" href="../keywords/gt-eq-300018.html">&gt;=</a>      <span class="code-num">$18</span>
+<a class="tk" href="../entries/gt-eq-300041.html">&gt;=</a>      <span class="code-num">$18</span>
     </td>
     <td class="t-used" title="$19 (25) — &gt;">
-<a class="tk" href="../keywords/gt-300019.html">&gt;</a>      <span class="code-num">$19</span>
+<a class="tk" href="../entries/gt-300039.html">&gt;</a>      <span class="code-num">$19</span>
     </td>
     <td class="t-used" title="$1A (26) — &lt;=">
-<a class="tk" href="../keywords/lt-eq-300020.html">&lt;=</a>      <span class="code-num">$1A</span>
+<a class="tk" href="../entries/lt-eq-300040.html">&lt;=</a>      <span class="code-num">$1A</span>
     </td>
     <td class="t-used" title="$1B (27) — &lt;&gt; (numeric not-equal)">
-<a class="tk" href="../keywords/lt-gt-300021.html">&lt;&gt;</a>      <span class="code-num">$1B</span>
+<a class="tk" href="../entries/lt-gt-300037.html">&lt;&gt;</a>      <span class="code-num">$1B</span>
     </td>
     <td class="t-used" title="$1C (28) — &lt;">
-<a class="tk" href="../keywords/lt-300022.html">&lt;</a>      <span class="code-num">$1C</span>
+<a class="tk" href="../entries/lt-300038.html">&lt;</a>      <span class="code-num">$1C</span>
     </td>
     <td class="t-used" title="$1D (29) — AND">
-<a class="tk" href="../keywords/AND-300023.html">AND</a>      <span class="code-num">$1D</span>
+<a class="tk" href="../entries/AND-300042.html">AND</a>      <span class="code-num">$1D</span>
     </td>
     <td class="t-used" title="$1E (30) — OR">
-<a class="tk" href="../keywords/OR-300024.html">OR</a>      <span class="code-num">$1E</span>
+<a class="tk" href="../entries/OR-300043.html">OR</a>      <span class="code-num">$1E</span>
     </td>
     <td class="t-used" title="$1F (31) — MOD">
-<a class="tk" href="../keywords/MOD-300025.html">MOD</a>      <span class="code-num">$1F</span>
+<a class="tk" href="../entries/MOD-300033.html">MOD</a>      <span class="code-num">$1F</span>
     </td>
   </tr>
   <tr><th>2_</th>
     <td class="t-used" title="$20 (32) — ^">
-<a class="tk" href="../keywords/caret-300026.html">^</a>      <span class="code-num">$20</span>
+<a class="tk" href="../entries/caret-300034.html">^</a>      <span class="code-num">$20</span>
     </td>
     <td class="t-free" title="$21 (33) — no token">
       <span class="code-num">$21</span>
     </td>
     <td class="t-used" title="$22 (34) — ( (after a string name in DIM)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$22</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$22</span>
     </td>
     <td class="t-used" title="$23 (35) — , (between the substring limits)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$23</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$23</span>
     </td>
     <td class="t-used" title="$24 (36) — THEN (line number)">
-<a class="tk" href="../keywords/THEN-300028.html">THEN</a>      <span class="code-num">$24</span>
+<a class="tk" href="../entries/IF-THEN-300012.html" title="Used in IF...THEN">THEN</a>      <span class="code-num">$24</span>
     </td>
     <td class="t-used" title="$25 (37) — THEN (statement)">
-<a class="tk" href="../keywords/THEN-300028.html">THEN</a>      <span class="code-num">$25</span>
+<a class="tk" href="../entries/IF-THEN-300012.html" title="Used in IF...THEN">THEN</a>      <span class="code-num">$25</span>
     </td>
     <td class="t-used" title="$26 (38) — , (in INPUT before a string)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$26</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$26</span>
     </td>
     <td class="t-used" title="$27 (39) — , (in INPUT before a number)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$27</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$27</span>
     </td>
     <td class="t-used" title="$28 (40) — &#34; (opening quote)">
-<a class="tk" href="../keywords/quote-300029.html">&#34;</a>      <span class="code-num">$28</span>
+<span class="tk">&#34;</span>      <span class="code-num">$28</span>
     </td>
     <td class="t-used" title="$29 (41) — &#34; (closing quote)">
-<a class="tk" href="../keywords/quote-300029.html">&#34;</a>      <span class="code-num">$29</span>
+<span class="tk">&#34;</span>      <span class="code-num">$29</span>
     </td>
     <td class="t-used" title="$2A (42) — ( (substring source)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$2A</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$2A</span>
     </td>
     <td class="t-free" title="$2B (43) — no token">
       <span class="code-num">$2B</span>
@@ -794,95 +860,95 @@
       <span class="code-num">$2C</span>
     </td>
     <td class="t-used" title="$2D (45) — ( (numeric array subscript)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$2D</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$2D</span>
     </td>
     <td class="t-used" title="$2E (46) — INP">
-<a class="tk" href="../keywords/INP-300030.html">INP</a>      <span class="code-num">$2E</span>
+<a class="tk" href="../entries/INP-300026.html">INP</a>      <span class="code-num">$2E</span>
     </td>
     <td class="t-used" title="$2F (47) — RND">
-<a class="tk" href="../keywords/RND-300031.html">RND</a>      <span class="code-num">$2F</span>
+<a class="tk" href="../entries/RND-300027.html">RND</a>      <span class="code-num">$2F</span>
     </td>
   </tr>
   <tr><th>3_</th>
     <td class="t-used" title="$30 (48) — SIGN">
-<a class="tk" href="../keywords/SIGN-300032.html">SIGN</a>      <span class="code-num">$30</span>
+<a class="tk" href="../entries/SIGN-300025.html">SIGN</a>      <span class="code-num">$30</span>
     </td>
     <td class="t-used" title="$31 (49) — ABS">
-<a class="tk" href="../keywords/ABS-300033.html">ABS</a>      <span class="code-num">$31</span>
+<a class="tk" href="../entries/ABS-300024.html">ABS</a>      <span class="code-num">$31</span>
     </td>
     <td class="t-unimpl" title="$32 (50) — USR — not implemented">
-<a class="tk" href="../keywords/USR-300034.html">USR</a>      <span class="code-num">$32</span>
+<a class="tk" href="../entries/USR-300053.html">USR</a>      <span class="code-num">$32</span>
     </td>
     <td class="t-unimpl" title="$33 (51) — INPX — not implemented">
-<a class="tk" href="../keywords/INPX-300035.html">INPX</a>      <span class="code-num">$33</span>
+<a class="tk" href="../entries/INPX-300054.html">INPX</a>      <span class="code-num">$33</span>
     </td>
     <td class="t-used" title="$34 (52) — ( (after a numeric array name in DIM)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$34</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$34</span>
     </td>
     <td class="t-used" title="$35 (53) — + (unary)">
-<a class="tk" href="../keywords/plus-300012.html">+</a>      <span class="code-num">$35</span>
+<a class="tk" href="../entries/plus-300029.html">+</a>      <span class="code-num">$35</span>
     </td>
     <td class="t-used" title="$36 (54) — - (unary)">
-<a class="tk" href="../keywords/minus-300013.html">-</a>      <span class="code-num">$36</span>
+<a class="tk" href="../entries/minus-300030.html">-</a>      <span class="code-num">$36</span>
     </td>
     <td class="t-used" title="$37 (55) — NOT">
-<a class="tk" href="../keywords/NOT-300036.html">NOT</a>      <span class="code-num">$37</span>
+<a class="tk" href="../entries/NOT-300044.html">NOT</a>      <span class="code-num">$37</span>
     </td>
     <td class="t-used" title="$38 (56) — ( (in a numeric expression)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$38</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$38</span>
     </td>
     <td class="t-used" title="$39 (57) — = (string comparison)">
-<a class="tk" href="../keywords/eq-300016.html">=</a>      <span class="code-num">$39</span>
+<a class="tk" href="../entries/eq-300035.html">=</a>      <span class="code-num">$39</span>
     </td>
     <td class="t-used" title="$3A (58) — # (string not-equal)">
-<a class="tk" href="../keywords/hash-300017.html">#</a>      <span class="code-num">$3A</span>
+<a class="tk" href="../entries/hash-300036.html">#</a>      <span class="code-num">$3A</span>
     </td>
     <td class="t-used" title="$3B (59) — LEN(">
-<a class="tk" href="../keywords/LEN-300037.html">LEN(</a>      <span class="code-num">$3B</span>
+<a class="tk" href="../entries/LEN-300028.html" title="Used in LEN">LEN(</a>      <span class="code-num">$3B</span>
     </td>
     <td class="t-unimpl" title="$3C (60) — COLOR — not implemented">
-<a class="tk" href="../keywords/COLOR-300038.html">COLOR</a>      <span class="code-num">$3C</span>
+<a class="tk" href="../entries/COLOR-300055.html">COLOR</a>      <span class="code-num">$3C</span>
     </td>
     <td class="t-used" title="$3D (61) — HIMEM">
-<a class="tk" href="../keywords/HIMEM-300039.html">HIMEM</a>      <span class="code-num">$3D</span>
+<a class="tk" href="../entries/HIMEM-300056.html">HIMEM</a>      <span class="code-num">$3D</span>
     </td>
     <td class="t-used" title="$3E (62) — LOMEM">
-<a class="tk" href="../keywords/LOMEM-300040.html">LOMEM</a>      <span class="code-num">$3E</span>
+<a class="tk" href="../entries/LOMEM-300057.html">LOMEM</a>      <span class="code-num">$3E</span>
     </td>
     <td class="t-used" title="$3F (63) — ( (after a function name)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$3F</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$3F</span>
     </td>
   </tr>
   <tr><th>4_</th>
     <td class="t-used" title="$40 (64) — $">
-<a class="tk" href="../keywords/S-300041.html">$</a>      <span class="code-num">$40</span>
+<span class="tk">$</span>      <span class="code-num">$40</span>
     </td>
     <td class="t-free" title="$41 (65) — no token">
       <span class="code-num">$41</span>
     </td>
     <td class="t-used" title="$42 (66) — ( (substring destination)">
-<a class="tk" href="../keywords/lparen-300027.html">(</a>      <span class="code-num">$42</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LET, RND and others">(</a>      <span class="code-num">$42</span>
     </td>
     <td class="t-used" title="$43 (67) — , (in DIM before a string)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$43</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$43</span>
     </td>
     <td class="t-used" title="$44 (68) — , (in DIM before a numeric array)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$44</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$44</span>
     </td>
     <td class="t-used" title="$45 (69) — ; (in PRINT before a string)">
-<a class="tk" href="../keywords/semicolon-300042.html">;</a>      <span class="code-num">$45</span>
+<a class="tk" href="../entries/PRINT-300010.html" title="Used in PRINT">;</a>      <span class="code-num">$45</span>
     </td>
     <td class="t-used" title="$46 (70) — ; (in PRINT before a number)">
-<a class="tk" href="../keywords/semicolon-300042.html">;</a>      <span class="code-num">$46</span>
+<a class="tk" href="../entries/PRINT-300010.html" title="Used in PRINT">;</a>      <span class="code-num">$46</span>
     </td>
     <td class="t-used" title="$47 (71) — ; (at the end of PRINT)">
-<a class="tk" href="../keywords/semicolon-300042.html">;</a>      <span class="code-num">$47</span>
+<a class="tk" href="../entries/PRINT-300010.html" title="Used in PRINT">;</a>      <span class="code-num">$47</span>
     </td>
     <td class="t-used" title="$48 (72) — , (in PRINT before a string)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$48</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$48</span>
     </td>
     <td class="t-used" title="$49 (73) — , (in PRINT before a number)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$49</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$49</span>
     </td>
     <td class="t-free" title="$4A (74) — no token">
       <span class="code-num">$4A</span>
@@ -894,124 +960,124 @@
       <span class="code-num">$4C</span>
     </td>
     <td class="t-used" title="$4D (77) — CALL">
-<a class="tk" href="../keywords/CALL-300043.html">CALL</a>      <span class="code-num">$4D</span>
+<a class="tk" href="../entries/CALL-300017.html">CALL</a>      <span class="code-num">$4D</span>
     </td>
     <td class="t-used" title="$4E (78) — DIM (first a string)">
-<a class="tk" href="../keywords/DIM-300044.html">DIM</a>      <span class="code-num">$4E</span>
+<a class="tk" href="../entries/DIM-300014.html">DIM</a>      <span class="code-num">$4E</span>
     </td>
     <td class="t-used" title="$4F (79) — DIM (first a numeric array)">
-<a class="tk" href="../keywords/DIM-300044.html">DIM</a>      <span class="code-num">$4F</span>
+<a class="tk" href="../entries/DIM-300014.html">DIM</a>      <span class="code-num">$4F</span>
     </td>
   </tr>
   <tr><th>5_</th>
     <td class="t-used" title="$50 (80) — TAB">
-<a class="tk" href="../keywords/TAB-300045.html">TAB</a>      <span class="code-num">$50</span>
+<a class="tk" href="../entries/TAB-300011.html">TAB</a>      <span class="code-num">$50</span>
     </td>
     <td class="t-used" title="$51 (81) — END">
-<a class="tk" href="../keywords/END-300046.html">END</a>      <span class="code-num">$51</span>
+<a class="tk" href="../entries/END-300023.html">END</a>      <span class="code-num">$51</span>
     </td>
     <td class="t-used" title="$52 (82) — INPUT (first a string variable)">
-<a class="tk" href="../keywords/INPUT-300047.html">INPUT</a>      <span class="code-num">$52</span>
+<a class="tk" href="../entries/INPUT-300022.html">INPUT</a>      <span class="code-num">$52</span>
     </td>
     <td class="t-used" title="$53 (83) — INPUT (with a prompt)">
-<a class="tk" href="../keywords/INPUT-300047.html">INPUT</a>      <span class="code-num">$53</span>
+<a class="tk" href="../entries/INPUT-300022.html">INPUT</a>      <span class="code-num">$53</span>
     </td>
     <td class="t-used" title="$54 (84) — INPUT (first a numeric variable)">
-<a class="tk" href="../keywords/INPUT-300047.html">INPUT</a>      <span class="code-num">$54</span>
+<a class="tk" href="../entries/INPUT-300022.html">INPUT</a>      <span class="code-num">$54</span>
     </td>
     <td class="t-used" title="$55 (85) — FOR">
-<a class="tk" href="../keywords/FOR-300048.html">FOR</a>      <span class="code-num">$55</span>
+<a class="tk" href="../entries/FOR-TO-STEP-300018.html" title="Used in FOR...TO...STEP">FOR</a>      <span class="code-num">$55</span>
     </td>
     <td class="t-used" title="$56 (86) — = (in FOR)">
-<a class="tk" href="../keywords/eq-300016.html">=</a>      <span class="code-num">$56</span>
+<a class="tk" href="../entries/eq-300035.html">=</a>      <span class="code-num">$56</span>
     </td>
     <td class="t-used" title="$57 (87) — TO">
-<a class="tk" href="../keywords/TO-300049.html">TO</a>      <span class="code-num">$57</span>
+<a class="tk" href="#keywords" data-panel title="Used in FOR...TO...STEP, OUT">TO</a>      <span class="code-num">$57</span>
     </td>
     <td class="t-used" title="$58 (88) — STEP">
-<a class="tk" href="../keywords/STEP-300050.html">STEP</a>      <span class="code-num">$58</span>
+<a class="tk" href="../entries/FOR-TO-STEP-300018.html" title="Used in FOR...TO...STEP">STEP</a>      <span class="code-num">$58</span>
     </td>
     <td class="t-used" title="$59 (89) — NEXT">
-<a class="tk" href="../keywords/NEXT-300051.html">NEXT</a>      <span class="code-num">$59</span>
+<a class="tk" href="../entries/NEXT-300019.html">NEXT</a>      <span class="code-num">$59</span>
     </td>
     <td class="t-used" title="$5A (90) — , (in NEXT)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$5A</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$5A</span>
     </td>
     <td class="t-used" title="$5B (91) — RETURN">
-<a class="tk" href="../keywords/RETURN-300052.html">RETURN</a>      <span class="code-num">$5B</span>
+<a class="tk" href="../entries/RETURN-300021.html">RETURN</a>      <span class="code-num">$5B</span>
     </td>
     <td class="t-used" title="$5C (92) — GOSUB">
-<a class="tk" href="../keywords/GOSUB-300053.html">GOSUB</a>      <span class="code-num">$5C</span>
+<a class="tk" href="../entries/GOSUB-300020.html">GOSUB</a>      <span class="code-num">$5C</span>
     </td>
     <td class="t-used" title="$5D (93) — REM">
-<a class="tk" href="../keywords/REM-300054.html">REM</a>      <span class="code-num">$5D</span>
+<a class="tk" href="../entries/REM-300015.html">REM</a>      <span class="code-num">$5D</span>
     </td>
     <td class="t-used" title="$5E (94) — LET">
-<a class="tk" href="../keywords/LET-300055.html">LET</a>      <span class="code-num">$5E</span>
+<a class="tk" href="../entries/LET-300009.html">LET</a>      <span class="code-num">$5E</span>
     </td>
     <td class="t-used" title="$5F (95) — GOTO">
-<a class="tk" href="../keywords/GOTO-300056.html">GOTO</a>      <span class="code-num">$5F</span>
+<a class="tk" href="../entries/GOTO-300013.html">GOTO</a>      <span class="code-num">$5F</span>
     </td>
   </tr>
   <tr><th>6_</th>
     <td class="t-used" title="$60 (96) — IF">
-<a class="tk" href="../keywords/IF-300057.html">IF</a>      <span class="code-num">$60</span>
+<a class="tk" href="../entries/IF-THEN-300012.html" title="Used in IF...THEN">IF</a>      <span class="code-num">$60</span>
     </td>
     <td class="t-used" title="$61 (97) — PRINT (first item a string)">
-<a class="tk" href="../keywords/PRINT-300058.html">PRINT</a>      <span class="code-num">$61</span>
+<a class="tk" href="../entries/PRINT-300010.html">PRINT</a>      <span class="code-num">$61</span>
     </td>
     <td class="t-used" title="$62 (98) — PRINT (first item a number)">
-<a class="tk" href="../keywords/PRINT-300058.html">PRINT</a>      <span class="code-num">$62</span>
+<a class="tk" href="../entries/PRINT-300010.html">PRINT</a>      <span class="code-num">$62</span>
     </td>
     <td class="t-used" title="$63 (99) — PRINT (no items)">
-<a class="tk" href="../keywords/PRINT-300058.html">PRINT</a>      <span class="code-num">$63</span>
+<a class="tk" href="../entries/PRINT-300010.html">PRINT</a>      <span class="code-num">$63</span>
     </td>
     <td class="t-used" title="$64 (100) — OUT">
-<a class="tk" href="../keywords/OUT-300059.html">OUT</a>      <span class="code-num">$64</span>
+<a class="tk" href="../entries/OUT-300016.html">OUT</a>      <span class="code-num">$64</span>
     </td>
     <td class="t-used" title="$65 (101) — TO (in OUT)">
-<a class="tk" href="../keywords/TO-300049.html">TO</a>      <span class="code-num">$65</span>
+<a class="tk" href="#keywords" data-panel title="Used in FOR...TO...STEP, OUT">TO</a>      <span class="code-num">$65</span>
     </td>
     <td class="t-unimpl" title="$66 (102) — COLOR= — not implemented">
-<a class="tk" href="../keywords/COLOR-300060.html">COLOR=</a>      <span class="code-num">$66</span>
+<a class="tk" href="../entries/COLOR-300048.html">COLOR=</a>      <span class="code-num">$66</span>
     </td>
     <td class="t-unimpl" title="$67 (103) — PLOT — not implemented">
-<a class="tk" href="../keywords/PLOT-300061.html">PLOT</a>      <span class="code-num">$67</span>
+<a class="tk" href="../entries/PLOT-300049.html">PLOT</a>      <span class="code-num">$67</span>
     </td>
     <td class="t-used" title="$68 (104) — , (in PLOT)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$68</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$68</span>
     </td>
     <td class="t-unimpl" title="$69 (105) — HLIN — not implemented">
-<a class="tk" href="../keywords/HLIN-300062.html">HLIN</a>      <span class="code-num">$69</span>
+<a class="tk" href="../entries/HLIN-AT-300050.html" title="Used in HLIN...AT">HLIN</a>      <span class="code-num">$69</span>
     </td>
     <td class="t-used" title="$6A (106) — , (in HLIN)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$6A</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$6A</span>
     </td>
     <td class="t-unimpl" title="$6B (107) — AT (in HLIN) — not implemented">
-<a class="tk" href="../keywords/AT-300063.html">AT</a>      <span class="code-num">$6B</span>
+<a class="tk" href="#keywords" data-panel title="Used in HLIN...AT, VLIN...AT">AT</a>      <span class="code-num">$6B</span>
     </td>
     <td class="t-unimpl" title="$6C (108) — VLIN — not implemented">
-<a class="tk" href="../keywords/VLIN-300064.html">VLIN</a>      <span class="code-num">$6C</span>
+<a class="tk" href="../entries/VLIN-AT-300051.html" title="Used in VLIN...AT">VLIN</a>      <span class="code-num">$6C</span>
     </td>
     <td class="t-used" title="$6D (109) — , (in VLIN)">
-<a class="tk" href="../keywords/comma-300003.html">,</a>      <span class="code-num">$6D</span>
+<a class="tk" href="#keywords" data-panel title="Used in AUTO, DEL, HLIN...AT, INPUT, LIST, PLOT and others">,</a>      <span class="code-num">$6D</span>
     </td>
     <td class="t-unimpl" title="$6E (110) — AT (in VLIN) — not implemented">
-<a class="tk" href="../keywords/AT-300063.html">AT</a>      <span class="code-num">$6E</span>
+<a class="tk" href="#keywords" data-panel title="Used in HLIN...AT, VLIN...AT">AT</a>      <span class="code-num">$6E</span>
     </td>
     <td class="t-unimpl" title="$6F (111) — VTAB — not implemented">
-<a class="tk" href="../keywords/VTAB-300065.html">VTAB</a>      <span class="code-num">$6F</span>
+<a class="tk" href="../entries/VTAB-300052.html">VTAB</a>      <span class="code-num">$6F</span>
     </td>
   </tr>
   <tr><th>7_</th>
     <td class="t-used" title="$70 (112) — = (string assignment)">
-<a class="tk" href="../keywords/eq-300016.html">=</a>      <span class="code-num">$70</span>
+<a class="tk" href="../entries/eq-300035.html">=</a>      <span class="code-num">$70</span>
     </td>
     <td class="t-used" title="$71 (113) — = (numeric assignment)">
-<a class="tk" href="../keywords/eq-300016.html">=</a>      <span class="code-num">$71</span>
+<a class="tk" href="../entries/eq-300035.html">=</a>      <span class="code-num">$71</span>
     </td>
     <td class="t-used" title="$72 (114) — )">
-<a class="tk" href="../keywords/rparen-300066.html">)</a>      <span class="code-num">$72</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, DIM, INP, LEN, LET and others">)</a>      <span class="code-num">$72</span>
     </td>
     <td class="t-free" title="$73 (115) — no token">
       <span class="code-num">$73</span>
@@ -2168,7 +2234,7 @@
     <td class="g-printable typed ev-inferred" title="222 ($DE) — ^ — screen code 222 — U+005E CIRCUMFLEX ACCENT — typed with: SHIFT + N — inferred, not tested">
 <canvas data-b="0000001028440000"></canvas>      <span class="code-num">222</span>
     </td>
-    <td class="g-control typed ev-inferred" title="223 ($DF) — _ — U+005F LOW LINE — control: Backspace: erases the last character typed (BASIC and the monitor) — typed with: SHIFT + (blank key at X4/Y3) — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="223 ($DF) — _ — U+005F LOW LINE — control: Backspace: erases the last character typed (BASIC and the monitor) — typed with: SHIFT + Blank key — inferred, not tested">
 <span class="token">ctrl</span>
       <span class="code-num">223</span>
     </td>
@@ -3241,7 +3307,7 @@
     <td class="k-free" title="X 1, Y 3, shift — no key"></td>
     <td class="k-free" title="X 2, Y 3, shift — no key"></td>
     <td class="k-used" title="X 3, Y 3, shift — P → software code 192 ($C0), read with KBD ($D010) — ASCII $40 @."><canvas data-b="003844545C58403C"></canvas><span class="kk">P</span><span class="kv">192</span></td>
-    <td class="k-used" title="X 4, Y 3, shift — (blank key at X4/Y3) → software code 223 ($DF), read with KBD ($D010) — Not on the board: A key switch fitted at X4/Y3 gives $5F (underscore) with Shift: the Datanetics Rev B has no key for it, so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]). The ROM gives ASCII $5F with Shift."><canvas data-b="000000000000007C"></canvas><span class="kk">(blank key at X4/Y3)</span><span class="kv">223</span></td>
+    <td class="k-used" title="X 4, Y 3, shift — Blank key → software code 223 ($DF), read with KBD ($D010) — The blank key at X4/Y3 is not on the board: A key switch fitted at X4/Y3 gives $5F (underscore) with Shift: the Datanetics Rev B has no key for it, so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]). The ROM gives ASCII $5F with Shift."><canvas data-b="000000000000007C"></canvas><span class="kk">Blank key</span><span class="kv">223</span></td>
     <td class="k-used" title="X 5, Y 3, shift — Y → software code 217 ($D9), read with KBD ($D010) — ASCII $59 Y."><canvas data-b="0044442810101010"></canvas><span class="kk">Y</span><span class="kv">217</span></td>
     <td class="k-used" title="X 6, Y 3, shift — T → software code 212 ($D4), read with KBD ($D010) — ASCII $54 T."><canvas data-b="007C101010101010"></canvas><span class="kk">T</span><span class="kv">212</span></td>
     <td class="k-free" title="X 7, Y 3, shift — no key"></td>
@@ -3868,13 +3934,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 57 of 57 entries have at least one usage example; 76 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 57 of 57 entries have at least one usage example; 79 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
-<script src="../static/dialect.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/dialect.js?v=1797202651"></script>
 </body>
 </html>

@@ -30,3 +30,6 @@ data/sources/unicode/x-zx80.txt
 !data/sources/altair/*_memory_map.md
 !data/sources/dartmouth/*.md
 !data/sources/dartmouth/DTSS-Win_LOG_*.txt
+
+# Inbox: record of the messages each chat has read (local)
+docs/_inbox/_seen/

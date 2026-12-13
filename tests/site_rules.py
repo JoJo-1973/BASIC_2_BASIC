@@ -1,6 +1,7 @@
 """Checks of the rules in docs/STYLE_SITE.md on the generated site. Usage: python tests/site_rules.py [site_folder]
 Prints only the violations (and "OK" when there are none). Every new rule of the style file gets a check here."""
 import re
+import html as html_mod
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -364,9 +365,409 @@ def check_text_everywhere():
                 fail(rule, rel, "%s (%d times), e.g. '%s'" % (msg, len(ms), re.sub(r"\s+", " ", text[max(0, m.start() - 40):m.end() + 20]).strip()))
 
 
+ANSWER_LIKE = re.compile(r"[A-Z][A-Z .]{2,}--|\bREADY\.?$|\bNEW OR OLD\b|\bUSER NUMBER\b")
+
+
+def check_audit():
+    """Audit of the machine pages (rules G7, G10, G15, T3): the dialogue with the computer is one dialogue block, the answers of
+    the computer are marks, no raw markup in a code mark, no typographic slip (double full stop, empty parentheses)."""
+    for path in sorted((SITE / "machines").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        text = re.sub(r'<span class="ref-tip">.*?</span>', "", text, flags=re.S)
+        text = re.sub(r"<!--.*?-->|<script.*?</script>|<style.*?</style>", "", text, flags=re.S)
+        rel = str(path.relative_to(SITE))
+        for m in re.finditer(r"<code>([^<]*)</code>", text):
+            c = html_mod.unescape(m.group(1))
+            if ANSWER_LIKE.search(c):
+                fail("G15", rel, "answer of the computer or dialogue in a code mark (use {{answer}} or a dialogue block): '%s'" % c[:70])
+            if re.search(r"`|\{\{|\}\}|\[\[\w", c):
+                fail("T3", rel, "raw markup in a code mark: '%s'" % c[:70])
+        caps = {}
+        for k in re.findall(r"<kbd[^>]*>([^<]*)</kbd>", text):
+            k = html_mod.unescape(k).strip()
+            if k.startswith("("):
+                fail("G8", rel, "a key cap holds a description, not the name of a key: '%s'" % k)
+            caps.setdefault(k.upper(), set()).add(k)
+        for k, names in caps.items():
+            if len(names) > 1:
+                fail("G8", rel, "the same key written in two ways: %s" % ", ".join(sorted(names)))
+        plain = re.sub(r"<pre[^>]*>.*?</pre>|<(?:code|samp|kbd)[^>]*>.*?</(?:code|samp|kbd)>", "\u0001", text, flags=re.S)
+        plain = re.sub(r"<[^>]+>", "", plain)
+        plain = html_mod.unescape(plain)
+        for m in re.finditer(r"\bREADY\b|\bUSER NUMBER\b|\bNEW OR OLD\b|\bSORRY\b", plain):
+            fail("G10", rel, "answer of the computer not marked ({{...}}): '%s'" % re.sub(r"\s+", " ", plain[max(0, m.start() - 30):m.end() + 20]))
+        for rx, msg in ((r"(?<!\.)\.\.(?!\.)", "double full stop"), (r"\(\s*[,;.]", "parenthesis opened and closed with nothing"),
+                        (r"\(\s*\)", "empty parentheses"), (r"\s[,;]\s", "space before a comma")):
+            for m in re.finditer(rx, plain):
+                fail("T5", rel, "%s: '%s'" % (msg, re.sub(r"\s+", " ", plain[max(0, m.start() - 40):m.end() + 25])))
+
+
+def check_entries():
+    """Rule A7 (header of the entry page): class (with the type for the operators), description, Usage, Layer and Dialects are
+    always there and filled; the description holds no reference to external sources and does not repeat what other fields say."""
+    ext = re.compile(r"\bmanuals?\b|\bp\. ?\d|\[\d+\]|Wikipedia|https?:|\btable \d+(\.\d+)+", re.I)
+    rep = re.compile(r"cannot be executed directly|not (allowed|possible) in direct mode|only (in|inside) (a )?program|direct mode only|at least once", re.I)
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        m = re.search(r'<h1>.*?<span class="category">([^<]*)</span>', text, flags=re.S)
+        if not m:
+            fail("A7", rel, "no class (Statement, Function, Operator...) next to the name")
+        elif m.group(1).startswith("Operator") and " · " not in m.group(1):
+            fail("A7", rel, "operator without its type (Relational, String...)")
+        d = re.search(r'<div class="subtitle md">(.*?)</div>', text, flags=re.S)
+        if not d:
+            fail("A7", rel, "no description")
+        else:
+            plain = html_mod.unescape(re.sub(r"<[^>]+>", "", d.group(1)))
+            for rx, msg in ((ext, "reference to an external source in the description"),
+                            (rep, "the description repeats what Usage or the syntax say")):
+                mm = rx.search(plain)
+                if mm:
+                    fail("A7", rel, "%s: '%s'" % (msg, plain[max(0, mm.start() - 30):mm.end() + 25].replace("\n", " ")))
+        facts = re.search(r'<dl class="facts">(.*?)</dl>', text, flags=re.S)
+        facts = facts.group(1) if facts else ""
+        for label in ("Usage", "Layer", "Dialects"):
+            row = re.search(r"<dt>%s</dt><dd>(.*?)</dd>" % label, facts, flags=re.S)
+            if not row or not row.group(1).strip() or 'class="tag warning"' in row.group(1):
+                fail("A7", rel, "%s missing or not valued" % label)
+
+
+FORMULAIC_FOR = ["var", "start", "limit", "incr"]
+FORMULAIC_FOR_DESC = ["Loop control variable.", "Initial value.", "Final value.", "Increment; defaults to 1 if STEP is omitted."]
+
+
+def check_syntax_section():
+    """Rule A8 (section Syntax of the entry page): the reference to the manual is a mark [n]; the parameters have descriptive names
+    without spaces; Type is filled; Allowed values holds only the values (Whole range when all the values of the type are allowed);
+    Description is a full sentence; the notes are a numbered list."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for m in re.finditer(r'<p class="manual">(.*?)</p>', text, flags=re.S):
+            if 'class="ref"' not in m.group(1) and 'class="ref' not in m.group(1):
+                fail("A8", rel, "the manual is cited without a reference [n]")
+        for form in re.finditer(r'<table class="parameters">(.*?)</table>', text, flags=re.S):
+            names = []
+            descs = []
+            for row in re.findall(r"<tr>(.*?)</tr>", form.group(1), flags=re.S):
+                cells = re.findall(r"<td>(.*?)</td>", row, flags=re.S)
+                if len(cells) != 4:
+                    continue
+                clean = [html_mod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip() for c in cells]
+                name, typ, allowed, desc = clean
+                mn = re.search(r'<code class="par">([^<]*)</code>', cells[0])
+                name = html_mod.unescape(mn.group(1)).strip() if mn else name
+                names.append(name)
+                descs.append(desc)
+                if " " in name:
+                    fail("A8", rel, "parameter name with a space: '%s' (use _)" % name)
+                if not typ:
+                    fail("A8", rel, "parameter '%s' without type" % name)
+                if not allowed or "missing" in allowed:
+                    fail("A8", rel, "parameter '%s' without allowed values" % name)
+                elif re.search(r"otherwise|error|ERR|truncat|rounded|\.\.|<=|>=", allowed):
+                    fail("A8", rel, "allowed values of '%s' hold something else than values: '%s'" % (name, allowed[:60]))
+                if not desc or desc == "missing":
+                    fail("A8", rel, "parameter '%s' without description" % name)
+                else:
+                    if not desc.endswith("."):
+                        fail("A8", rel, "description of '%s' is not a sentence ending with a full stop: '%s'" % (name, desc[:50]))
+                    if re.fullmatch(r"\S+ (value|number|parameter|expression|variable|argument)\.?", desc, flags=re.I):
+                        fail("A8", rel, "description of '%s' too generic: '%s'" % (name, desc))
+                    if re.search(r"\berror\b|\bERR\b", desc):
+                        fail("A8", rel, "description of '%s' holds information of the errors table: '%s'" % (name, desc[:60]))
+            title = re.search(r"<h1>.*?<span class=\"entry-name\">([^<]*)</span>", text, flags=re.S)
+            if title and html_mod.unescape(title.group(1)).upper().startswith("FOR...TO"):
+                if names != FORMULAIC_FOR[:len(names)] or (len(names) < 3):
+                    fail("A8", rel, "FOR...TO...STEP: parameters %s instead of %s" % (names, FORMULAIC_FOR))
+                elif descs != FORMULAIC_FOR_DESC[:len(descs)]:
+                    fail("A8", rel, "FOR...TO...STEP: the descriptions are not the formulaic ones: %s" % descs)
+        for m in re.finditer(r'<h3>Notes</h3>\s*<(\w+)', text):
+            if m.group(1) != "ol":
+                fail("A8", rel, "the notes are not a numbered list")
+
+
+def check_errors_section():
+    """Rule A11 (section Errors of the entry page): always there; a table Code / Error message / When, or the standard message;
+    no parameter, rule or identifier of the error in the cause."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if "<h2>Errors</h2>" not in text:
+            fail("A11", rel, "no section Errors")
+            continue
+        sec = text.split("<h2>Errors</h2>", 1)[1]
+        sec = re.split(r"<h2>|<nav class=\"entry-nav", sec, 1)[0]
+        if "errors not recorded" in sec:
+            fail("A11", rel, "errors not recorded (the data have no errors and no 'cannot cause errors' marker)")
+        for m in re.finditer(r"<thead>(.*?)</thead>", sec, flags=re.S):
+            cols = re.findall(r"<th[^>]*>([^<]*)</th>", m.group(1))
+            if cols != ["Code", "Error message", "When"]:
+                fail("A11", rel, "columns of the errors table: %s" % cols)
+        if re.search(r"Parameters?:|>automatic<|Form: ", sec):
+            fail("A11", rel, "information that is not in the rule (parameter, automatic, Form:) in the errors table")
+
+
+def check_keywords_section():
+    """Rule A13 (section Keywords of the entry page): a value that is equal on several machines is written once; no
+    abbreviation is "None" with a capital, never "none" in italics."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if "<h2>Keywords</h2>" not in text:
+            continue
+        sec = text.split("<h2>Keywords</h2>", 1)[1].split("</table>", 1)[0]
+        if "<em>none</em>" in sec:
+            fail("A13", rel, "abbreviation 'none' in italics (it is 'None')")
+        for row in re.findall(r"<tr>(.*?)</tr>", sec, flags=re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)
+            for c in cells[1:]:
+                vals = re.findall(r"<code>([^<]*)</code>", c)
+                if len(vals) != len(set(vals)) and "<small>" not in c:
+                    fail("A13", rel, "the same value repeated: %s" % vals[:3])
+
+
+TECHNICAL = re.compile(r"\$[0-9A-Fa-f]{3,4}\b|\bROM (?:listing|routine|table)|\broutine\b|\bhandler\b|\bdisassembl|\bopcode|\bregister\b|\bstack pointer\b|\bjumps? to\b", re.I)
+
+
+def check_notes_section():
+    """Rule A14 (section Notes of the entry page): all the notes are in this section, as a numbered list; the features that
+    apply are a table Feature / Value / Dialects; the notes are about BASIC, not about the machine code (no addresses, routines,
+    registers)."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if '<h3>Notes</h3>' in text:
+            fail("A14", rel, "notes outside the section Notes")
+        if "<h2>Notes</h2>" not in text:
+            continue
+        sec = re.split(r"<h2>(?!Notes)|<nav class=\"entry-nav", text.split("<h2>Notes</h2>", 1)[1], 1)[0]
+        if 'class="feature-notes"' in sec:
+            fail("A14", rel, "features as a list: they are a table")
+        ol = re.search(r'<ol class="form-notes">(.*?)</ol>', sec, flags=re.S)
+        if ol:
+            for li in re.findall(r"<li>(.*?)</li>", ol.group(1), flags=re.S):
+                plain = html_mod.unescape(re.sub(r"<[^>]+>", "", li))
+                m = TECHNICAL.search(plain)
+                if m:
+                    fail("A14", rel, "too technical for a note about BASIC: '%s'" % plain[max(0, m.start() - 30):m.end() + 30].replace("\n", " "))
+
+
+def check_related():
+    """Rule A15 (Related entries): at most 10 automatic entries (same action, same dialect), no entry twice, no entry that is also
+    in the "See also" group."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if "<h2>Related entries</h2>" not in text:
+            continue
+        sec = re.split(r"<h2>(?!Related)|<nav class=\"entry-nav", text.split("<h2>Related entries</h2>", 1)[1], 1)[0]
+        auto = re.search(r'<table class="related">(.*?)</table>', sec, flags=re.S)
+        names = re.findall(r'<td><a href="[^"]*entries/[^"]*">([^<]*)</a></td>', auto.group(1)) if auto else []
+        if len(names) > 10:
+            fail("A15", rel, "more than 10 related entries of the same action")
+        if len(names) != len(set(names)):
+            fail("A15", rel, "an entry twice among the related ones")
+        manual = re.search(r"<h3>See also</h3>(.*?)(?:<h3>|$)", sec, flags=re.S)
+        if manual:
+            for n in re.findall(r'<a href="[^"]*entries/[^"]*">([^<]*)</a>', manual.group(1)):
+                if n in names:
+                    fail("A15", rel, "'%s' both in See also and among the entries with the same action" % n)
+
+
+def check_structures():
+    """Rule A16 (Structures): the entries of the statements that open or close a block (FOR, NEXT, GOSUB, RETURN, DEF FN,
+    FN END) always have the section, with the blocks or the gap tag; the section follows the syntax (after Keywords, before Errors,
+    Tables, Notes, Examples); no block twice; the description is a sentence."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        has = "<h2>Structures</h2>" in text
+        if re.search(r'actions\.html#(FLOW_FOR|FLOW_NEXT|FLOW_GOSUB|FLOW_RETURN|FN_DEFINE|FN_END)"', text) and not has:
+            fail("A16", rel, "statement that opens or closes a block without the section Structures")
+        if not has:
+            continue
+        before = text.split("<h2>Structures</h2>", 1)[0]
+        after = re.split(r"<h2>(?!Structures)", text.split("<h2>Structures</h2>", 1)[1], 1)[0]
+        for h in ("Errors", "Tables", "Notes", "Examples"):
+            if "<h2>%s</h2>" % h in before:
+                fail("A16", rel, "section Structures after %s: it follows the syntax" % h)
+        blocks = re.findall(r'<h3 class="struct-title">(.*?)</h3>\s*(?:<p class="struct-desc"><small>(.*?)</small></p>)?\s*<ol class="block-structure">(.*?)</ol>', after, flags=re.S)
+        if not blocks and "structure not recorded" not in after:
+            fail("A16", rel, "section Structures without blocks and without the gap tag")
+        if "structure not recorded" in after:
+            fail("A16", rel, "structure not recorded (data gap)")
+        seen = set()
+        for title, desc, parts in blocks:
+            key = (re.sub(r"<small>.*", "", title, flags=re.S).strip(), parts)
+            if key in seen:
+                fail("A16", rel, "structure '%s' shown twice" % key[0])
+            seen.add(key)
+            if desc and not re.search(r"[.!?]\s*$", re.sub(r"<[^>]+>", "", desc).strip()):
+                fail("A16", rel, "description of '%s' is not a sentence" % key[0])
+
+
+def check_examples():
+    """Rule A17 (Examples): every form has at least one example, at most 4 for each form, no two examples with the same code;
+    each example has a caption (a sentence, not generic, not long), the line "Works in", the listing in the listing format and the
+    output as a dialogue."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if "<h2>Examples</h2>" not in text:
+            fail("A17", rel, "no section Examples")
+            continue
+        sec = re.split(r"<h2>(?!Examples)", text.split("<h2>Examples</h2>", 1)[1], 1)[0]
+        if "no example" in sec:
+            fail("A17", rel, "no example for a form (data gap)")
+        codes = []
+        for grp in re.split(r'<h3 class="ex-form">', sec):
+            figs = re.findall(r'<figure class="example">(.*?)</figure>', grp, flags=re.S)
+            if len(figs) > 4:
+                fail("A17", rel, "%d examples for one form: at most 4" % len(figs))
+            for f in figs:
+                code = re.search(r'<pre class="listing">(.*?)</pre>', f, flags=re.S)
+                if not code:
+                    fail("A17", rel, "an example without the listing format")
+                    continue
+                if code.group(1) in codes:
+                    fail("A17", rel, "two examples with the same code")
+                codes.append(code.group(1))
+                if "Works in:" not in f:
+                    fail("A17", rel, "an example without 'Works in'")
+                if '<pre class="output"' in f or 'class="output"' in f:
+                    fail("A17", rel, "output of an example not as a dialogue")
+                cap = re.search(r"<figcaption>(.*?)</figcaption>", f, flags=re.S)
+                if not cap or "missing description" in cap.group(1):
+                    fail("A17", rel, "an example without caption (data gap)")
+                    continue
+                c = re.sub(r"<small>.*?</small>|<[^>]+>", "", cap.group(1), flags=re.S).strip()
+                if not re.search(r"[.!?]$", c):
+                    fail("A17", rel, "caption without full stop: '%s'" % c[:40])
+                if len(c) > 200:
+                    fail("A17", rel, "caption too long (%d characters)" % len(c))
+                if re.match(r"(?i)(an? )?(simple )?example\b|this (example|program) (shows|demonstrates)|shows how", c):
+                    fail("A17", rel, "generic caption: '%s'" % c[:40])
+
+
+def check_sources_section():
+    """Rule A18 (Sources): the section is always present; a table Ref./Source/Where with the reference [n] of each source (the
+    same number as in the Syntax section), in increasing order; "no source" and "page missing" are data gaps."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if "<h2>Sources</h2>" not in text:
+            fail("A18", rel, "no section Sources")
+            continue
+        sec = re.split(r"<nav class=\"entry-nav", text.split("<h2>Sources</h2>", 1)[1], 1)[0]
+        if "no source" in sec:
+            fail("A18", rel, "no source (data gap)")
+            continue
+        if "<ul>" in sec:
+            fail("A18", rel, "sources as a list: the rule is a table")
+        nums = [int(n) for n in re.findall(r'<td><(?:a|span) class="ref"[^>]*>\[(\d+)\]', sec)]
+        if nums != sorted(nums):
+            fail("A18", rel, "sources not in the order of their numbers")
+        if len(nums) != len(re.findall(r"<tr><td>", sec)):
+            fail("A18", rel, "a source without the reference [n]")
+        if "page missing" in sec:
+            fail("A18", rel, "page missing (data gap)")
+
+
+ENTRY_ORDER = ["Syntax", "Equivalents in other dialects", "Effect", "Keywords", "Structures", "Errors", "Tables", "Notes", "Examples",
+               "Related entries", "Sources"]
+
+
+def check_section_order():
+    """Rule A19 (order of the sections of the entry page): the syntax (one section for each form), Equivalents (or Effect),
+    Keywords, Structures, Errors, Tables, Notes, Examples, Related entries, Sources."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        body = text.split("</header>", 1)[-1] if "</header>" in text else text
+        last, last_name = -1, ""
+        for h in re.findall(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S):
+            h = re.sub(r"<[^>]+>", "", h).strip()
+            name = h if h in ENTRY_ORDER else "Syntax"
+            i = ENTRY_ORDER.index(name)
+            if name == "Effect":
+                i = ENTRY_ORDER.index("Equivalents in other dialects")
+            if i < last:
+                fail("A19", rel, "section '%s' after '%s': the order is %s" % (h, last_name, ", ".join(ENTRY_ORDER)))
+                break
+            last, last_name = i, h
+
+
+def check_layer_chain():
+    """Rule A20 (layers of the entry): the row Layer shows the name without the code; the chain of the entries that redefine one
+    another is one table (this page highlighted, the others linked); no old boxes; "differences not described" is a data gap."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        m = re.search(r"<dt>Layer</dt><dd>(.*?)</dd>", text, flags=re.S)
+        if not m:
+            fail("A20", rel, "no row Layer")
+        elif "<code>" in m.group(1):
+            fail("A20", rel, "the row Layer shows the code of the layer")
+        if re.search(r"Redefines <a|Redefined in a later layer|replaced by <a", text):
+            fail("A20", rel, "old boxes of the layers: the chain is the table")
+        if 'class="eq-table layer-chain"' in text:
+            tab = text.split('class="eq-table layer-chain"', 1)[1].split("</table>", 1)[0]
+            if tab.count('class="here"') != 1:
+                fail("A20", rel, "the chain must highlight this page once")
+            if "differences not described" in tab:
+                fail("A20", rel, "differences not described (data gap)")
+
+
+def check_operators():
+    """Rule A21 (operators): the class only in the header (no line "Class:"), the precedence in the facts as "n, left to right"
+    with the link to the table; an operator without precedence has the tag "missing" (data gap), except the parentheses."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if re.search(r"<strong>Class:</strong>|<strong>Precedence:</strong>", text):
+            fail("A21", rel, "class or precedence under the syntax: they are in the header and in the facts")
+        m = re.search(r"<dt>Precedence</dt><dd>(.*?)</dd>", text, flags=re.S)
+        if m:
+            body = re.sub(r"<small>.*?</small>", "", m.group(1), flags=re.S)
+            if "missing" in body:
+                fail("A21", rel, "operator without precedence (data gap)")
+            elif not re.search(r"\d+(, (left|right) to (right|left))?", body):
+                fail("A21", rel, "precedence not written as 'n, left to right'")
+
+
+def check_entry_nav():
+    """Rule A22 (navigation between the entries): one block at the top and one at the bottom; an entry in several dialects has a
+    table (one row for the dialects with the same neighbours, alphabetical by family), an entry in one dialect has a bar."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        navs = re.findall(r'<nav class="entry-nav entry-nav-(top|bottom)( entry-nav-table)?"', text)
+        if not navs:
+            continue
+        if sorted(w for w, _ in navs) != ["bottom", "top"]:
+            fail("A22", rel, "navigation blocks: %d (one at the top and one at the bottom)" % len(navs))
+            continue
+        top = re.search(r'<nav class="entry-nav entry-nav-top( entry-nav-table)?".*?</nav>', text, flags=re.S).group(0)
+        rows = re.findall(r"<tr>(.*?)</tr>", top, flags=re.S)
+        if len(rows) != len(set(re.sub(r"<td class=\"dia\">.*?</td>", "", r, flags=re.S) for r in rows)):
+            fail("A22", rel, "two rows with the same neighbours")
+        fams = [re.sub(r"<[^>]+>", "", re.search(r'<td class="dia">(.*?)</td>', r, flags=re.S).group(1)).strip() for r in rows]
+        if fams != sorted(fams):
+            fail("A22", rel, "rows of the navigation not in the alphabetical order of the family")
+
+
 def check_all_pages():
     for path in SITE.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
+        for m in re.finditer(r'<a class="tk" href="([^"]*)"([^>]*)>', text):
+            if not (m.group(1).startswith("../entries/") or m.group(1) == "#keywords"):
+                fail("A5", str(path.relative_to(SITE)), "a keyword of the token grid leads to '%s': an entry or the keywords table" % m.group(1))
+            if "Used in" in m.group(2) and m.group(1).startswith("#") and "data-panel" not in m.group(2):
+                fail("A5", str(path.relative_to(SITE)), "link to the keywords table without data-panel")
+        if re.search(r'href="[^"]*keywords/', text):
+            fail("A5", str(path.relative_to(SITE)), "a link to a page of keywords: the site has none")
         if re.search(r'<summary[^>]*>\s*(<[^>]+>\s*)*(More|more)\b', text) or re.search(r'class="[^"]*\bmore\b', text):
             fail("T1", str(path.relative_to(SITE)), "a 'More' toggle is not allowed")
 
@@ -425,6 +826,20 @@ def main():
     check_all_pages()
     check_refs()
     check_text_everywhere()
+    check_audit()
+    check_entries()
+    check_syntax_section()
+    check_errors_section()
+    check_keywords_section()
+    check_notes_section()
+    check_related()
+    check_structures()
+    check_examples()
+    check_sources_section()
+    check_section_order()
+    check_layer_chain()
+    check_operators()
+    check_entry_nav()
     check_machine_links()
     check_nested_links()
     check_titles()

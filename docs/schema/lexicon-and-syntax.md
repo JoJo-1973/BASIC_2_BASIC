@@ -41,7 +41,7 @@ cap: 15 KB
 
 ## Blocks
 
-- Blocks are linked with `reference.kind = 'OPENS_BLOCK'` (FOR to NEXT, GOSUB to RETURN, WHILE to WEND, DO to LOOP).
+- Blocks are recorded in `block_structure` and `block_structure_part` (FOR to NEXT, GOSUB to RETURN, WHILE to WEND, DO to LOOP), see `docs/schema/control-structures.md`; `reference.kind` is only SEE_ALSO.
 
 ## Possible future use
 

@@ -6,8 +6,8 @@
 <title>GOSUB · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,37 +35,60 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (1st Edition)">
-<a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry (←)">‹ <span>GO TO</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC (1st Edition) · 7 / 37</a>
-<a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry (→)"><span>IF...THEN</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (2nd Edition)">
-<a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry (←)">‹ <span>GO TO</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd Edition) · 7 / 38</a>
-<a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry (→)"><span>IF...THEN</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC 1st Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry">‹ <span>GO TO</span></a></td>
+    <td class="pos">7 / 37</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry"><span>IF...THEN</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC 2nd Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry">‹ <span>GO TO</span></a></td>
+    <td class="pos">7 / 38</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry"><span>IF...THEN</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC (1st Edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC 1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC 2nd Edition</a> ›</p>
 <h1><span class="entry-name">GOSUB</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Calls a subroutine: RETURN goes back to the statement after the GOSUB.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_1ED_core</code> — Dartmouth BASIC, 1st edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC (1st Edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC (2nd Edition)</a></dd>
-  <dt>In Dartmouth BASIC (3rd Edition)</dt>
-  <dd>replaced by <a href="../entries/GOSUB-200057.html">GOSUB</a> of <code>DARTMOUTH_3ED_layer</code></dd>
-  <dt>In Dartmouth BASIC (4th Edition)</dt>
-  <dd>replaced by <a href="../entries/GOSUB-200057.html">GOSUB</a> of <code>DARTMOUTH_3ED_layer</code></dd>
-  <dt>In Dartmouth Card BASIC October 1964</dt>
-  <dd>replaced by <a href="../entries/GOSUB-200108.html">GOSUB</a> of <code>DARTMOUTH_CARD_layer</code></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 1st edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefined in a later layer: <a href="../entries/GOSUB-200057.html">GOSUB</a> — Subroutines can call other subroutines.</p><p>Redefined in a later layer: <a href="../entries/GOSUB-200108.html">GOSUB</a> — Unchanged on the cards: only the examples are rewritten in card form (single quotes, relations as words, data deck after END).</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 1st edition</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/GOSUB-200057.html">Dartmouth BASIC, 3rd edition</a></td>
+    <td>Subroutines can call other subroutines.</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">4th Edition</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/GOSUB-200108.html">Card BASIC</a></td>
+    <td>Unchanged on the cards: only the examples are rewritten in card form (single quotes, relations as words, data deck after END).</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">GOSUB</span> <span class="par">n</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 42-43):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 42-43</span></a>, p. 42-43:
     <code>GOSUB N</code>
 </p>
+
 
 
   <table class="parameters">
@@ -74,152 +97,189 @@
     <tr>
       <td><code class="par">n</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>line number</td>
-      <td><code>[1, 99999]</code><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span><br><small>Range of line numbers:</small> <code>1-99999</code> <small>(Dartmouth BASIC (1st Edition))</small> <span class="tag warning">to verify</span><br><small>Range of line numbers:</small> <code>1-99999</code> <small>(Dartmouth BASIC (2nd Edition))</small> <span class="tag warning">to verify</span><br><small>missing line: error</small><br><small>otherwise <a href="../dialects/DARTMOUTH_BASIC_1.html#errors">error</a> <code>UNDEFINED NUMBER</code> (Dartmouth BASIC (1st Edition))</small><br><small>otherwise <a href="../dialects/DARTMOUTH_BASIC_2.html#errors">error</a> <code>UNDEFINED NUMBER</code> (Dartmouth BASIC (2nd Edition))</small></td>
+      <td><code>[1, 99999]</code><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span><br><small>Range of line numbers:</small> <code>1-99999</code> <small>(Dartmouth BASIC 1st Edition)</small> <span class="tag warning">to verify</span><br><small>Range of line numbers:</small> <code>1-99999</code> <small>(Dartmouth BASIC 2nd Edition)</small> <span class="tag warning">to verify</span><br></td>
       <td>Line number: an integer of up to five digits, written as a number (not a formula).</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Line)</small> <small>— Accepts an expression</small></div><div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small> <span class="tag">partial</span> <small>— Subroutine at the start of program area P0-P9</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/GOSUB-200108.html">GOSUB</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/GO-SUB-12.html">GO SUB</a> <small>— Accepts an expression</small></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>GOSUB</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/GOSUB-400010.html">1.0</a>, <a href="../entries/GOSUB-400010.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/GOSUB-300020.html">Apple I BASIC</a>, <a href="../entries/GOSUB-300020.html">D</a>, <a href="../entries/GOSUB-300020.html">D (Huston Version)</a>, <a href="../entries/GOSUB-300020.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/GOSUB-501008.html">V1.00</a>, <a href="../entries/GOSUB-501008.html">V1.00 (Expansion Box)</a>, <a href="../entries/GOSUB-501008.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/GOSUB-501008.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/GOSUB-200057.html">3rd Edition</a>, <a href="../entries/GOSUB-200057.html">4th Edition</a></span><span class="fam"><a href="../entries/GOSUB-200108.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/GOSUB-501008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TIMOUT</code><span class="tag">partial</span><br><small>Called when the time has elapsed.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/TIMOUT-501079.html">V1.00</a>, <a href="../entries/TIMOUT-501079.html">V1.00 (Expansion Box)</a>, <a href="../entries/TIMOUT-501079.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/TIMOUT-501079.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/TIMOUT-501079.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GO SUB</code><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GO-SUB-12.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOSUB</code> <small>(Line)</small><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GOSUB-100013.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOSUB</code> <small>(Program area)</small><span class="tag">partial</span><br><small>Subroutine at the start of program area P0-P9</small></td>
+        <td><span class="fam"><a href="../entries/GOSUB-100013.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#program">Program in memory</a> <small>(Dartmouth BASIC (1st Edition))</small>, <a href="../dialects/DARTMOUTH_BASIC_2.html#program">Program in memory</a> <small>(Dartmouth BASIC (2nd Edition))</small>      <small>— action FLOW_GOSUB</small></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#control">Loops and subroutines in memory</a> <small>(Dartmouth BASIC (1st Edition))</small>, <a href="../dialects/DARTMOUTH_BASIC_2.html#control">Loops and subroutines in memory</a> <small>(Dartmouth BASIC (2nd Edition))</small>      <small>— action FLOW_GOSUB</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>INCORRECT_FORMAT</code></a> <small>(Dartmouth BASIC (1st Edition))</small></td>
-      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>ILLEGAL_LINE_NUMBER</code></a> <small>(Dartmouth BASIC (1st Edition))</small></td>
-      <td>The line number has the wrong form or more than five digits (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>UNDEFINED_NUMBER</code></a> <small>(Dartmouth BASIC (1st Edition))</small></td>
-      <td>The line does not exist (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#errors"><code>UNDEFINED_NUMBER</code></a> <small>(Dartmouth BASIC (1st Edition))</small></td>
-      <td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>INCORRECT_FORMAT</code></a> <small>(Dartmouth BASIC (2nd Edition))</small></td>
-      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>ILLEGAL_LINE_NUMBER</code></a> <small>(Dartmouth BASIC (2nd Edition))</small></td>
-      <td>The line number has the wrong form or more than five digits (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>UNDEFINED_NUMBER</code></a> <small>(Dartmouth BASIC (2nd Edition))</small></td>
-      <td>The line does not exist (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_2.html#errors"><code>UNDEFINED_NUMBER</code></a> <small>(Dartmouth BASIC (2nd Edition))</small></td>
-      <td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/GOSUB-200015.html">GOSUB</a></td>
+  <tr><td><span class="kw">GOSUB</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">GOSUB...RETURN subroutine call <small>in <b>Dartmouth BASIC</b> <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a></small></h3>
+<ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>GOSUB</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/RETURN-200012.html">RETURN</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>ILLEGAL LINE NUMBER</code></td>
+      <td>The line number has the wrong form or more than five digits (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>INCORRECT FORMAT</code></td>
+      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED NUMBER</code></td>
+      <td>The line does not exist (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED NUMBER</code></td>
+      <td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_GOSUB</small></td>
+    <td>All the dialects of the entry</td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_GOSUB</small></td>
+    <td>All the dialects of the entry</td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>If the line <code>n</code> does not exist, an error is reported.</li><li>Part II of the May manual is missing: taken from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 42-43</span></a>, which says that a GOSUB inside a subroutine "just won't work": no nesting. The compiler of February 1965 (DTSS-Win) already runs nested GOSUBs correctly. Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> writes that GOSUB "used a stack for the return address", which does not agree with <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#features">A subroutine can call itself</a></td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html#features">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html#features">2nd Edition</a></span></td></tr>
+  <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html#features">Nested subroutine calls</a></td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html#features">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html#features">2nd Edition</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
 <figure class="example">
-<h3>Call a subroutine</h3>  <pre>10 LET X = 3
-20 GOSUB 100
-30 PRINT Y
-40 STOP
-100 LET Y = X*X
-110 RETURN
-120 END</pre>
-<pre class="output" title="Expected result">9</pre><figcaption>STOP comes with the 2nd edition: in the 1st write <code>40 GO TO 120</code>.
-</figcaption></figure>
+  <h4>Call a subroutine</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">LET</b> X = 3
+20 <b class="kw">GOSUB</b> 100
+30 <b class="kw">PRINT</b> Y
+40 <b class="kw">STOP</b>
+100 <b class="kw">LET</b> Y = X*X
+110 <b class="kw">RETURN</b>
+120 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">9</samp></pre><figcaption>STOP comes with the 2nd edition: in the 1st write <code>40 GO TO 120</code>.</figcaption>
+</figure>
 <figure class="example">
-<h3>Greatest common divisor</h3>  <pre>10 PRINT &#34;A&#34;, &#34;B&#34;, &#34;GCD&#34;
-20 READ A, B
-30 LET X = A
-40 LET Y = B
-50 GOSUB 200
-90 PRINT A, B, G
+  <h4>Greatest common divisor</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> &quot;A&quot;, &quot;B&quot;, &quot;GCD&quot;
+20 <b class="kw">READ</b> A, B
+30 <b class="kw">LET</b> X = A
+40 <b class="kw">LET</b> Y = B
+50 <b class="kw">GOSUB</b> 200
+90 <b class="kw">PRINT</b> A, B, G
 100 GOTO 20
-110 DATA 60, 90
-120 DATA 38456, 64872
-200 LET Q = INT(X/Y)
-210 LET R = X - Q*Y
-220 IF R = 0 THEN 300
-230 LET X = Y
-240 LET Y = R
+110 <b class="kw">DATA</b> 60, 90
+120 <b class="kw">DATA</b> 38456, 64872
+200 <b class="kw">LET</b> Q = <b class="kw">INT</b>(X/Y)
+210 <b class="kw">LET</b> R = X - Q*Y
+220 <b class="kw">IF</b> R = 0 <b class="kw">THEN</b> 300
+230 <b class="kw">LET</b> X = Y
+240 <b class="kw">LET</b> Y = R
 250 GOTO 200
-300 LET G = Y
-310 RETURN
-999 END</pre>
-<pre class="output" title="Expected result">A              B              GCD
- 60             90             30
- 38456          64872          8
+300 <b class="kw">LET</b> G = Y
+310 <b class="kw">RETURN</b>
+999 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">A              B              GCD</samp>
+<samp class="answer"> 60             90             30</samp>
+<samp class="answer"> 38456          64872          8</samp>
+<samp class="answer"></samp>
+<samp class="answer">OUT OF DATA IN  20</samp></pre><figcaption>GCD 30 for 60 and 90, 8 for 38456 and 64872; it stops when the data run out. <small>Source: DTSS-Win simulator, LIB/GCD.</small></figcaption>
+</figure>
 
-OUT OF DATA IN  20</pre><figcaption>From the DTSS-Win simulator files (LIB/GCD). GCD 30 for 60 and 90, 8 for 38456 and 64872; it stops when the data run out. Output checked on DTSS-Win (compiler of February 1965).
-<small>Source: DTSS-Win simulator, LIB/GCD.</small></figcaption></figure>
-
-<h2>Notes</h2>
-<div class="md"><p>Part II of the May manual is missing: taken from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 42-43</span></a>, which says that a GOSUB inside a subroutine "just won't work": no nesting. The compiler of February 1965 (DTSS-Win) already runs nested GOSUBs correctly. Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> writes that GOSUB "used a stack for the return address", which does not agree with <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">Nested subroutine calls</a>: <code>No</code> <small>(Dartmouth BASIC (1st Edition))</small> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">Nested subroutine calls</a>: <code>No</code> <small>(Dartmouth BASIC (2nd Edition))</small> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_1.html#features">A subroutine can call itself</a>: <code>No</code> <small>(Dartmouth BASIC (1st Edition))</small> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_2.html#features">A subroutine can call itself</a>: <code>No</code> <small>(Dartmouth BASIC (2nd Edition))</small> <span class="tag warning">to verify</span></li>
-</ul>
-<h2>Related entries</h2>
-<ul><li>Closed by: <a href="../entries/RETURN-200012.html">RETURN</a></li></ul>
 
 <h2>Sources</h2>
-<ul><li><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 42-43</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (1st Edition)">
-<a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry (←)">‹ <span>GO TO</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC (1st Edition) · 7 / 37</a>
-<a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry (→)"><span>IF...THEN</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (2nd Edition)">
-<a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry (←)">‹ <span>GO TO</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC (2nd Edition) · 7 / 38</a>
-<a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry (→)"><span>IF...THEN</span> ›</a></nav>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>42-43</span></a></td>
+      <td><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
+      <td>p. 42-43</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_1.html#entries">Dartmouth BASIC 1st Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry">‹ <span>GO TO</span></a></td>
+    <td class="pos">7 / 37</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry"><span>IF...THEN</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_2.html#entries">Dartmouth BASIC 2nd Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/GO-TO-200006.html" title="Previous entry">‹ <span>GO TO</span></a></td>
+    <td class="pos">7 / 38</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/IF-THEN-200007.html" title="Next entry"><span>IF...THEN</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

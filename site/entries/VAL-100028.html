@@ -6,8 +6,8 @@
 <title>VAL · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,18 +43,19 @@
 <h1><span class="entry-name">VAL</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>Number written in a character variable.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">VAL(</span><span class="par">v</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 56):
+  <pre class="syntax"><span class="kw">VAL(</span><span class="par">variable</span><span class="lit">)</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 56</span></a>, p. 56:
     <code>VAL (character variable)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
   <p><strong>Returns:</strong> Real number</p>
 
@@ -62,76 +63,91 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">v</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>character variable</td>
-      <td></td>
-      <td>Only a character variable.</td>
+      <td>Whole range</td>
+      <td>Character variable that holds the number.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#STR_TO_NUM" class="action-code">STR_TO_NUM</a> String converted to a number
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/VAL-400078.html">VAL</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/FVAL-501054.html">FVAL</a> <span class="tag">partial</span> <small>— Evaluates a whole expression.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/FVAL-501054.html">FVAL</a> <span class="tag">partial</span> <small>— Evaluates a whole expression.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/FVAL-501054.html">FVAL</a> <span class="tag">partial</span> <small>— Evaluates a whole expression.</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/FVAL-501054.html">FVAL</a> <span class="tag">partial</span> <small>— Evaluates a whole expression.</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">2 <code>SYNTAX</code></a></td>
-      <td>The string holds no number (e.g. "ABC"); in a program the message is <samp class="answer">ERR 2</samp> without program area and line. <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The letter is in use as a numeric variable. <small>Parameter: <code class="par">v</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>FVAL</code><span class="tag">partial</span><br><small>Evaluates a whole expression.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/FVAL-501054.html">V1.00</a>, <a href="../entries/FVAL-501054.html">V1.00 (Expansion Box)</a>, <a href="../entries/FVAL-501054.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/FVAL-501054.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/FVAL-501054.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>VAL</code></td>
+        <td><span class="fam"><a href="../entries/VAL-400079.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/VAL-100025.html">VAL(</a></td>
+  <tr><td><span class="kw">VAL(</span></td>
       <td class="tokens"><code>$91</code></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>ERR2</code></td>
+      <td>The string holds no number (e.g. "ABC"); in a program the message is <samp class="answer">ERR 2</samp> without program area and line. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The letter is in use as a numeric variable. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+
+
 <h2>Examples</h2>
 <figure class="example">
-<h3>Number from a string <span class="tag warning">to verify</span></h3>  <pre>10 Z$=&#34;78963&#34;
-20 PRINT VAL(Z$)</pre>
-<pre class="output" title="Expected result">78963</pre><figcaption>
-<small>Source: FX-700P Instruction Manual, 56.</small></figcaption></figure>
-
+  <h4>Number from a string <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 Z$=&quot;78963&quot;
+20 <b class="kw">PRINT</b> VAL(Z$)</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">78963</samp></pre><figcaption>VAL turns the string 78963 into a number. <small>Source: FX-700P Instruction Manual, 56.</small></figcaption>
+</figure>
 
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 56</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>56</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 56</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/TAN-100031.html" title="Previous entry (←)">‹ <span>TAN</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">44 / 58</a>
 <a class="next" rel="next" href="../entries/x-100045.html" title="Next entry (→)"><span>π</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

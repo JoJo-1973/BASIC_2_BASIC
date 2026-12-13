@@ -45,9 +45,19 @@ def category_id(cat):
     return CATEGORY["STATEMENT" if cat == "COMMAND" else cat]
 
 
+# Statements usable manually and in a program (PB-100 manual, source [12], 5-6: PRINT examples typed in manual
+# mode, VAC, SET, PUT, GET "manually or in a program", MODE as the key); the others are inferred as program only.
+USAGE_BOTH = {"=", "PRINT", "VAC", "MODE", "SET", "PUT", "GET"}
+
+
 def usage_mode(e, explicit=None):
-    """entry.usage_mode: an explicit value, else DIRECT for the entries written as COMMAND, else not known."""
-    return explicit or e.get("usage") or ("DIRECT" if e["cat"] == "COMMAND" else None)
+    """entry.usage_mode: an explicit value, else DIRECT for the entries written as COMMAND, BOTH for functions,
+    operators and the statements of USAGE_BOTH, PROGRAM for the other statements (inferred)."""
+    if explicit or e.get("usage"):
+        return explicit or e.get("usage")
+    if e["cat"] == "COMMAND":
+        return "DIRECT"
+    return "BOTH" if e["cat"] in ("FUNCTION", "OPERATOR") or e["name"] in USAGE_BOTH else "PROGRAM"
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
 
@@ -281,8 +291,8 @@ ENTRY_ERRORS = {
     "INPUT": [EE("SYNTAX", "Characters typed for a numeric variable (inferred: the manual only says that an "
                            "error occurs; [[AC]] returns to the question mark).")],
     "CSR": [EE("ARGUMENT", "Position outside 0-11 (inferred).")],
-    "MID": [EE("ARGUMENT", "m or n outside 1-30, or m+n greater than the number of characters plus 1 (inferred).")],
-    "SET": [EE("ARGUMENT", "n outside 0-9 (inferred).")],
+    "MID": [EE("ARGUMENT", "start or count outside 1-30, or start+count greater than the number of characters plus 1 (inferred).")],
+    "SET": [EE("ARGUMENT", "digits outside 0-9 (inferred).")],
     "GOTO": [EE("ARGUMENT", "Program area outside 0-9 (inferred).", form=2)],
     "=": [EE("SYNTAX", "The two sides have different types (number and string).")],
 }
@@ -307,7 +317,7 @@ KEYWORDS = [
 # "S + key" = shift-in mode, "F + key" = function mode; the key is named by its
 # main symbol. EE is the exponent key. Keywords not listed: typed letter by letter.
 # They are entered for the FX-700P (machine_id); the PB-100 and PC-4 have PB100_ABBREVIATIONS.
-ABBREVIATIONS = {
+_ABBR_RAW = {
     # S + alphabet keys: one-key commands
     "GOSUB": "S + A", "FOR": "S + S", "TO": "S + D", "STEP": "S + F", "NEXT": "S + G",
     "GOTO": "S + H", "IF": "S + J", "THEN": "S + K", "PRINT": "S + L",
@@ -327,7 +337,16 @@ ABBREVIATIONS = {
 # PB-100 and TRS-80 PC-4 (PC-4 manual pp. 5-6, the same as the PB-100 manual; images from the
 # editor, who read the key legends): the shift-in keys are those of the FX-700P (S + A = GOSUB,
 # ..., S + . = ↑, S + EE = π), but there is no F key: the functions are typed letter by letter.
-PB100_ABBREVIATIONS = {k: v for k, v in ABBREVIATIONS.items() if not v.startswith("F + ")}
+def _keys(v):
+    """"S + A" -> "[[SHIFT]] + [[A]]"; a keyword typed as itself (one character) has no abbreviation (empty text)."""
+    if " + " not in v:
+        return ""
+    mod, key = v.split(" + ")
+    return "[[%s]] + [[%s]]" % ({"S": "SHIFT", "F": "F"}[mod], key)
+
+
+ABBREVIATIONS = {k: _keys(v) for k, v in _ABBR_RAW.items()}
+PB100_ABBREVIATIONS = {k: _keys(v) for k, v in _ABBR_RAW.items() if not v.startswith("F + ")}
 
 # Tokens (source [5]): one byte, from $80. Operators and π are character codes,
 # not tokens: their code is given too, with a note.
@@ -604,7 +623,7 @@ def fn(name, arg="x"):
 
 
 def binary(op, kind="NUM_EXPR"):
-    return S(P("a", kind), K(op), P("b", kind))
+    return S(P("left", kind), K(op), P("right", kind))
 
 
 LEFT = "LEFT"
@@ -633,10 +652,13 @@ IN_PROGRAM_IGNORED = ("In a program: not known on the real machine (the manual s
 A_NOTE = ("The `A` of the \"all areas\" form is the letter A, not a keyword: it has no token of its own "
           "(the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).")
 
-LINE = dict(descr="Line number: numeric expression, decimal part cut off; 1 to 9999.", conversion="TRUNCATE",
+LINE = dict(descr="Target line number.", conversion="TRUNCATE",
             limit=(1, 9999), missing_line="ERROR", error="UNDEFINED_LINE")
-AREA = dict(descr="Program area: numeric expression, decimal part cut off; 0 to 9. Execution goes to the first "
-                  "line of that area.", conversion="TRUNCATE", limit=(0, 9))
+AREA = dict(descr="Program area whose first line is the target.", conversion="TRUNCATE", limit=(0, 9))
+IF_LINE = dict(LINE, descr="Line to jump to when the condition is true.")
+IF_AREA = dict(AREA, descr="Program area whose first line is the jump target when the condition is true.")
+OPERANDS = {"left": dict(descr="Left operand.", ev=None), "right": dict(descr="Right operand.", ev=None)}
+STR_OPERANDS = {"left": dict(descr="Left string.", ev=None), "right": dict(descr="Right string.", ev=None)}
 FILENAME = dict(descr="Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.")
 
 ENTRIES = [
@@ -673,12 +695,8 @@ ENTRIES = [
           [("TAPE_PROG_SAVE", "PARTIAL", "Only the current program area")], orig='SAVE ["filename"]', title="Current area"),
         F(S(K("SAVE"), L("A", meaning="All program areas P0-P9"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
           [("TAPE_PROG_SAVE", "FULL", None)], orig='SAVE A ["filename"]', title="All areas")],
-      notes=A_NOTE + "\n\nOnly manually. On tape a program file is a header ($D0 plus the length of the name, 8 characters of "
-            "name, number of the first line) and the program lines in segments of up to 63 bytes, each started "
-            "by $02 and ended by $F1; the last ends with $F0. Each byte is sent with a start bit, an even parity "
-            "bit and stop bits (source [5]).\n\n"
-            "SAVE A: on tape the file starts with $F0 plus the length of the name; the ten programs follow in "
-            "one segment, each ended by $E0 (an empty program is $E0 alone) (source [7]).", page="63"),
+      notes=A_NOTE + "\n\nOnly manually. `SAVE A` records the ten programs in one file; an empty program is recorded "
+            "as empty. The tape format is in the dossier (sources [5], [7]).", page="63"),
     E("LOAD", "COMMAND", "Loads from tape a program into the current area, or (LOAD A) the programs of all areas "
                          "recorded with SAVE A.", [
         F(S(K("LOAD"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -697,69 +715,73 @@ ENTRIES = [
     E("=", "STATEMENT", "Assignment: gives a variable the value of an expression.", [
         F(C(S(C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT")), K("="), P("expression", "NUM_EXPR")),
             S(C(P("variable", "STR_VAR"), P("variable", "STR_ARRAY_ELEMENT")), K("="), P("expression", "STR_EXPR"))),
-          {"variable": dict(descr="Numeric variable, character variable or array element (numeric or character)."),
-           "expression": dict(descr="Of the same type as the variable.")},
+          {"variable": dict(descr="Variable that receives the value."),
+           "expression": dict(descr="Value assigned; it must be of the same type as the variable.")},
           [("VAR_LET", "FULL", None)], orig="Variable = Numeric Expression")],
       notes="There is no LET keyword. `=` means \"assign\": `I=I+1` increases I by 1.", page="25"),
     E("INPUT", "STATEMENT", "Stops the program and reads values from the keyboard.", [
-        F(S(K("INPUT"), R(S(O(S(P("message", "STR_LITERAL"), L(",", att=True))),
+        F(S(K("INPUT"), R(S(O(S(P("prompt", "STR_LITERAL"), L(",", att=True))),
                             C(P("variable", "NUM_VAR"), P("variable", "STR_VAR"), P("variable", "ARRAY_ELEMENT"),
                               P("variable", "STR_ARRAY_ELEMENT"))),
                           sep=",")),
-          {"message": dict(descr="Shown before the question mark: `INPUT \"A=\",A` shows {{A=?}}."),
-           "variable": dict(descr="Numeric variable, character variable, $ or array element (numeric or character). For a number an "
-                                  "expression or a variable can be typed (`14*25`, `X`).")},
-          [("IO_INPUT", "FULL", None)], orig="INPUT variable string")],
+          {"prompt": dict(descr="Text shown before the question mark."),
+           "variable": dict(descr="Variable that receives the typed value.")},
+          [("IO_INPUT", "FULL", None)], orig="INPUT variable string",
+          descr="For a number an expression or a variable can be typed (`14*25`, `X`).")],
       notes="[[AC]] does not end the wait for input; [[MODE]] [[0]] stops the program.", page="51"),
     E("PRINT", "STATEMENT", "Shows numbers and strings on the display.", [
         F(S(K("PRINT"),
-            C(S(K("CSR"), P("n")), P("item", "NUM_EXPR"), P("item", "STR_EXPR")),
+            C(S(K("CSR"), P("position")), P("item", "NUM_EXPR"), P("item", "STR_EXPR")),
             R(S(C(L(";"), L(",")),
-                C(S(K("CSR"), P("n")), P("item", "NUM_EXPR"), P("item", "STR_EXPR"))), min=0),
+                C(S(K("CSR"), P("position")), P("item", "NUM_EXPR"), P("item", "STR_EXPR"))), min=0),
             O(C(L(";"), L(",")))),
-          {"item": dict(descr="Numeric or character expression. A number is shown with a sign position, so "
-                              "`PRINT \"N=\";N` shows {{N= 15}}."),
-           "n": dict(descr="Position of the next item, 0 to 11, decimal part cut off.", conversion="TRUNCATE",
-                     limit=(0, 11))},
+          {"item": dict(descr="Value or text to print."),
+           "position": dict(descr="Display position where the next item starts.", conversion="TRUNCATE",
+                            limit=(0, 11))},
           [("IO_PRINT", "FULL", None), ("IO_POSITION", "FULL", "CSR n")],
           orig="PRINT output control function {;|,} output element [{;|,} ...]",
           descr="';' shows the next item after the previous one; ',' shows it after the display has been cleared. "
-                "The program stops with {{STOP}} on the display until [[EXE]] is pressed.")],
+                "The program stops with {{STOP}} on the display until [[EXE]] is pressed. A number is shown with a sign "
+                "position, so `PRINT \"N=\";N` shows {{N= 15}}.")],
       notes="With the printer on (MODE 7) the output is also printed.", page="52"),
     E("GOTO", "STATEMENT", "Jumps to a line, or to the start of another program area.", [
-        F(S(K("GOTO"), P("n")), {"n": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
+        F(S(K("GOTO"), P("line")), {"line": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
           orig="GOTO {line number | variable}", title="Line"),
-        F(S(K("GOTO"), L("#"), P("p", att=True)), {"p": AREA},
+        F(S(K("GOTO"), L("#"), P("area", att=True)), {"area": AREA},
           [("FLOW_GOTO", "PARTIAL", "To the first line of program area P0-P9")], title="Program area")],
       page="35"),
     E("IF", "STATEMENT", "Conditional jump or statement: if the comparison is false, the program goes on with "
                          "the next line.", [
-        F(S(K("IF"), P("comparison", "CONDITION"), K("THEN"), C(P("n"), S(L("#"), P("p", att=True)))),
-          {"comparison": dict(descr="One comparison."), "n": LINE, "p": AREA},
-          [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison THEN line number", title="Jump"),
-        F(S(K("IF"), P("comparison", "CONDITION"), L(";"), P("statement", "STATEMENT")),
-          {"comparison": dict(descr="One comparison."), "statement": dict(descr="Command or assignment.")},
-          [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison ; command", title="Statement")],
+        F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), C(P("line"), S(L("#"), P("area", att=True)))),
+          {"condition": dict(descr="Expression tested."), "line": IF_LINE, "area": IF_AREA},
+          [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison THEN line number", title="Jump",
+          descr="The condition is one comparison."),
+        F(S(K("IF"), P("condition", "CONDITION"), L(";"), P("statement", "STATEMENT")),
+          {"condition": dict(descr="Expression tested."),
+           "statement": dict(descr="Statement run when the condition is true.")},
+          [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison ; command", title="Statement",
+          descr="The condition is one comparison; the statement is a command or an assignment.")],
       notes="When the comparison is false the rest of the line is skipped as well.", page="40"),
     E("GOSUB", "STATEMENT", "Calls a subroutine; RETURN goes back to the statement after GOSUB.", [
-        F(S(K("GOSUB"), P("n")), {"n": LINE}, [("FLOW_GOSUB", "FULL", "Accepts an expression")],
+        F(S(K("GOSUB"), P("line")), {"line": LINE}, [("FLOW_GOSUB", "FULL", "Accepts an expression")],
           orig="GOSUB {line number | variable}", title="Line"),
-        F(S(K("GOSUB"), L("#"), P("p", att=True)), {"p": AREA},
+        F(S(K("GOSUB"), L("#"), P("area", att=True)), {"area": AREA},
           [("FLOW_GOSUB", "PARTIAL", "Subroutine at the start of program area P0-P9")], title="Program area")],
       notes="Up to 8 levels.", page="56"),
     E("RETURN", "STATEMENT", "Ends a subroutine and goes back to the statement after the GOSUB.", [
         F(S(K("RETURN")), {}, [("FLOW_RETURN", "FULL", None)], orig="RETURN")], page="56"),
     E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the start value to the end value "
                                       "in steps of the given increment.", [
-        F(S(K("FOR"), P("v", "NUM_VAR"), K("="), P("e1"), K("TO"), P("e2"), O(S(K("STEP"), P("e3")))),
-          {"v": dict(descr="Numeric variable."), "e1": dict(descr="Start value."), "e2": dict(descr="End value."),
-           "e3": dict(descr="Increment; 1 if STEP is omitted. To count down it must be negative (STEP -1).")},
-          [("FLOW_FOR", "FULL", None)], orig="FOR v=e1 TO e2 [STEP e3]")],
+        F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
+          {"var": dict(descr="Loop control variable."), "start": dict(descr="Initial value."),
+           "limit": dict(descr="Final value."), "incr": dict(descr="Increment; defaults to 1 if STEP is omitted.")},
+          [("FLOW_FOR", "FULL", None)], orig="FOR v=e1 TO e2 [STEP e3]",
+          descr="To count down the increment must be negative (`STEP -1`).")],
       notes="The loop is repeated `[(e2-e1)/e3]+1` times. Up to 4 nested loops; a loop can be left with a jump "
             "but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.", page="45"),
     E("NEXT", "STATEMENT", "Ends a FOR loop: if the variable plus the increment does not pass the end value, "
                            "the loop is repeated.", [
-        F(S(K("NEXT"), P("v", "NUM_VAR")), {"v": dict(descr="Variable of the loop.")},
+        F(S(K("NEXT"), P("var", "NUM_VAR")), {"var": dict(descr="Loop control variable.")},
           [("FLOW_NEXT", "FULL", None)], orig="NEXT v")], page="45"),
     E("STOP", "STATEMENT", "Stops the program for a while: [[EXE]] continues it.", [
         F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None), ("FLOW_CONTINUE", "PARTIAL", "With the [[EXE]] key")],
@@ -771,18 +793,18 @@ ENTRIES = [
         F(S(K("VAC")), {}, [("VAR_CLEAR", "FULL", None)], orig="VAC")],
       notes="It cannot be used in a multistatement.", page="38"),
     E("MODE", "STATEMENT", "Chooses the angle unit, or switches the printer on and off.", [
-        F(S(K("MODE"), P("n", "NUM_LITERAL")),
-          {"n": dict(descr="Angle unit.", allowed=[("4", "degrees"), ("5", "radians"), ("6", "gradians")])},
+        F(S(K("MODE"), P("unit", "NUM_LITERAL")),
+          {"unit": dict(descr="Number selecting the angle unit.", allowed=[("4", "degrees"), ("5", "radians"), ("6", "gradians")])},
           [("MATH_ANGLE_UNIT", "FULL", None)], orig="MODE {4|5|6}", title="Angle unit"),
-        F(S(K("MODE"), P("n", "NUM_LITERAL")),
-          {"n": dict(descr="Printer.", allowed=[("7", "printing on (PRT)"), ("8", "printing off")])},
+        F(S(K("MODE"), P("printer", "NUM_LITERAL")),
+          {"printer": dict(descr="Number switching printing on or off.", allowed=[("7", "printing on (PRT)"), ("8", "printing off")])},
           [("HW_PRINTER_ON", "FULL", "MODE 7"), ("HW_PRINTER_OFF", "FULL", "MODE 8")], title="Printer")],
       notes="With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small "
             "letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.",
       page="47"),
     E("SET", "STATEMENT", "Chooses how many significant digits or decimal places the numbers are shown with.", [
-        F(S(K("SET"), C(S(L("E"), P("n", "NUM_LITERAL", att=True)), S(L("F"), P("n", "NUM_LITERAL", att=True)), L("N"))),
-          {"n": dict(descr="0 to 9.", limit=(0, 9))},
+        F(S(K("SET"), C(S(L("E"), P("digits", "NUM_LITERAL", att=True)), S(L("F"), P("digits", "NUM_LITERAL", att=True)), L("N"))),
+          {"digits": dict(descr="Number of significant digits or decimal places.", limit=(0, 9))},
           [("IO_FORMAT", "FULL", None)], orig="SET {En|Fn|N}")],
       notes="SET E n: n significant digits (SET E0 gives 8); SET F n: n decimal places; SET N: back to normal. "
             "Only the display is rounded: the value in memory does not change.", page="54"),
@@ -792,37 +814,37 @@ ENTRIES = [
            "first": dict(descr="First variable; with $, write it first."),
            "last": dict(descr="Last variable: all the memories from the first to the last are recorded.")},
           [("TAPE_DATA_SAVE", "FULL", None)], orig='PUT ["filename"] variable')],
-      notes="On tape the file starts with $E0 plus the length of the name; the variables follow, separated by $FF, "
-            "without their names (source [7]).", page="64"),
+      notes="The variables are recorded without their names. The tape format is in the dossier (source [7]).",
+      page="64"),
     E("GET", "STATEMENT", "Loads variables from tape.", [
         F(S(K("GET"), O(P("filename", "STR_LITERAL")), P("first", "ANY_VAR"), O(S(L(","), P("last", "ANY_VAR")))),
-          {"filename": FILENAME, "first": dict(descr="First variable."), "last": dict(descr="Last variable.")},
+          {"filename": FILENAME, "first": dict(descr="First variable that receives data."), "last": dict(descr="Last variable that receives data.")},
           [("TAPE_DATA_LOAD", "FULL", None)], orig='GET ["filename"] variable')], page="64"),
     # ----------------------------------------------------------- functions
     E("KEY", "FUNCTION", "Character of the key being pressed, without waiting; empty if no key is pressed.", [
         F(S(K("KEY")), {}, [("IO_KEY", "FULL", None)], orig="Character variable = KEY", ret=("STRING", None, None))],
       notes="Used as `character variable = KEY`.", page="52"),
     E("CSR", "FUNCTION", "Inside PRINT: shows the next item from the given position of the display.", [
-        F(S(K("CSR"), P("n")), {"n": dict(descr="Position 0 to 11, decimal part cut off.", conversion="TRUNCATE",
+        F(S(K("CSR"), P("position")), {"position": dict(descr="Display position where the next item starts.", conversion="TRUNCATE",
                                           limit=(0, 11))},
           [("IO_POSITION", "FULL", None)], orig="CSR n {;|,}")],
       notes="After CSR n, ';' shows the next item from position n; ',' shows nothing until the display is cleared.",
       page="53"),
     E("LEN", "FUNCTION", "Number of characters of a character variable.", [
-        F(S(K("LEN("), P("v", "STR_VAR", att=True), L(")", att=True)),
-          {"v": dict(descr="Only a character variable.")},
+        F(S(K("LEN("), P("variable", "STR_VAR", att=True), L(")", att=True)),
+          {"variable": dict(descr="Character variable whose characters are counted.")},
           [("STR_LEN", "FULL", None)], orig="LEN (character variable)", ret=("REAL", 0, 30))], page="55"),
     E("MID", "FUNCTION", "Part of the exclusive character variable $.", [
-        F(S(K("MID("), P("m", att=True), O(S(L(",", att=True), P("n", att=True))), L(")", att=True)),
-          {"m": dict(descr="First character, 1 to 30, decimal part cut off.", conversion="TRUNCATE", limit=(1, 30)),
-           "n": dict(descr="Number of characters, decimal part cut off; without it, all the characters from m on.",
-                     conversion="TRUNCATE", limit=(1, 30))},
+        F(S(K("MID("), P("start", att=True), O(S(L(",", att=True), P("count", att=True))), L(")", att=True)),
+          {"start": dict(descr="Position of the first character taken.", conversion="TRUNCATE", limit=(1, 30)),
+           "count": dict(descr="Number of characters taken; without it, all the characters up to the end.",
+                         conversion="TRUNCATE", limit=(1, 30))},
           [("STR_SUBSTRING", "PARTIAL", "Only on the exclusive variable $")], orig="MID (m [, n])",
           ret=("STRING", None, None))],
       notes="With $=\"ABCDEFGHIJ\": `MID(3,4)` = CDEF, `MID(1,2)` = AB, `MID(5)` = EFGHIJ.", page="55"),
     E("VAL", "FUNCTION", "Number written in a character variable.", [
-        F(S(K("VAL("), P("v", "STR_VAR", att=True), L(")", att=True)),
-          {"v": dict(descr="Only a character variable.")},
+        F(S(K("VAL("), P("variable", "STR_VAR", att=True), L(")", att=True)),
+          {"variable": dict(descr="Character variable that holds the number.")},
           [("STR_TO_NUM", "FULL", None)], orig="VAL (character variable)", ret=("REAL", None, None))], page="56"),
     E("SIN", "FUNCTION", "Sine, in the current angle unit.", [
         F(fn("SIN"), {"x": dict(descr=FN_ARG, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
@@ -881,39 +903,40 @@ ENTRIES = [
     E("RAN#", "FUNCTION", "Random number between 0 and 1.", [
         F(S(K("RAN#")), {}, [("RND_VALUE", "PARTIAL", "Only between 0 and 1")], orig="RAN #",
           ret=("REAL", 0, 1, 0, 0))],
-      notes="10 significant digits: `RND(RAN#,-4)*1000` gives a three-digit number. The seed is kept in memory "
-            "at $0110 and starts at 0.43429448190 (source [7]).", page="61"),
+      notes="10 significant digits: `RND(RAN#,-4)*1000` gives a three-digit number.", page="61"),
     E("π", "FUNCTION", "The number pi (3.141592654).", [
         F(S(K("π")), {}, [("MATH_PI", "FULL", None)], orig=None, ret=("REAL", None, None))], page="23"),
     # ----------------------------------------------------------- operators
     E("↑", "OPERATOR", "Raise to a power.", [
-        F(binary("↑"), {"a": dict(descr="Greater than 0; a negative base is accepted when b is a natural number.")},
+        F(S(P("base"), K("↑"), P("exponent")),
+          {"base": dict(descr="Number raised to the power; negative only when the exponent is a natural number."),
+           "exponent": dict(descr="Power the base is raised to.", ev=None)},
           [("OP_POWER", "FULL", None)], orig="x↑y", assoc=LEFT, prec=4, op="ARITHMETIC", ret=("REAL", None, None))],
       page="12"),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], orig=None, prec=5, op="ARITHMETIC",
+        F(S(K("-"), P("value", att=True)), {"value": dict(descr="Number whose sign is changed.", ev=None)}, [("OP_NEG", "FULL", None)], orig=None, prec=5, op="ARITHMETIC",
           title="Change of sign", ret=("REAL", None, None)),
-        F(binary("-"), {}, [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
+        F(binary("-"), OPERANDS, [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
           title="Subtraction", ret=("REAL", None, None))],
       notes="The manual does not say where the change of sign stands in the order of calculation. It is placed "
             "**before** the power as in the PokecomGO2 simulator (source [9]), where `-2↑2` gives 4, that is "
             "`(-2)↑2`, not -4; there it can also follow another operator (`2↑-2` = 0.25, `3--2` = 5, `-2*-3` = 6) "
             "or a function (`SIN -30` = -0.5 in MODE 4). Not tested on the real machine.", page="10"),
     E("*", "OPERATOR", "Multiplication.", [
-        F(binary("*"), {}, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=3, op="ARITHMETIC",
+        F(binary("*"), OPERANDS, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=3, op="ARITHMETIC",
           ret=("REAL", None, None))], page="10"),
     E("/", "OPERATOR", "Division.", [
-        F(binary("/"), {}, [("OP_DIV", "FULL", None)], orig=None, assoc=LEFT, prec=3, op="ARITHMETIC",
+        F(binary("/"), OPERANDS, [("OP_DIV", "FULL", None)], orig=None, assoc=LEFT, prec=3, op="ARITHMETIC",
           ret=("REAL", None, None))], page="10"),
     E("+", "OPERATOR", "Addition, and joining of strings.", [
-        F(binary("+"), {}, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
+        F(binary("+"), OPERANDS, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
           title="Addition", ret=("REAL", None, None)),
-        F(S(P("a", "STR_EXPR"), K("+"), P("b", "STR_EXPR")), {}, [("STR_CONCAT", "FULL", None)], orig=None,
+        F(S(P("left", "STR_EXPR"), K("+"), P("right", "STR_EXPR")), STR_OPERANDS, [("STR_CONCAT", "FULL", None)], orig=None,
           assoc=LEFT, prec=2, op="STRING", title="Joining", ret=("STRING", None, None))],
       notes="`A$=\"123\"`, `B$=\"456\"`: `A$+B$` = \"123456\". The result must fit the variable "
             "(7 characters, 30 for $).", page="24"),
     E("( )", "OPERATOR", "Parentheses: the expression inside is calculated first.", [
-        F(S(L("("), P("e", "NUM_EXPR", att=True), L(")", att=True)), {"e": dict(descr="Numeric expression.")},
+        F(S(L("("), P("expression", "NUM_EXPR", att=True), L(")", att=True)), {"expression": dict(descr="Numeric expression calculated first.")},
           [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING")], page="10"),
 ]
 
@@ -921,8 +944,8 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("≠", "OP_NE", "Not equal
                             ("≥", "OP_GE", "Greater than or equal"), ("<", "OP_LT", "Less than"),
                             ("≤", "OP_LE", "Less than or equal")):
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: only in the comparison of IF.", [
-        F(binary(_op), {}, [(_action, "FULL", None)], orig=None, prec=1, op="RELATIONAL", title="Between numbers"),
-        F(S(P("a", "STR_EXPR"), K(_op), P("b", "STR_EXPR")), {}, [(_action.replace("OP_", "OP_STR_"), "FULL", None)],
+        F(binary(_op), OPERANDS, [(_action, "FULL", None)], orig=None, prec=1, op="RELATIONAL", title="Between numbers"),
+        F(S(P("left", "STR_EXPR"), K(_op), P("right", "STR_EXPR")), STR_OPERANDS, [(_action.replace("OP_", "OP_STR_"), "FULL", None)],
           orig=None, prec=1,
           op="RELATIONAL", title="Between strings")],
       notes="Strings are compared by their character codes (the manual says ASCII); a number cannot be compared "
@@ -940,18 +963,21 @@ def X(title, code, expected=None, description=None, form=None, manual=False, pag
 
 EXAMPLES = {
     "RUN": [X("Run from a line", "RUN 30", None, "Runs the program of the current area from line 30.")],
-    "LIST": [X("List from a line", "LIST 20", "The lines from 20 on, one at a time.", form=1),
-             X("List everything", "LIST A", "All programs P0-P9 and the contents of the memories.", form=2)],
+    "LIST": [X("List from a line", "LIST 20", None, "Lists the current program one line at a time, starting from line 20.",
+               form=1),
+             X("List everything", "LIST A", None, "Lists all programs P0-P9 and the contents of the memories.", form=2)],
     "CLEAR": [X("Erase the current area", "CLEAR", None, "Only the program of the current area is erased.",
                 form=1, manual=True, page="26"),
               X("Erase all programs", "CLEAR A", None, "The programs of P0-P9 are erased.", form=2, manual=True,
                 page="26")],
     "DEFM": [X("Expand the memories", "DEFM 30", "***VAR:56", "26 + 30 memories; 240 program steps are used.",
                manual=True, page="8"),
-             X("Show the memories", "DEFM", "***VAR:56", manual=True, page="8")],
+             X("Show the memories", "DEFM", "***VAR:56", "Without a number the display shows how many memories there are.",
+               manual=True, page="8")],
     "SAVE": [X("Record a program", 'SAVE "ABC"', None, "The tape recorder must be recording.", form=1, manual=True,
                page="63"),
-             X("Record all programs", 'SAVE A "FX-700P"', None, form=2, manual=True, page="63")],
+             X("Record all programs", 'SAVE A "FX-700P"', None, "Records the programs of all areas under the name FX-700P.",
+               form=2, manual=True, page="63")],
     "LOAD": [X("Load a program", 'LOAD "ABC"', "PF:ABC", "Shown while loading.", form=1, manual=True, page="63"),
              X("Load all programs", 'LOAD A "FX-700P"', "AF:FX-700P", "Shown while loading.", form=2, manual=True,
                page="63")],
@@ -969,88 +995,136 @@ EXAMPLES = {
              None, "Type 15: {{LARGE}} is shown.", form=1),
            X("Conditional statement", "70 IF A>B;B=A", None, "B gets the value of A when A is greater.",
              form=2, manual=True, page="41")],
-    "GOSUB": [X("Call a subroutine", "10 A=2\n20 GOSUB 100\n30 PRINT A\n40 END\n100 A=A*A\n110 RETURN", "4", form=1)],
+    "GOSUB": [X("Call a subroutine", "10 A=2\n20 GOSUB 100\n30 PRINT A\n40 END\n100 A=A*A\n110 RETURN", "4",
+                "The subroutine at line 100 squares A, then line 30 prints 4.", form=1),
+              X("Subroutine in another area", '10 GOSUB #1\n20 PRINT "BACK"\n30 END', None,
+                "Calls the subroutine that starts at the first line of program area P1, which must end with RETURN.",
+                form=2)],
     "RETURN": [X("End of a subroutine", "10 GOSUB 100\n20 PRINT \"BACK\"\n30 END\n100 PRINT \"SUB\"\n110 RETURN",
-                 "SUB\nBACK")],
-    "FOR...TO...STEP": [X("Sum of squares", "10 B=0\n20 FOR I=1 TO 10\n30 B=B+I↑2\n40 NEXT I\n50 PRINT B", "385"),
-                        X("Count down", "10 FOR I=10 TO 1 STEP -1\n20 PRINT I\n30 NEXT I", "10\n9\n...\n1"),
+                 "SUB\nBACK", "The subroutine prints SUB, then RETURN goes back to line 20, which prints BACK.")],
+    "FOR...TO...STEP": [X("Sum of squares", "10 B=0\n20 FOR I=1 TO 10\n30 B=B+I↑2\n40 NEXT I\n50 PRINT B", "385",
+                          "Adds the squares of 1 to 10 and prints the total."),
+                        X("Count down", "10 FOR I=3 TO 1 STEP -1\n20 PRINT I\n30 NEXT I", "3\n2\n1",
+                          "A negative increment counts down from 3 to 1."),
                         X("Body executed at least once", '10 FOR I=5 TO 1\n20 PRINT I\n30 NEXT I\n40 PRINT "FINE"',
                           "5\nFINE", "The end value is smaller than the start, but the body runs once "
                           "(so in the PokecomGO2 simulator, source [9])."),
                         X("Changing the loop variable", "10 FOR I=1 TO 10\n20 I=I+4\n30 PRINT I\n40 NEXT I",
                           "5\n10", "NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).")],
-    "NEXT": [X("Steps of 2", "10 FOR I=1 TO 10 STEP 2\n20 PRINT I;\n30 NEXT I", "1 3 5 7 9")],
+    "NEXT": [X("Steps of 2", "10 FOR I=1 TO 10 STEP 2\n20 PRINT I;\n30 NEXT I", "1 3 5 7 9",
+               "NEXT adds the increment of 2, so the odd numbers from 1 to 9 are printed.")],
     "STOP": [X("Pause", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A", "[[EXE]] continues and shows {{B}}.")],
-    "END": [X("End before the subroutines", "10 GOSUB 100\n20 END\n100 PRINT 1\n110 RETURN", "1")],
-    "VAC": [X("Clear the variables", "10 A=5\n20 VAC\n30 PRINT A", "0")],
-    "MODE": [X("Degrees", "10 MODE 4\n20 PRINT SIN 30", "0.5", form=1, manual=True, page="62"),
+    "END": [X("End before the subroutines", "10 GOSUB 100\n20 END\n100 PRINT 1\n110 RETURN", "1",
+              "The subroutine prints 1 when called; END at line 20 keeps the program from running it a second time.")],
+    "VAC": [X("Clear the variables", "10 A=5\n20 VAC\n30 PRINT A", "0", "VAC sets A back to 0, so the program prints 0.")],
+    "MODE": [X("Degrees", "10 MODE 4\n20 PRINT SIN 30", "0.5", "MODE 4 selects degrees, so SIN 30 is 0.5.", form=1,
+               manual=True, page="62"),
              X("Print a result", "100 MODE 7\n110 PRINT A\n120 MODE 8", None, "A is printed too.", form=2,
                manual=True, page="64")],
-    "SET": [X("Significant digits", "SET E4\n100/6", "1.667E01", manual=True, page="20"),
-            X("Decimal places", "SET F2\n123/7", "17.57", manual=True, page="20"),
-            X("Back to normal", "SET N\n1/3", "0.3333333333", manual=True, page="20")],
+    "SET": [X("Significant digits", "SET E4\n100/6", "1.667E01", "Shows 100/6 with 4 significant digits.", manual=True,
+              page="20"),
+            X("Decimal places", "SET F2\n123/7", "17.57", "Shows 123/7 with 2 decimal places.", manual=True, page="20"),
+            X("Back to normal", "SET N\n1/3", "0.3333333333", "SET N goes back to the normal display of 1/3.",
+              manual=True, page="20")],
     "PUT": [X("Record variables", 'PUT "1-2" A,Z', None, "Records the variables from A to Z.", manual=True, page="64"),
             X("Record $ and an array", 'PUT "DT" $,A,Z(10)', None, "$ must come first.", manual=True, page="64")],
     "GET": [X("Load variables", 'GET "1-2" A,Z', None, "Loads the variables from A to Z.")],
     "KEY": [X("Wait for a key", '10 A$=KEY:IF A$="" THEN 10\n20 PRINT A$', None,
               "Line 10 repeats until a key is pressed.", manual=True, page="52")],
     "CSR": [X("Position", "PRINT CSR 5;\"A\"", None, "{{A}} is shown at position 5.")],
-    "LEN": [X("Length", '10 C$="ABCDE"\n20 D=LEN(C$)\n30 PRINT D', "5")],
-    "MID": [X("Part of $", '10 $="ABCDEFGHIJ"\n20 PRINT MID(3,4)', "CDEF", manual=True, page="55"),
-            X("To the end", '10 $="ABCDEFGHIJ"\n20 PRINT MID(5)', "EFGHIJ", manual=True, page="55")],
-    "VAL": [X("Number from a string", '10 Z$="78963"\n20 PRINT VAL(Z$)', "78963", manual=True, page="56")],
-    "SIN": [X("Sine in degrees", "MODE 4\nSIN 30", "0.5"),
+    "LEN": [X("Length", '10 C$="ABCDE"\n20 D=LEN(C$)\n30 PRINT D', "5", "LEN counts the 5 characters of C$.")],
+    "MID": [X("Part of $", '10 $="ABCDEFGHIJ"\n20 PRINT MID(3,4)', "CDEF",
+              "MID(3,4) takes 4 characters of $ starting from the third.", manual=True, page="55"),
+            X("To the end", '10 $="ABCDEFGHIJ"\n20 PRINT MID(5)', "EFGHIJ",
+              "MID(5) takes all the characters of $ from the fifth on.", manual=True, page="55")],
+    "VAL": [X("Number from a string", '10 Z$="78963"\n20 PRINT VAL(Z$)', "78963",
+              "VAL turns the string 78963 into a number.", manual=True, page="56")],
+    "SIN": [X("Sine in degrees", "MODE 4\nSIN 30", "0.5", "The sine of 30 degrees is 0.5."),
             X("Function before power", "MODE 4\nPRINT SIN 30↑2", "0.25",
               "The function is calculated first: (SIN 30)↑2, not SIN 900 (so in PokecomGO2 and in the "
               "manual's order of calculation).")],
-    "COS": [X("Cosine in degrees", "MODE 4\nCOS 60", "0.5")],
-    "TAN": [X("Tangent in degrees", "MODE 4\nTAN 45", "1")],
-    "ASN": [X("Arc sine", "MODE 4\nASN 0.5", "30")],
-    "ACS": [X("Arc cosine", "MODE 4\nACS 0.5", "60")],
-    "ATN": [X("Arc tangent", "MODE 4\nATN 1", "45")],
-    "SQR": [X("Sum of roots", "SQR 2+SQR 5", "3.65028154", manual=True, page="20")],
+    "COS": [X("Cosine in degrees", "MODE 4\nCOS 60", "0.5", "The cosine of 60 degrees is 0.5.")],
+    "TAN": [X("Tangent in degrees", "MODE 4\nTAN 45", "1", "The tangent of 45 degrees is 1.")],
+    "ASN": [X("Arc sine", "MODE 4\nASN 0.5", "30", "The angle whose sine is 0.5 is 30 degrees.")],
+    "ACS": [X("Arc cosine", "MODE 4\nACS 0.5", "60", "The angle whose cosine is 0.5 is 60 degrees.")],
+    "ATN": [X("Arc tangent", "MODE 4\nATN 1", "45", "The angle whose tangent is 1 is 45 degrees.")],
+    "SQR": [X("Sum of roots", "SQR 2+SQR 5", "3.65028154", "Adds the square roots of 2 and 5.", manual=True,
+              page="20")],
     "EXP": [X("Power of e", "10 E=EXP 1\n20 INPUT A,B\n30 C=(A+E↑1.5)/B\n40 PRINT C", None,
               "e is put in E, then (A+e↑1.5)/B is calculated.", manual=True, page="62")],
-    "LN": [X("Natural logarithm", "LN 90", "4.49980967", manual=True, page="19")],
-    "LOG": [X("Gain in dB", "10 INPUT X,Y\n20 Z=20*LOG (Y/X)\n30 PRINT Z", None, manual=True, page="62")],
-    "INT": [X("Integer part", "INT (7800/96)", "81", manual=True, page="20")],
-    "FRAC": [X("Fractional part", "FRAC (7800/96)", "0.25", manual=True, page="20")],
-    "ABS": [X("Absolute value", "ABS (-78.9/5.6)", "14.08928571", manual=True, page="20")],
-    "SGN": [X("Sign", "SGN -2", "-1", manual=True, page="20")],
+    "LN": [X("Natural logarithm", "LN 90", "4.49980967", "The natural logarithm of 90.", manual=True, page="19")],
+    "LOG": [X("Gain in dB", "10 INPUT X,Y\n20 Z=20*LOG (Y/X)\n30 PRINT Z", None,
+              "Calculates a gain in decibels from the input value X and the output value Y.", manual=True, page="62")],
+    "INT": [X("Integer part", "INT (7800/96)", "81", "INT drops the decimal part of 81.25.", manual=True, page="20")],
+    "FRAC": [X("Fractional part", "FRAC (7800/96)", "0.25", "FRAC keeps only the decimal part of 81.25.", manual=True,
+               page="20")],
+    "ABS": [X("Absolute value", "ABS (-78.9/5.6)", "14.08928571", "ABS removes the sign of -78.9/5.6.", manual=True,
+              page="20")],
+    "SGN": [X("Sign", "SGN -2", "-1", "SGN gives -1 for a negative number.", manual=True, page="20")],
     "RND": [X("Round", "RND (12.3*4.56,-2)", "56.1", "As printed in the manual (56.088 rounded).",
               manual=True, page="20")],
     "RAN#": [X("Three-digit random number", "10 N=RND(RAN#,-4)*1000\n20 PRINT N\n30 END", None,
-               manual=True, page="62")],
+               "Rounds a random number and scales it to get a three-digit number.", manual=True, page="62")],
     "π": [X("Area of a circle", "10 INPUT R\n20 S=π*R↑2\n30 PRINT S", None, "Type 2: {{12.56637061}}.",
             manual=True, page="23")],
-    "↑": [X("Power", "2↑10", "1024"),
+    "↑": [X("Power", "2↑10", "1024", "Raises 2 to the tenth power."),
           X("Negative exponent", "2↑-2", "0.25", "The change of sign can follow the power sign (so in PokecomGO2).")],
-    "-": [X("Subtraction", "2431-1593", "838", form=2, manual=True, page="12"),
+    "-": [X("Subtraction", "2431-1593", "838", "Subtracts 1593 from 2431.", form=2, manual=True, page="12"),
           X("Change of sign and power", "-2↑2", "4", "The change of sign is calculated first: (-2)↑2 (so in PokecomGO2).",
             form=1),
           X("Minus after minus", "3--2", "5", "Subtraction of a negative number (so in PokecomGO2).", form=2),
           X("Minus after times", "-2*-3", "6", "So in PokecomGO2.", form=1)],
-    "*": [X("Multiplication", "838*2", "1676", manual=True, page="12")],
-    "/": [X("Division", "1E5/7", "14285.71429", manual=True, page="10")],
-    "+": [X("Addition", "741+852", "1593", form=1, manual=True, page="12")],
-    "( )": [X("Order of calculation", "MODE 4\n2+3*SIN(17+13)↑2", "2.75", manual=True, page="10")],
-    "=": [X("Equal strings", '10 A$="XYZ"\n20 IF A$="XYZ" THEN 40\n30 END\n40 PRINT "SAME"', "SAME", form=2)],
-    "≠": [X("Different strings", '10 P$="A":Q$="B"\n20 IF P$≠Q$ THEN 40\n30 END\n40 PRINT "DIFF"', "DIFF", form=2)],
-    ">": [X("Greater", "10 A=12\n20 IF A>10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES", form=1)],
-    "≥": [X("Greater or equal", "10 X=5:Y=5\n20 IF X≥Y THEN 40\n30 END\n40 PRINT \"YES\"", "YES", form=1)],
-    "<": [X("Less", "10 A=3\n20 IF A<10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES", form=1)],
-    "≤": [X("Less or equal", "10 A=10\n20 IF A≤10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES", form=1)],
+    "*": [X("Multiplication", "838*2", "1676", "Multiplies 838 by 2.", manual=True, page="12")],
+    "/": [X("Division", "1E5/7", "14285.71429", "Divides 100000 by 7.", manual=True, page="10")],
+    "+": [X("Addition", "741+852", "1593", "Adds 741 and 852.", form=1, manual=True, page="12"),
+          X("Joining strings", '10 A$="AB":B$="CD"\n20 PRINT A$+B$', "ABCD", "Joins the two strings into ABCD.",
+            form=2)],
+    "( )": [X("Order of calculation", "MODE 4\n2+3*SIN(17+13)↑2", "2.75",
+              "The parentheses make 17+13 the argument of SIN; the sine is squared, multiplied by 3 and added to 2.",
+              manual=True, page="10")],
+    "=": [X("Equal numbers", '10 A=5\n20 IF A=5 THEN 40\n30 END\n40 PRINT "SAME"', "SAME",
+            "A holds 5, so the condition is true and line 40 prints SAME.", form=1),
+          X("Equal strings", '10 A$="XYZ"\n20 IF A$="XYZ" THEN 40\n30 END\n40 PRINT "SAME"', "SAME",
+            "The two strings are equal, so the program jumps to line 40.", form=2)],
+    "≠": [X("Different numbers", '10 A=5\n20 IF A≠6 THEN 40\n30 END\n40 PRINT "DIFF"', "DIFF",
+            "5 is not 6, so the program jumps to line 40.", form=1),
+          X("Different strings", '10 P$="A":Q$="B"\n20 IF P$≠Q$ THEN 40\n30 END\n40 PRINT "DIFF"', "DIFF",
+            "The two strings differ, so the program jumps to line 40.", form=2)],
+    ">": [X("Greater", "10 A=12\n20 IF A>10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES",
+            "12 is greater than 10, so the program prints YES.", form=1),
+          X("Greater strings", '10 A$="B":B$="A"\n20 IF A$>B$ THEN 40\n30 END\n40 PRINT "YES"', "YES",
+            "B comes after A in the character codes, so the condition is true.", form=2)],
+    "≥": [X("Greater or equal", "10 X=5:Y=5\n20 IF X≥Y THEN 40\n30 END\n40 PRINT \"YES\"", "YES",
+            "5 is equal to 5, so the condition is true.", form=1),
+          X("Greater or equal strings", '10 A$="AB":B$="AB"\n20 IF A$≥B$ THEN 40\n30 END\n40 PRINT "YES"', "YES",
+            "The two strings are equal, so the condition is true.", form=2)],
+    "<": [X("Less", "10 A=3\n20 IF A<10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES",
+            "3 is less than 10, so the program prints YES.", form=1),
+          X("Less strings", '10 A$="A":B$="B"\n20 IF A$<B$ THEN 40\n30 END\n40 PRINT "YES"', "YES",
+            "A comes before B in the character codes, so the condition is true.", form=2)],
+    "≤": [X("Less or equal", "10 A=10\n20 IF A≤10 THEN 40\n30 END\n40 PRINT \"YES\"", "YES",
+            "10 is equal to 10, so the condition is true.", form=1),
+          X("Less or equal strings", '10 A$="A":B$="A"\n20 IF A$≤B$ THEN 40\n30 END\n40 PRINT "YES"', "YES",
+            "The two strings are equal, so the condition is true.", form=2)],
 }
 # "=" is both an assignment (STATEMENT) and a comparison (OPERATOR): EXAMPLES holds the
 # examples of the comparison, EXAMPLES_BY_CATEGORY those of the assignment.
 EXAMPLES_BY_CATEGORY = {("=", "STATEMENT"): [
-    X("Increase a variable", "10 I=0\n20 I=I+1\n30 PRINT I", "1"),
-    X("Join strings", '10 A$="123":B$="456"\n20 C$=A$+B$\n30 PRINT C$', "123456", manual=True, page="24"),
+    X("Increase a variable", "10 I=0\n20 I=I+1\n30 PRINT I", "1", "I=I+1 adds 1 to I, so the program prints 1."),
+    X("Join strings", '10 A$="123":B$="456"\n20 C$=A$+B$\n30 PRINT C$', "123456",
+      "The two strings are joined and the result is stored in C$.", manual=True, page="24"),
     X("Character array", '10 K$(0)="ADA":K$(1)="BOB"\n20 PRINT K$(1);L$', "BOBBOB",
       "K$(1) is the memory L, so L$ holds the same string (source [8]).")]}
 
-REFERENCES = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"),
-              ("SAVE", "LOAD", "SEE_ALSO"), ("PUT", "GET", "SEE_ALSO"),
+# Block structures (docs/schema/control-structures.md): code, name, control_structure_kind code, description, parts as (entry, role).
+BLOCK_STRUCTURES = [
+    ("FOR_NEXT", "FOR...NEXT", "FOR", "Counted loop with a control variable.",
+     [("FOR...TO...STEP", "OPEN"), ("NEXT", "CLOSE")]),
+    ("GOSUB_RETURN", "GOSUB...RETURN", "GOSUB", "Subroutine call: jumps to a routine and comes back after the call.",
+     [("GOSUB", "OPEN"), ("RETURN", "CLOSE")]),
+]
+
+REFERENCES = [("SAVE", "LOAD", "SEE_ALSO"), ("PUT", "GET", "SEE_ALSO"),
               ("STOP", "END", "SEE_ALSO"),
               ("MID", "LEN", "SEE_ALSO"), ("KEY", "INPUT", "SEE_ALSO"), ("RND", "RAN#", "SEE_ALSO"),
               ("VAC", "DEFM", "SEE_ALSO"), ("CSR", "PRINT", "SEE_ALSO"), ("EXP", "LN", "SEE_ALSO")]
@@ -1320,7 +1394,9 @@ def generate():
                                           error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
                                           cause=x["cause"], verified=x["verified"], position=k)))
         for k, x in enumerate(examples, start=1):
-            w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]] if x["form"] else None,
+            xf = x["form"] or (1 if len(e["forms"]) == 1 else None)
+            assert xf, (e["name"], x["title"])
+            w(row("example", dict(entry_id=eid, form_id=form_ids[xf],
                                   position=k, title=x["title"], description=x["description"],
                                   code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
                                   source_id=SRC_MANUAL if x["manual"] else None,
@@ -1329,6 +1405,14 @@ def generate():
 
     for a, b, kind in REFERENCES:
         w(row("reference", dict(entry_id=entry_id[a], related_entry_id=entry_id[b], kind=kind)))
+    part_id = ID
+    for k, (code, name, kind, bdescr, parts) in enumerate(BLOCK_STRUCTURES, start=1):
+        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description) VALUES ({ID + k}, {layer_id}, {q(code)}, {q(name)}, "
+          f"(SELECT id FROM control_structure_kind WHERE code = {q(kind)}), {q(bdescr)});")
+        for pos, (entry, role) in enumerate(parts, start=1):
+            part_id += 1
+            w(row("block_structure_part", dict(id=part_id, structure_id=ID + k, position=pos, role=role,
+                                               entry_id=entry_id[entry])))
     for k, text in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
     w("")

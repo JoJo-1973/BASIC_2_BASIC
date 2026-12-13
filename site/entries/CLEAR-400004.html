@@ -6,8 +6,8 @@
 <title>CLEAR · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,102 +43,131 @@
 <h1><span class="entry-name">CLEAR</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Clears variables and arrays, restores the DATA pointer and empties the stack.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
-  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
-  <dd>replaced by <a href="../entries/CLEAR-400044.html">CLEAR</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
-<div class="box">
-<p>Redefined in a later layer: <a href="../entries/CLEAR-400044.html">CLEAR</a> — The program goes on after CLEAR (1.0 returned to <samp class="answer">READY</samp>); strings are cleared too.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Altair BASIC 1.0</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/CLEAR-400044.html">Altair BASIC 2.0 (8K)</a></td>
+    <td>The program goes on after CLEAR (1.0 returned to <samp class="answer">READY</samp>); strings are cleared too.</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">CLEAR</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
 
 
-  <h3>Equivalents in other dialects</h3>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#VAR_CLEAR" class="action-code">VAR_CLEAR</a> Clear all variables
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/CLEAR-400044.html">CLEAR</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/CLR-300005.html">CLR</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/CLR-300005.html">CLR</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/CLR-300005.html">CLR</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/CLR-300005.html">CLR</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/VAC-100019.html">VAC</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/CLD-501012.html">CLD</a> <span class="tag">partial</span> <small>— Only strings and arrays.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/CLEAR-18.html">CLEAR</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Variables in memory</a>      <small>— action VAR_CLEAR</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
-      <td>Anything after the keyword. <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>CLD</code><span class="tag">partial</span><br><small>Only strings and arrays.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/CLD-501012.html">V1.00</a>, <a href="../entries/CLD-501012.html">V1.00 (Expansion Box)</a>, <a href="../entries/CLD-501012.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/CLD-501012.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/CLD-501012.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>CLR</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/CLR-300005.html">Apple I BASIC</a>, <a href="../entries/CLR-300005.html">D</a>, <a href="../entries/CLR-300005.html">D (Huston Version)</a>, <a href="../entries/CLR-300005.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>CLEAR</code></td>
+        <td><span class="fam"><a href="../entries/CLEAR-400044.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><a href="../entries/CLEAR-18.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>VAC</code></td>
+        <td><span class="fam"><a href="../entries/VAC-100019.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/CLEAR-400020.html">CLEAR</a></td>
-      <td class="tokens"><code>$A6</code> <small>(MITS Altair 8800)</small></td>
-      <td></td></tr>
+  <tr><td><span class="kw">CLEAR</span></td>
+      <td class="tokens"><code>$A6</code></td>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Clear the variables <span class="tag warning">to verify</span></h3>  <pre>A=5
-CLEAR
-PRINT A</pre>
-<pre class="output" title="Expected result"> 0 </pre><figcaption>After CLEAR the variable A is created again with value 0. Written from the disassembly, not run yet.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>Anything after the keyword. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Variables in memory<br><small>action VAR_CLEAR</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Altair BASIC 1.0</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>It ends with a jump to <samp class="answer">READY</samp>, so in a program it also stops the run.</p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/SCRATCH-400003.html">SCRATCH</a></li></ul>
+<ol class="form-notes"><li>It ends by returning to <samp class="answer">READY</samp>, so in a program it also stops the run.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Clear the variables <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">A=5
+<b class="kw">CLEAR</b>
+<b class="kw">PRINT</b> A</pre>
+<pre class="dialogue"><code class="typed">A=5</code>
+<code class="typed">CLEAR</code>
+<code class="typed">PRINT A</code>
+<samp class="answer"> 0 </samp></pre><figcaption>After CLEAR the variable A is created again with value 0.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
 <span class="prev off">‹</span>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">1 / 40</a>
 <a class="next" rel="next" href="../entries/DATA-400019.html" title="Next entry (→)"><span>DATA</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

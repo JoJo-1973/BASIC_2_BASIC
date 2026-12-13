@@ -6,8 +6,8 @@
 <title>USB RSAVE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,26 +35,27 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-RMDIR-560015.html" title="Previous entry (←)">‹ <span>USB RMDIR</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">160 / 226</a>
 <a class="next" rel="next" href="../entries/USB-RTCFT-560011.html" title="Next entry (→)"><span>USB RTCFT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a> ›</p>
 <h1><span class="entry-name">USB RSAVE</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Saves the program in the first 8 KB of the user area to RAM bank 8 to 14. See <code>USB RLOAD</code> for how the two are used to build programs larger than 32 KB.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Layer</dt><dd>COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="lit">USB</span> <span class="lit">RSAVE</span> <span class="lit">(</span><span class="par">bank</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 13):
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. p. 13</span></a>, p. p. 13:
     <code>USB RSAVE (bank)</code>
 </p>
+
 
 
   <table class="parameters">
@@ -63,92 +64,158 @@
     <tr>
       <td><code class="par">bank</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Bank number, 8 to 14.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#DISK_PROG_SAVE" class="action-code">DISK_PROG_SAVE</a> Save the program on disk
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save a BASIC program</a> <code>DOS SAVE,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save an assembler and BASIC program</a> <code>DOS SAVE,file,start [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— The BASIC part.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to a RAM bank</a> <code>USB RSAVE (bank)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small> <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small> <span class="tag">partial</span> <small>— The BASIC part.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save a BASIC program</a> <code>DOS SAVE,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save an assembler and BASIC program</a> <code>DOS SAVE,file,start [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— The BASIC part.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to a RAM bank</a> <code>USB RSAVE (bank)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (May 1964), General Electric GE-225</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">Replace</a> <code>REPLACE</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Replaces the saved copy</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Save</a> <code>SAVE</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— On the disk of the time-sharing system</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save a BASIC program</a> <code>DOS SAVE,file [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <small>— Saves to disk: the program in memory, type BAS.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">Save an assembler and BASIC program</a> <code>DOS SAVE,file,start [/drive]</code> <small>Disk Controller Card Firmware, COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— The BASIC part.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Save a program to a RAM bank</a> <code>USB RSAVE (bank)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Save a BASIC program</code> <code>DOS SAVE,file [/drive]</code> <span class="tag mark" title="Firmware command of Disk Controller Card Firmware">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Saves to disk: the program in memory, type BAS.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save an assembler and BASIC program</code> <code>DOS SAVE,file,start [/drive]</code> <span class="tag mark" title="Firmware command of Disk Controller Card Firmware">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>The BASIC part.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save a program to a RAM bank</code> <code>USB RSAVE (bank)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save</code> <code>SAVE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (October 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>On the disk of the time-sharing system</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save</code> <code>SAVE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System, Datanet-30 Executive (1965)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>On the disk of the time-sharing system</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DOS SAVE</code> <small>(SAVE a BASIC program)</small><br><small>Saves to disk: the program in memory, type BAS.</small></td>
+        <td><span class="fam"><a href="../entries/DOS-SAVE-551002.html">COMX BASIC V1.00 (Expansion Box)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DOS SAVE</code> <small>(SAVE an assembler and BASIC program)</small><span class="tag">partial</span><br><small>The BASIC part.</small></td>
+        <td><span class="fam"><a href="../entries/DOS-SAVE-551002.html">COMX BASIC V1.00 (Expansion Box)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save</code> <code>SAVE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (May 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>On the disk of the time-sharing system</small></td>
+        <td><span class="fam"><a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Dartmouth BASIC 1st Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Save</code> <code>SAVE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>On the disk of the time-sharing system</small></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Replace</code> <code>REPLACE</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Replaces the saved copy</small></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
     <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
-    <ul class="equivalents near">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/SAVE-100005.html">SAVE</a> <small>(Current area)</small> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/SAVE-100005.html">SAVE</a> <small>(All areas)</small> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/PSAVE-501080.html">PSAVE</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/BSAVE-591007.html">BSAVE</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div><div class="eq-item"><a href="../entries/TOS-591031.html">TOS</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/SAVE-5.html">SAVE</a> <a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
+    <table class="eq-table near">
+      <thead><tr><th>Command</th><th>Device</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>PSAVE</code> <small>(PSAVE)</small></td>
+        <td><a href="../actions.html#LINK_PROG_SAVE" class="action-code" title="Save the program on link">LINK_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/PSAVE-511001.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PSAVE</code></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PSAVE-501080.html">V1.00</a>, <a href="../entries/PSAVE-501080.html">V1.00 (Expansion Box)</a></span><span class="fam"><a href="../entries/PSAVE-501080.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>BSAVE</code></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/BSAVE-591007.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>SAVE</code> <small>(Current area)</small></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/SAVE-100005.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>SAVE</code> <small>(All areas)</small></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/SAVE-100005.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>SAVE</code></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/SAVE-5.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TOS</code></td>
+        <td><a href="../actions.html#TAPE_PROG_SAVE" class="action-code" title="Save the program on tape">TAPE_PROG_SAVE</a></td>
+        <td><span class="fam"><a href="../entries/TOS-591031.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
 
 <h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">Program in memory</a>      <small>— action DISK_PROG_SAVE</small></li>
-</ul>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action DISK_PROG_SAVE</small></td>
+    <td><span class="fam"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#program">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Save a RAM bank <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">USB RSAVE (1)</pre>
+<figcaption>Save a RAM bank.</figcaption>
+</figure>
 
-
-
+<h2>Related entries</h2>
+<h3>Same action in the same dialect</h3>
+<table class="related"><tr><td><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a></td><td><a href="../actions.html#DISK_PROG_SAVE" class="action-code">DISK_PROG_SAVE</a></td></tr>
+</table>
 
 <h2>Sources</h2>
-<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 13</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C2DF</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 13</span></a></td>
+      <td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016)<br><small>Manual</small></td>
+      <td>p. 13</td></tr>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>table $C2DF</span></a></td>
+      <td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren</td>
+      <td>table $C2DF</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-RMDIR-560015.html" title="Previous entry (←)">‹ <span>USB RMDIR</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">160 / 226</a>
 <a class="next" rel="next" href="../entries/USB-RTCFT-560011.html" title="Next entry (→)"><span>USB RTCFT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostics · COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200 · BASIC 2 BASIC</title>
+<title>Diagnostics · COMX BASIC V1.02 (Super Board V1.2, Build 200) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,8 +35,8 @@
   </div>
 </header>
 <main class="">
-<p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
-<h1>Diagnostics <span class="category">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span></h1>
+<p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a> ›</p>
+<h1>Diagnostics <span class="category">COMX BASIC V1.02 (Super Board V1.2, Build 200)</span></h1>
 <p class="subtitle">What is still incomplete or not proven in this dialect.</p>
 
 <table class="diag-summary">
@@ -45,7 +45,7 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">12</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">239</td></tr>
+      <td class="num">260</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">354</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
@@ -57,9 +57,9 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">5</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">15</td></tr>
+      <td class="num">12</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">1685</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">1703</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>12</small></h2>
@@ -113,8 +113,8 @@
   <p class="note">COMX-35 printer interface card</p>
 </div>
 
-<h2 id="examples">Examples <small>239</small></h2>
-<h3>Examples to verify <small>124</small></h3>
+<h2 id="examples">Examples <small>260</small></h2>
+<h3>Examples to verify <small>259</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -166,6 +166,9 @@ PRINT SIN(90)</code></td></tr>
       <td><code class="diag-code">DOS APPF,*1,&#34;DEMO&#34;
 DOS WRITE,*1,Y$(5)
 DOS CLOSE,*1</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-BOOT-560051.html">DOS BOOT</a></td>
+      <td>Boot from the disk</td>
+      <td><code class="diag-code">DOS BOOT</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-CAT-551001.html">DOS CAT</a></td>
       <td>Catalogue of drive 2 <small>(CAT: list the disk)</small></td>
       <td><code class="diag-code">DOS CAT /2</code></td></tr>
@@ -183,9 +186,30 @@ DOS CREATE,*2,&#34;COMX 35&#34;,/R(3)/2</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-DEL-551006.html">DOS DEL</a></td>
       <td>Delete a file <small>(DEL a file)</small></td>
       <td><code class="diag-code">DOS DEL,&#34;COPY&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-DISKCOPY-560082.html">DOS DISKCOPY</a></td>
+      <td>Copy a whole disk</td>
+      <td><code class="diag-code">DOS DISKCOPY</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-FILECOPY-560053.html">DOS FILECOPY</a></td>
+      <td>Copy a file</td>
+      <td><code class="diag-code">DOS FILECOPY</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a></td>
+      <td>Read the read pointer of a file <small>(GETRD: get the read pointer)</small></td>
+      <td><code class="diag-code">DOS GETRD,*1,P</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a></td>
+      <td>Read the write pointer of a file <small>(GETWR: get the write pointer)</small></td>
+      <td><code class="diag-code">DOS GETWR,*1,P</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-INIT-560050.html">DOS INIT</a></td>
+      <td>Initialise a disk</td>
+      <td><code class="diag-code">DOS INIT</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-LABEL-560056.html">DOS LABEL</a></td>
+      <td>Name a disk</td>
+      <td><code class="diag-code">DOS LABEL,&#34;MYDISK&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a></td>
       <td>Load a program <small>(LOAD a program)</small></td>
       <td><code class="diag-code">DOS LOAD,&#34;DEMO&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-LOCK-560048.html">DOS LOCK</a></td>
+      <td>Lock a file</td>
+      <td><code class="diag-code">DOS LOCK,&#34;TEST&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-NEW-551008.html">DOS NEW</a></td>
       <td>Reinitialise <small>(NEW: reinitialise the DOS)</small></td>
       <td><code class="diag-code">DOS NEW</code></td></tr>
@@ -251,6 +275,12 @@ DOS CAT</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a></td>
       <td>Save a binary file <small>(SAVE a binary file)</small></td>
       <td><code class="diag-code">DOS SAVE,&#34;FILE.OBJ&#34;,@5000,@9000,B</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-STARTUP-560052.html">DOS STARTUP</a></td>
+      <td>Set the start-up program of the disk</td>
+      <td><code class="diag-code">DOS STARTUP</code></td></tr>
+  <tr><td class="name"><a href="../entries/DOS-UNLOCK-560049.html">DOS UNLOCK</a></td>
+      <td>Unlock a file</td>
+      <td><code class="diag-code">DOS UNLOCK,&#34;TEST&#34;</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
       <td>Start the format utility <small>(URUN an assembler program)</small></td>
       <td><code class="diag-code">DOS URUN,&#34;INIT&#34;</code></td></tr>
@@ -295,7 +325,7 @@ DOS CAT</code></td></tr>
       <td>Two decimals</td>
       <td><code class="diag-code">FIXED 2
 PRINT 3.14159</code></td></tr>
-  <tr><td class="name"><a href="../entries/FOR-501006.html">FOR</a></td>
+  <tr><td class="name"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>
       <td>Count to three</td>
       <td><code class="diag-code">10 FOR I=1 TO 3
 20 PRINT I
@@ -313,19 +343,43 @@ PRINT 12</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-501002.html">GOTO</a></td>
       <td>Computed branch</td>
       <td><code class="diag-code">GOTO 100*(A-B)</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-501010.html">IF</a></td>
+  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
       <td>Several statements after the condition <small>(String comparison)</small></td>
       <td><code class="diag-code">IF A$ = &#34;LIST&#34; LET B=3 : GOTO 100</code></td></tr>
+  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+      <td>Compare two numbers <small>(Numeric comparison)</small></td>
+      <td><code class="diag-code">10 IF 1&lt;2 THEN PRINT &#34;YES&#34;
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a></td>
       <td>Read a number <small>(Numeric variables)</small></td>
       <td><code class="diag-code">10 INPUT A
 20 PRINT A</code></td></tr>
+  <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a></td>
+      <td>Input a string <small>(String variable)</small></td>
+      <td><code class="diag-code">10 INPUT &#34;NAME&#34;;A$
+20 PRINT A$
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
       <td>Hexadecimal and decimal values <small>(Numeric)</small></td>
       <td><code class="diag-code">LET B=#F8: C=@1F3</code></td></tr>
+  <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
+      <td>Assign a string <small>(String)</small></td>
+      <td><code class="diag-code">10 LET A$=&#34;HELLO&#34;
+20 PRINT A$
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
       <td>List a range <small>(Between two lines)</small></td>
       <td><code class="diag-code">LIST 10,30</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
+      <td>List the whole program <small>(Whole program)</small></td>
+      <td><code class="diag-code">10 PRINT &#34;A&#34;
+20 PRINT &#34;B&#34;
+LIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
+      <td>List from line 20 <small>(From a line)</small></td>
+      <td><code class="diag-code">10 PRINT &#34;A&#34;
+20 PRINT &#34;B&#34;
+LIST 20</code></td></tr>
   <tr><td class="name"><a href="../entries/MUSIC-501088.html">MUSIC</a></td>
       <td>Play a note</td>
       <td><code class="diag-code">MUSIC(1,4,10)</code></td></tr>
@@ -388,6 +442,17 @@ PRINT SIN(0)</code></td></tr>
       <td>Run the program <small>(From the start)</small></td>
       <td><code class="diag-code">10 PRINT 1
 RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
+      <td>Run from line 20 <small>(From a line)</small></td>
+      <td><code class="diag-code">10 PRINT &#34;A&#34;
+20 PRINT &#34;B&#34;
+RUN 20</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
+      <td>Run with converted branches <small>(With converted branches)</small></td>
+      <td><code class="diag-code">10 GOTO 30
+20 PRINT &#34;A&#34;
+30 PRINT &#34;B&#34;
+RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/SCREEN-501092.html">SCREEN</a></td>
       <td>Select the background</td>
       <td><code class="diag-code">SCREEN(2)</code></td></tr>
@@ -404,11 +469,397 @@ RUN</code></td></tr>
       <td>Continuous tone</td>
       <td><code class="diag-code">TONE(64,4,10)</code></td></tr>
   <tr><td class="name"><a href="../entries/TOUT-501084.html">TOUT</a></td>
-      <td>Tape tone</td>
+      <td>Direct command</td>
       <td><code class="diag-code">TOUT</code></td></tr>
   <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
       <td>Trace on</td>
       <td><code class="diag-code">TRACE 1</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-AIBO-560108.html">USB AIBO</a></td>
+      <td>Show the tribute text</td>
+      <td><code class="diag-code">USB AIBO</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-BIN-560041.html">USB BIN</a></td>
+      <td>Convert a number to binary</td>
+      <td><code class="diag-code">10 A$=USB BIN(5)
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-BLOAD-560097.html">USB BLOAD</a></td>
+      <td>Load a block from a file</td>
+      <td><code class="diag-code">USB BLOAD,&#34;BLOCK&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-BOOTMSG-560026.html">USB BOOTMSG</a></td>
+      <td>Switch the start-up message off</td>
+      <td><code class="diag-code">USB BOOTMSG (0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-BROWSER-560104.html">USB BROWSER</a></td>
+      <td>Open the browser</td>
+      <td><code class="diag-code">USB BROWSER</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-BSAVE-560096.html">USB BSAVE</a></td>
+      <td>Save a block to a file</td>
+      <td><code class="diag-code">USB BSAVE,&#34;BLOCK&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CAT-560009.html">USB CAT</a></td>
+      <td>Show the catalogue</td>
+      <td><code class="diag-code">USB CAT</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CD-560010.html">USB CD</a></td>
+      <td>Change to a directory</td>
+      <td><code class="diag-code">USB CD,&#34;GAMES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CHAR-560020.html">USB CHAR</a></td>
+      <td>Select the character display</td>
+      <td><code class="diag-code">USB CHAR (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CIRCLE-560079.html">USB CIRCLE</a></td>
+      <td>Draw a circle</td>
+      <td><code class="diag-code">USB CIRCLE (40,30,1,20)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CLOCK-560018.html">USB CLOCK</a></td>
+      <td>Switch the clock display on</td>
+      <td><code class="diag-code">USB CLOCK (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CLS-560065.html">USB CLS</a></td>
+      <td>Clear the screen</td>
+      <td><code class="diag-code">USB CLS</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-COLOR-560105.html">USB COLOR</a></td>
+      <td>Choose the colour mode</td>
+      <td><code class="diag-code">USB COLOR (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-COMP-560098.html">USB COMP</a></td>
+      <td>Compare two files</td>
+      <td><code class="diag-code">10 A=USB COMP(&#34;A.BAS&#34;,&#34;B.BAS&#34;)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CPEEK-560043.html">USB CPEEK</a></td>
+      <td>Read a character byte by address <small>(By address)</small></td>
+      <td><code class="diag-code">10 A=USB CPEEK(0)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CPEEK-560043.html">USB CPEEK</a></td>
+      <td>Read a character byte by character and line <small>(By character and line)</small></td>
+      <td><code class="diag-code">10 A=USB CPEEK(65,3)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CPOKE-560034.html">USB CPOKE</a></td>
+      <td>Poke a character byte by address <small>(By address)</small></td>
+      <td><code class="diag-code">USB CPOKE (0,255)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CPOKE-560034.html">USB CPOKE</a></td>
+      <td>Poke a character byte by character and line <small>(By character and line)</small></td>
+      <td><code class="diag-code">USB CPOKE (65,3,255)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-CTONE-560106.html">USB CTONE</a></td>
+      <td>Switch the colour tone on</td>
+      <td><code class="diag-code">USB CTONE (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DATE-560028.html">USB DATE</a></td>
+      <td>Read the date <small>(Read the date)</small></td>
+      <td><code class="diag-code">10 A$=USB DATE
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DATE-560028.html">USB DATE</a></td>
+      <td>Set the date <small>(Set the date)</small></td>
+      <td><code class="diag-code">USB DATE,&#34;2026-12-13&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DCHAR-560019.html">USB DCHAR</a></td>
+      <td>Choose the character set</td>
+      <td><code class="diag-code">USB DCHAR (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DEL-560016.html">USB DEL</a></td>
+      <td>Delete a file</td>
+      <td><code class="diag-code">USB DEL,&#34;TEST&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DHEIGHT-560095.html">USB DHEIGHT</a></td>
+      <td>Double the height of the characters</td>
+      <td><code class="diag-code">USB DHEIGHT (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DISKTOIMG-560089.html">USB DISKTOIMG</a></td>
+      <td>Read a disk into an image file</td>
+      <td><code class="diag-code">USB DISKTOIMG,&#34;DISK.IMG&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DLOAD-560008.html">USB DLOAD</a></td>
+      <td>Load the data from a file</td>
+      <td><code class="diag-code">USB DLOAD,&#34;DATA&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DMON-560066.html">USB DMON</a></td>
+      <td>Enter the disk monitor</td>
+      <td><code class="diag-code">USB DMON</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DSAVE-560007.html">USB DSAVE</a></td>
+      <td>Save the data to a file</td>
+      <td><code class="diag-code">USB DSAVE,&#34;DATA&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-DWIDTH-560094.html">USB DWIDTH</a></td>
+      <td>Double the width of the characters</td>
+      <td><code class="diag-code">USB DWIDTH (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-EF-560093.html">USB EF</a></td>
+      <td>Read an external flag</td>
+      <td><code class="diag-code">10 A=USB EF(1)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-ELLIPSE-560080.html">USB ELLIPSE</a></td>
+      <td>Draw an ellipse</td>
+      <td><code class="diag-code">USB ELLIPSE (40,30,1,30,15)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-EMAIL-560107.html">USB EMAIL</a></td>
+      <td>Open the e-mail</td>
+      <td><code class="diag-code">USB EMAIL</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-FLASH-560112.html">USB FLASH</a></td>
+      <td>Make the cursor flash</td>
+      <td><code class="diag-code">USB FLASH (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-GO-560025.html">USB GO</a></td>
+      <td>Go back to 40 columns <small>(Back to 40 columns)</small></td>
+      <td><code class="diag-code">USB GO40</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-GO-560025.html">USB GO</a></td>
+      <td>Switch to the 80-column card <small>(Use the 80-column card)</small></td>
+      <td><code class="diag-code">USB GO80</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-GRAPH-560081.html">USB GRAPH</a></td>
+      <td>Back to the text screen <small>(Back to the text screen)</small></td>
+      <td><code class="diag-code">USB GRAPH</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-GRAPH-560081.html">USB GRAPH</a></td>
+      <td>Choose graphic screen 1 <small>(Choose a graphic screen)</small></td>
+      <td><code class="diag-code">USB GRAPH (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-HELP-560035.html">USB HELP</a></td>
+      <td>Show the help</td>
+      <td><code class="diag-code">USB HELP</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-HEX-560040.html">USB HEX</a></td>
+      <td>Convert a number to hexadecimal</td>
+      <td><code class="diag-code">10 A$=USB HEX(255)
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-HIDERM-560111.html">USB HIDERM</a></td>
+      <td>Hide a program line</td>
+      <td><code class="diag-code">USB HIDERM 10</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-HISTORY-560038.html">USB HISTORY</a></td>
+      <td>Show the command history</td>
+      <td><code class="diag-code">USB HISTORY</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-HSWEB-560099.html">USB HSWEB</a></td>
+      <td>Get the home page of the web service</td>
+      <td><code class="diag-code">10 A$=USB HSWEB
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-IMGTEST-560091.html">USB IMGTEST</a></td>
+      <td>Test an image file</td>
+      <td><code class="diag-code">USB IMGTEST,&#34;DISK.IMG&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-IMGTODISK-560088.html">USB IMGTODISK</a></td>
+      <td>Write an image file to a disk</td>
+      <td><code class="diag-code">USB IMGTODISK,&#34;DISK.IMG&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-INP-560036.html">USB INP</a></td>
+      <td>Read an input port</td>
+      <td><code class="diag-code">10 A=USB INP(3)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-JOY-560021.html">USB JOY</a></td>
+      <td>Read joystick 1</td>
+      <td><code class="diag-code">10 A=USB JOY(1)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-LIGHTRM-560110.html">USB LIGHTRM</a></td>
+      <td>Highlight a program line</td>
+      <td><code class="diag-code">USB LIGHTRM 10</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-LINE-560022.html">USB LINE</a></td>
+      <td>Use the COMX line editor <small>(Use the COMX line editor)</small></td>
+      <td><code class="diag-code">USB LINE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-LINE-560022.html">USB LINE</a></td>
+      <td>Draw a line <small>(Draw a line)</small></td>
+      <td><code class="diag-code">USB LINE (0,0,1,50,30)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-LOGOTUNE-560024.html">USB LOGOTUNE</a></td>
+      <td>Switch the start-up tune off</td>
+      <td><code class="diag-code">USB LOGOTUNE (0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-MEMDUMP-560077.html">USB MEMDUMP</a></td>
+      <td>Dump a block of memory to the screen</td>
+      <td><code class="diag-code">USB MEMDUMP (@4400,@44FF)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-MKDIR-560014.html">USB MKDIR</a></td>
+      <td>Create a directory</td>
+      <td><code class="diag-code">USB MKDIR,&#34;GAMES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-MON-560054.html">USB MON</a></td>
+      <td>Enter the machine-code monitor</td>
+      <td><code class="diag-code">USB MON</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-MOVE-560085.html">USB MOVE</a></td>
+      <td>Move a block of memory</td>
+      <td><code class="diag-code">USB MOVE (@4400,@44FF,@5000)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVCLR-560062.html">USB NVCLR</a></td>
+      <td>Clear the non-volatile storage</td>
+      <td><code class="diag-code">USB NVCLR</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVDEL-560063.html">USB NVDEL</a></td>
+      <td>Delete one stored item</td>
+      <td><code class="diag-code">USB NVDEL (2)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVGET-560060.html">USB NVGET</a></td>
+      <td>Get a block into memory</td>
+      <td><code class="diag-code">USB NVGET (1,@4400)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVIGET-560058.html">USB NVIGET</a></td>
+      <td>Get an integer from the non-volatile memory</td>
+      <td><code class="diag-code">10 A=USB NVIGET(2)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVLIST-560064.html">USB NVLIST</a></td>
+      <td>List the stored items</td>
+      <td><code class="diag-code">USB NVLIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVLOAD-560004.html">USB NVLOAD</a></td>
+      <td>Load the non-volatile memory</td>
+      <td><code class="diag-code">USB NVLOAD</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVPOKE-560032.html">USB NVPOKE</a></td>
+      <td>Poke a byte into the non-volatile memory</td>
+      <td><code class="diag-code">USB NVPOKE (100,65)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVPUT-560057.html">USB NVPUT</a></td>
+      <td>Store a block of memory in the non-volatile memory <small>(Store a block of memory)</small></td>
+      <td><code class="diag-code">USB NVPUT (1,@4400,16)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVPUT-560057.html">USB NVPUT</a></td>
+      <td>Store an integer and a string <small>(Store an integer and a string)</small></td>
+      <td><code class="diag-code">USB NVPUT (2,42,&#34;HELLO&#34;)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVSAVE-560001.html">USB NVSAVE</a></td>
+      <td>Save the non-volatile memory</td>
+      <td><code class="diag-code">USB NVSAVE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVSGET-560059.html">USB NVSGET</a></td>
+      <td>Get a string from the non-volatile memory</td>
+      <td><code class="diag-code">10 A$=USB NVSGET(2)
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-NVSTART-560061.html">USB NVSTART</a></td>
+      <td>Set where the non-volatile storage starts</td>
+      <td><code class="diag-code">USB NVSTART (0)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-OLD-560017.html">USB OLD</a></td>
+      <td>Recover the program after NEW</td>
+      <td><code class="diag-code">USB OLD</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-ONLINE-560100.html">USB ONLINE</a></td>
+      <td>Connect to the network</td>
+      <td><code class="diag-code">USB ONLINE (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-OUT-560037.html">USB OUT</a></td>
+      <td>Write to an output port</td>
+      <td><code class="diag-code">USB OUT (5,1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PCNTL-560073.html">USB PCNTL</a></td>
+      <td>Send a control code to the printer</td>
+      <td><code class="diag-code">USB PCNTL (12)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PKB-560070.html">USB PKB</a></td>
+      <td>Choose the keyboard of the printer</td>
+      <td><code class="diag-code">USB PKB (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PLIST-560075.html">USB PLIST</a></td>
+      <td>List the program on the printer</td>
+      <td><code class="diag-code">USB PLIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PLOAD-560006.html">USB PLOAD</a></td>
+      <td>Load a program from a file <small>(Load a program file)</small></td>
+      <td><code class="diag-code">USB PLOAD,&#34;TEST&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PLOAD-560006.html">USB PLOAD</a></td>
+      <td>Load a binary file at an address <small>(Load a binary file)</small></td>
+      <td><code class="diag-code">USB PLOAD,&#34;BLOCK&#34;,@4400,B</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PLOT-560078.html">USB PLOT</a></td>
+      <td>Plot a pixel <small>(Plot a pixel)</small></td>
+      <td><code class="diag-code">USB PLOT (10,10,1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PLOT-560078.html">USB PLOT</a></td>
+      <td>Plot a character <small>(Plot a character)</small></td>
+      <td><code class="diag-code">USB PLOT (10,10,1,65)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PMEMDUMP-560071.html">USB PMEMDUMP</a></td>
+      <td>Dump a block of memory to the printer</td>
+      <td><code class="diag-code">USB PMEMDUMP (@4400,@44FF)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-POFF-560067.html">USB POFF</a></td>
+      <td>Switch the printer off</td>
+      <td><code class="diag-code">USB POFF</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PON-560069.html">USB PON</a></td>
+      <td>Switch the printer on</td>
+      <td><code class="diag-code">USB PON</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-POS-560042.html">USB POS</a></td>
+      <td>Get the screen position of a row and column</td>
+      <td><code class="diag-code">10 A=USB POS(2,5)
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PPOKE-560033.html">USB PPOKE</a></td>
+      <td>Poke a byte into the program memory</td>
+      <td><code class="diag-code">USB PPOKE (17408,65)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PPR-560076.html">USB PPR</a></td>
+      <td>Print the screen</td>
+      <td><code class="diag-code">USB PPR</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a></td>
+      <td>Save the program to a file <small>(Save the BASIC program)</small></td>
+      <td><code class="diag-code">USB PSAVE,&#34;TEST&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a></td>
+      <td>Save a block of memory to a file <small>(Save a block of memory)</small></td>
+      <td><code class="diag-code">USB PSAVE,&#34;BLOCK&#34;,@4400,@44FF</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PSET-560074.html">USB PSET</a></td>
+      <td>Set up the printer</td>
+      <td><code class="diag-code">USB PSET</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PTEST-560072.html">USB PTEST</a></td>
+      <td>Test the printer</td>
+      <td><code class="diag-code">USB PTEST</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-PTV-560068.html">USB PTV</a></td>
+      <td>Send the printer output to the TV too</td>
+      <td><code class="diag-code">USB PTV (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-Q-560092.html">USB Q</a></td>
+      <td>Set the Q line <small>(Set the Q line)</small></td>
+      <td><code class="diag-code">USB Q (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-Q-560092.html">USB Q</a></td>
+      <td>Read the Q line <small>(Read the Q line)</small></td>
+      <td><code class="diag-code">10 A=USB Q
+20 PRINT A
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-RLOAD-560084.html">USB RLOAD</a></td>
+      <td>Load a RAM bank</td>
+      <td><code class="diag-code">USB RLOAD (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-RMDIR-560015.html">USB RMDIR</a></td>
+      <td>Remove a directory</td>
+      <td><code class="diag-code">USB RMDIR,&#34;GAMES&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-RSAVE-560083.html">USB RSAVE</a></td>
+      <td>Save a RAM bank</td>
+      <td><code class="diag-code">USB RSAVE (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-RTCFT-560011.html">USB RTCFT</a></td>
+      <td>Set the real-time clock option</td>
+      <td><code class="diag-code">USB RTCFT (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-RTCPC-560012.html">USB RTCPC</a></td>
+      <td>Show the real-time clock settings</td>
+      <td><code class="diag-code">USB RTCPC</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SCREEN-560023.html">USB SCREEN</a></td>
+      <td>Use the F&amp;M screen editor <small>(Use the F&amp;M screen editor)</small></td>
+      <td><code class="diag-code">USB SCREEN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SCREEN-560023.html">USB SCREEN</a></td>
+      <td>Set the start-up background colour <small>(Set the start-up background colour)</small></td>
+      <td><code class="diag-code">USB SCREEN (2)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SHAPE-560109.html">USB SHAPE</a></td>
+      <td>Define the shape of a character</td>
+      <td><code class="diag-code">USB SHAPE (65,&#34;0000111100001111&#34;)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SPACE-560086.html">USB SPACE</a></td>
+      <td>Show the free space</td>
+      <td><code class="diag-code">USB SPACE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SYSDEF-560027.html">USB SYSDEF</a></td>
+      <td>Restore the system defaults</td>
+      <td><code class="diag-code">USB SYSDEF</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SYSDISP-560039.html">USB SYSDISP</a></td>
+      <td>Show the system display</td>
+      <td><code class="diag-code">USB SYSDISP</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SYSLOAD-560005.html">USB SYSLOAD</a></td>
+      <td>Load the system settings</td>
+      <td><code class="diag-code">USB SYSLOAD</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-SYSSAVE-560002.html">USB SYSSAVE</a></td>
+      <td>Save the system settings</td>
+      <td><code class="diag-code">USB SYSSAVE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TDLOAD-560047.html">USB TDLOAD</a></td>
+      <td>Load the data from tape</td>
+      <td><code class="diag-code">USB TDLOAD</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TDSAVE-560046.html">USB TDSAVE</a></td>
+      <td>Save the data to tape</td>
+      <td><code class="diag-code">USB TDSAVE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TENNIS-560055.html">USB TENNIS</a></td>
+      <td>Play the tennis game</td>
+      <td><code class="diag-code">USB TENNIS</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TIME-560031.html">USB TIME</a></td>
+      <td>Read the time <small>(Read the time)</small></td>
+      <td><code class="diag-code">10 A$=USB TIME
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TIME-560031.html">USB TIME</a></td>
+      <td>Set the time <small>(Set the time)</small></td>
+      <td><code class="diag-code">USB TIME,&#34;15:30&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TIMEAM-560030.html">USB TIMEAM</a></td>
+      <td>Set the time in the morning</td>
+      <td><code class="diag-code">USB TIMEAM,&#34;09:15&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TIMEPM-560029.html">USB TIMEPM</a></td>
+      <td>Set the time in the afternoon</td>
+      <td><code class="diag-code">USB TIMEPM,&#34;03:30&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TLOAD-560045.html">USB TLOAD</a></td>
+      <td>Load the program from tape</td>
+      <td><code class="diag-code">USB TLOAD</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TSAVE-560044.html">USB TSAVE</a></td>
+      <td>Save the program to tape</td>
+      <td><code class="diag-code">USB TSAVE</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-TV-560090.html">USB TV</a></td>
+      <td>Switch the TV output on</td>
+      <td><code class="diag-code">USB TV (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-URL-560103.html">USB URL</a></td>
+      <td>Set the address from a string <small>(Set the address from a string)</small></td>
+      <td><code class="diag-code">USB URL,&#34;HTTP://EXAMPLE.COM&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-URL-560103.html">USB URL</a></td>
+      <td>Set the address from a link on the screen <small>(Set the address from a link on the screen)</small></td>
+      <td><code class="diag-code">USB URL (1)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-URLDISP-560102.html">USB URLDISP</a></td>
+      <td>Display the current address</td>
+      <td><code class="diag-code">USB URLDISP</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-URLGET-560101.html">USB URLGET</a></td>
+      <td>Get the current address</td>
+      <td><code class="diag-code">10 A$=USB URLGET(1)
+20 PRINT A$
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-VER-560013.html">USB VER</a></td>
+      <td>Show the firmware version</td>
+      <td><code class="diag-code">USB VER</code></td></tr>
+  <tr><td class="name"><a href="../entries/USB-WORM-560087.html">USB WORM</a></td>
+      <td>Play the worm game</td>
+      <td><code class="diag-code">USB WORM</code></td></tr>
   <tr><td class="name"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>
       <td>Volume 10</td>
       <td><code class="diag-code">VOLUME(10)</code></td></tr>
@@ -562,9 +1013,9 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><code class="diag-code">PRINT 2^3</code></td></tr>
   </tbody>
 </table>
-<h3>Entries without examples <small>115</small></h3>
+<h3>Entries without examples <small>1</small></h3>
 
-<p class="diag-list"><a href="../entries/DOS-551000.html">DOS</a> · <a href="../entries/DOS-BOOT-560051.html">DOS BOOT</a> · <a href="../entries/DOS-DISKCOPY-560082.html">DOS DISKCOPY</a> · <a href="../entries/DOS-FILECOPY-560053.html">DOS FILECOPY</a> · <a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a> · <a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a> · <a href="../entries/DOS-INIT-560050.html">DOS INIT</a> · <a href="../entries/DOS-LABEL-560056.html">DOS LABEL</a> · <a href="../entries/DOS-LOCK-560048.html">DOS LOCK</a> · <a href="../entries/DOS-STARTUP-560052.html">DOS STARTUP</a> · <a href="../entries/DOS-UNLOCK-560049.html">DOS UNLOCK</a> · <a href="../entries/USB-AIBO-560108.html">USB AIBO</a> · <a href="../entries/USB-BIN-560041.html">USB BIN</a> · <a href="../entries/USB-BLOAD-560097.html">USB BLOAD</a> · <a href="../entries/USB-BOOTMSG-560026.html">USB BOOTMSG</a> · <a href="../entries/USB-BROWSER-560104.html">USB BROWSER</a> · <a href="../entries/USB-BSAVE-560096.html">USB BSAVE</a> · <a href="../entries/USB-CAT-560009.html">USB CAT</a> · <a href="../entries/USB-CD-560010.html">USB CD</a> · <a href="../entries/USB-CHAR-560020.html">USB CHAR</a> · <a href="../entries/USB-CIRCLE-560079.html">USB CIRCLE</a> · <a href="../entries/USB-CLOCK-560018.html">USB CLOCK</a> · <a href="../entries/USB-CLS-560065.html">USB CLS</a> · <a href="../entries/USB-COLOR-560105.html">USB COLOR</a> · <a href="../entries/USB-COMP-560098.html">USB COMP</a> · <a href="../entries/USB-CPEEK-560043.html">USB CPEEK</a> · <a href="../entries/USB-CPOKE-560034.html">USB CPOKE</a> · <a href="../entries/USB-CTONE-560106.html">USB CTONE</a> · <a href="../entries/USB-DATE-560028.html">USB DATE</a> · <a href="../entries/USB-DCHAR-560019.html">USB DCHAR</a> · <a href="../entries/USB-DEL-560016.html">USB DEL</a> · <a href="../entries/USB-DHEIGHT-560095.html">USB DHEIGHT</a> · <a href="../entries/USB-DISKTOIMG-560089.html">USB DISKTOIMG</a> · <a href="../entries/USB-DLOAD-560008.html">USB DLOAD</a> · <a href="../entries/USB-DMON-560066.html">USB DMON</a> · <a href="../entries/USB-DSAVE-560007.html">USB DSAVE</a> · <a href="../entries/USB-DWIDTH-560094.html">USB DWIDTH</a> · <a href="../entries/USB-EF-560093.html">USB EF</a> · <a href="../entries/USB-ELLIPSE-560080.html">USB ELLIPSE</a> · <a href="../entries/USB-EMAIL-560107.html">USB EMAIL</a> · <a href="../entries/USB-FLASH-560112.html">USB FLASH</a> · <a href="../entries/USB-GO-560025.html">USB GO</a> · <a href="../entries/USB-GRAPH-560081.html">USB GRAPH</a> · <a href="../entries/USB-HELP-560035.html">USB HELP</a> · <a href="../entries/USB-HEX-560040.html">USB HEX</a> · <a href="../entries/USB-HIDERM-560111.html">USB HIDERM</a> · <a href="../entries/USB-HISTORY-560038.html">USB HISTORY</a> · <a href="../entries/USB-HSWEB-560099.html">USB HSWEB</a> · <a href="../entries/USB-IMGTEST-560091.html">USB IMGTEST</a> · <a href="../entries/USB-IMGTODISK-560088.html">USB IMGTODISK</a> · <a href="../entries/USB-INP-560036.html">USB INP</a> · <a href="../entries/USB-JOY-560021.html">USB JOY</a> · <a href="../entries/USB-LIGHTRM-560110.html">USB LIGHTRM</a> · <a href="../entries/USB-LINE-560022.html">USB LINE</a> · <a href="../entries/USB-LOGOTUNE-560024.html">USB LOGOTUNE</a> · <a href="../entries/USB-MEMDUMP-560077.html">USB MEMDUMP</a> · <a href="../entries/USB-MKDIR-560014.html">USB MKDIR</a> · <a href="../entries/USB-MON-560054.html">USB MON</a> · <a href="../entries/USB-MOVE-560085.html">USB MOVE</a> · <a href="../entries/USB-NVCLR-560062.html">USB NVCLR</a> · <a href="../entries/USB-NVDEL-560063.html">USB NVDEL</a> · <a href="../entries/USB-NVGET-560060.html">USB NVGET</a> · <a href="../entries/USB-NVIGET-560058.html">USB NVIGET</a> · <a href="../entries/USB-NVLIST-560064.html">USB NVLIST</a> · <a href="../entries/USB-NVLOAD-560004.html">USB NVLOAD</a> · <a href="../entries/USB-NVPOKE-560032.html">USB NVPOKE</a> · <a href="../entries/USB-NVPUT-560057.html">USB NVPUT</a> · <a href="../entries/USB-NVSAVE-560001.html">USB NVSAVE</a> · <a href="../entries/USB-NVSGET-560059.html">USB NVSGET</a> · <a href="../entries/USB-NVSTART-560061.html">USB NVSTART</a> · <a href="../entries/USB-OLD-560017.html">USB OLD</a> · <a href="../entries/USB-ONLINE-560100.html">USB ONLINE</a> · <a href="../entries/USB-OUT-560037.html">USB OUT</a> · <a href="../entries/USB-PCNTL-560073.html">USB PCNTL</a> · <a href="../entries/USB-PKB-560070.html">USB PKB</a> · <a href="../entries/USB-PLIST-560075.html">USB PLIST</a> · <a href="../entries/USB-PLOAD-560006.html">USB PLOAD</a> · <a href="../entries/USB-PLOT-560078.html">USB PLOT</a> · <a href="../entries/USB-PMEMDUMP-560071.html">USB PMEMDUMP</a> · <a href="../entries/USB-POFF-560067.html">USB POFF</a> · <a href="../entries/USB-PON-560069.html">USB PON</a> · <a href="../entries/USB-POS-560042.html">USB POS</a> · <a href="../entries/USB-PPOKE-560033.html">USB PPOKE</a> · <a href="../entries/USB-PPR-560076.html">USB PPR</a> · <a href="../entries/USB-PSAVE-560003.html">USB PSAVE</a> · <a href="../entries/USB-PSET-560074.html">USB PSET</a> · <a href="../entries/USB-PTEST-560072.html">USB PTEST</a> · <a href="../entries/USB-PTV-560068.html">USB PTV</a> · <a href="../entries/USB-Q-560092.html">USB Q</a> · <a href="../entries/USB-RLOAD-560084.html">USB RLOAD</a> · <a href="../entries/USB-RMDIR-560015.html">USB RMDIR</a> · <a href="../entries/USB-RSAVE-560083.html">USB RSAVE</a> · <a href="../entries/USB-RTCFT-560011.html">USB RTCFT</a> · <a href="../entries/USB-RTCPC-560012.html">USB RTCPC</a> · <a href="../entries/USB-SCREEN-560023.html">USB SCREEN</a> · <a href="../entries/USB-SHAPE-560109.html">USB SHAPE</a> · <a href="../entries/USB-SPACE-560086.html">USB SPACE</a> · <a href="../entries/USB-SYSDEF-560027.html">USB SYSDEF</a> · <a href="../entries/USB-SYSDISP-560039.html">USB SYSDISP</a> · <a href="../entries/USB-SYSLOAD-560005.html">USB SYSLOAD</a> · <a href="../entries/USB-SYSSAVE-560002.html">USB SYSSAVE</a> · <a href="../entries/USB-TDLOAD-560047.html">USB TDLOAD</a> · <a href="../entries/USB-TDSAVE-560046.html">USB TDSAVE</a> · <a href="../entries/USB-TENNIS-560055.html">USB TENNIS</a> · <a href="../entries/USB-TIME-560031.html">USB TIME</a> · <a href="../entries/USB-TIMEAM-560030.html">USB TIMEAM</a> · <a href="../entries/USB-TIMEPM-560029.html">USB TIMEPM</a> · <a href="../entries/USB-TLOAD-560045.html">USB TLOAD</a> · <a href="../entries/USB-TSAVE-560044.html">USB TSAVE</a> · <a href="../entries/USB-TV-560090.html">USB TV</a> · <a href="../entries/USB-URL-560103.html">USB URL</a> · <a href="../entries/USB-URLDISP-560102.html">USB URLDISP</a> · <a href="../entries/USB-URLGET-560101.html">USB URLGET</a> · <a href="../entries/USB-VER-560013.html">USB VER</a> · <a href="../entries/USB-WORM-560087.html">USB WORM</a></p>
+<p class="diag-list"><a href="../entries/DOS-551000.html">DOS</a></p>
 <h2 id="errors">Errors <small>354</small></h2>
 <h3>Errors of the entries to verify <small>317</small></h3>
 
@@ -1511,7 +1962,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>digits · <code class="par">digits</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/FOR-501006.html">FOR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">11 <code>ERR CODE 11</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">11 <code>ERR CODE 11</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The FOR/NEXT stack overflows, or FOR/NEXT is executed directly.</td></tr>
@@ -1521,7 +1972,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td>Syntax error in FOR.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">12 <code>ERR CODE 12</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>variable · <code class="par">variable</code></small></td>
+        <td><small>var · <code class="par">var</code></small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/FORMAT-501018.html">FORMAT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">6 <code>ERR CODE 6</code></a></td>
         <td><small>manual</small></td>
@@ -1551,7 +2002,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>line · <code class="par">line</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/IF-501010.html">IF</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">16 <code>ERR CODE 16</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#errors">16 <code>ERR CODE 16</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">left</code> (String comparison)</small></td>
         <td>A relational operator other than = or &lt;&gt; is used with strings, or the operator is not acceptable.</td></tr>
@@ -2032,17 +2483,17 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><code class="syntax"><span class="kw">EXIT</span> <span class="par">line</span></code></td><td><code>EXIT expr</code></td></tr>
   <tr><td class="name"><a href="../entries/FIXED-501028.html">FIXED</a></td>
       <td><code class="syntax"><span class="kw">FIXED</span> <span class="par">digits</span></code></td><td><code>FIXED expr</code></td></tr>
-  <tr><td class="name"><a href="../entries/FOR-501006.html">FOR</a></td>
-      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">step</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 [STEP expr3]</code></td></tr>
+  <tr><td class="name"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>
+      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 [STEP expr3]</code></td></tr>
   <tr><td class="name"><a href="../entries/FORMAT-501018.html">FORMAT</a></td>
       <td><code class="syntax"><span class="kw">FORMAT</span> <span class="meta">[</span><span class="par">size</span><span class="meta">]</span></code></td><td><code>FORMAT [N]</code></td></tr>
   <tr><td class="name"><a href="../entries/GOSUB-501008.html">GOSUB</a></td>
       <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB expr</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-501002.html">GOTO</a></td>
       <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-501010.html">IF</a> <small>(Numeric comparison)</small></td>
+  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(Numeric comparison)</small></td>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span> <span class="meta">|</span> <span class="kw">&gt;</span> <span class="meta">|</span> <span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">&gt;=</span> <span class="meta">|</span> <span class="kw">&lt;=</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">then</span></code></td><td><code>IF expr relop expr [THEN] statement</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-501010.html">IF</a> <small>(String comparison)</small></td>
+  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(String comparison)</small></td>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">then</span></code></td><td><code>IF sexpr (= | &lt;&gt;) sexpr [THEN] statement</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT var [, var] ...</code></td></tr>
@@ -2327,19 +2778,19 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EDIT-501015.html">EDIT · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXIT-501005.html">EXIT · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED · digits</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-501006.html">FOR · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-501006.html">FOR · start</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-501006.html">FOR · limit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-501006.html">FOR · step</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · var</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · start</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · limit</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · incr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FORMAT-501018.html">FORMAT · size</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (Numeric comparison) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (Numeric comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (Numeric comparison) · then</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (String comparison) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (String comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (String comparison) · then</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · then</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · then</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · prompt</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · string</a></li>
@@ -2683,11 +3134,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EOP-501017.html">EOP</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXIT-501005.html">EXIT</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-501006.html">FOR</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (Numeric comparison)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-501010.html">IF (String comparison)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric)</a></li>
@@ -2970,10 +3421,10 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>15</small></h2>
-<h3>Parameters without description <small>3</small></h3>
-
-<p class="diag-list"><a href="../entries/USB-BROWSER-560104.html">USB BROWSER</a> <code class="par">url</code> · <a href="../entries/USB-CIRCLE-560079.html">USB CIRCLE</a> <code class="par">y</code> · <a href="../entries/USB-ELLIPSE-560080.html">USB ELLIPSE</a> <code class="par">y</code></p><h3>Forms without actions <small>0</small></h3>
+<h2 id="gaps">Gaps <small>12</small></h2>
+<h3>Parameters without description <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Forms without actions <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Entries without usage mode <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -2989,7 +3440,9 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <p class="nothing">Nothing left</p>
 <h3>Firmware without parsing mode <small>12</small></h3>
 
-<ul><li><a href="../machines/COMX35.html#firmware">80-Column Card Firmware (Versions 1.0 and 1.1)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Disk Controller Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Superboard Variant)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (F&amp;M)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Parallel)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Plotter)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Bank-Switched RAM Card Routines</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Serial RS-232C)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V2.0 (FW Build 200)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Thermal Printer Interface Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V1.0</a> <small>COMX-35</small></li></ul><h3>Keywords without token <small>0</small></h3>
+<ul><li><a href="../machines/COMX35.html#firmware">80-Column Card Firmware (Versions 1.0 and 1.1)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Disk Controller Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Superboard Variant)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (F&amp;M)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Parallel)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Plotter)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Bank-Switched RAM Card Routines</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Serial RS-232C)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V2.0 (FW Build 200)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Thermal Printer Interface Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V1.0</a> <small>COMX-35</small></li></ul><h3>Problems of the block structures <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Variable types without name length <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -3038,7 +3491,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 </body>
 </html>

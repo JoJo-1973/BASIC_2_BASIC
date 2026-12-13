@@ -173,7 +173,7 @@ FIRMWARE = [
          notes="The three blocks of the range are inferred from the position of the code and of the texts (the boundaries are approximate); nothing was run. "
                "The parser calls a handler in RAM that is not in this ROM (see the DOS layer)."),
     dict(id=FW_80, code="COMX35_80COL_CARD_FIRMWARE", name="80-Column Card Firmware (Versions 1.0 and 1.1)",
-         rom_range="$C000-$C5BF (Code and tables: the title text ends at `$C00F` and the start-up entry is `$C010`; the key dispatch is at `$C29B`; the words of the keyword mode start at `$C4F0`), $C5C0-$C7FE (Not used: blank bytes), $C7FF (One byte, `$5E`: purpose not known), $C800-$CFFF (Character generator: 256 characters of 8 bytes)",
+         rom_range="$C000-$C5BF (Code and tables: the title text ends at `$C00F` and the start-up entry is `$C010`; the key dispatch is at `$C29B`; the words of the keyword mode start at `$C4F0`), $C5C0-$C7FE (Not used: blank bytes), $C7FF-$C7FF (One byte, `$5E`: purpose not known), $C800-$CFFF (Character generator: 256 characters of 8 bytes)",
          module="COMX35_80COL_CARD",
          description="ROM of the 80-column video card (card id 4): 4 KB. The only entry that BASIC reaches is the start-up, called by `CARD S` of the box; "
                      "the card then works through the keyboard and screen hooks. The two versions have the same code and the same functions: "
@@ -498,8 +498,8 @@ def generate():
         ("DLOAD", 0xC8C4, "Load the variables from the PC", "Loads the strings and arrays from a file of the PC; same word as in V1.2."),
         ("CAT", 0xC829, "List the PC directory", "Lists the directory of the PC; same word as in V1.2. The routine holds the heading of the directory list (`DIRECTORY :`, `FILE NAME TYPE SIZE`)."),
         ("CD", 0xC604, "Change the PC directory", "Changes the directory of the PC; same word as in V1.2. The routine holds the message `INVALID DIRECTORY`."),
-        ("SAVE", 0xC614, "Save to the PC", "Sends a fixed block of 5,760 bytes of memory to the PC through the USB port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card. The word is not in V1.2."),
-        ("LOAD", 0xCBA2, "Load from the PC", "Receives a block of 5,760 bytes from the PC through the USB port into the same fixed area of memory as `USB SAVE`, with no file name. The word is not in V1.2."),
+        ("SAVE", 0xC614, "Save to the PC", "Sends a fixed block of 5,760 bytes of memory to the PC through the `USB` port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card. The word is not in V1.2."),
+        ("LOAD", 0xCBA2, "Load from the PC", "Receives a block of 5,760 bytes from the PC through the `USB` port into the same fixed area of memory as `USB SAVE`, with no file name. The word is not in V1.2."),
         ("ROM", 0xC6C2, "Work with a ROM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). Without a parameter it prints `CURRENT EPROM =` and `RAM BANK =` with the numbers; with a parameter it hands over to a routine of the Super Box ROM that was not traced, so it probably chooses the EPROM of the box. The word is not in V1.2."),
         ("RAM", 0xC65E, "Work with a RAM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). `USB RAM (n)` selects RAM bank n, 0 to 7; a bigger number prints `INVALID RAM BANK`. Without a number it prints the current EPROM and RAM bank, as `USB ROM` does. The word is not in V1.2, which has `CARD Bx`."),
         ("VER", 0xC88B, "Show the version", "Shows the version and the credits of the firmware (the routine holds the build text and the names of the designers); same word as in V1.2."),

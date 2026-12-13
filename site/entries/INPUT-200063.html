@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,29 +35,42 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/IF-THEN-200067.html" title="Previous entry (←)">‹ <span>IF...THEN</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">12 / 54</a>
 <a class="next" rel="next" href="../entries/LET-200061.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a> ›</p>
 <h1><span class="entry-name">INPUT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Types a question mark and waits for values typed at the Teletype.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_4ED_layer</code> — Dartmouth BASIC, 4th edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 4th edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/INPUT-200043.html">INPUT</a> of the previous layer.
-<br><strong>Differences:</strong> Strings, and messages for wrong input.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/INPUT-200043.html">Dartmouth BASIC, 3rd edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC 3rd Edition</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 4th edition</b><br><small>this page</small></td>
+    <td>Strings, and messages for wrong input.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></pre>
-  <p class="manual">In the manual (BASIC, 4th Edition (January 1968), p. 50-51):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 50-51</span></a>, p. 50-51:
     <code>INPUT X, Y</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -66,98 +79,117 @@
     <tr>
       <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>variable or element</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Variables or elements, separated by commas; the values are typed the same way.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/INPUT-400050.html">INPUT</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/INPUT-400007.html">INPUT</a> <span class="tag">partial</span> <small>— No prompt text</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/INPUT-300022.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/INPUT-300064.html">INPUT</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/INPUT-100009.html">INPUT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/INPUT-200043.html">INPUT</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></div><div class="eq-item"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/INPUT-9.html">INPUT</a> <span class="tag">partial</span> <small>— One variable only, no prompt</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_BASIC_4.html#variables">Variables in memory</a>      <small>— action IO_INPUT</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>INPUT_FORMAT</code></a></td>
-      <td>The values typed are not in the right form.</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>NOT_ENOUGH_INPUT</code></a></td>
-      <td>Fewer values than variables.</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>TOO_MUCH_INPUT</code></a></td>
-      <td>More values than variables.</td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>INPUT</code></td>
+        <td><span class="fam"><a href="../entries/INPUT-400050.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/INPUT-300022.html">Apple I BASIC</a>, <a href="../entries/INPUT-300064.html">D</a>, <a href="../entries/INPUT-300064.html">D (Huston Version)</a>, <a href="../entries/INPUT-300064.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/INPUT-100009.html">Casio FX-700P BASIC</a></span><span class="fam"><a href="../entries/INPUT-200043.html">Dartmouth BASIC 3rd Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code> <small>(Numeric variables)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/INPUT-501033.html">V1.00</a>, <a href="../entries/INPUT-501033.html">V1.00 (Expansion Box)</a>, <a href="../entries/INPUT-501033.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/INPUT-501033.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/INPUT-501033.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code> <small>(String variable)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/INPUT-501033.html">V1.00</a>, <a href="../entries/INPUT-501033.html">V1.00 (Expansion Box)</a>, <a href="../entries/INPUT-501033.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/INPUT-501033.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/INPUT-501033.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code><span class="tag">partial</span><br><small>No prompt text</small></td>
+        <td><span class="fam"><a href="../entries/INPUT-400007.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INPUT</code><span class="tag">partial</span><br><small>One variable only, no prompt</small></td>
+        <td><span class="fam"><a href="../entries/INPUT-9.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/INPUT-200042.html">INPUT</a></td>
+  <tr><td><a class="kw" href="../entries/INPUT-200043.html">INPUT</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>A name <span class="tag warning">to verify</span></h3>  <pre>10 PRINT &#34;NAME&#34;;
-20 INPUT N$
-30 PRINT &#34;HELLO &#34;; N$
-40 END</pre>
-<pre class="output" title="Expected result">NAME?</pre></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>INPUT DATA NOT IN CORRECT FORMAT--RETYPE IT</code></td>
+      <td>The values typed are not in the right form.</td></tr>
+  <tr><td>—</td>
+      <td><code>NOT ENOUGH INPUT--ADD MORE</code></td>
+      <td>Fewer values than variables.</td></tr>
+  <tr><td>—</td>
+      <td><code>TOO MUCH INPUT--EXCESS IGNORED</code></td>
+      <td>More values than variables.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Variables in memory<br><small>action IO_INPUT</small></td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html#variables">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Types <code>?</code>; the values are separated by commas. A PRINT ending with ';' keeps the question mark on its line. Strings can be typed without quotes if they start with a letter <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>pp. 50-51, 64.</span></a></p></div>
+<ol class="form-notes"><li>Types <code>?</code>; the values are separated by commas. A PRINT ending with ';' keeps the question mark on its line. Strings can be typed without quotes if they start with a letter <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>pp. 50-51, 64.</span></a></li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>A name <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> &quot;NAME&quot;;
+20 <b class="kw">INPUT</b> N$
+30 <b class="kw">PRINT</b> &quot;HELLO &quot;; N$
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">NAME?</samp></pre><figcaption>A string variable asks for text: the program greets the name typed by the user.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968), p. 50-51</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>50-51</span></a></td>
+      <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
+      <td>p. 50-51</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/IF-THEN-200067.html" title="Previous entry (←)">‹ <span>IF...THEN</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">12 / 54</a>
 <a class="next" rel="next" href="../entries/LET-200061.html" title="Next entry (→)"><span>LET</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostics · Apple I BASIC, Nelson&#39;s Patch · BASIC 2 BASIC</title>
+<title>Diagnostics · Apple I BASIC D (Nelson&#39;s Patch) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,8 +35,8 @@
   </div>
 </header>
 <main class="">
-<p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s Patch</a> ›</p>
-<h1>Diagnostics <span class="category">Apple I BASIC, Nelson&#39;s Patch</span></h1>
+<p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a> ›</p>
+<h1>Diagnostics <span class="category">Apple I BASIC D (Nelson&#39;s Patch)</span></h1>
 <p class="subtitle">What is still incomplete or not proven in this dialect.</p>
 
 <table class="diag-summary">
@@ -45,7 +45,7 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">6</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">75</td></tr>
+      <td class="num">78</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">101</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
@@ -57,40 +57,40 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">3</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">21</td></tr>
+      <td class="num">7</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">727</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">716</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
 
 <div class="diag-item">
   <div class="md"><p>Check on a real Apple I or an independent emulator (POM1, MAME, a Replica 1) every fact marked INFERRED: the run-time results come from an emulator written for this analysis <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>, which is not independent. POM1 has covered the cases of tests/apple1/tests.json (8 features and 22 entry errors are verified); the examples, the other errors and features are still to verify.</p></div>
-  <p class="note">Apple I BASIC, version C</p>
+  <p class="note">Apple I BASIC C</p>
 </div>
 <div class="diag-item">
   <div class="md"><p>The manual says "HIMEM and LOMEM destroy any current user programs": confirmed in the code (the program is erased), but only INFERRED on the emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>.</p></div>
-  <p class="note">Apple I BASIC, version D</p>
+  <p class="note">Apple I BASIC D</p>
 </div>
 <div class="diag-item">
   <div class="md"><p>Larry Nelson's patch is attributed on the strength of C. Howell's thread <a class="ref" href="../machines/APPLE1.html#source-5">[5]<span class="ref-tip"><b>Apple I BASIC versions: Larry Nelson&#39;s and Achim Breidenbach&#39;s copy, it seems, have an early patch</b><br>C. Howell and others · Applefritter · 2017<br>https://www.applefritter.com/content/apple-i-basic-versions-larry-nelsons-and-achim-breidenbachs-copy-it-seems-have-early-patch-l</span></a>; check against Nelson's letters. Check on the Replica 1 that the same image is used (display port at $D012).</p></div>
-  <p class="note">Apple I BASIC, Nelson&#39;s Patch</p>
+  <p class="note">Apple I BASIC D (Nelson&#39;s Patch)</p>
 </div>
 <div class="diag-item">
   <div class="md"><p>Not tested: the range of the program line numbers, whether the loop variable can be changed, the rounding of a negative quotient, RND with a negative argument, the range of the line numbers of DEL and AUTO, the limits of VTAB, USR and INPUT, MEM FULL when variables are created.</p></div>
-  <p class="note">Apple I BASIC, version C</p>
+  <p class="note">Apple I BASIC C</p>
 </div>
 <div class="diag-item">
   <div class="md"><p>The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> differs from the code on: a string not dimensioned (0 characters against 1), padding with blanks (not done), the error for DIM out of range (RANGE against &gt;255), TOO LONG ERR for nested parentheses (the code has also TOO MANY PARENS). Decide which messages the site shows first.</p></div>
-  <p class="note">Apple I BASIC, version C</p>
+  <p class="note">Apple I BASIC C</p>
 </div>
 <div class="diag-item">
   <div class="md"><p>The tokens $00-$77 are in the database (keywords and tokens); the behaviour of the undocumented ones in each version is in the entries marked as not implemented (OFF, USR, INPX/RNDX, COLOR=, PLOT, HLIN...AT, VLIN...AT, VTAB and the functions COLOR, HIMEM, LOMEM). The tokens that have no keyword are unused slots of the syntax table (see the notes of the layer).</p></div>
-  <p class="note">Apple I BASIC, version C</p>
+  <p class="note">Apple I BASIC C</p>
 </div>
 
-<h2 id="examples">Examples <small>75</small></h2>
-<h3>Examples to verify <small>75</small></h3>
+<h2 id="examples">Examples <small>78</small></h2>
+<h3>Examples to verify <small>78</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -183,7 +183,12 @@ B$=&#34;CD&#34;
 B$(LEN(B$)+1)=A$
 PRINT B$</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a></td>
-      <td>A range</td>
+      <td>The whole program <small>(Whole program)</small></td>
+      <td><code class="diag-code">10 PRINT 1
+20 PRINT 2
+LIST</code></td></tr>
+  <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a></td>
+      <td>A range <small>(From line to line)</small></td>
       <td><code class="diag-code">LIST 10,50</code></td></tr>
   <tr><td class="name"><a href="../entries/LOMEM-300080.html">LOMEM=</a></td>
       <td>Keeps the program</td>
@@ -232,7 +237,11 @@ RUN</code></td></tr>
 110 RETURN
 RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-300002.html">RUN</a></td>
-      <td>From a line</td>
+      <td>From the first line <small>(From the first line)</small></td>
+      <td><code class="diag-code">10 PRINT 1
+RUN</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-300002.html">RUN</a></td>
+      <td>From a line <small>(From a line)</small></td>
       <td><code class="diag-code">RUN 100</code></td></tr>
   <tr><td class="name"><a href="../entries/SCR-300004.html">SCR</a></td>
       <td>Erase the program</td>
@@ -320,8 +329,14 @@ IF A$#B$ THEN PRINT 9</code></td></tr>
       <td>Unequal</td>
       <td><code class="diag-code">PRINT 3&lt;&gt;3</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-300035.html">=</a></td>
-      <td>Comparison</td>
+      <td>Comparison <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 3=3</code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-300035.html">=</a></td>
+      <td>Strings equal <small>(Between strings)</small></td>
+      <td><code class="diag-code">DIM A$(3),B$(3)
+A$=&#34;X&#34;
+B$=&#34;X&#34;
+IF A$=B$ THEN PRINT 9</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-300039.html">&gt;</a></td>
       <td>Greater than</td>
       <td><code class="diag-code">PRINT 4&gt;5</code></td></tr>
@@ -426,7 +441,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">step</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">incr</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/GOSUB-300020.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
@@ -796,7 +811,7 @@ PRINT A$(1,1)</code></td></tr>
   <tr><td class="name"><a href="../entries/DIM-300014.html">DIM</a></td>
       <td><code class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var1 (expr1), var2 (expr2) ...</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
-      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">step</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 STEP expr3</code></td></tr>
+      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 STEP expr3</code></td></tr>
   <tr><td class="name"><a href="../entries/HIMEM-300079.html">HIMEM=</a></td>
       <td><code class="syntax"><span class="kw">HIMEM=</span> <span class="par">expr</span></code></td><td><code>HIMEM = (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small></td>
@@ -898,7 +913,7 @@ PRINT A$(1,1)</code></td></tr>
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">86</td><td class="num hot">3</td><td class="num">5</td><td class="num"></td>      <td class="num">94</td></tr>
+<td class="num">91</td><td class="num hot">3</td><td class="num"></td><td class="num"></td>      <td class="num">94</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num">2</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
@@ -931,11 +946,13 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-300048.html">COLOR= · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · val1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · val2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · size</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · array</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · start</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · limit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · step</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · incr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-300020.html">GOSUB · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-300013.html">GOTO · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HIMEM-300079.html">HIMEM= · expr</a></li>
@@ -943,15 +960,18 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT · x2</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300082.html">HLIN...AT · y</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a statement) · condition</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a statement) · statement</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · condition</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-300064.html">INPUT · prompt</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-300064.html">INPUT · item</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · var</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · subscript</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (String) · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · m</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val2</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOMEM-300080.html">LOMEM= · expr</a></li>
@@ -1011,11 +1031,6 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · n</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300034.html">^ · a</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300034.html">^ · b</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DIM-300014.html">DIM · string</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DIM-300014.html">DIM · array</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a statement) · statement</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LET-300009.html">LET (Numeric) · subscript</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · expr</a></li>
 </ul>
 <h3 id="ev-parameter_limit">Parameter limits <small>2 not tested</small></h3>
 
@@ -1171,23 +1186,22 @@ PRINT A$(1,1)</code></td></tr>
 
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
-  <tbody><tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#tables">Keyboard codes</a></td><td>Apple I BASIC, version C</td>
+  <tbody><tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#tables">Keyboard codes</a></td><td>Apple I BASIC C</td>
       <td><span class="tag warning">partial</span></td><td>The Apple-1 has no standard keyboard: the codes entered are those of the Datanetics Rev B keyboard, the de facto standard (<a class="ref" href="../machines/APPLE1.html#source-9">[9]<span class="ref-tip"><b>Datanetics Rev B Keyboard (page, schematic and blog)</b><br>M. Willegal · willegal.net · 2010<br>https://www.willegal.net/appleii/apple1-datanetics.htm</span></a>, <a class="ref" href="../machines/APPLE1.html#source-10">[10]<span class="ref-tip"><b>MM5740/AAE keyboard encoder: contents of the code ROM</b><br>editor of the project (decoded from the National Semiconductor MOS/LSI data book) · National Semiconductor</span></a>); other keyboards (the Replica 1 takes a PS/2 keyboard through an adapter) can give other codes. The keys are read through the port <code>KBD</code> ($D010), which gives the 7-bit ASCII code with bit 7 set (INFERRED <a class="ref" href="../machines/APPLE1.html#source-2">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a><a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>): the codes entered include that bit. No BASIC function reads a key: the interpreter reads the port itself.</td></tr><tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#tables">Firmware commands</a></td><td>Apple-1</td>
       <td><span class="tag warning">partial</span></td><td>The commands needed to load BASIC and to save programs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 1-2</span></a> and the monitor commands shown in <a class="ref" href="../machines/APPLE1.html#source-2">[2]<span class="ref-tip"><b>Apple-1 Operation Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>; the other commands of the monitor are not entered.</td></tr><tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#tables">Firmware commands</a></td><td>Replica 1</td>
-      <td><span class="tag warning">to do</span></td><td>Not checked.</td></tr></tbody>
+      <td><span class="tag warning">partial</span></td><td>The monitor is the same firmware as the Apple-1's (statement of the editor <a class="ref" href="../machines/APPLE1.html#source-17">[17]<span class="ref-tip"><b>Briel Computers, Replica 1 pages (copy of the Internet Archive, 27 November 2012)</b><br>Briel Computers · Briel Computers<br>https://web.archive.org/web/20121127022249/http://www.brielcomputers.com/wordpress/?cat=17</span></a>), entered once through the module Apple-1 Monitor ROM; there is no cassette interface firmware (ACI) <a class="ref" href="../machines/APPLE1.html#source-16">[16]<span class="ref-tip"><b>Replica 1</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Replica_1</span></a>.</td></tr></tbody>
 </table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>21</small></h2>
-<h3>Parameters without description <small>5</small></h3>
-
-<p class="diag-list"><a href="../entries/DIM-300014.html">DIM</a> <code class="par">string</code> · <a href="../entries/DIM-300014.html">DIM</a> <code class="par">array</code> · <a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small> <code class="par">statement</code> · <a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small> <code class="par">subscript</code> · <a href="../entries/LET-300009.html">LET</a> <small>(From a position of a string)</small> <code class="par">expr</code></p><h3>Forms without actions <small>0</small></h3>
+<h2 id="gaps">Gaps <small>7</small></h2>
+<h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Entries without usage mode <small>9</small></h3>
-
-<p class="note">Not known whether they can be typed as direct commands, used in a program line, or both (<code>entry.usage_mode</code> NULL).</p>
-<ul><li>Statements <small>4</small>: <a href="../entries/COLOR-300048.html">COLOR=</a> · <a href="../entries/HLIN-AT-300082.html">HLIN...AT</a> · <a href="../entries/OFF-300081.html">OFF</a> · <a href="../entries/PLOT-300049.html">PLOT</a></li><li>Functions <small>5</small>: <a href="../entries/COLOR-300083.html">COLOR</a> · <a href="../entries/HIMEM-300084.html">HIMEM</a> · <a href="../entries/LOMEM-300085.html">LOMEM</a> · <a href="../entries/RNDX-300066.html">RNDX</a> · <a href="../entries/USR-300053.html">USR</a></li></ul><h3>Procedures to verify <small>7</small></h3>
+<h3>Forms without actions <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Entries without usage mode <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Procedures to verify <small>7</small></h3>
 
 <p class="note">Written but not yet checked against a source or a machine (<code>procedure.verified</code> = 0).</p>
 <p class="diag-list"><a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Copy BASIC to another tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Join two strings</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load a BASIC program from tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Load BASIC from tape</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Re-enter BASIC without losing the program</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Resume an interrupted program</a> · <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">Save a BASIC program on tape</a></p><h3>Firmware commands without evidence <small>0</small></h3>
@@ -1199,6 +1213,8 @@ PRINT A$(1,1)</code></td></tr>
 <h3>Firmware states without lifetime <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Firmware without parsing mode <small>0</small></h3>
+<p class="nothing">Nothing left</p>
+<h3>Problems of the block structures <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1259,13 +1275,13 @@ PRINT A$(1,1)</code></td></tr>
       <td class="st-not_applicable">does not exist</td>
       <td></td></tr>
   <tr><td>Firmware commands</td>
-      <td class="st-to_do">to be entered</td>
-      <td>Not checked.</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The monitor is the same firmware as the Apple-1's (statement of the editor <a class="ref" href="../machines/APPLE1.html#source-17">[17]<span class="ref-tip"><b>Briel Computers, Replica 1 pages (copy of the Internet Archive, 27 November 2012)</b><br>Briel Computers · Briel Computers<br>https://web.archive.org/web/20121127022249/http://www.brielcomputers.com/wordpress/?cat=17</span></a>), entered once through the module Apple-1 Monitor ROM; there is no cassette interface firmware (ACI) <a class="ref" href="../machines/APPLE1.html#source-16">[16]<span class="ref-tip"><b>Replica 1</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Replica_1</span></a>.</td></tr>
   </tbody>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 </body>
 </html>

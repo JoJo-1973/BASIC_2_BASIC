@@ -518,3 +518,19 @@ COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;EXISTENCE;;Manual
 COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;YEAR;;Manual: 2013-2016
 COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;AUTHOR;;Ed Keefe and Marcel van Tongeren
 COMX_SUPERBOARD_BASIC;S_SUPERBOARD_ROM_IMAGES;EXISTENCE;;ROM images
+DARTMOUTH_BASIC_1ST_EDITION;S_WIKI_DARTMOUTH_BASIC;OTHER;;name: Name and ordinal from the literature (Wikipedia Dartmouth BASIC).
+DARTMOUTH_BASIC_2ND_EDITION;S_WIKI_DARTMOUTH_BASIC;OTHER;;name: Name and ordinal from the literature (Wikipedia Dartmouth BASIC).
+DARTMOUTH_BASIC_3RD_EDITION;S_WIKI_DARTMOUTH_BASIC;OTHER;;name: Name and ordinal from the literature (Wikipedia Dartmouth BASIC).
+DARTMOUTH_BASIC_4TH_EDITION;S_WIKI_DARTMOUTH_BASIC;OTHER;;name: Name and ordinal from the literature (Wikipedia Dartmouth BASIC).
+CARD_BASIC;S_DTSS_MANUAL_1964_10;OTHER;;"name: ""Card BASIC"" is the name of the manual of 1 Oct 1964, ch. IV; the prefix ""Dartmouth"" is ours."
+APPLE_I_BASIC_C;S_SANDER_APPLE1NOTES;OTHER;;name: The letter C is a label of the disassemblies and of Applefritter, not of a manual.
+APPLE_I_BASIC_D;S_SANDER_APPLE1NOTES;OTHER;;"name: The letter D is a label of the disassemblies and of Applefritter; the Preliminary Apple BASIC Users Manual calls it ""Apple BASIC""."
+APPLE_I_BASIC_HUSTON;S_SANDER_APPLE1NOTES;OTHER;;"name: Sander, Applefritter 22/05/2017; ""Huston Version"" per the decision of 2026-12-12, not checked in a source by me."
+APPLE_I_BASIC_NELSON_S_PATCH;S_HOWELL_APPLEFRITTER;OTHER;;"name: Weak: the attribution to Nelson is Howell's deduction; the Pagetable page names no patch."
+SINCLAIR_4K_BASIC_ZX80;S_ZX80_MANUAL;OTHER;;"name: Appendix II ""4K BASIC FOR ZX-80"" of the Davenport manual 1980, as reported by the user and the ZX80 chat; not re-read by me."
+ALTAIR_BASIC_1_0;S_ALTAIR_1_0_DISASSEMBLY;OTHER;;"name: Banner ""8080 BASIC VER 1.0"" on the tape (chat Altair); the product name ""Altair BASIC"" is common use."
+COMX_BASIC;S_EMMA02_ROM_BANNERS;OTHER;;"name: Banner TESTED on the Emma 02 by the COMX chat, 2026-12-12: the COMX logo in graphic characters followed by ""BASIC V1.00"" (bare COMX-35 and standard box); the node covers V1.00-V1.03 (2-5 bytes apart, outside the token table)."
+F_M_BASIC_V2_00_COMX_35;S_EMMA02_ROM_BANNERS;OTHER;;"name: Banner ""F&M BASIC V2.00 - COPYRIGHT F&M""."
+COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;OTHER;;"name: Banner TESTED on the Emma 02 by the COMX chat: ""COMX BASIC V1.02"", then ""SUPER BOARD V1.2"" and ""F&M SCREEN EDITOR V2.00""; manual cover ""COMX-35 Superboard V1.2""; ""SB BASIC ROM"" is an alias."
+COMX_BASIC_V1_04_HSDC;S_EMMA02_ROM_BANNERS;OTHER;;"name: Banners ""COMX PAL BASIC V1.04"" and ""HIGH SPEED DIRECT CONNECT V1.00"" (COMX chat, TESTED on Emma 02); the diversifier follows the dialect version string."
+ALTAIR_BASIC_2_0;S_ALTAIR_2_0_DISASSEMBLY;OTHER;;"name: Banner ""ALTAIR BASIC VERSION 2.0"" and ""[EIGHT-K VERSION]"" read in the disassembly of the tape by the Altair chat."

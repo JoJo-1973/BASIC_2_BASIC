@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLOAD · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX BASIC V1.04 (High Speed Direct Connect)">
+<a class="prev" rel="prev" href="../entries/NOISE-501090.html" title="Previous entry (←)">‹ <span>NOISE</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V104.html#entries">34 / 95</a>
+<a class="next" rel="next" href="../entries/POKE-501035.html" title="Next entry (→)"><span>POKE</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V104.html#entries">COMX BASIC V1.04 (High Speed Direct Connect)</a> ›</p>
+<h1><span class="entry-name">PLOAD</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Loads a program from the serial line (EF4 input).</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>COMX BASIC V1.04 (High Speed Direct Connect)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></dd>
+</dl>
+
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/PLOAD-501081.html">COMX-35 BASIC V1.00</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>COMX BASIC</b>: <a href="../dialects/COMX35_BASIC_V100.html">V1.00</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">V1.02 (Super Board V1.2, Build 200)</a></span><span class="fam"><a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>COMX BASIC V1.04 (High Speed Direct Connect)</b><br><small>this page</small></td>
+    <td>Same syntax as in V1.00; the bytes go on the serial line instead of the cassette (INFERRED).</td>
+    <td><span class="fam"><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<section class="form">
+  <h2>PLOAD</h2>
+  <pre class="syntax"><span class="kw">PLOAD</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-8">[8]<span class="ref-tip"><b>COMX BASIC V1.04 ROMs (comx.1.04_hsdc.1.00_pal/ntsc.bin, comix.1.04_hsdc.1.00_pal/ntsc.bin)</b><br>COMX World Operations · Emma 02 project (data/Comx)</span></a>:
+    <code>PLOAD</code>
+</p>
+
+
+
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
+  <div class="action">
+    <p><a href="../actions.html#LINK_PROG_LOAD" class="action-code">LINK_PROG_LOAD</a> Load the program from link
+<small>— Serial transfer in place of the cassette in the V1.04 ROM (INFERRED).</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Load a program from the PC</code> <code>USB PLOAD</code> <span class="tag mark" title="Firmware command of Superboard Firmware V1.0">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Same word as in V1.2; the arguments of the V1.0 word were not read.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.02 (Super Board V1.2, Build 200)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Load a program from the PC</code> <code>USB PLOAD,filename [,start] [,S] [,R] [,Bx]</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>From a file of the PC.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB PLOAD</code> <small>(Load a program file)</small><br><small>From a file of the PC.</small></td>
+        <td><span class="fam"><a href="../entries/USB-PLOAD-560006.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB PLOAD</code> <small>(Load a binary file)</small><br><small>From a file of the PC.</small></td>
+        <td><span class="fam"><a href="../entries/USB-PLOAD-560006.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="near-title"><small>Same operation on another device (the device changes):</small></p>
+    <table class="eq-table near">
+      <thead><tr><th>Command</th><th>Device</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>DOS LOAD</code> <small>(LOAD a program)</small></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/DOS-LOAD-551003.html">V1.00 (Expansion Box)</a>, <a href="../entries/DOS-LOAD-551003.html">V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DOS RUN</code> <small>(RUN a BASIC program)</small></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/DOS-RUN-551004.html">V1.00 (Expansion Box)</a>, <a href="../entries/DOS-RUN-551004.html">V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB RLOAD</code></td>
+        <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/USB-RLOAD-560084.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PLOAD</code></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PLOAD-501081.html">V1.00</a>, <a href="../entries/PLOAD-501081.html">V1.00 (Expansion Box)</a>, <a href="../entries/PLOAD-501081.html">V1.02 (Super Board V1.2, Build 200)</a></span><span class="fam"><a href="../entries/PLOAD-501081.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>BLOAD</code></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/BLOAD-591008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LOAD</code> <small>(Current area)</small></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/LOAD-100006.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LOAD</code> <small>(All areas)</small></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/LOAD-100006.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LOAD</code></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/LOAD-6.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TOS</code></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/TOS-591031.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB TLOAD</code></td>
+        <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a></td>
+        <td><span class="fam"><a href="../entries/USB-TLOAD-560045.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><a class="kw" href="../entries/PLOAD-501081.html">PLOAD</a></td>
+      <td class="tokens"><code>$98</code></td>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action LINK_PROG_LOAD</small></td>
+    <td><span class="fam"><a href="../dialects/COMX35_BASIC_V104.html#program">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>Loads a program from the serial line (EF4 input).</li><li>It reads the bytes with a receive routine timed by the two constants that <code>BAUD</code> sets (INFERRED from the code).</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Load a program through the serial line <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PLOAD</b></pre>
+<figcaption>Load a program through the serial line.</figcaption>
+</figure>
+
+
+<h2>Sources</h2>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-8">[8]<span class="ref-tip"><b>COMX BASIC V1.04 ROMs (comx.1.04_hsdc.1.00_pal/ntsc.bin, comix.1.04_hsdc.1.00_pal/ntsc.bin)</b><br>COMX World Operations · Emma 02 project (data/Comx)</span></a></td>
+      <td>COMX BASIC V1.04 ROMs (comx.1.04_hsdc.1.00_pal/ntsc.bin, comix.1.04_hsdc.1.00_pal/ntsc.bin), COMX World Operations</td>
+      <td></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.04 (High Speed Direct Connect)">
+<a class="prev" rel="prev" href="../entries/NOISE-501090.html" title="Previous entry (←)">‹ <span>NOISE</span></a>  <a class="where" href="../dialects/COMX35_BASIC_V104.html#entries">34 / 95</a>
+<a class="next" rel="next" href="../entries/POKE-501035.html" title="Next entry (→)"><span>POKE</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script>
+// ← and → move to the previous and next entry (first row), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

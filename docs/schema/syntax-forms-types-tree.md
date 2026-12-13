@@ -37,6 +37,10 @@ cap: 15 KB
 - **Line numbers**: the rules depend on the dialect and even on the statement (compare GOTO and LIST in Commodore BASIC). `parameter.missing_line` says what happens when the line does not exist: `NEXT_LINE` (the next existing line is used: ZX80 GO TO, GO SUB, RUN, LIST) or `ERROR`. The range of program line numbers is a dialect feature (ZX80: 1-9999, line 0 is an error); stricter ranges of a parameter go in `parameter_limit`.
 - `parameter_limit`: limits imposed by the statement, inclusive or exclusive bounds (RND: from 0 inclusive to 1 exclusive), optional `machine_id` (PLOT: screen size) and notes for limits that depend on the context (SCREEN mode). `allowed_value`: discrete, non-contiguous values.
 
+## Formulaic parameter names
+
+See docs/schema/formulaic-parameters.md (rule of 2026-12-13): names and descriptions fixed for the statements and functions that mean the same in every dialect.
+
 ## Syntax tree
 
 Each form (and each construct, and each firmware command: `firmware.md`) has a tree in `syntax_node` (`parent_id`, `position`).

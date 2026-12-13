@@ -6,8 +6,8 @@
 <title>USB INP · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,26 +35,27 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-IMGTODISK-560088.html" title="Previous entry (←)">‹ <span>USB IMGTODISK</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">119 / 226</a>
 <a class="next" rel="next" href="../entries/USB-JOY-560021.html" title="Next entry (→)"><span>USB JOY</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a> ›</p>
 <h1><span class="entry-name">USB INP</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Reads an input port and gives the value, or prints it.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>COMX35_SUPERBOARD_layer</code> — COMX-35 Superboard V1.2</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Layer</dt><dd>COMX-35 Superboard V1.2</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
-<div class="md"><p>Returns an integer.</p></div>  <pre class="syntax"><span class="lit">USB</span> <span class="lit">INP</span> <span class="lit">(</span><span class="par">port</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. p. 25):
+  <pre class="syntax"><span class="lit">USB</span> <span class="lit">INP</span> <span class="lit">(</span><span class="par">port</span><span class="lit">)</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. p. 25</span></a>, p. p. 25:
     <code>INT = USB INP (port)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -63,50 +64,75 @@
     <tr>
       <td><code class="par">port</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Port number, 1 to 7.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_PORT_IN" class="action-code">IO_PORT_IN</a> Read a byte from an I/O port
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/INP-400074.html">INP</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read an input port</a> <code>USB INP (port)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read an input port</a> <code>USB INP (port)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read an input port</a> <code>USB INP (port)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Read an input port</code> <code>USB INP (port)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INP</code></td>
+        <td><span class="fam"><a href="../entries/INP-400075.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 
 
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
 
 
+<h2>Notes</h2>
+<ol class="form-notes"><li>Returns an integer.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Read an input port <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 A=USB INP(3)
+20 <b class="kw">PRINT</b> A
+<b class="kw">RUN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">The byte read from the port.</samp></pre><figcaption>Read an input port.</figcaption>
+</figure>
 
 
 <h2>Sources</h2>
-<ul><li>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016), p. p. 25</li><li>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren, p. table $C12F</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 25</span></a></td>
+      <td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016)<br><small>Manual</small></td>
+      <td>p. 25</td></tr>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>table $C12F</span></a></td>
+      <td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren</td>
+      <td>table $C12F</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
 <a class="prev" rel="prev" href="../entries/USB-IMGTODISK-560088.html" title="Previous entry (←)">‹ <span>USB IMGTODISK</span></a>  <a class="where" href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">119 / 226</a>
 <a class="next" rel="next" href="../entries/USB-JOY-560021.html" title="Next entry (→)"><span>USB JOY</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

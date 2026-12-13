@@ -6,8 +6,8 @@
 <title>MAT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,158 +35,129 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth Card BASIC October 1964">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth Card BASIC">
 <a class="prev" rel="prev" href="../entries/LET-200001.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">9 / 41</a>
 <a class="next" rel="next" href="../entries/MAT-PRINT-200104.html" title="Next entry (→)"><span>MAT PRINT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC October 1964</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC</a> ›</p>
 <h1><span class="entry-name">MAT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_CARD_layer</code> — Card BASIC</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC October 1964</a></dd>
+  <dt>Layer</dt><dd>Card BASIC</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Sum</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = A + B</code>
 </p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the first operand.</td>
     </tr>
     <tr>
       <td><code class="par">b</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the second operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_ADD" class="action-code">MAT_ADD</a> Matrix addition
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Sum)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Sum)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Difference</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = A - B</code>
 </p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the first operand.</td>
     </tr>
     <tr>
       <td><code class="par">b</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the second operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_SUB" class="action-code">MAT_SUB</a> Matrix subtraction
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Difference)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Difference)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Product</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = A * B</code>
 </p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the first operand.</td>
     </tr>
     <tr>
       <td><code class="par">b</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the second operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_MUL" class="action-code">MAT_MUL</a> Matrix multiplication
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Product)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Product)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Multiple</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="lit">(</span><span class="par">k</span><span class="lit">)</span> <span class="kw">*</span> <span class="par">a</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = (K) * A</code>
 </p>
+
 
 
   <table class="parameters">
@@ -195,86 +166,66 @@
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">k</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Any formula, in parentheses.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix used as the first operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_SCALAR" class="action-code">MAT_SCALAR</a> Multiply a matrix by a number
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Multiple)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Multiple)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Zero matrix</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="kw">ZER</span><span class="meta">[</span><span class="lit">(</span><span class="par">m</span><span class="meta">[</span><span class="lit">,</span><span class="par">n</span><span class="meta">]</span><span class="lit">)</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = ZER(M,N)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Rows (a formula).</td>
     </tr>
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Columns (a formula).</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_ZERO" class="action-code">MAT_ZERO</a> Zero matrix
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Zero matrix)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Zero matrix)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Ones</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="kw">CON</span><span class="meta">[</span><span class="lit">(</span><span class="par">m</span><span class="meta">[</span><span class="lit">,</span><span class="par">n</span><span class="meta">]</span><span class="lit">)</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = CON(M,N)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -283,42 +234,32 @@
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Rows (a formula).</td>
     </tr>
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Columns (a formula).</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_ONES" class="action-code">MAT_ONES</a> Matrix of ones
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Ones)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Ones)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Identity</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="kw">IDN</span><span class="meta">[</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = IDN(N)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -327,74 +268,54 @@
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Order of the square matrix.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_IDENTITY" class="action-code">MAT_IDENTITY</a> Identity matrix
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Identity)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Identity)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Transpose</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="kw">TRN</span><span class="lit">(</span><span class="par">a</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = TRN(A)</code>
 </p>
 
 
+
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix to transform.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_TRANSPOSE" class="action-code">MAT_TRANSPOSE</a> Transpose of a matrix
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Transpose)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Transpose)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Inverse</h2>
   <pre class="syntax"><span class="kw">MAT</span> <span class="par">c</span> <span class="kw">=</span> <span class="kw">INV</span><span class="lit">(</span><span class="par">a</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 51-52):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51-52</span></a>, p. 51-52:
     <code>MAT C = INV(A)</code>
 </p>
+
 
 
   <table class="parameters">
@@ -403,108 +324,336 @@
     <tr>
       <td><code class="par">c</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix that receives the result.</td>
     </tr>
     <tr>
       <td><code class="par">a</code></td>
       <td>matrix name</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Matrix to transform.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#MAT_INVERSE" class="action-code">MAT_INVERSE</a> Inverse of a matrix
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200048.html">MAT</a> <small>(Inverse)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/MAT-200080.html">MAT</a> <small>(Inverse)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
-      <td>The formula is not written correctly. <small>Parameters: <code class="par">k</code>, <code class="par">m</code>, <code class="par">n</code>.</small> <small>Form: Multiple, Zero matrix, Ones, Identity.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
-      <td>The formula uses an FN function that is never defined. <small>Parameters: <code class="par">k</code>, <code class="par">m</code>, <code class="par">n</code>.</small> <small>Form: Multiple, Zero matrix, Ones, Identity.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">Sum</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_ADD" class="action-code">MAT_ADD</a> Matrix addition
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Sum)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Difference</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_SUB" class="action-code">MAT_SUB</a> Matrix subtraction
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Difference)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Product</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_MUL" class="action-code">MAT_MUL</a> Matrix multiplication
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Product)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Multiple</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_SCALAR" class="action-code">MAT_SCALAR</a> Multiply a matrix by a number
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Multiple)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Zero matrix</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_ZERO" class="action-code">MAT_ZERO</a> Zero matrix
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Zero matrix)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Ones</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_ONES" class="action-code">MAT_ONES</a> Matrix of ones
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Ones)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Identity</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_IDENTITY" class="action-code">MAT_IDENTITY</a> Identity matrix
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Identity)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Transpose</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_TRANSPOSE" class="action-code">MAT_TRANSPOSE</a> Transpose of a matrix
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Transpose)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Inverse</h3>  <div class="action">
+    <p><a href="../actions.html#MAT_INVERSE" class="action-code">MAT_INVERSE</a> Inverse of a matrix
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MAT</code> <small>(Inverse)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/MAT-200048.html">3rd Edition</a>, <a href="../entries/MAT-200080.html">4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/MAT-200069.html">MAT</a></td>
+  <tr><td><span class="kw">MAT</span></td>
+      <td class="tokens"></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/eq-200032.html">=</a></td>
       <td class="tokens"></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-200034.html">=</a></td>
+  <tr><td><a class="kw" href="../entries/plus-200030.html">+</a></td>
       <td class="tokens"></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-200029.html">+</a></td>
+  <tr><td><a class="kw" href="../entries/minus-200027.html">-</a></td>
       <td class="tokens"></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-200030.html">-</a></td>
+  <tr><td><a class="kw" href="../entries/star-200028.html">*</a></td>
       <td class="tokens"></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/star-200031.html">*</a></td>
+  <tr><td><span class="kw">ZER</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/ZER-200070.html">ZER</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">CON</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/CON-200071.html">CON</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">IDN</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/IDN-200072.html">IDN</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">TRN</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/TRN-200073.html">TRN</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">INV</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/INV-200074.html">INV</a></td>
-      <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Inverse <span class="tag warning">to verify</span></h3>  <pre>10 DIM A(2,2), B(2,2)
-20 MAT READ A(2,2)
-30 MAT B = INV(A)
-40 MAT PRINT B
-50 END
-2, 0, 0, 4</pre>
-<figcaption>
-<small>Form: Inverse.</small></figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>ILLEGAL FORMULA</code></td>
+      <td><span class="tag">Multiple</span> <span class="tag">Zero matrix</span> <span class="tag">Ones</span> <span class="tag">Identity</span> The formula is not written correctly.</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED FUNCTION</code></td>
+      <td><span class="tag">Multiple</span> <span class="tag">Zero matrix</span> <span class="tag">Ones</span> <span class="tag">Identity</span> The formula uses an FN function that is never defined.</td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>The matrices must have a DIM and start with element 1; a vector can stand for a matrix <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 51-52.</span></a></p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/MAT-READ-200103.html">MAT READ</a></li><li>See also: <a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a></li></ul>
+<ol class="form-notes"><li>The matrices must have a DIM and start with element 1; a vector can stand for a matrix <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 51-52.</span></a></li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">Sum</h3><figure class="example">
+  <h4>Sum <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,2), B(2,2), C(2,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,2), B(2,2)
+30 <b class="kw">MAT</b> C = A + B
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+50 <b class="kw">END</b>
+1,2,3,4,10,20,30,40</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 11             22</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 33             44</samp></pre><figcaption>Adds two 2 by 2 matrices read from the data and prints the sum.</figcaption>
+</figure>
+<h3 class="ex-form">Difference</h3><figure class="example">
+  <h4>Difference <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,2), B(2,2), C(2,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,2), B(2,2)
+30 <b class="kw">MAT</b> C = B - A
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+50 <b class="kw">END</b>
+1,2,3,4,10,20,30,40</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 9              18</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 27             36</samp></pre><figcaption>Subtracts the first matrix from the second element by element and prints the difference.</figcaption>
+</figure>
+<h3 class="ex-form">Product</h3><figure class="example">
+  <h4>Product <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,2), B(2,2), C(2,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,2), B(2,2)
+30 <b class="kw">MAT</b> C = A * B
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+50 <b class="kw">END</b>
+1,2,3,4,0,1,1,0</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 2              1</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 4              3</samp></pre><figcaption>Multiplies a 2 by 2 matrix by the matrix that swaps its columns and prints the product.</figcaption>
+</figure>
+<h3 class="ex-form">Multiple</h3><figure class="example">
+  <h4>Multiple <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,2), C(2,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,2)
+30 <b class="kw">MAT</b> C = (2) * A
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+50 <b class="kw">END</b>
+1,2,3,4</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 2              4</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 6              8</samp></pre><figcaption>Multiplies every element of the matrix by 2 with MAT C = (2) * A.</figcaption>
+</figure>
+<h3 class="ex-form">Zero matrix</h3><figure class="example">
+  <h4>Zero matrix <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> C(2,3)
+20 <b class="kw">MAT</b> C = <b class="kw">ZER</b>(2,3)
+30 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 0              0              0</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 0              0              0</samp></pre><figcaption>ZER(2,3) fills a matrix of 2 rows and 3 columns with zeros.</figcaption>
+</figure>
+<h3 class="ex-form">Ones</h3><figure class="example">
+  <h4>Ones <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> C(2,2)
+20 <b class="kw">MAT</b> C = <b class="kw">CON</b>(2,2)
+30 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 1              1</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 1              1</samp></pre><figcaption>CON(2,2) fills a 2 by 2 matrix with ones.</figcaption>
+</figure>
+<h3 class="ex-form">Identity</h3><figure class="example">
+  <h4>Identity <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> C(3,3)
+20 <b class="kw">MAT</b> C = <b class="kw">IDN</b>(3)
+30 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 1              0              0</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 0              1              0</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 0              0              1</samp></pre><figcaption>IDN(3) makes the 3 by 3 identity matrix: ones on the diagonal, zeros elsewhere.</figcaption>
+</figure>
+<h3 class="ex-form">Transpose</h3><figure class="example">
+  <h4>Transpose <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,3), C(3,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,3)
+30 <b class="kw">MAT</b> C = <b class="kw">TRN</b>(A)
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> C
+50 <b class="kw">END</b>
+1,2,3,4,5,6</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 1              4</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 2              5</samp>
+<samp class="answer"></samp>
+<samp class="answer"> 3              6</samp></pre><figcaption>TRN turns the 2 by 3 matrix into a 3 by 2 one: the rows become columns.</figcaption>
+</figure>
+<h3 class="ex-form">Inverse</h3><figure class="example">
+  <h4>Inverse <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DIM</b> A(2,2), B(2,2)
+20 <b class="kw">MAT</b> <b class="kw">READ</b> A(2,2)
+30 <b class="kw">MAT</b> B = <b class="kw">INV</b>(A)
+40 <b class="kw">MAT</b> <b class="kw">PRINT</b> B
+50 <b class="kw">END</b>
+2, 0, 0, 4</pre>
+<figcaption>Reads a 2 by 2 diagonal matrix from the data deck and prints its inverse.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 51-52</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth Card BASIC October 1964">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>51-52</span></a></td>
+      <td><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
+      <td>p. 51-52</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth Card BASIC">
 <a class="prev" rel="prev" href="../entries/LET-200001.html" title="Previous entry (←)">‹ <span>LET</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">9 / 41</a>
 <a class="next" rel="next" href="../entries/MAT-PRINT-200104.html" title="Next entry (→)"><span>MAT PRINT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

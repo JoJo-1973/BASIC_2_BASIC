@@ -6,8 +6,8 @@
 <title>AND · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,161 +35,159 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/slash-34.html" title="Previous entry (←)">‹ <span>/</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">36 / 42</a>
 <a class="next" rel="next" href="../entries/NOT-39.html" title="Next entry (→)"><span>NOT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
-<h1><span class="entry-name">AND</span> <span class="category">Operator</span></h1>
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC (4K)</a> ›</p>
+<h1><span class="entry-name">AND</span> <span class="category">Operator · Bitwise</span></h1>
 <div class="subtitle md"><p>Bitwise conjunction.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+<dt>Precedence</dt><dd>3, left to right <small>(<a href="../dialects/SINCLAIR_ZX80_4K.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Sinclair ZX80 BASIC (4K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="par">a</span> <span class="kw">AND</span> <span class="par">b</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="AND, OR, NOT and similar when they work on single bits">bitwise operators</span> · <strong>Precedence:</strong> 3 <small>(<a href="../dialects/SINCLAIR_ZX80_4K.html#operators">precedence table</a>)</small></p>
+
   <p><strong>Returns:</strong> Integer</p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code></td>
+      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Left operand.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code></td>
+      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Right operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#OP_AND" class="action-code">OP_AND</a> Logical conjunction
 <small>— Bitwise</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/AND-400091.html">AND</a> <small>— Bit by bit</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/AND-300042.html">AND</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/AND-300042.html">AND</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/AND-300042.html">AND</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/AND-300042.html">AND</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/AND-501066.html">AND</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/AND-501066.html">AND</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/AND-501066.html">AND</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/AND-501066.html">AND</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#operators">Operator precedence</a>      <small>— operator</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
-      <td>A variable in the expression is not defined. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
-      <td>An array element in the expression has a subscript out of range. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
-      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>AND</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/AND-300042.html">Apple I BASIC</a>, <a href="../entries/AND-300042.html">D</a>, <a href="../entries/AND-300042.html">D (Huston Version)</a>, <a href="../entries/AND-300042.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/AND-501066.html">V1.00</a>, <a href="../entries/AND-501066.html">V1.00 (Expansion Box)</a>, <a href="../entries/AND-501066.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/AND-501066.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/AND-501066.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>AND</code><br><small>Bit by bit</small></td>
+        <td><span class="fam"><a href="../entries/AND-400092.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/AND-13.html">AND</a></td>
+  <tr><td><span class="kw">AND</span></td>
       <td class="tokens"><code>$E0</code></td>
-      <td><code>SHIFT + 2</code></td></tr>
+      <td><kbd>SHIFT</kbd> + [<a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>]</td></tr>
+  </tbody>
+</table>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>2/m</code></td>
+      <td>A variable in the expression is not defined.</td></tr>
+  <tr><td>3</td>
+      <td><code>3/m</code></td>
+      <td>An array element in the expression has a subscript out of range.</td></tr>
+  <tr><td>6</td>
+      <td><code>6/m</code></td>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Operator precedence</td>
+    <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#operators">Sinclair ZX80 BASIC (4K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>Each bit of the result:</li><li>| a | b | <code>a AND b</code> | |---|---|---| | 0 | 0 | 0 | | 0 | 1 | 0 | | 1 | 0 | 0 | | 1 | 1 | 1 |</li><li>With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How a value used as a condition is read</a></td>
+      <td><code>NONZERO</code></td>
+      <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Sinclair ZX80 BASIC (4K)</a></span></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Value produced by a false comparison</a></td>
+      <td><code>0</code></td>
+      <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Sinclair ZX80 BASIC (4K)</a></span></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Value produced by a true comparison</a></td>
+      <td><code>-1</code></td>
+      <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Sinclair ZX80 BASIC (4K)</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
 <figure class="example">
-<h3>No bits in common</h3>  <pre>PRINT 85 AND 170</pre>
-<pre class="output" title="Expected result">0</pre><figcaption>Prints 0: no bits in common.
-</figcaption></figure>
+  <h4>No bits in common</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> 85 <b class="kw">AND</b> 170</pre>
+<pre class="dialogue"><code class="typed">PRINT 85 AND 170</code>
+<samp class="answer">0</samp></pre><figcaption>Prints 0: no bits in common.</figcaption>
+</figure>
 <figure class="example">
-<h3>As a condition</h3>  <pre>PRINT (3&gt;2) AND (2&gt;1)</pre>
-<pre class="output" title="Expected result">-1</pre><figcaption>-1 AND -1 is -1: true.
-</figcaption></figure>
+  <h4>As a condition</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> (3&gt;2) <b class="kw">AND</b> (2&gt;1)</pre>
+<pre class="dialogue"><code class="typed">PRINT (3&gt;2) AND (2&gt;1)</code>
+<samp class="answer">-1</samp></pre><figcaption>-1 AND -1 is -1: true.</figcaption>
+</figure>
 
-<h2>Notes</h2>
-<div class="md"><p>Each bit of the result:</p>
-<table>
-<thead>
-<tr>
-<th>a</th>
-<th>b</th>
-<th><code>a AND b</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>0</td>
-<td>1</td>
-<td>0</td>
-</tr>
-<tr>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Value produced by a true comparison</a>: <code>-1</code></li>
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Value produced by a false comparison</a>: <code>0</code></li>
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How a value used as a condition is read</a>: <code>NONZERO</code></li>
-</ul>
 
 <h2>Sources</h2>
-<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>Appendix II</span></a></td>
+      <td>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980)<br><small>Manual</small></td>
+      <td>Appendix II</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/slash-34.html" title="Previous entry (←)">‹ <span>/</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">36 / 42</a>
 <a class="next" rel="next" href="../entries/NOT-39.html" title="Next entry (→)"><span>NOT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;
