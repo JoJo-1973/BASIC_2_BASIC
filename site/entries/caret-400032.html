@@ -6,8 +6,8 @@
 <title>^ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -40,150 +40,187 @@
 <a class="next" rel="next" href="../entries/lt-400038.html" title="Next entry (→)"><span>&lt;</span> ›</a></nav>
 
 <p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
-<h1><span class="entry-name">^</span> <span class="category">Operator</span></h1>
+<h1><span class="entry-name">^</span> <span class="category">Operator · Arithmetic</span></h1>
 <div class="subtitle md"><p>Power.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ALTAIR_BASIC_1_0_core</code> — Altair BASIC 1.0</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+<dt>Precedence</dt><dd>3, left to right <small>(<a href="../dialects/ALTAIR_BASIC_1_0.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Altair BASIC 1.0</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
-  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
-  <dd>replaced by <a href="../entries/caret-400085.html">^</a> of <code>ALTAIR_BASIC_2_0_8K_layer</code></dd>
 </dl>
 
-<div class="box">
-<p>Redefined in a later layer: <a href="../entries/caret-400085.html">^</a> — The unary minus now comes after the power: -2^2 = -4 (1.0: 4).</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Altair BASIC 1.0</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/caret-400086.html">Altair BASIC 2.0 (8K)</a></td>
+    <td>The unary minus now comes after the power: -2^2 = -4 (1.0: 4).</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></pre>
+  <pre class="syntax"><span class="par">left</span> <span class="kw">^</span> <span class="par">right</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="+, -, *, /, power, change of sign">arithmetic operators</span> · <strong>Precedence:</strong> 3 <small>(<a href="../dialects/ALTAIR_BASIC_1_0.html#operators">precedence table</a>)</small></p>
+
   <p><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code></td>
+      <td><code class="par">left</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Base.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code></td>
+      <td><code class="par">right</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Exponent.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#OP_POWER" class="action-code">OP_POWER</a> Raise to a power
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/caret-400085.html">^</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/caret-300073.html">^</a> <small>(Power)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/caret-300034.html">^</a> <small>(Power (does not work))</small> <span class="tag">partial</span> <small>— Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/x-100046.html">↑</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/x-200051.html">↑</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/x-200026.html">↑</a> <span class="tag">partial</span> <small>— Of the absolute value of the base</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/caret-501065.html">^</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/star-star-31.html">**</a></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>^</code></td>
+        <td><span class="fam"><a href="../entries/caret-400086.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/caret-501065.html">V1.00</a>, <a href="../entries/caret-501065.html">V1.00 (Expansion Box)</a>, <a href="../entries/caret-501065.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/caret-501065.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/caret-501065.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>^</code> <small>(Power (does not work))</small><span class="tag">partial</span><br><small>Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/caret-300034.html">Apple I BASIC</a>, <a href="../entries/caret-300034.html">D</a>, <a href="../entries/caret-300034.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>↑</code></td>
+        <td><span class="fam"><a href="../entries/x-100046.html">Casio FX-700P BASIC</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/x-200051.html">3rd Edition</a>, <a href="../entries/x-200051.html">4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>↑</code><span class="tag">partial</span><br><small>Of the absolute value of the base</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/x-200026.html">1st Edition</a>, <a href="../entries/x-200026.html">2nd Edition</a></span><span class="fam"><a href="../entries/x-200026.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>**</code></td>
+        <td><span class="fam"><a href="../entries/star-star-31.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>^</code> <small>(Power)</small></td>
+        <td><span class="fam"><a href="../entries/caret-300073.html">Apple I BASIC D (Huston Version)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/ALTAIR_BASIC_1_0.html#operators">Operator precedence</a>      <small>— operator</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">1 <code>SN</code></a></td>
-      <td>The expression is malformed (missing operand, parenthesis or operator). <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
-      <td>Negative base with a non-integer exponent (the power is computed as EXP(y*LOG(x))). <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">4 <code>FC</code></a></td>
-      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
-      <td>The result is too large. <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
-      <td>The result overflows. <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">5 <code>OV</code></a></td>
-      <td>A calculation in the expression overflows. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">6 <code>OC</code></a></td>
-      <td>A variable or array met for the first time is created and there is no room for it. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">8 <code>BS</code></a></td>
-      <td>An array element in the expression has a subscript out of range. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#errors">11 <code>/0</code></a></td>
-      <td>A division by zero in the expression. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/caret-400033.html">^</a></td>
-      <td class="tokens"><code>$C0</code> <small>(MITS Altair 8800)</small></td>
+  <tr><td><span class="kw">^</span></td>
+      <td class="tokens"><code>$C0</code></td>
       <td></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Power, left to right <span class="tag warning">to verify</span></h3>  <pre>PRINT 2^3</pre>
-<pre class="output" title="Expected result"> 8 </pre><figcaption>The power is computed through LOG and EXP, so the last digit may differ. Written from the disassembly, not run yet.
-</figcaption></figure>
-<figure class="example">
-<h3>Unary minus before the power <span class="tag warning">to verify</span></h3>  <pre>PRINT -2^2</pre>
-<pre class="output" title="Expected result"> 4 </pre><figcaption>The minus applies to 2 first: (-2)^2. Written from the disassembly, not run yet.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>4</td>
+      <td><code>?FC ERROR IN n</code></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>4</td>
+      <td><code>?FC ERROR IN n</code></td>
+      <td>Negative base with a non-integer exponent (the power is computed as EXP(y*LOG(x))). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>?OV ERROR IN n</code></td>
+      <td>The result is too large. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>?OV ERROR IN n</code></td>
+      <td>The result overflows. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>?OV ERROR IN n</code></td>
+      <td>A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>?OC ERROR IN n</code></td>
+      <td>A variable or array met for the first time is created and there is no room for it. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>8</td>
+      <td><code>?BS ERROR IN n</code></td>
+      <td>An array element in the expression has a subscript out of range. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>11</td>
+      <td><code>?/0 ERROR IN n</code></td>
+      <td>A division by zero in the expression. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Operator precedence</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#operators">Altair BASIC 1.0</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Equal precedences are evaluated from left to right: 2^3^2 = 64. A unary minus applies to the operand before the power: -2^2 = 4. 0 to any power gives 0.</p></div>
+<ol class="form-notes"><li>Equal precedences are evaluated from left to right: 2^3^2 = 64. A unary minus applies to the operand before the power: -2^2 = 4. 0 to any power gives 0.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Power, left to right <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> 2^3</pre>
+<pre class="dialogue"><code class="typed">PRINT 2^3</code>
+<samp class="answer"> 8 </samp></pre><figcaption>The power is computed through LOG and EXP, so the last digit may differ.</figcaption>
+</figure>
+<figure class="example">
+  <h4>Unary minus before the power <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">PRINT</b> -2^2</pre>
+<pre class="dialogue"><code class="typed">PRINT -2^2</code>
+<samp class="answer"> 4 </samp></pre><figcaption>The minus applies to 2 first: (-2)^2.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
 <a class="prev" rel="prev" href="../entries/slash-400036.html" title="Previous entry (←)">‹ <span>/</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">36 / 40</a>
 <a class="next" rel="next" href="../entries/lt-400038.html" title="Next entry (→)"><span>&lt;</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

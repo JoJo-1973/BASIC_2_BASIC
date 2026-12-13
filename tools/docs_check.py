@@ -7,7 +7,7 @@
   5. docs/DECISIONS.md: lines D-NNNN | date | chat | summary | link, numbers consecutive, dates valid
   6. PROJECT.md is at most 15 KB
 Usage: python tools/docs_check.py        (from anywhere; checks the project that contains this script)"""
-import os, re, sys, datetime
+import os, re, sys, datetime, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '__pycache__', 'node_modules', '_preview'}
 LOOSE = ('docs/archive/', 'docs/_inventory/', 'docs/_inbox/')
@@ -80,18 +80,26 @@ for p in files:
             if p.startswith('docs/_inbox/'): continue
             if not exists(s): err(p, 'path does not exist: %s' % s)
 
-# decisions
-dec = open(os.path.join(ROOT, 'docs/DECISIONS.md'), encoding='utf-8').read().split('\n')
-n = 0
-for l in dec:
-    m = re.match(r'D-(\d{4}) \| (\d{4}-\d{2}-\d{2}) \| ([^|]+) \| (.+) \| (\S.*)$', l)
-    if l.startswith('D-'):
-        if not m: err('docs/DECISIONS.md', 'bad line: %s' % l[:60]); continue
+# decisions: docs/DECISIONS.md, docs/decisions/*.md and the superseded archive hold every D-NNNN once; together they are consecutive
+seen = {}
+dfiles = ['docs/DECISIONS.md'] + sorted(glob.glob(os.path.join(ROOT, 'docs/decisions/*.md'))) + sorted(glob.glob(os.path.join(ROOT, 'docs/archive/DECISIONS_superseded_*.md')))
+for df in dfiles:
+    path = df if os.path.isabs(df) else os.path.join(ROOT, df)
+    rel = os.path.relpath(path, ROOT).replace('\\', '/')
+    last = 0
+    for l in open(path, encoding='utf-8').read().split('\n'):
+        if not l.startswith('D-'): continue
+        m = re.match(r'D-(\d{4}) \| (\d{4}-\d{2}-\d{2}) \| ([^|]+) \| (.+) \| (\S.*)$', l)
+        if not m: err(rel, 'bad decision line: %s' % l[:60]); continue
         k = int(m.group(1))
-        if k != n + 1: err('docs/DECISIONS.md', 'D-%04d after D-%04d' % (k, n))
-        n = k
+        if k in seen: err(rel, 'D-%04d is also in %s' % (k, seen[k]))
+        seen[k] = rel
+        if k < last: err(rel, 'D-%04d after D-%04d (not ascending)' % (k, last))
+        last = k
         try: datetime.date.fromisoformat(m.group(2))
-        except ValueError: err('docs/DECISIONS.md', 'bad date in D-%04d' % k)
+        except ValueError: err(rel, 'bad date in D-%04d' % k)
+for k in range(1, max(seen) + 1 if seen else 1):
+    if k not in seen: err('docs/decisions', 'D-%04d is in no file' % k)
 
 if os.path.getsize(os.path.join(ROOT, 'PROJECT.md')) > 15 * 1024: err('PROJECT.md', 'over 15 KB')
 

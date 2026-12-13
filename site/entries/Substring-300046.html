@@ -6,8 +6,8 @@
 <title>Substring · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,37 +35,41 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 56 / 57</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC D">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC Huston">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry">‹ <span>&gt;=</span></a></td>
+    <td class="pos">56 / 57</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry"><span>( )</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><b>Apple I BASIC</b> <a href="../dialects/APPLE1_BASIC_D.html#entries">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">D (Nelson&#39;s Patch)</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry">‹ <span>&gt;=</span></a></td>
+    <td class="pos">54 / 55</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry"><span>( )</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
-<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch</a> ›</p>
-<h1><span class="entry-name">Substring</span> <span class="category">Operator</span></h1>
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC D (Nelson&#39;s Patch)</a> ›</p>
+<h1><span class="entry-name">Substring</span> <span class="category">Operator · String</span></h1>
 <div class="subtitle md"><p>Part of a string variable: A$(m) is the characters from the m-th to the last, A$(m,n) those from m to n inclusive. Any numeric expression may be a subscript; m must not be greater than n. Without a subscript the whole string is meant.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC Huston</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC, Nelson&#39;s Patch</a></dd>
+<dt>Precedence</dt><dd><small>From a position:</small> <span class="tag warning">missing</span><br><small>Between two positions:</small> <span class="tag warning">missing</span> <small>(<a href="../dialects/APPLE1_BASIC_C.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Apple I BASIC C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>From a position</h2>
   <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 7):
+  <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7</span></a>, p. 7:
     <code>A$(5), with A$=&#34;ABCDEFG&#34;: EFG ([1] p. 7)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
-  <p><strong>Class:</strong> <span title="Concatenation (+ or &amp;) and slicing (, or TO)">string operators</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -73,48 +77,27 @@
     <tr>
       <td><code class="par">string</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string variable name</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A string variable.</td>
     </tr>
     <tr>
       <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>The first character position.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/LEFTS-400081.html">LEFT$</a></div><div class="eq-item"><a href="../entries/RIGHTS-400082.html">RIGHT$</a></div><div class="eq-item"><a href="../entries/MIDS-400083.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/MID-100027.html">MID</a> <span class="tag">partial</span> <small>— Only on the exclusive variable $</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/TLS-29.html">TL$</a> <span class="tag">partial</span> <small>— Only removes the first character</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 <section class="form">
   <h2>Between two positions</h2>
   <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">,</span> <span class="par">n</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual (Preliminary Apple BASIC Users Manual, p. 7):
+  <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7</span></a>, p. 7:
     <code>A$(2,6), with A$=&#34;ABCDEFG&#34;: BCDEF ([1] p. 7)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
-  <p><strong>Class:</strong> <span title="Concatenation (+ or &amp;) and slicing (, or TO)">string operators</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -122,133 +105,187 @@
     <tr>
       <td><code class="par">string</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string variable name</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A string variable.</td>
     </tr>
     <tr>
       <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>The first character position.</td>
     </tr>
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>The last character position, not less than m.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/LEFTS-400081.html">LEFT$</a></div><div class="eq-item"><a href="../entries/RIGHTS-400082.html">RIGHT$</a></div><div class="eq-item"><a href="../entries/MIDS-400083.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/MID-100027.html">MID</a> <span class="tag">partial</span> <small>— Only on the exclusive variable $</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/MIDS-501056.html">MID$</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/TLS-29.html">TL$</a> <span class="tag">partial</span> <small>— Only removes the first character</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
 </section>
 
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC C)</small></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">m</code>, <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>STRING</code></a> <small>(Apple I BASIC C)</small></td>
-      <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested). <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">m</code>, <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>STRING</code></a> <small>(Apple I BASIC D)</small></td>
-      <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested). <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">m</code>, <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>STRING</code></a> <small>(Apple I BASIC Huston)</small></td>
-      <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested). <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>GT_32767</code></a> <small>(Apple I BASIC, Nelson&#39;s Patch)</small></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">m</code>, <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_NELSON.html#errors"><code>STRING</code></a> <small>(Apple I BASIC, Nelson&#39;s Patch)</small></td>
-      <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested). <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">From a position</h3>  <div class="action">
+    <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MID$</code></td>
+        <td><span class="fam"><a href="../entries/MIDS-400084.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/MIDS-501056.html">V1.00</a>, <a href="../entries/MIDS-501056.html">V1.00 (Expansion Box)</a>, <a href="../entries/MIDS-501056.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/MIDS-501056.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/MIDS-501056.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LEFT$</code></td>
+        <td><span class="fam"><a href="../entries/LEFTS-400082.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>MID</code><span class="tag">partial</span><br><small>Only on the exclusive variable $</small></td>
+        <td><span class="fam"><a href="../entries/MID-100027.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>RIGHT$</code></td>
+        <td><span class="fam"><a href="../entries/RIGHTS-400083.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TL$</code><span class="tag">partial</span><br><small>Only removes the first character</small></td>
+        <td><span class="fam"><a href="../entries/TLS-29.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Between two positions</h3>  <div class="action">
+    <p><a href="../actions.html#STR_SUBSTRING" class="action-code">STR_SUBSTRING</a> Part of a string
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>MID$</code></td>
+        <td><span class="fam"><a href="../entries/MIDS-400084.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/MIDS-501056.html">V1.00</a>, <a href="../entries/MIDS-501056.html">V1.00 (Expansion Box)</a>, <a href="../entries/MIDS-501056.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/MIDS-501056.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/MIDS-501056.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LEFT$</code></td>
+        <td><span class="fam"><a href="../entries/LEFTS-400082.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>MID</code><span class="tag">partial</span><br><small>Only on the exclusive variable $</small></td>
+        <td><span class="fam"><a href="../entries/MID-100027.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>RIGHT$</code></td>
+        <td><span class="fam"><a href="../entries/RIGHTS-400083.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TL$</code><span class="tag">partial</span><br><small>Only removes the first character</small></td>
+        <td><span class="fam"><a href="../entries/TLS-29.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/lparen-300027.html">(</a></td>
+  <tr><td><span class="kw">(</span></td>
       <td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/rparen-300066.html">)</a></td>
+  <tr><td><span class="kw">)</span></td>
       <td class="tokens"><code>$72</code></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/comma-300003.html">,</a></td>
+  <tr><td><span class="kw">,</span></td>
       <td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small><br><code>$6D</code> <small>in VLIN</small></td>
       <td></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>From the 5th character <span class="tag warning">to verify</span></h3>  <pre>DIM A$(7)
-A$=&#34;ABCDEFG&#34;
-PRINT A$(5)</pre>
-<pre class="output" title="Expected result">EFG</pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a>
-<small>Form: From a position.</small><small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption></figure>
-<figure class="example">
-<h3>Between two positions <span class="tag warning">to verify</span></h3>  <pre>DIM A$(7)
-A$=&#34;ABCDEFG&#34;
-PRINT A$(2,6)</pre>
-<pre class="output" title="Expected result">BCDEF</pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a>
-<small>Form: Between two positions.</small><small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption></figure>
-<figure class="example">
-<h3>One character <span class="tag warning">to verify</span></h3>  <pre>DIM A$(7)
-A$=&#34;ABCDEFG&#34;
-PRINT A$(1,1)</pre>
-<pre class="output" title="Expected result">A</pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a>
-<small>Form: Between two positions.</small><small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>*** &gt;32767 ERR</code></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>—</td>
+      <td><code>*** STRING ERR</code></td>
+      <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>The destination of an assignment is different: only A$(m) = ... is allowed (see LET). The string concatenation is a procedure, not an operator.</p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/LET-300009.html">LET</a></li></ul>
+<ol class="form-notes"><li>The destination of an assignment is different: only A$(m) = ... is allowed (see LET). The string concatenation is a procedure, not an operator.</li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">From a position</h3><figure class="example">
+  <h4>From the 5th character <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">DIM</b> A$(7)
+A$=&quot;ABCDEFG&quot;
+<b class="kw">PRINT</b> A$(5)</pre>
+<pre class="dialogue"><code class="typed">DIM A$(7)</code>
+<code class="typed">A$=&quot;ABCDEFG&quot;</code>
+<code class="typed">PRINT A$(5)</code>
+<samp class="answer">EFG</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+</figure>
+<h3 class="ex-form">Between two positions</h3><figure class="example">
+  <h4>Between two positions <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">DIM</b> A$(7)
+A$=&quot;ABCDEFG&quot;
+<b class="kw">PRINT</b> A$(2,6)</pre>
+<pre class="dialogue"><code class="typed">DIM A$(7)</code>
+<code class="typed">A$=&quot;ABCDEFG&quot;</code>
+<code class="typed">PRINT A$(2,6)</code>
+<samp class="answer">BCDEF</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+</figure>
+<figure class="example">
+  <h4>One character <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">DIM</b> A$(7)
+A$=&quot;ABCDEFG&quot;
+<b class="kw">PRINT</b> A$(1,1)</pre>
+<pre class="dialogue"><code class="typed">DIM A$(7)</code>
+<code class="typed">A$=&quot;ABCDEFG&quot;</code>
+<code class="typed">PRINT A$(1,1)</code>
+<samp class="answer">A</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976), p. 7</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C · 56 / 57</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC Huston">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC Huston · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC, Nelson&#39;s Patch">
-<a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry (←)">‹ <span>&gt;=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC, Nelson&#39;s Patch · 54 / 55</a>
-<a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry (→)"><span>( )</span> ›</a></nav>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a></td>
+      <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
+      <td>p. 7</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry">‹ <span>&gt;=</span></a></td>
+    <td class="pos">56 / 57</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry"><span>( )</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><b>Apple I BASIC</b> <a href="../dialects/APPLE1_BASIC_D.html#entries">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">D (Nelson&#39;s Patch)</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/gt-eq-300041.html" title="Previous entry">‹ <span>&gt;=</span></a></td>
+    <td class="pos">54 / 55</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/lparen-rparen-300045.html" title="Next entry"><span>( )</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -19,3 +19,10 @@ cap: 15 KB
 - These follow the layers: `entry`, `keyword`, `data_type`, `variable_kind`, `parameter_kind`, `error`, `construct`, `feature`. The `v_dialect_*` views return the rebuilt dialect.
 
 Example: the C64 shows *BASIC 2.0* = core 1.0 + layer 2.0 and *Simons' BASIC* = core 1.0 + layer 2.0 + Simons layer.
+
+## Dialect names
+
+- Pattern (user decision, 2026-12-12; Title Case, rule M20 of the site): the title of a dialect is `<name> <version>`; `dialect.name` is the product ("Altair BASIC", "Apple I BASIC", "COMX BASIC"), `dialect.version` is the version and, when it makes sense or is common in the literature, a diversifier in parentheses ("2.0 (8K)", "D (Nelson's Patch)"). The name never contains the version; the version has no "V"/"v" prefix unless a manual or the start-up banner prints it.
+- Several dialects may share one `name`; `code` is the unique identifier. A lineage node links to its dialect by the dialect `code` (`dialect_code` in `lineage_node.csv`), not by name, so a rename never breaks the link.
+- A name does not have to be printed by the manufacturer: a name adopted by the community counts. `lineage_node.name_basis` records what the node name rests on: MANUAL (title page or text), BANNER (start-up screen), COMMON_USE (literature or community), ASSIGNED (a name we chose); the source goes in `lineage_node_source` with a note that starts "name:".
+- Order on the site: by `name` (case-insensitive), then by `version` in natural order (1.0, 2.0, 10.0).

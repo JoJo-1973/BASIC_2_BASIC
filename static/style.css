@@ -330,7 +330,14 @@ table.glyphs.compare th.cmp-head { font-size: .7rem; max-width: 9rem; }
 .swatch-g.own-mark { box-shadow: inset 0 0 0 2px var(--accent); background: var(--paper); }
 div.palette-legend { margin: .4rem 0 .6rem; font-size: .85rem; }
 div.palette-legend .pal-item { display: inline-block; margin-right: .8rem; white-space: nowrap; }
-div.palette-legend .swatch { display: inline-block; width: 1rem; height: 1rem; vertical-align: -0.2rem; border: 1px solid var(--border); border-radius: 2px; }
+div.palette-legend .example h4 { font-size: 1rem; font-weight: 600; margin: 0 0 0.1rem; }
+.example .works-in { margin: 0 0 0.3rem; color: var(--muted); }
+.example pre.listing { border-radius: 6px; font-family: var(--mono); }
+.example pre.listing b.kw { color: var(--accent); font-weight: 600; }
+.example pre.dialogue { margin: 0.3rem 0 0; }
+h3.ex-form { font-size: 1rem; margin: 0.8rem 0 0.2rem; }
+
+.swatch { display: inline-block; width: 1rem; height: 1rem; vertical-align: -0.2rem; border: 1px solid var(--border); border-radius: 2px; }
 table.cardgrid td { width: 3.4rem; height: 3.6rem; }
 table.cardgrid td.g-unused { background: var(--bg); }
 table.cardgrid td:hover { outline: 2px solid var(--accent); }
@@ -529,6 +536,16 @@ table.table-status td.st-complete { font-weight: 600; }
 .entry-nav .off { color: var(--muted); opacity: 0.45; }
 .entry-nav .where { color: var(--muted); text-align: center; }
 
+.entry-nav-table { display: block; }
+.entry-nav-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.entry-nav-table td { padding: 0.25rem 0.3rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.entry-nav-table td.dia { width: 34%; color: var(--muted); }
+.entry-nav-table td.pv { width: 22%; text-align: left; }
+.entry-nav-table td.pos { width: 22%; text-align: center; color: var(--muted); }
+.entry-nav-table td.nx { width: 22%; text-align: right; }
+.entry-nav-table a.prev, .entry-nav-table a.next { max-width: 100%; }
+.entry-nav-table.entry-nav-top { margin: -0.5rem 0 0.6rem; }
+
 /* Features panel: one tbody per section, headed by its name */
 table.features th[colspan] { text-align: left; padding-top: .9em; }
 
@@ -654,3 +671,44 @@ a.ref { text-decoration: none; }
 /* what the computer answers: green tint, apart from what is typed (code) and the keys (kbd); a fenced block marked "output" is the same */
 samp.answer, pre > code.language-output { font-family: var(--mono); color: var(--par); background: color-mix(in srgb, var(--par) 14%, var(--paper)); padding: 0.05rem 0.35rem; border-radius: 3px; }
 pre > code.language-output { display: block; padding: 0.4rem 0.7rem; white-space: pre; }
+
+/* dialogue between the computer (green, samp.answer) and the user (typed text, code.typed): one block, rule G15 */
+pre.dialogue { margin: .4rem 0; padding: .4rem .7rem; white-space: pre-wrap; font-family: var(--mono); border: 1px solid var(--border); border-radius: 3px; }
+pre.dialogue samp.answer { padding: 0.05rem 0.2rem; }
+pre.dialogue code.typed { font-family: var(--mono); background: var(--accent-light); padding: 0.05rem 0.3rem; border-radius: 3px; }
+
+/* block structure of an entry (FOR ... NEXT): the parts in order, the entry of the page in bold */
+ol.block-structure { padding-left: 1.4rem; }
+ol.block-structure .role { display: inline-block; min-width: 4.2rem; font-size: .8rem; text-transform: uppercase; color: var(--muted, #777); }
+
+h3.struct-title { font-size: 1rem; margin: 0.8rem 0 0.1rem; }
+h3.struct-title small { font-weight: normal; }
+p.struct-desc { margin: 0 0 0.3rem; color: var(--muted); }
+
+ol.form-notes { margin: 0.4rem 0 0.8rem; padding-left: 1.4rem; font-size: 0.95rem; }
+ol.form-notes li { margin: 0.15rem 0; }
+
+table.eq-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; table-layout: fixed; margin: 0.3rem 0; }
+table.eq-table th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border, #ccc); padding: 0.2rem 0.4rem; }
+table.eq-table th:first-child { width: 34%; }
+table.eq-table td { padding: 0.3rem 0.4rem; vertical-align: top; border-bottom: 1px solid var(--border, #ddd); }
+table.eq-table .fam { display: block; margin: 0 0 0.15rem; }
+table.eq-table.near th:first-child { width: 26%; }
+table.eq-table.near th:nth-child(2) { width: 24%; }
+
+table.layer-chain th.c-layer { width: 30%; }
+table.layer-chain th.c-dia { width: 26%; }
+table.layer-chain tr.here td { background: var(--accent-light, #eef4fb); }
+
+table.entry-sources th.c-ref { width: 12%; }
+table.entry-sources th.c-where { width: 26%; }
+
+table.entry-errors th.c-code { width: 9%; }
+table.entry-errors th.c-msg { width: 30%; }
+h3.err-dialects { font-size: 0.95rem; margin: 0.8rem 0 0.2rem; }
+h3.err-dialects b { font-weight: 600; }
+table.entry-errors { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.92rem; }
+table.entry-errors td, table.entry-errors th { padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border, #ddd); }
+
+table.related { border-collapse: collapse; font-size: 0.92rem; margin: 0.2rem 0; }
+table.related td { padding: 0.15rem 1.5rem 0.15rem 0; vertical-align: top; }

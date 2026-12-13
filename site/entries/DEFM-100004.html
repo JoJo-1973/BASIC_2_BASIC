@@ -6,8 +6,8 @@
 <title>DEFM · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -44,7 +44,7 @@
 <div class="subtitle md"><p>Turns program steps into memories (variables), or shows how many memories there are.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
@@ -52,6 +52,8 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
 
 
   <table class="parameters">
@@ -66,71 +68,83 @@
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#VAR_RESERVE" class="action-code">VAR_RESERVE</a> Reserve memory for variables
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/DEFUS-501024.html">DEFUS</a> <span class="tag">partial</span> <small>— Moves the start of the user space.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/DEFUS-501024.html">DEFUS</a> <span class="tag">partial</span> <small>— Moves the start of the user space.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/DEFUS-501024.html">DEFUS</a> <span class="tag">partial</span> <small>— Moves the start of the user space.</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/DEFUS-501024.html">DEFUS</a> <span class="tag">partial</span> <small>— Moves the start of the user space.</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">1 <code>MEMORY_OVERFLOW</code></a></td>
-      <td>Not enough free program steps for the memories asked for. <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>DEFUS</code><span class="tag">partial</span><br><small>Moves the start of the user space.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/DEFUS-501024.html">V1.00</a>, <a href="../entries/DEFUS-501024.html">V1.00 (Expansion Box)</a>, <a href="../entries/DEFUS-501024.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/DEFUS-501024.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/DEFUS-501024.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/DEFM-100021.html">DEFM</a></td>
+  <tr><td><span class="kw">DEFM</span></td>
       <td class="tokens"><code>$C0</code></td>
-      <td><code>S + V</code> <small>(Casio FX-700P)</small>, <code>S + V</code> <small>(Casio PB-100)</small>, <code>S + V</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>V</kbd></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Expand the memories <span class="tag warning">to verify</span></h3>  <pre>DEFM 30</pre>
-<pre class="output" title="Expected result">***VAR:56</pre><figcaption>26 + 30 memories; 240 program steps are used.
-<small>Source: FX-700P Instruction Manual, 8.</small></figcaption></figure>
-<figure class="example">
-<h3>Show the memories <span class="tag warning">to verify</span></h3>  <pre>DEFM</pre>
-<pre class="output" title="Expected result">***VAR:56</pre><figcaption>
-<small>Source: FX-700P Instruction Manual, 8.</small></figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>1</td>
+      <td><code>ERR1</code></td>
+      <td>Not enough free program steps for the memories asked for. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>The answer is shown as <samp class="answer">***VAR:56</samp>. The exclusive character variable $ is not counted. According to source <a class="ref" href="../machines/FX700P.html#source-2">[2]<span class="ref-tip"><b>FX-730P Owner&#39;s Manual, 4-8 Using a PB-100 Program</b><br>Casio<br>https://www.manualslib.com/manual/1058309/Casio-Fx-730p.html?page=93</span></a> DEFM can only be used manually on the PB-100 and FX-700P.</p>
-<p>In a program: not known on the real machine (the manual says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 DEFM 5</code>.</p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/VAC-100019.html">VAC</a></li></ul>
+<ol class="form-notes"><li>The answer is shown as <samp class="answer">***VAR:56</samp>. The exclusive character variable $ is not counted. According to source <a class="ref" href="../machines/FX700P.html#source-2">[2]<span class="ref-tip"><b>FX-730P Owner&#39;s Manual, 4-8 Using a PB-100 Program</b><br>Casio<br>https://www.manualslib.com/manual/1058309/Casio-Fx-730p.html?page=93</span></a> DEFM can only be used manually on the PB-100 and FX-700P.</li><li>In a program: not known on the real machine (the manual says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 DEFM 5</code>.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Expand the memories <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">DEFM</b> 30</pre>
+<pre class="dialogue"><code class="typed">DEFM 30</code>
+<samp class="answer">***VAR:56</samp></pre><figcaption>26 + 30 memories; 240 program steps are used. <small>Source: FX-700P Instruction Manual, 8.</small></figcaption>
+</figure>
+<figure class="example">
+  <h4>Show the memories <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">DEFM</b></pre>
+<pre class="dialogue"><code class="typed">DEFM</code>
+<samp class="answer">***VAR:56</samp></pre><figcaption>Without a number the display shows how many memories there are. <small>Source: FX-700P Instruction Manual, 8.</small></figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 8</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>8</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 8</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/CLEAR-100003.html" title="Previous entry (←)">‹ <span>CLEAR</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">3 / 58</a>
 <a class="next" rel="next" href="../entries/END-100018.html" title="Next entry (→)"><span>END</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -1,0 +1,60 @@
+﻿entry;related entry;dialects of the first;dialects of the second;same dialect;same action (shared);keep? (to fill)
+RUN;CLEAR;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+SAVE;LOAD;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+STOP;CONTINUE;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+CHR$;CODE;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+PEEK;POKE;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+RND;RANDOMISE;Sinclair ZX80 BASIC (4K);Sinclair ZX80 BASIC (4K);yes;;yes
+SAVE;LOAD;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+STOP;END;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+VAC;DEFM;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+PUT;GET;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+KEY;INPUT;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+CSR;PRINT;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;IO_POSITION;yes
+MID;LEN;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+EXP;LN;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+RND;RAN#;Casio FX-700P BASIC;Casio FX-700P BASIC;yes;;yes
+GO TO;IF...THEN;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition;yes;;yes
+DEF;FN;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth Card BASIC;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;yes;;yes
+READ;DATA;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition;Dartmouth BASIC 1st Edition;yes;;yes
+STOP;END;Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition, Dartmouth Card BASIC;yes;;yes
+INPUT;READ;Dartmouth BASIC 3rd Edition;Dartmouth BASIC 3rd Edition;yes;;yes
+SGN;ABS;Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition, Dartmouth Card BASIC;yes;;yes
+MAT READ;MAT;Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;Dartmouth BASIC 3rd Edition;yes;;yes
+MAT PRINT;MAT;Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;Dartmouth BASIC 3rd Edition;yes;;yes
+READ;RESTORE;Dartmouth BASIC 3rd Edition;Dartmouth BASIC 3rd Edition;yes;;yes
+ON...GO TO;GO TO;Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition;yes;;yes
+RANDOMIZE;RND;Dartmouth BASIC 4th Edition;Dartmouth BASIC 4th Edition;yes;;yes
+';REM;Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition, Dartmouth Card BASIC;yes;PROG_REM;yes
+COT;TAN;Dartmouth BASIC 4th Edition;Dartmouth BASIC 1st Edition, Dartmouth BASIC 2nd Edition, Dartmouth BASIC 3rd Edition, Dartmouth BASIC 4th Edition, Dartmouth Card BASIC;yes;;yes
+TAB;PRINT;Dartmouth BASIC 4th Edition;Dartmouth BASIC 4th Edition;yes;IO_POSITION;yes
+MAT INPUT;NUM;Dartmouth BASIC 4th Edition;Dartmouth BASIC 4th Edition;yes;;yes
+MAT;DET;Dartmouth BASIC 4th Edition;Dartmouth BASIC 4th Edition;yes;;yes
+PAGE;PRINT;Dartmouth Card BASIC;Dartmouth Card BASIC;yes;;yes
+MAT READ;MAT;Dartmouth Card BASIC;Dartmouth Card BASIC;yes;;yes
+MAT PRINT;MAT;Dartmouth Card BASIC;Dartmouth Card BASIC;yes;;yes
+LIST;DEL;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+RUN;GOTO;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+HIMEM=;LOMEM=;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version);yes;;yes
+LET;DIM;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+LET;Substring;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+PRINT;TAB;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+OUT;INP;Apple I BASIC C;Apple I BASIC C;yes;;yes
+LEN;LET;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;no
+=;#;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+#;<>;Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC C, Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;OP_NE;yes
+PEEK;POKE;Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);Apple I BASIC D, Apple I BASIC D (Huston Version), Apple I BASIC D (Nelson's Patch);yes;;yes
+SCRATCH;CLEAR;Altair BASIC 1.0;Altair BASIC 1.0;yes;;yes
+END;STOP;Altair BASIC 1.0;Altair BASIC 1.0;yes;;yes
+READ;DATA;Altair BASIC 1.0;Altair BASIC 1.0;yes;;yes
+RESTORE;DATA;Altair BASIC 1.0, Altair BASIC 2.0 (8K);Altair BASIC 1.0;yes;;yes
+LOG;EXP;Altair BASIC 1.0, Altair BASIC 2.0 (8K);Altair BASIC 1.0, Altair BASIC 2.0 (8K);yes;;yes
+SIN;COS;Altair BASIC 1.0;Altair BASIC 1.0;yes;;yes
+CONT;STOP;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;;yes
+DEF FN;FN;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;;yes
+INP;OUT;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;;yes
+PEEK;POKE;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;;yes
+ASC;CHR$;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;;yes
+LEFT$;MID$;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;STR_SUBSTRING;yes
+RIGHT$;MID$;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;STR_SUBSTRING;yes
+LEFT$;RIGHT$;Altair BASIC 2.0 (8K);Altair BASIC 2.0 (8K);yes;STR_SUBSTRING;yes

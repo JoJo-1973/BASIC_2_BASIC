@@ -44,6 +44,7 @@ Spostate fuori da `Albero_BASIC_definitivo.md` il 27/11/2026: l'albero contiene 
 - Scheda 80 colonne del COMX-35 (ROM v1.0 e v1.1, stesso codice, cambia il generatore di caratteri) ↔ COMX BASIC V1.00 e COMX DOS: stesso hardware e compatibilità; sostituisce ingresso e uscita dei caratteri con due hook (80x24, minuscole, inverso) e ha un modo di digitazione di parole chiave (CNTL-F) non descritto dal manuale; non aggiunge istruzioni, quindi nessun nodo; anno non verificato ✔
 - Superboard (COMX-35) contiene F&M BASIC V2.00 invariato (errori 146 e 160 nel manuale: non è un nuovo dialetto di F&M), il supporto COMX DOS e la ROM della scatola di espansione (CARD al posto di POUT) ✔
 - Scatola di espansione del COMX-35 (ROM $E800–$EFFF, CARD Sn/Tm/Pm/Bm; nessun nodo) ↔ Superboard: stesso hardware di famiglia (scheda in slot 4, id 33) ✔
+- F&M BASIC V3.10 e V3.20 (EPROM della scatola di espansione del COMX-35, nessun nodo) ↔ banco della scatola del Superboard (sb.e000.bin, banner «F&M SCREEN EDITOR V2.00»): 672 byte identici agli stessi indirizzi, l'editor di schermo; inferito da confronto di byte e disassemblaggio, provato su Emma 02 solo con la 3.20 ✔
 - F&M BASIC V2.00 mantiene i valori dei token di COMX BASIC (128–240) (già espresso dall'arco di discendenza) ✔
 - Elf2K, Pico/Elf, SBC1802, Membership Card: Rc/BASIC, RCA BASIC3 V1.1 e un Tiny BASIC sulle stesse schede (relazione registrata tra Rc/BASIC e RCA BASIC3) ✔
 - BASICODE è già nel perimetro come standard (famiglia 16); il file Basicode v8.comx non aggiunge nodi né relazioni finché non è analizzato ?

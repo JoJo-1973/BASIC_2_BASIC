@@ -6,8 +6,8 @@
 <title>LIST · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -44,7 +44,7 @@
 <div class="subtitle md"><p>Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode only <small>— typed without a line number only; not in a program</small></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
@@ -52,9 +52,10 @@
 <section class="form">
   <h2>Current area</h2>
   <pre class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 28):
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 28</span></a>, p. 28:
     <code>LIST [line number]</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -63,166 +64,194 @@
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric literal</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Line to start from; without it, the first line.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/LIST-400043.html">LIST</a> <small>— No end line</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/LIST-400002.html">LIST</a> <small>— No end line</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">List</a> <code>LIST</code> <small>Dartmouth Time-Sharing System (May 1964), General Electric GE-225</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">List without heading</a> <code>LISTNH [line]</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Without the heading</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/LIST-1.html">LIST</a></div></li>
-    </ul>
-  </div>
 </section>
 <section class="form">
   <h2>All areas</h2>
   <pre class="syntax"><span class="kw">LIST</span> <span class="lit">A</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 64):
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 64</span></a>, p. 64:
     <code>LIST A</code>
 </p>
 
 
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
-<small>— All areas, and the variables too</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/LIST-400043.html">LIST</a> <small>— No end line</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/LIST-400002.html">LIST</a> <small>— No end line</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">List</a> <code>LIST</code> <small>Dartmouth Time-Sharing System (May 1964), General Electric GE-225</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE635.html#fw-DTSS_GE635_1968">List without heading</a> <code>LISTNH [line]</code> <small>Dartmouth Time-Sharing System on the GE-635 (1968), General Electric GE-635</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Without the heading</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System (October 1964), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">List</a> <code>LIST [-line]</code> <small>Dartmouth Time-Sharing System, Datanet-30 Executive (1965), General Electric GE-235</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(Whole program)</small></div><div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(From a line)</small></div><div class="eq-item"><a href="../entries/LIST-591003.html">LIST</a> <small>(Between two lines)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/LIST-1.html">LIST</a></div></li>
-    </ul>
-  </div>
+
 </section>
 
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/CASIO_FX700P.html#program">Program in memory</a>      <small>— action PROG_LIST</small></li>
-</ul>
-
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">Current area</h3>  <div class="action">
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>LIST</code> <small>(Whole program)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/LIST-300001.html">Apple I BASIC</a>, <a href="../entries/LIST-300001.html">D</a>, <a href="../entries/LIST-300001.html">D (Huston Version)</a>, <a href="../entries/LIST-300001.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(From a line)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(Between two lines)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(From line to line)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/LIST-300001.html">Apple I BASIC</a>, <a href="../entries/LIST-300001.html">D</a>, <a href="../entries/LIST-300001.html">D (Huston Version)</a>, <a href="../entries/LIST-300001.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (October 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System, Datanet-30 Executive (1965)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code><br><small>No end line</small></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/LIST-400002.html">1.0</a>, <a href="../entries/LIST-400043.html">2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code></td>
+        <td><span class="fam"><a href="../entries/LIST-1.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (May 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Dartmouth BASIC 1st Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List without heading</code> <code>LISTNH [line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Without the heading</small></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">All areas</h3>  <div class="action">
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
+<small>— All areas, and the variables too</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>LIST</code> <small>(Whole program)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/LIST-300001.html">Apple I BASIC</a>, <a href="../entries/LIST-300001.html">D</a>, <a href="../entries/LIST-300001.html">D (Huston Version)</a>, <a href="../entries/LIST-300001.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(From a line)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(Between two lines)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/LIST-501019.html">V1.00</a>, <a href="../entries/LIST-501019.html">V1.00 (Expansion Box)</a>, <a href="../entries/LIST-501019.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/LIST-501019.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/LIST-591003.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code> <small>(From line to line)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/LIST-300001.html">Apple I BASIC</a>, <a href="../entries/LIST-300001.html">D</a>, <a href="../entries/LIST-300001.html">D (Huston Version)</a>, <a href="../entries/LIST-300001.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (October 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System, Datanet-30 Executive (1965)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">1st Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">2nd Edition</a>, <a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">3rd Edition</a></span><span class="fam"><a href="../machines/GE235.html#fw-DTSS_D30_EXEC_1965">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code><br><small>No end line</small></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/LIST-400002.html">1.0</a>, <a href="../entries/LIST-400043.html">2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LIST</code></td>
+        <td><span class="fam"><a href="../entries/LIST-1.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System (May 1964)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><a href="../machines/GE225.html#fw-DTSS_EXEC_MAY1964">Dartmouth BASIC 1st Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List</code> <code>LIST [-line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>List without heading</code> <code>LISTNH [line]</code> <span class="tag mark" title="Firmware command of Dartmouth Time-Sharing System on the GE-635 (1968)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Without the heading</small></td>
+        <td><span class="fam"><a href="../machines/GE635.html#fw-DTSS_GE635_1968">Dartmouth BASIC 4th Edition</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/LIST-100016.html">LIST</a></td>
+  <tr><td><span class="kw">LIST</span></td>
       <td class="tokens"><code>$C4</code></td>
-      <td><code>S + N</code> <small>(Casio FX-700P)</small>, <code>S + N</code> <small>(Casio PB-100)</small>, <code>S + N</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>N</kbd></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>List from a line <span class="tag warning">to verify</span></h3>  <pre>LIST 20</pre>
-<pre class="output" title="Expected result">The lines from 20 on, one at a time.</pre><figcaption>
-<small>Form: Current area.</small></figcaption></figure>
-<figure class="example">
-<h3>List everything <span class="tag warning">to verify</span></h3>  <pre>LIST A</pre>
-<pre class="output" title="Expected result">All programs P0-P9 and the contents of the memories.</pre><figcaption>
-<small>Form: All areas.</small></figcaption></figure>
+
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action PROG_LIST</small></td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#program">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> have only LIST, CLEAR, SAVE and LOAD).</p>
-<p>In a program: not known on the real machine (the manual says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 LIST</code>.</p></div>
+<ol class="form-notes"><li>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> have only LIST, CLEAR, SAVE and LOAD).</li><li>In a program: not known on the real machine (the manual says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 LIST</code>.</li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">Current area</h3><figure class="example">
+  <h4>List from a line <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">LIST</b> 20</pre>
+<figcaption>Lists the current program one line at a time, starting from line 20.</figcaption>
+</figure>
+<h3 class="ex-form">All areas</h3><figure class="example">
+  <h4>List everything <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">LIST</b> A</pre>
+<figcaption>Lists all programs P0-P9 and the contents of the memories.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 28</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>28</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 28</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/INPUT-100009.html" title="Previous entry (←)">‹ <span>INPUT</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">11 / 58</a>
 <a class="next" rel="next" href="../entries/LOAD-100006.html" title="Next entry (→)"><span>LOAD</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

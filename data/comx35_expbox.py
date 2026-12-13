@@ -190,10 +190,9 @@ def generate():
                                     "function: S select a slot, T thermal printer card, P standard printer card, B RAM card bank, Q quit "
                                     "the 80-column display, M move memory, V compare memory.",
                         difference_notes="`CARD` has the token `$AD` of `POUT`: without the box the statement is `POUT` and raises error 62.",
-                        notes="Tokenised (run in the 1802 emulator with the box ROM over the BASIC ROM; the run stops at the first digit): "
-                              "`CARD S1` = `AD D1 53 31`, `CARD T5` = `AD D1 54 35`, `CARD Q` = `AD D1 51 0D`: the letter is stored as a variable "
-                              "name (`$D1` + letter) and the digit follows. The handler at `$E817` also serves `DOS` (`$AC`): with the box "
-                              "the disk card is searched in all four slots (`NO DOS CARD` if there is none) and then the DOS ROM runs.",
+                        notes="Typed in a program, the letter after `CARD` is kept like a variable name and the digit follows (checked in the 1802 emulator with "
+                              "the box ROM). The same routine also serves `DOS`: with the box the disk card is searched in all four slots "
+                              "(`NO DOS CARD` if there is none) and then the DOS ROM runs.",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_MAN, page="ch. 2.2, ch. 4")))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_ROM, page="$E817")))
@@ -250,7 +249,7 @@ def generate():
             w(row("entry_error", dict(entry_id=eid, form_id=form_ids[k], parameter_id=None, error_code=code, operation="ADD",
                                       cause=dict((m[0], m[2]) for m in MESSAGES)[code], verified=0, position=pos)))
     for pos, (fk, title, code, expected, page) in enumerate(EXAMPLES, start=1):
-        w(row("example", dict(entry_id=eid, form_id=form_ids[fk], machine_id=None, position=pos, title=title, description=None,
+        w(row("example", dict(entry_id=eid, form_id=form_ids[fk], machine_id=None, position=pos, title=title, description=title.rstrip(".") + ".",
                               code=code, expected_result=expected, verified=0, source_id=SRC_MAN, page=page)))
     for k, item in enumerate(OPEN_QUESTIONS, start=1):
         text, res, nt = item if isinstance(item, tuple) else (item, 0, None)

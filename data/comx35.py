@@ -55,14 +55,14 @@ LAYERS = [
 ]
 
 DIALECTS = [
-    (dict(id=ID + 1, code="COMX35_BASIC_V100", name="COMX-35 BASIC V1.00", version="V1.00", author=None, year=1983,
+    (dict(id=ID + 1, code="COMX35_BASIC_V100", name="COMX BASIC", version="V1.00", author=None, year=1983,
           notes="Stage 1: only the machine data is loaded (no entries yet)."),
      [L_CORE], [(COMX35, 1, "ROM")]),
     # The family of the expansion box (id fixed by comx35_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
     # because comx35_dos.sql (procedures) loads before comx35_expbox.sql; the box layer and the optional layers of the
     # cards (DOS, printer, 80 columns) are stacked on it by comx35_expbox.py and comx35_zmodules.py.
-    (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX-35 BASIC V1.00 with the Expansion Box and Its Cards",
-          version="V1.00 + Expansion Box", author=None, year=None,
+    (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX BASIC",
+          version="V1.00 (Expansion Box)", author=None, year=None,
           notes="A family: the core BASIC V1.00 plus the expansion box (required), and the layers of the cards that can be "
                 "put in it, each OPTIONAL: DOS (disk controller), printer interface, 80-column board. One dialect for every "
                 "combination; the optional layers are stacked in comx35_zmodules.py. Items that an optional layer replaces "
@@ -74,6 +74,25 @@ DIALECTS = [
 # Sources
 # ---------------------------------------------------------------------
 SRC_ROM, SRC_MAN2, SRC_MAN1, SRC_TECH, SRC_CDP, SRC_DOS, SRC_ANALYSIS = (ID + k for k in range(1, 8))
+
+# Pages of the Introduction to BASIC Programming (ver 2): the manual's own index (appendix A.4) and section 5.3 for the operators.
+# Words the manual neither indexes nor describes (they are INFERRED from the ROM): no entry_source row for this manual.
+MANUAL_PAGES = {
+    "ABS": "p. 85", "ASC": "p. 93", "ATN": "p. 86", "CALL": "p. 120", "CHR$": "p. 58, 92", "CLD": "p. 105", "CLS": "p. 105",
+    "COLOR": "p. 17", "COS": "p. 86", "CPOS": "p. 105", "CTONE": "p. 20", "DATA": "p. 116", "DEFINT": "p. 112", "DEFUS": "p. 112",
+    "DEG": "p. 113", "DIM": "p. 114", "DLOAD": "p. 65", "DSAVE": "p. 65", "EDIT": "p. 55, 106", "END": "p. 100", "EOD": "p. 106",
+    "EOP": "p. 106", "EXIT": "p. 100", "EXP": "p. 86", "FIXED": "p. 115", "FNUM": "p. 87", "FOR": "p. 47", "FORMAT": "p. 106",
+    "FVAL": "p. 92", "GOSUB": "p. 51, 101", "GOTO": "p. 28, 102", "IF": "p. 102, 103", "INPUT": "p. 32, 118", "INT": "p. 87",
+    "INUM": "p. 87", "KEY": "p. 74", "LEN": "p. 94", "LET": "p. 82", "LIST": "p. 30, 108", "LOG": "p. 88", "MEM": "p. 121",
+    "MID$": "p. 95", "MOD": "p. 88", "MUSIC": "p. 21", "NEW": "p. 37, 108", "NEXT": "p. 47, 103", "NOISE": "p. 23",
+    "PEEK": "p. 121", "PI": "p. 89", "PLOAD": "p. 66", "POKE": "p. 83", "PRINT": "p. 56, 119", "PSAVE": "p. 63", "RAD": "p. 115",
+    "READ": "p. 116", "REM": "p. 115", "RENUMBER": "p. 108", "RESTORE": "p. 117", "RETURN": "p. 51, 103", "RND": "p. 89",
+    "RUN": "p. 110", "SCREEN": "p. 19", "SGN": "p. 89", "SHAPE": "p. 60, 61", "SIN": "p. 89", "SQR": "p. 89", "TAB": "p. 121",
+    "TIME": "p. 70", "TIMOUT": "p. 70", "TONE": "p. 24", "TRACE": "p. 111", "USR": "p. 122", "VOLUME": "p. 24", "WAIT": "p. 104",
+    "+": "p. 82", "-": "p. 82", "*": "p. 82", "/": "p. 82", "^": "p. 82", "=": "p. 82, 83", "<>": "p. 83", ">": "p. 83", "<": "p. 83",
+    ">=": "p. 83", "<=": "p. 83", "AND": "p. 83", "OR": "p. 83", "XOR": "p. 83", "NOT": "p. 83", "( )": "p. 84",
+}
+NO_MANUAL = {"STR$", "TOUT", "POUT", "DOS"}
 SOURCES = [
     (SRC_ROM, "COMX-35 ROM images", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
      "comx35.bin (V1.00, md5 2abe3e8eca2bda786359e2e6cca432b2), comx35.1.1/1.2/1.3.bin, comx.1.04_hsdc.1.00_*.bin, "
@@ -482,9 +501,9 @@ ENTRIES += [
          par=dict(item=dict(descr="A numeric or string expression; each numeric item may be in a different mode.",
                             error="E30")),
          actions=[("IO_PRINT", "FULL", None)], orig="PRINT [item [separator item] ... [separator]]")],
-      notes="ROM handler at $2800 (INFERRED): ends on CR or a colon; string items are recognised by the token after "
-            "PRINT (string variable, MID$, CHR$, string constant, STR$), TAB moves the cursor, anything else is "
-            "evaluated as a number; any other token raises error 30.",
+      notes="Ends on a carriage return or a colon. String items are recognised by the word after PRINT (a string variable, "
+            "MID$, CHR$, a string constant or STR$), TAB moves the cursor and anything else is evaluated as a number; any other "
+            "word raises error 30 (INFERRED from the ROM).",
       errors=[EE(30, "The list ends with something that is not a separator, or an item starts with a token PRINT "
                      "cannot print.", par="item")],
       examples=[X("Print a string", 'PR "HI COMX-35"', "HI COMX-35", manual=True)]),
@@ -529,12 +548,12 @@ ENTRIES += [
     E("FOR", "STATEMENT",
       "Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The "
       "mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step "
-      "is tested with zero counted as positive. FOR/NEXT cannot be executed directly.",
-      [F(S(K("FOR"), P("variable", "NUM_VAR"), K("="), P("start", "NUM_EXPR"), K("TO"), P("limit", "NUM_EXPR"),
-          O(S(K("STEP"), P("step", "NUM_EXPR")))),
-         par=dict(variable=dict(descr="The loop variable.", error="E12"),
+      "is tested with zero counted as positive.",
+      [F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start", "NUM_EXPR"), K("TO"), P("limit", "NUM_EXPR"),
+          O(S(K("STEP"), P("incr", "NUM_EXPR")))),
+         par=dict(var=dict(descr="Loop control variable.", error="E12"),
                   start=dict(descr="Initial value."), limit=dict(descr="Final value."),
-                  step=dict(descr="Increment; 1 when STEP is omitted.")),
+                  incr=dict(descr="Increment; defaults to 1 if STEP is omitted.")),
          actions=[("FLOW_FOR", "FULL", None)], orig="FOR var = expr1 TO expr2 [STEP expr3]")],
       errors=[EE(11, "The FOR/NEXT stack overflows, or FOR/NEXT is executed directly."), EE(12, "Syntax error in FOR.")],
       usage="PROGRAM",
@@ -572,8 +591,8 @@ ENTRIES += [
          title="String comparison", par=dict(left=dict(descr="Left string expression.", error="E16"),
                                              right=dict(descr="Right string expression.")),
          actions=[("FLOW_IF", "FULL", None)], orig="IF sexpr (= | <>) sexpr [THEN] statement")],
-      notes="ROM (INFERRED, $2600): the first token after IF selects the string comparison when it is a string "
-            "variable, MID$, STR$ or CHR$; a string constant on the left is not in that list (to test).",
+      notes="The first word after IF selects the string comparison when it is a string variable, MID$, STR$ or CHR$ "
+            "(INFERRED from the ROM); a string constant on the left is not in that list (to test).",
       errors=[EE(16, "A relational operator other than = or <> is used with strings, or the operator is not acceptable.",
                  form=2, par="left"),
               EE(47, "Unacceptable operation in the IF statement.")],
@@ -610,8 +629,7 @@ ENTRIES += [
       [F(S(K("FORMAT"), O(P("size", "NUM_EXPR"))),
          par=dict(size=dict(descr="Field size, 1 to 15; 0 = off.", error="E06")),
          actions=[("IO_FORMAT", "FULL", None)], orig="FORMAT [N]", ev="INFERRED")],
-      notes="The keyword is in the ROM token table ($B3) but not in the manual's keyword index (checked in the ROM "
-            "handler $32F0, which raises error 6).",
+      notes="The word is in the ROM's word table but not in the manual's keyword index; the ROM raises error 6 for it.",
       errors=[EE(6, "The size is out of range.", par="size")], usage=None),
     E("LIST", "STATEMENT",
       "Lists the program: all of it, from a line, or between two lines. A line number that does not exist starts at "
@@ -677,8 +695,7 @@ ENTRIES += [
       errors=[EE(6, "The argument is out of range.", par="digits")], usage=None),
     E("REM", "STATEMENT", "Comment: the rest of the line is ignored. The character ! can be used in its place.",
       [F(S(K("REM"), O(P("text", "FREE_TEXT"))), actions=[("PROG_REM", "FULL", None)], orig="REM text")],
-      notes="Only at the start of a line is it guaranteed (manual); the tokeniser copies the rest of the line "
-            "after the token $80 (INFERRED).", usage=None),
+      notes="Only at the start of a line is it guaranteed (manual); the rest of the line is kept as typed (INFERRED).", usage=None),
     E("DATA", "STATEMENT",
       "Holds the items that READ takes in order: expressions, variables and quoted strings.",
       [F(S(K("DATA"), R(P("item", "ANY_EXPR"), sep=",")), par=dict(item=dict(descr="An item.", error="E31")),
@@ -696,7 +713,7 @@ ENTRIES += [
       [F(S(K("RESTORE")), orig="RESTORE")], usage=None),
     E("INPUT", "STATEMENT",
       "Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the "
-      "list. An optional quoted text is printed before the prompt. INPUT cannot be executed directly.",
+      "list. An optional quoted text is printed before the prompt.",
       [F(S(K("INPUT"), R(P("variable", "NUM_VAR"), sep=",")), title="Numeric variables",
          par=dict(variable=dict(descr="Numeric variable.", error="E19")),
          actions=[("IO_INPUT", "FULL", None)], orig="INPUT var [, var] ..."),
@@ -720,8 +737,8 @@ ENTRIES += [
          par=dict(string=dict(descr="String variable, or the name of a string array when an index follows.", error="E21"),
                   index=dict(descr="Index of the string array, 0-255.")),
          actions=[("VAR_LET", "FULL", None)], orig="[LET] svar = sexpr")],
-      notes="ROM $2500 (INFERRED): after the target the handler tests the string-variable token $D7 and the numeric one $D1, "
-            "then the token $D6 for a subscript in parentheses, then the equal sign: array elements are valid targets.",
+      notes="After the target the ROM accepts a string variable or a numeric one, then a subscript in parentheses, then the "
+            "equal sign: array elements are valid targets (INFERRED from the ROM).",
       errors=[EE(21, "Syntax error in the assignment."), EE(34, "Missing equal sign in the assignment."),
               EE(2, "Array out of range or not dimensioned.")], usage=None,
       examples=[X("Hexadecimal and decimal values", "LET B=#F8: C=@1F3", None, None, manual=True)]),
@@ -768,7 +785,7 @@ ENTRIES += [
          errors=[EE(8, "The argument is negative."), EE(15, "Argument too large to convert.")]),
     fent("SQR", "Square root of the expression.", "MATH_SQR", FLT, errors=[EE(15, "Argument too large to convert.")]),
     fent("INT", "Integer part of the expression (it truncates); the result stays floating point. INUM is the "
-                "function that converts to integer mode.", "MATH_INT", FLT, notes="ROM token $DC (the token $D2 is not used in V1.00)."),
+                "function that converts to integer mode.", "MATH_INT", FLT),
     fent("INUM", "Converts the expression to integer mode, rounding to the nearest whole number.", "MATH_ROUND", INTR,
          errors=[EE(15, "The number is too large for an integer.")]),
     fent("FNUM", "Rounds the expression to the nearest whole number and converts it to floating point; the opposite of INUM.",
@@ -794,7 +811,7 @@ ENTRIES += [
          par=dict(expr=dict(descr="Memory address.")), orig="PEEK (expr)"),
     fent("USR", "Calls the machine-code routine at the address and returns its result.", "MEM_CALL", None,
          par=dict(expr=dict(descr="Address of the routine.")), ev="INFERRED",
-         notes="Token $E0. The manual text for USR and CALL has not been read yet: the form is INFERRED from the token table."),
+         notes="The manual text for USR and CALL has not been read yet: the form is INFERRED from the ROM word table."),
     fent("ASC", "Code of the first character of the string.", "STR_CODE", FLT, kind="STR_EXPR",
          notes="The result is floating point unless an integer function is used.", errors=[EE(1, "Syntax error in ASC.")],
          orig="ASC (sexpr)"),
@@ -807,8 +824,7 @@ ENTRIES += [
       errors=[EE(37, "Wrong number or value of the arguments.", par="code")], usage=None,
       examples=[X("Three characters", "PRINT CHR$(#41,#42,#43)", "ABC", manual=True)]),
     E("FVAL", "FUNCTION",
-      "Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters. "
-      "It cannot be executed directly.",
+      "Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters.",
       [F(S(K("FVAL"), K("(", att=True), P("text", "STR_EXPR", att=True), K(")", att=True)),
          par=dict(text=dict(descr="A string holding an expression.")), actions=[("STR_TO_NUM", "PARTIAL", "Evaluates a whole expression.")],
          ret=FLT, orig="FVAL (sexpr)")],
@@ -832,8 +848,8 @@ ENTRIES += [
       [F(S(K("STR$"), K("(", att=True), P("value", "NUM_EXPR", att=True), K(")", att=True)),
          par=dict(value=dict(descr="A numeric expression.")), actions=[("STR_FROM_NUM", "FULL", None)], ret=STRR,
          orig="STR$ (expr)", ev="INFERRED")],
-      notes="Token $ED is in the ROM table and PRINT accepts it as a string item, but the manual does not describe it; "
-            "its handler raises error 9 (NON-EXECUTABLE function). The form is a guess to test.",
+      notes="It is in the ROM's word table and PRINT accepts it as a string item, but the manual does not describe it; "
+            "the ROM raises error 9 (NON-EXECUTABLE function) for it. The form is a guess to test.",
       errors=[EE(9, "Function that cannot be executed.")], usage=None),
     E("TAB", "FUNCTION", "Moves the cursor to the column given (counted from 0); valid only inside PRINT.",
       [F(S(K("TAB"), K("(", att=True), P("column", "NUM_EXPR", att=True), K(")", att=True)),
@@ -927,7 +943,7 @@ ENTRIES += [
     E("CALL", "STATEMENT", "Calls the machine-code routine at the address (INFERRED).",
       [F(S(K("CALL"), P("address", "NUM_EXPR")), par=dict(address=dict(descr="Address of the routine.")),
          actions=[("MEM_CALL", "FULL", None)], orig="CALL expr", ev="INFERRED")],
-      notes="Token $A8. The manual text for CALL and USR has not been read yet: the form is inferred from the token table.",
+      notes="The manual text for CALL and USR has not been read yet: the form is inferred from the ROM word table.",
       usage=None),
     E("TIME", "STATEMENT", "Sets the alarm clock: the number of units (50 per second on PAL) after which TIMOUT fires.",
       [F(S(K("TIME"), *paren(P("units", "NUM_EXPR", att=True))), par=dict(units=dict(descr="Units of 1/50 s.", error="E29")),
@@ -955,14 +971,23 @@ ENTRIES += [
       "editing the program afterwards wipes the data.",
       [F(S(K("DLOAD")), actions=[("TAPE_DATA_LOAD", "FULL", None)], orig="DLOAD")],
       errors=[EE(57, "The file is not a BASIC program.")], usage=None),
-    E("TOUT", "STATEMENT", "Not described in the Introduction manual; the token is in the ROM table (INFERRED).",
-      [F(S(K("TOUT")), orig=None, ev="INFERRED")], notes="Purpose unknown: to read in the ROM handler.", usage=None),
+    E("TOUT", "STATEMENT",
+      "Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces "
+      "it with `USB` and the 1.04 ROM with `BAUD`.",
+      [F(S(K("TOUT")), orig=None, ev="INFERRED")],
+      notes="Not described in the Introduction manual. It looks like the tone generator of the tape output (INFERRED, not fully "
+            "understood). TESTED on the Emma 02: as a direct command it returns to READY; the line `10 TOUT` hangs the machine, a "
+            "fault that the Superboard V1.2 manual lists when it replaces TOUT with USB.",
+      usage=None),
     E("DOS", "STATEMENT", "Enters the disk operating system; without the ROM card it raises error 62 (INFERRED).",
       [F(S(K("DOS")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
       notes="Part of the DOS layer, to describe when that layer is added.", usage=None),
-    E("POUT", "STATEMENT", "Not described in the Introduction manual; without the ROM card it raises error 62 (INFERRED).",
+    E("POUT", "STATEMENT",
+      "Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.",
       [F(S(K("POUT")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
-      notes="Emma 02 notes: replaced by CARD with the expansion box.", usage=None),
+      notes="Not described in the Introduction manual. It works like DOS, which looks for the DOS card instead; the search for "
+            "a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. The expansion box and the "
+            "Superboard replace POUT with CARD.", usage=None),
     E("VOLUME", "STATEMENT", "Sets the volume of the sound statements issued afterwards.",
       [F(S(K("VOLUME"), *paren(P("level", "NUM_EXPR", att=True))), par=dict(level=dict(descr="Volume; the range is to check (0-15).", error="E70")),
          orig="VOLUME (expr)")], errors=[EE(70, "The number of arguments must be 1.", par="level")], usage=None),
@@ -982,14 +1007,14 @@ ENTRIES += [
          par=dict(range=dict(descr="Range 1-8, 0 = off.", error="E71"), amplitude=dict(descr="Amplitude 0-15.")),
          orig="NOISE (Y, Z)")], errors=[EE(71, "The number of arguments must be 2.", par="range")], usage=None),
     E("COLOR", "STATEMENT",
-      "Selects the colour of the characters printed afterwards, 1 to 12 (table 2.3.1 of the manual); the default is 12.",
+      "Selects the colour of the characters printed afterwards, 1 to 12; the default is 12.",
       [F(S(K("COLOR"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Colour 1-12.", error="E67")), orig="COLOR (X)")],
-      errors=[EE(67, "The number of arguments must be 1.", par="colour")], usage=None),
-    E("SCREEN", "STATEMENT", "Selects the background colour of the screen, 1 to 8 (table 2.3.2 of the manual); the default is 1.",
+      errors=[EE(67, "The number of arguments must be 1.", par="colour")], notes="The colour numbers are in table 2.3.1 of the Introduction manual.", usage=None),
+    E("SCREEN", "STATEMENT", "Selects the background colour of the screen, 1 to 8; the default is 1.",
       [F(S(K("SCREEN"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Background 1-8.", error="E68")), orig="SCREEN (X)")],
-      errors=[EE(68, "The number of arguments must be 1.", par="colour")], usage=None),
+      errors=[EE(68, "The number of arguments must be 1.", par="colour")], notes="The background numbers are in table 2.3.2 of the Introduction manual.", usage=None),
     E("CTONE", "STATEMENT", "Turns the colour-tone effect on (non-zero) or off (zero).",
       [F(S(K("CTONE"), *paren(P("flag", "NUM_EXPR", att=True))), par=dict(flag=dict(descr="Zero = off.", error="E69")),
          orig="CTONE (X)")],
@@ -1080,9 +1105,9 @@ EXTRA_EXAMPLES = {
     "PLOAD": [X("Load a program", "PLOAD", None, "Loads a program from the tape after clearing the user memory.")],
     "DSAVE": [X("Save the data", "DSAVE", None, "Writes the variables to the tape.")],
     "DLOAD": [X("Load the data", "DLOAD", None, "Loads the variables from the tape.")],
-    "TOUT": [X("Tape tone", "TOUT", None, "INFERRED: sends a tone to the tape output; purpose not documented.")],
+    "TOUT": [X("Direct command", "TOUT", None, "Returns to READY with no visible effect (TESTED on the Emma 02); as a program line it hangs.")],
     "DOS": [X("Without the card", "DOS", None, "Without the DOS ROM card the BASIC raises error 62.")],
-    "POUT": [X("Without the card", "POUT", None, "Without the ROM card the BASIC raises error 62.")],
+    "POUT": [X("Without the card", "POUT", None, "Without a printer ROM card the BASIC raises error 62 (TESTED on the Emma 02).")],
     "VOLUME": [X("Volume 10", "VOLUME(10)", None, "Applies to the sound statements that follow.")],
     "MUSIC": [X("Play a note", "MUSIC(1,4,10)", None, "DO of octave 4, amplitude 10; MUSIC(0,0,0) stops it.")],
     "TONE": [X("Continuous tone", "TONE(64,4,10)", None, "A tone of frequency step 64, octave 4.")],
@@ -1100,9 +1125,9 @@ assert not EXTRA_EXAMPLES, EXTRA_EXAMPLES.keys()
 EXTRA_ACTIONS = {
     "DATA": [("DATA_DEFINE", "FULL", None)], "READ": [("DATA_READ", "FULL", None)],
     "RESTORE": [("DATA_RESTORE", "FULL", None)],
-    "TOUT": [("SYS_NO_EFFECT", "FULL", "Undocumented: the ROM handler toggles the Q output with timing loops (a tape tone).")],
+    "TOUT": [("SYS_NO_EFFECT", "FULL", "As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).")],
     "DOS": [("SYS_NO_EFFECT", "FULL", "Without the DOS ROM card the handler raises error 62 (the DOS layer gives it a meaning).")],
-    "POUT": [("SYS_NO_EFFECT", "FULL", "Without the ROM card the handler raises error 62.")],
+    "POUT": [("SYS_CARD_START", "FULL", "Starts the entry routine of the printer ROM card; error 62 when none is found.")],
     # actions added by the database chat (request 5, reply 2026-12-04); linked by code
     "DEFINT": [("VAR_TYPE_DECLARE", "FULL", None)], "EDIT": [("PROG_EDIT", "FULL", None)],
     "RENUMBER": [("PROG_RENUMBER", "FULL", None)], "TRACE": [("PROG_TRACE", "FULL", None)],
@@ -1670,6 +1695,12 @@ def row(table, values):
     return f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
+# Entry names of multi-keyword statements (rule of 2026-12-13): the full form of the statement as the manual gives it. The internal key of the
+# entry stays the first word (tables above and in the other generators use it). FOR: heading of the statement page of the Introduction manual
+# (ver2, p. 100: "FOR var = expr1 TO expr2 STEP expr3"); IF: both forms of the page "IF statement" show THEN (the ROM makes THEN optional).
+ENTRY_TITLE = {"FOR": "FOR...TO...STEP", "IF": "IF...THEN"}
+
+
 def generate():
     out = ["-- " + "=" * 69, "--  BASIC 2 BASIC - COMX-35 BASIC V1.00 (stage 1)",
            "--  GENERATED FILE from data/comx35.py: edit that file and regenerate.", "-- " + "=" * 69, "",
@@ -1777,6 +1808,10 @@ def generate():
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="Name from the Superboard manual p. 52 (CNTL-I inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.",
                            operation="ADD", redefines_id=None)))
+    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="SPACE", modifier=None, code=32, read_with=None, keyword_id=None,
+                           hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
+                           notes="The space bar; its code is the ASCII 32 (INFERRED). The name SPACE is the one the manuals use (the SPACE bar in the memory modify of the box and in LIST).",
+                           operation="ADD", redefines_id=None)))
     for code, label, kmod in ((0x86, "C", "CNTL"), (0x87, "S", "CNTL"), (0x88, "Joystick up", None), (0x89, "Joystick right", None),
                               (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "Delete key", None)):
         w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=kmod, code=code, read_with=None, keyword_id=None,
@@ -1856,10 +1891,13 @@ def generate():
         eid = counter["entry"]
         entry_id[e["name"]] = eid
         w("-- %s (%s)" % (e["name"], e["cat"]))
-        w(row("entry", dict(id=eid, layer_id=L_CORE, name=e["name"], category_id=CATEGORY[e["cat"]], operation="ADD",
+        w(row("entry", dict(id=eid, layer_id=L_CORE, name=ENTRY_TITLE.get(e["name"], e["name"]), category_id=CATEGORY[e["cat"]], operation="ADD",
                             redefines_id=None, description=e["descr"], difference_notes=None, notes=e["notes"],
                             usage_mode=e["usage"], implemented=e["implemented"])))
-        w(row("entry_source", dict(entry_id=eid, source_id=SRC_MAN2, page=e["page"])))
+        if e["name"] in NO_MANUAL:
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_ROM, page="word table of the ROM (not in the Introduction manual)")))
+        else:
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MAN2, page=e["page"] or MANUAL_PAGES.get(e["name"]))))
         par_by = {}
         form_ids = {}
         for k, f in enumerate(e["forms"], start=1):
@@ -1867,7 +1905,8 @@ def generate():
             fid = counter["form"]
             form_ids[k] = fid
             w(row("syntax_form", dict(id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"],
-                                      original_syntax=f["orig"], source_id=SRC_MAN2, page=f["page"] or e["page"],
+                                      original_syntax=f["orig"], source_id=None if e["name"] in NO_MANUAL else SRC_MAN2,
+                                      page=None if e["name"] in NO_MANUAL else (f["page"] or e["page"] or MANUAL_PAGES.get(e["name"])),
                                       return_type_id=DATA_TYPE_ID[f["ret"][0]] if f["ret"] else None,
                                       return_min=f["ret"][1] if f["ret"] else None,
                                       return_max=f["ret"][2] if f["ret"] else None, precedence=f["prec"],
@@ -1896,7 +1935,7 @@ def generate():
                                       verified=1 if x["verified"] else 0, position=pos)))
         for pos, x in enumerate(e["examples"], start=1):
             w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"] or 1], machine_id=None, position=pos,
-                                  title=x["title"], description=x["description"], code=x["code"],
+                                  title=x["title"], description=x["description"] or x["title"].rstrip(".") + ".", code=x["code"],
                                   expected_result=x["expected"], verified=0,
                                   source_id=SRC_MAN2 if x["manual"] else None, page=x["page"] if x["manual"] else None)))
         w("")
@@ -1912,12 +1951,27 @@ def generate():
     for x in range(1, 9):
         w(row("palette_selector", dict(entry_id=entry_id["SCREEN"], value=x, palette_id=BACKGROUND_PALETTE,
                                        color_index=x - 1, notes=None)))
+    # Block structures (rule of 2026-12-13, docs/schema/control-structures.md): FOR...NEXT and GOSUB...RETURN of the core layer.
+    # Ids: ID + 9001-9002 (structures) and ID + 9101-9102, ID + 9201-9203 (parts). FOR has one form (STEP is optional inside it).
+    for sid, scode, sname, kind, desc, parts in (
+            (ID + 9001, "FOR_NEXT", "FOR...NEXT loop", "FOR", "Counted loop with a control variable.", (("OPEN", "FOR"), ("CLOSE", "NEXT"))),
+            (ID + 9002, "GOSUB_RETURN", "GOSUB...RETURN subroutine call", "GOSUB", "Subroutine call: jumps to a routine and comes back after the call.",
+             (("OPEN", "GOSUB"), ("OPEN", "TIMOUT"), ("CLOSE", "RETURN")))):
+        w("INSERT INTO block_structure (id, layer_id, code, name, kind_id, description) SELECT %d, %d, %s, %s, id, %s FROM control_structure_kind WHERE code = %s;"
+          % (sid, L_CORE, q(scode), q(sname), q(desc), q(kind)))
+        pos = 0
+        for k, (role, wname) in enumerate(parts, start=1):
+            if role != "OPEN" or k == 1:   # alternatives that open the same structure share position 1 (TIMOUT enters its routine like GOSUB)
+                pos += 1
+            w(row("block_structure_part", dict(id=sid + 100 * (sid - ID - 9000) + k, structure_id=sid, position=pos if role != "OPEN" else 1,
+                                               role=role, entry_id=entry_id[wname], form_id=None, optional=0, repeatable=0,
+                                               notes="Calls its routine when the timer runs out, and the routine ends with RETURN." if wname == "TIMOUT" else None)))
     w("UPDATE palette SET entry_id = %d WHERE code LIKE 'COMX_COLB%%';" % entry_id["COLOR"])
     w("UPDATE palette SET entry_id = %d WHERE code LIKE 'COMX_CTONE_%%';" % entry_id["CTONE"])
     w("UPDATE palette SET entry_id = %d WHERE code = 'COMX_BACKGROUND';" % entry_id["SCREEN"])
     def _pid(entry, par):
         return ("(SELECT p.id FROM parameter p JOIN syntax_form sf ON sf.id = p.form_id JOIN entry e ON e.id = sf.entry_id "
-                "WHERE e.id BETWEEN %d AND %d AND e.name = %s AND p.name = %s)" % (ID, ID + 99999, q(entry), q(par)))
+                "WHERE e.id BETWEEN %d AND %d AND e.name = %s AND p.name = %s)" % (ID, ID + 99999, q(ENTRY_TITLE.get(entry, entry)), q(par)))
 
     for entry, par, mn, mx, ev, nt in PARAMETER_LIMITS:
         w("INSERT INTO parameter_limit (parameter_id, machine_id, minimum, maximum, min_inclusive, max_inclusive, notes, evidence) "

@@ -6,8 +6,8 @@
 <title>COMX-35 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,23 +54,27 @@
 </details>
 
 <details class="sec" id="dialects">
-<summary><span class="sec-title">Dialects</span> <small>4</small></summary>
+<summary><span class="sec-title">Dialects</span> <small>5</small></summary>
 <div class="sec-body">
 <table>
   <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
   <tbody>
-  <tr><td><a href="../dialects/COMX35_BASIC_V100.html">COMX-35 BASIC V1.00</a>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100.html">COMX BASIC V1.00</a>
 <span class="tag solid">default</span></td>
       <td>rom</td><td class="num">94</td><td></td>
       <td><a href="../dialects/COMX35_BASIC_V100-diagnostics.html#machine-data">Machine data</a></td></tr>
-  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>
+  <tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>
 </td>
       <td>other</td><td class="num">115</td><td></td>
       <td><a href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html#machine-data">Machine data</a></td></tr>
-  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a>
+  <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>
 </td>
       <td>other</td><td class="num">226</td><td></td>
       <td><a href="../dialects/COMX35_SUPERBOARD_BASIC-diagnostics.html#machine-data">Machine data</a></td></tr>
+  <tr><td><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a>
+</td>
+      <td>rom</td><td class="num">95</td><td></td>
+      <td><a href="../dialects/COMX35_BASIC_V104-diagnostics.html#machine-data">Machine data</a></td></tr>
   <tr><td><a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a>
 </td>
       <td>tape</td><td class="num">123</td><td>Loaded from tape or EPROM, started with CALL (@5000).</td>
@@ -89,7 +93,7 @@
 <p>Box with four interface-card slots and a 4 KB EPROM that holds its firmware and replaces a part of the BASIC ROM. Its firmware adds the statement <code>CARD</code> (the word <code>POUT</code> of the BASIC ROM becomes <code>CARD</code>) and routes <code>DOS</code> to the disk controller.</p><dl class="facts">
   <dt>Connected to</dt><dd>COMX-35 (expansion connector)</dd>
   <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -148,7 +152,7 @@
 <p>F&amp;M variant of the parallel printer card ROM (card id 1): 4 KB. The first 2 KB are the parallel ROM plus three more entries (choice table, character choice and recall); the second 2 KB hold turbo tape routines (<code>PSAVE+</code>, <code>PLOAD+</code>, <code>DSAVE+</code>, <code>DLOAD+</code>) used by the TOS commands of F&amp;M BASIC.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -178,27 +182,27 @@
 <td><a href="../actions.html#SYS_FUNCTION_SELECT" class="action-code" title="Run a function of a card chosen by a number">SYS_FUNCTION_SELECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Switch the printer off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
-      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_OFF" class="action-code" title="Switch the printer off">HW_PRINTER_OFF</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Switch the printer on, special characters as hex <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
-      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Switch the printer on, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
-      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Switch the printer on with TV display <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
-      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Switch the printer on with TV display, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
-      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Switch the keyboard echo off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
-      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Choose from the menu <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C030)</code><br><code>CALL (@C0B0)</code></td>
@@ -206,7 +210,7 @@
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Dump memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
-      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#PRINTER_DUMP" class="action-code" title="Dump memory on the printer">PRINTER_DUMP</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Choose the character mode <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P9</code><br><code>CALL (@C040,8)</code><br><code>CALL (@C0D0)</code></td>
@@ -214,7 +218,7 @@
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Test the card <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
-      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_TEST" class="action-code" title="Test the printer">HW_PRINTER_TEST</a></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Recall a program <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P11</code><br><code>CALL (@C040,10)</code><br><code>CALL (@C0F0)</code></td>
@@ -226,7 +230,7 @@
 <td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Look at and change memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CALL (@C10F)</code></td>
-      <td>Shows memory locations (address, contents in hexadecimal) and changes them: the prompt is <samp class="answer">MODIFY ADDRESS:</samp>; the <kbd>SPACE</kbd> bar leaves a location, <code>.</code> goes back, <kbd>ESC</kbd> ends <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Shows memory locations (address, contents in hexadecimal) and changes them: the prompt is <samp class="answer">MODIFY ADDRESS:</samp>; the <kbd>SPACE</kbd> bar leaves a location, <code>.</code> goes back, <kbd>ESC</kbd> ends <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#MEM_POKE" class="action-code" title="Write a byte to memory">MEM_POKE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin">Turbo PSAVE+ <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CALL (@C800)</code></td>
@@ -260,7 +264,7 @@
 <p>ROM of the printer interface card (card id 1) with the Centronics parallel driver, version V1.00 in the ROM (the manual describes V2.00): 2 KB. The card takes no typed commands: each function is an entry of its ROM, reached from BASIC with the statement <code>CARD P</code> of the expansion box, with <code>CALL</code>, or by number through a selector.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -290,27 +294,27 @@
 <td><a href="../actions.html#SYS_FUNCTION_SELECT" class="action-code" title="Run a function of a card chosen by a number">SYS_FUNCTION_SELECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Switch the printer off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
-      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_OFF" class="action-code" title="Switch the printer off">HW_PRINTER_OFF</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Switch the printer on, special characters as hex <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
-      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Switch the printer on, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
-      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Switch the printer on with TV display <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
-      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Switch the printer on with TV display, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
-      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Switch the keyboard echo off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
-      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin, entry table at $C040-$C0FF">Unused entry 7 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C0B0)</code></td>
@@ -318,7 +322,7 @@
 <td><a href="../actions.html#SYS_NO_EFFECT" class="action-code" title="Token accepted with no effect, or rejected">SYS_NO_EFFECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Dump memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code><br><code>CALL (@C109)</code></td>
-      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Memory dump program: asks the start and end addresses in hexadecimal, shows 8 bytes per line with the ASCII on the right, stops after 23 lines <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#PRINTER_DUMP" class="action-code" title="Dump memory on the printer">PRINTER_DUMP</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin, entry table at $C040-$C0FF">Unused entry 9 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P9</code><br><code>CALL (@C040,8)</code><br><code>CALL (@C0D0)</code></td>
@@ -326,7 +330,7 @@
 <td><a href="../actions.html#SYS_NO_EFFECT" class="action-code" title="Token accepted with no effect, or rejected">SYS_NO_EFFECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Test the card <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
-      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_TEST" class="action-code" title="Test the printer">HW_PRINTER_TEST</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 printer interface card firmware printer.bin, entry table at $C040-$C0FF">Unused entry 11 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P11</code><br><code>CALL (@C040,10)</code><br><code>CALL (@C0F0)</code></td>
@@ -338,7 +342,7 @@
 <td><a href="../actions.html#MEM_MOVE" class="action-code" title="Move a block of memory">MEM_MOVE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 4 (appendix)">Look at and change memory <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CALL (@C10F)</code></td>
-      <td>Shows memory locations (address, contents in hexadecimal) and changes them: the prompt is <samp class="answer">MODIFY ADDRESS:</samp>; the <kbd>SPACE</kbd> bar leaves a location, <code>.</code> goes back, <kbd>ESC</kbd> ends <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Shows memory locations (address, contents in hexadecimal) and changes them: the prompt is <samp class="answer">MODIFY ADDRESS:</samp>; the <kbd>SPACE</kbd> bar leaves a location, <code>.</code> goes back, <kbd>ESC</kbd> ends <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#MEM_POKE" class="action-code" title="Write a byte to memory">MEM_POKE</a> <span class="tag">partial</span></td></tr>
   </tbody>
 </table></div>
@@ -356,7 +360,7 @@
 <p>The PL-80 is a four-pen plotter connected to the printer interface card (Centronics parallel). It is driven by a stream of characters: in text mode the control codes of the Text list move the paper and the pen and choose the print size, and the code 18 switches to graphics mode, where each command is a letter followed by numbers separated by commas and ended by a line feed.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -402,7 +406,7 @@
 <p>ROM of the printer interface card (card id 1) with the RS-232C serial driver, version V1.00: 2 KB. Same entries as the parallel ROM; one of them is the program of the serial settings.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -432,31 +436,31 @@
 <td><a href="../actions.html#SYS_FUNCTION_SELECT" class="action-code" title="Run a function of a card chosen by a number">SYS_FUNCTION_SELECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.a)">Switch the printer off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P1</code><br><code>CALL (@C040,0)</code><br><code>CALL (@C050)</code></td>
-      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer off; the text goes back to the screen only <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_OFF" class="action-code" title="Switch the printer off">HW_PRINTER_OFF</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.b)">Switch the printer on, special characters as hex <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P2</code><br><code>CALL (@C040,1)</code><br><code>CALL (@C060)</code></td>
-      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Switches the printer on: all text that goes to the TV goes to the printer instead; the special characters are replaced by <code>#</code> and their hexadecimal value <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.c)">Switch the printer on, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P3</code><br><code>CALL (@C040,2)</code><br><code>CALL (@C070)</code></td>
-      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the special characters are sent to the printer too <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.d)">Switch the printer on with TV display <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P4</code><br><code>CALL (@C040,3)</code><br><code>CALL (@C080)</code></td>
-      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with hexadecimal characters, but the text is also shown on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.e)">Switch the printer on with TV display, special characters sent <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P5</code><br><code>CALL (@C040,4)</code><br><code>CALL (@C090)</code></td>
-      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>As the printer on with special characters sent, with the text also on the TV <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.f)">Switch the keyboard echo off <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P6</code><br><code>CALL (@C040,5)</code><br><code>CALL (@C0A0)</code></td>
-      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Used together with one of the commands above: what is typed is no longer printed (the text that the computer sends to the TV is still printed) <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 1 (1.g), 2">Set the serial interface <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P7</code><br><code>CALL (@C040,6)</code><br><code>CALL (@C0B0)</code></td>
-      <td>Program that asks the settings of the serial printer on the screen: baud rate (A 1200, B 600, C 300, D 110), data bits (8-5), parity (even, odd, none), suppress line feed (N/Y), stop bits (0-63), pause after CR (0-255); the answers go to RAM <code>$41B0-$41B3</code> <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Program that asks the settings of the serial printer on the screen: baud rate (A 1200, B 600, C 300, D 110), data bits (8-5), parity (even, odd, none), suppress line feed (N/Y), stop bits (0-63), pause after CR (0-255); the answers go to RAM <code>$41B0-$41B3</code> <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin, entry table at $C040-$C0FF">Unused entry 8 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P8</code><br><code>CALL (@C040,7)</code><br><code>CALL (@C0C0)</code></td>
@@ -468,7 +472,7 @@
 <td><a href="../actions.html#SYS_NO_EFFECT" class="action-code" title="Token accepted with no effect, or rejected">SYS_NO_EFFECT</a></td></tr>
   <tr><td class="cmd-name" title="Gebruiksaanwijzing COMX printer interface kaart, sheet 3 (1.h)">Test the card <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD P10</code><br><code>CALL (@C040,9)</code><br><code>CALL (@C0E0)</code></td>
-      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Test of the interface card: it prints three times a number of characters and the alphabet <a class="ref" href="../machines/COMX35.html#source-28">[28]<span class="ref-tip"><b>Gebruiksaanwijzing COMX printer interface kaart</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td><a href="../actions.html#HW_PRINTER_TEST" class="action-code" title="Test the printer">HW_PRINTER_TEST</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 serial printer interface card firmware rs232.bin, entry table at $C040-$C0FF">Unused entry 11 <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>CARD P11</code><br><code>CALL (@C040,10)</code><br><code>CALL (@C0F0)</code></td>
@@ -498,7 +502,7 @@
 <p>ROM of the thermal printer interface card (card id 2): 4 KB that appear in the memory when the slot of the card is selected in the expansion box. The card takes no typed commands: it is driven by calls to the entries of its ROM, from BASIC with the statement <code>CARD T</code> of the expansion box or with <code>CALL</code>.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -595,7 +599,7 @@
 <p>ROM of the disk controller card (card id 3): 8 KB. It holds the routine that reads and writes one sector, the text of the <code>DOS CAT</code> listing, and the parser and file routines of the <code>DOS</code> statement of the expansion box.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -722,11 +726,11 @@
 <p>ROM of the 80-column video card (card id 4): 4 KB. The only entry that BASIC reaches is the start-up, called by <code>CARD S</code> of the box; the card then works through the keyboard and screen hooks.</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 expansion box</a></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$C5BF</code></td><td>Code and tables: the title text ends at <code>$C00F</code> and the start-up entry is <code>$C010</code>; the key dispatch is at <code>$C29B</code>; the words of the keyword mode start at <code>$C4F0</code></td></tr><tr><td><code>$C5C0-$C7FE</code></td><td>Not used: blank bytes</td></tr><tr><td><code>$C7FF (One byte, `$5E`: purpose not known)</code></td><td>80-Column Card Firmware (Versions 1.0 and 1.1)</td></tr><tr><td><code>$C800-$CFFF</code></td><td>Character generator: 256 characters of 8 bytes</td></tr></tbody>
+  <tbody><tr><td><code>$C000-$C5BF</code></td><td>Code and tables: the title text ends at <code>$C00F</code> and the start-up entry is <code>$C010</code>; the key dispatch is at <code>$C29B</code>; the words of the keyword mode start at <code>$C4F0</code></td></tr><tr><td><code>$C5C0-$C7FE</code></td><td>Not used: blank bytes</td></tr><tr><td><code>$C7FF-$C7FF</code></td><td>One byte, <code>$5E</code>: purpose not known</td></tr><tr><td><code>$C800-$CFFF</code></td><td>Character generator: 256 characters of 8 bytes</td></tr></tbody>
 </table>
 </details>
 
@@ -817,7 +821,7 @@
 <p>Early firmware of the <code>USB</code> card (the Superboard before V1.2): one 8 KB ROM image with the banner <code>USB CARD V1.0</code>, a jump entry after the header (followed by two internal ones) and a table of 22 command words (<code>USB</code> followed by <code>PSAVE</code>, <code>PLOAD</code>, <code>CAT</code>, <code>CD</code> and so on).</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -862,11 +866,11 @@
 <td><a href="../actions.html#DOS_CHDIR" class="action-code" title="Change the current directory">DOS_CHDIR</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0), table of usb_super.bin">Save to the PC <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>USB SAVE</code></td>
-      <td>Sends a fixed block of 5,760 bytes of memory to the PC through the USB port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card.</td>
+      <td>Sends a fixed block of 5,760 bytes of memory to the PC through the <code>USB</code> port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card.</td>
 <td><a href="../actions.html#LINK_MEMORY_SAVE" class="action-code" title="Save the memory on link">LINK_MEMORY_SAVE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0), table of usb_super.bin">Load from the PC <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>USB LOAD</code></td>
-      <td>Receives a block of 5,760 bytes from the PC through the USB port into the same fixed area of memory as <code>USB SAVE</code>, with no file name.</td>
+      <td>Receives a block of 5,760 bytes from the PC through the <code>USB</code> port into the same fixed area of memory as <code>USB SAVE</code>, with no file name.</td>
 <td><a href="../actions.html#LINK_MEMORY_LOAD" class="action-code" title="Load the memory from link">LINK_MEMORY_LOAD</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="Superboard card firmware usb_super.bin (USB CARD V1.0), table of usb_super.bin">Work with a ROM bank <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>USB ROM</code></td>
@@ -940,7 +944,7 @@
 <p>Firmware of the Superboard, a card for the expansion box (slot 4) that adds a <code>USB</code> link to a PC, a real-time clock with NVRAM, 8 ROM banks and 7 RAM banks of 8 KB, and replaces the BASIC ROM by the <strong>SB BASIC ROM</strong>: the COMX BASIC with its bugs fixed, the <code>USB</code> statement in place of <code>TOUT</code>, expressions allowed wherever a number was, error messages in text, the F&amp;M screen editor (switched with <code>USB SCREEN</code> and <code>USB LINE</code>), a joystick-to-keyboard map, and the firmware of the expansion box (<code>CARD</code> instead of <code>POUT</code>).</p><dl class="facts">
   <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
   <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
-  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</a></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
@@ -952,7 +956,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Delete the character at the cursor and shift the rest of the line left.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>E</kbd></td><td>Move the cursor to the end of the current line.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>I</kbd></td><td>Insert a space at the cursor and shift the rest of the line right.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>V</kbd></td><td>Paste the content of the copy buffer at the cursor.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>W</kbd></td><td>Wipe the current line from the cursor.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>X</kbd></td><td>Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the buffer of <kbd>CNTL</kbd> + <kbd>R</kbd> is used.</td></tr><tr><td><kbd title="space">space</kbd></td><td>Pause the listing during <code>LIST</code> until the next press of the <kbd>SPACE</kbd> bar.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>S</kbd></td><td>Clear the screen and put the character size back to normal.</td></tr><tr><td><kbd>Joystick up</kbd></td><td>Moves the cursor up (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys).</td></tr><tr><td><kbd>Joystick right</kbd></td><td>Moves the cursor right.</td></tr><tr><td><kbd>Joystick down</kbd></td><td>Moves the cursor down.</td></tr><tr><td><kbd>Joystick left</kbd></td><td>Moves the cursor left.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>R</kbd></td><td>Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.</td></tr></tbody>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Delete the character at the cursor and shift the rest of the line left.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>E</kbd></td><td>Move the cursor to the end of the current line.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>I</kbd></td><td>Insert a space at the cursor and shift the rest of the line right.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>V</kbd></td><td>Paste the content of the copy buffer at the cursor.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>W</kbd></td><td>Wipe the current line from the cursor.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>X</kbd></td><td>Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the buffer of <kbd>CNTL</kbd> + <kbd>R</kbd> is used.</td></tr><tr><td><kbd title="space bar">SPACE</kbd></td><td>Pause the listing during <code>LIST</code> until the next press of the <kbd>SPACE</kbd> bar.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>S</kbd></td><td>Clear the screen and put the character size back to normal.</td></tr><tr><td><kbd>Joystick up</kbd></td><td>Moves the cursor up (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys).</td></tr><tr><td><kbd>Joystick right</kbd></td><td>Moves the cursor right.</td></tr><tr><td><kbd>Joystick down</kbd></td><td>Moves the cursor down.</td></tr><tr><td><kbd>Joystick left</kbd></td><td>Moves the cursor left.</td></tr><tr><td><kbd>CNTL</kbd> + <kbd>R</kbd></td><td>Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.</td></tr></tbody>
 </table>
 </details>
 
@@ -1237,7 +1241,7 @@
 <td><a href="../actions.html#NVRAM_LIST" class="action-code" title="List the contents of the non-volatile RAM">NVRAM_LIST</a></td></tr>
   <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C238"><a href="../entries/USB-CLS-560065.html">Clear the screen</a> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td><code>USB CLS</code></td>
-      <td>Clears the screen. It is in the command table of the ROM but not described in the manual: the effect is from the name and the start-up code, da verificare.</td>
+      <td>Clears the screen. Entry 65 of the command table (<code>$C238</code> in bank 0 of the card ROM): routine at <code>$DC86</code> in bank 6 (slot code <code>$D0</code>); type <code>$11</code> (it switches the printer off (b4)).</td>
 <td><a href="../actions.html#SCREEN_CLS" class="action-code" title="Clear the screen">SCREEN_CLS</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 35"><a href="../entries/USB-DMON-560066.html">Start the F&amp;M disk monitor</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>USB DMON</code></td>
@@ -1281,7 +1285,7 @@
 <td><a href="../actions.html#PRINTER_LIST" class="action-code" title="List the program on the printer">PRINTER_LIST</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34"><a href="../entries/USB-PPR-560076.html">Print on the printer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>USB PPR</code></td>
-      <td>Does the same as <code>PRINT</code>, with the output sent to the printer. The manual also names it <code>USB PPRINT</code>.</td>
+      <td>Does the same as <code>PRINT</code>, with the output sent to the printer. Entry 76 of the command table (<code>$C297</code> in bank 0 of the card ROM): routine at <code>$DD7D</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
 <td><a href="../actions.html#PRINTER_PRINT" class="action-code" title="Print text on the printer">PRINTER_PRINT</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 51"><a href="../entries/USB-MEMDUMP-560077.html">Show a memory dump</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>USB MEMDUMP (start, end)</code></td>
@@ -1407,9 +1411,9 @@
       <td><code>USB EMAIL</code></td>
       <td>Starts the e-mail editor: a form is filled in with the keys and the joystick, and aliases defined in the PC program can be used as recipients. <kbd>CNTL</kbd> + <kbd>B</kbd> goes back to BASIC.</td>
 <td><a href="../actions.html#NET_EMAIL" class="action-code" title="Send or read e-mail">NET_EMAIL</a></td></tr>
-  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C3C6"><a href="../entries/USB-AIBO-560108.html">Unknown command</a> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td>
+  <tr><td class="cmd-name" title="Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), table $C3C6"><a href="../entries/USB-AIBO-560108.html">Tribute text</a> <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td>
       <td><code>USB AIBO</code></td>
-      <td>A word of the command table that the manual does not describe. The routine holds a text and prints it: a tribute to a dog named Aibo, giving the meaning of the name in Japanese and a farewell from the authors.</td>
+      <td>Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors.</td>
 <td><a href="../actions.html#SYS_EASTER_EGG" class="action-code" title="Print a hidden text">SYS_EASTER_EGG</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 41"><a href="../entries/USB-SHAPE-560109.html">Shape a character, extended</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>USB SHAPE (character, shape_string)</code></td>
@@ -2022,37 +2026,39 @@
 <tr id="source-5"><td class="num">[5]</td><td>CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)</td><td>RCA</td><td>RCA</td><td class="num">n.d.</td><td></td></tr>
 <tr id="source-6"><td class="num">[6]</td><td>COMX 35 DOS Technical Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
 <tr id="source-7"><td class="num">[7]</td><td>COMX-35 ROM analysis notes (this project)</td><td></td><td>BASIC 2 BASIC</td><td class="num">2026</td><td></td></tr>
-<tr id="source-8"><td class="num">[8]</td><td>COMX-35 thermal printer interface card firmware thermal.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-9"><td class="num">[9]</td><td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</td><td>Ed Keefe, Marcel van Tongeren</td><td>self-published</td><td class="num">2016</td><td></td></tr>
-<tr id="source-10"><td class="num">[10]</td><td>F&amp;M EPROM Switchboard program images f&amp;m.eprom.board.1.1.bin, f&amp;m.eprom.board.1.2.bin and eprom_super.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-11"><td class="num">[11]</td><td>COMX-35 serial printer interface card firmware rs232.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-12"><td class="num">[12]</td><td>F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-13"><td class="num">[13]</td><td>Superboard card firmware usb_super.bin (USB CARD V1.0)</td><td>Ed Keefe, Marcel van Tongeren</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-14"><td class="num">[14]</td><td>COMX PL-80 plotter brochure (PL80folder.pdf)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-15"><td class="num">[15]</td><td>COMX-35 plotter demonstration programs (Plotter folder of the Emma 02 distribution)</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-16" data-nd="1"><td class="num">[16]</td><td>Emma 02 source code, src/printer.cpp (plotter simulation)</td><td>Marcel van Tongeren</td><td>GitHub (etxmato/emma_02)</td><td class="num">n.d.</td><td>https://github.com/etxmato/emma_02/blob/master/src/printer.cpp</td></tr>
-<tr id="source-17"><td class="num">[17]</td><td>Daewoo DPL-400 4 color printer plotter operation manual</td><td>Daewoo</td><td>Daewoo</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-18"><td class="num">[18]</td><td>COMX-35 DOS controller ROM fdc.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-19"><td class="num">[19]</td><td>COMX-35 DOS disk images</td><td>COMX World Operations, F&amp;M</td><td>Emma 02 project (data/Comx/Disks)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-20"><td class="num">[20]</td><td>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</td><td>COMX (Dutch importer)</td><td></td><td class="num">1984</td><td></td></tr>
-<tr id="source-21"><td class="num">[21]</td><td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</td><td>Ed Keefe, Marcel van Tongeren</td><td>Emma 02 project (data/Comx/Usb FW)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-22"><td class="num">[22]</td><td>The COMX 80-Column Card User Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-23"><td class="num">[23]</td><td>COMX-35 80-column board firmware 80column.1.0.bin and 80column.1.1.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-24"><td class="num">[24]</td><td>COMX Expansion Box Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-25"><td class="num">[25]</td><td>COMX-35 expansion box firmware expansion.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-26" data-nd="1"><td class="num">[26]</td><td>Gebruiksaanwijzing COMX printer interface kaart</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-27"><td class="num">[27]</td><td>COMX-35 printer interface card firmware printer.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-28"><td class="num">[28]</td><td>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf)</td><td>F&amp;M</td><td>F&amp;M</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-29"><td class="num">[29]</td><td>F&amp;M BASIC V2.00 memory image f&amp;m.basic.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx/F&amp;M EPROM Switchboard)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-30"><td class="num">[30]</td><td>Example programs of the Emma folder F&amp;M Basic (Alpha X$.comx, SET(X).comx, TYP.comx)</td><td>F&amp;M</td><td>Emma 02 project (data/Comx/F&amp;M Basic)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-8"><td class="num">[8]</td><td>COMX BASIC V1.04 ROMs (comx.1.04_hsdc.1.00_pal/ntsc.bin, comix.1.04_hsdc.1.00_pal/ntsc.bin)</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-9"><td class="num">[9]</td><td>Emma 02 run of the V1.04 ROM (configuration pal_high_speed_direct_connect.xml)</td><td>Claude (COMX-35 chat)</td><td>Emma 02 project (data/Xml/Comx)</td><td class="num">2026</td><td></td></tr>
+<tr id="source-10"><td class="num">[10]</td><td>COMX-35 thermal printer interface card firmware thermal.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-11"><td class="num">[11]</td><td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</td><td>Ed Keefe, Marcel van Tongeren</td><td>self-published</td><td class="num">2016</td><td></td></tr>
+<tr id="source-12"><td class="num">[12]</td><td>F&amp;M EPROM Switchboard program images f&amp;m.eprom.board.1.1.bin, f&amp;m.eprom.board.1.2.bin and eprom_super.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-13"><td class="num">[13]</td><td>COMX-35 serial printer interface card firmware rs232.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-14"><td class="num">[14]</td><td>F&amp;M printer interface card firmware f&amp;m.printer.1.2.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-15"><td class="num">[15]</td><td>Superboard card firmware usb_super.bin (USB CARD V1.0)</td><td>Ed Keefe, Marcel van Tongeren</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-16"><td class="num">[16]</td><td>COMX PL-80 plotter brochure (PL80folder.pdf)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-17"><td class="num">[17]</td><td>COMX-35 plotter demonstration programs (Plotter folder of the Emma 02 distribution)</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-18" data-nd="1"><td class="num">[18]</td><td>Emma 02 source code, src/printer.cpp (plotter simulation)</td><td>Marcel van Tongeren</td><td>GitHub (etxmato/emma_02)</td><td class="num">n.d.</td><td>https://github.com/etxmato/emma_02/blob/master/src/printer.cpp</td></tr>
+<tr id="source-19"><td class="num">[19]</td><td>Daewoo DPL-400 4 color printer plotter operation manual</td><td>Daewoo</td><td>Daewoo</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-20"><td class="num">[20]</td><td>COMX-35 DOS controller ROM fdc.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-21"><td class="num">[21]</td><td>COMX-35 DOS disk images</td><td>COMX World Operations, F&amp;M</td><td>Emma 02 project (data/Comx/Disks)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-22"><td class="num">[22]</td><td>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</td><td>COMX (Dutch importer)</td><td></td><td class="num">1984</td><td></td></tr>
+<tr id="source-23"><td class="num">[23]</td><td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</td><td>Ed Keefe, Marcel van Tongeren</td><td>Emma 02 project (data/Comx/Usb FW)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-24"><td class="num">[24]</td><td>The COMX 80-Column Card User Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-25"><td class="num">[25]</td><td>COMX-35 80-column board firmware 80column.1.0.bin and 80column.1.1.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-26"><td class="num">[26]</td><td>COMX Expansion Box Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-27"><td class="num">[27]</td><td>COMX-35 expansion box firmware expansion.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-28" data-nd="1"><td class="num">[28]</td><td>Gebruiksaanwijzing COMX printer interface kaart</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-29"><td class="num">[29]</td><td>COMX-35 printer interface card firmware printer.bin</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-30"><td class="num">[30]</td><td>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf)</td><td>F&amp;M</td><td>F&amp;M</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-31"><td class="num">[31]</td><td>F&amp;M BASIC V2.00 memory image f&amp;m.basic.bin</td><td>F&amp;M</td><td>Emma 02 project (data/Comx/F&amp;M EPROM Switchboard)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-32"><td class="num">[32]</td><td>Example programs of the Emma folder F&amp;M Basic (Alpha X$.comx, SET(X).comx, TYP.comx)</td><td>F&amp;M</td><td>Emma 02 project (data/Comx/F&amp;M Basic)</td><td class="num">n.d.</td><td></td></tr>
 </tbody>
 </table>
 </div>
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
-<script src="../static/sections.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/sections.js?v=1797202651"></script>
 </body>
 </html>

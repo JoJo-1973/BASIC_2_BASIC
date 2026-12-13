@@ -6,8 +6,8 @@
 <title>HLIN...AT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -41,24 +41,44 @@
 
 <p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a> ›</p>
 <h1><span class="entry-name">HLIN...AT</span> <span class="category">Statement</span> <span class="tag unimpl">not implemented</span></h1>
-<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>Undocumented keyword (not in the manual). HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, &gt;255 ERR or a crash.</p></div>
+<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, &gt;255 ERR or a crash.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>APPLE1_D_layer</code> — Apple I BASIC, version D</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Apple I BASIC D</dd>
   <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></dd>
-  <dt>In Apple I BASIC Huston</dt>
-  <dd>replaced by <a href="../entries/HLIN-AT-300076.html">HLIN...AT</a> of <code>APPLE1_HUSTON_layer</code></dd>
-  <dt>In Apple I BASIC, Nelson&#39;s Patch</dt>
-  <dd>replaced by <a href="../entries/HLIN-AT-300082.html">HLIN...AT</a> of <code>APPLE1_NELSON_layer</code></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/HLIN-AT-300050.html">HLIN...AT</a> of the previous layer.
-<br><strong>Differences:</strong> Erratic: RANGE ERR or &gt;255 ERR whatever the arguments, or a crash.</p><p>Redefined in a later layer: <a href="../entries/HLIN-AT-300076.html">HLIN...AT</a> — The program crashes instead of the erratic errors of D.</p><p>Redefined in a later layer: <a href="../entries/HLIN-AT-300082.html">HLIN...AT</a> — Back to doing nothing: no argument is checked (D is erratic).</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/HLIN-AT-300050.html">Apple I BASIC C</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Apple I BASIC D</b><br><small>this page</small></td>
+    <td>Erratic: RANGE ERR or &gt;255 ERR whatever the arguments, or a crash.</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/HLIN-AT-300076.html">Apple I BASIC D (Huston Version)</a></td>
+    <td>The program crashes instead of the erratic errors of D.</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC D (Huston Version)</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/HLIN-AT-300082.html">Apple I BASIC D (Nelson&#39;s Patch)</a></td>
+    <td>Back to doing nothing: no argument is checked (D is erratic).</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">HLIN</span> <span class="par">x1</span><span class="kw">,</span> <span class="par">x2</span> <span class="kw">AT</span> <span class="par">y</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
 
 
   <table class="parameters">
@@ -67,82 +87,97 @@
     <tr>
       <td><code class="par">x1</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A numeric expression.</td>
     </tr>
     <tr>
       <td><code class="par">x2</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A numeric expression.</td>
     </tr>
     <tr>
       <td><code class="par">y</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A numeric expression.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Effect</h3>
+</section>
+
+<h2>Effect</h2>
   <div class="action">
     <p><span class="action-code">SYS_NO_EFFECT</span> Token accepted with no effect, or rejected
 <small>— Erratic: RANGE ERR or &gt;255 ERR whatever the arguments, or a crash</small></p>
   </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>RANGE</code></a></td>
-      <td>Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and program lines crash (tested on the emulator). <small>Parameter: <code class="par">y</code>.</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_255</code></a></td>
-      <td>A value above 255, in direct mode (tested on the emulator). <small>Parameter: <code class="par">x2</code>.</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_D.html#errors"><code>GT_32767</code></a></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">x1</code>, <code class="par">x2</code>, <code class="par">y</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/HLIN-300062.html">HLIN</a></td>
+  <tr><td><span class="kw">HLIN</span></td>
       <td class="tokens"><code>$69</code></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/comma-300077.html">,</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">,</span></td>
       <td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$65</code> <small>in POKE</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small></td>
       <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/AT-300079.html">AT</a></td>
+  <tr><td><span class="kw">AT</span></td>
       <td class="tokens"><code>$6B</code> <small>in HLIN</small></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Erratic <span class="tag warning">to verify</span></h3>  <pre>HLIN 1,5 AT 5</pre>
-<pre class="output" title="Expected result">*** RANGE ERR</pre><figcaption>Undocumented. In direct mode it gives RANGE ERR even with small values; in a program it crashes (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>*** &gt;255 ERR</code></td>
+      <td>A value above 255, in direct mode (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>—</td>
+      <td><code>*** &gt;32767 ERR</code></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>—</td>
+      <td><code>*** RANGE ERR</code></td>
+      <td>Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and program lines crash (tested on the emulator). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives &gt;255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the manual does not describe it.)</p></div>
+<ol class="form-notes"><li>Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives &gt;255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the manual does not describe it.)</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Erratic <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">HLIN</b> 1,5 <b class="kw">AT</b> 5</pre>
+<pre class="dialogue"><code class="typed">HLIN 1,5 AT 5</code>
+<samp class="answer">*** RANGE ERR</samp></pre><figcaption>Not in the manual: RANGE ERR in direct mode; a crash in a program (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>section 9</span></a></td>
+      <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
+      <td>section 9</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC D">
 <a class="prev" rel="prev" href="../entries/HIMEM-300007.html" title="Previous entry (←)">‹ <span>HIMEM=</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_D.html#entries">12 / 55</a>
 <a class="next" rel="next" href="../entries/IF-THEN-300012.html" title="Next entry (→)"><span>IF...THEN</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

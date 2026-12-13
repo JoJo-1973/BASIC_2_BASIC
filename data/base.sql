@@ -19,12 +19,12 @@ INSERT INTO type_class (id, code, description) VALUES
  (5,'ANY','Any type'),
  (6,'BOOLEAN','Native boolean: TRUE or FALSE (few dialects; most use numbers, see the features TRUE_VALUE, FALSE_VALUE, TRUTH_TEST)');
 
+-- No SYSTEM_VARIABLE category either (removed 2026-12-13: BASIC has no named system variables; the Sinclair ones are memory cells).
 -- No COMMAND category (removed 2026-11-27): commands are statements with entry.usage_mode = DIRECT.
 INSERT INTO category (id, code, name) VALUES
  (1,'STATEMENT','Statement'),
  (3,'FUNCTION','Function'),
  (4,'OPERATOR','Operator'),
- (5,'SYSTEM_VARIABLE','System variable'),
  (6,'RESERVED_VARIABLE','Reserved variable');
 
 INSERT INTO operator_class (id, code, name, position, description) VALUES
@@ -364,7 +364,10 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (348,'SYS_CARD_START','Start the firmware of a card',17,'Initialises the card or starts its handler.'),
  (349,'SCREEN_GRAPHIC_MODE','Choose the graphic screen or go back to text',7,NULL),
  (350,'SCREEN_VIDEO_SWITCH','Switch the TV picture on or off',7,NULL),
- (351,'MEM_BANK_GET','Read the number of the selected memory bank',8,NULL);
+ (351,'MEM_BANK_GET','Read the number of the selected memory bank',8,NULL),
+ (352,'FLOW_ON_GOSUB','Computed subroutine call',4,'Call the subroutine at the n-th line of a list'),
+ (353,'ERR_TRAP','Trap errors',4,'Set a handler that takes control when an error occurs (ON ERROR GOTO, ONERR GOTO)'),
+ (354,'SYS_OS_COMMAND','Pass a command to the operating system or an extension',17,'Hand the rest of the line to the operating system or to a ROM extension, which interprets it (BBC *, OSCLI; Amstrad |; MSX CALL _)');
 UPDATE action SET family = 'PROG_SAVE' WHERE id = 257;
 UPDATE action SET family = 'PROG_LOAD' WHERE id = 258;
 UPDATE action SET family = 'PROG_VERIFY' WHERE id = 259;
@@ -450,10 +453,35 @@ SELECT a.id, k.id FROM action a JOIN table_kind k ON
      (a.code IN ('STR_CHR', 'STR_CODE') AND k.code = 'CHARACTER_CODES')
   OR (a.code IN ('VAR_LET', 'IO_INPUT', 'FLOW_FOR', 'FLOW_NEXT', 'VAR_DIM', 'VAR_CLEAR', 'DATA_READ')
       AND k.code = 'VARIABLE_LAYOUT')
-  OR (a.code IN ('FLOW_GOTO', 'FLOW_GOSUB', 'FLOW_ON_GOTO', 'PROG_RUN', 'PROG_LIST', 'FLOW_CONTINUE', 'FLOW_RETURN',
+  OR (a.code IN ('FLOW_GOTO', 'FLOW_GOSUB', 'FLOW_ON_GOTO', 'FLOW_ON_GOSUB', 'PROG_RUN', 'PROG_LIST', 'FLOW_CONTINUE', 'FLOW_RETURN',
                  'TAPE_PROG_SAVE', 'TAPE_PROG_LOAD', 'DISK_PROG_SAVE', 'DISK_PROG_LOAD', 'LINK_PROG_SAVE', 'LINK_PROG_LOAD') AND k.code = 'PROGRAM_LAYOUT')
-  OR (a.code IN ('FLOW_FOR', 'FLOW_NEXT', 'FLOW_GOSUB', 'FLOW_RETURN', 'FN_DEFINE', 'FN_CALL', 'FN_END')
-      AND k.code = 'CONTROL_STRUCTURES');
+  OR (a.code IN ('FLOW_FOR', 'FLOW_NEXT', 'FLOW_GOSUB', 'FLOW_ON_GOSUB', 'FLOW_RETURN', 'FN_DEFINE', 'FN_CALL', 'FN_END')
+      AND k.code = 'CONTROL_STRUCTURES')
+  OR (a.code IN ('SYS_MONITOR', 'SYS_OS_COMMAND') AND k.code = 'FIRMWARE_COMMANDS')
+  OR (a.code = 'ERR_TRAP' AND k.code = 'ERRORS');
+
+-- Hand-curated sets of related actions (at most 10 each; see v_action_collection_problem).
+INSERT INTO action_collection (id, code, name) VALUES
+ (1,'TRIGONOMETRIC','Trigonometric functions'),
+ (2,'TRANSCENDENTAL','Exponential and logarithmic functions'),
+ (3,'ROUNDING','Rounding and sign'),
+ (4,'GRAPHIC_PRIMITIVES','Graphic primitives');
+INSERT INTO action_collection_member (collection_id, action_id, position)
+SELECT c.id, a.id, m.p FROM (
+          SELECT 'TRIGONOMETRIC' AS c, 'MATH_SIN' AS a, 1 AS p UNION ALL SELECT 'TRIGONOMETRIC','MATH_COS',2
+    UNION ALL SELECT 'TRIGONOMETRIC','MATH_TAN',3 UNION ALL SELECT 'TRIGONOMETRIC','MATH_COT',4
+    UNION ALL SELECT 'TRIGONOMETRIC','MATH_ASN',5 UNION ALL SELECT 'TRIGONOMETRIC','MATH_ACS',6
+    UNION ALL SELECT 'TRIGONOMETRIC','MATH_ATN',7 UNION ALL SELECT 'TRIGONOMETRIC','MATH_ANGLE_UNIT',8
+    UNION ALL SELECT 'TRANSCENDENTAL','MATH_EXP',1 UNION ALL SELECT 'TRANSCENDENTAL','MATH_LN',2
+    UNION ALL SELECT 'TRANSCENDENTAL','MATH_LOG',3 UNION ALL SELECT 'TRANSCENDENTAL','MATH_SQR',4
+    UNION ALL SELECT 'ROUNDING','MATH_INT',1 UNION ALL SELECT 'ROUNDING','MATH_FRAC',2
+    UNION ALL SELECT 'ROUNDING','MATH_ROUND',3 UNION ALL SELECT 'ROUNDING','MATH_SGN',4
+    UNION ALL SELECT 'ROUNDING','MATH_ABS',5
+    UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_POINT',1 UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_LINE',2
+    UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_RECT',3 UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_BOX',4
+    UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_CIRCLE',5 UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_ELLIPSE',6
+    UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_ARC',7
+) m JOIN action_collection c ON c.code = m.c JOIN action a ON a.code = m.a;
 
 -- Notes derived from the dialect features (view v_entry_feature_note).
 INSERT INTO feature_note_rule (feature_kind_id, selector, selector_value, target)

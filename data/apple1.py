@@ -52,7 +52,7 @@ def usage_mode(e):
 # Sources
 # ---------------------------------------------------------------------
 (SRC_MANUAL, SRC_OPMAN, SRC_DISASM, SRC_SANDER, SRC_HOWELL, SRC_HUSTON, SRC_FORUM, SRC_ANALYSIS,
- SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI) = (ID + k for k in range(1, 16))
+ SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL) = (ID + k for k in range(1, 18))
 SOURCES = [
     (SRC_MANUAL, "Preliminary Apple BASIC Users Manual", "Apple Computer Company", "Apple Computer Company", 1976,
      "MANUAL", None,
@@ -119,6 +119,13 @@ SOURCES = [
      "Local copy data/sources/apple1/acidisassemble1.jpg ... acidisassemble4.jpg (images of a web page; author, year and address not stated in the images: year not stated): the 256 "
      "bytes at $C100-$C1FF with comments on the hardware, on the command parser and on the tape format. Read by eye, not run: "
      "INFERRED."),
+    (SRC_REPLICA_WIKI, "Replica 1", "Wikipedia contributors", "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Replica_1",
+     "Page of the Replica 1 (Briel Computers, 2003): the Woz monitor and Apple I BASIC are in ROM, there is no other means of "
+     "program storage (no cassette interface; the first commercial revision used a separate serial I/O card to save programs to a PC)."),
+    (SRC_BRIEL, "Briel Computers, Replica 1 pages (copy of the Internet Archive, 27 November 2012)", "Briel Computers",
+     "Briel Computers", None, "WEB", "https://web.archive.org/web/20121127022249/http://www.brielcomputers.com/wordpress/?cat=17",
+     "Source named by the editor for the statement that the firmware of the Replica 1 (the monitor) is the same as that of the "
+     "Apple-1. Not read by Claude: the site was not reachable (blocked) from the session."),
 ]
 
 # ---------------------------------------------------------------------
@@ -137,12 +144,13 @@ MACHINES = [
                "characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the "
                "cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, "
                "$FF00) [1]."),
-    dict(id=REPLICA1, code="REPLICA1", name="Replica 1", manufacturer="Briel Computers", year=None,
+    dict(id=REPLICA1, code="REPLICA1", name="Replica 1", manufacturer="Briel Computers", year=2003,
          char_encoding="ASCII_BIT7",
          cpu="MOS Technology 6502",
          notes="A clone of the Apple-1. The BASIC image of Nelson's patch with the display port at $D012 instead of "
-               "$D0F2 (2 bytes) is the one of the files named Briel and Pom1 (the POM1 emulator) [3]. Medium and year "
-               "not checked."),
+               "$D0F2 (2 bytes) is the one of the files named Briel and Pom1 (the POM1 emulator) [3]. The ROM holds the "
+               "Woz monitor, the same firmware as the Apple-1's (statement of the editor [17]), and Apple I BASIC; it does not hold the cassette interface firmware (ACI) and the machine has no cassette "
+               "interface: programs are not stored on tape [16]."),
 ]
 # Peripherals of the machine page (machine_peripheral): machine, kind, provided, notes. The cassette interface is a card that
 # stays as a firmware of the machine (the ACI PROM): no hardware module.
@@ -151,21 +159,21 @@ MACHINE_PERIPHERALS = [
 ]
 L_C, L_D, L_H, L_N = ID + 1, ID + 2, ID + 3, ID + 4
 LAYERS = [
-    dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC, version C", kind="CORE", author="Steve Wozniak", year=1976,
+    dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC C", kind="CORE", author="Steve Wozniak", year=1976,
          notes="The earliest copy known, from the disassembly 01 [3]. Differs from D in INP(addr) for PEEK, OUT value TO "
                "addr for POKE addr,value, SIGN for SGN, a numeric INPUT that is parsed but crashes, VLIN and VTAB "
                "accepted without effect and the message >256. The keywords of the syntax table that do nothing useful are "
                "entries with implemented = 0 [8]. Unused slots of the syntax table (no keyword): $02, $21, $2B, $2C, $41, "
                "$4A-$4C, $73, $75-$77; $74 is an internal marker written by INPUT."),
-    dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC, version D", kind="LAYER", author="Steve Wozniak", year=1976,
+    dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC D", kind="LAYER", author="Steve Wozniak", year=1976,
          notes="The version of the Preliminary Apple BASIC Users Manual of October 1976 [1]: PEEK, POKE, SGN, numeric "
                "INPUT with RETYPE LINE. Coincides with the disassemblies of E. Smith and W. Gayler and with W. Sander's "
                "\"Basic D\" [4]."),
-    dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC, Huston copy", kind="LAYER", author=None, year=1977,
+    dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC D (Huston Version)", kind="LAYER", author=None, year=1977,
          notes="Late 1977 / early 1978 [4][6]: version D plus 69 bytes. The operator ^ works (new code at $EEA6, "
                "token $20); the code overwrites part of the dead handlers ($EE3F-$EE5D, $EEA7-$EECA). The author of "
                "the change is not stated. A checksum program at $0300-$035F is not part of the image [3]."),
-    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC, Nelson's Patch", kind="LAYER", author="Larry Nelson",
+    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC D (Nelson's Patch)", kind="LAYER", author="Larry Nelson",
          year=1980,
          notes="About 1980, a private modification (C. Howell [5], from Nelson's letters of 1980 and 1981): version D "
                "plus 68 bytes in $EE53-$EE62, $EEA6-$EEC7 and $EF86-$EFB2. HIMEM= and LOMEM= no longer destroy the "
@@ -174,20 +182,20 @@ LAYERS = [
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default, medium)
-    (dict(id=ID + 1, code="APPLE1_BASIC_C", name="Apple I BASIC C", version="C", author="Steve Wozniak", year=1976,
+    (dict(id=ID + 1, code="APPLE1_BASIC_C", name="Apple I BASIC", version="C", author="Steve Wozniak", year=1976,
           notes="Earliest known copy; numeric INPUT and the operator ^ do not work."),
      [L_C], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 2, code="APPLE1_BASIC_D", name="Apple I BASIC D", version="D", author="Steve Wozniak", year=1976,
+    (dict(id=ID + 2, code="APPLE1_BASIC_D", name="Apple I BASIC", version="D", author="Steve Wozniak", year=1976,
           notes="The version of the October 1976 manual."),
      [L_C, L_D], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 3, code="APPLE1_BASIC_HUSTON", name="Apple I BASIC Huston", version="Huston", author=None, year=1977,
+    (dict(id=ID + 3, code="APPLE1_BASIC_HUSTON", name="Apple I BASIC", version="D (Huston Version)", author=None, year=1977,
           notes="Version D with a working ^ operator."),
      [L_C, L_D, L_H], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", name="Apple I BASIC, Nelson's Patch", version="Nelson's patch",
+    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", name="Apple I BASIC", version="D (Nelson's Patch)",
           author="Larry Nelson", year=1980,
           notes="Version D patched so that HIMEM= and LOMEM= keep the program; the image used by Pagetable, the "
                 "Replica 1 and POM1 (with the display port at $D012)."),
-     [L_C, L_D, L_N], [(APPLE1, 1, "TAPE"), (REPLICA1, 0, "OTHER")]),
+     [L_C, L_D, L_N], [(APPLE1, 1, "TAPE"), (REPLICA1, 0, "ROM")]),
 ]
 
 # ---------------------------------------------------------------------
@@ -216,14 +224,14 @@ def fn(name, arg="expr", kind="NUM_EXPR"):
     return S(K(name), K("(", ctx="after a function name", att=True), P(arg, kind, att=True), K(")", att=True))
 
 
-def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1):
+def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1, where=None):
     """implemented = 0: the keyword has a token but the entry does nothing useful (no effect, error, crash...)."""
     return dict(name=name, cat=cat, descr=descr, forms=forms, notes=notes, page=page, diff=diff, usage=usage,
-                remove=False, implemented=implemented)
+                remove=False, implemented=implemented, where=where)
 
 
-def REMOVE(name, cat, diff):
-    return dict(name=name, cat=cat, descr=None, forms=[], notes=None, page=None, diff=diff, usage=None, remove=True)
+def REMOVE(name, cat, diff, where=None):
+    return dict(name=name, cat=cat, descr=None, forms=[], notes=None, page=None, diff=diff, usage=None, remove=True, where=where)
 
 
 def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, prec=None, op=None, assoc=None,
@@ -267,7 +275,7 @@ TOKENS_C = [
     ("DEL", "09", None, None), (",", "0A", "in DEL", None),
     ("SCR", "0B", None, None), ("CLR", "0C", None, None),
     ("AUTO", "0D", None, None), (",", "0E", "in AUTO", None),
-    ("OFF", "0F", None, "Undocumented: turns AUTO off, but is refused while AUTO is on."),
+    ("OFF", "0F", None, "Not in the manual: turns AUTO off, but is refused while AUTO is on."),
     ("HIMEM=", "10", None, None), ("LOMEM=", "11", None, None),
     ("+", "12", "binary", None), ("-", "13", "binary", None), ("*", "14", None, None), ("/", "15", None, None),
     ("=", "16", "numeric comparison", None),
@@ -286,8 +294,8 @@ TOKENS_C = [
     ("RND", "2F", None, None),
     ("SIGN", "30", None, "Version C only (SGN in D): same token, same code."),
     ("ABS", "31", None, None),
-    ("USR", "32", None, "Undocumented: parsed, then the program crashes (handler $0000)."),
-    ("INPX", "33", None, "Undocumented: every use is rejected (RNDX in D: same token, same code)."),
+    ("USR", "32", None, "Not in the manual: parsed, then the program crashes (handler $0000)."),
+    ("INPX", "33", None, "Not in the manual: every use is rejected (RNDX in D: same token, same code)."),
     ("(", "34", "after a numeric array name in DIM", None),
     ("+", "35", "unary", None), ("-", "36", "unary", None), ("NOT", "37", None, None),
     ("(", "38", "in a numeric expression", None),
@@ -319,11 +327,11 @@ TOKENS_C = [
     ("OUT", "64", None, "Version C only (POKE in D)."), ("TO", "65", "in OUT", "Version C only: the , of POKE in D."),
     ("COLOR=", "66", None, "Undocumented, no effect."), ("PLOT", "67", None, "Undocumented, no effect."),
     (",", "68", "in PLOT", None),
-    ("HLIN", "69", None, "Undocumented: the arguments are checked, nothing is drawn (erratic in D, a crash in Huston)."), (",", "6A", "in HLIN", None),
+    ("HLIN", "69", None, "Not in the manual: the arguments are checked, nothing is drawn (erratic in D, a crash in Huston)."), (",", "6A", "in HLIN", None),
     ("AT", "6B", "in HLIN", None),
-    ("VLIN", "6C", None, "Undocumented: accepted in C, rejected by the syntax table in D."), (",", "6D", "in VLIN", None),
+    ("VLIN", "6C", None, "Not in the manual: accepted in C, rejected by the syntax table in D."), (",", "6D", "in VLIN", None),
     ("AT", "6E", "in VLIN", None),
-    ("VTAB", "6F", None, "Undocumented: accepted in C, rejected by the syntax table in D."),
+    ("VTAB", "6F", None, "Not in the manual: accepted in C, rejected by the syntax table in D."),
     ("=", "70", "string assignment", None), ("=", "71", "numeric assignment", None),
     (")", "72", None, None),
 ]
@@ -646,7 +654,7 @@ ENTRIES_C = [
       [F(S(K("AUTO"), P("val1", "NUM_LITERAL"), O(S(K(",", ctx="in AUTO"), P("val2", "NUM_LITERAL")))),
          par=dict(val1=dict(descr="The first line number."), val2=dict(descr="The increment between lines; ten if omitted.")),
          actions=[("PROG_AUTO", "FULL", None)], orig="AUTO val1, val2")],
-      notes="The undocumented command OFF ($0F) also turns AUTO off, but is refused while AUTO is on (INFERRED [8]).",
+      notes="The undocumented command OFF also turns AUTO off, but is refused while AUTO is on (INFERRED [8]).",
       page="9", usage="DIRECT"),
     E("HIMEM=", "STATEMENT",
       "Sets the high memory boundary for user programs (decimal). It initializes to 4096.",
@@ -667,7 +675,8 @@ ENTRIES_C = [
              S(P("var", "NUM_ARRAY_NAME"), K("(", ctx="numeric array subscript", att=True),
                P("subscript", "NUM_EXPR", att=True), K(")", att=True))),
            K("=", ctx="numeric assignment"), P("expr", "NUM_EXPR")),
-         par=dict(var=dict(descr="A numeric variable or array element."), expr=dict(descr="Any numeric expression.")),
+         par=dict(var=dict(descr="A numeric variable or array element."), subscript=dict(descr="Subscript of the array element."),
+                  expr=dict(descr="Any numeric expression.")),
          actions=[("VAR_LET", "FULL", None)], title="Numeric", orig="LET var = expr   or   var = expr (Implied LET)"),
        F(S(O(K("LET")), P("var", "STR_VAR"), K("=", ctx="string assignment"), P("expr", "STR_EXPR")),
          par=dict(var=dict(descr="A string variable."),
@@ -677,7 +686,8 @@ ENTRIES_C = [
        F(S(O(K("LET")), P("var", "STR_VAR"), K("(", ctx="substring destination", att=True), P("m", "NUM_EXPR", att=True),
            K(")", att=True), K("=", ctx="string assignment"), P("expr", "STR_EXPR")),
          par=dict(var=dict(descr="A string variable."),
-                  m=dict(descr="The position from which the characters are replaced.")),
+                  m=dict(descr="The position from which the characters are replaced."),
+                  expr=dict(descr="A string variable, a substring or a literal: the source of the characters.")),
          actions=[("STR_ASSIGN_FROM", "FULL", "from position m to the end of the source")],
          title="From a position of a string", orig="A$(5) = B$ ([1] p. 7 rule 3)")],
       notes="Only one subscript is allowed for the destination: A$(3,5) = ... is a syntax error [1] p. 8 rule 4. The "
@@ -693,8 +703,7 @@ ENTRIES_C = [
       [F(S(K("PRINT"), O(S(item(), R(S(C(K(";"), K(",")), item()), min=0), O(K(";"))))),
          par=dict(item=dict(descr="A numeric expression, a string variable or substring, or a message between quotes.")),
          actions=[("IO_PRINT", "FULL", None)], orig="PRINT item(s)")],
-      notes="The tokens depend on the first item: $61 string, $62 number, $63 none; ; is $45/$46 before an item (string/number) and "
-            "$47 at the end; , is $48/$49 (INFERRED [8]). Not that the item after the separator decides the token.",
+      notes="A semicolon or a comma may follow each item; a semicolon at the end of the list suppresses the line feed (INFERRED [8]).",
       page="11"),
     E("TAB", "STATEMENT", "Prints a number of spaces equal to the value of the expression (modulo 256).",
       [F(S(K("TAB"), P("expr", "NUM_EXPR")), par=dict(expr=dict(descr="The number of spaces, modulo 256.")),
@@ -704,7 +713,8 @@ ENTRIES_C = [
       "If the value of the expression is zero nothing happens and execution goes on with the next statement; if it is one the statement "
       "after THEN is executed, or a jump is made to the line number.",
       [F(S(K("IF"), P("condition", "CONDITION"), K("THEN", ctx="statement"), P("statement", "STATEMENT")),
-         par=dict(condition=dict(descr="Between numbers or between strings (only = and #).")),
+         par=dict(condition=dict(descr="Between numbers or between strings (only = and #)."),
+                  statement=dict(descr="Statement run when the condition is true.")),
          actions=[("FLOW_IF", "FULL", None)], title="THEN a statement", orig="IF (expr) THEN statement"),
        F(S(K("IF"), P("condition", "CONDITION"), K("THEN", ctx="line number"), P("line", "NUM_LITERAL")),
          par=dict(condition=dict(descr="Between numbers or between strings (only = and #)."),
@@ -725,10 +735,11 @@ ENTRIES_C = [
                           P("size", "NUM_EXPR", att=True), K(")", att=True)),
                         S(P("array", "NUM_ARRAY_NAME"), K("(", ctx="after a numeric array name in DIM", att=True),
                           P("size", "NUM_EXPR", att=True), K(")", att=True))), sep=",")),
-         par=dict(size=dict(descr="For an array the number of elements (subscripts 1 to size); for a string the maximum length, "
+         par=dict(string=dict(descr="A string variable."), array=dict(descr="Name of a numeric array."),
+                  size=dict(descr="For an array the number of elements (subscripts 1 to size); for a string the maximum length, "
                                   "from 1 to 255.", limit=(1, 255, "for a string: [1] p. 6 rule 2"))),
          actions=[("VAR_DIM", "FULL", None)], orig="DIM var1 (expr1), var2 (expr2) ...")],
-      notes="The token of DIM is $4E if the first variable is a string, $4F if it is a numeric array. Array variables are not "
+      notes="Array variables are not "
             "initialized. Memory limits give MEM FULL ERR. A string size outside 1-255: the manual says RANGE ERR, the code "
             "gives >255 ERR (INFERRED [8]). A string not dimensioned has a maximum length of 0 according to the manual (1 in "
             "the code).",
@@ -742,9 +753,9 @@ ENTRIES_C = [
       "Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D).",
       [F(S(K("OUT"), P("value", "NUM_EXPR"), K("TO", ctx="in OUT"), P("address", "NUM_EXPR")),
          par=dict(value=dict(descr="Between 0 and 255 inclusive (assumed as POKE).", ev="INFERRED", error="GT_255"),
-                  address=dict(descr="The decimal address; a negative value counts from the top: -2048 is $D000.", ev="INFERRED")),
+                  address=dict(descr="The decimal address; a negative value counts from the top of memory.", ev="INFERRED")),
          actions=[("MEM_POKE", "FULL", None)], orig=None, ev="INFERRED")],
-      notes="Known only from the disassembly 01 [3]: the same tokens $64 and $65 and the same code as POKE in D.", page=None),
+      notes="Documented only in [3]: it does the same as POKE in D, with another syntax.", page=None),
     E("POKE", "STATEMENT", None, [], page=None) if False else None,
     E("CALL", "STATEMENT",
       "Does a JSR to the memory location whose decimal address equals the expression. The assembly routine returns with RTS "
@@ -756,9 +767,9 @@ ENTRIES_C = [
       "Sets a numeric variable to expr1; execution goes on until NEXT var, which adds expr3 (+1 if STEP is omitted) and "
       "repeats unless var exceeds expr2.",
       [F(S(K("FOR"), P("var", "NUM_VAR"), K("=", ctx="in FOR"), P("start", "NUM_EXPR"), K("TO"), P("limit", "NUM_EXPR"),
-           O(S(K("STEP"), P("step", "NUM_EXPR")))),
-         par=dict(var=dict(descr="A numeric simple variable."), start=dict(descr="Initial value."),
-                  limit=dict(descr="Final value."), step=dict(descr="Increment, +1 if omitted.")),
+           O(S(K("STEP"), P("incr", "NUM_EXPR")))),
+         par=dict(var=dict(descr="Loop control variable."), start=dict(descr="Initial value."),
+                  limit=dict(descr="Final value."), incr=dict(descr="Increment; defaults to 1 if STEP is omitted.")),
          actions=[("FLOW_FOR", "FULL", None)], orig="FOR var = expr1 TO expr2 STEP expr3")],
       notes="At most 8 nested loops (>8 FORS ERR). A program is interrupted only at the end of a line, so "
             "`10 FOR I=1 TO 10 STEP0: NEXT I` cannot be interrupted [1] p. 3.", page="11", usage="PROGRAM"),
@@ -782,9 +793,7 @@ ENTRIES_C = [
          par=dict(prompt=dict(descr="A message between quotes, printed instead of the question mark."),
                   item=dict(descr="Any kind of variable name: string, array element or numeric.")),
          actions=[("IO_INPUT", "FULL", None)], orig="INPUT item")],
-      notes="Version C: a numeric item is parsed but the program crashes (the handlers of the tokens $54 and $27 are $0000); "
-            "only string items work (INFERRED [8]). The token is $52 if the first item is a string, $53 with a prompt, "
-            "$54 if the first item is numeric.",
+      notes="Version C: a numeric item is accepted but the program crashes; only string items work (INFERRED [8]).",
       page="10", usage="PROGRAM"),
     E("END", "STATEMENT", "Stops execution of the program.",
       [F(S(K("END")), actions=[("FLOW_END", "FULL", None)], orig="END")],
@@ -826,14 +835,14 @@ ENTRIES_C += [
     E("SIGN", "FUNCTION", "Version C only: 0 if the expression is zero, 1 if positive, -1 if negative (SGN in D).",
       [F(fn("SIGN"), par=dict(expr=dict(descr="Any numeric expression.")), actions=[("MATH_SGN", "FULL", None)],
          ret=(INT16, -1, 1), orig=None, ev="INFERRED")],
-      notes="Known only from the disassembly 01 [3]: the token $30 and the code are those of SGN in D.", page=None),
+      notes="Documented only in [3]: it does the same as SGN in D.", page=None),
     E("INP", "FUNCTION", "Version C only: the value (0-255) of the memory location whose decimal address is the expression "
                          "(PEEK in D).",
       [F(fn("INP"), par=dict(expr=dict(descr="The decimal address; a negative value counts from the top.")),
          actions=[("MEM_PEEK", "FULL", None)], ret=(INT16, 0, 255), orig=None, ev="INFERRED")],
-      notes="Known only from the disassembly 01 [3]: the token $2E and the code are those of PEEK in D.", page=None),
+      notes="Documented only in [3]: it does the same as PEEK in D.", page=None),
     E("RND", "FUNCTION",
-      "If the expression is positive, a random integer between 0 and expr-1. If it is negative, the manual says a random integer "
+      "If the expression is positive, a random integer between 0 and expr-1. If it is negative, a random integer "
       "between 0 and expr+1.",
       [F(fn("RND"), par=dict(expr=dict(descr="Any numeric expression.")),
          actions=[("RND_VALUE", "FULL", None)], ret=(INT16, None, None), orig="RND (expr)")],
@@ -841,7 +850,7 @@ ENTRIES_C += [
     E("LEN", "FUNCTION", "The number of characters currently assigned to the string variable.",
       [F(S(K("LEN("), P("var", "STR_VAR"), K(")")), par=dict(var=dict(descr="A string variable.")),
          actions=[("STR_LEN", "FULL", None)], ret=(INT16, 0, 255), orig="LEN (var$)")],
-      notes="Used to join strings: `B$(LEN(B$)+1) = A$` [1] p. 8. The keyword includes the opening parenthesis (token $3B).",
+      notes="Used to join strings: `B$(LEN(B$)+1) = A$` [1] p. 8. The keyword includes the opening parenthesis.",
       page="5"),
     # ---- operators
     E("+", "OPERATOR", "Addition (the sum of the two expressions) and unary plus.",
@@ -850,8 +859,7 @@ ENTRIES_C += [
        F(S(K("+", ctx="unary"), P("a", "NUM_EXPR")), par=dict(a=dict(descr="The operand.")),
          actions=[("OP_POS", "FULL", None)], title="Unary plus", ret=INT_RET, prec=6, op="ARITHMETIC", orig=None,
          ev="INFERRED")],
-      notes="Precedences from the table of the interpreter ($E998-$EA0F) [8]: or 1, and 2, relations 3, + - 4, * / MOD 5, unary "
-            "operators and NOT 6.", page="4"),
+      notes="Precedences [8]: or 1, and 2, relations 3, + - 4, * / MOD 5, unary operators and NOT 6.", page="4"),
     E("-", "OPERATOR", "Subtraction, and the negative of the expression (minus one times).",
       [F(S(P("a", "NUM_EXPR"), K("-", ctx="binary"), P("b", "NUM_EXPR")), par=TWO, actions=[("OP_SUB", "FULL", None)],
          title="Subtraction", ret=INT_RET, prec=4, op="ARITHMETIC", assoc="LEFT", orig="expr - expr"),
@@ -864,14 +872,14 @@ ENTRIES_C += [
     binop("MOD", "The remainder left after dividing the first expression by the second.", None, "OP_MOD", 5,
           title="Remainder", page="5"),
     E("^", "OPERATOR",
-      "The power operator is accepted by the parser, but the handler of its token ($20) is $0000: using it crashes the program. "
+      "The power operator is accepted, but using it crashes the program. "
       "It works only in the Huston copy.",
-      [POWER_BROKEN], notes="Not in the manual. Known from the disassemblies and the emulator [3][8].", page=None),
+      [POWER_BROKEN], notes="Not in the manual; see [3][8].", page=None),
     relation("=", "numeric comparison", "OP_EQ", "OP_STR_EQ", "1 if the expressions are equal, else 0.",
-             notes="The token is $16 between numbers and $39 between strings.", str_ctx="string comparison"),
+             notes="Works between numbers and between strings.", str_ctx="string comparison"),
     relation("#", "numeric not-equal", "OP_NE", "OP_STR_NE", "1 if the expressions are unequal, same as <>.",
-             notes="An alias of <>: another token ($17 against $1B) with the same handler and precedence. Between strings "
-                   "# ($3A) is the only way: <> is a syntax error there [1] p. 8.", str_ctx="string not-equal"),
+             notes="An alias of <>, with the same precedence. Between strings "
+                   "# is the only way: <> is a syntax error there [1] p. 8.", str_ctx="string not-equal"),
     relation("<>", "numeric not-equal", "OP_NE", None, "1 if the expressions are unequal, same as #.",
              notes="Only between numbers. Also accepted with a space between the characters (< >); >< is a syntax error "
                    "(emulator, INFERRED [8])."),
@@ -917,10 +925,10 @@ POKE_D = E("POKE", "STATEMENT",
            "Puts the value of expr2 (decimal, between zero and 255 inclusive) into the memory location (decimal) whose value "
            "is expr1.",
            [F(S(K("POKE"), P("address", "NUM_EXPR"), K(",", ctx="in POKE"), P("value", "NUM_EXPR")),
-              par=dict(address=dict(descr="The decimal address; -2048 is $D000."),
+              par=dict(address=dict(descr="The decimal address; a negative value counts from the top of memory."),
                        value=dict(descr="Between 0 and 255 inclusive.", limit=(0, 255), error="GT_255")),
               actions=[("MEM_POKE", "FULL", None)], orig="POKE expr1, expr2")],
-           notes="Examples: POKE 4,64 stores 64 in location 4; POKE -2048,55 stores 55 in $D000 [1] p. 13. In version C the "
+           notes="Examples: POKE 4,64 stores 64 in location 4; POKE -2048,55 stores 55 at the address -2048 [1] p. 13. In version C the "
                  "statement is OUT value TO address.", page="13")
 PEEK_D = E("PEEK", "FUNCTION",
            "The value (decimal, between 0 and 255 inclusive) of the memory location whose decimal address is the expression.",
@@ -936,7 +944,7 @@ SGN_D = E("SGN", "FUNCTION", "0 if the expression is zero, 1 if it is positive, 
 # Entries of keywords that the syntax table knows but that do nothing useful (implemented = 0), from the tokens
 # $0F, $32, $33, $3C-$3E, $66-$6F [8] (INFERRED: emulator). "Unused" slots of the table are not entries (layer notes).
 # ---------------------------------------------------------------------
-UNDOC = "Undocumented keyword (not in the manual)."
+UNDOC = ""
 UNDOC_STMT_PAR = dict(expr=dict(descr="A numeric expression."))
 
 
@@ -945,45 +953,45 @@ def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implement
         actions = [("SYS_NO_EFFECT", "FULL", effect)]
     return E(name, cat, descr,
              [F(tree, par=par or {}, actions=actions, orig=None, ev="INFERRED", title=forms_title, ret=ret)],
-             notes=effect + " (INFERRED [8]; the manual does not describe it.)", usage=None, implemented=implemented)
+             notes="Not in the manual. " + effect + " (INFERRED [8]).", usage="BOTH", implemented=implemented, where="section 9")
 
 
 ENTRIES_C += [
-    _undoc("OFF", "STATEMENT", UNDOC + " The syntax table accepts OFF (token $0F), but nothing useful happens.",
+    _undoc("OFF", "STATEMENT", "The syntax table accepts OFF (token $0F), but nothing useful happens.",
            S(K("OFF")), "Version C: accepted, no useful effect. It looks like an attempt to turn AUTO off: it is refused while "
                         "AUTO is on"),
-    _undoc("COLOR=", "STATEMENT", UNDOC + " COLOR= (token $66) with a numeric expression: parsed, no effect.",
+    _undoc("COLOR=", "STATEMENT", "COLOR= (token $66) with a numeric expression: parsed, no effect.",
            S(K("COLOR="), P("expr", "NUM_EXPR")), "Version C: no effect", par=UNDOC_STMT_PAR),
-    _undoc("PLOT", "STATEMENT", UNDOC + " PLOT x,y (tokens $67 and $68): parsed, no effect.",
+    _undoc("PLOT", "STATEMENT", "PLOT x,y (tokens $67 and $68): parsed, no effect.",
            S(K("PLOT"), P("x", "NUM_EXPR"), K(",", ctx="in PLOT"), P("y", "NUM_EXPR")), "Version C: no effect",
            par=dict(x=dict(descr="A numeric expression."), y=dict(descr="A numeric expression."))),
-    _undoc("HLIN...AT", "STATEMENT", UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.",
+    _undoc("HLIN...AT", "STATEMENT", "HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.",
            S(K("HLIN"), P("x1", "NUM_EXPR"), K(",", ctx="in HLIN"), P("x2", "NUM_EXPR"), K("AT", ctx="in HLIN"),
              P("y", "NUM_EXPR")), "Version C: the arguments are checked (>256 ERR above 255, RANGE ERR if y is 48 or more), nothing is drawn",
            par=dict(x1=dict(descr="A numeric expression."), x2=dict(descr="A numeric expression."),
                     y=dict(descr="A numeric expression."))),
-    _undoc("VLIN...AT", "STATEMENT", UNDOC + " VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.",
+    _undoc("VLIN...AT", "STATEMENT", "VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.",
            S(K("VLIN"), P("y1", "NUM_EXPR"), K(",", ctx="in VLIN"), P("y2", "NUM_EXPR"), K("AT", ctx="in VLIN"),
              P("x", "NUM_EXPR")), "Version C: accepted, the arguments are checked (>256 ERR above 255, RANGE ERR if x is 48 or more), nothing is drawn; D, Huston and Nelson reject it",
            par=dict(y1=dict(descr="A numeric expression."), y2=dict(descr="A numeric expression."),
                     x=dict(descr="A numeric expression."))),
-    _undoc("VTAB", "STATEMENT", UNDOC + " VTAB (token $6F) with a numeric expression: accepted, no effect.",
+    _undoc("VTAB", "STATEMENT", "VTAB (token $6F) with a numeric expression: accepted, no effect.",
            S(K("VTAB"), P("expr", "NUM_EXPR")), "Version C: accepted, no effect; D, Huston and Nelson reject it",
            par=UNDOC_STMT_PAR),
-    _undoc("USR", "FUNCTION", UNDOC + " USR (token $32) with an argument in parentheses: the argument is parsed and the "
+    _undoc("USR", "FUNCTION", "USR (token $32) with an argument in parentheses: the argument is parsed and the "
                               "program then crashes (the handler is $0000).",
            fn("USR"), "All versions: the program crashes", par=dict(expr=dict(descr="A numeric expression.")),
            ret=(INT16, None, None),
            actions=[("MEM_CALL", "PARTIAL", "Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)")]),
-    _undoc("INPX", "FUNCTION", UNDOC + " The keyword INPX (token $33) is in the syntax table, but every use is rejected "
+    _undoc("INPX", "FUNCTION", "The keyword INPX (token $33) is in the syntax table, but every use is rejected "
                                "(RNDX in D: same token).",
            S(K("INPX")), "Version C: rejected"),
-    _undoc("COLOR", "FUNCTION", UNDOC + " COLOR without an argument (token $3C) as a function: the value is garbage.",
+    _undoc("COLOR", "FUNCTION", "COLOR without an argument (token $3C) as a function: the value is garbage.",
            S(K("COLOR")), "Version C: a garbage value", ret=(INT16, None, None)),
-    _undoc("HIMEM", "FUNCTION", UNDOC + " The current high memory limit (4096 at start-up). It works only in version C.",
+    _undoc("HIMEM", "FUNCTION", "The current high memory limit (4096 at start-up). It works only in version C.",
            S(K("HIMEM")), "Version C: works and returns the value of HIMEM", implemented=1, ret=(INT16, None, None),
            actions=[("MEM_GET_HIMEM", "FULL", None)]),
-    _undoc("LOMEM", "FUNCTION", UNDOC + " The current low memory limit (2048 at start-up). It works only in version C.",
+    _undoc("LOMEM", "FUNCTION", "The current low memory limit (2048 at start-up). It works only in version C.",
            S(K("LOMEM")), "Version C: works and returns the value of LOMEM", implemented=1, ret=(INT16, None, None),
            actions=[("MEM_GET_LOMEM", "FULL", None)]),
 ]
@@ -1001,26 +1009,26 @@ ENTRIES_D = [
 ]
 _NOTE_D = " (INFERRED [8])."
 ENTRIES_D += [
-    REMOVE("INPX", "FUNCTION", "Renamed RNDX in D (same token $33, same code)."),
-    _undoc("RNDX", "FUNCTION", UNDOC + " The keyword RNDX (token $33) is in the syntax table, but every use is rejected "
+    REMOVE("INPX", "FUNCTION", "Renamed RNDX in D (same token $33, same code).", where="section 9"),
+    _undoc("RNDX", "FUNCTION", "The keyword RNDX (token $33) is in the syntax table, but every use is rejected "
                                "(INPX in C: same token).",
            S(K("RNDX")), "All versions from D: rejected"),
-    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted in C)."),
-    REMOVE("VTAB", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C)."),
+    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted in C).", where="section 9"),
+    REMOVE("VTAB", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C).", where="section 9"),
     redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash.",
-         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
+         descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
          notes="Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "The program crashes instead of giving a garbage value.",
-         descr=UNDOC + " COLOR without an argument (token $3C) as a function: the program crashes.",
-         notes="Version D: the program crashes (INFERRED [8]; the manual does not describe it.)"),
+         descr="COLOR without an argument (token $3C) as a function: the program crashes.",
+         notes="Version D: the program crashes (INFERRED [8])."),
     redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "No longer works: it returns a value read from RAM that nothing has set.", implemented=0,
-         descr=UNDOC + " HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that "
+         descr="HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that "
                        "depends on the contents of RAM above $0FFF: 0 when that RAM is zero (our emulator), -1 on POM1.",
          notes="Version D: seen on POM1 (-1); on our emulator with RAM filled with $FF the result is -1 too, with zeroed RAM it "
-               "is 0 (INFERRED [8]; the manual does not describe it.) It depends on RAM that a 4 KB Apple I does not have."),
+               "is 0 (INFERRED [8]). It depends on RAM that a 4 KB Apple I does not have."),
     redo(find(ENTRIES_C, "LOMEM", "FUNCTION"), "No longer works: garbage or a crash.", implemented=0,
-         descr=UNDOC + " LOMEM without an argument (token $3E) as a function: a garbage value or a crash.",
-         notes="Version D: garbage or a crash (INFERRED [8]; the manual does not describe it.)"),
+         descr="LOMEM without an argument (token $3E) as a function: a garbage value or a crash.",
+         notes="Version D: garbage or a crash (INFERRED [8])."),
 ]
 
 POWER_OK = F(S(P("a", "NUM_EXPR"), K("^"), P("b", "NUM_EXPR")), par=TWO, actions=[("OP_POWER", "FULL", None)], prec=6, op="ARITHMETIC",
@@ -1036,22 +1044,22 @@ ENTRIES_H = [
 ]
 ENTRIES_H += [
     redo(find(ENTRIES_C, "PLOT", "STATEMENT"), "No range check: the result depends on the contents of zero page.",
-         descr=UNDOC + " PLOT x,y (tokens $67 and $68): parsed, nothing is drawn and the arguments are not checked; the "
+         descr="PLOT x,y (tokens $67 and $68): parsed, nothing is drawn and the arguments are not checked; the "
                        "result depends on the contents of zero page.",
-         notes="Huston copy: the code overwrote the PLOT comma handler, so there is no RANGE ERR for y of 48 or more. With zeroed "
-               "memory nothing is printed; on POM1 PLOT gives *** >32767 ERR (INFERRED [8]; the manual does not describe it.)"),
+         notes="Huston copy: there is no RANGE ERR for y of 48 or more. With zeroed "
+               "memory nothing is printed; on POM1 PLOT gives *** >32767 ERR (INFERRED [8])."),
     redo(find(ENTRIES_C, "COLOR=", "STATEMENT"), "The program crashes instead of doing nothing.",
-         descr=UNDOC + " COLOR= (token $66) with a numeric expression: the program crashes.",
-         notes="Huston copy: the program crashes (INFERRED [8]; the manual does not describe it.)"),
+         descr="COLOR= (token $66) with a numeric expression: the program crashes.",
+         notes="Huston copy: the program crashes (INFERRED [8])."),
     redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "The program crashes instead of the erratic errors of D.",
-         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): the program crashes.",
-         notes="Huston copy: the program crashes (INFERRED [8]; the manual does not describe it.)"),
+         descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): the program crashes.",
+         notes="Huston copy: the program crashes (INFERRED [8])."),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "It returns 0 instead of crashing.",
-         descr=UNDOC + " COLOR without an argument (token $3C) as a function: it returns 0.",
-         notes="Huston copy: returns 0 (INFERRED [8]; the manual does not describe it.)"),
+         descr="COLOR without an argument (token $3C) as a function: it returns 0.",
+         notes="Huston copy: returns 0 (INFERRED [8])."),
     redo(find(ENTRIES_C, "LOMEM", "FUNCTION"), "A garbage value instead of garbage or a crash.", implemented=0,
-         descr=UNDOC + " LOMEM without an argument (token $3E) as a function: a garbage value.",
-         notes="Huston copy: a garbage value (INFERRED [8]; the manual does not describe it.)"),
+         descr="LOMEM without an argument (token $3E) as a function: a garbage value.",
+         notes="Huston copy: a garbage value (INFERRED [8])."),
 ]
 ENTRIES_N = [
     redo(find(ENTRIES_C, "HIMEM=", "STATEMENT"),
@@ -1059,7 +1067,7 @@ ENTRIES_N = [
          descr="Sets the high memory boundary for user programs (decimal). It initializes to 4096. The current program is moved up "
                "to the new limit instead of being destroyed.",
          notes="Nelson's patch (C. Howell [5]); behaviour from the code and the emulator [8] (INFERRED), not tested on a real machine. "
-               "The patch overwrites the dead handlers of OFF, VTAB, HLIN, VLIN and of the HIMEM, LOMEM and COLOR functions."),
+               "The patch breaks the undocumented keywords OFF, VTAB, HLIN, VLIN and the functions HIMEM, LOMEM and COLOR: using them damages the program."),
     redo(find(ENTRIES_C, "LOMEM=", "STATEMENT"),
          "The program is kept; the variables are cleared.",
          descr="Sets the low memory boundary for user programs (decimal). It initializes to 2048. The program is not destroyed; the "
@@ -1067,24 +1075,24 @@ ENTRIES_N = [
          notes="Nelson's patch (C. Howell [5]); behaviour from the code and the emulator [8] (INFERRED)."),
 ]
 
-_PTR = "The patch overwrites the dead handler: using it corrupts the program pointers"
+_PTR = "Using it damages the program in memory"
 ENTRIES_N += [
     redo(find(ENTRIES_C, "OFF", "STATEMENT"), "Corrupts the program pointers.", implemented=0,
-         descr=UNDOC + " OFF (token $0F): the patch overwrites its dead handler and using it corrupts the program pointers.",
+         descr="OFF (token $0F): the patch overwrites its dead handler and using it corrupts the program pointers.",
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
     redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Back to doing nothing: no argument is checked (D is erratic).",
-         descr=UNDOC + " HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no error and no effect.",
+         descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no error and no effect.",
          notes="Nelson's patch: no error and no effect, even with values above 255 (emulator, INFERRED [8]; the manual does not describe it.)"),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "Corrupts the program pointers.",
-         descr=UNDOC + " COLOR (token $3C) as a function: the patch overwrites its dead handler and using it corrupts the "
+         descr="COLOR (token $3C) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
     redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "Corrupts the program pointers.", implemented=0,
-         descr=UNDOC + " HIMEM (token $3D) as a function: the patch overwrites its dead handler and using it corrupts the "
+         descr="HIMEM (token $3D) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
     redo(find(ENTRIES_C, "LOMEM", "FUNCTION"), "Corrupts the program pointers.", implemented=0,
-         descr=UNDOC + " LOMEM (token $3E) as a function: the patch overwrites its dead handler and using it corrupts the "
+         descr="LOMEM (token $3E) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
          notes=_PTR + " (INFERRED [8]; Nelson's patch, C. Howell [5])."),
 ]
@@ -1190,7 +1198,7 @@ ENTRY_ERRORS_D = {
 }
 ENTRY_ERRORS_H = {
     "HLIN...AT": [],   # the program crashes: no error is raised (tested on the emulator)
-    "PLOT": [],   # no range check (the Huston code overwrote the handler); any error seen comes from stray memory (POM1)
+    "PLOT": [],   # no range check in the Huston copy; any error seen comes from stray memory (POM1)
 }
 ENTRY_ERRORS_N = {
     "HLIN...AT": [],   # no argument is checked (tested on the emulator)
@@ -1248,7 +1256,7 @@ EXAMPLES_C = {
               X("With a prompt", "INPUT \"ENTER A,A$,B(3)\", A,A$,B(3)", None, "[1] p. 11 (the prompt is followed by a comma).",
                 manual=True, page="11")],
     "FOR...TO...STEP": [X("Counting down", "FOR A= 100 TO 1 STEP -5", None, "[1] p. 11.", manual=True, page="11"),
-                        X("A loop of three", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I\n40 END\nRUN", "1\n2\n3", None)],
+                        X("A loop of three", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I\n40 END\nRUN", "1\n2\n3", "A loop that prints 1, 2 and 3.")],
     "NEXT": [X("Two loops closed at once", "NEXT I,J", None, "[1] p. 11.", manual=True, page="11")],
     "IF...THEN": [X("A statement after THEN", "IF A=B THEN C=1", None, "[1] p. 12.", manual=True, page="12", form=1),
                   X("A line number", "IF (A=B AND C=D) THEN 50", None, "[1] p. 12.", manual=True, page="12", form=2),
@@ -1259,15 +1267,19 @@ EXAMPLES_C = {
             X("Strings and an array", "DIM A$(20),B$(10),C(50)", None, "[1] p. 12.", manual=True, page="12")],
     "REM": [X("A comment", "REM THIS IS A REMARK", None, "[1] p. 12.", manual=True, page="12")],
     "CALL": [X("Machine code", "CALL 64", None, "[1] p. 13.", manual=True, page="13")],
-    "LIST": [X("A range", "LIST 10,50", None, "Lists the lines 10 to 50.")],
-    "RUN": [X("From a line", "RUN 100", None, "Clears the variables and starts at line 100.")],
+    "LIST": [X("The whole program", "10 PRINT 1\n20 PRINT 2\nLIST", "   10 PRINT 1\n   20 PRINT 2", "Lists every line of the program.", form=1),
+             X("A range", "LIST 10,50", None, "Lists the lines 10 to 50.", form=2)],
+    "RUN": [X("From the first line", "10 PRINT 1\nRUN", "1", "Clears the variables and starts at the lowest line.", form=1),
+            X("From a line", "RUN 100", None, "Clears the variables and starts at line 100.", form=2)],
     "DEL": [X("A range", "DEL 10,20", None, "Erases lines 10 to 20.")],
     "AUTO": [X("Numbering by fives", "AUTO 100,5", None, "Lines 100, 105, 110 ... until Control-D.")],
-    "ABS": [X("Absolute value", "PRINT ABS(-5)", "5", None)],
-    "LEN": [X("Length", "DIM A$(10)\nA$=\"ABC\"\nPRINT LEN(A$)", "3", None)],
-    "MOD": [X("Remainder", "PRINT 17 MOD 5", "2", None)],
+    "ABS": [X("Absolute value", "PRINT ABS(-5)", "5", "The absolute value of a negative number.")],
+    "LEN": [X("Length", "DIM A$(10)\nA$=\"ABC\"\nPRINT LEN(A$)", "3", "The length of the string currently stored in A$.")],
+    "MOD": [X("Remainder", "PRINT 17 MOD 5", "2", "17 divided by 5 leaves a remainder of 2.")],
     "/": [X("Truncating division", "PRINT 7/2", "3", "The quotient is truncated [1] p. 4.")],
-    "=": [X("Comparison", "PRINT 3=3", "1", "A true relation gives 1 [1] p. 5.")],
+    "=": [X("Comparison", "PRINT 3=3", "1", "A true relation gives 1 [1] p. 5.", form=1),
+          X("Strings equal", "DIM A$(3),B$(3)\nA$=\"X\"\nB$=\"X\"\nIF A$=B$ THEN PRINT 9", "9",
+            "Strings are compared only with = and #.", form=2)],
     "AND": [X("Both non-zero", "PRINT 3 AND 4", "1", "Not a bit-by-bit AND: the result is 0 or 1.")],
     "Substring": [X("From the 5th character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(5)", "EFG", "[1] p. 7.", manual=True, page="7", form=1),
                   X("Between two positions", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF", "[1] p. 7.", manual=True, page="7", form=2),
@@ -1287,7 +1299,7 @@ EXAMPLES_C = {
     "<>": [X("Unequal", "PRINT 3<>3", "0", "[1] p. 5.")],
     ">": [X("Greater than", "PRINT 4>5", "0", "[1] p. 5.")],
     ">=": [X("Greater than or equal", "PRINT 4>=4", "1", "[1] p. 5.")],
-    "^": [X("A power", "PRINT 2^3", "The interpreter crashes", "The operator is parsed but its handler is $0000 (INFERRED [8]); it works only in the Huston copy.")],
+    "^": [X("A power", "PRINT 2^3", "The interpreter crashes", "The operator is accepted but the program crashes; it works only in the Huston copy.")],
     "NOT": [X("Logical negation", "PRINT NOT 0", "1", "[1] p. 4: 1 if the expression is zero, otherwise 0."),
             X("In a condition", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12")],
     "OR": [X("One is enough", "PRINT 0 OR 5", "1", "[1] p. 5: 1 unless both are zero.")],
@@ -1296,54 +1308,60 @@ EXAMPLES_C = {
     "END": [X("Stop the program", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12"),
             X("Lines after END", "10 PRINT 1\n20 END\n30 PRINT 2\nRUN", "1", "Line 30 is not executed.")],
     "RETURN": [X("End of a subroutine", "RETURN", None, "[1] p. 12.", manual=True, page="12"),
-               X("Call and return", "10 GOSUB 100\n20 PRINT 2\n30 END\n100 PRINT 1\n110 RETURN\nRUN", "1\n2", None)],
+               X("Call and return", "10 GOSUB 100\n20 PRINT 2\n30 END\n100 PRINT 1\n110 RETURN\nRUN", "1\n2", "The subroutine prints 1, then the program goes on with line 20 and prints 2.")],
     "RND": [X("A random number", "PRINT RND(10)", None, "A random integer from 0 to 9 [1] p. 5; the value changes at every run.")],
     "HIMEM=": [X("The initial value", "HIMEM= 4096", None, "[1] p. 10: sets the high memory boundary (4096 at start) and destroys the current program.")],
     "LOMEM=": [X("The initial value", "LOMEM= 2048", None, "[1] p. 10: sets the low memory boundary (2048 at start) and destroys the current program.")],
-    "HIMEM": [X("Read the limit", "PRINT HIMEM", "4096", UNDOC + " Version C: the value of the limit.")],
-    "LOMEM": [X("Read the limit", "PRINT LOMEM", "2048", UNDOC + " Version C: the value of the limit.")],
-    "COLOR": [X("A garbage value", "PRINT COLOR", None, UNDOC + " No argument; version C prints a garbage value (15360 in the emulator).")],
-    "COLOR=": [X("Set the colour", "COLOR= 5", None, UNDOC + " Accepted, no effect: the Apple-1 has no graphics.")],
-    "PLOT": [X("A point", "PLOT 10,20", None, UNDOC + " Accepted, nothing is drawn.")],
-    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, UNDOC + " Accepted, nothing is drawn.")],
-    "VLIN...AT": [X("A vertical line", "VLIN 1,10 AT 5", None, UNDOC + " Accepted in C, nothing is drawn.")],
-    "VTAB": [X("Move the cursor", "VTAB 5", None, UNDOC + " Accepted in C, no effect.")],
-    "USR": [X("A call", "PRINT USR(0)", "The interpreter crashes", UNDOC + " The token is parsed but its handler is $0000.")],
-    "OFF": [X("Leave AUTO", "OFF", None, UNDOC + " Accepted but useless: it is rejected while AUTO is on.")],
+    "HIMEM": [X("Read the limit", "PRINT HIMEM", "4096", "Version C: the value of the limit.")],
+    "LOMEM": [X("Read the limit", "PRINT LOMEM", "2048", "Version C: the value of the limit.")],
+    "COLOR": [X("A garbage value", "PRINT COLOR", None, "No argument; version C prints a garbage value (15360 in the emulator).")],
+    "COLOR=": [X("Set the colour", "COLOR= 5", None, "Accepted, no effect: the Apple-1 has no graphics.")],
+    "PLOT": [X("A point", "PLOT 10,20", None, "Accepted, nothing is drawn.")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "Accepted, nothing is drawn.")],
+    "VLIN...AT": [X("A vertical line", "VLIN 1,10 AT 5", None, "Accepted in C, nothing is drawn.")],
+    "VTAB": [X("Move the cursor", "VTAB 5", None, "Accepted in C, no effect.")],
+    "USR": [X("A call", "PRINT USR(0)", "The interpreter crashes", "The argument is accepted, then the interpreter crashes.")],
+    "OFF": [X("Leave AUTO", "OFF", None, "Accepted but useless: it is rejected while AUTO is on.")],
     "INP": [X("Read a byte", "OUT 55 TO 4\nPRINT INP(4)", "55", "Version C: the PEEK of D (same token).")],
     "OUT": [X("Write a byte", "OUT 55 TO 4", None, "Version C: OUT value TO address, the POKE of D (same tokens). Stores 55 in location 4.")],
     "SIGN": [X("Sign", "PRINT SIGN(-9)", "-1", "Version C: the SGN of D (same token).")],
-    "INPX": [X("Rejected", "PRINT INPX", "*** SYNTAX ERR", UNDOC + " The syntax table rejects it.")],
+    "INPX": [X("Rejected", "PRINT INPX", "*** SYNTAX ERR", "The syntax table rejects it.")],
 }
 EXAMPLES_D = {
     "RNDX": [X("Rejected", "PRINT RNDX", "*** SYNTAX ERR", "Undocumented token, the INPX of C; the syntax table rejects it (emulator, INFERRED [8]).")],
-    "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "Undocumented. In direct mode it gives RANGE ERR even with small values; in a program it crashes (emulator, INFERRED [8]).")],
-    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Undocumented: version D crashes (emulator, INFERRED [8]).")],
-    "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "Undocumented: in D it no longer returns the limit but a value that depends on the RAM above $0FFF: -1 on POM1, 0 on our emulator with zeroed RAM.")],
-    "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "Undocumented: in D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
+    "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "Not in the manual: RANGE ERR in direct mode; a crash in a program (INFERRED [8]).")],
+    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Not in the manual: version D crashes (emulator, INFERRED [8]).")],
+    "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "Not in the manual: in D it no longer returns the limit but a value read from RAM: -1 on POM1, 0 with zeroed RAM.")],
+    "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "Not in the manual: in D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
     "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4 [1] p. 13.", manual=True, page="13"),
-             X("A negative address", "POKE -2048,55", None, "Stores 55 in $D000 (-2048) [1] p. 13.", manual=True, page="13")],
-    "PEEK": [X("A byte of memory", "PRINT PEEK(-2048)", None, "The value of the location $D000.")],
-    "SGN": [X("Sign", "PRINT SGN(-9)", "-1", None)],
+             X("A negative address", "POKE -2048,55", None, "Stores 55 at the address -2048 [1] p. 13.", manual=True, page="13")],
+    "PEEK": [X("A byte of memory", "PRINT PEEK(-2048)", None, "The value of the location at the address -2048.")],
+    "SGN": [X("Sign", "PRINT SGN(-9)", "-1", "The sign of a negative number is -1.")],
 }
 EXAMPLES_H = {
     "^": [X("A power", "PRINT 2^3", "8", "Huston copy: the operator works (new code at $EEA6)."),
           X("Left to right", "PRINT 2*3^2", "18", "Huston copy: ^ binds tighter than * but chains from left to right (emulator, INFERRED [8]).")],
-    "COLOR=": [X("Set the colour", "COLOR= 5", "The interpreter crashes", "Undocumented: the Huston copy crashes (emulator, INFERRED [8]).")],
-    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", "The interpreter crashes", "Undocumented: the Huston copy crashes (emulator, INFERRED [8]).")],
-    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "Undocumented: the Huston copy returns 0 (emulator, INFERRED [8]).")],
-    "LOMEM": [X("A garbage value", "PRINT LOMEM", None, "Undocumented: the Huston copy returns a garbage value (emulator, INFERRED [8]).")],
+    "COLOR=": [X("Set the colour", "COLOR= 5", "The interpreter crashes", "Not in the manual: the Huston copy crashes (emulator, INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", "The interpreter crashes", "Not in the manual: the Huston copy crashes (emulator, INFERRED [8]).")],
+    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "Not in the manual: the Huston copy returns 0 (emulator, INFERRED [8]).")],
+    "LOMEM": [X("A garbage value", "PRINT LOMEM", None, "Not in the manual: the Huston copy returns a garbage value (emulator, INFERRED [8]).")],
 }
 EXAMPLES_N = {
     "HIMEM=": [X("Keeps the program", "10 PRINT 1\nHIMEM= 3500\nLIST", "   10 PRINT 1", "Nelson's patch: the program is moved up and kept (emulator, INFERRED [8]).")],
     "LOMEM=": [X("Keeps the program", "10 PRINT 1\nLOMEM= 2100\nLIST", "   10 PRINT 1", "Nelson's patch: the program is kept, the variables are cleared (emulator, INFERRED [8]).")],
-    "OFF": [X("Corrupts the pointers", "OFF", None, "Undocumented: the patch overwrote its handler and the program pointers are corrupted (INFERRED [8]).")],
-    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "Undocumented: no error and no effect (emulator, INFERRED [8]).")],
-    "COLOR": [X("Corrupts the pointers", "PRINT COLOR", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
-    "HIMEM": [X("Corrupts the pointers", "PRINT HIMEM", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
-    "LOMEM": [X("Corrupts the pointers", "PRINT LOMEM", "0", "Undocumented: the patch overwrote its handler; the program pointers are corrupted (INFERRED [8]).")],
+    "OFF": [X("Corrupts the pointers", "OFF", None, "Not in the manual: with the patch, using it damages the program (INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "Not in the manual: no error and no effect (emulator, INFERRED [8]).")],
+    "COLOR": [X("Corrupts the pointers", "PRINT COLOR", "0", "Not in the manual: with the patch, using it damages the program (INFERRED [8]).")],
+    "HIMEM": [X("Corrupts the pointers", "PRINT HIMEM", "0", "Not in the manual: with the patch, using it damages the program (INFERRED [8]).")],
+    "LOMEM": [X("Corrupts the pointers", "PRINT LOMEM", "0", "Not in the manual: with the patch, using it damages the program (INFERRED [8]).")],
 }
-REFERENCES_C = [("FOR...TO...STEP", "NEXT", "OPENS_BLOCK"), ("GOSUB", "RETURN", "OPENS_BLOCK"), ("LET", "Substring", "SEE_ALSO"),
+# Block structures of the core layer (docs/schema/control-structures.md): code, name, control_structure_kind, opener, closer.
+# IF...THEN has one line only: no structure.
+STRUCTURE_DESCRIPTIONS = {"FOR_NEXT": "Counted loop with a control variable.",
+                          "GOSUB_RETURN": "Subroutine call: jumps to a routine and comes back after the call."}
+STRUCTURES_C = [("FOR_NEXT", "FOR...NEXT loop", "FOR", "FOR...TO...STEP", "NEXT"),
+                ("GOSUB_RETURN", "GOSUB...RETURN subroutine call", "GOSUB", "GOSUB", "RETURN")]
+REFERENCES_C = [("LET", "Substring", "SEE_ALSO"),
                 ("LET", "DIM", "SEE_ALSO"), ("=", "#", "SEE_ALSO"), ("#", "<>", "SEE_ALSO"), ("PRINT", "TAB", "SEE_ALSO"),
                 ("RUN", "GOTO", "SEE_ALSO"), ("LIST", "DEL", "SEE_ALSO"), ("HIMEM=", "LOMEM=", "SEE_ALSO"),
                 ("OUT", "INP", "SEE_ALSO"), ("LEN", "LET", "SEE_ALSO")]
@@ -1407,7 +1425,7 @@ MACHINE_TABLES = {
                                               "commands shown in [2]; the other commands of the monitor are not entered.")],
     REPLICA1: [("GLYPHS", "COMPLETE", "Same glyphs as the Apple-1 (statement of the editor); TESTED as for the Apple-1 (datasheet of the chip), not checked on a Replica 1."),
                ("SCREEN_CODES", "COMPLETE", "Same as the Apple-1 (INFERRED [11])."), ("COLORS", "NOT_APPLICABLE", None),
-               ("FIRMWARE_COMMANDS", "TO_DO", "Not checked.")],
+               ("FIRMWARE_COMMANDS", "PARTIAL", "The monitor is the same firmware as the Apple-1's (statement of the editor [17]), entered once through the module Apple-1 Monitor ROM; there is no cassette interface firmware (ACI) [16].")],
 }
 CUSTOM_TABLES = []     # the undocumented tokens are entries with implemented = 0 (decision of the chat "Organizzazione del database")
 
@@ -1585,7 +1603,7 @@ KEY_ROWS = key_rows() + [
     ("REPT", None, None,
      "Repeat key: while it is held the character of the key pressed is generated again and again; it feeds the repeat clock "
      "input of the encoder (RPT CLK, pin 16) from a second 555 timer at about 2.43 Hz (INFERRED [9]).", None, None, 0),
-    ("(blank key at X4/Y3)", "SHIFT", 0xDF, "Not on the board: " + UNWIRED_NOTE + " The ROM gives ASCII $5F with Shift.", 4, 3, 0),
+    ("Blank key", "SHIFT", 0xDF, "The blank key at X4/Y3 is not on the board: " + UNWIRED_NOTE + " The ROM gives ASCII $5F with Shift.", 4, 3, 0),
     ("CLEAR SCREEN", None, None,
      "Not a code and not in the matrix: the board has a clear-screen line on the connector, active when pulled to +5 V; it can be wired "
      "to one of the four blank keys of the board (INFERRED [9]). The Apple-1 video then clears the screen without any character.", None, None, 0),
@@ -1715,8 +1733,21 @@ def apple1_character_codes():
 # ---------------------------------------------------------------------
 # Firmware and procedures
 # ---------------------------------------------------------------------
+# The monitor ROM is the same on the Apple-1 and on the Replica 1 (statement of the editor [17]): a hardware module of kind ROM,
+# built in on both machines; the firmware of the monitor belongs to the module, so it is written once.
+MONITOR_ROM = ID + 950
+HARDWARE_MODULES = [
+    dict(id=MONITOR_ROM, code="APPLE1_MONITOR_ROM", name="Apple-1 Monitor ROM", kind="ROM",
+         description="The 256-byte ROM with the resident monitor (WozMon) of the Apple-1 [2], carried unchanged by the Replica 1.",
+         evidence="MANUAL", source_id=SRC_OPMAN,
+         notes="That the Replica 1 carries the same monitor is a statement of the editor [17], not read by Claude."),
+]
+MACHINE_MODULES = [
+    (APPLE1, MONITOR_ROM, "BUILT_IN", None),
+    (REPLICA1, MONITOR_ROM, "BUILT_IN", "Same firmware as the Apple-1 (statement of the editor [17])."),
+]
 FIRMWARE = [
-    dict(id=ID + 1, machine=APPLE1, code="APPLE1_WOZ_MONITOR", name="System Monitor (WozMon)", kind="MONITOR",
+    dict(id=ID + 1, machine=None, module=MONITOR_ROM, code="APPLE1_WOZ_MONITOR", name="System Monitor (WozMon)", kind="MONITOR",
          rom_range="$FF00-$FFFF (WozMon, the resident monitor)", parse_mode="IMMEDIATE",
          error_effect="Stops the line: prints a backslash and a carriage return (the prompt). The commands recognized before "
                       "the error have already been executed and the two addresses are unchanged.",
@@ -1740,7 +1771,7 @@ FIRMWARE = [
                "state machine (INFERRED from the listing and an emulator run [14]): a number is an examination in the normal "
                "mode, the end of a range after `.`, and a byte after `:`; the monitor keeps an examine/run address and a store "
                "address between lines, and the mode within a line."),
-    dict(id=ID + 2, machine=APPLE1, code="APPLE1_ACI", name="Cassette Interface (ACI) Firmware", kind="LOADER",
+    dict(id=ID + 2, machine=APPLE1, module=None, code="APPLE1_ACI", name="Cassette Interface (ACI) Firmware", kind="LOADER",
          rom_range="$C100-$C1FF (ACI, the cassette interface PROM)", parse_mode="IMMEDIATE",
          error_effect="A bad command cancels the rest of the line and prints the asterisk prompt again; the commands run before "
                       "it stay run.",
@@ -1927,7 +1958,7 @@ def _layer(layer, base, **kw):
 LAYER_DATA = [
     _layer(LAYERS[0], None, src=SRC_MANUAL, data_types=DATA_TYPES_C, variable_kinds=VARIABLE_KINDS_C,
            parameter_kinds=PARAMETER_KINDS_C, features=FEATURES_C, errors=ERRORS_C, error_rules=ERROR_RULES_C,
-           keywords=KEYWORDS_C, entries=ENTRIES_C, entry_errors=ENTRY_ERRORS_C, examples=EXAMPLES_C, references=REFERENCES_C,
+           keywords=KEYWORDS_C, entries=ENTRIES_C, entry_errors=ENTRY_ERRORS_C, examples=EXAMPLES_C, references=REFERENCES_C, structures=STRUCTURES_C,
            open_questions=OPEN_QUESTIONS_C, tables=TABLES_C, core=True),
     _layer(LAYERS[1], L_C, src=SRC_MANUAL, errors=ERRORS_D, keywords=KEYWORDS_D, entries=ENTRIES_D, entry_errors=ENTRY_ERRORS_D, examples=EXAMPLES_D,
            references=REFERENCES_D, open_questions=OPEN_QUESTIONS_D),
@@ -2144,7 +2175,9 @@ def generate():
             if e["remove"]:
                 assert prev, key
                 w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
-                                    operation="REMOVE", redefines_id=prev["id"], difference_notes=e["diff"])))
+                                    operation="REMOVE", redefines_id=prev["id"], description=e["diff"], difference_notes=e["diff"],
+                                    usage_mode="BOTH")))
+                w(row("entry_source", dict(entry_id=eid, source_id=src, page=e.get("where"))))
                 del entry_latest[key]
                 continue
             assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -2153,7 +2186,7 @@ def generate():
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
                                 usage_mode=usage_mode(e), implemented=e.get("implemented", 1))))
-            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else src, page=e["page"])))
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else src, page=e["page"] or e.get("where"))))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):
                 counter["form"] += 1
@@ -2223,6 +2256,14 @@ def generate():
             ida = layer_entry_ids.get(a) or next(v["id"] for (n, c), v in entry_latest.items() if n == a)
             idb = layer_entry_ids.get(b) or next(v["id"] for (n, c), v in entry_latest.items() if n == b)
             w(row("reference", dict(entry_id=ida, related_entry_id=idb, kind=kind)))
+        for k, (scode, sname, kcode, oname, cname) in enumerate(ld.get("structures", []), start=1):
+            sid = ID + k
+            ida = layer_entry_ids.get(oname) or next(v["id"] for (n, c), v in entry_latest.items() if n == oname)
+            idb = layer_entry_ids.get(cname) or next(v["id"] for (n, c), v in entry_latest.items() if n == cname)
+            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description) SELECT {sid}, {lid}, {q(scode)}, "
+              f"{q(sname)}, id, {q(STRUCTURE_DESCRIPTIONS[scode])} FROM control_structure_kind WHERE code = {q(kcode)};")
+            w(row("block_structure_part", dict(id=ID + 2 * k - 1, structure_id=sid, position=1, role="OPEN", entry_id=ida)))
+            w(row("block_structure_part", dict(id=ID + 2 * k, structure_id=sid, position=2, role="CLOSE", entry_id=idb)))
         for k, text in enumerate(ld["open_questions"], start=1):
             w(row("open_question", dict(layer_id=lid, position=k, question=text)))
         if ld.get("core"):
@@ -2247,9 +2288,14 @@ def generate():
                                         entry_latest))
         w("")
 
+    # hardware module of the monitor ROM (before the firmware that belongs to it)
+    for hm in HARDWARE_MODULES:
+        w(row("hardware_module", hm))
+    for mid, hmid, conn, notes in MACHINE_MODULES:
+        w(row("machine_hardware_module", dict(machine_id=mid, hardware_module_id=hmid, connection=conn, notes=notes)))
     # firmware and procedures (machine level)
     for fw in FIRMWARE:
-        w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"], kind=fw["kind"],
+        w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], hardware_module_id=fw["module"], code=fw["code"], name=fw["name"], kind=fw["kind"],
                                rom_range=fw["rom_range"], parse_mode=fw["parse_mode"], error_effect=fw["error_effect"],
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
                                overflow_effect=fw["overflow_effect"], state_description=fw.get("state_description"), description=fw.get("description"), notes=fw["notes"])))

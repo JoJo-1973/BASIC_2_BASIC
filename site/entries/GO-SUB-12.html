@@ -6,8 +6,8 @@
 <title>GO SUB · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,141 +35,171 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/FOR-TO-14.html" title="Previous entry (←)">‹ <span>FOR...TO</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">6 / 42</a>
 <a class="next" rel="next" href="../entries/GO-TO-11.html" title="Next entry (→)"><span>GO TO</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC 4K ROM</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/SINCLAIR_ZX80_4K.html#entries">Sinclair ZX80 BASIC (4K)</a> ›</p>
 <h1><span class="entry-name">GO SUB</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Calls the subroutine that starts at the given line; RETURN goes back to the next line.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ZX80_4K_core</code> — Sinclair ZX80 BASIC (4K ROM)</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC 4K ROM</a></dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Sinclair ZX80 BASIC (4K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">GO SUB</span> <span class="par">n</span></pre>
-  <p class="manual">In the manual (Sinclair ZX80 Operating Manual - A Course in BASIC Programming, p. Appendix II):
+  <pre class="syntax"><span class="kw">GO SUB</span> <span class="par">line</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>p. Appendix II</span></a>, p. Appendix II:
     <code>GO SUB n</code>
-</p>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">line</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><small>Range of line numbers:</small> <code>1-9999</code><br><small>missing line: the next existing line is used</small><br></td>
-      <td>Line number (also an expression). Beyond the end of the program execution stops with 0/m.</td>
+      <td><small>Range of line numbers:</small> <code>1-9999</code><br></td>
+      <td>Target line number.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#FLOW_GOSUB" class="action-code">FLOW_GOSUB</a> Subroutine call
 <small>— Accepts an expression</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/GOSUB-400010.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/GOSUB-300020.html">GOSUB</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Line)</small> <small>— Accepts an expression</small></div><div class="eq-item"><a href="../entries/GOSUB-100013.html">GOSUB</a> <small>(Program area)</small> <span class="tag">partial</span> <small>— Subroutine at the start of program area P0-P9</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200011.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/GOSUB-200057.html">GOSUB</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/GOSUB-200108.html">GOSUB</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/GOSUB-501008.html">GOSUB</a></div><div class="eq-item"><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <span class="tag">partial</span> <small>— Called when the time has elapsed.</small></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>GOSUB</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/GOSUB-400010.html">1.0</a>, <a href="../entries/GOSUB-400010.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/GOSUB-300020.html">Apple I BASIC</a>, <a href="../entries/GOSUB-300020.html">D</a>, <a href="../entries/GOSUB-300020.html">D (Huston Version)</a>, <a href="../entries/GOSUB-300020.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/GOSUB-501008.html">V1.00</a>, <a href="../entries/GOSUB-501008.html">V1.00 (Expansion Box)</a>, <a href="../entries/GOSUB-501008.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/GOSUB-501008.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/GOSUB-200011.html">1st Edition</a>, <a href="../entries/GOSUB-200011.html">2nd Edition</a>, <a href="../entries/GOSUB-200057.html">3rd Edition</a>, <a href="../entries/GOSUB-200057.html">4th Edition</a></span><span class="fam"><a href="../entries/GOSUB-200108.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/GOSUB-501008.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TIMOUT</code><span class="tag">partial</span><br><small>Called when the time has elapsed.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/TIMOUT-501079.html">V1.00</a>, <a href="../entries/TIMOUT-501079.html">V1.00 (Expansion Box)</a>, <a href="../entries/TIMOUT-501079.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/TIMOUT-501079.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/TIMOUT-501079.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOSUB</code> <small>(Line)</small><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GOSUB-100013.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOSUB</code> <small>(Program area)</small><span class="tag">partial</span><br><small>Subroutine at the start of program area P0-P9</small></td>
+        <td><span class="fam"><a href="../entries/GOSUB-100013.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#program">Program in memory</a>      <small>— action FLOW_GOSUB</small></li>
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_GOSUB</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">2 <code>VARIABLE_NOT_FOUND</code></a></td>
-      <td>A variable in the expression is not defined. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">3 <code>SUBSCRIPT_OUT_OF_RANGE</code></a></td>
-      <td>An array element in the expression has a subscript out of range. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">4 <code>OUT_OF_MEMORY</code></a></td>
-      <td>Fewer than 6 bytes free after the return address is stacked.</td></tr>
-  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#errors">6 <code>OVERFLOW</code></a></td>
-      <td>A calculation in the expression goes outside the range from -32768 to 32767. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/GO-SUB-37.html">GO SUB</a></td>
+  <tr><td><span class="kw">GO SUB</span></td>
       <td class="tokens"><code>$FB</code></td>
-      <td><code>V</code></td></tr>
+      <td><kbd>V</kbd></td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">GO SUB...RETURN subroutine call <small>in <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></small></h3>
+<p class="struct-desc"><small>Subroutine call: jumps to a routine and comes back after the call.</small></p><ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>GO SUB</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/RETURN-13.html">RETURN</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>2/m</code></td>
+      <td>A variable in the expression is not defined.</td></tr>
+  <tr><td>3</td>
+      <td><code>3/m</code></td>
+      <td>An array element in the expression has a subscript out of range.</td></tr>
+  <tr><td>4</td>
+      <td><code>4/m</code></td>
+      <td>Fewer than 6 bytes free after the return address is stacked.</td></tr>
+  <tr><td>6</td>
+      <td><code>6/m</code></td>
+      <td>A calculation in the expression goes outside the range from -32768 to 32767.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#program">Sinclair ZX80 BASIC (4K)</a></span></td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#control">Sinclair ZX80 BASIC (4K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>The line can be an expression. If there is no such line, the next line with a higher number is used; beyond the end of the program the execution stops with <samp class="answer">0/m</samp>.</li><li>If the line <code>line</code> does not exist, the next existing line is used.</li><li>Subroutines can call themselves.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">A subroutine can call itself</a></td>
+      <td><code>Yes</code></td>
+      <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Sinclair ZX80 BASIC (4K)</a></span></td></tr>
+  <tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Nested subroutine calls</a></td>
+      <td><code>Yes</code></td>
+      <td><span class="fam"><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Sinclair ZX80 BASIC (4K)</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
 <figure class="example">
-<h3>Call a subroutine</h3>  <pre>10 GO SUB 100
-20 STOP
-100 PRINT &#34;SUB&#34;
-110 RETURN</pre>
-<pre class="output" title="Expected result">SUB
-9/20</pre></figure>
+  <h4>Call a subroutine</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">GO SUB</b> 100
+20 <b class="kw">STOP</b>
+100 <b class="kw">PRINT</b> &quot;SUB&quot;
+110 <b class="kw">RETURN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">SUB</samp>
+<samp class="answer">9/20</samp></pre><figcaption>The subroutine at line 100 prints its text; after RETURN, STOP at line 20 ends the run with <samp class="answer">9/20</samp>.</figcaption>
+</figure>
 
-<h2>Notes</h2>
-<div class="md"><p>Subroutines can call themselves.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Nested subroutine calls</a>: <code>Yes</code></li>
-  <li><a href="../dialects/SINCLAIR_ZX80_4K.html#features">A subroutine can call itself</a>: <code>Yes</code></li>
-</ul>
-<h2>Related entries</h2>
-<ul><li>Closed by: <a href="../entries/RETURN-13.html">RETURN</a></li></ul>
 
 <h2>Sources</h2>
-<ul><li>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980), p. Appendix II</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC 4K ROM">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>Appendix II</span></a></td>
+      <td>Sinclair ZX80 Operating Manual - A Course in BASIC Programming, Hugo Davenport (1980)<br><small>Manual</small></td>
+      <td>Appendix II</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Sinclair ZX80 BASIC (4K)">
 <a class="prev" rel="prev" href="../entries/FOR-TO-14.html" title="Previous entry (←)">‹ <span>FOR...TO</span></a>  <a class="where" href="../dialects/SINCLAIR_ZX80_4K.html#entries">6 / 42</a>
 <a class="next" rel="next" href="../entries/GO-TO-11.html" title="Next entry (→)"><span>GO TO</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

@@ -6,8 +6,8 @@
 <title>GO TO · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,29 +35,42 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth Card BASIC October 1964">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth Card BASIC">
 <a class="prev" rel="prev" href="../entries/FOR-TO-STEP-200112.html" title="Previous entry (←)">‹ <span>FOR...TO...STEP</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">5 / 41</a>
 <a class="next" rel="next" href="../entries/GOSUB-200108.html" title="Next entry (→)"><span>GOSUB</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC October 1964</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">Dartmouth Card BASIC</a> ›</p>
 <h1><span class="entry-name">GO TO</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Jumps to a line.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_CARD_layer</code> — Card BASIC</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC October 1964</a></dd>
+  <dt>Layer</dt><dd>Card BASIC</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/GO-TO-200006.html">GO TO</a> of the previous layer.
-<br><strong>Differences:</strong> Unchanged on the cards: only the examples are rewritten in card form (single quotes, relations as words, data deck after END).</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/GO-TO-200006.html">Dartmouth BASIC, 1st edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">4th Edition</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Card BASIC</b><br><small>this page</small></td>
+    <td>Unchanged on the cards: only the examples are rewritten in card form (single quotes, relations as words, data deck after END).</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">GO TO</span> <span class="par">n</span></pre>
-  <p class="manual">In the manual (BASIC (1 October 1964), p. 11):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 11</span></a>, p. 11:
     <code>GO TO N</code>
 </p>
+
 
 
   <table class="parameters">
@@ -66,107 +79,128 @@
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>line number</td>
-      <td><code>[1, 99999]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br><small>Range of line numbers:</small> <code>1-99999</code> <span class="tag warning">to verify</span><br><small>missing line: error</small><br><small>otherwise <a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors">error</a> <code>UNDEFINED NUMBER</code></small></td>
+      <td><code>[1, 99999]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br><small>Range of line numbers:</small> <code>1-99999</code> <span class="tag warning">to verify</span><br></td>
       <td>Line number: an integer of up to five digits, written as a number (not a formula).</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#FLOW_GOTO" class="action-code">FLOW_GOTO</a> Jump to a line
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/GOTO-400009.html">GOTO</a> <small>— Line number only, no expression</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/GOTO-400009.html">GOTO</a> <small>— Line number only, no expression</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/GOTO-300013.html">GOTO</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/GOTO-300013.html">GOTO</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/GOTO-300013.html">GOTO</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/GOTO-300013.html">GOTO</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/GOTO-501002.html">GOTO</a></div><div class="eq-item"><a href="../entries/EXIT-501005.html">EXIT</a> <span class="tag">partial</span> <small>— Also removes one FOR/NEXT or GOSUB level from the stack.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/GOTO-501002.html">GOTO</a></div><div class="eq-item"><a href="../entries/EXIT-501005.html">EXIT</a> <span class="tag">partial</span> <small>— Also removes one FOR/NEXT or GOSUB level from the stack.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/GOTO-501002.html">GOTO</a></div><div class="eq-item"><a href="../entries/EXIT-501005.html">EXIT</a> <span class="tag">partial</span> <small>— Also removes one FOR/NEXT or GOSUB level from the stack.</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Line)</small> <small>— Accepts an expression</small></div><div class="eq-item"><a href="../entries/GOTO-100011.html">GOTO</a> <small>(Program area)</small> <span class="tag">partial</span> <small>— To the first line of program area P0-P9</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/GO-TO-200006.html">GO TO</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/GO-TO-200006.html">GO TO</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/GO-TO-200006.html">GO TO</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/GO-TO-200006.html">GO TO</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/GOTO-501002.html">GOTO</a></div><div class="eq-item"><a href="../entries/EXIT-501005.html">EXIT</a> <span class="tag">partial</span> <small>— Also removes one FOR/NEXT or GOSUB level from the stack.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/GO-TO-11.html">GO TO</a> <small>— Accepts an expression</small></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>GOTO</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/GOTO-300013.html">Apple I BASIC</a>, <a href="../entries/GOTO-300013.html">D</a>, <a href="../entries/GOTO-300013.html">D (Huston Version)</a>, <a href="../entries/GOTO-300013.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/GOTO-501002.html">V1.00</a>, <a href="../entries/GOTO-501002.html">V1.00 (Expansion Box)</a>, <a href="../entries/GOTO-501002.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/GOTO-501002.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/GOTO-501002.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>EXIT</code><span class="tag">partial</span><br><small>Also removes one FOR/NEXT or GOSUB level from the stack.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/EXIT-501005.html">V1.00</a>, <a href="../entries/EXIT-501005.html">V1.00 (Expansion Box)</a>, <a href="../entries/EXIT-501005.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/EXIT-501005.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/EXIT-501005.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GO TO</code></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/GO-TO-200006.html">1st Edition</a>, <a href="../entries/GO-TO-200006.html">2nd Edition</a>, <a href="../entries/GO-TO-200006.html">3rd Edition</a>, <a href="../entries/GO-TO-200006.html">4th Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOTO</code><br><small>Line number only, no expression</small></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/GOTO-400009.html">1.0</a>, <a href="../entries/GOTO-400009.html">2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GO TO</code><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GO-TO-11.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOTO</code> <small>(Line)</small><br><small>Accepts an expression</small></td>
+        <td><span class="fam"><a href="../entries/GOTO-100011.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>GOTO</code> <small>(Program area)</small><span class="tag">partial</span><br><small>To the first line of program area P0-P9</small></td>
+        <td><span class="fam"><a href="../entries/GOTO-100011.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_CARD_BASIC.html#program">Program in memory</a>      <small>— action FLOW_GOTO</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>INCORRECT_FORMAT</code></a></td>
-      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>ILLEGAL_LINE_NUMBER</code></a></td>
-      <td>The line number has the wrong form or more than five digits (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED_NUMBER</code></a></td>
-      <td>The line does not exist (<a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a>).</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#errors"><code>UNDEFINED_NUMBER</code></a></td>
-      <td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/GO-TO-200008.html">GO TO</a></td>
+  <tr><td><a class="kw" href="../entries/GO-TO-200006.html">GO TO</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>ILLEGAL LINE NUMBER</code></td>
+      <td>The line number has the wrong form or more than five digits (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>INCORRECT FORMAT</code></td>
+      <td>The statement is not written in its form (compiler listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED NUMBER</code></td>
+      <td>The line does not exist (<a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a>).</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED NUMBER</code></td>
+      <td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_GOTO</small></td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_CARD_BASIC.html#program">Dartmouth Card BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>If the line <code>n</code> does not exist, an error is reported.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
-<h3>Back to an earlier line <span class="tag warning">to verify</span></h3>  <pre>10 READ X
-20 PRINT X, X↑2
-30 GO TO 10
-99 END
+  <h4>Back to an earlier line <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">READ</b> X
+20 <b class="kw">PRINT</b> X, X↑2
+30 <b class="kw">GO TO</b> 10
+99 <b class="kw">END</b>
 1, 2, 3</pre>
-<figcaption>The example of the Teletype version rewritten for the cards (On cards; the DATA lines are the data deck after END; the power is written ↑ as on the Teletype: how it was punched is not known).
-</figcaption></figure>
-
+<figcaption>In card form: The program stops when the data are used up; the compiler of February 1965 also prints OUT OF DATA IN 10.</figcaption>
+</figure>
 
 
 <h2>Sources</h2>
-<ul><li><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964), p. 11</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth Card BASIC October 1964">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>11</span></a></td>
+      <td><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
+      <td>p. 11</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth Card BASIC">
 <a class="prev" rel="prev" href="../entries/FOR-TO-STEP-200112.html" title="Previous entry (←)">‹ <span>FOR...TO...STEP</span></a>  <a class="where" href="../dialects/DARTMOUTH_CARD_BASIC.html#entries">5 / 41</a>
 <a class="next" rel="next" href="../entries/GOSUB-200108.html" title="Next entry (→)"><span>GOSUB</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

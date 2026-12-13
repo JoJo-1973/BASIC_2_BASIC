@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinclair ZX80 BASIC 4K ROM · BASIC 2 BASIC</title>
+<title>Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,7 +37,7 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/ZX80.html">Sinclair ZX80</a> ›</p>
-<h1>Sinclair ZX80 BASIC 4K ROM</h1>
+<h1>Sinclair ZX80 BASIC (4K)</h1>
 <p class="dialect-header">
   <code>SINCLAIR_ZX80_4K</code>
  · John Grant (Nine Tiles) · 1980  · <a href="../machines/ZX80.html">Sinclair ZX80</a> (rom)</p>
@@ -46,12 +46,12 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>48</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>1</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>238</small></a>
+  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>178</small></a>
 </nav>
 
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="../lineage/family-10.html#n-SINCLAIR-4K-BASIC-ZX80">Sinclair 4K BASIC (ZX80)</a>
+<p>In the genealogy: <a href="../lineage/family-10.html#n-SINCLAIR-4K-BASIC-ZX80">Sinclair ZX80 BASIC (4K)</a>
   <small>· <a href="../lineage/family-10.html">Sinclair</a> · 1980</small></p>
 <div class="lineage-cols">
   <div><h3>Ancestors <small>0</small></h3>
@@ -119,8 +119,8 @@
 </td>
     <td>Jumps to the given line.</td>
   </tr>
-  <tr data-text="IF Executes the statement after THEN if the condition is not zero." data-entry="10">
-    <td class="name"><a href="../entries/IF-10.html">IF</a>
+  <tr data-text="IF...THEN Executes the statement after THEN if the condition is not zero." data-entry="10">
+    <td class="name"><a href="../entries/IF-THEN-10.html">IF...THEN</a>
 </td>
     <td>Executes the statement after THEN if the condition is not zero.</td>
   </tr>
@@ -347,7 +347,7 @@
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><ol class="stack">
   <li class="core"><span class="pos">1</span>
-    <strong>Sinclair ZX80 BASIC (4K ROM)</strong> <code>ZX80_4K_core</code></li>
+    <strong>Sinclair ZX80 BASIC (4K)</strong> <code>ZX80_4K_core</code></li>
 </ol>
 <p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
 </div>
@@ -357,152 +357,200 @@
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th></tr></thead>
+<th>Token</th>    <th>Used in</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/quote-1.html">&#34;</a></td>
-      <td><code>SHIFT + Y</code></td>
-<td class="tokens"><code>$01</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lparen-7.html">(</a></td>
-      <td><code>SHIFT + I</code></td>
-<td class="tokens"><code>$DA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/rparen-6.html">)</a></td>
-      <td><code>SHIFT + O</code></td>
-<td class="tokens"><code>$D9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/star-11.html">*</a></td>
-      <td><code>SHIFT + P</code></td>
-<td class="tokens"><code>$DE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/star-star-15.html">**</a></td>
-      <td><code>SHIFT + H</code></td>
-<td class="tokens"><code>$E2</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-10.html">+</a></td>
-      <td><code>SHIFT + K</code></td>
-<td class="tokens"><code>$DD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/comma-5.html">,</a></td>
-      <td><code>SHIFT + .</code></td>
-<td class="tokens"><code>$D8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-9.html">-</a></td>
-      <td><code>SHIFT + J</code></td>
-<td class="tokens"><code>$DC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-12.html">/</a></td>
-      <td><code>SHIFT + V</code></td>
-<td class="tokens"><code>$DF</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/semicolon-4.html">;</a></td>
-      <td><code>SHIFT + X</code></td>
-<td class="tokens"><code>$D7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-18.html">&lt;</a></td>
-      <td><code>SHIFT + N</code></td>
-<td class="tokens"><code>$E5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-16.html">=</a></td>
-      <td><code>SHIFT + L</code></td>
-<td class="tokens"><code>$E3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-17.html">&gt;</a></td>
-      <td><code>SHIFT + M</code></td>
-<td class="tokens"><code>$E4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-41.html">ABS</a></td>
+  <tr><td><span class="kw">&#34;</span></td>
+      <td><code>[[SHIFT]] + [[Y]]</code></td>
+<td class="tokens"><code>$01</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">(</span></td>
+      <td><code>[[SHIFT]] + [[I]]</code></td>
+<td class="tokens"><code>$DA</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
+</tr>
+  <tr><td><span class="kw">)</span></td>
+      <td><code>[[SHIFT]] + [[O]]</code></td>
+<td class="tokens"><code>$D9</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/star-33.html">*</a></td>
+      <td><code>[[SHIFT]] + [[P]]</code></td>
+<td class="tokens"><code>$DE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/star-star-31.html">**</a></td>
+      <td><code>[[SHIFT]] + [[H]]</code></td>
+<td class="tokens"><code>$E2</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/plus-35.html">+</a></td>
+      <td><code>[[SHIFT]] + [[K]]</code></td>
+<td class="tokens"><code>$DD</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">,</span></td>
+      <td><code>[[SHIFT]] + [[.]]</code></td>
+<td class="tokens"><code>$D8</code></td><td><a href="../entries/POKE-20.html">POKE</a><br><a href="../entries/PRINT-8.html">PRINT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/minus-32.html">-</a></td>
+      <td><code>[[SHIFT]] + [[J]]</code></td>
+<td class="tokens"><code>$DC</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/slash-34.html">/</a></td>
+      <td><code>[[SHIFT]] + [[V]]</code></td>
+<td class="tokens"><code>$DF</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">;</span></td>
+      <td><code>[[SHIFT]] + [[X]]</code></td>
+<td class="tokens"><code>$D7</code></td><td><a href="../entries/PRINT-8.html">PRINT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-38.html">&lt;</a></td>
+      <td><code>[[SHIFT]] + [[N]]</code></td>
+<td class="tokens"><code>$E5</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/eq-36.html">=</a></td>
+      <td><code>[[SHIFT]] + [[L]]</code></td>
+<td class="tokens"><code>$E3</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-7.html">LET</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/gt-37.html">&gt;</a></td>
+      <td><code>[[SHIFT]] + [[M]]</code></td>
+<td class="tokens"><code>$E4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/ABS-23.html">ABS</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/AND-13.html">AND</a></td>
-      <td><code>SHIFT + 2</code></td>
-<td class="tokens"><code>$E0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CHRS-42.html">CHR$</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/AND-40.html">AND</a></td>
+      <td><code>[[SHIFT]] + [[2]]</code></td>
+<td class="tokens"><code>$E0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CHRS-24.html">CHR$</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLEAR-39.html">CLEAR</a></td>
-      <td><code>X</code></td>
-<td class="tokens"><code>$FD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLS-21.html">CLS</a></td>
-      <td><code>C</code></td>
-<td class="tokens"><code>$E8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CODE-43.html">CODE</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CLEAR-18.html">CLEAR</a></td>
+      <td><code>[[X]]</code></td>
+<td class="tokens"><code>$FD</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CLS-19.html">CLS</a></td>
+      <td><code>[[C]]</code></td>
+<td class="tokens"><code>$E8</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CODE-25.html">CODE</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/CONTINUE-35.html">CONTINUE</a></td>
-      <td><code>T</code></td>
-<td class="tokens"><code>$F9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-22.html">DIM</a></td>
-      <td><code>D</code></td>
-<td class="tokens"><code>$E9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-24.html">FOR</a></td>
-      <td><code>F</code></td>
-<td class="tokens"><code>$EB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GO-SUB-37.html">GO SUB</a></td>
-      <td><code>V</code></td>
-<td class="tokens"><code>$FB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GO-TO-25.html">GO TO</a></td>
-      <td><code>G</code></td>
-<td class="tokens"><code>$EC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-36.html">IF</a></td>
-      <td><code>U</code></td>
-<td class="tokens"><code>$FA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPUT-27.html">INPUT</a></td>
-      <td><code>I</code></td>
-<td class="tokens"><code>$EE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-29.html">LET</a></td>
-      <td><code>K</code></td>
-<td class="tokens"><code>$F0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-19.html">LIST</a></td>
-      <td><code>A</code></td>
-<td class="tokens"><code>$E6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOAD-38.html">LOAD</a></td>
-      <td><code>W</code></td>
-<td class="tokens"><code>$FC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEW-32.html">NEW</a></td>
-      <td><code>Q</code></td>
-<td class="tokens"><code>$F6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-30.html">NEXT</a></td>
-      <td><code>N</code></td>
-<td class="tokens"><code>$F3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NOT-8.html">NOT</a></td>
-      <td><code>SHIFT + 1</code></td>
-<td class="tokens"><code>$DB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OR-14.html">OR</a></td>
-      <td><code>SHIFT + B</code></td>
-<td class="tokens"><code>$E1</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PEEK-44.html">PEEK</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CONTINUE-4.html">CONTINUE</a></td>
+      <td><code>[[T]]</code></td>
+<td class="tokens"><code>$F9</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DIM-17.html">DIM</a></td>
+      <td><code>[[D]]</code></td>
+<td class="tokens"><code>$E9</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">FOR</span></td>
+      <td><code>[[F]]</code></td>
+<td class="tokens"><code>$EB</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GO-SUB-12.html">GO SUB</a></td>
+      <td><code>[[V]]</code></td>
+<td class="tokens"><code>$FB</code></td><td>GO SUB...RETURN subroutine call <small>(open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GO-TO-11.html">GO TO</a></td>
+      <td><code>[[G]]</code></td>
+<td class="tokens"><code>$EC</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">IF</span></td>
+      <td><code>[[U]]</code></td>
+<td class="tokens"><code>$FA</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INPUT-9.html">INPUT</a></td>
+      <td><code>[[I]]</code></td>
+<td class="tokens"><code>$EE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LET-7.html">LET</a></td>
+      <td><code>[[K]]</code></td>
+<td class="tokens"><code>$F0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LIST-1.html">LIST</a></td>
+      <td><code>[[A]]</code></td>
+<td class="tokens"><code>$E6</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LOAD-6.html">LOAD</a></td>
+      <td><code>[[W]]</code></td>
+<td class="tokens"><code>$FC</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NEW-3.html">NEW</a></td>
+      <td><code>[[Q]]</code></td>
+<td class="tokens"><code>$F6</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NEXT-15.html">NEXT</a></td>
+      <td><code>[[N]]</code></td>
+<td class="tokens"><code>$F3</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NOT-39.html">NOT</a></td>
+      <td><code>[[SHIFT]] + [[1]]</code></td>
+<td class="tokens"><code>$DB</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/OR-41.html">OR</a></td>
+      <td><code>[[SHIFT]] + [[B]]</code></td>
+<td class="tokens"><code>$E1</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PEEK-26.html">PEEK</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/POKE-26.html">POKE</a></td>
-      <td><code>H</code></td>
-<td class="tokens"><code>$ED</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-31.html">PRINT</a></td>
-      <td><code>O</code></td>
-<td class="tokens"><code>$F4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RANDOMISE-28.html">RANDOMISE</a></td>
-      <td><code>J</code></td>
-<td class="tokens"><code>$EF</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-40.html">REM</a></td>
-      <td><code>Y</code></td>
-<td class="tokens"><code>$FE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-20.html">RETURN</a></td>
-      <td><code>B</code></td>
-<td class="tokens"><code>$E7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-45.html">RND</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/POKE-20.html">POKE</a></td>
+      <td><code>[[H]]</code></td>
+<td class="tokens"><code>$ED</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PRINT-8.html">PRINT</a></td>
+      <td><code>[[O]]</code></td>
+<td class="tokens"><code>$F4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
+      <td><code>[[J]]</code></td>
+<td class="tokens"><code>$EF</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/REM-22.html">REM</a></td>
+      <td><code>[[Y]]</code></td>
+<td class="tokens"><code>$FE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RETURN-13.html">RETURN</a></td>
+      <td><code>[[B]]</code></td>
+<td class="tokens"><code>$E7</code></td><td>GO SUB...RETURN subroutine call <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RND-27.html">RND</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-33.html">RUN</a></td>
-      <td><code>R</code></td>
-<td class="tokens"><code>$F7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SAVE-23.html">SAVE</a></td>
-      <td><code>E</code></td>
-<td class="tokens"><code>$EA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STOP-34.html">STOP</a></td>
-      <td><code>S</code></td>
-<td class="tokens"><code>$F8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STRS-46.html">STR$</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RUN-2.html">RUN</a></td>
+      <td><code>[[R]]</code></td>
+<td class="tokens"><code>$F7</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SAVE-5.html">SAVE</a></td>
+      <td><code>[[E]]</code></td>
+<td class="tokens"><code>$EA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/STOP-16.html">STOP</a></td>
+      <td><code>[[S]]</code></td>
+<td class="tokens"><code>$F8</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/STRS-28.html">STR$</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-2.html">THEN</a></td>
-      <td><code>SHIFT + 3</code></td>
-<td class="tokens"><code>$D5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TLS-47.html">TL$</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><span class="kw">THEN</span></td>
+      <td><code>[[SHIFT]] + [[3]]</code></td>
+<td class="tokens"><code>$D5</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TLS-29.html">TL$</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-3.html">TO</a></td>
-      <td><code>SHIFT + 4</code></td>
-<td class="tokens"><code>$D6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/USR-48.html">USR</a></td>
+<td class="tokens"></td><td></td>
+</tr>
+  <tr><td><span class="kw">TO</span></td>
+      <td><code>[[SHIFT]] + [[4]]</code></td>
+<td class="tokens"><code>$D6</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/USR-30.html">USR</a></td>
       <td><em>none</em></td>
-<td class="tokens"></td></tr>
+<td class="tokens"></td><td></td>
+</tr>
   </tbody>
 </table>
 </div>
@@ -520,7 +568,7 @@
       <span class="code-num">$00</span>
     </td>
     <td class="t-used" title="$01 (1) — &#34;">
-<a class="tk" href="../keywords/quote-1.html">&#34;</a>      <span class="code-num">$01</span>
+<span class="tk">&#34;</span>      <span class="code-num">$01</span>
     </td>
     <td class="t-free" title="$02 (2) — no token">
       <span class="code-num">$02</span>
@@ -582,92 +630,92 @@
       <span class="code-num">$D4</span>
     </td>
     <td class="t-used" title="$D5 (213) — THEN">
-<a class="tk" href="../keywords/THEN-2.html">THEN</a>      <span class="code-num">$D5</span>
+<a class="tk" href="../entries/IF-THEN-10.html" title="Used in IF...THEN">THEN</a>      <span class="code-num">$D5</span>
     </td>
     <td class="t-used" title="$D6 (214) — TO">
-<a class="tk" href="../keywords/TO-3.html">TO</a>      <span class="code-num">$D6</span>
+<a class="tk" href="../entries/FOR-TO-14.html" title="Used in FOR...TO">TO</a>      <span class="code-num">$D6</span>
     </td>
     <td class="t-used" title="$D7 (215) — ;">
-<a class="tk" href="../keywords/semicolon-4.html">;</a>      <span class="code-num">$D7</span>
+<a class="tk" href="../entries/PRINT-8.html" title="Used in PRINT">;</a>      <span class="code-num">$D7</span>
     </td>
     <td class="t-used" title="$D8 (216) — ,">
-<a class="tk" href="../keywords/comma-5.html">,</a>      <span class="code-num">$D8</span>
+<a class="tk" href="#keywords" data-panel title="Used in POKE, PRINT">,</a>      <span class="code-num">$D8</span>
     </td>
     <td class="t-used" title="$D9 (217) — )">
-<a class="tk" href="../keywords/rparen-6.html">)</a>      <span class="code-num">$D9</span>
+<a class="tk" href="#keywords" data-panel title="Used in ABS, CHR$, CODE, DIM, PEEK, RND and others">)</a>      <span class="code-num">$D9</span>
     </td>
     <td class="t-used" title="$DA (218) — (">
-<a class="tk" href="../keywords/lparen-7.html">(</a>      <span class="code-num">$DA</span>
+<a class="tk" href="#keywords" data-panel title="Used in ABS, CHR$, CODE, DIM, PEEK, RND and others">(</a>      <span class="code-num">$DA</span>
     </td>
     <td class="t-used" title="$DB (219) — NOT">
-<a class="tk" href="../keywords/NOT-8.html">NOT</a>      <span class="code-num">$DB</span>
+<a class="tk" href="../entries/NOT-39.html">NOT</a>      <span class="code-num">$DB</span>
     </td>
     <td class="t-used" title="$DC (220) — -">
-<a class="tk" href="../keywords/minus-9.html">-</a>      <span class="code-num">$DC</span>
+<a class="tk" href="../entries/minus-32.html">-</a>      <span class="code-num">$DC</span>
     </td>
     <td class="t-used" title="$DD (221) — +">
-<a class="tk" href="../keywords/plus-10.html">+</a>      <span class="code-num">$DD</span>
+<a class="tk" href="../entries/plus-35.html">+</a>      <span class="code-num">$DD</span>
     </td>
     <td class="t-used" title="$DE (222) — *">
-<a class="tk" href="../keywords/star-11.html">*</a>      <span class="code-num">$DE</span>
+<a class="tk" href="../entries/star-33.html">*</a>      <span class="code-num">$DE</span>
     </td>
     <td class="t-used" title="$DF (223) — /">
-<a class="tk" href="../keywords/slash-12.html">/</a>      <span class="code-num">$DF</span>
+<a class="tk" href="../entries/slash-34.html">/</a>      <span class="code-num">$DF</span>
     </td>
   </tr>
   <tr><th>E_</th>
     <td class="t-used" title="$E0 (224) — AND">
-<a class="tk" href="../keywords/AND-13.html">AND</a>      <span class="code-num">$E0</span>
+<a class="tk" href="../entries/AND-40.html">AND</a>      <span class="code-num">$E0</span>
     </td>
     <td class="t-used" title="$E1 (225) — OR">
-<a class="tk" href="../keywords/OR-14.html">OR</a>      <span class="code-num">$E1</span>
+<a class="tk" href="../entries/OR-41.html">OR</a>      <span class="code-num">$E1</span>
     </td>
     <td class="t-used" title="$E2 (226) — **">
-<a class="tk" href="../keywords/star-star-15.html">**</a>      <span class="code-num">$E2</span>
+<a class="tk" href="../entries/star-star-31.html">**</a>      <span class="code-num">$E2</span>
     </td>
     <td class="t-used" title="$E3 (227) — =">
-<a class="tk" href="../keywords/eq-16.html">=</a>      <span class="code-num">$E3</span>
+<a class="tk" href="../entries/eq-36.html">=</a>      <span class="code-num">$E3</span>
     </td>
     <td class="t-used" title="$E4 (228) — &gt;">
-<a class="tk" href="../keywords/gt-17.html">&gt;</a>      <span class="code-num">$E4</span>
+<a class="tk" href="../entries/gt-37.html">&gt;</a>      <span class="code-num">$E4</span>
     </td>
     <td class="t-used" title="$E5 (229) — &lt;">
-<a class="tk" href="../keywords/lt-18.html">&lt;</a>      <span class="code-num">$E5</span>
+<a class="tk" href="../entries/lt-38.html">&lt;</a>      <span class="code-num">$E5</span>
     </td>
     <td class="t-used" title="$E6 (230) — LIST">
-<a class="tk" href="../keywords/LIST-19.html">LIST</a>      <span class="code-num">$E6</span>
+<a class="tk" href="../entries/LIST-1.html">LIST</a>      <span class="code-num">$E6</span>
     </td>
     <td class="t-used" title="$E7 (231) — RETURN">
-<a class="tk" href="../keywords/RETURN-20.html">RETURN</a>      <span class="code-num">$E7</span>
+<a class="tk" href="../entries/RETURN-13.html">RETURN</a>      <span class="code-num">$E7</span>
     </td>
     <td class="t-used" title="$E8 (232) — CLS">
-<a class="tk" href="../keywords/CLS-21.html">CLS</a>      <span class="code-num">$E8</span>
+<a class="tk" href="../entries/CLS-19.html">CLS</a>      <span class="code-num">$E8</span>
     </td>
     <td class="t-used" title="$E9 (233) — DIM">
-<a class="tk" href="../keywords/DIM-22.html">DIM</a>      <span class="code-num">$E9</span>
+<a class="tk" href="../entries/DIM-17.html">DIM</a>      <span class="code-num">$E9</span>
     </td>
     <td class="t-used" title="$EA (234) — SAVE">
-<a class="tk" href="../keywords/SAVE-23.html">SAVE</a>      <span class="code-num">$EA</span>
+<a class="tk" href="../entries/SAVE-5.html">SAVE</a>      <span class="code-num">$EA</span>
     </td>
     <td class="t-used" title="$EB (235) — FOR">
-<a class="tk" href="../keywords/FOR-24.html">FOR</a>      <span class="code-num">$EB</span>
+<a class="tk" href="../entries/FOR-TO-14.html" title="Used in FOR...TO">FOR</a>      <span class="code-num">$EB</span>
     </td>
     <td class="t-used" title="$EC (236) — GO TO">
-<a class="tk" href="../keywords/GO-TO-25.html">GO TO</a>      <span class="code-num">$EC</span>
+<a class="tk" href="../entries/GO-TO-11.html">GO TO</a>      <span class="code-num">$EC</span>
     </td>
     <td class="t-used" title="$ED (237) — POKE">
-<a class="tk" href="../keywords/POKE-26.html">POKE</a>      <span class="code-num">$ED</span>
+<a class="tk" href="../entries/POKE-20.html">POKE</a>      <span class="code-num">$ED</span>
     </td>
     <td class="t-used" title="$EE (238) — INPUT">
-<a class="tk" href="../keywords/INPUT-27.html">INPUT</a>      <span class="code-num">$EE</span>
+<a class="tk" href="../entries/INPUT-9.html">INPUT</a>      <span class="code-num">$EE</span>
     </td>
     <td class="t-used" title="$EF (239) — RANDOMISE">
-<a class="tk" href="../keywords/RANDOMISE-28.html">RANDOMISE</a>      <span class="code-num">$EF</span>
+<a class="tk" href="../entries/RANDOMISE-21.html">RANDOMISE</a>      <span class="code-num">$EF</span>
     </td>
   </tr>
   <tr><th>F_</th>
     <td class="t-used" title="$F0 (240) — LET">
-<a class="tk" href="../keywords/LET-29.html">LET</a>      <span class="code-num">$F0</span>
+<a class="tk" href="../entries/LET-7.html">LET</a>      <span class="code-num">$F0</span>
     </td>
     <td class="t-free" title="$F1 (241) — no token">
       <span class="code-num">$F1</span>
@@ -676,40 +724,40 @@
       <span class="code-num">$F2</span>
     </td>
     <td class="t-used" title="$F3 (243) — NEXT">
-<a class="tk" href="../keywords/NEXT-30.html">NEXT</a>      <span class="code-num">$F3</span>
+<a class="tk" href="../entries/NEXT-15.html">NEXT</a>      <span class="code-num">$F3</span>
     </td>
     <td class="t-used" title="$F4 (244) — PRINT">
-<a class="tk" href="../keywords/PRINT-31.html">PRINT</a>      <span class="code-num">$F4</span>
+<a class="tk" href="../entries/PRINT-8.html">PRINT</a>      <span class="code-num">$F4</span>
     </td>
     <td class="t-free" title="$F5 (245) — no token">
       <span class="code-num">$F5</span>
     </td>
     <td class="t-used" title="$F6 (246) — NEW">
-<a class="tk" href="../keywords/NEW-32.html">NEW</a>      <span class="code-num">$F6</span>
+<a class="tk" href="../entries/NEW-3.html">NEW</a>      <span class="code-num">$F6</span>
     </td>
     <td class="t-used" title="$F7 (247) — RUN">
-<a class="tk" href="../keywords/RUN-33.html">RUN</a>      <span class="code-num">$F7</span>
+<a class="tk" href="../entries/RUN-2.html">RUN</a>      <span class="code-num">$F7</span>
     </td>
     <td class="t-used" title="$F8 (248) — STOP">
-<a class="tk" href="../keywords/STOP-34.html">STOP</a>      <span class="code-num">$F8</span>
+<a class="tk" href="../entries/STOP-16.html">STOP</a>      <span class="code-num">$F8</span>
     </td>
     <td class="t-used" title="$F9 (249) — CONTINUE">
-<a class="tk" href="../keywords/CONTINUE-35.html">CONTINUE</a>      <span class="code-num">$F9</span>
+<a class="tk" href="../entries/CONTINUE-4.html">CONTINUE</a>      <span class="code-num">$F9</span>
     </td>
     <td class="t-used" title="$FA (250) — IF">
-<a class="tk" href="../keywords/IF-36.html">IF</a>      <span class="code-num">$FA</span>
+<a class="tk" href="../entries/IF-THEN-10.html" title="Used in IF...THEN">IF</a>      <span class="code-num">$FA</span>
     </td>
     <td class="t-used" title="$FB (251) — GO SUB">
-<a class="tk" href="../keywords/GO-SUB-37.html">GO SUB</a>      <span class="code-num">$FB</span>
+<a class="tk" href="../entries/GO-SUB-12.html">GO SUB</a>      <span class="code-num">$FB</span>
     </td>
     <td class="t-used" title="$FC (252) — LOAD">
-<a class="tk" href="../keywords/LOAD-38.html">LOAD</a>      <span class="code-num">$FC</span>
+<a class="tk" href="../entries/LOAD-6.html">LOAD</a>      <span class="code-num">$FC</span>
     </td>
     <td class="t-used" title="$FD (253) — CLEAR">
-<a class="tk" href="../keywords/CLEAR-39.html">CLEAR</a>      <span class="code-num">$FD</span>
+<a class="tk" href="../entries/CLEAR-18.html">CLEAR</a>      <span class="code-num">$FD</span>
     </td>
     <td class="t-used" title="$FE (254) — REM">
-<a class="tk" href="../keywords/REM-40.html">REM</a>      <span class="code-num">$FE</span>
+<a class="tk" href="../entries/REM-22.html">REM</a>      <span class="code-num">$FE</span>
     </td>
     <td class="t-free" title="$FF (255) — no token">
       <span class="code-num">$FF</span>
@@ -3007,13 +3055,13 @@ This writes the machine code over the REM text. <small>→ No report is printed 
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 42 of 42 entries have at least one usage example.</p>
+<p><strong>Examples:</strong> 42 of 42 entries have at least one usage example; 2 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
-<script src="../static/dialect.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/dialect.js?v=1797202651"></script>
 </body>
 </html>

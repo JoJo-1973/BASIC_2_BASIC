@@ -6,8 +6,8 @@
 <title>OUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,31 +35,40 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC C">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Apple I BASIC">
 <a class="prev" rel="prev" href="../entries/OFF-300047.html" title="Previous entry (←)">‹ <span>OFF</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">20 / 57</a>
 <a class="next" rel="next" href="../entries/PLOT-300049.html" title="Next entry (→)"><span>PLOT</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC C</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC</a> ›</p>
 <h1><span class="entry-name">OUT</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D).</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>APPLE1_C_core</code> — Apple I BASIC, version C</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC C</a></dd>
-  <dt>In Apple I BASIC D</dt>
-  <dd>removed by a higher layer</dd>
-  <dt>In Apple I BASIC Huston</dt>
-  <dd>removed by a higher layer</dd>
-  <dt>In Apple I BASIC, Nelson&#39;s Patch</dt>
-  <dd>removed by a higher layer</dd>
+  <dt>Layer</dt><dd>Apple I BASIC C</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefined in a later layer: <a href="../entries/OUT-300060.html">OUT</a> — Replaced by POKE address,value (tokens $64 and $65, now a comma).</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Apple I BASIC C</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/OUT-300060.html">Apple I BASIC D</a></td>
+    <td>Removed</td>
+    <td></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">OUT</span> <span class="par">value</span> <span class="kw">TO</span> <span class="par">address</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
 
 
   <table class="parameters">
@@ -68,117 +77,137 @@
     <tr>
       <td><code class="par">value</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric expression</td>
-      <td><small>otherwise <a href="../dialects/APPLE1_BASIC_C.html#errors">error</a> <code>*** &gt;256 ERR</code></small></td>
+      <td>Whole range</td>
       <td>Between 0 and 255 inclusive (assumed as POKE).</td>
     </tr>
     <tr>
       <td><code class="par">address</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td>The decimal address; a negative value counts from the top: -2048 is $D000.</td>
+      <td>Whole range</td>
+      <td>The decimal address; a negative value counts from the top of memory.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#MEM_POKE" class="action-code">MEM_POKE</a> Write a byte to memory
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/POKE-400061.html">POKE</a> <span class="tag">partial</span> <small>— Addresses up to 32767 only</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/POKE-300063.html">POKE</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/POKE-300063.html">POKE</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/POKE-300063.html">POKE</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the NVRAM</a> <code>USB NVPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— NVRAM only.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the page memory</a> <code>USB PPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Page memory of the video chip.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the character memory</a> <code>USB CPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the NVRAM</a> <code>USB NVPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— NVRAM only.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the page memory</a> <code>USB PPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Page memory of the video chip.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the character memory</a> <code>USB CPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><a href="../entries/USB-NVPOKE-560032.html">USB NVPOKE</a> <span class="tag">partial</span> <small>— NVRAM only.</small></div><div class="eq-item"><a href="../entries/USB-PPOKE-560033.html">USB PPOKE</a> <span class="tag">partial</span> <small>— Page memory of the video chip.</small></div><div class="eq-item"><a href="../entries/USB-CPOKE-560034.html">USB CPOKE</a> <small>(By address)</small> <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div><div class="eq-item"><a href="../entries/USB-CPOKE-560034.html">USB CPOKE</a> <small>(By character and line)</small> <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the NVRAM</a> <code>USB NVPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— NVRAM only.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the page memory</a> <code>USB PPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Page memory of the video chip.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the character memory</a> <code>USB CPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/POKE-501035.html">POKE</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>Thermal Printer Interface Card Firmware, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Interactive, with a check of the byte.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (Parallel), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">Look at and change memory</a> <code>CALL (@C10F)</code> <small>COMX-35 Printer Interface Card (F&amp;M), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Interactive.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the NVRAM</a> <code>USB NVPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— NVRAM only.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the page memory</a> <code>USB PPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Page memory of the video chip.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Store a byte in the character memory</a> <code>USB CPOKE (address, value)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
- <span class="tag">partial</span> <small>— Character memory of the video chip.</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/POKE-20.html">POKE</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_255</code></a></td>
-      <td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> In this version the message says &gt;256 (corrected to &gt;255 in D). <small>Parameter: <code class="par">value</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/APPLE1_BASIC_C.html#errors"><code>GT_32767</code></a></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <small>Parameters: <code class="par">value</code>, <code class="par">address</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>POKE</code></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/POKE-300063.html">D</a>, <a href="../entries/POKE-300063.html">D (Huston Version)</a>, <a href="../entries/POKE-300063.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/POKE-501035.html">V1.00</a>, <a href="../entries/POKE-501035.html">V1.00 (Expansion Box)</a>, <a href="../entries/POKE-501035.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/POKE-501035.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/POKE-501035.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/POKE-20.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Look at and change memory</code> <code>CALL (@C10F)</code> <span class="tag mark" title="Firmware command of Thermal Printer Interface Card Firmware">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Interactive, with a check of the byte.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Look at and change memory</code> <code>CALL (@C10F)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (Parallel)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Interactive.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Look at and change memory</code> <code>CALL (@C10F)</code> <span class="tag mark" title="Firmware command of COMX-35 Printer Interface Card (F&amp;M)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Interactive.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_FM_PRINTER_CARD">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Store a byte in the NVRAM</code> <code>USB NVPOKE (address, value)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>NVRAM only.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Store a byte in the page memory</code> <code>USB PPOKE (address, value)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Page memory of the video chip.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Store a byte in the character memory</code> <code>USB CPOKE (address, value)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Character memory of the video chip.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>POKE</code><span class="tag">partial</span><br><small>Addresses up to 32767 only</small></td>
+        <td><span class="fam"><a href="../entries/POKE-400062.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB CPOKE</code> <small>(By address)</small><span class="tag">partial</span><br><small>Character memory of the video chip.</small></td>
+        <td><span class="fam"><a href="../entries/USB-CPOKE-560034.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB CPOKE</code> <small>(By character and line)</small><span class="tag">partial</span><br><small>Character memory of the video chip.</small></td>
+        <td><span class="fam"><a href="../entries/USB-CPOKE-560034.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB NVPOKE</code><span class="tag">partial</span><br><small>NVRAM only.</small></td>
+        <td><span class="fam"><a href="../entries/USB-NVPOKE-560032.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB PPOKE</code><span class="tag">partial</span><br><small>Page memory of the video chip.</small></td>
+        <td><span class="fam"><a href="../entries/USB-PPOKE-560033.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/OUT-300059.html">OUT</a></td>
+  <tr><td><span class="kw">OUT</span></td>
       <td class="tokens"><code>$64</code></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-300049.html">TO</a></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">TO</span></td>
       <td class="tokens"><code>$57</code><br><code>$65</code> <small>in OUT</small></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Write a byte <span class="tag warning">to verify</span></h3>  <pre>OUT 55 TO 4</pre>
-<figcaption>Version C: OUT value TO address, the POKE of D (same tokens). Stores 55 in location 4.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>*** &gt;256 ERR</code></td>
+      <td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> In this version the message says &gt;256 (corrected to &gt;255 in D). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>—</td>
+      <td><code>*** &gt;32767 ERR</code></td>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>Known only from the disassembly 01 <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>: the same tokens $64 and $65 and the same code as POKE in D.</p></div>
-<h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/INP-300026.html">INP</a></li></ul>
+<ol class="form-notes"><li>Documented only in <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>: it does the same as POKE in D, with another syntax.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Write a byte <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">OUT</b> 55 <b class="kw">TO</b> 4</pre>
+<figcaption>Version C: OUT value TO address, the POKE of D (same tokens). Stores 55 in location 4.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC C">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a></td>
+      <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
+      <td><span class="tag warning">page missing</span></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Apple I BASIC">
 <a class="prev" rel="prev" href="../entries/OFF-300047.html" title="Previous entry (←)">‹ <span>OFF</span></a>  <a class="where" href="../dialects/APPLE1_BASIC_C.html#entries">20 / 57</a>
 <a class="next" rel="next" href="../entries/PLOT-300049.html" title="Next entry (→)"><span>PLOT</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

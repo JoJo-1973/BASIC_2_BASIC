@@ -6,8 +6,8 @@
 <title>RETURN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,157 +35,199 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (3rd Edition)">
-<a class="prev" rel="prev" href="../entries/RESTORE-200044.html" title="Previous entry (←)">‹ <span>RESTORE</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd Edition) · 19 / 44</a>
-<a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry (→)"><span>STOP</span> ›</a></nav>
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th Edition)">
-<a class="prev" rel="prev" href="../entries/RESTORE-200066.html" title="Previous entry (←)">‹ <span>RESTORE</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition) · 25 / 54</a>
-<a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry (→)"><span>STOP</span> ›</a></nav>
+<nav class="entry-nav entry-nav-top entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC 3rd Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/RESTORE-200044.html" title="Previous entry">‹ <span>RESTORE</span></a></td>
+    <td class="pos">19 / 44</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry"><span>STOP</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/RESTORE-200066.html" title="Previous entry">‹ <span>RESTORE</span></a></td>
+    <td class="pos">25 / 54</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry"><span>STOP</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd Edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC 3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a> ›</p>
 <h1><span class="entry-name">RETURN</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Goes back to the statement after the last GOSUB.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_3ED_layer</code> — Dartmouth BASIC, 3rd edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC (3rd Edition)</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 3rd edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC 3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/RETURN-200012.html">RETURN</a> of the previous layer.
-<br><strong>Differences:</strong> The error is now RETURN BEFORE GOSUB, at run time.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/RETURN-200012.html">Dartmouth BASIC, 1st edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 3rd edition</b><br><small>this page</small></td>
+    <td>The error is now RETURN BEFORE GOSUB, at run time.</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">RETURN</span></pre>
-  <p class="manual">In the manual (BASIC Language Reference Manual (June 1965, rev. January 1967), p. 28):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 28</span></a>, p. 28:
     <code>RETURN</code>
 </p>
 
 
 
-  <h3>Equivalents in other dialects</h3>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#FLOW_RETURN" class="action-code">FLOW_RETURN</a> Return from subroutine
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/RETURN-400052.html">RETURN</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/RETURN-400011.html">RETURN</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/RETURN-300021.html">RETURN</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/RETURN-300021.html">RETURN</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/RETURN-300021.html">RETURN</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/RETURN-300021.html">RETURN</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/RETURN-501009.html">RETURN</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/RETURN-501009.html">RETURN</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/RETURN-501009.html">RETURN</a></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/RETURN-100014.html">RETURN</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/RETURN-200012.html">RETURN</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/RETURN-200012.html">RETURN</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/RETURN-200109.html">RETURN</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/RETURN-501009.html">RETURN</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/RETURN-13.html">RETURN</a></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>RETURN</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/RETURN-400011.html">1.0</a>, <a href="../entries/RETURN-400052.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/RETURN-300021.html">Apple I BASIC</a>, <a href="../entries/RETURN-300021.html">D</a>, <a href="../entries/RETURN-300021.html">D (Huston Version)</a>, <a href="../entries/RETURN-300021.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/RETURN-100014.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/RETURN-501009.html">V1.00</a>, <a href="../entries/RETURN-501009.html">V1.00 (Expansion Box)</a>, <a href="../entries/RETURN-501009.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/RETURN-501009.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/RETURN-200012.html">1st Edition</a>, <a href="../entries/RETURN-200012.html">2nd Edition</a></span><span class="fam"><a href="../entries/RETURN-200109.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/RETURN-501009.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/RETURN-13.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_BASIC_3.html#program">Program in memory</a> <small>(Dartmouth BASIC (3rd Edition))</small>, <a href="../dialects/DARTMOUTH_BASIC_4.html#program">Program in memory</a> <small>(Dartmouth BASIC (4th Edition))</small>      <small>— action FLOW_RETURN</small></li>
-  <li><a href="../dialects/DARTMOUTH_BASIC_3.html#control">Loops and subroutines in memory</a> <small>(Dartmouth BASIC (3rd Edition))</small>, <a href="../dialects/DARTMOUTH_BASIC_4.html#control">Loops and subroutines in memory</a> <small>(Dartmouth BASIC (4th Edition))</small>      <small>— action FLOW_RETURN</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_3.html#errors"><code>RETURN_BEFORE_GOSUB</code></a> <small>(Dartmouth BASIC (3rd Edition))</small></td>
-      <td>RETURN with no GOSUB to go back to.</td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>RETURN_BEFORE_GOSUB</code></a> <small>(Dartmouth BASIC (4th Edition))</small></td>
-      <td>RETURN with no GOSUB to go back to.</td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/RETURN-200016.html">RETURN</a></td>
+  <tr><td><a class="kw" href="../entries/RETURN-200012.html">RETURN</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
+<h2>Structures</h2>
+<h3 class="struct-title">GOSUB...RETURN subroutine call <small>in <b>Dartmouth BASIC</b> <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_4.html">4th Edition</a></small></h3>
+<ol class="block-structure">
+  <li><span class="role">open</span>
+<a href="../entries/GOSUB-200057.html">GOSUB</a></li>
+  <li><span class="role">close</span>
+<strong>RETURN</strong></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>RETURN BEFORE GOSUB</code></td>
+      <td>RETURN with no GOSUB to go back to.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_RETURN</small></td>
+    <td>All the dialects of the entry</td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_RETURN</small></td>
+    <td>All the dialects of the entry</td>
+  </tr>
+  </tbody>
+</table>
+
+
 <h2>Examples</h2>
 <figure class="example">
-<h3>Two calls</h3>  <pre>10 GOSUB 100
-20 GOSUB 100
-30 GO TO 999
-100 PRINT &#34;HELLO&#34;
-110 RETURN
-999 END</pre>
-<pre class="output" title="Expected result">HELLO
-HELLO</pre></figure>
+  <h4>Two calls</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">GOSUB</b> 100
+20 <b class="kw">GOSUB</b> 100
+30 <b class="kw">GO TO</b> 999
+100 <b class="kw">PRINT</b> &quot;HELLO&quot;
+110 <b class="kw">RETURN</b>
+999 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">HELLO</samp>
+<samp class="answer">HELLO</samp></pre><figcaption>The same subroutine is called twice; each RETURN goes back to the line after its own GOSUB.</figcaption>
+</figure>
 <figure class="example">
-<h3>GCD of three numbers</h3>  <pre>10 PRINT &#34;A&#34;, &#34;B&#34;, &#34;C&#34;, &#34;GCD&#34;
-20 READ A, B, C
-30 LET X = A
-40 LET Y = B
-50 GOSUB 200
-60 LET X = G
-70 LET Y = C
-80 GOSUB 200
-90 PRINT A, B, C, G
+  <h4>GCD of three numbers</h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> &quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;GCD&quot;
+20 <b class="kw">READ</b> A, B, C
+30 <b class="kw">LET</b> X = A
+40 <b class="kw">LET</b> Y = B
+50 <b class="kw">GOSUB</b> 200
+60 <b class="kw">LET</b> X = G
+70 <b class="kw">LET</b> Y = C
+80 <b class="kw">GOSUB</b> 200
+90 <b class="kw">PRINT</b> A, B, C, G
 100 GOTO 20
-110 DATA 60, 90, 120
-120 DATA 38456, 64872, 98765
-200 LET Q = INT(X/Y)
-210 LET R = X - Q*Y
-220 IF R = 0 THEN 300
-230 LET X = Y
-240 LET Y = R
+110 <b class="kw">DATA</b> 60, 90, 120
+120 <b class="kw">DATA</b> 38456, 64872, 98765
+200 <b class="kw">LET</b> Q = <b class="kw">INT</b>(X/Y)
+210 <b class="kw">LET</b> R = X - Q*Y
+220 <b class="kw">IF</b> R = 0 <b class="kw">THEN</b> 300
+230 <b class="kw">LET</b> X = Y
+240 <b class="kw">LET</b> Y = R
 250 GOTO 200
-300 LET G = Y
-310 RETURN
-999 END</pre>
-<pre class="output" title="Expected result">A              B              C              GCD
- 60             90             120            30
- 38456          64872          98765          1
-
-OUT OF DATA IN  20</pre><figcaption>From the DTSS-Win simulator files (LIB/GCD3NO). The same subroutine called twice: GCD 30, then 1. Output checked on DTSS-Win (compiler of February 1965).
-<small>Source: DTSS-Win simulator, LIB/GCD3NO.</small></figcaption></figure>
-
+300 <b class="kw">LET</b> G = Y
+310 <b class="kw">RETURN</b>
+999 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">A              B              C              GCD</samp>
+<samp class="answer"> 60             90             120            30</samp>
+<samp class="answer"> 38456          64872          98765          1</samp>
+<samp class="answer"></samp>
+<samp class="answer">OUT OF DATA IN  20</samp></pre><figcaption>The same subroutine called twice: GCD 30, then 1. <small>Source: DTSS-Win simulator, LIB/GCD3NO.</small></figcaption>
+</figure>
 
 
 <h2>Sources</h2>
-<ul><li><a href="https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf">BASIC Language Reference Manual (June 1965, rev. January 1967)</a>, General Electric (1967), p. 28</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (3rd Edition)">
-<a class="prev" rel="prev" href="../entries/RESTORE-200044.html" title="Previous entry (←)">‹ <span>RESTORE</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC (3rd Edition) · 19 / 44</a>
-<a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry (→)"><span>STOP</span> ›</a></nav>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th Edition)">
-<a class="prev" rel="prev" href="../entries/RESTORE-200066.html" title="Previous entry (←)">‹ <span>RESTORE</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition) · 25 / 54</a>
-<a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry (→)"><span>STOP</span> ›</a></nav>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>28</span></a></td>
+      <td><a href="https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf">BASIC Language Reference Manual (June 1965, rev. January 1967)</a>, General Electric (1967)<br><small>Manual</small></td>
+      <td>p. 28</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
+  <table>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_3.html#entries">Dartmouth BASIC 3rd Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/RESTORE-200044.html" title="Previous entry">‹ <span>RESTORE</span></a></td>
+    <td class="pos">19 / 44</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry"><span>STOP</span> ›</a></td>
+  </tr>
+  <tr>
+    <td class="dia"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a></td>
+    <td class="pv"><a class="prev" rel="prev" href="../entries/RESTORE-200066.html" title="Previous entry">‹ <span>RESTORE</span></a></td>
+    <td class="pos">25 / 54</td>
+    <td class="nx"><a class="next" rel="next" href="../entries/STOP-200041.html" title="Next entry"><span>STOP</span> ›</a></td>
+  </tr>
+  </table>
+</nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

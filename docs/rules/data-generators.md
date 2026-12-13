@@ -20,6 +20,11 @@ cap: 15 KB
 - Changes made directly in Letos must be copied into `data/` before running it again, or they are lost.
 - Structural changes are made in `schema.sql`, never by hand in Letos (see `docs/rules/project-rules.md`).
 
+## Generators that are not dialects
+
+- Block structures are written by each dialect generator in its own block (tables `block_structure`, `block_structure_part`; `docs/schema/control-structures.md`); the transitional converter was removed on 2026-12-13.
+- `data/lineage.py` (owner Tassonomia) loads the lineage after the dialects.
+
 ## Tables read from a ROM
 
 - A table read from a ROM to generate data is kept in `data/sources/<system>/` as a CSV, with the analysis notes next to it (example: `COMX_SB_usb_command_table.csv`).

@@ -6,8 +6,8 @@
 <title>DEF · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,29 +35,42 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/DATA-200065.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">4 / 54</a>
 <a class="next" rel="next" href="../entries/DIM-200013.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a> ›</p>
 <h1><span class="entry-name">DEF</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Defines a function FNA to FNZ with one argument.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_4ED_layer</code> — Dartmouth BASIC, 4th edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 4th edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/DEF-200008.html">DEF</a> of the previous layer.
-<br><strong>Differences:</strong> Functions without argument, and functions of several lines ended by FNEND.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/DEF-200008.html">Dartmouth BASIC, 1st edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a></span><span class="fam"><a href="../dialects/DARTMOUTH_CARD_BASIC.html">Dartmouth Card BASIC</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 4th edition</b><br><small>this page</small></td>
+    <td>Functions without argument, and functions of several lines ended by FNEND.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>One line</h2>
   <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">letter</span><span class="meta">[</span><span class="lit">(</span><span class="par">argument</span><span class="lit">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">formula</span></pre>
-  <p class="manual">In the manual (BASIC, 4th Edition (January 1968), p. 46-48):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 46-48</span></a>, p. 46-48:
     <code>DEF FNA(X) = formula</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -66,48 +79,32 @@
     <tr>
       <td><code class="par">letter</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>function letter</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A to Z.</td>
     </tr>
     <tr>
       <td><code class="par">argument</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>variable</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Optional: <code>DEF FNA = 3.1416*R↑2</code>.</td>
     </tr>
     <tr>
       <td><code class="par">formula</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Any formula; other variables take their values at the time of the call.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#FN_DEFINE" class="action-code">FN_DEFINE</a> Define a function
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/DEF-400060.html">DEF</a> <small>— One numeric parameter</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Several lines</h2>
-<div class="md"><p>The lines that follow compute the result and give it to FNx (<code>LET FNA = ...</code>); FNEND ends the definition.</p></div>  <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">letter</span><span class="meta">[</span><span class="lit">(</span><span class="par">argument</span><span class="lit">)</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (BASIC, 4th Edition (January 1968), p. 46-48):
+  <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">letter</span><span class="meta">[</span><span class="lit">(</span><span class="par">argument</span><span class="lit">)</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 46-48</span></a>, p. 46-48:
     <code>DEF FNA(X)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
@@ -116,113 +113,164 @@
     <tr>
       <td><code class="par">letter</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>function letter</td>
-      <td></td>
+      <td>Whole range</td>
       <td>A to Z.</td>
     </tr>
     <tr>
       <td><code class="par">argument</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>variable</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Optional.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#FN_DEFINE" class="action-code">FN_DEFINE</a> Define a function
-<small>— Several lines, ended by FNEND</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/DEF-400060.html">DEF</a> <small>— One numeric parameter</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/DEF-200008.html">DEF</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Casio FX-700P BASIC, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_BASIC_4.html#control">Loops and subroutines in memory</a>      <small>— action FN_DEFINE</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>NESTED_DEF</code></a></td>
-      <td>A DEF inside a function of several lines. <small>Form: Several lines.</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNFINISHED_DEF</code></a></td>
-      <td>No FNEND. <small>Form: Several lines.</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
-      <td>The formula is not written correctly. <small>Parameter: <code class="par">formula</code>.</small> <small>Form: One line.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
-      <td>The formula uses an FN function that is never defined. <small>Parameter: <code class="par">formula</code>.</small> <small>Form: One line.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>TOO_COMPLICATED</code></a></td>
-      <td>Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a> <small>Parameter: <code class="par">formula</code>.</small> <small>Form: One line.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>MISMATCHED_STRING</code></a></td>
-      <td>A string where a number is wanted. <small>Parameter: <code class="par">formula</code>.</small> <small>Form: One line.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">One line</h3>  <div class="action">
+    <p><a href="../actions.html#FN_DEFINE" class="action-code">FN_DEFINE</a> Define a function
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>DEF</code></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/DEF-200008.html">1st Edition</a>, <a href="../entries/DEF-200008.html">2nd Edition</a>, <a href="../entries/DEF-200008.html">3rd Edition</a></span><span class="fam"><a href="../entries/DEF-200008.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DEF FN</code><br><small>One numeric parameter</small></td>
+        <td><span class="fam"><a href="../entries/DEF-FN-400061.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Several lines</h3>  <div class="action">
+    <p><a href="../actions.html#FN_DEFINE" class="action-code">FN_DEFINE</a> Define a function
+<small>— Several lines, ended by FNEND</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>DEF</code></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/DEF-200008.html">1st Edition</a>, <a href="../entries/DEF-200008.html">2nd Edition</a>, <a href="../entries/DEF-200008.html">3rd Edition</a></span><span class="fam"><a href="../entries/DEF-200008.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>DEF FN</code><br><small>One numeric parameter</small></td>
+        <td><span class="fam"><a href="../entries/DEF-FN-400061.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/DEF-200011.html">DEF</a></td>
+  <tr><td><a class="kw" href="../entries/DEF-200008.html">DEF</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/FN-200012.html">FN</a></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/FN-200025.html">FN</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-200034.html">=</a></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/eq-200032.html">=</a></td>
       <td class="tokens"></td>
       <td></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Several lines <span class="tag warning">to verify</span></h3>  <pre>10 DEF FNM(X)
-20 LET FNM = X
-30 IF X &gt;= 0 THEN 50
-40 LET FNM = -X
-50 FNEND
-60 PRINT FNM(-4)
-70 END</pre>
-<pre class="output" title="Expected result">4</pre><figcaption>
-<small>Form: Several lines.</small></figcaption></figure>
-<figure class="example">
-<h3>No argument <span class="tag warning">to verify</span></h3>  <pre>10 LET R = 2
-20 DEF FNA = 3.1416*R↑2
-30 PRINT FNA
-40 END</pre>
-<pre class="output" title="Expected result">12.5664</pre><figcaption>
-<small>Form: One line.</small></figcaption></figure>
+<h2>Structures</h2>
+<h3 class="struct-title">DEF...FNEND multi-line function <small>in <a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></small></h3>
+<ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>DEF</strong> <small>(several lines)</small></li>
+  <li><span class="role">close</span>
+<a href="../entries/FNEND-200072.html">FNEND</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>EXPRESSION TOO COMPLICATED</code></td>
+      <td><span class="tag">One line</span> Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a></td></tr>
+  <tr><td>—</td>
+      <td><code>ILLEGAL FORMULA</code></td>
+      <td><span class="tag">One line</span> The formula is not written correctly.</td></tr>
+  <tr><td>—</td>
+      <td><code>MISMATCHED STRING OPERATION</code></td>
+      <td><span class="tag">One line</span> A string where a number is wanted.</td></tr>
+  <tr><td>—</td>
+      <td><code>NESTED DEF</code></td>
+      <td><span class="tag">Several lines</span> A DEF inside a function of several lines.</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED FUNCTION FN</code></td>
+      <td><span class="tag">One line</span> The formula uses an FN function that is never defined.</td></tr>
+  <tr><td>—</td>
+      <td><code>UNFINISHED DEF</code></td>
+      <td><span class="tag">Several lines</span> No FNEND.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FN_DEFINE</small></td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html#control">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Multi-line DEFs cannot be nested, and no jump may enter or leave them <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 48.</span></a> Whether a function can have more than one argument is to be checked in the manual.</p></div>
-<h2>Related entries</h2>
-<ul><li>Closed by: <a href="../entries/FNEND-200072.html">FNEND</a></li></ul>
+<ol class="form-notes"><li><span class="tag">Several lines</span> The lines that follow compute the result and give it to FNx (<code>LET FNA = ...</code>); FNEND ends the definition.</li><li>Multi-line DEFs cannot be nested, and no jump may enter or leave them <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 48.</span></a> Whether a function can have more than one argument is to be checked in the manual.</li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">One line</h3><figure class="example">
+  <h4>No argument <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">LET</b> R = 2
+20 <b class="kw">DEF</b> FNA = 3.1416*R↑2
+30 <b class="kw">PRINT</b> FNA
+40 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">12.5664</samp></pre><figcaption>A function can have no argument: FNA gives the area of a circle with the current R.</figcaption>
+</figure>
+<h3 class="ex-form">Several lines</h3><figure class="example">
+  <h4>Several lines <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">DEF</b> FNM(X)
+20 <b class="kw">LET</b> FNM = X
+30 <b class="kw">IF</b> X &gt;= 0 <b class="kw">THEN</b> 50
+40 <b class="kw">LET</b> FNM = -X
+50 <b class="kw">FNEND</b>
+60 <b class="kw">PRINT</b> FNM(-4)
+70 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">4</samp></pre><figcaption>A function of several lines ends with FNEND and returns the value given to its name: ABS of -4 is 4.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968), p. 46-48</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>46-48</span></a></td>
+      <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
+      <td>p. 46-48</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/DATA-200065.html" title="Previous entry (←)">‹ <span>DATA</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">4 / 54</a>
 <a class="next" rel="next" href="../entries/DIM-200013.html" title="Next entry (→)"><span>DIM</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

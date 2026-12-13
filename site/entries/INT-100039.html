@@ -6,8 +6,8 @@
 <title>INT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,8 +43,8 @@
 <h1><span class="entry-name">INT</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>Largest integer not greater than the argument.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
@@ -52,9 +52,10 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">INT</span> <span class="par">x</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 61):
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 61</span></a>, p. 61:
     <code>INT x</code>
 </p>
+
 
   <p><strong>Returns:</strong> Real number</p>
 
@@ -64,85 +65,92 @@
     <tr>
       <td><code class="par">x</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
+      <td>Whole range</td>
       <td>Constant, variable or numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: <code>SIN A+B</code> is <code>(SIN A)+B</code>.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#MATH_INT" class="action-code">MATH_INT</a> Integer part
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/INT-400023.html">INT</a> <small>— Rounds down: INT(-1.5) = -2</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/INT-400023.html">INT</a> <small>— Rounds down: INT(-1.5) = -2</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/INT-501044.html">INT</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/INT-501044.html">INT</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/INT-501044.html">INT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/INT-200024.html">INT</a> <span class="tag">partial</span> <small>— Truncation towards zero, not the floor</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/INT-200024.html">INT</a> <span class="tag">partial</span> <small>— Truncation towards zero, not the floor</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/INT-200049.html">INT</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/INT-200049.html">INT</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/INT-200024.html">INT</a> <span class="tag">partial</span> <small>— Truncation towards zero, not the floor</small></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/INT-501044.html">INT</a></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">3 <code>MATHEMATICAL</code></a></td>
-      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <small>Parameter: <code class="par">x</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>INT</code></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/INT-501044.html">V1.00</a>, <a href="../entries/INT-501044.html">V1.00 (Expansion Box)</a>, <a href="../entries/INT-501044.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/INT-501044.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/INT-200049.html">3rd Edition</a>, <a href="../entries/INT-200049.html">4th Edition</a></span><span class="fam"><a href="../entries/INT-501044.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INT</code><span class="tag">partial</span><br><small>Truncation towards zero, not the floor</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/INT-200024.html">1st Edition</a>, <a href="../entries/INT-200024.html">2nd Edition</a></span><span class="fam"><a href="../entries/INT-200024.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>INT</code><br><small>Rounds down: INT(-1.5) = -2</small></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/INT-400023.html">1.0</a>, <a href="../entries/INT-400023.html">2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/INT-100041.html">INT</a></td>
+  <tr><td><span class="kw">INT</span></td>
       <td class="tokens"><code>$8A</code></td>
-      <td><code>F + V</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>F</kbd> + <kbd>V</kbd> <small>(Casio FX-700P)</small><br>None <small>(Casio PB-100, Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
   </tbody>
 </table>
 
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>3</td>
+      <td><code>ERR3</code></td>
+      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+
+
 <h2>Examples</h2>
 <figure class="example">
-<h3>Integer part <span class="tag warning">to verify</span></h3>  <pre>INT (7800/96)</pre>
-<pre class="output" title="Expected result">81</pre><figcaption>
-<small>Source: FX-700P Instruction Manual, 20.</small></figcaption></figure>
-
+  <h4>Integer part <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">INT</b> (7800/96)</pre>
+<pre class="dialogue"><code class="typed">INT (7800/96)</code>
+<samp class="answer">81</samp></pre><figcaption>INT drops the decimal part of 81.25. <small>Source: FX-700P Instruction Manual, 20.</small></figcaption>
+</figure>
 
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 61</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>61</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 61</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/FRAC-100040.html" title="Previous entry (←)">‹ <span>FRAC</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">32 / 58</a>
 <a class="next" rel="next" href="../entries/KEY-100024.html" title="Next entry (→)"><span>KEY</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

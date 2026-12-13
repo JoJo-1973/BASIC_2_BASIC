@@ -10,9 +10,9 @@ cap: 15 KB
 
 ## Token codes panel
 
-- One grid per machine: bytes `$00-$FF` in 16 columns, like the character codes; only the rows in use; the keyword (linked) in the cell.
+- One grid per machine: bytes `$00-$FF` in 16 columns, like the character codes; only the rows in use; the keyword in the cell (a link to its entry when it has one).
 - `x n` when the byte is used n times depending on the context; the contexts are in the tooltip.
-- The site shows all the tokens of a keyword, one per line, each with its context (keywords table of the dialect, keywords of an entry, keyword page, search index).
+- The site shows all the tokens of a keyword, one per line, each with its context (keywords table of the dialect, keywords of an entry, search index).
 - A cell whose keyword is used only by entries with `implemented = 0` is hatched with a dashed red border (legend). Such entries also have a "not implemented" tag and a note in the entry, the entry list and the keyword table, and the keyword page marks them.
 
 ## Screen codes panel (`#screens`)

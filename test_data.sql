@@ -302,6 +302,8 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) VALUES (301, 4, 'F
 INSERT INTO form_action (form_id, action_id, coverage) VALUES (311, 7, 'FULL');
 
 -- reference
-INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (2, 3, 'OPENS_BLOCK');
+INSERT INTO block_structure (id, layer_id, code, name, kind_id) VALUES (1, 1, 'FOR_NEXT', 'FOR...NEXT loop', (SELECT id FROM control_structure_kind WHERE code = 'FOR'));
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id) VALUES (1, 1, 1, 'OPEN', 2);
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id) VALUES (2, 1, 2, 'CLOSE', 3);
 
 COMMIT;

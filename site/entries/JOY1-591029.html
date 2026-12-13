@@ -6,8 +6,8 @@
 <title>JOY1 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -44,7 +44,7 @@
 <div class="subtitle md"><p>Value of joystick 1 (see the table <em>Joystick values</em>).</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd><code>COMX35_FM_V200_layer</code> — F&amp;M BASIC V2.00</dd>
+  <dt>Layer</dt><dd>F&amp;M BASIC V2.00</dd>
   <dt>Dialects</dt><dd><a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
 </dl>
 
@@ -52,65 +52,95 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">JOY1</span></pre>
-  <p class="manual">In the manual (F&amp;M BASIC V2.00 manual (FMBasicManual.pdf)):
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-30">[30]<span class="ref-tip"><b>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf)</b><br>F&amp;M · F&amp;M<br>p. p. 1-4</span></a>, p. p. 1-4:
     <code>JOY1</code>
 </p>
+
 
   <p><strong>Returns:</strong> Integer <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_JOYSTICK" class="action-code">IO_JOYSTICK</a> Read a joystick
 <small>— Joystick 1.</small></p>
-    <ul class="equivalents">
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read a joystick</a> <code>USB JOY (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick A</a> <code>USB JOYA</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick B</a> <code>USB JOYB</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read a joystick</a> <code>USB JOY (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick A</a> <code>USB JOYA</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick B</a> <code>USB JOYB</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/USB-JOY-560021.html">USB JOY</a></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">Read a joystick</a> <code>USB JOY (x)</code> <small>Superboard Firmware V2.0 (FW Build 200), COMX-35</small><span class="evm evm-manual" title="Stated by a source, not tested">M</span>
-</div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick A</a> <code>USB JOYA</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div><div class="eq-item"><span class="tag mark" title="Firmware command">F</span> <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">Read joystick B</a> <code>USB JOYB</code> <small>Superboard Firmware V1.0, COMX-35</small><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span>
- <span class="tag">partial</span> <small>— Inferred from the name of the word and the V1.2 firmware: da verificare.</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair 8K BASIC 2.0 2.0 (8K), Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, Casio FX-700P BASIC, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth BASIC (4th Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>Read a joystick</code> <code>USB JOY (x)</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Read joystick A</code> <code>USB JOYA</code> <span class="tag mark" title="Firmware command of Superboard Firmware V1.0">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Inferred from the name of the word and the V1.2 firmware: da verificare.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.04 (High Speed Direct Connect)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Read joystick B</code> <code>USB JOYB</code> <span class="tag mark" title="Firmware command of Superboard Firmware V1.0">F</span><span class="tag">partial</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>Inferred from the name of the word and the V1.2 firmware: da verificare.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../machines/COMX35.html#fw-COMX35_USB_CARD_V10">V1.04 (High Speed Direct Connect)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>USB JOY</code></td>
+        <td><span class="fam"><a href="../entries/USB-JOY-560021.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/JOY1-590035.html">JOY1</a></td>
+  <tr><td><span class="kw">JOY1</span></td>
       <td class="tokens"><code>$19</code></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
 
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
+
+
 <h2>Notes</h2>
-<div class="md"><p>Number 25 in the manual's word list (LIJST 2); handler at <code>$64DB</code> in the word table of the program (read in the image). Stored in a program as <code>USR (@64DB)</code> (INFERRED, see the layer notes).</p></div>
+<ol class="form-notes"><li>Number 25 in the manual's word list (LIJST 2). Stored in a program as a <code>USR</code> of the handler of the word (INFERRED, see the layer notes).</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Use joystick 1 <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">JOY1</pre>
+<figcaption>Use joystick 1.</figcaption>
+</figure>
+
+<h2>Related entries</h2>
+<h3>Same action in the same dialect</h3>
+<table class="related"><tr><td><a href="../entries/JOY2-591030.html">JOY2</a></td><td><a href="../actions.html#IO_JOYSTICK" class="action-code">IO_JOYSTICK</a></td></tr>
+</table>
 
 <h2>Sources</h2>
-<ul><li>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf), F&amp;M, p. p. 1-4</li><li>F&amp;M BASIC V2.00 memory image f&amp;m.basic.bin, F&amp;M, p. word table $4BC7</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-30">[30]<span class="ref-tip"><b>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf)</b><br>F&amp;M · F&amp;M<br>p. 1-4</span></a></td>
+      <td>F&amp;M BASIC V2.00 manual (FMBasicManual.pdf), F&amp;M<br><small>Manual</small></td>
+      <td>p. 1-4</td></tr>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-31">[31]<span class="ref-tip"><b>F&amp;M BASIC V2.00 memory image f&amp;m.basic.bin</b><br>F&amp;M · Emma 02 project (data/Comx/F&amp;M EPROM Switchboard)<br>word table $4BC7</span></a></td>
+      <td>F&amp;M BASIC V2.00 memory image f&amp;m.basic.bin, F&amp;M</td>
+      <td>word table $4BC7</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of F&amp;M BASIC V2.00">
 <a class="prev" rel="prev" href="../entries/INUM-501045.html" title="Previous entry (←)">‹ <span>INUM</span></a>  <a class="where" href="../dialects/COMX35_FM_BASIC_V200.html#entries">89 / 123</a>
 <a class="next" rel="next" href="../entries/JOY2-591030.html" title="Next entry (→)"><span>JOY2</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

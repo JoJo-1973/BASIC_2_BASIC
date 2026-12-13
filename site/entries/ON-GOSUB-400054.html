@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ON...GOSUB · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/NULL-400065.html" title="Previous entry (←)">‹ <span>NULL</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">17 / 66</a>
+<a class="next" rel="next" href="../entries/ON-GOTO-400053.html" title="Next entry (→)"><span>ON...GOTO</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">Altair BASIC 2.0 (8K)</a> ›</p>
+<h1><span class="entry-name">ON...GOSUB</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Calls the subroutine at the n-th line of a list; RETURN comes back after the ON statement.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Altair BASIC 2.0 (8K)</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></dd>
+</dl>
+
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">ON</span> <span class="par">index</span> <span class="kw">GOSUB</span> <span class="par">line_list</span><span class="meta">[</span>,<span class="par">line_list</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">index</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>integer expression</td>
+      <td>Whole range</td>
+      <td>Expression selecting the line.</td>
+    </tr>
+    <tr>
+      <td><code class="par">line_list</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>line number</td>
+      <td><small>Range of line numbers:</small> <code>0-65529</code> <span class="tag warning">to verify</span><br></td>
+      <td>List of target line numbers.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
+  <div class="action">
+    <p><a href="../actions.html#FLOW_ON_GOSUB" class="action-code">FLOW_ON_GOSUB</a> Computed subroutine call
+</p>
+  </div>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><span class="kw">ON</span></td>
+      <td class="tokens"><code>$8E</code></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/GOSUB-400010.html">GOSUB</a></td>
+      <td class="tokens"><code>$8C</code></td>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">GOSUB...RETURN subroutine call <small>in <a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></small></h3>
+<p class="struct-desc"><small>Subroutine call: jumps to a routine and comes back after the call.</small></p><ol class="block-structure">
+  <li><span class="role">open</span>
+<a href="../entries/GOSUB-400010.html">GOSUB</a> <em>or</em> <strong>ON...GOSUB</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/RETURN-400052.html">RETURN</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>2</td>
+      <td><code>?SN ERROR</code></td>
+      <td>The number is above 32759. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>8</td>
+      <td><code>?FC ERROR</code></td>
+      <td>The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>8</td>
+      <td><code>?FC ERROR</code></td>
+      <td>The index is negative or more than 255. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>14</td>
+      <td><code>?US ERROR</code></td>
+      <td>The selected line does not exist. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>24</td>
+      <td><code>?TM ERROR</code></td>
+      <td>A string where a number is needed. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Program in memory<br><small>action FLOW_ON_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_ON_GOSUB</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#control">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>If the line <code>line_list</code> does not exist, an error is reported.</li><li>Keeps the same return information as GOSUB.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Choose a subroutine <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">ON</b> 2 <b class="kw">GOSUB</b> 100,200
+20 <b class="kw">END</b>
+100 <b class="kw">PRINT</b> &quot;ONE&quot;:<b class="kw">RETURN</b>
+200 <b class="kw">PRINT</b> &quot;TWO&quot;:<b class="kw">RETURN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">TWO</samp></pre><figcaption>Choose a subroutine.</figcaption>
+</figure>
+
+
+<h2>Sources</h2>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 2.0 (8K)">
+<a class="prev" rel="prev" href="../entries/NULL-400065.html" title="Previous entry (←)">‹ <span>NULL</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_2_0_8K.html#entries">17 / 66</a>
+<a class="next" rel="next" href="../entries/ON-GOTO-400053.html" title="Next entry (→)"><span>ON...GOTO</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script>
+// ← and → move to the previous and next entry (first row), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

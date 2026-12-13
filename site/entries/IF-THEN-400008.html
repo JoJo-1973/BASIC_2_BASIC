@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IF...THEN · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/GOTO-400009.html" title="Previous entry (←)">‹ <span>GOTO</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">8 / 40</a>
+<a class="next" rel="next" href="../entries/INPUT-400007.html" title="Next entry (→)"><span>INPUT</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<h1><span class="entry-name">IF...THEN</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Compares two expressions; if the relation is true, goes to a line or executes a statement.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Altair BASIC 1.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+</dl>
+
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Altair BASIC 1.0</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/IF-THEN-400051.html">Altair BASIC 2.0 (8K)</a></td>
+    <td>The condition is any expression; IF...GOTO is accepted; a false condition skips the whole rest of the line (1.0: only up to the next colon).</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">IF</span> <span class="par">a</span> <span class="meta">&lt;</span><span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">=</span> <span class="meta">|</span> <span class="kw">&gt;</span><span class="meta">&gt;</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">=</span> <span class="meta">|</span> <span class="kw">&gt;</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="par">b</span> <span class="kw">THEN</span> <span class="meta">&lt;</span><span class="par">line</span> <span class="meta">|</span> <span class="par">statement</span><span class="meta">&gt;</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">a</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Expression on the left of the relation.</td>
+    </tr>
+    <tr>
+      <td><code class="par">b</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Expression on the right of the relation.</td>
+    </tr>
+    <tr>
+      <td><code class="par">line</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>line number</td>
+      <td><small>Range of line numbers:</small> <code>0-32759</code> <span class="tag warning">to verify</span><br></td>
+      <td>Line to jump to when the condition is true.</td>
+    </tr>
+    <tr>
+      <td><code class="par">statement</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>statement</td>
+      <td>Whole range</td>
+      <td>Statement run when the condition is true.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
+  <div class="action">
+    <p><a href="../actions.html#FLOW_IF" class="action-code">FLOW_IF</a> Conditional execution
+<small>— No ELSE</small></p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>IF...THEN</code> <small>(Numeric comparison)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/IF-THEN-501010.html">V1.00</a>, <a href="../entries/IF-THEN-501010.html">V1.00 (Expansion Box)</a>, <a href="../entries/IF-THEN-501010.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/IF-THEN-501010.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/IF-THEN-501010.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF...THEN</code> <small>(String comparison)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/IF-THEN-501010.html">V1.00</a>, <a href="../entries/IF-THEN-501010.html">V1.00 (Expansion Box)</a>, <a href="../entries/IF-THEN-501010.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/IF-THEN-501010.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/IF-THEN-501010.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF...THEN</code><span class="tag">partial</span><br><small>Only a jump, no ELSE</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/IF-THEN-200007.html">1st Edition</a>, <a href="../entries/IF-THEN-200007.html">2nd Edition</a>, <a href="../entries/IF-THEN-200007.html">3rd Edition</a>, <a href="../entries/IF-THEN-200067.html">4th Edition</a></span><span class="fam"><a href="../entries/IF-THEN-200107.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF...THEN</code> <small>(THEN a statement)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/IF-THEN-300012.html">Apple I BASIC</a>, <a href="../entries/IF-THEN-300012.html">D</a>, <a href="../entries/IF-THEN-300012.html">D (Huston Version)</a>, <a href="../entries/IF-THEN-300012.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF...THEN</code> <small>(THEN a line number)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/IF-THEN-300012.html">Apple I BASIC</a>, <a href="../entries/IF-THEN-300012.html">D</a>, <a href="../entries/IF-THEN-300012.html">D (Huston Version)</a>, <a href="../entries/IF-THEN-300012.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF...THEN</code><br><small>No ELSE</small></td>
+        <td><span class="fam"><a href="../entries/IF-THEN-400051.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><a href="../entries/IF-THEN-10.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF</code> <small>(Jump)</small><br><small>No ELSE</small></td>
+        <td><span class="fam"><a href="../entries/IF-100012.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>IF</code> <small>(Statement)</small><br><small>No ELSE</small></td>
+        <td><span class="fam"><a href="../entries/IF-100012.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><span class="kw">IF</span></td>
+      <td class="tokens"><code>$94</code></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/lt-400038.html">&lt;</a></td>
+      <td class="tokens"><code>$B2</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../entries/eq-400039.html">=</a></td>
+      <td class="tokens"><code>$B4</code></td>
+      <td></td></tr>
+  <tr><td><a class="kw" href="../entries/gt-400040.html">&gt;</a></td>
+      <td class="tokens"><code>$B6</code></td>
+      <td></td></tr>
+  <tr><td><span class="kw">THEN</span></td>
+      <td class="tokens"><code>$AE</code></td>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>The number is above 32759. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>No relational operator between the two expressions. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>4</td>
+      <td><code>?FC ERROR IN n</code></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>?OV ERROR IN n</code></td>
+      <td>A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>?OC ERROR IN n</code></td>
+      <td>A variable or array met for the first time is created and there is no room for it. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>7</td>
+      <td><code>?US ERROR IN n</code></td>
+      <td>THEN is followed by a line that does not exist. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>8</td>
+      <td><code>?BS ERROR IN n</code></td>
+      <td>An array element in the expression has a subscript out of range. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>11</td>
+      <td><code>?/0 ERROR IN n</code></td>
+      <td>A division by zero in the expression. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>If the line <code>line</code> does not exist, an error is reported.</li><li>The relation is any combination of <code>&lt;</code>, <code>=</code> and <code>&gt;</code>, so <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;&gt;</code>, <code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> are all accepted. When the relation is false only the rest of the statement is skipped, up to the next <code>:</code> or the end of the line: the statements after a <code>:</code> are executed in both cases.</li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Relation combined from two signs <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 A=3
+20 <b class="kw">IF</b> A&gt;=3 <b class="kw">THEN</b> 40
+30 <b class="kw">PRINT</b> &quot;NO&quot;
+40 <b class="kw">PRINT</b> &quot;YES&quot;</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">YES</samp></pre><figcaption>Relation combined from two signs.</figcaption>
+</figure>
+<figure class="example">
+  <h4>A false IF skips only up to the colon <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">IF</b> 1=2 <b class="kw">THEN</b> <b class="kw">PRINT</b> &quot;A&quot;: <b class="kw">PRINT</b> &quot;B&quot;</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">B</samp></pre><figcaption>When the relation is false only the statement after THEN is skipped, up to the <code>:</code>; <code>PRINT "B"</code> runs anyway.</figcaption>
+</figure>
+
+
+<h2>Sources</h2>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/GOTO-400009.html" title="Previous entry (←)">‹ <span>GOTO</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">8 / 40</a>
+<a class="next" rel="next" href="../entries/INPUT-400007.html" title="Next entry (→)"><span>INPUT</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script>
+// ← and → move to the previous and next entry (first row), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

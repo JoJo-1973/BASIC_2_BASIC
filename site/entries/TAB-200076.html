@@ -6,8 +6,8 @@
 <title>TAB · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,26 +35,27 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/SQR-200053.html" title="Previous entry (←)">‹ <span>SQR</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">41 / 54</a>
 <a class="next" rel="next" href="../entries/TAN-200017.html" title="Next entry (→)"><span>TAN</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition)</a> ›</p>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a> ›</p>
 <h1><span class="entry-name">TAB</span> <span class="category">Function</span></h1>
 <div class="subtitle md"><p>In PRINT: moves to a column.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_4ED_layer</code> — Dartmouth BASIC, 4th edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a></dd>
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd>Dartmouth BASIC, 4th edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">TAB</span><span class="lit">(</span><span class="par">n</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual (BASIC, 4th Edition (January 1968), p. 40-41):
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 40-41</span></a>, p. 40-41:
     <code>TAB(N)</code>
 </p>
+
 
 
   <table class="parameters">
@@ -62,93 +63,125 @@
     <tbody>
     <tr>
       <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td>formula<br><small>truncated to integer</small></td>
-      <td></td>
+      <td>formula</td>
+      <td>Whole range</td>
       <td>Column 0 to 74: integer part, modulo 75.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#IO_POSITION" class="action-code">IO_POSITION</a> Output from a given position
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/PRINT-400049.html">PRINT</a> <small>— TAB(, SPC( and zones of 14 columns</small></div><div class="eq-item"><a href="../entries/POS-400073.html">POS</a> <span class="tag">partial</span> <small>— Reads the column</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/PRINT-400006.html">PRINT</a> <small>— TAB( and zones of 14 columns</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/TAB-300011.html">TAB</a> <span class="tag">partial</span> <small>— prints spaces from the current position</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/CPOS-501014.html">CPOS</a></div><div class="eq-item"><a href="../entries/TAB-501058.html">TAB</a> <span class="tag">partial</span> <small>— Only inside PRINT.</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/CPOS-501014.html">CPOS</a></div><div class="eq-item"><a href="../entries/TAB-501058.html">TAB</a> <span class="tag">partial</span> <small>— Only inside PRINT.</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/CPOS-501014.html">CPOS</a></div><div class="eq-item"><a href="../entries/TAB-501058.html">TAB</a> <span class="tag">partial</span> <small>— Only inside PRINT.</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/PRINT-100010.html">PRINT</a> <small>— CSR n</small></div><div class="eq-item"><a href="../entries/CSR-100025.html">CSR</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/CPOS-501014.html">CPOS</a></div><div class="eq-item"><a href="../entries/TAB-501058.html">TAB</a> <span class="tag">partial</span> <small>— Only inside PRINT.</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth Card BASIC October 1964, Sinclair ZX80 BASIC 4K ROM</p>  </div>
-</section>
-
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
-      <td>The formula is not written correctly. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
-      <td>The formula uses an FN function that is never defined. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>TOO_COMPLICATED</code></a></td>
-      <td>Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a> <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>MISMATCHED_STRING</code></a></td>
-      <td>A string where a number is wanted. <small>Parameter: <code class="par">n</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>CPOS</code></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/CPOS-501014.html">V1.00</a>, <a href="../entries/CPOS-501014.html">V1.00 (Expansion Box)</a>, <a href="../entries/CPOS-501014.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/CPOS-501014.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/CPOS-501014.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TAB</code><span class="tag">partial</span><br><small>Only inside PRINT.</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/TAB-501058.html">V1.00</a>, <a href="../entries/TAB-501058.html">V1.00 (Expansion Box)</a>, <a href="../entries/TAB-501058.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/TAB-501058.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/TAB-501058.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>TAB</code><span class="tag">partial</span><br><small>prints spaces from the current position</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/TAB-300011.html">Apple I BASIC</a>, <a href="../entries/TAB-300011.html">D</a>, <a href="../entries/TAB-300011.html">D (Huston Version)</a>, <a href="../entries/TAB-300011.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>CSR</code></td>
+        <td><span class="fam"><a href="../entries/CSR-100025.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>POS</code><span class="tag">partial</span><br><small>Reads the column</small></td>
+        <td><span class="fam"><a href="../entries/POS-400074.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code><br><small>TAB( and zones of 14 columns</small></td>
+        <td><span class="fam"><a href="../entries/PRINT-400006.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code><br><small>TAB(, SPC( and zones of 14 columns</small></td>
+        <td><span class="fam"><a href="../entries/PRINT-400049.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code><br><small>CSR n</small></td>
+        <td><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/TAB-200052.html">TAB</a></td>
+  <tr><td><span class="kw">TAB</span></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Column 20 <span class="tag warning">to verify</span></h3>  <pre>10 PRINT TAB(20); &#34;*&#34;
-20 END</pre>
-<pre class="output" title="Expected result">                    *</pre></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>EXPRESSION TOO COMPLICATED</code></td>
+      <td>Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a></td></tr>
+  <tr><td>—</td>
+      <td><code>ILLEGAL FORMULA</code></td>
+      <td>The formula is not written correctly.</td></tr>
+  <tr><td>—</td>
+      <td><code>MISMATCHED STRING OPERATION</code></td>
+      <td>A string where a number is wanted.</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED FUNCTION FN</code></td>
+      <td>The formula uses an FN function that is never defined.</td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
-<div class="md"><p>Ignored if the print position has already passed the column <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>pp. 40-41.</span></a></p></div>
+<ol class="form-notes"><li>Ignored if the print position has already passed the column <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>pp. 40-41.</span></a></li></ol>
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Column 20 <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">PRINT</b> <b class="kw">TAB</b>(20); &quot;*&quot;
+20 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">                    *</samp></pre><figcaption>TAB(20) moves the printing position to column 20 before the asterisk.</figcaption>
+</figure>
+
 <h2>Related entries</h2>
-<ul><li>See also: <a href="../entries/PRINT-200062.html">PRINT</a></li></ul>
+<h3>Same action in the same dialect</h3>
+<table class="related"><tr><td><a href="../entries/PRINT-200062.html">PRINT</a></td><td><a href="../actions.html#IO_POSITION" class="action-code">IO_POSITION</a></td></tr>
+</table>
 
 <h2>Sources</h2>
-<ul><li><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968), p. 40-41</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>40-41</span></a></td>
+      <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
+      <td>p. 40-41</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/SQR-200053.html" title="Previous entry (←)">‹ <span>SQR</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">41 / 54</a>
 <a class="next" rel="next" href="../entries/TAN-200017.html" title="Next entry (→)"><span>TAN</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

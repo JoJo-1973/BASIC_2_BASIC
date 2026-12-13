@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOR...TO...STEP · BASIC 2 BASIC</title>
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="cursor">█</span> BASIC 2 BASIC</a>
+  <nav>
+    <a href="../index.html">Machines</a>
+    <a href="../actions.html">Actions</a>
+    <a href="../translator.html">Translator</a>
+<a href="../lineage/index.html">Lineage</a>  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search entries, dialects, tokens ($99)…" autocomplete="off" aria-label="Search">
+    <ul id="results" hidden></ul>
+  </div>
+  <div class="appearance">
+    <select id="theme-select" aria-label="Colour theme" title="Colour theme">
+      <option value="amber">Amber</option>
+      <option value="red">Red &amp; cyan</option>
+      <option value="green">Phosphor green</option>
+    </select>
+    <select id="mode-select" aria-label="Light or dark" title="Light or dark">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+</header>
+<main class="">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/END-400015.html" title="Previous entry (←)">‹ <span>END</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">5 / 40</a>
+<a class="next" rel="next" href="../entries/GOSUB-400010.html" title="Next entry (→)"><span>GOSUB</span> ›</a></nav>
+
+<p class="breadcrumbs"><a href="../dialects/ALTAIR_BASIC_1_0.html#entries">Altair BASIC 1.0</a> ›</p>
+<h1><span class="entry-name">FOR...TO...STEP</span> <span class="category">Statement</span></h1>
+<div class="subtitle md"><p>Starts a loop: the variable goes from the start value to the limit by the step.</p></div>
+<dl class="facts">
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Altair BASIC 1.0</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></dd>
+</dl>
+
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr class="here">
+    <td><b>Altair BASIC 1.0</b><br><small>this page</small></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr>
+    <td><a href="../entries/FOR-TO-STEP-400055.html">Altair BASIC 2.0 (8K)</a></td>
+    <td>A FOR on a variable whose loop is still open restarts that loop instead of opening a new one.</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<section class="form">
+  <h2>Syntax</h2>
+  <pre class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
+
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">var</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric variable name</td>
+      <td>Whole range</td>
+      <td>Loop control variable.</td>
+    </tr>
+    <tr>
+      <td><code class="par">start</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Initial value.</td>
+    </tr>
+    <tr>
+      <td><code class="par">limit</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Final value.</td>
+    </tr>
+    <tr>
+      <td><code class="par">incr</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Increment; defaults to 1 if STEP is omitted.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</section>
+
+<h2>Equivalents in other dialects</h2>
+  <div class="action">
+    <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>FOR...TO...STEP</code></td>
+        <td><span class="fam"><a href="../entries/FOR-TO-STEP-400055.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/FOR-TO-STEP-300018.html">Apple I BASIC</a>, <a href="../entries/FOR-TO-STEP-300018.html">D</a>, <a href="../entries/FOR-TO-STEP-300018.html">D (Huston Version)</a>, <a href="../entries/FOR-TO-STEP-300018.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/FOR-TO-STEP-100015.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/FOR-TO-STEP-501006.html">V1.00</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.00 (Expansion Box)</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/FOR-TO-STEP-200004.html">1st Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">2nd Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">3rd Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">4th Edition</a></span><span class="fam"><a href="../entries/FOR-TO-STEP-200112.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/FOR-TO-STEP-501006.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>FOR...TO</code><span class="tag">partial</span><br><small>Step fixed at 1: there is no STEP</small></td>
+        <td><span class="fam"><a href="../entries/FOR-TO-14.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+<h2>Keywords</h2>
+<table>
+  <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
+  <tbody>
+  <tr><td><span class="kw">FOR</span></td>
+      <td class="tokens"><code>$82</code></td>
+      <td>None</td></tr>
+  <tr><td><a class="kw" href="../entries/eq-400039.html">=</a></td>
+      <td class="tokens"><code>$B4</code></td>
+      <td></td></tr>
+  <tr><td><span class="kw">TO</span></td>
+      <td class="tokens"><code>$AC</code></td>
+      <td>None</td></tr>
+  <tr><td><span class="kw">STEP</span></td>
+      <td class="tokens"><code>$B0</code></td>
+      <td>None</td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">FOR...NEXT loop <small>in <a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></small></h3>
+<p class="struct-desc"><small>Counted loop with a control variable.</small></p><ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>FOR...TO...STEP</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/NEXT-400014.html">NEXT</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>1</td>
+      <td><code>?SN ERROR IN n</code></td>
+      <td>The name does not start with a letter. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>4</td>
+      <td><code>?FC ERROR IN n</code></td>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>?OV ERROR IN n</code></td>
+      <td>A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>?OC ERROR IN n</code></td>
+      <td>A variable or array met for the first time is created and there is no room for it. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>?OC ERROR IN n</code></td>
+      <td>The stack has grown over the sentinel at STREND (reported before the next statement). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>?OC ERROR IN n</code></td>
+      <td>A new variable is created and there is no room for it. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>8</td>
+      <td><code>?BS ERROR IN n</code></td>
+      <td>An array element in the expression has a subscript out of range. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>11</td>
+      <td><code>?/0 ERROR IN n</code></td>
+      <td>A division by zero in the expression. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Variables in memory<br><small>action FLOW_FOR</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#variables">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_FOR</small></td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#control">Altair BASIC 1.0</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>See the control structure FOR: 18-byte frame on the 8080 stack.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">FOR has a STEP</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Altair BASIC 1.0</a></span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">FOR on a variable that already is a loop variable</a></td>
+      <td><code>Opens a nested loop</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Altair BASIC 1.0</a></span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">The body of a FOR loop is always executed at least once</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Altair BASIC 1.0</a></span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">The loop variable can be changed inside the loop</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Altair BASIC 1.0</a></span></td></tr>
+  <tr><td><a href="../dialects/ALTAIR_BASIC_1_0.html#features">When the limit (and the step) are evaluated</a></td>
+      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html#features">Altair BASIC 1.0</a></span></td></tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+<figure class="example">
+  <h4>Count with a step <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">FOR</b> I=1 <b class="kw">TO</b> 7 <b class="kw">STEP</b> 3
+20 <b class="kw">PRINT</b> I;
+30 <b class="kw">NEXT</b> I</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer"> 1  4  7 </samp></pre><figcaption>Count with a step.</figcaption>
+</figure>
+
+
+<h2>Sources</h2>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Altair BASIC 1.0">
+<a class="prev" rel="prev" href="../entries/END-400015.html" title="Previous entry (←)">‹ <span>END</span></a>  <a class="where" href="../dialects/ALTAIR_BASIC_1_0.html#entries">5 / 40</a>
+<a class="next" rel="next" href="../entries/GOSUB-400010.html" title="Next entry (→)"><span>GOSUB</span> ›</a></nav>
+
+</main>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script>
+// ← and → move to the previous and next entry (first row), unless typing in a field
+document.addEventListener("keydown", function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = document.activeElement.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  var a = document.querySelector(".entry-nav-top " + (e.key === "ArrowLeft" ? "a.prev" : e.key === "ArrowRight" ? "a.next" : "x"));
+  if (a) location.href = a.href;
+});
+</script>
+</body>
+</html>

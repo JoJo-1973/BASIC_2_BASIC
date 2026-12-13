@@ -6,8 +6,8 @@
 <title>SCRATCH · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -38,33 +38,57 @@
 
 <p class="breadcrumbs"></p>
 <h1><span class="entry-name">SCRATCH</span> <span class="category">Statement</span></h1>
-
+<div class="subtitle md"><p>Erases the program and the variables.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>ALTAIR_BASIC_2_0_8K_layer</code> — Altair 8K BASIC 2.0</dd>
-  <dt>Dialects</dt><dd><em>none: the entry is always redefined or removed</em></dd>
-  <dt>In Altair 8K BASIC 2.0 2.0 (8K)</dt>
-  <dd>removed by a higher layer</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+  <dt>Layer</dt><dd>Altair BASIC 2.0 (8K)</dd>
+  <dt>Dialects</dt><dd><span class="tag warning">missing</span></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/SCRATCH-400003.html">SCRATCH</a> of the previous layer.
-<br><strong>Differences:</strong> Replaced by NEW.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/SCRATCH-400003.html">Altair BASIC 1.0</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Altair BASIC 2.0 (8K)</b><br><small>this page</small></td>
+    <td>Removed</td>
+    <td></td>
+  </tr>
+  </tbody>
+</table>
 
 
 
 
 
+<h2>Errors</h2>
+<p class="note"><span class="tag warning">errors not recorded</span></p>
 
 
 
+<h2>Examples</h2>
+<p><span class="tag warning">no example</span></p>
+
+<h2>Sources</h2>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
+      <td>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst), BASIC 2 BASIC, chat &#34;Altair BASIC&#34; (2026)<br><small>Listing</small></td>
+      <td></td></tr>
+  </tbody>
+</table>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

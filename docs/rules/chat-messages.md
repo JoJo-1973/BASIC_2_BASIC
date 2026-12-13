@@ -62,7 +62,7 @@ Rules: one subject per message; a message is self-contained (it does not need th
 
 1. The sender creates the file in the inbox of the recipient with `status: open`. The sender never edits another chat's files, only adds messages.
 2. The recipient reads it, acts, and if an answer is needed writes a message of type `reply` in the inbox of the sender, with `re:` set.
-3. The recipient sets `status: done` and moves the file to `docs/_inbox/_done/<slug>/`. A request that cannot be done is answered with a reply that says why; it is not left open.
+3. The recipient runs `python tools/inbox.py <slug>`: it prints the open messages in full, checks the structure and `docs_check`, and notes that they were seen. After acting, `python tools/inbox.py <slug> --close` closes exactly the messages seen and unchanged (`status: done`, moved to `docs/_inbox/_done/<slug>/`); mail that arrived later stays open, so a message can never be closed unread. Run the tool again before reporting. A request that cannot be done is answered with a reply that says why; it is not left open.
 4. Decisions and knowledge that concern everyone are reported to `documentazione` in one message (see PROJECT.md); Documentazione logs them in `docs/DECISIONS.md` and updates the reference files.
 5. Messages open for more than 14 days are listed by the tool as late; the user decides.
 
@@ -76,5 +76,5 @@ Rules: one subject per message; a message is self-contained (it does not need th
 ## Limits
 
 - Messages are working documents: they are not indexed in `docs/INDEX.md` and `tools/docs_check.py` does not check them.
-- The tool only reads. Creating and moving files is done by the chats.
+- `tools/inbox.py` is the only tool: no argument = overview of all chats and structure problems; `<slug>` = read in full and check; `<slug> --close [files]` = close what was seen; `--check [<slug>]` = structure only. `tools/inbox_done.py` is a wrapper of `--close`. The record of what was seen is `docs/_inbox/_seen/<slug>.json` (local, ignored by git). Creating messages is done by the chats.
 - The inbox is not a place for knowledge: what lasts goes into the dossier or the reference file, and the message is archived.

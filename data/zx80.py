@@ -1,4 +1,4 @@
-"""BASIC 2 BASIC - data source for Sinclair ZX80 BASIC (4K ROM).
+"""BASIC 2 BASIC - data source for Sinclair ZX80 BASIC (4K).
 
 Generates data/zx80.sql:   python data/zx80.py
 
@@ -50,10 +50,10 @@ MACHINE = dict(id=1, code="ZX80", name="Sinclair ZX80", manufacturer="Science of
                video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE",
                year=1980, cpu="Z80A (NEC µPD780C-1), 3.25 MHz",
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
-DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="4K ROM",
+DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="(4K)",
                author="John Grant (Nine Tiles)", year=1980,
                notes="Integer-only BASIC.")
-LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K ROM)", kind="CORE",
+LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K)", kind="CORE",
              author="John Grant (Nine Tiles)", year=1980)
 
 SOURCES = [
@@ -67,8 +67,7 @@ SOURCES = [
      "Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png"),
 ]
 
-SYS_NOTE_LIST = (" In the ROM listing [2] it is one of the System commands: it discards the return address and jumps to the main loop, "
-                 "so in a program it is executed and the run then stops (no report).")
+SYS_NOTE_LIST = (" It is a system command: in a program it is executed and the run then stops, with no report.")
 SYS_NOTE_SAVE = SYS_NOTE_LIST
 SYS_NOTE_LOAD = SYS_NOTE_LIST
 
@@ -703,20 +702,21 @@ def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, p
 
 
 # A line number that does not exist: the next existing line is used.
-LINE_NO = dict(descr="Line number (also an expression). Beyond the end of the program execution stops with 0/m.",
-               missing_line="NEXT_LINE")
+LINE_NO = dict(descr="Target line number.", missing_line="NEXT_LINE")
+LINE_NO_NOTE = ("The line can be an expression. If there is no such line, the next line with a higher number is used; "
+                "beyond the end of the program the execution stops with {{0/m}}.")
 
 ENTRIES = [
     # ------------------------------------------------------------ commands
     E("LIST", "COMMAND", "Makes a line the current line and lists the program on the upper screen.", [
         F(S(K("LIST"), O(P("n"))),
           {"n": dict(descr="The line that becomes the current line, shown with an inverse > after its number in the listing; without an "
-                           "argument it is 0. If there is no such line, no line is marked. An error while computing n is not reported.")},
+                           "argument it is 0. If there is no such line, no line is marked.")},
           [("PROG_LIST", "FULL", None)], orig="LIST n")],
       notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_LIST+
-            " LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen (S_TOP), "
+            " LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen, "
             "unless the current line comes before it; if the current line does not appear on the screen, the top line moves down "
-            "one line at a time until it does (AUTO-LIST in the ROM listing [2]; INFERRED on our emulator for short programs)."),
+            "one line at a time until it does (inferred on our emulator for short programs)."),
     E("RUN", "COMMAND", "Runs the program: same as CLEAR followed by GO TO n.", [
         F(S(K("RUN"), O(P("n"))),
           {"n": dict(descr="Starting line; without an argument it is 1.", missing_line="NEXT_LINE")},
@@ -724,15 +724,15 @@ ENTRIES = [
       notes="Can also be used in a program (tested on the machine)."),
     E("NEW", "COMMAND", "Returns the computer to its power-on state: erases program and variables.", [
         F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)], orig="NEW")],
-      notes="Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. In the ROM listing [2] NEW is no more than a reset: it starts the initialisation again, which clears all RAM, the system variables included (so the line kept for CONTINUE is 0 again)."),
+      notes="Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. NEW is no more than a reset: it clears all the memory, so the line kept for CONTINUE is 0 again."),
     E("CONTINUE", "COMMAND", "Resumes execution from the line of the last {{n/m}} report; after STOP ({{9/m}}) from line m+1.", [
         F(S(K("CONTINUE")), actions=[("FLOW_CONTINUE", "FULL", None)], orig="CONTINUE")],
-      notes="Can also be used in a program (tested on the machine). It then jumps to the line kept in the system variable that CONTINUE reads. "
-            "The line it jumps to is the system variable OLDPPC, which the ROM listing [2] (MAIN-ERR) sets after every report except 0 (normal end of a program): "
-            "to the line where the error happened, or, after STOP (report 9), to that line + 1; a normal end (report 0) leaves it unchanged. "
-            "Switching on and NEW clear all RAM, so before any interruption it is 0 and CONTINUE acts like GO TO 0: the program starts again and loops "
-            "until the screen is full (report {{5/20}} in the example). The variable then keeps the line of that interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
-            "or a new RUN reaching CONTINUE, resumes from the same line (see the examples).\n\nIt is not one of the System commands of the ROM, but it can be used in a program."),
+      notes="Can also be used in a program (tested on the machine). CONTINUE resumes from the line kept after the last report other than 0 "
+            "(normal end of a program): the line where the error happened or, after STOP (report 9), the next line; a normal end (report 0) "
+            "leaves it unchanged. "
+            "Switching on and NEW clear all the memory, so before any interruption the kept line is 0 and CONTINUE acts like GO TO 0: the program starts again and loops "
+            "until the screen is full (report {{5/20}} in the example). The kept line stays until the next interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, "
+            "or a new RUN reaching CONTINUE, resumes from the same line (see the examples).\n\nIt is not a system command, but it can be used in a program."),
     E("SAVE", "COMMAND", "Saves system variables, program and variables to tape, preceded by 5 seconds of silence.", [
         F(S(K("SAVE")), actions=[("TAPE_PROG_SAVE", "FULL", "No file name: it also saves the variables")], orig="SAVE")],
       notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_SAVE),
@@ -755,45 +755,48 @@ ENTRIES = [
           [("IO_PRINT", "FULL", None)], orig="PRINT <list>",
           descr="';' joins the items; ',' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.")]),
     E("INPUT", "STATEMENT", "Reads a value from the keyboard and assigns it to a variable.", [
-        F(S(K("INPUT"), C(P("destination", "NUM_VAR"), P("destination", "STR_VAR"), P("destination", "ARRAY_ELEMENT"))),
-          {"destination": dict(descr="Numeric variable, string variable or array element. An expression can be typed.")},
-          [("IO_INPUT", "PARTIAL", "One variable only, no prompt")], orig="INPUT dest")],
+        F(S(K("INPUT"), C(P("variable", "NUM_VAR"), P("variable", "STR_VAR"), P("variable", "ARRAY_ELEMENT"))),
+          {"variable": dict(descr="Variable that receives the typed value.")},
+          [("IO_INPUT", "PARTIAL", "One variable only, no prompt")], orig="INPUT dest",
+          descr="The variable is numeric, string or an array element; an expression can be typed as the value.")],
       notes="Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted."),
-    E("IF", "STATEMENT", "Executes the statement after THEN if the condition is not zero.", [
+    E("IF...THEN", "STATEMENT", "Executes the statement after THEN if the condition is not zero.", [
         F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), P("statement", "STATEMENT")),
           {"condition": dict(descr="False if 0, true otherwise. Comparisons give -1 or 0."),
            "statement": dict(descr="Any statement, with its keyword.")},
           [("FLOW_IF", "FULL", "No ELSE")], orig="IF n THEN statement")]),
     E("GO TO", "STATEMENT", "Jumps to the given line.", [
-        F(S(K("GO TO"), P("n")), {"n": LINE_NO}, [("FLOW_GOTO", "FULL", "Accepts an expression")], orig="GO TO n")]),
+        F(S(K("GO TO"), P("line")), {"line": LINE_NO}, [("FLOW_GOTO", "FULL", "Accepts an expression")], orig="GO TO n", descr=LINE_NO_NOTE)]),
     E("GO SUB", "STATEMENT", "Calls the subroutine that starts at the given line; RETURN goes back to the next line.", [
-        F(S(K("GO SUB"), P("n")), {"n": LINE_NO}, [("FLOW_GOSUB", "FULL", "Accepts an expression")], orig="GO SUB n")],
+        F(S(K("GO SUB"), P("line")), {"line": LINE_NO}, [("FLOW_GOSUB", "FULL", "Accepts an expression")], orig="GO SUB n", descr=LINE_NO_NOTE)],
       notes="Subroutines can call themselves."),
     E("RETURN", "STATEMENT", "Goes back to the line after the last GO SUB executed.", [
         F(S(K("RETURN")), actions=[("FLOW_RETURN", "FULL", None)], orig="RETURN")],
       notes="Without a matching GO SUB: error 7."),
     E("FOR...TO", "STATEMENT", "Starts a loop: the counter goes from the start value to the end value in steps of 1.", [
-        F(S(K("FOR"), P("a", "LOOP_VAR"), K("="), P("start"), K("TO"), P("end")),
-          {"a": dict(descr="Control variable: a single letter."),
-           "start": dict(descr="Start value."),
-           "end": dict(descr="End value.")},
-          [("FLOW_FOR", "PARTIAL", "Step fixed at 1: there is no STEP")], orig="FOR a = n TO n")],
+        F(S(K("FOR"), P("var", "LOOP_VAR"), K("="), P("start"), K("TO"), P("limit")),
+          {"var": dict(descr="Loop control variable."),
+           "start": dict(descr="Initial value."),
+           "limit": dict(descr="Final value.")},
+          [("FLOW_FOR", "PARTIAL", "Step fixed at 1: there is no STEP")], orig="FOR a = n TO n",
+          descr="The control variable is a single letter; there is no STEP, the counter goes up by 1.")],
       notes="At the end of the loop the counter is end+1. NEXT is matched dynamically. "
             "Since the line to return to is not kept on a stack, FOR loops that are not nested can be written "
             "without causing errors."),
     E("NEXT", "STATEMENT", "Increments the counter and goes back to the statement after FOR if it has not passed the end value.", [
-        F(S(K("NEXT"), P("a", "LOOP_VAR")),
-          {"a": dict(descr="Control variable of the loop.", error="NEXT_WITHOUT_FOR")},
+        F(S(K("NEXT"), P("var", "LOOP_VAR")),
+          {"var": dict(descr="Loop control variable.", error="NEXT_WITHOUT_FOR")},
           [("FLOW_NEXT", "FULL", None)], orig="NEXT a")],
       notes="Since the line to return to of a FOR loop is not kept on a stack, FOR loops that are not nested "
             "can be written without causing errors."),
     E("STOP", "STATEMENT", "Stops the program with code 9; CONTINUE resumes from the next line.", [
         F(S(K("STOP")), actions=[("FLOW_STOP", "FULL", None)], orig="STOP")]),
     E("DIM", "STATEMENT", "Creates an array with subscripts from 0 to n.", [
-        F(S(K("DIM"), P("a", "ARRAY_NAME"), K("(", att=True), P("n", att=True), K(")", att=True)),
-          {"a": dict(descr="Array name: a single letter."),
-           "n": dict(descr="Highest subscript: the array has n+1 elements.")},
-          [("VAR_DIM", "PARTIAL", "One dimension only, integers only")], orig="DIM a(n)")],
+        F(S(K("DIM"), P("array", "ARRAY_NAME"), K("(", att=True), P("size", "NUM_EXPR", att=True), K(")", att=True)),
+          {"array": dict(descr="Name of the array."),
+           "size": dict(descr="Highest subscript.")},
+          [("VAR_DIM", "PARTIAL", "One dimension only, integers only")], orig="DIM a(n)",
+          descr="The array name is a single letter; the array has size + 1 elements.")],
       notes="If the array already exists, the new space is reserved but the old array is still used."),
     E("CLEAR", "STATEMENT", "Clears all variables.", [
         F(S(K("CLEAR")), actions=[("VAR_CLEAR", "FULL", None)], orig="CLEAR")]),
@@ -802,8 +805,8 @@ ENTRIES = [
     E("POKE", "STATEMENT", "Writes a byte to memory.", [
         F(S(K("POKE"), P("address"), K(",", att=True), P("value", att=True)),
           {"address": dict(descr="Memory address."),
-           "value": dict(descr="Value written modulo 256.")},
-          [("MEM_POKE", "FULL", None)], orig="POKE n,n")]),
+           "value": dict(descr="Byte to store.")},
+          [("MEM_POKE", "FULL", None)], orig="POKE n,n", descr="The value is taken modulo 256.")]),
     E("RANDOMISE", "STATEMENT", "Seeds the random number generator.", [
         F(S(K("RANDOMISE"), O(P("n"))),
           {"n": dict(descr="Seed. Without an argument, or with 0, the video frame counter is used.")},
@@ -813,15 +816,14 @@ ENTRIES = [
     E("REM", "STATEMENT", "Comment: it has no effect.", [
         F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")},
           [("PROG_REM", "FULL", None)], orig="REM any text")],
-      notes="**ROM bug**: a REM with no text after it swallows the next line. The routine starts with a zero in the accumulator "
-            "instead of the character after REM, so the first character it meets (here the NEWLINE that ends the line) is skipped without being "
-            "compared, and the search for the end of the line goes on through the next program line, whose binary line number is skipped too "
-            "(commented in the ROM listing [2]; seen on the machine). The next line is therefore never executed (and not even syntax-checked "
-            "as a line of its own). The search stops early only if a byte $76 is met in that line number, i.e. when the low byte is 118 "
-            "(lines 118, 374, 630...). By the ROM any text after REM, even one space, avoids it (not tested)."),
+      notes="**Bug**: a REM with no text after it swallows the next line. The first character met after REM, here the end of the line, is skipped "
+            "without being compared, and the search for the end of the comment goes on through the next program line, whose line number is skipped too "
+            "(seen on the machine). The next line is therefore never executed (and not even syntax-checked "
+            "as a line of its own). The search stops early only if the value 118 is met in that line number, i.e. when its low byte is 118 "
+            "(lines 118, 374, 630...). With text after REM the bug does not appear (run on our emulator, not on a real machine)."),
     # ----------------------------------------------------------- functions
     E("ABS", "FUNCTION", "Absolute value.", [
-        F(function("ABS", "n"), {}, [("MATH_ABS", "FULL", None)],
+        F(function("ABS", "n"), {"n": dict(descr="Number whose absolute value is returned.")}, [("MATH_ABS", "FULL", None)],
           orig="ABS(n)", ret=("INT16", 0, 32767))],
       notes="`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression "
             "can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). "
@@ -830,11 +832,11 @@ ENTRIES = [
         F(function("CHR$", "n"), {"n": dict(descr="Character code, taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.", ev="TESTED")},
           [("STR_CHR", "FULL", "The ZX80's own character set, not ASCII")], orig="CHR$(n)", ret=("STRING", None, None))]),
     E("CODE", "FUNCTION", "Code of the first character of a string.", [
-        F(function("CODE", "s", "STR_EXPR"), {},
+        F(function("CODE", "s", "STR_EXPR"), {"s": dict(descr="String whose first character is read.")},
           [("STR_CODE", "FULL", "The ZX80's own character set, not ASCII")], orig="CODE(s)", ret=("INT16", 0, 255))],
       notes='`CODE("")` gives 1, the code of the string terminator.'),
     E("PEEK", "FUNCTION", "Byte stored at the given address.", [
-        F(function("PEEK", "n"), {"n": dict(descr="Memory address.")},
+        F(function("PEEK", "address"), {"address": dict(descr="Memory address read.")},
           [("MEM_PEEK", "FULL", None)], orig="PEEK(n)", ret=("INT16", 0, 255))]),
     E("RND", "FUNCTION", "Random integer.", [
         F(function("RND", "n"), {"n": dict(descr="With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n "
@@ -852,10 +854,10 @@ ENTRIES = [
             "number (`x AND 65535`: -10 becomes 65526); the result is read as a signed 16-bit integer.\n"
             "6. Let n = m and go back to step 2."),
     E("STR$", "FUNCTION", "Number converted to a decimal string (1 to 6 characters, including any minus sign).", [
-        F(function("STR$", "n"), {},
+        F(function("STR$", "n"), {"n": dict(descr="Number converted to a string.")},
           [("STR_FROM_NUM", "FULL", None)], orig="STR$(n)", ret=("STRING", None, None))]),
     E("TL$", "FUNCTION", "The string without its first character.", [
-        F(function("TL$", "s", "STR_EXPR"), {},
+        F(function("TL$", "s", "STR_EXPR"), {"s": dict(descr="String whose first character is removed.")},
           [("STR_SUBSTRING", "PARTIAL", "Only removes the first character")], orig="TL$(s)", ret=("STRING", None, None))],
       notes='`TL$("")` gives the empty string, without any error.'),
     E("USR", "FUNCTION", "Calls a machine code routine and returns its value.", [
@@ -863,26 +865,26 @@ ENTRIES = [
           [("MEM_CALL", "FULL", "Returns HL, or n if HL does not change")], orig="USR(n)", ret=("INT16", None, None))]),
     # ----------------------------------------------------------- operators
     E("**", "OPERATOR", "Raise to a power.", [
-        F(binary("**"), {}, [("OP_POWER", "FULL", None)], orig=None, assoc=LEFT, prec=10, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("**"), {"a": dict(descr="Base."), "b": dict(descr="Exponent.")}, [("OP_POWER", "FULL", None)], orig=None, assoc=LEFT, prec=10, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {},
+        F(S(K("-"), P("a", att=True)), {"a": dict(descr="Number whose sign is changed.")},
           [("OP_NEG", "FULL", None)], orig=None, prec=9, op="ARITHMETIC", title="Change of sign", ret=("INT16", None, None)),
-        F(binary("-"), {},
+        F(binary("-"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")},
           [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", title="Subtraction", ret=("INT16", None, None))]),
     E("*", "OPERATOR", "Multiplication.", [
-        F(binary("*"), {}, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=8, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("*"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=8, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("/", "OPERATOR", "Integer division, truncated towards zero.", [
-        F(binary("/"), {}, [("OP_DIV", "PARTIAL", "Integer division only")], orig=None, assoc=LEFT, prec=7, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("/"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_DIV", "PARTIAL", "Integer division only")], orig=None, assoc=LEFT, prec=7, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("+", "OPERATOR", "Addition.", [
-        F(binary("+"), {}, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("+"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", ret=("INT16", None, None))]),
 ]
 
 for _op, _action, _name in (("=", "OP_EQ", "Equal"), (">", "OP_GT", "Greater than"), ("<", "OP_LT", "Less than")):
     _str_action = _action.replace("OP_", "OP_STR_")
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: -1 if true, 0 if false.", [
-        F(binary(_op), {}, [(_action, "FULL", None)], orig=None, assoc=LEFT, prec=5, op="RELATIONAL",
+        F(binary(_op), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [(_action, "FULL", None)], orig=None, assoc=LEFT, prec=5, op="RELATIONAL",
           title="Between numbers", ret=("INT16", -1, 0), ev="TESTED"),
-        F(S(P("s1", "STR_EXPR"), K(_op), P("s2", "STR_EXPR")), {},
+        F(S(P("s1", "STR_EXPR"), K(_op), P("s2", "STR_EXPR")), {"s1": dict(descr="Left string."), "s2": dict(descr="Right string.")},
           [(_str_action, "FULL", None)], orig=f"s{_op}s", assoc=LEFT, prec=5, op="RELATIONAL", title="Between strings", ret=("INT16", -1, 0), ev="TESTED")]))
 
 BITWISE_NOTE = ("With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional "
@@ -898,11 +900,11 @@ OR_TABLE = ("Each bit of the result:\n\n"
 
 ENTRIES += [
     E("NOT", "OPERATOR", "Bitwise negation: NOT n is -n-1.", [
-        F(S(K("NOT"), P("a")), {}, [("OP_NOT", "FULL", "Bitwise")], orig=None, prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
+        F(S(K("NOT"), P("a")), {"a": dict(descr="Number whose bits are inverted.")}, [("OP_NOT", "FULL", "Bitwise")], orig=None, prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
     E("AND", "OPERATOR", "Bitwise conjunction.", [
-        F(binary("AND"), {}, [("OP_AND", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=3, op="BITWISE", ret=("INT16", None, None))], notes=AND_TABLE + BITWISE_NOTE),
+        F(binary("AND"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_AND", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=3, op="BITWISE", ret=("INT16", None, None))], notes=AND_TABLE + BITWISE_NOTE),
     E("OR", "OPERATOR", "Bitwise disjunction.", [
-        F(binary("OR"), {}, [("OP_OR", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=2, op="BITWISE", ret=("INT16", None, None))], notes=OR_TABLE + BITWISE_NOTE),
+        F(binary("OR"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_OR", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=2, op="BITWISE", ret=("INT16", None, None))], notes=OR_TABLE + BITWISE_NOTE),
     E("( )", "OPERATOR", "Parentheses: the expression inside is evaluated before what surrounds it.", [
         F(S(L("("), C(P("e", "NUM_EXPR", att=True), P("e", "STR_EXPR", att=True), att=True), L(")", att=True)),
           {"e": dict(descr="Numeric or string expression.")},
@@ -935,9 +937,7 @@ EXAMPLES = {
         X("Erase everything", "NEW", "An empty screen.", "Program and variables are erased, as at power-on.", verified=True),
         X("NEW in a program", '10 PRINT "NOW YOU SEE ME..."\n20 NEW\n30 PRINT "AND NOW YOU DONT"',
           "A blank screen with only the cursor; no program is left.",
-          "Run the program: line 10 prints its text, then NEW at line 20 erases the program and the variables and "
-          "clears the screen, and the run stops, so line 30 never runs. Program written by the editor. The text of line 30 has no "
-          "apostrophe because the ZX80 character set does not have one.", verified=True),
+          "Line 10 prints its text, then NEW erases program and variables and clears the screen, so line 30 never runs.", verified=True),
     ],
     "CONTINUE": [
         X("CONTINUE in a program", '10 PRINT "LINE1"\n20 PRINT "LINE2"\n30 CONTINUE\n40 PRINT "LINE3"',
@@ -961,9 +961,9 @@ EXAMPLES = {
     ],
     # ---------------------------------------------------------- statements
     "LET": [
-        X("Numeric variable", "10 LET A=5\n20 PRINT A*2", "10", form=1, verified=True),
-        X("String variable", '10 LET N$="ZX80"\n20 PRINT N$', "ZX80", form=1, verified=True),
-        X("Array element", "10 DIM B(3)\n20 LET B(2)=7\n30 PRINT B(2)", "7", form=1, verified=True),
+        X("Numeric variable", "10 LET A=5\n20 PRINT A*2", "10", "A holds 5 and the program prints twice its value.", form=1, verified=True),
+        X("String variable", '10 LET N$="ZX80"\n20 PRINT N$', "ZX80", "N$ holds the text ZX80 and the program prints it.", form=1, verified=True),
+        X("Array element", "10 DIM B(3)\n20 LET B(2)=7\n30 PRINT B(2)", "7", "An element of an array dimensioned with DIM receives a value and is read back.", form=1, verified=True),
     ],
     "PRINT": [
         X("String and number together", 'PRINT "A=";A', None,
@@ -976,7 +976,7 @@ EXAMPLES = {
         X("Read a string", "10 INPUT A$\n20 PRINT A$", "HELLO",
           "Run the program, type `HELLO` and press [[NEWLINE]] (the quotes appear by themselves).", verified=True),
     ],
-    "IF": [
+    "IF...THEN": [
         X("Conditional jump", "IF J = 152 THEN GO TO 60", None, "Jumps to line 60 if J is 152.", manual=True, verified=True),
         X("Comparing strings", '10 INPUT A$\n20 IF A$="Y" THEN PRINT "YES"', "YES",
           "Run the program, type `Y` and press [[NEWLINE]].", verified=True),
@@ -988,15 +988,15 @@ EXAMPLES = {
           "Line 15 does not exist: execution goes on from the next line, 20.", verified=True),
     ],
     "GO SUB": [
-        X("Call a subroutine", '10 GO SUB 100\n20 STOP\n100 PRINT "SUB"\n110 RETURN', "SUB\n9/20", verified=True),
+        X("Call a subroutine", '10 GO SUB 100\n20 STOP\n100 PRINT "SUB"\n110 RETURN', "SUB\n9/20", "The subroutine at line 100 prints its text; after RETURN, STOP at line 20 ends the run with {{9/20}}.", verified=True),
     ],
     "RETURN": [
-        X("Return from a subroutine", '10 GO SUB 100\n20 PRINT "BACK"\n30 STOP\n100 RETURN', "BACK\n9/30", verified=True),
+        X("Return from a subroutine", '10 GO SUB 100\n20 PRINT "BACK"\n30 STOP\n100 RETURN', "BACK\n9/30", "RETURN goes back to the line after the GO SUB, so BACK is printed before STOP.", verified=True),
         X("RETURN without GO SUB", "10 RETURN", "7/10", "Report 7: RETURN without a matching GO SUB.", verified=True),
     ],
     "FOR...TO": [
         X("Expressions as limits", "FOR I = D*10 TO D*200", None, "Start and end can be expressions.", manual=True, verified=True),
-        X("Count from 1 to 3", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I", "1\n2\n3", verified=True),
+        X("Count from 1 to 3", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I", "1\n2\n3", "The loop runs three times and prints the counter each time.", verified=True),
     ],
     "NEXT": [
         X("End of the loop", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I\n40 PRINT I", "1\n2\n3\n4",
@@ -1010,7 +1010,7 @@ EXAMPLES = {
     ],
     "DIM": [
         X("Array with a variable size", "DIM A(B)", None, "Creates array A with elements from A(0) to A(B).", manual=True, verified=True),
-        X("Use an array", "10 DIM A(5)\n20 LET A(0)=1\n30 LET A(5)=6\n40 PRINT A(0)+A(5)", "7", verified=True),
+        X("Use an array", "10 DIM A(5)\n20 LET A(0)=1\n30 LET A(5)=6\n40 PRINT A(0)+A(5)", "7", "DIM A(5) gives the elements 0 to 5; the first and the last are set and added.", verified=True),
         X("Negative size", "DIM A(-10)", "3/-2", "Subscript out of range.", verified=True),
     ],
     "CLEAR": [
@@ -1026,7 +1026,7 @@ EXAMPLES = {
           "depends on the memory fitted and on the program.", verified=True),
     ],
     "RANDOMISE": [
-        X("Same numbers every time", "10 RANDOMISE 1\n20 PRINT RND(100)", "The same number every time the program is run.", verified=True),
+        X("Same numbers every time", "10 RANDOMISE 1\n20 PRINT RND(100)", "The same number every time the program is run.", "The same seed gives the same sequence of random numbers at every run.", verified=True),
         X("Different numbers", "10 RANDOMISE\n20 PRINT RND(100)", "A different number at each run.",
           "Without an argument the seed comes from the video frame counter.", verified=True),
         X("Negative seed", "10 RANDOMISE -5\n20 PRINT RND(100)\n30 GO TO 20", "100\n46\n21\n70\n30\n36\n43\n71\n…",
@@ -1040,7 +1040,7 @@ EXAMPLES = {
     ],
     # ----------------------------------------------------------- functions
     "ABS": [
-        X("Absolute value", "PRINT ABS(-5)", "5", verified=True),
+        X("Absolute value", "PRINT ABS(-5)", "5", "The absolute value of -5 is 5.", verified=True),
         X("The value -32768", "PRINT ABS(-32767-1)", "-32768", "Wrong result, without any error.", verified=True),
     ],
     "CHR$": [
@@ -1048,7 +1048,7 @@ EXAMPLES = {
         X("Codes above 255", "PRINT CHR$(256+38)", "A", "The code is taken modulo 256.", verified=True),
     ],
     "CODE": [
-        X("Code of a character", 'PRINT CODE("A")', "38", verified=True),
+        X("Code of a character", 'PRINT CODE("A")', "38", "The letter A has code 38 in the ZX80 character set, which is not ASCII.", verified=True),
         X("Only the first character counts", 'PRINT CODE("ZX80")', "63", "Z has code 63.", verified=True),
         X("Empty string", 'PRINT CODE("")', "1", "The code of the string terminator.", verified=True),
     ],
@@ -1057,7 +1057,7 @@ EXAMPLES = {
           "16384 is the first address of the RAM, where the system variables are.", verified=True),
     ],
     "RND": [
-        X("Throw a die", "PRINT RND(6)", "A number from 1 to 6.", verified=True),
+        X("Throw a die", "PRINT RND(6)", "A number from 1 to 6.", "RND(6) gives a whole number from 1 to 6, like a die.", verified=True),
         X("A known sequence", "10 RANDOMISE 5\n20 PRINT RND(100)\n30 GO TO 20",
           "1\n46\n84\n93\n10\n4\n82\n59\n69\n86\n16\n90\n54\n27\n69\n97\n94\n97\n62\n45\n92\n54\n52\n…",
           "With the same seed the sequence is always the same; it follows the algorithm in the notes.", verified=True),
@@ -1071,45 +1071,45 @@ EXAMPLES = {
         X("Negative number", "PRINT STR$(-56)", "-56", "The minus sign is part of the string.", verified=True),
     ],
     "TL$": [
-        X("Remove the first character", 'PRINT TL$("ZX80")', "X80", verified=True),
+        X("Remove the first character", 'PRINT TL$("ZX80")', "X80", "TL$ returns the string without its first character.", verified=True),
         X("Empty string", 'PRINT TL$("")', "An empty line.", "The result is the empty string.", verified=True),
     ],
     "USR": [
         X("Call machine code", "10 POKE 17000,33\n20 POKE 17001,100\n30 POKE 17002,0\n40 POKE 17003,201\n50 PRINT USR(17000)", "100",
-          "The routine at address 17000 is LD HL,100 followed by RET (bytes 33, 100, 0, 201): USR returns the value of the HL "
-          "register when the routine returns. If the routine does not change HL, the result is the address. 17000 is free with a "
-          "short program, but it depends on the memory fitted. USR with an address of 0 restarts the machine.", verified=True),
+          "The four bytes are the routine LD HL,100 and RET, and USR returns the value left in HL, here 100.", verified=True),
     ],
     # ----------------------------------------------------------- operators
     "**": [
-        X("Power", "PRINT 2**10", "1024", verified=True),
+        X("Power", "PRINT 2**10", "1024", "Two to the power of ten.", verified=True),
         X("Overflow", "10 PRINT 2**15", "6/10", "32768 is out of range: report 6, overflow.", verified=True),
     ],
     "-": [
-        X("Change of sign", "PRINT -5", "-5", form=1, verified=True),
-        X("Subtraction", "PRINT 10-3", "7", form=2, verified=True),
+        X("Change of sign", "PRINT -5", "-5", "The minus sign before a number changes its sign.", form=1, verified=True),
+        X("Subtraction", "PRINT 10-3", "7", "Ten minus three.", form=2, verified=True),
     ],
     "*": [
-        X("Multiplication", "PRINT 6*7", "42", verified=True),
+        X("Multiplication", "PRINT 6*7", "42", "Six times seven.", verified=True),
     ],
     "/": [
         X("Integer division", "PRINT 7/2", "3", "The result is truncated.", verified=True),
-        X("Truncated towards zero", "PRINT -7/2", "-3", verified=True),
+        X("Truncated towards zero", "PRINT -7/2", "-3", "The quotient -3.5 is cut towards zero, not rounded down.", verified=True),
         X("Division by zero", "PRINT 1/0", "6/-2", "Overflow.", verified=True),
     ],
     "+": [
-        X("Addition", "PRINT 2+3", "5", verified=True),
+        X("Addition", "PRINT 2+3", "5", "Two plus three.", verified=True),
     ],
     "=": [
         X("Equal numbers", "PRINT 2=2", "-1", "True gives -1.", form=1, verified=True),
-        X("Equal strings", '10 LET A$="YES"\n20 PRINT A$="YES"', "-1", form=2, verified=True),
+        X("Equal strings", '10 LET A$="YES"\n20 PRINT A$="YES"', "-1", "Two equal strings give -1, which stands for true.", form=2, verified=True),
     ],
     ">": [
-        X("Greater than", "PRINT 3>2", "-1", form=1, verified=True),
+        X("Greater than", "PRINT 3>2", "-1", "True gives -1.", form=1, verified=True),
         X("Chained comparisons", "PRINT 3>2>1", "0", "(3>2)>1 means -1>1, which is false.", form=1, verified=True),
+        X("Between strings", '10 LET A$="B"\n20 PRINT A$>"A"', "-1", "B comes after A in the character set, so the comparison is true.", form=2),
     ],
     "<": [
         X("Less than", "PRINT 3<2", "0", "False gives 0.", form=1, verified=True),
+        X("Between strings", '10 LET A$="A"\n20 PRINT A$<"B"', "-1", "A comes before B in the character set, so the comparison is true.", form=2),
     ],
     "NOT": [
         X("NOT of zero", "PRINT NOT 0", "-1", "Prints -1.", verified=True),
@@ -1132,8 +1132,18 @@ OPEN_QUESTIONS = [
     "Compare the `original_syntax` headings with the printed manual: they come from an OCR transcription.",
 ]
 
-REFERENCES = [("FOR...TO", "NEXT", "OPENS_BLOCK"), ("GO SUB", "RETURN", "OPENS_BLOCK"),
-              ("STOP", "CONTINUE", "SEE_ALSO"), ("RUN", "CLEAR", "SEE_ALSO"),
+# Block structures (docs/schema/control-structures.md): FOR...NEXT and GO SUB...RETURN. IF has one line only, so no structure.
+# parts: (position, role, [entry names], optional, repeatable); the ids follow the ZX80 block (1, 2, ...).
+STRUCTURES = [
+    dict(code="FOR_NEXT", name="FOR...NEXT loop", kind="FOR",
+         description="Counted loop with a control variable.",
+         parts=[(1, "OPEN", ["FOR...TO"], 0, 0), (2, "CLOSE", ["NEXT"], 0, 0)]),
+    dict(code="GOSUB_RETURN", name="GO SUB...RETURN subroutine call", kind="GOSUB",
+         description="Subroutine call: jumps to a routine and comes back after the call.",
+         parts=[(1, "OPEN", ["GO SUB"], 0, 0), (2, "CLOSE", ["RETURN"], 0, 0)]),
+]
+
+REFERENCES = [("STOP", "CONTINUE", "SEE_ALSO"), ("RUN", "CLEAR", "SEE_ALSO"),
               ("CHR$", "CODE", "SEE_ALSO"), ("PEEK", "POKE", "SEE_ALSO"),
               ("RND", "RANDOMISE", "SEE_ALSO"), ("SAVE", "LOAD", "SEE_ALSO")]
 
@@ -1156,6 +1166,13 @@ def q(v):
 # INPUT is the only PROGRAM-only entry.
 USAGE_MODE = {"INPUT": "PROGRAM",    # as a direct command it gives error 8
               "LIST": "BOTH", "RUN": "BOTH", "CONTINUE": "BOTH", "LOAD": "BOTH", "SAVE": "BOTH", "NEW": "BOTH"}
+# Every other entry works both typed alone and in a program: the interpreter runs a direct command like a program line
+# (line 0, ROM listing [2]); functions and operators are parts of expressions, so they follow the statements.
+for _e in ENTRIES:
+    USAGE_MODE.setdefault(_e["name"], "BOTH")
+
+# Entries whose routine in the ROM listing [2] never calls the error restart: they cannot cause a report (entry.no_errors).
+NO_ERRORS = {"CLEAR", "CLS", "REM", "NEW", "SAVE", "LOAD", "CONTINUE"}
 
 
 def row(table, values):
@@ -1218,7 +1235,7 @@ PROCEDURES = [dict(
 
 def generate():
     out = ["-- " + "=" * 69,
-           "--  BASIC 2 BASIC - Sinclair ZX80 BASIC (4K ROM)",
+           "--  BASIC 2 BASIC - Sinclair ZX80 BASIC (4K)",
            "--  GENERATED FILE from data/zx80.py: edit that file and regenerate.",
            "-- " + "=" * 69, "", "PRAGMA foreign_keys = ON;", "BEGIN;", ""]
     w = out.append
@@ -1316,7 +1333,7 @@ def generate():
         w(row("keyword", dict(id=i, layer_id=layer_id, text=text, notes=notes)))
         if tok:
             w(row("token", dict(keyword_id=i, hex_value=tok)))
-        w(row("abbreviation", dict(keyword_id=i, text=ABBREVIATIONS.get(text, ""))))
+        w(row("abbreviation", dict(keyword_id=i, text=" + ".join("[[%s]]" % k for k in ABBREVIATIONS[text].split(" + ")) if text in ABBREVIATIONS else "")))
     for kr in zx80_key_rows(keyword_id):
         w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")
@@ -1356,7 +1373,8 @@ def generate():
         eid = entry_id[e["name"]] = counter["entry"]
         w(f"-- {e['name']}")
         w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=category_id(e["cat"]),
-                            description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e, USAGE_MODE.get(e["name"])))))
+                            description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e, USAGE_MODE.get(e["name"])),
+                            no_errors=1 if e["name"] in NO_ERRORS else 0)))
         w(row("entry_source", dict(entry_id=eid, source_id=1, page="Appendix II")))
         entry_par_ids = {}                    # (form position, parameter name) -> parameter id
         for k, f in enumerate(e["forms"], start=1):
@@ -1411,6 +1429,16 @@ def generate():
 
     for k, text in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
+    part_id = 0
+    for k, sdef in enumerate(STRUCTURES, start=1):
+        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES "
+          f"({k}, {layer_id}, {q(sdef['code'])}, {q(sdef['name'])}, "
+          f"(SELECT id FROM control_structure_kind WHERE code = {q(sdef['kind'])}), {q(sdef['description'])}, 'ADD', NULL);")
+        for position, role, names, optional, repeatable in sdef["parts"]:
+            for name in names:
+                part_id += 1
+                w(row("block_structure_part", dict(id=part_id, structure_id=k, position=position, role=role,
+                                                   entry_id=entry_id[name], form_id=None, optional=optional, repeatable=repeatable)))
     for a, b, kind in REFERENCES:
         w(row("reference", dict(entry_id=entry_id[a], related_entry_id=entry_id[b], kind=kind)))
     for k, pr in enumerate(PROCEDURES, start=1):

@@ -35,7 +35,7 @@ Generated `.sql` files are not edited by hand. The load order of the COMX-35 fil
 | File | Contents |
 |---|---|
 | `data/base.sql` | Shared vocabularies: type classes, categories, operator classes, table kinds, action groups, actions, the feature catalogue, the standard ASCII control names |
-| `data/zx80.py` / `.sql` | Sinclair ZX80 BASIC (4K ROM): dialect `SINCLAIR_ZX80_4K` (chat ZX80-ZX81; the ZX81 will have its own data/zx81.py, id block 600000) |
+| `data/zx80.py` / `.sql` | Sinclair ZX80 BASIC (4K): dialect `SINCLAIR_ZX80_4K` (chat ZX80-ZX81; the ZX81 will have its own data/zx81.py, id block 600000) |
 | `data/fx700p.py` / `.sql` | Casio FX-700P BASIC: dialect `CASIO_FX700P` (chat Casio FX-700P) |
 | `data/dartmouth.py` / `.sql` | Dartmouth BASIC, editions 1-4 and Card BASIC (five layers, five dialects) |
 | `data/apple1.py` / `.sql` | Apple I BASIC (four layers, four dialects: C, D, Huston, Nelson's patch) |

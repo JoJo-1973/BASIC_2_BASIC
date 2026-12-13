@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COMX-35 BASIC V1.00 · BASIC 2 BASIC</title>
+<title>COMX BASIC V1.00 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,7 +37,7 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/COMX35.html">COMX-35</a> ›</p>
-<h1>COMX-35 BASIC V1.00</h1>
+<h1>COMX BASIC V1.00</h1>
 <p class="dialect-header">
   <code>COMX35_BASIC_V100</code>
  · 1983  · <a href="../machines/COMX35.html">COMX-35</a> (rom)</p>
@@ -45,20 +45,20 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>101</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>3</small></a><a href="#notes" data-panel>Musical notes</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>877</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>2</small></a><a href="#notes" data-panel>Musical notes</a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>884</small></a>
 </nav>
 
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC</a>
+<p>In the genealogy: <a href="../lineage/family-16.html#n-COMX-BASIC">COMX BASIC V1.00</a>
   <small>· <a href="../lineage/family-16.html">Independent families</a> · 1983</small></p>
 <div class="lineage-cols">
   <div><h3>Ancestors <small>1</small></h3>
 <ul><li><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a><span class="lnm lnm-doubt" title="Doubt: stated by a source but disputed or only probable">!</span> <small>parent</small></li></ul>
 </div>
   <div><h3>Descendants <small>4</small></h3>
-<ul><li><a href="../lineage/family-16.html#n-COMX-BASIC-V1-04-HSDC">COMX BASIC V1.04 (with High Speed Direct Connect V1.00)</a> <small>child</small></li><li><a href="../lineage/family-16.html#n-COMX-DOS">COMX DOS (disk commands of the FDD controller)</a> <small>child · manual of 20 March 1985</small></li><li><a href="../dialects/COMX35_SUPERBOARD_BASIC.html"><strong>COMX-35 Superboard BASIC (SB BASIC, FW build 200)</strong></a> <small>child · 2013-2016</small></li><li><a href="../dialects/COMX35_FM_BASIC_V200.html"><strong>F&amp;M BASIC V2.00 (COMX-35)</strong></a> <small>child</small></li></ul>
+<ul><li><a href="../dialects/COMX35_SUPERBOARD_BASIC.html"><strong>COMX BASIC V1.02 (Super Board V1.2, build 200)</strong></a> <small>child · 2013-2016</small></li><li><a href="../dialects/COMX35_BASIC_V104.html"><strong>COMX BASIC V1.04 (High Speed Direct Connect)</strong></a> <small>child</small></li><li><a href="../lineage/family-16.html#n-COMX-DOS">COMX DOS (disk commands of the FDD controller)</a> <small>child · manual of 20 March 1985</small></li><li><a href="../dialects/COMX35_FM_BASIC_V200.html"><strong>F&amp;M BASIC V2.00</strong></a> <small>child</small></li></ul>
 </div>
 </div>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
@@ -100,10 +100,10 @@
 </td>
     <td>Clears the screen from the current cursor position.</td>
   </tr>
-  <tr data-text="COLOR Selects the colour of the characters printed afterwards, 1 to 12 (table 2.3.1 of the manual); the default is 12." data-entry="501091">
+  <tr data-text="COLOR Selects the colour of the characters printed afterwards, 1 to 12; the default is 12." data-entry="501091">
     <td class="name"><a href="../entries/COLOR-501091.html">COLOR</a>
 </td>
-    <td>Selects the colour of the characters printed afterwards, 1 to 12 (table 2.3.1 of the manual); the default is 12.</td>
+    <td>Selects the colour of the characters printed afterwards, 1 to 12; the default is 12.</td>
   </tr>
   <tr data-text="CPOS Places the cursor at the row and column given; used before CLS, PRINT or SHAPE." data-entry="501014">
     <td class="name"><a href="../entries/CPOS-501014.html">CPOS</a>
@@ -185,10 +185,10 @@
 </td>
     <td>Prints numbers with the given number of digits after the decimal point, 0 to 6, rounding; a larger value returns to the normal output.</td>
   </tr>
-  <tr data-text="FOR Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive. FOR/NEXT cannot be executed directly." data-entry="501006">
-    <td class="name"><a href="../entries/FOR-501006.html">FOR</a>
+  <tr data-text="FOR...TO...STEP Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive." data-entry="501006">
+    <td class="name"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive. FOR/NEXT cannot be executed directly.</td>
+    <td>Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive.</td>
   </tr>
   <tr data-text="FORMAT Sets the field size of the numeric output (1 to 15); FORMAT 0 or no argument turns it off. A number too wide for the field prints asterisks (a negative number prints a minus sign and N-1 asterisks)." data-entry="501018">
     <td class="name"><a href="../entries/FORMAT-501018.html">FORMAT</a>
@@ -205,15 +205,15 @@
 </td>
     <td>Branches to the line whose number is the value of the expression; the expression can be computed.</td>
   </tr>
-  <tr data-text="IF Executes the statement after the condition only when the comparison is true. THEN is optional. What follows must be an executable statement: IF A&gt;N THEN 200 is wrong, IF A&gt;B THEN GOTO 200 and IF A&gt;B GOTO 200 are right. The mode of the first expression decides the mode of the second. Strings are compared only with = and &lt;&gt;. Observed in the Emma emulator (2026-12-04, user): IF N&gt;127 AND N&lt;144 GOTO 170 raised error 42 once N was above 127 (AND binds tighter than the relational operators, see the notes of AND); THEN GOTO itself works." data-entry="501010">
-    <td class="name"><a href="../entries/IF-501010.html">IF</a>
+  <tr data-text="IF...THEN Executes the statement after the condition only when the comparison is true. THEN is optional. What follows must be an executable statement: IF A&gt;N THEN 200 is wrong, IF A&gt;B THEN GOTO 200 and IF A&gt;B GOTO 200 are right. The mode of the first expression decides the mode of the second. Strings are compared only with = and &lt;&gt;. Observed in the Emma emulator (2026-12-04, user): IF N&gt;127 AND N&lt;144 GOTO 170 raised error 42 once N was above 127 (AND binds tighter than the relational operators, see the notes of AND); THEN GOTO itself works." data-entry="501010">
+    <td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a>
 </td>
     <td>Executes the statement after the condition only when the comparison is true. THEN is optional. What follows must be an executable statement: IF A&gt;N THEN 200 is wrong, IF A&gt;B THEN GOTO 200 and IF A&gt;B GOTO 200 are right. The mode of the first expression decides the mode of the second. Strings are compared only with = and &lt;&gt;. Observed in the Emma emulator (2026-12-04, user): IF N&gt;127 AND N&lt;144 GOTO 170 raised error 42 once N was above 127 (AND binds tighter than the relational operators, see the notes of AND); THEN GOTO itself works.</td>
   </tr>
-  <tr data-text="INPUT Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt. INPUT cannot be executed directly." data-entry="501033">
+  <tr data-text="INPUT Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt." data-entry="501033">
     <td class="name"><a href="../entries/INPUT-501033.html">INPUT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt. INPUT cannot be executed directly.</td>
+    <td>Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt.</td>
   </tr>
   <tr data-text="LET Assigns the value of the expression to the variable. LET is optional." data-entry="501034">
     <td class="name"><a href="../entries/LET-501034.html">LET</a>
@@ -255,10 +255,10 @@
 </td>
     <td>Writes the byte value into memory at the address; use with extreme caution.</td>
   </tr>
-  <tr data-text="POUT Not described in the Introduction manual; without the ROM card it raises error 62 (INFERRED)." data-entry="501086">
+  <tr data-text="POUT Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62." data-entry="501086">
     <td class="name"><a href="../entries/POUT-501086.html">POUT</a>
 </td>
-    <td>Not described in the Introduction manual; without the ROM card it raises error 62 (INFERRED).</td>
+    <td>Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.</td>
   </tr>
   <tr data-text="PRINT Prints the items on the screen at the cursor. A comma moves to the next column that is a multiple of eight, a semicolon prints the next item directly after the last one; a separator at the end of the list suppresses the line end. TAB (expr) and CHR$ (expr, ...) can be used as items. PR is accepted for PRINT." data-entry="501001">
     <td class="name"><a href="../entries/PRINT-501001.html">PRINT</a>
@@ -305,10 +305,10 @@
 </td>
     <td>Runs the program. RUN clears strings and arrays; RUN with a line number starts there and keeps the data; RUN + converts GOTO/GOSUB targets to absolute addresses (faster; a converted program must not be saved).</td>
   </tr>
-  <tr data-text="SCREEN Selects the background colour of the screen, 1 to 8 (table 2.3.2 of the manual); the default is 1." data-entry="501092">
+  <tr data-text="SCREEN Selects the background colour of the screen, 1 to 8; the default is 1." data-entry="501092">
     <td class="name"><a href="../entries/SCREEN-501092.html">SCREEN</a>
 </td>
-    <td>Selects the background colour of the screen, 1 to 8 (table 2.3.2 of the manual); the default is 1.</td>
+    <td>Selects the background colour of the screen, 1 to 8; the default is 1.</td>
   </tr>
   <tr data-text="SHAPE Redefines a character: the code and a string of 18 hex digits (PAL) or 16 (NTSC) for the 9 or 8 rows; extra digits are ignored." data-entry="501094">
     <td class="name"><a href="../entries/SHAPE-501094.html">SHAPE</a>
@@ -330,10 +330,10 @@
 </td>
     <td>Plays a continuous tone: frequency step (128 steps), octave 1-8, amplitude.</td>
   </tr>
-  <tr data-text="TOUT Not described in the Introduction manual; the token is in the ROM table (INFERRED)." data-entry="501084">
+  <tr data-text="TOUT Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces it with `USB` and the 1.04 ROM with `BAUD`." data-entry="501084">
     <td class="name"><a href="../entries/TOUT-501084.html">TOUT</a>
 </td>
-    <td>Not described in the Introduction manual; the token is in the ROM table (INFERRED).</td>
+    <td>Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces it with <code>USB</code> and the 1.04 ROM with <code>BAUD</code>.</td>
   </tr>
   <tr data-text="TRACE With a non-zero value every executed line prints TR (line number); zero turns the trace off." data-entry="501023">
     <td class="name"><a href="../entries/TRACE-501023.html">TRACE</a>
@@ -393,10 +393,10 @@
 </td>
     <td>Rounds the expression to the nearest whole number and converts it to floating point; the opposite of INUM.</td>
   </tr>
-  <tr data-text="FVAL Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters. It cannot be executed directly." data-entry="501054">
+  <tr data-text="FVAL Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters." data-entry="501054">
     <td class="name"><a href="../entries/FVAL-501054.html">FVAL</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters. It cannot be executed directly.</td>
+    <td>Evaluates the string as an expression (special to the COMX-35). The string is limited to about 48 characters.</td>
   </tr>
   <tr data-text="INT Integer part of the expression (it truncates); the result stays floating point. INUM is the function that converts to integer mode." data-entry="501044">
     <td class="name"><a href="../entries/INT-501044.html">INT</a>
@@ -618,311 +618,412 @@
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
   <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th></tr></thead>
+<th>Token</th>    <th>Used in</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/lparen-500480.html">(</a></td>
-      <td></td>
-<td class="tokens"><code>$D6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/rparen-500468.html">)</a></td>
-      <td></td>
-<td class="tokens"><code>$C4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/star-500474.html">*</a></td>
-      <td></td>
-<td class="tokens"><code>$CA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/plus-500472.html">+</a></td>
-      <td></td>
-<td class="tokens"><code>$C8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/comma-500466.html">,</a></td>
-      <td></td>
-<td class="tokens"><code>$C2</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/minus-500473.html">-</a></td>
-      <td></td>
-<td class="tokens"><code>$C9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/slash-500475.html">/</a></td>
-      <td></td>
-<td class="tokens"><code>$CB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/colon-500477.html">:</a></td>
-      <td></td>
-<td class="tokens"><code>$CD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/semicolon-500467.html">;</a></td>
-      <td></td>
-<td class="tokens"><code>$C3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-500470.html">&lt;</a></td>
-      <td></td>
-<td class="tokens"><code>$C6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-eq-500462.html">&lt;=</a></td>
-      <td></td>
-<td class="tokens"><code>$BE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/lt-gt-500463.html">&lt;&gt;</a></td>
-      <td></td>
-<td class="tokens"><code>$BF</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-500476.html">=</a></td>
-      <td></td>
-<td class="tokens"><code>$CC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-500471.html">&gt;</a></td>
-      <td></td>
-<td class="tokens"><code>$C7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/gt-eq-500461.html">&gt;=</a></td>
-      <td></td>
-<td class="tokens"><code>$BD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ABS-500487.html">ABS</a></td>
-      <td></td>
-<td class="tokens"><code>$DE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/AND-500454.html">AND</a></td>
-      <td></td>
-<td class="tokens"><code>$B5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ASC-500492.html">ASC</a></td>
-      <td></td>
-<td class="tokens"><code>$E4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/ATN-500481.html">ATN</a></td>
-      <td></td>
-<td class="tokens"><code>$D8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CALL-500441.html">CALL</a></td>
-      <td></td>
-<td class="tokens"><code>$A8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CHRS-500457.html">CHR$</a></td>
-      <td></td>
-<td class="tokens"><code>$B9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLD-500432.html">CLD</a></td>
-      <td></td>
-<td class="tokens"><code>$9F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CLS-500402.html">CLS</a></td>
-      <td></td>
-<td class="tokens"><code>$81</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COLOR-500438.html">COLOR</a></td>
-      <td></td>
-<td class="tokens"><code>$A5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/COS-500479.html">COS</a></td>
-      <td></td>
-<td class="tokens"><code>$D5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CPOS-500449.html">CPOS</a></td>
-      <td></td>
-<td class="tokens"><code>$B0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/CTONE-500439.html">CTONE</a></td>
-      <td></td>
-<td class="tokens"><code>$A6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DATA-500428.html">DATA</a></td>
-      <td></td>
-<td class="tokens"><code>$9B</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEFINT-500423.html">DEFINT</a></td>
-      <td></td>
-<td class="tokens"><code>$96</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEFUS-500426.html">DEFUS</a></td>
-      <td></td>
-<td class="tokens"><code>$99</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DEG-500420.html">DEG</a></td>
-      <td></td>
-<td class="tokens"><code>$93</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DIM-500415.html">DIM</a></td>
-      <td></td>
-<td class="tokens"><code>$8E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DLOAD-500434.html">DLOAD</a></td>
-      <td></td>
-<td class="tokens"><code>$A1</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DOS-500445.html">DOS</a></td>
-      <td></td>
-<td class="tokens"><code>$AC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/DSAVE-500433.html">DSAVE</a></td>
-      <td></td>
-<td class="tokens"><code>$A0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EDIT-500451.html">EDIT</a></td>
-      <td></td>
-<td class="tokens"><code>$B2</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/END-500405.html">END</a></td>
-      <td></td>
-<td class="tokens"><code>$84</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EOD-500431.html">EOD</a></td>
-      <td></td>
-<td class="tokens"><code>$9E</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EOP-500427.html">EOP</a></td>
-      <td></td>
-<td class="tokens"><code>$9A</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXIT-500447.html">EXIT</a></td>
-      <td></td>
-<td class="tokens"><code>$AE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/EXP-500482.html">EXP</a></td>
-      <td></td>
-<td class="tokens"><code>$D9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FIXED-500418.html">FIXED</a></td>
-      <td></td>
-<td class="tokens"><code>$91</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FNUM-500491.html">FNUM</a></td>
-      <td></td>
-<td class="tokens"><code>$E3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FOR-500416.html">FOR</a></td>
-      <td></td>
-<td class="tokens"><code>$8F</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FORMAT-500452.html">FORMAT</a></td>
-      <td></td>
-<td class="tokens"><code>$B3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/FVAL-500498.html">FVAL</a></td>
-      <td></td>
-<td class="tokens"><code>$EC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOSUB-500412.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"><code>$8B</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/GOTO-500408.html">GOTO</a></td>
-      <td></td>
-<td class="tokens"><code>$87</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/IF-500409.html">IF</a></td>
-      <td></td>
-<td class="tokens"><code>$88</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INPUT-500410.html">INPUT</a></td>
-      <td></td>
-<td class="tokens"><code>$89</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INT-500485.html">INT</a></td>
-      <td></td>
-<td class="tokens"><code>$DC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/INUM-500490.html">INUM</a></td>
-      <td></td>
-<td class="tokens"><code>$E1</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/KEY-500501.html">KEY</a></td>
-      <td></td>
-<td class="tokens"><code>$F0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LEN-500493.html">LEN</a></td>
-      <td></td>
-<td class="tokens"><code>$E5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LET-500406.html">LET</a></td>
-      <td></td>
-<td class="tokens"><code>$85</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LIST-500411.html">LIST</a></td>
-      <td></td>
-<td class="tokens"><code>$8A</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/LOG-500483.html">LOG</a></td>
-      <td></td>
-<td class="tokens"><code>$DA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MEM-500500.html">MEM</a></td>
-      <td></td>
-<td class="tokens"><code>$EE</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MIDS-500458.html">MID$</a></td>
-      <td></td>
-<td class="tokens"><code>$BA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MOD-500495.html">MOD</a></td>
-      <td></td>
-<td class="tokens"><code>$E8</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/MUSIC-500422.html">MUSIC</a></td>
-      <td></td>
-<td class="tokens"><code>$95</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEW-500403.html">NEW</a></td>
-      <td></td>
-<td class="tokens"><code>$82</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NEXT-500417.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"><code>$90</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NOISE-500436.html">NOISE</a></td>
-      <td></td>
-<td class="tokens"><code>$A3</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/NOT-500496.html">NOT</a></td>
-      <td></td>
-<td class="tokens"><code>$EA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/OR-500456.html">OR</a></td>
-      <td></td>
-<td class="tokens"><code>$B7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PEEK-500486.html">PEEK</a></td>
-      <td></td>
-<td class="tokens"><code>$DD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PI-500497.html">PI</a></td>
-      <td></td>
-<td class="tokens"><code>$EB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PLOAD-500425.html">PLOAD</a></td>
-      <td></td>
-<td class="tokens"><code>$98</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/POKE-500419.html">POKE</a></td>
-      <td></td>
-<td class="tokens"><code>$92</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/POUT-500446.html">POUT</a></td>
-      <td></td>
-<td class="tokens"><code>$AD</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PRINT-500407.html">PRINT</a></td>
+  <tr><td><span class="kw">(</span></td>
+      <td></td>
+<td class="tokens"><code>$D6</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
+</tr>
+  <tr><td><span class="kw">)</span></td>
+      <td></td>
+<td class="tokens"><code>$C4</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/star-501063.html">*</a></td>
+      <td></td>
+<td class="tokens"><code>$CA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/plus-501061.html">+</a></td>
+      <td></td>
+<td class="tokens"><code>$C8</code></td><td><a href="../entries/RUN-501022.html">RUN</a></td>
+</tr>
+  <tr><td><span class="kw">,</span></td>
+      <td></td>
+<td class="tokens"><code>$C2</code></td><td><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/LIST-501019.html">LIST</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/PRINT-501001.html">PRINT</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/minus-501062.html">-</a></td>
+      <td></td>
+<td class="tokens"><code>$C9</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/slash-501064.html">/</a></td>
+      <td></td>
+<td class="tokens"><code>$CB</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">:</span></td>
+      <td></td>
+<td class="tokens"><code>$CD</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">;</span></td>
+      <td></td>
+<td class="tokens"><code>$C3</code></td><td><a href="../entries/PRINT-501001.html">PRINT</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-501073.html">&lt;</a></td>
+      <td></td>
+<td class="tokens"><code>$C6</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-eq-501075.html">&lt;=</a></td>
+      <td></td>
+<td class="tokens"><code>$BE</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/lt-gt-501071.html">&lt;&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$BF</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/eq-501070.html">=</a></td>
+      <td></td>
+<td class="tokens"><code>$CC</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/IF-THEN-501010.html">IF...THEN</a><br><a href="../entries/LET-501034.html">LET</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/gt-501072.html">&gt;</a></td>
+      <td></td>
+<td class="tokens"><code>$C7</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/gt-eq-501074.html">&gt;=</a></td>
+      <td></td>
+<td class="tokens"><code>$BD</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/ABS-501036.html">ABS</a></td>
+      <td></td>
+<td class="tokens"><code>$DE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/AND-501066.html">AND</a></td>
+      <td></td>
+<td class="tokens"><code>$B5</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/ASC-501052.html">ASC</a></td>
+      <td></td>
+<td class="tokens"><code>$E4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/ATN-501040.html">ATN</a></td>
+      <td></td>
+<td class="tokens"><code>$D8</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CALL-501077.html">CALL</a></td>
+      <td></td>
+<td class="tokens"><code>$A8</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CHRS-501053.html">CHR$</a></td>
+      <td></td>
+<td class="tokens"><code>$B9</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CLD-501012.html">CLD</a></td>
+      <td></td>
+<td class="tokens"><code>$9F</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CLS-501013.html">CLS</a></td>
+      <td></td>
+<td class="tokens"><code>$81</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/COLOR-501091.html">COLOR</a></td>
+      <td></td>
+<td class="tokens"><code>$A5</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/COS-501039.html">COS</a></td>
+      <td></td>
+<td class="tokens"><code>$D5</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CPOS-501014.html">CPOS</a></td>
+      <td></td>
+<td class="tokens"><code>$B0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/CTONE-501093.html">CTONE</a></td>
+      <td></td>
+<td class="tokens"><code>$A6</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DATA-501030.html">DATA</a></td>
+      <td></td>
+<td class="tokens"><code>$9B</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DEFINT-501003.html">DEFINT</a></td>
+      <td></td>
+<td class="tokens"><code>$96</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DEFUS-501024.html">DEFUS</a></td>
+      <td></td>
+<td class="tokens"><code>$99</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DEG-501025.html">DEG</a></td>
+      <td></td>
+<td class="tokens"><code>$93</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DIM-501027.html">DIM</a></td>
+      <td></td>
+<td class="tokens"><code>$8E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DLOAD-501083.html">DLOAD</a></td>
+      <td></td>
+<td class="tokens"><code>$A1</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DOS-501085.html">DOS</a></td>
+      <td></td>
+<td class="tokens"><code>$AC</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/DSAVE-501082.html">DSAVE</a></td>
+      <td></td>
+<td class="tokens"><code>$A0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/EDIT-501015.html">EDIT</a></td>
+      <td></td>
+<td class="tokens"><code>$B2</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/END-501004.html">END</a></td>
+      <td></td>
+<td class="tokens"><code>$84</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/EOD-501016.html">EOD</a></td>
+      <td></td>
+<td class="tokens"><code>$9E</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/EOP-501017.html">EOP</a></td>
+      <td></td>
+<td class="tokens"><code>$9A</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/EXIT-501005.html">EXIT</a></td>
+      <td></td>
+<td class="tokens"><code>$AE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/EXP-501041.html">EXP</a></td>
+      <td></td>
+<td class="tokens"><code>$D9</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/FIXED-501028.html">FIXED</a></td>
+      <td></td>
+<td class="tokens"><code>$91</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/FNUM-501046.html">FNUM</a></td>
+      <td></td>
+<td class="tokens"><code>$E3</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">FOR</span></td>
+      <td></td>
+<td class="tokens"><code>$8F</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/FORMAT-501018.html">FORMAT</a></td>
+      <td></td>
+<td class="tokens"><code>$B3</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/FVAL-501054.html">FVAL</a></td>
+      <td></td>
+<td class="tokens"><code>$EC</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GOSUB-501008.html">GOSUB</a></td>
+      <td></td>
+<td class="tokens"><code>$8B</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/GOTO-501002.html">GOTO</a></td>
+      <td></td>
+<td class="tokens"><code>$87</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">IF</span></td>
+      <td></td>
+<td class="tokens"><code>$88</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INPUT-501033.html">INPUT</a></td>
+      <td></td>
+<td class="tokens"><code>$89</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INT-501044.html">INT</a></td>
+      <td></td>
+<td class="tokens"><code>$DC</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/INUM-501045.html">INUM</a></td>
+      <td></td>
+<td class="tokens"><code>$E1</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/KEY-501060.html">KEY</a></td>
+      <td></td>
+<td class="tokens"><code>$F0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LEN-501055.html">LEN</a></td>
+      <td></td>
+<td class="tokens"><code>$E5</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LET-501034.html">LET</a></td>
+      <td></td>
+<td class="tokens"><code>$85</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LIST-501019.html">LIST</a></td>
+      <td></td>
+<td class="tokens"><code>$8A</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/LOG-501042.html">LOG</a></td>
+      <td></td>
+<td class="tokens"><code>$DA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/MEM-501059.html">MEM</a></td>
+      <td></td>
+<td class="tokens"><code>$EE</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/MIDS-501056.html">MID$</a></td>
+      <td></td>
+<td class="tokens"><code>$BA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/MOD-501047.html">MOD</a></td>
+      <td></td>
+<td class="tokens"><code>$E8</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/MUSIC-501088.html">MUSIC</a></td>
+      <td></td>
+<td class="tokens"><code>$95</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NEW-501020.html">NEW</a></td>
+      <td></td>
+<td class="tokens"><code>$82</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NEXT-501007.html">NEXT</a></td>
+      <td></td>
+<td class="tokens"><code>$90</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NOISE-501090.html">NOISE</a></td>
+      <td></td>
+<td class="tokens"><code>$A3</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/NOT-501069.html">NOT</a></td>
+      <td></td>
+<td class="tokens"><code>$EA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/OR-501067.html">OR</a></td>
+      <td></td>
+<td class="tokens"><code>$B7</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PEEK-501050.html">PEEK</a></td>
+      <td></td>
+<td class="tokens"><code>$DD</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PI-501048.html">PI</a></td>
+      <td></td>
+<td class="tokens"><code>$EB</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PLOAD-501081.html">PLOAD</a></td>
+      <td></td>
+<td class="tokens"><code>$98</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/POKE-501035.html">POKE</a></td>
+      <td></td>
+<td class="tokens"><code>$92</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/POUT-501086.html">POUT</a></td>
+      <td></td>
+<td class="tokens"><code>$AD</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PRINT-501001.html">PRINT</a></td>
       <td><code>PR</code> <small>(COMX-35)</small></td>
-<td class="tokens"><code>$86</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/PSAVE-500424.html">PSAVE</a></td>
+<td class="tokens"><code>$86</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/PSAVE-501080.html">PSAVE</a></td>
       <td></td>
-<td class="tokens"><code>$97</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RAD-500421.html">RAD</a></td>
+<td class="tokens"><code>$97</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RAD-501026.html">RAD</a></td>
       <td></td>
-<td class="tokens"><code>$94</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/READ-500429.html">READ</a></td>
+<td class="tokens"><code>$94</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/READ-501031.html">READ</a></td>
       <td></td>
-<td class="tokens"><code>$9C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/REM-500401.html">REM</a></td>
+<td class="tokens"><code>$9C</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/REM-501029.html">REM</a></td>
       <td><code>!</code> <small>(COMX-35)</small></td>
-<td class="tokens"><code>$80</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RENUMBER-500450.html">RENUMBER</a></td>
+<td class="tokens"><code>$80</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
       <td></td>
-<td class="tokens"><code>$B1</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RESTORE-500430.html">RESTORE</a></td>
+<td class="tokens"><code>$B1</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RESTORE-501032.html">RESTORE</a></td>
       <td></td>
-<td class="tokens"><code>$9D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RETURN-500413.html">RETURN</a></td>
+<td class="tokens"><code>$9D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RETURN-501009.html">RETURN</a></td>
       <td></td>
-<td class="tokens"><code>$8C</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RND-500488.html">RND</a></td>
+<td class="tokens"><code>$8C</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RND-501049.html">RND</a></td>
       <td></td>
-<td class="tokens"><code>$DF</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/RUN-500404.html">RUN</a></td>
+<td class="tokens"><code>$DF</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/RUN-501022.html">RUN</a></td>
       <td></td>
-<td class="tokens"><code>$83</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SCREEN-500437.html">SCREEN</a></td>
+<td class="tokens"><code>$83</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SCREEN-501092.html">SCREEN</a></td>
       <td></td>
-<td class="tokens"><code>$A4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SGN-500494.html">SGN</a></td>
+<td class="tokens"><code>$A4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SGN-501037.html">SGN</a></td>
       <td></td>
-<td class="tokens"><code>$E7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SHAPE-500444.html">SHAPE</a></td>
+<td class="tokens"><code>$E7</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SHAPE-501094.html">SHAPE</a></td>
       <td></td>
-<td class="tokens"><code>$AB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SIN-500478.html">SIN</a></td>
+<td class="tokens"><code>$AB</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SIN-501038.html">SIN</a></td>
       <td></td>
-<td class="tokens"><code>$D4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/SQR-500484.html">SQR</a></td>
+<td class="tokens"><code>$D4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/SQR-501043.html">SQR</a></td>
       <td></td>
-<td class="tokens"><code>$DB</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-500464.html">STEP</a></td>
+<td class="tokens"><code>$DB</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">STEP</span></td>
       <td></td>
-<td class="tokens"><code>$C0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/STRS-500499.html">STR$</a></td>
+<td class="tokens"><code>$C0</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/STRS-501057.html">STR$</a></td>
       <td></td>
-<td class="tokens"><code>$ED</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TAB-500460.html">TAB</a></td>
+<td class="tokens"><code>$ED</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TAB-501058.html">TAB</a></td>
       <td></td>
-<td class="tokens"><code>$BC</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/THEN-500469.html">THEN</a></td>
+<td class="tokens"><code>$BC</code></td><td></td>
+</tr>
+  <tr><td><span class="kw">THEN</span></td>
       <td></td>
-<td class="tokens"><code>$C5</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TIME-500448.html">TIME</a></td>
+<td class="tokens"><code>$C5</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TIME-501078.html">TIME</a></td>
       <td></td>
-<td class="tokens"><code>$AF</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TIMOUT-500435.html">TIMOUT</a></td>
+<td class="tokens"><code>$AF</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TIMOUT-501079.html">TIMOUT</a></td>
       <td></td>
-<td class="tokens"><code>$A2</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-500465.html">TO</a></td>
+<td class="tokens"><code>$A2</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+</tr>
+  <tr><td><span class="kw">TO</span></td>
       <td></td>
-<td class="tokens"><code>$C1</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TONE-500443.html">TONE</a></td>
+<td class="tokens"><code>$C1</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TONE-501089.html">TONE</a></td>
       <td></td>
-<td class="tokens"><code>$AA</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TOUT-500453.html">TOUT</a></td>
+<td class="tokens"><code>$AA</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TOUT-501084.html">TOUT</a></td>
       <td></td>
-<td class="tokens"><code>$B4</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/TRACE-500440.html">TRACE</a></td>
+<td class="tokens"><code>$B4</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/TRACE-501023.html">TRACE</a></td>
       <td></td>
-<td class="tokens"><code>$A7</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/USR-500489.html">USR</a></td>
+<td class="tokens"><code>$A7</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/USR-501051.html">USR</a></td>
       <td></td>
-<td class="tokens"><code>$E0</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/VOLUME-500442.html">VOLUME</a></td>
+<td class="tokens"><code>$E0</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/VOLUME-501087.html">VOLUME</a></td>
       <td></td>
-<td class="tokens"><code>$A9</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/WAIT-500414.html">WAIT</a></td>
+<td class="tokens"><code>$A9</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/WAIT-501011.html">WAIT</a></td>
       <td></td>
-<td class="tokens"><code>$8D</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/XOR-500455.html">XOR</a></td>
+<td class="tokens"><code>$8D</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/XOR-501068.html">XOR</a></td>
       <td></td>
-<td class="tokens"><code>$B6</code></td></tr>
-  <tr><td><a class="kw" href="../keywords/caret-500459.html">^</a></td>
+<td class="tokens"><code>$B6</code></td><td></td>
+</tr>
+  <tr><td><a class="kw" href="../entries/caret-501065.html">^</a></td>
       <td></td>
-<td class="tokens"><code>$BB</code></td></tr>
+<td class="tokens"><code>$BB</code></td><td></td>
+</tr>
   </tbody>
 </table>
 </div>
@@ -937,246 +1038,246 @@
   <tbody>
   <tr><th>8_</th>
     <td class="t-used" title="$80 (128) — REM">
-<a class="tk" href="../keywords/REM-500401.html">REM</a>      <span class="code-num">$80</span>
+<a class="tk" href="../entries/REM-501029.html">REM</a>      <span class="code-num">$80</span>
     </td>
     <td class="t-used" title="$81 (129) — CLS">
-<a class="tk" href="../keywords/CLS-500402.html">CLS</a>      <span class="code-num">$81</span>
+<a class="tk" href="../entries/CLS-501013.html">CLS</a>      <span class="code-num">$81</span>
     </td>
     <td class="t-used" title="$82 (130) — NEW">
-<a class="tk" href="../keywords/NEW-500403.html">NEW</a>      <span class="code-num">$82</span>
+<a class="tk" href="../entries/NEW-501020.html">NEW</a>      <span class="code-num">$82</span>
     </td>
     <td class="t-used" title="$83 (131) — RUN">
-<a class="tk" href="../keywords/RUN-500404.html">RUN</a>      <span class="code-num">$83</span>
+<a class="tk" href="../entries/RUN-501022.html">RUN</a>      <span class="code-num">$83</span>
     </td>
     <td class="t-used" title="$84 (132) — END">
-<a class="tk" href="../keywords/END-500405.html">END</a>      <span class="code-num">$84</span>
+<a class="tk" href="../entries/END-501004.html">END</a>      <span class="code-num">$84</span>
     </td>
     <td class="t-used" title="$85 (133) — LET">
-<a class="tk" href="../keywords/LET-500406.html">LET</a>      <span class="code-num">$85</span>
+<a class="tk" href="../entries/LET-501034.html">LET</a>      <span class="code-num">$85</span>
     </td>
     <td class="t-used" title="$86 (134) — PRINT">
-<a class="tk" href="../keywords/PRINT-500407.html">PRINT</a>      <span class="code-num">$86</span>
+<a class="tk" href="../entries/PRINT-501001.html">PRINT</a>      <span class="code-num">$86</span>
     </td>
     <td class="t-used" title="$87 (135) — GOTO">
-<a class="tk" href="../keywords/GOTO-500408.html">GOTO</a>      <span class="code-num">$87</span>
+<a class="tk" href="../entries/GOTO-501002.html">GOTO</a>      <span class="code-num">$87</span>
     </td>
     <td class="t-used" title="$88 (136) — IF">
-<a class="tk" href="../keywords/IF-500409.html">IF</a>      <span class="code-num">$88</span>
+<a class="tk" href="../entries/IF-THEN-501010.html" title="Used in IF...THEN">IF</a>      <span class="code-num">$88</span>
     </td>
     <td class="t-used" title="$89 (137) — INPUT">
-<a class="tk" href="../keywords/INPUT-500410.html">INPUT</a>      <span class="code-num">$89</span>
+<a class="tk" href="../entries/INPUT-501033.html">INPUT</a>      <span class="code-num">$89</span>
     </td>
     <td class="t-used" title="$8A (138) — LIST">
-<a class="tk" href="../keywords/LIST-500411.html">LIST</a>      <span class="code-num">$8A</span>
+<a class="tk" href="../entries/LIST-501019.html">LIST</a>      <span class="code-num">$8A</span>
     </td>
     <td class="t-used" title="$8B (139) — GOSUB">
-<a class="tk" href="../keywords/GOSUB-500412.html">GOSUB</a>      <span class="code-num">$8B</span>
+<a class="tk" href="../entries/GOSUB-501008.html">GOSUB</a>      <span class="code-num">$8B</span>
     </td>
     <td class="t-used" title="$8C (140) — RETURN">
-<a class="tk" href="../keywords/RETURN-500413.html">RETURN</a>      <span class="code-num">$8C</span>
+<a class="tk" href="../entries/RETURN-501009.html">RETURN</a>      <span class="code-num">$8C</span>
     </td>
     <td class="t-used" title="$8D (141) — WAIT">
-<a class="tk" href="../keywords/WAIT-500414.html">WAIT</a>      <span class="code-num">$8D</span>
+<a class="tk" href="../entries/WAIT-501011.html">WAIT</a>      <span class="code-num">$8D</span>
     </td>
     <td class="t-used" title="$8E (142) — DIM">
-<a class="tk" href="../keywords/DIM-500415.html">DIM</a>      <span class="code-num">$8E</span>
+<a class="tk" href="../entries/DIM-501027.html">DIM</a>      <span class="code-num">$8E</span>
     </td>
     <td class="t-used" title="$8F (143) — FOR">
-<a class="tk" href="../keywords/FOR-500416.html">FOR</a>      <span class="code-num">$8F</span>
+<a class="tk" href="../entries/FOR-TO-STEP-501006.html" title="Used in FOR...TO...STEP">FOR</a>      <span class="code-num">$8F</span>
     </td>
   </tr>
   <tr><th>9_</th>
     <td class="t-used" title="$90 (144) — NEXT">
-<a class="tk" href="../keywords/NEXT-500417.html">NEXT</a>      <span class="code-num">$90</span>
+<a class="tk" href="../entries/NEXT-501007.html">NEXT</a>      <span class="code-num">$90</span>
     </td>
     <td class="t-used" title="$91 (145) — FIXED">
-<a class="tk" href="../keywords/FIXED-500418.html">FIXED</a>      <span class="code-num">$91</span>
+<a class="tk" href="../entries/FIXED-501028.html">FIXED</a>      <span class="code-num">$91</span>
     </td>
     <td class="t-used" title="$92 (146) — POKE">
-<a class="tk" href="../keywords/POKE-500419.html">POKE</a>      <span class="code-num">$92</span>
+<a class="tk" href="../entries/POKE-501035.html">POKE</a>      <span class="code-num">$92</span>
     </td>
     <td class="t-used" title="$93 (147) — DEG">
-<a class="tk" href="../keywords/DEG-500420.html">DEG</a>      <span class="code-num">$93</span>
+<a class="tk" href="../entries/DEG-501025.html">DEG</a>      <span class="code-num">$93</span>
     </td>
     <td class="t-used" title="$94 (148) — RAD">
-<a class="tk" href="../keywords/RAD-500421.html">RAD</a>      <span class="code-num">$94</span>
+<a class="tk" href="../entries/RAD-501026.html">RAD</a>      <span class="code-num">$94</span>
     </td>
     <td class="t-used" title="$95 (149) — MUSIC">
-<a class="tk" href="../keywords/MUSIC-500422.html">MUSIC</a>      <span class="code-num">$95</span>
+<a class="tk" href="../entries/MUSIC-501088.html">MUSIC</a>      <span class="code-num">$95</span>
     </td>
     <td class="t-used" title="$96 (150) — DEFINT">
-<a class="tk" href="../keywords/DEFINT-500423.html">DEFINT</a>      <span class="code-num">$96</span>
+<a class="tk" href="../entries/DEFINT-501003.html">DEFINT</a>      <span class="code-num">$96</span>
     </td>
     <td class="t-used" title="$97 (151) — PSAVE">
-<a class="tk" href="../keywords/PSAVE-500424.html">PSAVE</a>      <span class="code-num">$97</span>
+<a class="tk" href="../entries/PSAVE-501080.html">PSAVE</a>      <span class="code-num">$97</span>
     </td>
     <td class="t-used" title="$98 (152) — PLOAD">
-<a class="tk" href="../keywords/PLOAD-500425.html">PLOAD</a>      <span class="code-num">$98</span>
+<a class="tk" href="../entries/PLOAD-501081.html">PLOAD</a>      <span class="code-num">$98</span>
     </td>
     <td class="t-used" title="$99 (153) — DEFUS">
-<a class="tk" href="../keywords/DEFUS-500426.html">DEFUS</a>      <span class="code-num">$99</span>
+<a class="tk" href="../entries/DEFUS-501024.html">DEFUS</a>      <span class="code-num">$99</span>
     </td>
     <td class="t-used" title="$9A (154) — EOP">
-<a class="tk" href="../keywords/EOP-500427.html">EOP</a>      <span class="code-num">$9A</span>
+<a class="tk" href="../entries/EOP-501017.html">EOP</a>      <span class="code-num">$9A</span>
     </td>
     <td class="t-used" title="$9B (155) — DATA">
-<a class="tk" href="../keywords/DATA-500428.html">DATA</a>      <span class="code-num">$9B</span>
+<a class="tk" href="../entries/DATA-501030.html">DATA</a>      <span class="code-num">$9B</span>
     </td>
     <td class="t-used" title="$9C (156) — READ">
-<a class="tk" href="../keywords/READ-500429.html">READ</a>      <span class="code-num">$9C</span>
+<a class="tk" href="../entries/READ-501031.html">READ</a>      <span class="code-num">$9C</span>
     </td>
     <td class="t-used" title="$9D (157) — RESTORE">
-<a class="tk" href="../keywords/RESTORE-500430.html">RESTORE</a>      <span class="code-num">$9D</span>
+<a class="tk" href="../entries/RESTORE-501032.html">RESTORE</a>      <span class="code-num">$9D</span>
     </td>
     <td class="t-used" title="$9E (158) — EOD">
-<a class="tk" href="../keywords/EOD-500431.html">EOD</a>      <span class="code-num">$9E</span>
+<a class="tk" href="../entries/EOD-501016.html">EOD</a>      <span class="code-num">$9E</span>
     </td>
     <td class="t-used" title="$9F (159) — CLD">
-<a class="tk" href="../keywords/CLD-500432.html">CLD</a>      <span class="code-num">$9F</span>
+<a class="tk" href="../entries/CLD-501012.html">CLD</a>      <span class="code-num">$9F</span>
     </td>
   </tr>
   <tr><th>A_</th>
     <td class="t-used" title="$A0 (160) — DSAVE">
-<a class="tk" href="../keywords/DSAVE-500433.html">DSAVE</a>      <span class="code-num">$A0</span>
+<a class="tk" href="../entries/DSAVE-501082.html">DSAVE</a>      <span class="code-num">$A0</span>
     </td>
     <td class="t-used" title="$A1 (161) — DLOAD">
-<a class="tk" href="../keywords/DLOAD-500434.html">DLOAD</a>      <span class="code-num">$A1</span>
+<a class="tk" href="../entries/DLOAD-501083.html">DLOAD</a>      <span class="code-num">$A1</span>
     </td>
     <td class="t-used" title="$A2 (162) — TIMOUT">
-<a class="tk" href="../keywords/TIMOUT-500435.html">TIMOUT</a>      <span class="code-num">$A2</span>
+<a class="tk" href="../entries/TIMOUT-501079.html">TIMOUT</a>      <span class="code-num">$A2</span>
     </td>
     <td class="t-used" title="$A3 (163) — NOISE">
-<a class="tk" href="../keywords/NOISE-500436.html">NOISE</a>      <span class="code-num">$A3</span>
+<a class="tk" href="../entries/NOISE-501090.html">NOISE</a>      <span class="code-num">$A3</span>
     </td>
     <td class="t-used" title="$A4 (164) — SCREEN">
-<a class="tk" href="../keywords/SCREEN-500437.html">SCREEN</a>      <span class="code-num">$A4</span>
+<a class="tk" href="../entries/SCREEN-501092.html">SCREEN</a>      <span class="code-num">$A4</span>
     </td>
     <td class="t-used" title="$A5 (165) — COLOR">
-<a class="tk" href="../keywords/COLOR-500438.html">COLOR</a>      <span class="code-num">$A5</span>
+<a class="tk" href="../entries/COLOR-501091.html">COLOR</a>      <span class="code-num">$A5</span>
     </td>
     <td class="t-used" title="$A6 (166) — CTONE">
-<a class="tk" href="../keywords/CTONE-500439.html">CTONE</a>      <span class="code-num">$A6</span>
+<a class="tk" href="../entries/CTONE-501093.html">CTONE</a>      <span class="code-num">$A6</span>
     </td>
     <td class="t-used" title="$A7 (167) — TRACE">
-<a class="tk" href="../keywords/TRACE-500440.html">TRACE</a>      <span class="code-num">$A7</span>
+<a class="tk" href="../entries/TRACE-501023.html">TRACE</a>      <span class="code-num">$A7</span>
     </td>
     <td class="t-used" title="$A8 (168) — CALL">
-<a class="tk" href="../keywords/CALL-500441.html">CALL</a>      <span class="code-num">$A8</span>
+<a class="tk" href="../entries/CALL-501077.html">CALL</a>      <span class="code-num">$A8</span>
     </td>
     <td class="t-used" title="$A9 (169) — VOLUME">
-<a class="tk" href="../keywords/VOLUME-500442.html">VOLUME</a>      <span class="code-num">$A9</span>
+<a class="tk" href="../entries/VOLUME-501087.html">VOLUME</a>      <span class="code-num">$A9</span>
     </td>
     <td class="t-used" title="$AA (170) — TONE">
-<a class="tk" href="../keywords/TONE-500443.html">TONE</a>      <span class="code-num">$AA</span>
+<a class="tk" href="../entries/TONE-501089.html">TONE</a>      <span class="code-num">$AA</span>
     </td>
     <td class="t-used" title="$AB (171) — SHAPE">
-<a class="tk" href="../keywords/SHAPE-500444.html">SHAPE</a>      <span class="code-num">$AB</span>
+<a class="tk" href="../entries/SHAPE-501094.html">SHAPE</a>      <span class="code-num">$AB</span>
     </td>
     <td class="t-used" title="$AC (172) — DOS">
-<a class="tk" href="../keywords/DOS-500445.html">DOS</a>      <span class="code-num">$AC</span>
+<a class="tk" href="../entries/DOS-501085.html">DOS</a>      <span class="code-num">$AC</span>
     </td>
     <td class="t-used" title="$AD (173) — POUT">
-<a class="tk" href="../keywords/POUT-500446.html">POUT</a>      <span class="code-num">$AD</span>
+<a class="tk" href="../entries/POUT-501086.html">POUT</a>      <span class="code-num">$AD</span>
     </td>
     <td class="t-used" title="$AE (174) — EXIT">
-<a class="tk" href="../keywords/EXIT-500447.html">EXIT</a>      <span class="code-num">$AE</span>
+<a class="tk" href="../entries/EXIT-501005.html">EXIT</a>      <span class="code-num">$AE</span>
     </td>
     <td class="t-used" title="$AF (175) — TIME">
-<a class="tk" href="../keywords/TIME-500448.html">TIME</a>      <span class="code-num">$AF</span>
+<a class="tk" href="../entries/TIME-501078.html">TIME</a>      <span class="code-num">$AF</span>
     </td>
   </tr>
   <tr><th>B_</th>
     <td class="t-used" title="$B0 (176) — CPOS">
-<a class="tk" href="../keywords/CPOS-500449.html">CPOS</a>      <span class="code-num">$B0</span>
+<a class="tk" href="../entries/CPOS-501014.html">CPOS</a>      <span class="code-num">$B0</span>
     </td>
     <td class="t-used" title="$B1 (177) — RENUMBER">
-<a class="tk" href="../keywords/RENUMBER-500450.html">RENUMBER</a>      <span class="code-num">$B1</span>
+<a class="tk" href="../entries/RENUMBER-501021.html">RENUMBER</a>      <span class="code-num">$B1</span>
     </td>
     <td class="t-used" title="$B2 (178) — EDIT">
-<a class="tk" href="../keywords/EDIT-500451.html">EDIT</a>      <span class="code-num">$B2</span>
+<a class="tk" href="../entries/EDIT-501015.html">EDIT</a>      <span class="code-num">$B2</span>
     </td>
     <td class="t-used" title="$B3 (179) — FORMAT">
-<a class="tk" href="../keywords/FORMAT-500452.html">FORMAT</a>      <span class="code-num">$B3</span>
+<a class="tk" href="../entries/FORMAT-501018.html">FORMAT</a>      <span class="code-num">$B3</span>
     </td>
     <td class="t-used" title="$B4 (180) — TOUT">
-<a class="tk" href="../keywords/TOUT-500453.html">TOUT</a>      <span class="code-num">$B4</span>
+<a class="tk" href="../entries/TOUT-501084.html">TOUT</a>      <span class="code-num">$B4</span>
     </td>
     <td class="t-used" title="$B5 (181) — AND">
-<a class="tk" href="../keywords/AND-500454.html">AND</a>      <span class="code-num">$B5</span>
+<a class="tk" href="../entries/AND-501066.html">AND</a>      <span class="code-num">$B5</span>
     </td>
     <td class="t-used" title="$B6 (182) — XOR">
-<a class="tk" href="../keywords/XOR-500455.html">XOR</a>      <span class="code-num">$B6</span>
+<a class="tk" href="../entries/XOR-501068.html">XOR</a>      <span class="code-num">$B6</span>
     </td>
     <td class="t-used" title="$B7 (183) — OR">
-<a class="tk" href="../keywords/OR-500456.html">OR</a>      <span class="code-num">$B7</span>
+<a class="tk" href="../entries/OR-501067.html">OR</a>      <span class="code-num">$B7</span>
     </td>
     <td class="t-internal" title="$B8 (184) — internal token: Binary constant end — no token">
 <span class="tk-int">Binary constant end</span>      <span class="code-num">$B8</span>
     </td>
     <td class="t-used" title="$B9 (185) — CHR$">
-<a class="tk" href="../keywords/CHRS-500457.html">CHR$</a>      <span class="code-num">$B9</span>
+<a class="tk" href="../entries/CHRS-501053.html">CHR$</a>      <span class="code-num">$B9</span>
     </td>
     <td class="t-used" title="$BA (186) — MID$">
-<a class="tk" href="../keywords/MIDS-500458.html">MID$</a>      <span class="code-num">$BA</span>
+<a class="tk" href="../entries/MIDS-501056.html">MID$</a>      <span class="code-num">$BA</span>
     </td>
     <td class="t-used" title="$BB (187) — ^">
-<a class="tk" href="../keywords/caret-500459.html">^</a>      <span class="code-num">$BB</span>
+<a class="tk" href="../entries/caret-501065.html">^</a>      <span class="code-num">$BB</span>
     </td>
     <td class="t-used" title="$BC (188) — TAB">
-<a class="tk" href="../keywords/TAB-500460.html">TAB</a>      <span class="code-num">$BC</span>
+<a class="tk" href="../entries/TAB-501058.html">TAB</a>      <span class="code-num">$BC</span>
     </td>
     <td class="t-used" title="$BD (189) — &gt;=">
-<a class="tk" href="../keywords/gt-eq-500461.html">&gt;=</a>      <span class="code-num">$BD</span>
+<a class="tk" href="../entries/gt-eq-501074.html">&gt;=</a>      <span class="code-num">$BD</span>
     </td>
     <td class="t-used" title="$BE (190) — &lt;=">
-<a class="tk" href="../keywords/lt-eq-500462.html">&lt;=</a>      <span class="code-num">$BE</span>
+<a class="tk" href="../entries/lt-eq-501075.html">&lt;=</a>      <span class="code-num">$BE</span>
     </td>
     <td class="t-used" title="$BF (191) — &lt;&gt;">
-<a class="tk" href="../keywords/lt-gt-500463.html">&lt;&gt;</a>      <span class="code-num">$BF</span>
+<a class="tk" href="../entries/lt-gt-501071.html">&lt;&gt;</a>      <span class="code-num">$BF</span>
     </td>
   </tr>
   <tr><th>C_</th>
     <td class="t-used" title="$C0 (192) — STEP">
-<a class="tk" href="../keywords/STEP-500464.html">STEP</a>      <span class="code-num">$C0</span>
+<a class="tk" href="../entries/FOR-TO-STEP-501006.html" title="Used in FOR...TO...STEP">STEP</a>      <span class="code-num">$C0</span>
     </td>
     <td class="t-used" title="$C1 (193) — TO">
-<a class="tk" href="../keywords/TO-500465.html">TO</a>      <span class="code-num">$C1</span>
+<a class="tk" href="../entries/FOR-TO-STEP-501006.html" title="Used in FOR...TO...STEP">TO</a>      <span class="code-num">$C1</span>
     </td>
     <td class="t-used" title="$C2 (194) — ,">
-<a class="tk" href="../keywords/comma-500466.html">,</a>      <span class="code-num">$C2</span>
+<a class="tk" href="#keywords" data-panel title="Used in CPOS, DIM, LET, LIST, MID$, MOD and others">,</a>      <span class="code-num">$C2</span>
     </td>
     <td class="t-used" title="$C3 (195) — ;">
-<a class="tk" href="../keywords/semicolon-500467.html">;</a>      <span class="code-num">$C3</span>
+<a class="tk" href="../entries/PRINT-501001.html" title="Used in PRINT">;</a>      <span class="code-num">$C3</span>
     </td>
     <td class="t-used" title="$C4 (196) — )">
-<a class="tk" href="../keywords/rparen-500468.html">)</a>      <span class="code-num">$C4</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, ASC, ATN, CHR$, COLOR and others">)</a>      <span class="code-num">$C4</span>
     </td>
     <td class="t-used" title="$C5 (197) — THEN">
-<a class="tk" href="../keywords/THEN-500469.html">THEN</a>      <span class="code-num">$C5</span>
+<a class="tk" href="../entries/IF-THEN-501010.html" title="Used in IF...THEN">THEN</a>      <span class="code-num">$C5</span>
     </td>
     <td class="t-used" title="$C6 (198) — &lt;">
-<a class="tk" href="../keywords/lt-500470.html">&lt;</a>      <span class="code-num">$C6</span>
+<a class="tk" href="../entries/lt-501073.html">&lt;</a>      <span class="code-num">$C6</span>
     </td>
     <td class="t-used" title="$C7 (199) — &gt;">
-<a class="tk" href="../keywords/gt-500471.html">&gt;</a>      <span class="code-num">$C7</span>
+<a class="tk" href="../entries/gt-501072.html">&gt;</a>      <span class="code-num">$C7</span>
     </td>
     <td class="t-used" title="$C8 (200) — +">
-<a class="tk" href="../keywords/plus-500472.html">+</a>      <span class="code-num">$C8</span>
+<a class="tk" href="../entries/plus-501061.html">+</a>      <span class="code-num">$C8</span>
     </td>
     <td class="t-used" title="$C9 (201) — -">
-<a class="tk" href="../keywords/minus-500473.html">-</a>      <span class="code-num">$C9</span>
+<a class="tk" href="../entries/minus-501062.html">-</a>      <span class="code-num">$C9</span>
     </td>
     <td class="t-used" title="$CA (202) — *">
-<a class="tk" href="../keywords/star-500474.html">*</a>      <span class="code-num">$CA</span>
+<a class="tk" href="../entries/star-501063.html">*</a>      <span class="code-num">$CA</span>
     </td>
     <td class="t-used" title="$CB (203) — /">
-<a class="tk" href="../keywords/slash-500475.html">/</a>      <span class="code-num">$CB</span>
+<a class="tk" href="../entries/slash-501064.html">/</a>      <span class="code-num">$CB</span>
     </td>
     <td class="t-used" title="$CC (204) — =">
-<a class="tk" href="../keywords/eq-500476.html">=</a>      <span class="code-num">$CC</span>
+<a class="tk" href="../entries/eq-501070.html">=</a>      <span class="code-num">$CC</span>
     </td>
     <td class="t-used" title="$CD (205) — :">
-<a class="tk" href="../keywords/colon-500477.html">:</a>      <span class="code-num">$CD</span>
+<span class="tk">:</span>      <span class="code-num">$CD</span>
     </td>
     <td class="t-internal" title="$CE (206) — internal token: String constant end — no token">
 <span class="tk-int">String constant end</span>      <span class="code-num">$CE</span>
@@ -1199,87 +1300,87 @@
 <span class="tk-int">Numeric constant (second form)</span>      <span class="code-num">$D3</span>
     </td>
     <td class="t-used" title="$D4 (212) — SIN">
-<a class="tk" href="../keywords/SIN-500478.html">SIN</a>      <span class="code-num">$D4</span>
+<a class="tk" href="../entries/SIN-501038.html">SIN</a>      <span class="code-num">$D4</span>
     </td>
     <td class="t-used" title="$D5 (213) — COS">
-<a class="tk" href="../keywords/COS-500479.html">COS</a>      <span class="code-num">$D5</span>
+<a class="tk" href="../entries/COS-501039.html">COS</a>      <span class="code-num">$D5</span>
     </td>
     <td class="t-used" title="$D6 (214) — (">
-<a class="tk" href="../keywords/lparen-500480.html">(</a>      <span class="code-num">$D6</span>
+<a class="tk" href="#keywords" data-panel title="Used in ( ), ABS, ASC, ATN, CHR$, COLOR and others">(</a>      <span class="code-num">$D6</span>
     </td>
     <td class="t-internal" title="$D7 (215) — internal token: String variable (the name) — no token">
 <span class="tk-int">String variable</span>      <span class="code-num">$D7</span>
     </td>
     <td class="t-used" title="$D8 (216) — ATN">
-<a class="tk" href="../keywords/ATN-500481.html">ATN</a>      <span class="code-num">$D8</span>
+<a class="tk" href="../entries/ATN-501040.html">ATN</a>      <span class="code-num">$D8</span>
     </td>
     <td class="t-used" title="$D9 (217) — EXP">
-<a class="tk" href="../keywords/EXP-500482.html">EXP</a>      <span class="code-num">$D9</span>
+<a class="tk" href="../entries/EXP-501041.html">EXP</a>      <span class="code-num">$D9</span>
     </td>
     <td class="t-used" title="$DA (218) — LOG">
-<a class="tk" href="../keywords/LOG-500483.html">LOG</a>      <span class="code-num">$DA</span>
+<a class="tk" href="../entries/LOG-501042.html">LOG</a>      <span class="code-num">$DA</span>
     </td>
     <td class="t-used" title="$DB (219) — SQR">
-<a class="tk" href="../keywords/SQR-500484.html">SQR</a>      <span class="code-num">$DB</span>
+<a class="tk" href="../entries/SQR-501043.html">SQR</a>      <span class="code-num">$DB</span>
     </td>
     <td class="t-used" title="$DC (220) — INT">
-<a class="tk" href="../keywords/INT-500485.html">INT</a>      <span class="code-num">$DC</span>
+<a class="tk" href="../entries/INT-501044.html">INT</a>      <span class="code-num">$DC</span>
     </td>
     <td class="t-used" title="$DD (221) — PEEK">
-<a class="tk" href="../keywords/PEEK-500486.html">PEEK</a>      <span class="code-num">$DD</span>
+<a class="tk" href="../entries/PEEK-501050.html">PEEK</a>      <span class="code-num">$DD</span>
     </td>
     <td class="t-used" title="$DE (222) — ABS">
-<a class="tk" href="../keywords/ABS-500487.html">ABS</a>      <span class="code-num">$DE</span>
+<a class="tk" href="../entries/ABS-501036.html">ABS</a>      <span class="code-num">$DE</span>
     </td>
     <td class="t-used" title="$DF (223) — RND">
-<a class="tk" href="../keywords/RND-500488.html">RND</a>      <span class="code-num">$DF</span>
+<a class="tk" href="../entries/RND-501049.html">RND</a>      <span class="code-num">$DF</span>
     </td>
   </tr>
   <tr><th>E_</th>
     <td class="t-used" title="$E0 (224) — USR">
-<a class="tk" href="../keywords/USR-500489.html">USR</a>      <span class="code-num">$E0</span>
+<a class="tk" href="../entries/USR-501051.html">USR</a>      <span class="code-num">$E0</span>
     </td>
     <td class="t-used" title="$E1 (225) — INUM">
-<a class="tk" href="../keywords/INUM-500490.html">INUM</a>      <span class="code-num">$E1</span>
+<a class="tk" href="../entries/INUM-501045.html">INUM</a>      <span class="code-num">$E1</span>
     </td>
     <td class="t-internal" title="$E2 (226) — internal token: 8-bit hexadecimal constant (2 hexadecimal digits as typed) — no token">
 <span class="tk-int">8-bit hexadecimal constant</span>      <span class="code-num">$E2</span>
     </td>
     <td class="t-used" title="$E3 (227) — FNUM">
-<a class="tk" href="../keywords/FNUM-500491.html">FNUM</a>      <span class="code-num">$E3</span>
+<a class="tk" href="../entries/FNUM-501046.html">FNUM</a>      <span class="code-num">$E3</span>
     </td>
     <td class="t-used" title="$E4 (228) — ASC">
-<a class="tk" href="../keywords/ASC-500492.html">ASC</a>      <span class="code-num">$E4</span>
+<a class="tk" href="../entries/ASC-501052.html">ASC</a>      <span class="code-num">$E4</span>
     </td>
     <td class="t-used" title="$E5 (229) — LEN">
-<a class="tk" href="../keywords/LEN-500493.html">LEN</a>      <span class="code-num">$E5</span>
+<a class="tk" href="../entries/LEN-501055.html">LEN</a>      <span class="code-num">$E5</span>
     </td>
     <td class="t-internal" title="$E6 (230) — internal token: Binary constant start (the digits typed up to the closing backslash, then $B8) — no token">
 <span class="tk-int">Binary constant start</span>      <span class="code-num">$E6</span>
     </td>
     <td class="t-used" title="$E7 (231) — SGN">
-<a class="tk" href="../keywords/SGN-500494.html">SGN</a>      <span class="code-num">$E7</span>
+<a class="tk" href="../entries/SGN-501037.html">SGN</a>      <span class="code-num">$E7</span>
     </td>
     <td class="t-used" title="$E8 (232) — MOD">
-<a class="tk" href="../keywords/MOD-500495.html">MOD</a>      <span class="code-num">$E8</span>
+<a class="tk" href="../entries/MOD-501047.html">MOD</a>      <span class="code-num">$E8</span>
     </td>
     <td class="t-free" title="$E9 (233) — no token">
       <span class="code-num">$E9</span>
     </td>
     <td class="t-used" title="$EA (234) — NOT">
-<a class="tk" href="../keywords/NOT-500496.html">NOT</a>      <span class="code-num">$EA</span>
+<a class="tk" href="../entries/NOT-501069.html">NOT</a>      <span class="code-num">$EA</span>
     </td>
     <td class="t-used" title="$EB (235) — PI">
-<a class="tk" href="../keywords/PI-500497.html">PI</a>      <span class="code-num">$EB</span>
+<a class="tk" href="../entries/PI-501048.html">PI</a>      <span class="code-num">$EB</span>
     </td>
     <td class="t-used" title="$EC (236) — FVAL">
-<a class="tk" href="../keywords/FVAL-500498.html">FVAL</a>      <span class="code-num">$EC</span>
+<a class="tk" href="../entries/FVAL-501054.html">FVAL</a>      <span class="code-num">$EC</span>
     </td>
     <td class="t-used" title="$ED (237) — STR$">
-<a class="tk" href="../keywords/STRS-500499.html">STR$</a>      <span class="code-num">$ED</span>
+<a class="tk" href="../entries/STRS-501057.html">STR$</a>      <span class="code-num">$ED</span>
     </td>
     <td class="t-used" title="$EE (238) — MEM">
-<a class="tk" href="../keywords/MEM-500500.html">MEM</a>      <span class="code-num">$EE</span>
+<a class="tk" href="../entries/MEM-501059.html">MEM</a>      <span class="code-num">$EE</span>
     </td>
     <td class="t-free" title="$EF (239) — no token">
       <span class="code-num">$EF</span>
@@ -1287,7 +1388,7 @@
   </tr>
   <tr><th>F_</th>
     <td class="t-used" title="$F0 (240) — KEY">
-<a class="tk" href="../keywords/KEY-500501.html">KEY</a>      <span class="code-num">$F0</span>
+<a class="tk" href="../entries/KEY-501060.html">KEY</a>      <span class="code-num">$F0</span>
     </td>
     <td class="t-free" title="$F1 (241) — no token">
       <span class="code-num">$F1</span>
@@ -2023,7 +2124,7 @@
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — typed with: SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
     <td class="g-printable ev-manual" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — from the manual, not tested">
@@ -2995,7 +3096,7 @@
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — typed with: SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
     <td class="g-printable own ev-manual" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — from the manual, not tested">
@@ -3967,7 +4068,7 @@
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — typed with: SPACE — from the manual, not tested">
 <canvas data-b="000000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
     <td class="g-printable ev-manual" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — from the manual, not tested">
@@ -4936,7 +5037,7 @@
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — typed with: SPACE — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
     <td class="g-printable ev-manual" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — from the manual, not tested">
@@ -5769,7 +5870,7 @@
     </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — from the manual, not tested">
+    <td class="g-printable typed ev-manual" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — typed with: SPACE — from the manual, not tested">
 <canvas data-b="0000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
     <td class="g-printable ev-manual" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — from the manual, not tested">
@@ -11957,6 +12058,8 @@
       <td></td><td></td><td>Manual A.2 (graphic symbols, key pressed column): SHIFT-Z gives code 122.</td></tr>
   <tr><td><kbd>I</kbd></td><td>CNTL</td><td class="num">9</td>
       <td></td><td></td><td>Name from the Superboard manual p. 52 (CNTL-I inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.</td></tr>
+  <tr><td><kbd>SPACE</kbd></td><td></td><td class="num">32</td>
+      <td></td><td></td><td>The space bar; its code is the ASCII 32 (INFERRED). The name SPACE is the one the manuals use (the SPACE bar in the memory modify of the box and in LIST).</td></tr>
   <tr><td><kbd>C</kbd></td><td>CNTL</td><td class="num">134</td>
       <td></td><td></td><td>Manual A.2, special characters 128-143, column 'Read from keyboard'.</td></tr>
   <tr><td><kbd>S</kbd></td><td>CNTL</td><td class="num">135</td>
@@ -12111,12 +12214,9 @@
   <tr><td><a href="../entries/DOS-501085.html">DOS</a></td>
       <td><code class="syntax"><span class="kw">DOS</span></code></td>
       <td>Without the DOS ROM card the handler raises error 62 (the DOS layer gives it a meaning).</td></tr>
-  <tr><td><a href="../entries/POUT-501086.html">POUT</a></td>
-      <td><code class="syntax"><span class="kw">POUT</span></code></td>
-      <td>Without the ROM card the handler raises error 62.</td></tr>
   <tr><td><a href="../entries/TOUT-501084.html">TOUT</a></td>
       <td><code class="syntax"><span class="kw">TOUT</span></code></td>
-      <td>Undocumented: the ROM handler toggles the Q output with timing loops (a tape tone).</td></tr>
+      <td>As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).</td></tr>
   </tbody>
 </table>
 </div>
@@ -12291,13 +12391,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 94 of 94 entries have at least one usage example; 99 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 94 of 94 entries have at least one usage example; 106 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
-<script src="../static/dialect.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/dialect.js?v=1797202651"></script>
 </body>
 </html>

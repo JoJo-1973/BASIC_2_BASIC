@@ -6,8 +6,8 @@
 <title>&lt;= · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -35,29 +35,41 @@
   </div>
 </header>
 <main class="">
-<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<nav class="entry-nav entry-nav-top" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/lt-200085.html" title="Previous entry (←)">‹ <span>&lt;</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">49 / 54</a>
 <a class="next" rel="next" href="../entries/lt-gt-200082.html" title="Next entry (→)"><span>&lt;&gt;</span> ›</a></nav>
 
-<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC (4th Edition)</a> ›</p>
-<h1><span class="entry-name">&lt;=</span> <span class="category">Operator</span></h1>
+<p class="breadcrumbs"><a href="../dialects/DARTMOUTH_BASIC_4.html#entries">Dartmouth BASIC 4th Edition</a> ›</p>
+<h1><span class="entry-name">&lt;=</span> <span class="category">Operator · Relational</span></h1>
 <div class="subtitle md"><p>Less than or equal: only in the relation of IF...THEN.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>DARTMOUTH_4ED_layer</code> — Dartmouth BASIC, 4th edition</dd>
-  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC (4th Edition)</a></dd>
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+<dt>Precedence</dt><dd><small>Between numbers:</small> 1<br><small>Between strings:</small> 1 <small>(<a href="../dialects/DARTMOUTH_BASIC_4.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Dartmouth BASIC, 4th edition</dd>
+  <dt>Dialects</dt><dd><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></dd>
 </dl>
 
-<div class="box">
-<p>Redefines <a href="../entries/lt-eq-200037.html">&lt;=</a> of the previous layer.
-<br><strong>Differences:</strong> Also between two strings.</p></div>
+<table class="eq-table layer-chain">
+  <thead><tr><th class="c-layer">Layer</th><th>What changes</th><th class="c-dia">Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="../entries/lt-eq-200037.html">Dartmouth BASIC, 1st edition</a></td>
+    <td>First definition</td>
+    <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../dialects/DARTMOUTH_BASIC_1.html">1st Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_2.html">2nd Edition</a>, <a href="../dialects/DARTMOUTH_BASIC_3.html">3rd Edition</a></span></td>
+  </tr>
+  <tr class="here">
+    <td><b>Dartmouth BASIC, 4th edition</b><br><small>this page</small></td>
+    <td>Also between two strings.</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <section class="form">
   <h2>Between numbers</h2>
   <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;=</span> <span class="par">b</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 1 <small>(<a href="../dialects/DARTMOUTH_BASIC_4.html#operators">precedence table</a>)</small></p>
-  <p class="features"><a href="../dialects/DARTMOUTH_BASIC_4.html#features">Value produced by a true comparison</a>: <code>None</code> <span class="tag warning">to verify</span><br><a href="../dialects/DARTMOUTH_BASIC_4.html#features">Value produced by a false comparison</a>: <code>None</code> <span class="tag warning">to verify</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -65,62 +77,25 @@
     <tr>
       <td><code class="par">a</code></td>
       <td>formula</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Left side of the comparison.</td>
     </tr>
     <tr>
       <td><code class="par">b</code></td>
       <td>formula</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Right side of the comparison.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#OP_LE" class="action-code">OP_LE</a> Less than or equal (numbers)
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/eq-400094.html">=</a> <small>(Numbers)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/lt-400038.html">&lt;</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/eq-400039.html">=</a> <small>(In IF)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/lt-eq-300040.html">&lt;=</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/lt-eq-300040.html">&lt;=</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/lt-eq-300040.html">&lt;=</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/lt-eq-300040.html">&lt;=</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/lt-eq-501075.html">&lt;=</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/lt-eq-501075.html">&lt;=</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/lt-eq-501075.html">&lt;=</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/x-100057.html">≤</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/lt-eq-200037.html">&lt;=</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/lt-eq-200037.html">&lt;=</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/lt-eq-200037.html">&lt;=</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/LQU-200096.html">LQU</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/lt-eq-501075.html">&lt;=</a> <small>(Numbers)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 <section class="form">
   <h2>Between strings</h2>
   <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;=</span> <span class="par">b</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 1 <small>(<a href="../dialects/DARTMOUTH_BASIC_4.html#operators">precedence table</a>)</small></p>
-  <p class="features"><a href="../dialects/DARTMOUTH_BASIC_4.html#features">Value produced by a true comparison</a>: <code>None</code> <span class="tag warning">to verify</span><br><a href="../dialects/DARTMOUTH_BASIC_4.html#features">Value produced by a false comparison</a>: <code>None</code> <span class="tag warning">to verify</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -128,88 +103,180 @@
     <tr>
       <td><code class="par">a</code></td>
       <td>string value</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Left side of the comparison.</td>
     </tr>
     <tr>
       <td><code class="par">b</code></td>
       <td>string value</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Right side of the comparison.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#OP_STR_LE" class="action-code">OP_STR_LE</a> Less than or equal (strings)
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div><div class="eq-item"><a href="../entries/eq-400094.html">=</a> <small>(Strings)</small> <span class="tag">partial</span> <small>— Combined with another sign</small></div></li>
-      <li><span class="dia">Casio FX-700P BASIC</span>
-<div class="eq-item"><a href="../entries/x-100057.html">≤</a> <small>(Between strings)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00, Sinclair ZX80 BASIC 4K ROM</p>  </div>
 </section>
 
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/DARTMOUTH_BASIC_4.html#operators">Operator precedence</a>      <small>— operator</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>ILLEGAL_FORMULA</code></a></td>
-      <td>The formula is not written correctly. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between numbers.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>UNDEFINED_FUNCTION</code></a></td>
-      <td>The formula uses an FN function that is never defined. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between numbers.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>TOO_COMPLICATED</code></a></td>
-      <td>Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a> <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between numbers.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>MISMATCHED_STRING</code></a></td>
-      <td>A string where a number is wanted. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between numbers.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  <tr><td><a href="../dialects/DARTMOUTH_BASIC_4.html#errors"><code>MISMATCHED_STRING</code></a></td>
-      <td>A number where a string is wanted. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between strings.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">Between numbers</h3>  <div class="action">
+    <p><a href="../actions.html#OP_LE" class="action-code">OP_LE</a> Less than or equal (numbers)
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>&lt;=</code> <small>(Numbers)</small></td>
+        <td><span class="fam"><b>COMX BASIC</b>: <a href="../entries/lt-eq-501075.html">V1.00</a>, <a href="../entries/lt-eq-501075.html">V1.00 (Expansion Box)</a>, <a href="../entries/lt-eq-501075.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/lt-eq-501075.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/lt-eq-501075.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;=</code> <small>(Between numbers)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/lt-eq-300040.html">Apple I BASIC</a>, <a href="../entries/lt-eq-300040.html">D</a>, <a href="../entries/lt-eq-300040.html">D (Huston Version)</a>, <a href="../entries/lt-eq-300040.html">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;=</code></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lt-eq-200037.html">1st Edition</a>, <a href="../entries/lt-eq-200037.html">2nd Edition</a>, <a href="../entries/lt-eq-200037.html">3rd Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code> <small>(In IF)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/lt-400038.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code> <small>(Numbers)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/lt-400094.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>=</code> <small>(In IF)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/eq-400039.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>=</code> <small>(Numbers)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/eq-400095.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LQU</code></td>
+        <td><span class="fam"><a href="../entries/LQU-200096.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>≤</code> <small>(Between numbers)</small></td>
+        <td><span class="fam"><a href="../entries/x-100057.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Between strings</h3>  <div class="action">
+    <p><a href="../actions.html#OP_STR_LE" class="action-code">OP_STR_LE</a> Less than or equal (strings)
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>&lt;</code> <small>(Strings)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/lt-400094.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>=</code> <small>(Strings)</small><span class="tag">partial</span><br><small>Combined with another sign</small></td>
+        <td><span class="fam"><a href="../entries/eq-400095.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>≤</code> <small>(Between strings)</small></td>
+        <td><span class="fam"><a href="../entries/x-100057.html">Casio FX-700P BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/lt-eq-200036.html">&lt;=</a></td>
+  <tr><td><a class="kw" href="../entries/lt-eq-200037.html">&lt;=</a></td>
       <td class="tokens"></td>
-      <td></td></tr>
+      <td>None</td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Less than or equal</h3>  <pre>10 IF 2 &lt;= 2 THEN 40
-20 PRINT &#34;NO&#34;
-30 GO TO 99
-40 PRINT &#34;YES&#34;
-99 END</pre>
-<pre class="output" title="Expected result">YES</pre><figcaption>Written by Claude from the rule of the relation, not run yet.
-</figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>EXPRESSION TOO COMPLICATED</code></td>
+      <td><span class="tag">Between numbers</span> Probably too many parentheses: use two statements instead of one <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 72.</span></a></td></tr>
+  <tr><td>—</td>
+      <td><code>ILLEGAL FORMULA</code></td>
+      <td><span class="tag">Between numbers</span> The formula is not written correctly.</td></tr>
+  <tr><td>—</td>
+      <td><code>MISMATCHED STRING OPERATION</code></td>
+      <td><span class="tag">Between strings</span> A number where a string is wanted.</td></tr>
+  <tr><td>—</td>
+      <td><code>MISMATCHED STRING OPERATION</code></td>
+      <td><span class="tag">Between numbers</span> A string where a number is wanted.</td></tr>
+  <tr><td>—</td>
+      <td><code>UNDEFINED FUNCTION FN</code></td>
+      <td><span class="tag">Between numbers</span> The formula uses an FN function that is never defined.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Operator precedence</td>
+    <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_4.html#operators">Dartmouth BASIC 4th Edition</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Strings are compared in alphabetical order, trailing blanks ignored <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 65.</span></a></p></div>
+<ol class="form-notes"><li>Strings are compared in alphabetical order, trailing blanks ignored <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 65.</span></a></li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">Between numbers</h3><figure class="example">
+  <h4>Less than or equal <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">IF</b> 2 &lt;= 2 <b class="kw">THEN</b> 40
+20 <b class="kw">PRINT</b> &quot;NO&quot;
+30 <b class="kw">GO TO</b> 99
+40 <b class="kw">PRINT</b> &quot;YES&quot;
+99 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">YES</samp></pre><figcaption>The relation holds between the numbers 2 and 2, so the program prints YES.</figcaption>
+</figure>
+<h3 class="ex-form">Between strings</h3><figure class="example">
+  <h4>Less than or equal, strings <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">LET</b> A$ = &quot;A&quot;
+20 <b class="kw">LET</b> B$ = &quot;A&quot;
+30 <b class="kw">IF</b> A$ &lt;= B$ <b class="kw">THEN</b> 60
+40 <b class="kw">PRINT</b> &quot;NO&quot;
+50 <b class="kw">GO TO</b> 99
+60 <b class="kw">PRINT</b> &quot;YES&quot;
+99 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">YES</samp></pre><figcaption>Equal strings satisfy &lt;=, so the program prints YES.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968), p. 12, 65</li></ul>
-<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC (4th Edition)">
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>12, 65</span></a></td>
+      <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
+      <td>p. 12, 65</td></tr>
+  </tbody>
+</table>
+<nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 4th Edition">
 <a class="prev" rel="prev" href="../entries/lt-200085.html" title="Previous entry (←)">‹ <span>&lt;</span></a>  <a class="where" href="../dialects/DARTMOUTH_BASIC_4.html#entries">49 / 54</a>
 <a class="next" rel="next" href="../entries/lt-gt-200082.html" title="Next entry (→)"><span>&lt;&gt;</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

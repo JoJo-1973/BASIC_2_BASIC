@@ -6,8 +6,8 @@
 <title>&lt; · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -40,170 +40,195 @@
 <a class="next" rel="next" href="../entries/eq-100052.html" title="Next entry (→)"><span>=</span> ›</a></nav>
 
 <p class="breadcrumbs"><a href="../dialects/CASIO_FX700P.html#entries">Casio FX-700P BASIC</a> ›</p>
-<h1><span class="entry-name">&lt;</span> <span class="category">Operator</span></h1>
+<h1><span class="entry-name">&lt;</span> <span class="category">Operator · Relational</span></h1>
 <div class="subtitle md"><p>Less than: only in the comparison of IF.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
+<dt>Precedence</dt><dd><small>Between numbers:</small> 1<br><small>Between strings:</small> 1 <small>(<a href="../dialects/CASIO_FX700P.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Between numbers</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></pre>
+  <pre class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 1 <small>(<a href="../dialects/CASIO_FX700P.html#operators">precedence table</a>)</small></p>
-  <p class="features"><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a>: <code>None</code> <span class="tag warning">to verify</span><br><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a>: <code>None</code> <span class="tag warning">to verify</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code></td>
+      <td><code class="par">left</code></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Left operand.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code></td>
+      <td><code class="par">right</code></td>
       <td>numeric expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Right operand.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#OP_LT" class="action-code">OP_LT</a> Less than (numbers)
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/lt-400038.html">&lt;</a> <small>(In IF)</small></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/lt-300038.html">&lt;</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/lt-300038.html">&lt;</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/lt-300038.html">&lt;</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/lt-300038.html">&lt;</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/lt-501073.html">&lt;</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/lt-501073.html">&lt;</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/lt-501073.html">&lt;</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/lt-200036.html">&lt;</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/lt-200036.html">&lt;</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/lt-200036.html">&lt;</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/lt-200085.html">&lt;</a> <small>(Between numbers)</small></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/LSS-200095.html">LSS</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/lt-501073.html">&lt;</a> <small>(Numbers)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/lt-38.html">&lt;</a> <small>(Between numbers)</small></div></li>
-    </ul>
-  </div>
 </section>
 <section class="form">
   <h2>Between strings</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></pre>
+  <pre class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
-  <p><strong>Class:</strong> <span title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">relational operators</span> · <strong>Precedence:</strong> 1 <small>(<a href="../dialects/CASIO_FX700P.html#operators">precedence table</a>)</small></p>
-  <p class="features"><a href="../dialects/CASIO_FX700P.html#features">Value produced by a true comparison</a>: <code>None</code> <span class="tag warning">to verify</span><br><a href="../dialects/CASIO_FX700P.html#features">Value produced by a false comparison</a>: <code>None</code> <span class="tag warning">to verify</span></p>
+
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code></td>
+      <td><code class="par">left</code></td>
       <td>character expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Left string.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code></td>
+      <td><code class="par">right</code></td>
       <td>character expression</td>
-      <td></td>
-      <td></td>
+      <td>Whole range</td>
+      <td>Right string.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
-  <div class="action">
-    <p><a href="../actions.html#OP_STR_LT" class="action-code">OP_STR_LT</a> Less than (strings)
-</p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/lt-400093.html">&lt;</a> <small>(Strings)</small></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/lt-200085.html">&lt;</a> <small>(Between strings)</small></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small></div></li>
-    </ul>
-<p class="uncovered">No equivalent in: Altair BASIC 1.0, Apple I BASIC C, Apple I BASIC D, Apple I BASIC Huston, Apple I BASIC, Nelson&#39;s Patch, COMX-35 BASIC V1.00, COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box, COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200, Dartmouth BASIC (1st Edition), Dartmouth BASIC (2nd Edition), Dartmouth BASIC (3rd Edition), Dartmouth Card BASIC October 1964, F&amp;M BASIC V2.00</p>  </div>
 </section>
 
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/CASIO_FX700P.html#operators">Operator precedence</a>      <small>— operator</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">3 <code>MATHEMATICAL</code></a></td>
-      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small>Form: Between numbers.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <small>Parameters: <code class="par">a</code>, <code class="par">b</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
+<h2>Equivalents in other dialects</h2>
+<h3 class="eq-form">Between numbers</h3>  <div class="action">
+    <p><a href="../actions.html#OP_LT" class="action-code">OP_LT</a> Less than (numbers)
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>&lt;</code> <small>(Numbers)</small></td>
+        <td><span class="fam"><a href="../entries/lt-400094.html">Altair BASIC 2.0 (8K)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/lt-501073.html">V1.00</a>, <a href="../entries/lt-501073.html">V1.00 (Expansion Box)</a>, <a href="../entries/lt-501073.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/lt-501073.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/lt-501073.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code> <small>(Between numbers)</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/lt-300038.html">Apple I BASIC</a>, <a href="../entries/lt-300038.html">D</a>, <a href="../entries/lt-300038.html">D (Huston Version)</a>, <a href="../entries/lt-300038.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/lt-200085.html">Dartmouth BASIC 4th Edition</a></span><span class="fam"><a href="../entries/lt-38.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lt-200036.html">1st Edition</a>, <a href="../entries/lt-200036.html">2nd Edition</a>, <a href="../entries/lt-200036.html">3rd Edition</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code> <small>(In IF)</small></td>
+        <td><span class="fam"><a href="../entries/lt-400038.html">Altair BASIC 1.0</a></span></td>
+      </tr>
+      <tr>
+        <td><code>LSS</code></td>
+        <td><span class="fam"><a href="../entries/LSS-200095.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Between strings</h3>  <div class="action">
+    <p><a href="../actions.html#OP_STR_LT" class="action-code">OP_STR_LT</a> Less than (strings)
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>&lt;</code> <small>(Between strings)</small></td>
+        <td><span class="fam"><a href="../entries/lt-200085.html">Dartmouth BASIC 4th Edition</a></span><span class="fam"><a href="../entries/lt-38.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code> <small>(Strings)</small></td>
+        <td><span class="fam"><a href="../entries/lt-400094.html">Altair BASIC 2.0 (8K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/lt-100057.html">&lt;</a></td>
+  <tr><td><span class="kw">&lt;</span></td>
       <td class="tokens"><code>$0E</code></td>
-      <td><code>S + /</code> <small>(Casio FX-700P)</small>, <code>S + /</code> <small>(Casio PB-100)</small>, <code>S + /</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>/</kbd></td></tr>
   </tbody>
 </table>
 
-<h2>Examples</h2>
-<figure class="example">
-<h3>Less <span class="tag warning">to verify</span></h3>  <pre>10 A=3
-20 IF A&lt;10 THEN 40
-30 END
-40 PRINT &#34;YES&#34;</pre>
-<pre class="output" title="Expected result">YES</pre><figcaption>
-<small>Form: Between numbers.</small></figcaption></figure>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>3</td>
+      <td><code>ERR3</code></td>
+      <td><span class="tag">Between numbers</span> A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Operator precedence</td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#operators">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<div class="md"><p>Strings are compared by their character codes (the manual says ASCII); a number cannot be compared with a string.</p></div>
+<ol class="form-notes"><li>Strings are compared by their character codes (the manual says ASCII); a number cannot be compared with a string.</li></ol>
+<h2>Examples</h2>
+<h3 class="ex-form">Between numbers</h3><figure class="example">
+  <h4>Less <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 A=3
+20 <b class="kw">IF</b> A&lt;10 <b class="kw">THEN</b> 40
+30 <b class="kw">END</b>
+40 <b class="kw">PRINT</b> &quot;YES&quot;</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">YES</samp></pre><figcaption>3 is less than 10, so the program prints YES.</figcaption>
+</figure>
+<h3 class="ex-form">Between strings</h3><figure class="example">
+  <h4>Less strings <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 A$=&quot;A&quot;:B$=&quot;B&quot;
+20 <b class="kw">IF</b> A$&lt;B$ <b class="kw">THEN</b> 40
+30 <b class="kw">END</b>
+40 <b class="kw">PRINT</b> &quot;YES&quot;</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">YES</samp></pre><figcaption>A comes before B in the character codes, so the condition is true.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 40</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>40</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 40</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/x-100046.html" title="Previous entry (←)">‹ <span>↑</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">51 / 58</a>
 <a class="next" rel="next" href="../entries/eq-100052.html" title="Next entry (→)"><span>=</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

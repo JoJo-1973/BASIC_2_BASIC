@@ -17,9 +17,11 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 
 | File | Rules |
 |---|---|
-| `docs/STYLE_SITE.md` (this one) | G1-G13 general, T1-T4 text, E1 evidence, open points |
+| `docs/STYLE_SITE.md` (this one) | G1-G15 general, T1-T5 text, E1 evidence, open points |
 | `docs/site/style-machine-page.md` | M1-M21 machine page |
 | `docs/site/style-other-pages.md` | A1-A3 Actions page and the other pages |
+| `docs/site/style-entry-page.md` | A4-A12 entry page: header, Syntax, Equivalents, Errors, Tables |
+| `docs/site/style-entry-sections.md` | A13-A22 entry page: Keywords, Notes, Related entries, Structures, Examples, Sources, order, layers, operators, navigation |
 
 
 ## Principles
@@ -66,6 +68,10 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 
 - G14 A link never holds another link (HTML does not allow it and the page breaks): a reference inside a card of the index is a mark with a
   tip, not a link to the table Sources. Checked on every page of the site.
+- G15 A dialogue between the computer and the user (the HELLO sequence, a prompt with the answers typed after it) is a fenced block marked
+  dialogue (three backticks and the word dialogue): what the computer says is between double braces ({{USER NUMBER--}}), the rest of the
+  line is what the user types. The site shows the computer in green and the typed text as typed text, one line for each exchange
+  (user decision, 2026-12-12). Never a dialogue in one code mark. Checked on the machine pages (audit).
 
 ## Text
 - T1 Never a "More" button or any collapsed part of a description. Descriptions show the first sentences only, the rest is
@@ -73,6 +79,9 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 - T2 Descriptions use the full width of the page; no max-width on `.readable`.
 - T3 Long free text is Markdown (filters `md`, `mdi`, `readable`); no raw HTML.
 - T4 Notes in tables follow the note criterion (NOTE_SHARE = 0.25, NOTE_MIN_ROWS = 5) on every table of the site.
+- T5 No typographic slip in the texts: no double full stop, no empty parentheses, no space before a comma (what is left when a mark
+  is missing). The audit of the machine pages (`check_audit` in `tests/site_rules.py`) also looks for raw markup in a code mark (T3),
+  answers of the computer that are not marks (G10) and keys written in two ways or described instead of named (G8).
 
 ## Evidence
 - E1 Marks: I (inferred, red), M (manual, outlined), small check (tested), nothing = unknown; shown next to the fact, never as

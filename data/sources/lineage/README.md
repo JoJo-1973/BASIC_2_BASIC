@@ -30,7 +30,8 @@ All cross references use `code` columns (no numeric ids); the loader assigns ids
 - `lineage_node.code`: uppercase slug of the English name; unique (checked).
 - `level`: D=DIALECT, v=VERSION, x=EXTENSION, S=STANDARD (203 verified / 98 unverified; 206 / 17 / 74 / 4).
 - `status` VERIFIED only when the source was actually read (date in `verified_on`); otherwise UNVERIFIED. Gemini material is not a source.
-- `dialect_name`: the `dialect.name` of the existing database row for the 11 nodes already covered (Dartmouth x4, Card BASIC, ZX80, FX-700P, Apple I BASIC C, D, Huston and Nelson's patch); empty otherwise.
+- `dialect_code`: the `dialect.code` of the documented dialect linked to the node (16 nodes: Dartmouth x4, Card BASIC, ZX80, FX-700P, Apple I C, D, Huston and Nelson's patch, Altair 1.0 and 2.0, COMX BASIC V1.00, F&M BASIC V2.00, Superboard); empty otherwise. The link is by code, not by name (decision of 2026-12-12), so a rename of a dialect never breaks it.
+- `name_basis` (last column): why the node `name` is what it is: MANUAL, BANNER, COMMON_USE or ASSIGNED; the source of the name is a row of `lineage_node_source.csv` with fact OTHER and a note starting `name:` (none for ASSIGNED without a source).
 - Years: `year_from`/`year_to` only for plain years; any other wording is in `year_text`.
 - `party`: `P_` = person, `O_` = organization. Variant spellings merged (e.g. Apple Computer -> Apple, Atari Inc. -> Atari, Acorn Computers -> Acorn).
   Renamed owners stay separate parties (DEC, Compaq, Hewlett-Packard, Agilent, Keysight); chains of ownership are several PRODUCER rows ordered by `position`, with a note.

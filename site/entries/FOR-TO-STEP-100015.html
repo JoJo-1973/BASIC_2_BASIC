@@ -6,8 +6,8 @@
 <title>FOR...TO...STEP · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797091150">
-<script src="../static/theme.js?v=1797091150"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797202651">
+<script src="../static/theme.js?v=1797202651"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,186 +43,221 @@
 <h1><span class="entry-name">FOR...TO...STEP</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Starts a loop: the variable goes from the start value to the end value in steps of the given increment.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd><em>not known</em></dd>
-  <dt>Layer</dt><dd><code>FX700P_core</code> — Casio FX-700P BASIC</dd>
+  <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>
+  <dt>Layer</dt><dd>Casio FX-700P BASIC</dd>
   <dt>Dialects</dt><dd><a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></dd>
 </dl>
 
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">FOR</span> <span class="par">v</span> <span class="kw">=</span> <span class="par">e1</span> <span class="kw">TO</span> <span class="par">e2</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">e3</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual (FX-700P Instruction Manual, p. 45):
+  <pre class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 45</span></a>, p. 45:
     <code>FOR v=e1 TO e2 [STEP e3]</code>
-</p>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">v</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">var</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric variable</td>
-      <td></td>
-      <td>Numeric variable.</td>
+      <td>Whole range</td>
+      <td>Loop control variable.</td>
     </tr>
     <tr>
-      <td><code class="par">e1</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">start</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td>Start value.</td>
+      <td>Whole range</td>
+      <td>Initial value.</td>
     </tr>
     <tr>
-      <td><code class="par">e2</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">limit</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td>End value.</td>
+      <td>Whole range</td>
+      <td>Final value.</td>
     </tr>
     <tr>
-      <td><code class="par">e3</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">incr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td></td>
-      <td>Increment; 1 if STEP is omitted. To count down it must be negative (STEP -1).</td>
+      <td>Whole range</td>
+      <td>Increment; defaults to 1 if STEP is omitted.</td>
     </tr>
     </tbody>
   </table>
 
-  <h3>Equivalents in other dialects</h3>
+</section>
+
+<h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#FLOW_FOR" class="action-code">FLOW_FOR</a> Start of a counted loop
 </p>
-    <ul class="equivalents">
-      <li><span class="dia">Altair 8K BASIC 2.0 2.0 (8K)</span>
-<div class="eq-item"><a href="../entries/FOR-400054.html">FOR</a></div></li>
-      <li><span class="dia">Altair BASIC 1.0</span>
-<div class="eq-item"><a href="../entries/FOR-400013.html">FOR</a></div></li>
-      <li><span class="dia">Apple I BASIC C</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Apple I BASIC D</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Apple I BASIC Huston</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Apple I BASIC, Nelson&#39;s Patch</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00</span>
-<div class="eq-item"><a href="../entries/FOR-501006.html">FOR</a></div></li>
-      <li><span class="dia">COMX-35 BASIC V1.00 with the Expansion Box and Its Cards V1.00 + Expansion Box</span>
-<div class="eq-item"><a href="../entries/FOR-501006.html">FOR</a></div></li>
-      <li><span class="dia">COMX-35 Superboard BASIC SB BASIC ROM, FW Build 200</span>
-<div class="eq-item"><a href="../entries/FOR-501006.html">FOR</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (1st Edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200004.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (2nd Edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (3rd Edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Dartmouth BASIC (4th Edition)</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200038.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">Dartmouth Card BASIC October 1964</span>
-<div class="eq-item"><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></div></li>
-      <li><span class="dia">F&amp;M BASIC V2.00</span>
-<div class="eq-item"><a href="../entries/FOR-501006.html">FOR</a></div></li>
-      <li><span class="dia">Sinclair ZX80 BASIC 4K ROM</span>
-<div class="eq-item"><a href="../entries/FOR-TO-14.html">FOR...TO</a> <span class="tag">partial</span> <small>— Step fixed at 1: there is no STEP</small></div></li>
-    </ul>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>FOR...TO...STEP</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/FOR-TO-STEP-400013.html">1.0</a>, <a href="../entries/FOR-TO-STEP-400055.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/FOR-TO-STEP-300018.html">Apple I BASIC</a>, <a href="../entries/FOR-TO-STEP-300018.html">D</a>, <a href="../entries/FOR-TO-STEP-300018.html">D (Huston Version)</a>, <a href="../entries/FOR-TO-STEP-300018.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/FOR-TO-STEP-501006.html">V1.00</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.00 (Expansion Box)</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/FOR-TO-STEP-501006.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/FOR-TO-STEP-200004.html">1st Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">2nd Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">3rd Edition</a>, <a href="../entries/FOR-TO-STEP-200038.html">4th Edition</a></span><span class="fam"><a href="../entries/FOR-TO-STEP-200112.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/FOR-TO-STEP-501006.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>FOR...TO</code><span class="tag">partial</span><br><small>Step fixed at 1: there is no STEP</small></td>
+        <td><span class="fam"><a href="../entries/FOR-TO-14.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<h2>Tables</h2>
-<ul class="entry-tables">
-  <li><a href="../dialects/CASIO_FX700P.html#variables">Variables in memory</a>      <small>— action FLOW_FOR</small></li>
-  <li><a href="../dialects/CASIO_FX700P.html#control">Loops and subroutines in memory</a>      <small>— action FLOW_FOR</small></li>
-</ul>
-
-<h2>Errors</h2>
-<table class="entry-errors">
-  <thead><tr><th>Error</th><th>When</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">3 <code>MATHEMATICAL</code></a></td>
-      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <small>Parameters: <code class="par">e1</code>, <code class="par">e2</code>, <code class="par">e3</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The letter is in use as a character variable. <small>Parameter: <code class="par">v</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">6 <code>VARIABLE</code></a></td>
-      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <small>Parameters: <code class="par">e1</code>, <code class="par">e2</code>, <code class="par">e3</code>.</small> <small class="rule" title="Derived from the parameter types, actions or operator class">automatic</small> <span class="tag warning">to verify</span></td></tr>
-  <tr><td><a href="../dialects/CASIO_FX700P.html#errors">7 <code>NESTING</code></a></td>
-      <td>More than 4 nested FOR loops (manual; the FOR stack of source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> has 4 places). The PokecomGO2 simulator has no limit. <span class="tag warning">to verify</span></td></tr>
-  </tbody>
-</table>
 
 <h2>Keywords</h2>
 <table>
   <thead><tr><th>Keyword</th><th>Token</th><th>Abbreviation</th></tr></thead>
   <tbody>
-  <tr><td><a class="kw" href="../keywords/FOR-100009.html">FOR</a></td>
+  <tr><td><span class="kw">FOR</span></td>
       <td class="tokens"><code>$A0</code></td>
-      <td><code>S + S</code> <small>(Casio FX-700P)</small>, <code>S + S</code> <small>(Casio PB-100)</small>, <code>S + S</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/eq-100053.html">=</a></td>
+      <td><kbd>SHIFT</kbd> + <kbd>S</kbd></td></tr>
+  <tr><td><a class="kw" href="../entries/eq-100008.html">=</a></td>
       <td class="tokens"><code>$0C</code></td>
-      <td><code>=</code> <small>(Casio FX-700P)</small>, <code>=</code> <small>(Casio PB-100)</small>, <code>=</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/TO-100010.html">TO</a></td>
+      <td></td></tr>
+  <tr><td><span class="kw">TO</span></td>
       <td class="tokens"><code>$95</code></td>
-      <td><code>S + D</code> <small>(Casio FX-700P)</small>, <code>S + D</code> <small>(Casio PB-100)</small>, <code>S + D</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
-  <tr><td><a class="kw" href="../keywords/STEP-100011.html">STEP</a></td>
+      <td><kbd>SHIFT</kbd> + <kbd>D</kbd></td></tr>
+  <tr><td><span class="kw">STEP</span></td>
       <td class="tokens"><code>$96</code></td>
-      <td><code>S + F</code> <small>(Casio FX-700P)</small>, <code>S + F</code> <small>(Casio PB-100)</small>, <code>S + F</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td></tr>
+      <td><kbd>SHIFT</kbd> + <kbd>F</kbd></td></tr>
+  </tbody>
+</table>
+
+<h2>Structures</h2>
+<h3 class="struct-title">FOR...NEXT <small>in <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></h3>
+<p class="struct-desc"><small>Counted loop with a control variable.</small></p><ol class="block-structure">
+  <li><span class="role">open</span>
+<strong>FOR...TO...STEP</strong></li>
+  <li><span class="role">close</span>
+<a href="../entries/NEXT-100016.html">NEXT</a></li>
+</ol>
+
+<h2>Errors</h2>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>3</td>
+      <td><code>ERR3</code></td>
+      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The letter is in use as a character variable. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>6</td>
+      <td><code>ERR6</code></td>
+      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>7</td>
+      <td><code>ERR7</code></td>
+      <td>More than 4 nested FOR loops (manual; the FOR stack of source <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> has 4 places). The PokecomGO2 simulator has no limit. <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tables</h2>
+<table class="eq-table entry-tables">
+  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Variables in memory<br><small>action FLOW_FOR</small></td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#variables">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  <tr>
+    <td>Loops and subroutines in memory<br><small>action FLOW_FOR</small></td>
+    <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#control">Casio FX-700P BASIC</a></span></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Notes</h2>
+<ol class="form-notes"><li>To count down the increment must be negative (<code>STEP -1</code>).</li><li>The loop is repeated <code>[(e2-e1)/e3]+1</code> times. Up to 4 nested loops; a loop can be left with a jump but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.</li></ol><h3>Features of the dialects</h3>
+<p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
+<table class="eq-table features">
+  <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
+  <tbody>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">FOR has a STEP</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a></td>
+      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
+  <tr><td><a href="../dialects/CASIO_FX700P.html#features">When the limit (and the step) are evaluated</a></td>
+      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td><span class="fam"><a href="../dialects/CASIO_FX700P.html#features">Casio FX-700P BASIC</a></span></td></tr>
   </tbody>
 </table>
 
 <h2>Examples</h2>
 <figure class="example">
-<h3>Sum of squares <span class="tag warning">to verify</span></h3>  <pre>10 B=0
-20 FOR I=1 TO 10
+  <h4>Sum of squares <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 B=0
+20 <b class="kw">FOR</b> I=1 <b class="kw">TO</b> 10
 30 B=B+I↑2
-40 NEXT I
-50 PRINT B</pre>
-<pre class="output" title="Expected result">385</pre></figure>
+40 <b class="kw">NEXT</b> I
+50 <b class="kw">PRINT</b> B</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">385</samp></pre><figcaption>Adds the squares of 1 to 10 and prints the total.</figcaption>
+</figure>
 <figure class="example">
-<h3>Count down <span class="tag warning">to verify</span></h3>  <pre>10 FOR I=10 TO 1 STEP -1
-20 PRINT I
-30 NEXT I</pre>
-<pre class="output" title="Expected result">10
-9
-...
-1</pre></figure>
+  <h4>Count down <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">FOR</b> I=3 <b class="kw">TO</b> 1 <b class="kw">STEP</b> -1
+20 <b class="kw">PRINT</b> I
+30 <b class="kw">NEXT</b> I</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">3</samp>
+<samp class="answer">2</samp>
+<samp class="answer">1</samp></pre><figcaption>A negative increment counts down from 3 to 1.</figcaption>
+</figure>
 <figure class="example">
-<h3>Body executed at least once <span class="tag warning">to verify</span></h3>  <pre>10 FOR I=5 TO 1
-20 PRINT I
-30 NEXT I
-40 PRINT &#34;FINE&#34;</pre>
-<pre class="output" title="Expected result">5
-FINE</pre><figcaption>The end value is smaller than the start, but the body runs once (so in the PokecomGO2 simulator, source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>).
-</figcaption></figure>
+  <h4>Body executed at least once <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">FOR</b> I=5 <b class="kw">TO</b> 1
+20 <b class="kw">PRINT</b> I
+30 <b class="kw">NEXT</b> I
+40 <b class="kw">PRINT</b> &quot;FINE&quot;</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">5</samp>
+<samp class="answer">FINE</samp></pre><figcaption>The end value is smaller than the start, but the body runs once (so in the PokecomGO2 simulator, source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>).</figcaption>
+</figure>
 <figure class="example">
-<h3>Changing the loop variable <span class="tag warning">to verify</span></h3>  <pre>10 FOR I=1 TO 10
+  <h4>Changing the loop variable <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">FOR</b> I=1 <b class="kw">TO</b> 10
 20 I=I+4
-30 PRINT I
-40 NEXT I</pre>
-<pre class="output" title="Expected result">5
-10</pre><figcaption>NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).
-</figcaption></figure>
+30 <b class="kw">PRINT</b> I
+40 <b class="kw">NEXT</b> I</pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">5</samp>
+<samp class="answer">10</samp></pre><figcaption>NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).</figcaption>
+</figure>
 
-<h2>Notes</h2>
-<div class="md"><p>The loop is repeated <code>[(e2-e1)/e3]+1</code> times. Up to 4 nested loops; a loop can be left with a jump but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.</p></div><ul class="feature-notes">
-  <li><a href="../dialects/CASIO_FX700P.html#features">The body of a FOR loop is always executed at least once</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/CASIO_FX700P.html#features">The loop variable can be changed inside the loop</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/CASIO_FX700P.html#features">FOR has a STEP</a>: <code>Yes</code> <span class="tag warning">to verify</span></li>
-  <li><a href="../dialects/CASIO_FX700P.html#features">When the limit (and the step) are evaluated</a>: <code>Once, at FOR</code> <span class="tag warning">to verify</span></li>
-</ul>
-<h2>Related entries</h2>
-<ul><li>Closed by: <a href="../entries/NEXT-100016.html">NEXT</a></li></ul>
 
 <h2>Sources</h2>
-<ul><li>FX-700P Instruction Manual, p. 45</li></ul>
+<table class="eq-table entry-sources">
+  <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
+  <tbody>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>45</span></a></td>
+      <td>FX-700P Instruction Manual<br><small>Manual</small></td>
+      <td>p. 45</td></tr>
+  </tbody>
+</table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Casio FX-700P BASIC">
 <a class="prev" rel="prev" href="../entries/END-100018.html" title="Previous entry (←)">‹ <span>END</span></a>  <a class="where" href="../dialects/CASIO_FX700P.html#entries">5 / 58</a>
 <a class="next" rel="next" href="../entries/GET-100023.html" title="Next entry (→)"><span>GET</span> ›</a></nav>
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797091150"></script>
-<script src="../static/search.js?v=1797091150"></script>
+<script src="../static/search_index.js?v=1797202651"></script>
+<script src="../static/search.js?v=1797202651"></script>
 <script>
-// ← and → move to the previous and next entry (first dialect), unless typing in a field
+// ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   var t = document.activeElement.tagName;

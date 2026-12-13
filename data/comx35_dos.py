@@ -165,7 +165,7 @@ FORMS = [
        "Shows the disk name and creation date, the free blocks, the density and sides and then each file: entry number, "
        "name, type (BAS, ASM, A&B, FTH, BIN, TEX), size in kilobytes (rounded up) and protection (`W` write, `D` delete, "
        "`D,W` both).\n\n"
-       "Dutch manual (p. 6-7): `DOS CAT /1` and `/2` choose the drive; after 16 entries the list waits and the space bar "
+       "Dutch manual (p. 6-7): `DOS CAT /1` and `/2` choose the drive; after 16 entries the list waits and the [[SPACE]] bar "
        "shows the next ones. The line after the free blocks says `DBL SIDES` (two-sided drive), `DBL TRK DSTY` (80-track "
        "drive) or nothing (one side, 40 tracks). Sizes are in blocks of 1 KB. `D` means the file cannot be deleted but "
        "can be changed; `W` that it cannot be changed (the DOS manual says write protection is meant for text files).",
@@ -185,7 +185,7 @@ FORMS = [
        "SAVE an assembler and BASIC program",
        [("DISK_PROG_SAVE", "PARTIAL", "The BASIC part."), ("DISK_MEMORY_SAVE", "PARTIAL", "The assembler part.")],
        "Type A&B (`B&A` in the Dutch manual's catalogue). The starting address of the assembler part must be lower than the "
-       "start of the BASIC program ($4400); the Dutch manual suggests `@4400`, the first user address, for a program "
+       "start of the BASIC program (hexadecimal 4400); the Dutch manual suggests `@4400`, the first user address, for a program "
        "loaded from tape (p. 8). Such a program is loaded again with LOAD.", "p. 20; NL p. 8"),
     fm(S(K("DOS"), L("SAVE"), L(","), FN(), L(","), P("sadr", "HEX_ADDRESS"), L(","), P("eadr", "HEX_ADDRESS"), L(","), L("B"), DRV),
        'DOS SAVE,<"F.N.">,@SADR,@EADR,B [/DR]', "SAVE a binary file",
@@ -194,7 +194,7 @@ FORMS = [
        [("DISK_PROG_LOAD", "FULL", "From disk.")], "Not for text files: the manual says it causes a SYSTEM CRASH.", "p. 21"),
     fm(S(K("DOS"), K("RUN"), L(","), FN(), DRV), 'DOS RUN,<"F.N."> [/DR]', "RUN a BASIC program",
        [("DISK_PROG_LOAD", "FULL", "From disk."), ("PROG_RUN", "FULL", "Runs the BASIC part only.")],
-       "`RUN` here is the BASIC token $83 (the DOS ROM table keeps the token, not the letters).", "p. 21"),
+       "`RUN` here is the BASIC word RUN, not letters typed after DOS.", "p. 21"),
     fm(S(K("DOS"), L("URUN"), L(","), FN(), DRV), 'DOS URUN,<"F.N."> [/DR]', "URUN an assembler program",
        [("DISK_MEMORY_LOAD", "FULL", "From disk."), ("MEM_CALL", "FULL", "Runs the loaded assembler program.")],
        "Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.", "p. 23"),
@@ -206,7 +206,7 @@ FORMS = [
     fm(S(K("DOS"), K("NEW")), "DOS NEW", "NEW: reinitialise the DOS",
        [("DOS_RESET", "FULL", None)],
        "Needed before opening a file after a reset, and after an error message from RUN, SAVE or LOAD. "
-       "`NEW` is the BASIC token $82.\n\nDutch manual (p. 6): give it every time you start working with the disk, "
+       "`NEW` is the BASIC word NEW.\n\nDutch manual (p. 6): give it every time you start working with the disk, "
        "after every DOS error (code above 100) and after a reset. It prints `COMX DOS V1.2` and `COPYRIGHT BY COMX - 1984` "
        "(the number can be 1.3; the DOS 1.4 disk prints V1.4). The second time the banner may not appear. If you forget it "
        "the DOS runs it by itself, so the banner can appear in the middle of a program.", "p. 24; NL p. 6"),
@@ -223,7 +223,7 @@ FORMS = [
        "A file written with WRITE must be closed or data may be lost.", "p. 25"),
     fm(S(K("DOS"), L("WRITE"), L(","), WN, L(","), ARRAYS), 'DOS WRITE,*WN,A$(X),B$(X,Y),C(X),...', "WRITE arrays",
        [("FILE_WRITE", "FULL", "All the first array, then all the second, and so on.")],
-       "At most 8 arrays in one command. Fields end with `$0D` in a sequential file; in a random-access file each "
+       "At most 8 arrays in one command. Fields end with a carriage return in a sequential file; in a random-access file each "
        "record has the fixed length (longer strings are cut). Numbers take 4 bytes. Writing an empty array may "
        "damage the file or the disk. Appendix A prints the form as `DOS WRITE,[*WN] [,/R(N)] ARRAYS`. Dutch manual (p. 12): "
        "in a file with a fixed record length only one array can be written at a time.", "p. 26-27; NL p. 12"),
@@ -232,7 +232,7 @@ FORMS = [
        "Only the size of the first array counts: if later arrays are shorter the file may be damaged.", "p. 28"),
     fm(S(K("DOS"), K("READ"), L(","), WN, L(","), ARRAYS), "DOS READ,*WN,A$(X),B$(X+Y),...", "READ arrays",
        [("FILE_READ", "FULL", "Dimensions the arrays by itself (no DIM needed).")],
-       "`READ` is the BASIC token $9C. Use READ only for files written with WRITE. The array name and the work number need "
+       "`READ` is the BASIC word READ. Use READ only for files written with WRITE. The array name and the work number need "
        "not be the same as when the file was written; the number in brackets is how many elements are read (Dutch "
        "manual p. 12: asking for more than were written, then printing them, gives BASIC error 54).", "p. 31; NL p. 12"),
     fm(S(K("DOS"), L("RDALT"), L(","), WN, L(","), ARRAYS), "DOS RDALT,*WN,A$(10),B$(10),...", "RDALT: read alternately",
@@ -337,13 +337,13 @@ PROCEDURES = [
       ("KEYS", "CNTL S when FILENAME ? appears to finish.", "READY")]),
     ("COMX35_DOS_COPY_MASTER", "Make a working copy of the master disk",
      "Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for "
-     "making copies). Reset with RT and the space bar and start again with `DOS NEW` after each program.",
+     "making copies). Reset with RT and the [[SPACE]] bar and start again with `DOS NEW` after each program.",
      [("BASIC", 'DOS NEW', "COMX DOS V1.2 / COPYRIGHT BY COMX - 1984"),
       ("BASIC", 'DOS URUN,"INIT"', "Format the blank disk (answers as in the format procedure)."),
       ("TEXT", "For each program put the master in, `DOS LOAD,\"name\"`, then put the new disk in and save it with the "
                "addresses: INIT `@B000,@B600`; LOCK, UNLOCK and COPY `@B000,@B300`; HELP `@AF00,@B500`; MERGE `@A000,@B200`; "
                "DEMO (BASIC) with no address.", None),
-      ("KEYS", "RT and the space bar to reset, then `DOS NEW`.", None)]),
+      ("KEYS", "RT and the [[SPACE]] bar to reset, then `DOS NEW`.", None)]),
     ("COMX35_DOS_ERROR_LOOKUP", "Look up an error code (HELP)",
      "Prints the meaning of a DOS error code.",
      [("BASIC", 'DOS URUN,"HELP" [/DR]', "INPUT ERROR CODE :"),
@@ -389,27 +389,6 @@ OPEN_QUESTIONS = [  # text, resolved, notes
      "Solved: the image is the 140 blocks in order (1,024 bytes each): side 0 = blocks 0-69, side 1 = blocks 70-139. The chain of a file crosses from block 69 to block 70 and the data (tokenised BASIC lines) continues."),
     ("The manual says double track density formats 79 tracks in one place and 70 in another.", 1,
      "Solved earlier on the page image: 70 (the 79 was an OCR error)."),
-]
-
-DISK_NOTES = """\
-**Disk format (DOS 1.3/1.4; manual chapters 3-4 and appendices C-F, checked on three disk images).**
-
-| Item | Value |
-|---|---|
-| Sector | 128 bytes, 16 sectors per track (numbered 0-15) |
-| Tracks | 35 (48 tpi) or 70 (96 tpi) per side; one or two sides |
-| Capacity | about 138 KB per side-pair of tracks; 140 blocks of 1,024 bytes on a 35-track two-sided disk |
-| Block | 8 sectors (two blocks per track) |
-| Track 0 | sector 0 volume table (VTOC), sector 1 block-map extension, sectors 2-14 directory (4 entries each), sector 15 handler |
-| VTOC | bytes 0-7 disk name; 8-15 date (text); $10 entries used; $11 free blocks; $12 density (0 single); $13 sides (1 = two); $14-$59 block map of side 0 (blocks 0-69: entry n = next block of the chain, $FF = last block, 0 = free; blocks 0 and 1 are track 0), $5A-$5B unused; sector 1 bytes 0-69 block map of side 1 (blocks 70-139, only on two-sided disks); $5C-$68 directory map (one byte per directory sector 2-14, bit mask of the used entries: $0F = four entries). The free-block count `$11` equals the number of zero entries among blocks 2-139 on all eight images checked |
-| Blocks and sides | A two-sided image is the 140 blocks in order: bytes 0-71,679 are side 0 (blocks 0-69), the rest side 1 (blocks 70-139); a chain goes from block 69 to block 70 and the data continues without a break (tokenised BASIC line numbers checked on `f&m-heijmans.sw.img`) |
-| Boot entry | Entry 1 is `BOOT` with size 1 and the same first block as the next entry: it points at the boot program |
-| Size field | Exact number of bytes in the chain (the last block is partly used): 82 of the 84 directory entries of the eight images agree with the length of their chain (the other two are in `assembler.img`) |
-| Directory entry (32 bytes) | 0 entry number; 1-19 name ending in $FF; $14 attribute (bit 0 write protected, bit 1 delete protected); $15 type ($01 BAS, $02 ASM, $04 TEX, $08 BIN, $10 A&B, $20 FTH); $16 record length (0 for a sequential file); $17 first block; $18-$1A size in bytes (big-endian); $1B-$1C starting address (big-endian; default $4400) |
-"""
-
-EXTRA = [
-    ("disk_format", DISK_NOTES),
 ]
 
 
@@ -553,19 +532,7 @@ def generate():
                                     "`DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files.",
                         difference_notes="The core entry only knows the token `DOS` (error 62 without the ROM card); "
                                          "with the DOS card the statement takes a sub-command and its arguments.",
-                        notes="Sub-command table of the ROM (file offset $1200, CPU address $D200; INFERRED): "
-                              "`CAT` $A0, `SAVE` $A1, `LOAD` $B1, `RUN` $C1, `DEL` $D1, `OPEN` $A2, `CREATE` $B2, `APPF` $C2, "
-                              "`URUN` $A4, `REN` $A5, `CLOSE` $A6, `GETRD` $A7, `PUTRD` $B7, `GETWR` $C7, `PUTWR` $D7, "
-                              "`READ` $A8, `WRITE` $B8, `RDALT` $C8, `WRALT` $D8, `NEW` $AA. RUN, READ and NEW are matched "
-                              "as the BASIC tokens $83, $9C and $82; the others as ASCII text. These codes belong to the "
-                              "ROM's parser and are **not** the handler's command codes (chapter 7: 128 SAVE, 129 LOAD, 130 RUN, "
-                              "131 DEL, 132 OPEN, 133 CREATE, 134 APPF, 135 URUN, 136 CLOSE, 137 GETRD, 138 PUTRD, 139 GETWR, "
-                              "140 PUTWR, 141 READ, 142 WRITE, 143 NEW; see the table *DOS handler routines*). A machine-code "
-                              "program can run a command by calling the handler at `$B72C` with the tokens of the "
-                              "arguments after the code: `$CA` for `*`, `$C2` for `,`, `$CB` for `/`, `$D2` + 4 bytes for a "
-                              "number, `$D0` + ASCII digits for a hexadecimal `@` constant, `$CF`...`$CE` for a string, "
-                              "`$0D` at the end (examples on manual p. 47).\n\n"
-                              "Text-file commands also work typed directly, unlike other DOSs (manual p. 14).\n\n" + DISK_NOTES,
+                        notes="Text-file commands also work typed directly, unlike other DOSs (manual p. 14).",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_DOS, page="ch. 5, appendix A")))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_FDC, page="$D200")))
@@ -658,7 +625,7 @@ def generate():
     for pos, ex in enumerate(EXAMPLES, start=1):
         fk, title, code, expected, page = ex[:5]
         w(row("example", dict(entry_id=entry_of[fk], form_id=form_ids[fk], machine_id=None, position=pos, title=title,
-                              description=None, code=code, expected_result=expected, verified=0,
+                              description=title.rstrip(".") + ".", code=code, expected_result=expected, verified=0,
                               source_id=ex[5] if len(ex) > 5 else SRC_DOS, page=page)))
     def step_entry(text):
         m = re.match(r"DOS (\w+)", text)
