@@ -1424,6 +1424,13 @@ def entry_context(d, e):
     same_action, same_action_more = related_by_action(d, e, shown)
     action_sets = action_set_groups(d, e, shown | {r["entry"]["id"] for r in same_action}, {r["entry"]["name"].upper() for r in same_action})
 
+    container = bool(e.get("container"))
+    children = []
+    if container:
+        for x in sorted((x for x in d.entries.values() if x.get("parent_id") == e["id"]), key=lambda x: natural_key(x["name"].upper())):
+            first = re.split(r"(?<=[.!?])\s", (x["description"] or "").strip(), 1)[0] if x["description"] else ""
+            children.append({"e": x, "text": first})
+    parent = d.entries.get(e.get("parent_id")) if e.get("parent_id") else None
     example_groups = entry_example_groups(d, e, forms)
     sources = []
     for x in sorted(d.entry_sources[e["id"]], key=lambda r: (REFS["ranks"].get(r["source_id"], 10 ** 9), r["source_id"])):
@@ -1434,7 +1441,7 @@ def entry_context(d, e):
                         "needs_page": kind in ("MANUAL", "BOOK", "MAGAZINE")})
 
     return {
-        "e": e,
+        "e": e, "container": container, "children": children, "parent": parent,
         "category": d.categories[e["category_id"]],
         "op_classes": [c["name"] for c in sorted({f["op_class"]["id"]: f["op_class"] for f in forms if f["op_class"]}.values(),
                                                 key=lambda c: c["position"])],
@@ -3133,6 +3140,7 @@ def machine_sections(d, m, dialects):
             sec["host_id"] = sec["host_name"] = None
         fx = firmware_context(d, f, m) if f else None
         sec["fx"] = fx
+        sec["fw_kind"] = f["kind"] if f else ""
         sec["text"] = "\n\n".join(x for x in ((f["description"] if f else None), sec["module_description"], sec["module_notes"],
                                               (f["notes"] if f else None)) if x and x.strip()) or None
         sec["rom"] = rom_rows(f["rom_range"], f["name"]) if f else []

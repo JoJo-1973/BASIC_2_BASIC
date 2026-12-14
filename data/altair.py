@@ -1018,6 +1018,10 @@ NOTE_OVERRIDE = {
     ("2", "<"): "The three signs combine in any order.", ("2", "="): "The three signs combine in any order.",
     ("2", ">"): "The three signs combine in any order.",
 }
+# A11: statements that cannot fail, read in the code (INFERRED): END and STOP only return to the prompt, RESTORE only moves
+# the DATA pointer, REM and DATA are skipped. {(layer, entry)}
+NO_ERRORS = {("1", "END"), ("1", "STOP"), ("1", "RESTORE"), ("1", "REM"), ("1", "DATA"),
+             ("2", "END"), ("2", "STOP"), ("2", "REM"), ("2", "DATA")}
 NOT_RUN_TAILS = ("Written from the disassembly of 2.0, not run yet.", "Written from the disassembly, not run yet.")
 
 
@@ -1307,7 +1311,8 @@ def gen_layer(spec, st, counter, w):
         w(f"-- {e['name']}")
         w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]], description=e["descr"],
                             notes=e["notes"], usage_mode=e["usage"] or "BOTH", operation="REPLACE" if prev else "ADD",
-                            redefines_id=prev, difference_notes=e["diff"])))
+                            redefines_id=prev, difference_notes=e["diff"],
+                            **({"no_errors": 1} if (layer_key, e["name"]) in NO_ERRORS else {}))))
         w(row("entry_source", dict(entry_id=eid, source_id=spec["src"], page=None)))
         entry_par_ids, form_ids = {}, {}
         for k, f in enumerate(e["forms"], start=1):
@@ -1945,6 +1950,13 @@ ENTRY_ERRORS2 = {
     "NOT": [EE("FC", "The operand is outside -32768 to 32767.")],
     "AND": [EE("FC", "An operand is outside -32768 to 32767.")],
     "OR": [EE("FC", "An operand is outside -32768 to 32767.")],
+    "POKE": [EE("FC", "The address is 32768 or more.")],
+    "PEEK": [EE("FC", "The address is 32768 or more.")],
+    "OUT": [EE("FC", "The port is outside 0-255.")], "INP": [EE("FC", "The port is outside 0-255.")],
+    "WAIT": [EE("FC", "The port or the mask is outside 0-255.")],
+    "CHR$": [EE("FC", "The code is outside 0-255.")],
+    "LEN": [EE("TM", "The argument is a number.")], "VAL": [EE("TM", "The argument is a number.")],
+    "STR$": [EE("TM", "The argument is a string.")],
     "STOP": [], "END": [],
 }
 ENTRY_ERRORS2["/"] = [EE("/0", "The divisor is 0."), EE("OV", "The quotient is too large.")]

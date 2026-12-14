@@ -166,7 +166,7 @@ item("CTONE", "USB CTONE", "Set the start-up colour mode",
 item("CHAR", "USB CHAR", "Choose the character set",
      [("USB CHAR [(x)]", None, None)],
      "Re-shapes the character set. Values 0 to 3 are kept in the NVRAM and used at the next start; 4 to 7 are not. The set is the standard COMX characters (0, 4), lower case by default and upper "
-     "case on SHIFT (1, 5), upper case by default and lower case on SHIFT (2, 6) or the other way round (3, 7). Without a value the last set is shaped again. `COLOR` colours only part of "
+     "case on [[SHIFT]] (1, 5), upper case by default and lower case on [[SHIFT]] (2, 6) or the other way round (3, 7). Without a value the last set is shaped again. `COLOR` colours only part of "
      "the characters; a `USB CHAR` after it colours them all.", "p. 17", [("SCREEN_DEFINE_CHAR", "PARTIAL", "The whole character set.")],
      par={"x": "0 to 7: the character set; 4 to 7 are not kept."})
 item("FLASH", "USB FLASH", "Switch the screen flash on or off",

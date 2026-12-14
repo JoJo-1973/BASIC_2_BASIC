@@ -532,7 +532,7 @@ def generate():
                                     "`DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files.",
                         difference_notes="The core entry only knows the token `DOS` (error 62 without the ROM card); "
                                          "with the DOS card the statement takes a sub-command and its arguments.",
-                        notes="Text-file commands also work typed directly, unlike other DOSs [50004].",
+                        notes="This entry only groups the commands of the disk operating system: it has no syntax of its own, and each command has its own entry. Text-file commands also work typed directly, unlike other DOSs [50004].",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_DOS, page="ch. 5, appendix A")))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_FDC, page="$D200")))
@@ -662,6 +662,9 @@ def generate():
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"
           % (L_DOS, q(status), q(note), q(code)))
+    # DOS is only a container of the command entries (rule of 2026-12-14)
+    w(f"UPDATE entry SET container = 1 WHERE id = {eid};")
+    w(f"UPDATE entry SET parent_id = {eid} WHERE layer_id = {L_DOS} AND name LIKE 'DOS %';")
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

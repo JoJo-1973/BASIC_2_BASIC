@@ -27,13 +27,14 @@
 {% block content %}
 {{ entry_nav("top") }}
 <p class="breadcrumbs">{% for x in dialects %}<a href="{{ root }}{{ dialect_url(x) }}#entries">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if dialects %} ›{% endif %}</p>
-<h1><span class="entry-name">{{ e.name }}</span> <span class="category">{{ category.name }}{% if op_classes %} · {{ op_classes|join(" / ") }}{% endif %}</span>{% if e.implemented == 0 %} <span class="tag unimpl">not implemented</span>{% endif %}</h1>
+<h1><span class="entry-name">{{ e.name }}</span> <span class="category">{{ category.name }}{% if op_classes %} · {{ op_classes|join(" / ") }}{% endif %}{% if container %} · container{% endif %}</span>{% if e.implemented == 0 %} <span class="tag unimpl">not implemented</span>{% endif %}</h1>
 {% if e.implemented == 0 %}<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p>{% endif %}
 {% if e.description %}<div class="subtitle md">{{ e.description|md }}</div>{% else %}<p class="subtitle"><span class="tag warning">description missing</span></p>{% endif %}
 
 <dl class="facts">
-  <dt>Usage</dt><dd>{% if usage %}{{ usage[0] }} <small>— {{ usage[2]|lower }}</small>{% else %}<span class="tag warning">missing</span>{% endif %}</dd>
+  {% if not container %}<dt>Usage</dt><dd>{% if usage %}{{ usage[0] }} <small>— {{ usage[2]|lower }}</small>{% else %}<span class="tag warning">missing</span>{% endif %}</dd>{% endif %}
   {% if precedence_rows %}<dt>Precedence</dt><dd>{% for r in precedence_rows %}{% if r.form %}<small>{{ r.form }}:</small> {% endif %}{% if r.missing %}<span class="tag warning">missing</span>{% else %}{{ r.text }}{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}{% if dialects %} <small>(<a href="{{ root }}{{ dialect_url(dialects[0]) }}#operators">precedence table</a>)</small>{% endif %}</dd>{% endif %}
+  {% if parent %}<dt>Part of</dt><dd><a href="{{ root }}{{ entry_url(parent) }}">{{ parent.name }}</a></dd>{% endif %}
   <dt>Layer</dt><dd>{{ layer.name }}</dd>
   <dt>Dialects</dt><dd>{% for x in dialects %}<a href="{{ root }}{{ dialect_url(x) }}">{{ dialect_name(x) }}</a>{% if not loop.last %}, {% endif %}{% else %}<span class="tag warning">missing</span>{% endfor %}</dd>
 </dl>
@@ -53,6 +54,13 @@
 </table>
 {% endif %}
 
+{% if container %}
+<h2>Entries</h2>
+{% if children %}<table class="eq-table entry-children">
+  <thead><tr><th>Entry</th><th>Description</th></tr></thead>
+  <tbody>{% for c in children %}<tr><td><a href="{{ root }}{{ entry_url(c.e) }}"><code>{{ c.e.name }}</code></a></td><td>{% if c.text %}{{ c.text|mdi }}{% else %}<span class="tag warning">description missing</span>{% endif %}</td></tr>{% endfor %}</tbody>
+</table>{% else %}<p><span class="tag warning">no entry belongs to it</span></p>{% endif %}
+{% endif %}
 {% for x in forms %}
 <section class="form">
   <h2>{% if x.f.title %}{{ x.f.title }}{% elif forms|length > 1 %}Form {{ loop.index }}{% else %}Syntax{% endif %}</h2>
@@ -181,6 +189,7 @@
 {% if structure_gap %}<p><span class="tag warning">structure not recorded</span></p>{% endif %}
 {% endif %}
 
+{% if not container or error_groups %}
 <h2>Errors</h2>
 {% if error_groups %}
 {% for g in error_groups %}
@@ -198,6 +207,7 @@
 {% endfor %}
 {% else %}
 {% if e.no_errors %}<p class="note">This statement cannot cause errors.</p>{% else %}<p class="note"><span class="tag warning">errors not recorded</span></p>{% endif %}
+{% endif %}
 {% endif %}
 
 {% if tables %}
@@ -233,7 +243,7 @@
 {% endif %}
 {% endif %}
 
-<h2>Examples</h2>
+{% if not container %}<h2>Examples</h2>
 {% for g in example_groups %}
 {% if g.title %}<h3 class="ex-form">{{ g.title }}</h3>{% endif %}
 {% for it in g['items'] %}{% set x = it.x %}
@@ -248,6 +258,7 @@
 {% endfor %}
 {% if g.gap %}<p><span class="tag warning">no example</span></p>{% endif %}
 {% endfor %}
+{% endif %}
 
 {% if references or same_action or action_sets %}
 <h2>Related entries</h2>

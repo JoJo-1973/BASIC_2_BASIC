@@ -54,6 +54,11 @@ def decision_numbers():
     for f in files:
         if os.path.isfile(f): nums |= set(re.findall(r'^D-(\d{4}) \|', read(f), re.M))
     return nums
+def has_decisions(p):
+    m = re.search(r'^## Decisions to log\s*\n(.*?)(?=^## |\Z)', read(p), re.M | re.S)
+    if not m: return False
+    b = m.group(1).strip().lower()
+    return bool(b) and not b.startswith('none') and b not in ('-', 'n/a')
 def seen_load(s):
     try: return json.load(open(os.path.join(SEEN, s + '.json')))
     except (OSError, ValueError): return {}
@@ -67,6 +72,7 @@ def close(s, names):
         n = os.path.basename(n); p = os.path.join(BOX, s, n)
         if n not in inbox: print('NOT CLOSED %s: not an open message of %s' % (n, s)); rc = 1; continue
         if seen.get(n) != md5(p): print('NOT CLOSED %s: not read yet (or changed since): run "python tools/inbox.py %s" first' % (n, s)); rc = 1; continue
+        if has_decisions(p): print('  reminder: %s has decisions to log: check that they are in the decision files' % n)
         t = read(p); e = t.find('\n---', 3)
         t = t[:e].replace('status: open', 'status: done', 1) + t[e:]
         d = os.path.join(BOX, '_done', s); os.makedirs(d, exist_ok=True)
@@ -86,6 +92,8 @@ def show(s):
             if n not in nums: print('  [check] %s cites D-%s, which is not in the decision files' % (f, n))
         seen[f] = md5(p)
     seen_save(s, seen)
+    dec = [f for f in files if has_decisions(os.path.join(BOX, s, f))]
+    if dec: print('*** DECISIONS TO LOG in %d message(s): %s\n*** Log them in docs/DECISIONS.md and check with grep BEFORE you close the messages.' % (len(dec), ', '.join(dec)))
     bad = structure(s)
     dc = os.path.join(ROOT, 'tools', 'docs_check.py')
     if os.path.isfile(dc):

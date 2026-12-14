@@ -1048,6 +1048,11 @@ CREATE TABLE entry (
     -- errors." 0 = errors not recorded or recorded in entry_error. An entry with no_errors = 1 must have no
     -- entry_error row (view v_entry_no_errors_problem).
     no_errors         INTEGER NOT NULL DEFAULT 0 CHECK (no_errors IN (0,1)),
+    -- 1 = the entry is only a container of other entries (DOS: each command has its own entry): it has no form of its
+    -- own; the page lists the entries whose parent_id is this one. See v_container_problem.
+    container         INTEGER NOT NULL DEFAULT 0 CHECK (container IN (0,1)),
+    -- The container entry this entry belongs to (a command of DOS has parent_id = the entry DOS). NULL = none.
+    parent_id         INTEGER REFERENCES entry(id),
     UNIQUE (layer_id, name, category_id),
     CHECK (operation = 'ADD' OR redefines_id IS NOT NULL)
 ) STRICT;
@@ -2814,3 +2819,10 @@ WHERE a.code = 'SYS_MONITOR' AND fa.firmware_id IS NULL
 UNION ALL
 SELECT 'PROCEDURE', pa.procedure_id FROM procedure_action pa JOIN action a ON a.id = pa.action_id
 WHERE a.code = 'SYS_MONITOR' AND pa.firmware_id IS NULL;
+
+-- Must be empty: a container with forms, or a parent_id that is not a container.
+CREATE VIEW v_container_problem AS
+SELECT e.id AS entry_id, e.name, 'container with forms' AS problem FROM entry e
+WHERE e.container = 1 AND EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = e.id)
+UNION ALL
+SELECT e.id, e.name, 'parent is not a container' FROM entry e JOIN entry p ON p.id = e.parent_id WHERE p.container = 0;

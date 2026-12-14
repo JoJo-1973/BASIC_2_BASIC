@@ -227,14 +227,14 @@ def fn(name, arg="expr", kind="NUM_EXPR"):
     return S(K(name), K("(", ctx="after a function name", att=True), P(arg, kind, att=True), K(")", att=True))
 
 
-def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1, where=None):
+def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1, where=None, source=None):
     """implemented = 0: the keyword has a token but the entry does nothing useful (no effect, error, crash...)."""
     return dict(name=name, cat=cat, descr=descr, forms=forms, notes=notes, page=page, diff=diff, usage=usage,
-                remove=False, implemented=implemented, where=where)
+                remove=False, implemented=implemented, where=where, source=source)
 
 
-def REMOVE(name, cat, diff, where=None):
-    return dict(name=name, cat=cat, descr=None, forms=[], notes=None, page=None, diff=diff, usage=None, remove=True, where=where)
+def REMOVE(name, cat, diff, where=None, source=None):
+    return dict(name=name, cat=cat, descr=None, forms=[], notes=None, page=None, diff=diff, usage=None, remove=True, where=where, source=source)
 
 
 def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, prec=None, op=None, assoc=None,
@@ -757,7 +757,7 @@ ENTRIES_C = [
          par=dict(value=dict(descr="Byte to store.", ev="INFERRED", error="GT_255", limit=(0, 255)),
                   address=dict(descr="Memory address.", ev="INFERRED")),
          actions=[("MEM_POKE", "FULL", None)], orig=None, ev="INFERRED")],
-      notes="Documented only in [3]: it does the same as POKE in D, with another syntax.", page=None),
+      notes="Documented only in [3]: it does the same as POKE in D, with another syntax.", page=None, source=SRC_DISASM),
     E("POKE", "STATEMENT", None, [], page=None) if False else None,
     E("CALL", "STATEMENT",
       "Does a JSR to the memory location whose decimal address equals the expression. The assembly routine returns with RTS "
@@ -837,12 +837,12 @@ ENTRIES_C += [
     E("SIGN", "FUNCTION", "Version C only: 0 if the expression is zero, 1 if positive, -1 if negative (SGN in D).",
       [F(fn("SIGN"), par=dict(expr=dict(descr="Numeric expression the function is applied to.")), actions=[("MATH_SGN", "FULL", None)],
          ret=(INT16, -1, 1), orig=None, ev="INFERRED")],
-      notes="Documented only in [3]: it does the same as SGN in D.", page=None),
+      notes="Documented only in [3]: it does the same as SGN in D.", page=None, source=SRC_DISASM),
     E("INP", "FUNCTION", "Version C only: the value (0-255) of the memory location whose decimal address is the expression "
                          "(PEEK in D).",
       [F(fn("INP", "address"), par=dict(address=dict(descr="Memory address read.")),
          actions=[("MEM_PEEK", "FULL", None)], ret=(INT16, 0, 255), orig=None, ev="INFERRED")],
-      notes="Documented only in [3]: it does the same as PEEK in D.", page=None),
+      notes="Documented only in [3]: it does the same as PEEK in D.", page=None, source=SRC_DISASM),
     E("RND", "FUNCTION",
       "If the expression is positive, a random integer between 0 and expr-1. If it is negative, a random integer "
       "between 0 and expr+1.",
@@ -876,7 +876,7 @@ ENTRIES_C += [
     E("^", "OPERATOR",
       "The power operator is accepted, but using it crashes the program. "
       "It works only in the Huston copy.",
-      [POWER_BROKEN], notes="Not in the manual [1]; see [3][8].", page=None),
+      [POWER_BROKEN], notes="Not in the manual [1]; see [3][8].", page=None, source=SRC_DISASM),
     relation("=", "numeric comparison", "OP_EQ", "OP_STR_EQ", "1 if the expressions are equal, else 0.",
              notes="Works between numbers and between strings.", str_ctx="string comparison"),
     relation("#", "numeric not-equal", "OP_NE", "OP_STR_NE", "1 if the expressions are unequal, same as <>.",
@@ -957,7 +957,7 @@ def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implement
         actions = [("SYS_NO_EFFECT", "FULL", effect)]
     return E(name, cat, descr,
              [F(tree, par=par or {}, actions=actions, orig=None, ev="INFERRED", title=forms_title, ret=ret)],
-             notes="Not in the manual [1]. " + effect + " (INFERRED [8]).", usage="BOTH", implemented=implemented, where="section 9")
+             notes="Not in the manual [1]. " + effect + " (INFERRED [8]).", usage="BOTH", implemented=implemented, where="section 9", source=SRC_ANALYSIS)
 
 
 ENTRIES_C += [
@@ -1001,9 +1001,9 @@ ENTRIES_C += [
 ]
 
 ENTRIES_D = [
-    REMOVE("INP", "FUNCTION", "Replaced by PEEK (same token $2E, same code)."),
-    REMOVE("SIGN", "FUNCTION", "Replaced by SGN (same token $30, same code)."),
-    REMOVE("OUT", "STATEMENT", "Replaced by POKE address,value (tokens $64 and $65, now a comma)."),
+    REMOVE("INP", "FUNCTION", "Replaced by PEEK (same token $2E, same code).", source=SRC_DISASM),
+    REMOVE("SIGN", "FUNCTION", "Replaced by SGN (same token $30, same code).", source=SRC_DISASM),
+    REMOVE("OUT", "STATEMENT", "Replaced by POKE address,value (tokens $64 and $65, now a comma).", source=SRC_DISASM),
     PEEK_D, SGN_D, POKE_D,
     redo(find(ENTRIES_C, "INPUT", "STATEMENT"),
          "Numeric items work: a bad value is refused with RETYPE LINE and asked for again.",
@@ -1013,12 +1013,12 @@ ENTRIES_D = [
 ]
 _NOTE_D = " (INFERRED [8])."
 ENTRIES_D += [
-    REMOVE("INPX", "FUNCTION", "Renamed RNDX in D (same token $33, same code).", where="section 9"),
+    REMOVE("INPX", "FUNCTION", "Renamed RNDX in D (same token $33, same code).", where="section 9", source=SRC_ANALYSIS),
     _undoc("RNDX", "FUNCTION", "The keyword RNDX (token $33) is in the syntax table, but every use is rejected "
                                "(INPX in C: same token).",
            S(K("RNDX")), "All versions from D: rejected", ret=(INT16, None, None)),
-    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted in C).", where="section 9"),
-    REMOVE("VTAB", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C).", where="section 9"),
+    REMOVE("VLIN...AT", "STATEMENT", "Rejected by the syntax table in D (accepted in C).", where="section 9", source=SRC_ANALYSIS),
+    REMOVE("VTAB", "STATEMENT", "Rejected by the syntax table in D (accepted without effect in C).", where="section 9", source=SRC_ANALYSIS),
     redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash.",
          descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
          notes="Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED [8])."),
@@ -1246,31 +1246,31 @@ for _tab, _name, _code, _form, _par in _VERIFIED_ERRORS_POM1:
     _hit[0]["verified"] = True
 
 EXAMPLES_C = {
-    "LET": [X("Numeric assignment", "A = 100\nPRINT A", "100", "[1] p. 3: A = 100 assigns A = 100.", manual=True, page="3", form=1),
+    "LET": [X("Numeric assignment", "A = 100\nPRINT A", "100", "Assigns the value 100 to A. [1] p. 3.", manual=True, page="3", form=1),
             X("A string and its substrings", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF",
-              "The manual's example of substrings [1] p. 7.", manual=True, page="7", form=2),
+              "The manual's example of substrings: A$(2,6) gives BCDEF. [1] p. 7.", manual=True, page="7", form=2),
             X("Joining two strings", "DIM A$(10),B$(20)\nA$=\"AB\"\nB$=\"CD\"\nB$(LEN(B$)+1)=A$\nPRINT B$", "CDAB",
-              "The idiom of [1] p. 8: the characters of A$ go just after the last one of B$.", manual=True, page="8", form=3)],
-    "PRINT": [X("Several items", "PRINT A,C$,D(2)", None, "[1] p. 11.", manual=True, page="11"),
-              X("Messages and variables", "PRINT \"A$=\";A$;\"--END\"", None, "[1] p. 11.", manual=True, page="11"),
+              "The characters of A$ go just after the last one of B$. [1] p. 8.", manual=True, page="8", form=3)],
+    "PRINT": [X("Several items", "PRINT A,C$,D(2)", None, "Prints three items in one statement. [1] p. 11.", manual=True, page="11"),
+              X("Messages and variables", "PRINT \"A$=\";A$;\"--END\"", None, "Prints a message, a variable and another message. [1] p. 11.", manual=True, page="11"),
               X("Print here, then there", "10 PRINT 1;\n20 PRINT 2\n30 END\nRUN", "12", "A semicolon at the end keeps the cursor, in a program: typed as two direct commands, the prompt starts a new line.")],
-    "TAB": [X("Spaces then text", "TAB 20: PRINT \"Hello\"", None, "[1] p. 11.", manual=True, page="11"),
-            X("Between two PRINTs", "PRINT A;:TAB 20:PRINT B", None, "[1] p. 11.", manual=True, page="11")],
-    "INPUT": [X("One variable", "INPUT A", None, "[1] p. 11.", manual=True, page="11"),
-              X("With a prompt", "INPUT \"ENTER A,A$,B(3)\", A,A$,B(3)", None, "[1] p. 11 (the prompt is followed by a comma).",
+    "TAB": [X("Spaces then text", "TAB 20: PRINT \"Hello\"", None, "Skips 20 spaces, then prints Hello. [1] p. 11.", manual=True, page="11"),
+            X("Between two PRINTs", "PRINT A;:TAB 20:PRINT B", None, "Prints A, skips 20 spaces and prints B on the same line. [1] p. 11.", manual=True, page="11")],
+    "INPUT": [X("One variable", "INPUT A", None, "Waits for a value for A. [1] p. 11.", manual=True, page="11"),
+              X("With a prompt", "INPUT \"ENTER A,A$,B(3)\", A,A$,B(3)", None, "Prints the message, then waits for values for A, A$ and B(3); the prompt is followed by a comma. [1] p. 11.",
                 manual=True, page="11")],
-    "FOR...TO...STEP": [X("Counting down", "FOR A= 100 TO 1 STEP -5", None, "[1] p. 11.", manual=True, page="11"),
+    "FOR...TO...STEP": [X("Counting down", "FOR A= 100 TO 1 STEP -5", None, "The loop runs A from 100 down to 1 in steps of -5. [1] p. 11.", manual=True, page="11"),
                         X("A loop of three", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I\n40 END\nRUN", "1\n2\n3", "A loop that prints 1, 2 and 3.")],
-    "NEXT": [X("Two loops closed at once", "NEXT I,J", None, "[1] p. 11.", manual=True, page="11")],
-    "IF...THEN": [X("A statement after THEN", "IF A=B THEN C=1", None, "[1] p. 12.", manual=True, page="12", form=1),
-                  X("A line number", "IF (A=B AND C=D) THEN 50", None, "[1] p. 12.", manual=True, page="12", form=2),
-                  X("NOT", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12", form=1)],
-    "GOTO": [X("A computed line", "GOTO (A+B/2)", None, "[1] p. 12.", manual=True, page="12")],
-    "GOSUB": [X("A subroutine", "GOSUB 100", None, "[1] p. 12.", manual=True, page="12")],
-    "DIM": [X("An array", "DIM A(100)", None, "[1] p. 12.", manual=True, page="12"),
-            X("Strings and an array", "DIM A$(20),B$(10),C(50)", None, "[1] p. 12.", manual=True, page="12")],
-    "REM": [X("A comment", "REM THIS IS A REMARK", None, "[1] p. 12.", manual=True, page="12")],
-    "CALL": [X("Machine code", "CALL 64", None, "[1] p. 13.", manual=True, page="13")],
+    "NEXT": [X("Two loops closed at once", "NEXT I,J", None, "Closes the loops of I and J with one statement. [1] p. 11.", manual=True, page="11")],
+    "IF...THEN": [X("A statement after THEN", "IF A=B THEN C=1", None, "If A equals B, C is set to 1. [1] p. 12.", manual=True, page="12", form=1),
+                  X("A line number", "IF (A=B AND C=D) THEN 50", None, "If A equals B and C equals D, execution jumps to line 50. [1] p. 12.", manual=True, page="12", form=2),
+                  X("NOT", "IF NOT (A>4) THEN END", None, "If A is not greater than 4, the program ends. [1] p. 12.", manual=True, page="12", form=1)],
+    "GOTO": [X("A computed line", "GOTO (A+B/2)", None, "Jumps to the line given by the expression A+B/2. [1] p. 12.", manual=True, page="12")],
+    "GOSUB": [X("A subroutine", "GOSUB 100", None, "Calls the subroutine that starts at line 100. [1] p. 12.", manual=True, page="12")],
+    "DIM": [X("An array", "DIM A(100)", None, "Dimensions the array A with 100 elements. [1] p. 12.", manual=True, page="12"),
+            X("Strings and an array", "DIM A$(20),B$(10),C(50)", None, "Dimensions two strings of 20 and 10 characters and an array of 50 elements. [1] p. 12.", manual=True, page="12")],
+    "REM": [X("A comment", "REM THIS IS A REMARK", None, "A remark is kept in the program and ignored when it runs. [1] p. 12.", manual=True, page="12")],
+    "CALL": [X("Machine code", "CALL 64", None, "Calls the machine-code routine at address 64. [1] p. 13.", manual=True, page="13")],
     "LIST": [X("The whole program", "10 PRINT 1\n20 PRINT 2\nLIST", "   10 PRINT 1\n   20 PRINT 2", "Lists every line of the program.", form=1),
              X("A range", "LIST 10,50", None, "Lists the lines 10 to 50.", form=2)],
     "RUN": [X("From the first line", "10 PRINT 1\nRUN", "1", "Clears the variables and starts at the lowest line.", form=1),
@@ -1280,42 +1280,42 @@ EXAMPLES_C = {
     "ABS": [X("Absolute value", "PRINT ABS(-5)", "5", "The absolute value of a negative number.")],
     "LEN": [X("Length", "DIM A$(10)\nA$=\"ABC\"\nPRINT LEN(A$)", "3", "The length of the string currently stored in A$.")],
     "MOD": [X("Remainder", "PRINT 17 MOD 5", "2", "17 divided by 5 leaves a remainder of 2.")],
-    "/": [X("Truncating division", "PRINT 7/2", "3", "The quotient is truncated [1] p. 4.")],
-    "=": [X("Comparison", "PRINT 3=3", "1", "A true relation gives 1 [1] p. 5.", form=1),
+    "/": [X("Truncating division", "PRINT 7/2", "3", "The quotient is truncated. [1] p. 4.")],
+    "=": [X("Comparison", "PRINT 3=3", "1", "A true relation gives 1. [1] p. 5.", form=1),
           X("Strings equal", "DIM A$(3),B$(3)\nA$=\"X\"\nB$=\"X\"\nIF A$=B$ THEN PRINT 9", "9",
             "Strings are compared only with = and #.", form=2)],
     "AND": [X("Both non-zero", "PRINT 3 AND 4", "1", "Not a bit-by-bit AND: the result is 0 or 1.")],
-    "Substring": [X("From the 5th character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(5)", "EFG", "[1] p. 7.", manual=True, page="7", form=1),
-                  X("Between two positions", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF", "[1] p. 7.", manual=True, page="7", form=2),
-                  X("One character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(1,1)", "A", "[1] p. 7.", manual=True, page="7", form=2)],
-    "#": [X("Numbers not equal", "PRINT 3#4", "1", "Same as <> [1] p. 5.", form=1),
+    "Substring": [X("From the 5th character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(5)", "EFG", "Prints the characters of A$ from the 5th to the last. [1] p. 7.", manual=True, page="7", form=1),
+                  X("Between two positions", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(2,6)", "BCDEF", "Prints the characters from the 2nd to the 6th. [1] p. 7.", manual=True, page="7", form=2),
+                  X("One character", "DIM A$(7)\nA$=\"ABCDEFG\"\nPRINT A$(1,1)", "A", "Prints only the first character. [1] p. 7.", manual=True, page="7", form=2)],
+    "#": [X("Numbers not equal", "PRINT 3#4", "1", "Same as <>: 3 and 4 are not equal. [1] p. 5.", form=1),
           X("Strings not equal", "DIM A$(3),B$(3)\nA$=\"X\"\nB$=\"Y\"\nIF A$#B$ THEN PRINT 9", "9",
             "Strings are compared only with = and # (<> is rejected).", form=2)],
-    "( )": [X("Parentheses first", "IF (A=B AND C=D) THEN 50", None, "[1] p. 12.", manual=True, page="12"),
-            X("Order of the operations", "PRINT (2+3)*4", "20", "[1] p. 3: the operations inside parentheses come first.")],
-    "*": [X("Product", "PRINT 6*7", "42", "[1] p. 4.")],
-    "+": [X("Sum", "PRINT 2+3", "5", "[1] p. 4.", form=1),
+    "( )": [X("Parentheses first", "IF (A=B AND C=D) THEN 50", None, "The condition in parentheses is evaluated before THEN. [1] p. 12.", manual=True, page="12"),
+            X("Order of the operations", "PRINT (2+3)*4", "20", "The operations inside parentheses come first. [1] p. 3.")],
+    "*": [X("Product", "PRINT 6*7", "42", "Multiplies two numbers. [1] p. 4.")],
+    "+": [X("Sum", "PRINT 2+3", "5", "Adds two numbers. [1] p. 4.", form=1),
           X("Unary plus", "PRINT +5", "5", "The value is unchanged.", form=2)],
-    "-": [X("Difference", "PRINT 7-9", "-2", "[1] p. 4.", form=1),
-          X("Negative", "PRINT -(3)", "-3", "[1] p. 4: -1 times the value.", form=2)],
-    "<": [X("Less than", "PRINT 2<3", "1", "[1] p. 5.")],
-    "<=": [X("Less than or equal", "PRINT 3<=3", "1", "[1] p. 5.")],
-    "<>": [X("Unequal", "PRINT 3<>3", "0", "[1] p. 5.")],
-    ">": [X("Greater than", "PRINT 4>5", "0", "[1] p. 5.")],
-    ">=": [X("Greater than or equal", "PRINT 4>=4", "1", "[1] p. 5.")],
+    "-": [X("Difference", "PRINT 7-9", "-2", "Subtracts 9 from 7. [1] p. 4.", form=1),
+          X("Negative", "PRINT -(3)", "-3", "Gives minus one times the value. [1] p. 4.", form=2)],
+    "<": [X("Less than", "PRINT 2<3", "1", "2 is less than 3, so the result is 1. [1] p. 5.")],
+    "<=": [X("Less than or equal", "PRINT 3<=3", "1", "3 is equal to 3, so the result is 1. [1] p. 5.")],
+    "<>": [X("Unequal", "PRINT 3<>3", "0", "A false relation gives 0. [1] p. 5.")],
+    ">": [X("Greater than", "PRINT 4>5", "0", "4 is not greater than 5, so the result is 0. [1] p. 5.")],
+    ">=": [X("Greater than or equal", "PRINT 4>=4", "1", "4 is equal to 4, so the result is 1. [1] p. 5.")],
     "^": [X("A power", "PRINT 2^3", "The interpreter crashes", "The operator is accepted but the program crashes; it works only in the Huston copy.")],
-    "NOT": [X("Logical negation", "PRINT NOT 0", "1", "[1] p. 4: 1 if the expression is zero, otherwise 0."),
-            X("In a condition", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12")],
-    "OR": [X("One is enough", "PRINT 0 OR 5", "1", "[1] p. 5: 1 unless both are zero.")],
-    "CLR": [X("Variables to zero", "A=5\nCLR\nPRINT A", "0", "[1] p. 9: CLR sets all the variables to zero.")],
-    "SCR": [X("Erase the program", "10 PRINT 1\nSCR\nLIST", "Nothing is listed", "[1] p. 10: the whole program is deleted.")],
-    "END": [X("Stop the program", "IF NOT (A>4) THEN END", None, "[1] p. 12.", manual=True, page="12"),
+    "NOT": [X("Logical negation", "PRINT NOT 0", "1", "Gives 1 if the expression is zero, otherwise 0. [1] p. 4."),
+            X("In a condition", "IF NOT (A>4) THEN END", None, "If A is not greater than 4, the program ends. [1] p. 12.", manual=True, page="12")],
+    "OR": [X("One is enough", "PRINT 0 OR 5", "1", "One non-zero operand is enough: the result is 1 unless both are zero. [1] p. 5.")],
+    "CLR": [X("Variables to zero", "A=5\nCLR\nPRINT A", "0", "CLR sets all the variables to zero. [1] p. 9.")],
+    "SCR": [X("Erase the program", "10 PRINT 1\nSCR\nLIST", "Nothing is listed", "The whole program is deleted. [1] p. 10.")],
+    "END": [X("Stop the program", "IF NOT (A>4) THEN END", None, "Ends the program when A is not greater than 4. [1] p. 12.", manual=True, page="12"),
             X("Lines after END", "10 PRINT 1\n20 END\n30 PRINT 2\nRUN", "1", "Line 30 is not executed.")],
-    "RETURN": [X("End of a subroutine", "RETURN", None, "[1] p. 12.", manual=True, page="12"),
+    "RETURN": [X("End of a subroutine", "RETURN", None, "Ends a subroutine and goes back to the line after the GOSUB. [1] p. 12.", manual=True, page="12"),
                X("Call and return", "10 GOSUB 100\n20 PRINT 2\n30 END\n100 PRINT 1\n110 RETURN\nRUN", "1\n2", "The subroutine prints 1, then the program goes on with line 20 and prints 2.")],
-    "RND": [X("A random number", "PRINT RND(10)", None, "A random integer from 0 to 9 [1] p. 5; the value changes at every run.")],
-    "HIMEM=": [X("The initial value", "HIMEM= 4096", None, "[1] p. 10: sets the high memory boundary (4096 at start) and destroys the current program.")],
-    "LOMEM=": [X("The initial value", "LOMEM= 2048", None, "[1] p. 10: sets the low memory boundary (2048 at start) and destroys the current program.")],
+    "RND": [X("A random number", "PRINT RND(10)", None, "A random integer from 0 to 9; the value changes at every run. [1] p. 5.")],
+    "HIMEM=": [X("The initial value", "HIMEM= 4096", None, "Sets the high memory boundary (4096 at start) and destroys the current program. [1] p. 10.")],
+    "LOMEM=": [X("The initial value", "LOMEM= 2048", None, "Sets the low memory boundary (2048 at start) and destroys the current program. [1] p. 10.")],
     "HIMEM": [X("Read the limit", "PRINT HIMEM", "4096", "Version C: the value of the limit.")],
     "LOMEM": [X("Read the limit", "PRINT LOMEM", "2048", "Version C: the value of the limit.")],
     "COLOR": [X("A garbage value", "PRINT COLOR", None, "No argument; version C prints a garbage value, 15360 in the emulator (INFERRED [8]).")],
@@ -1333,31 +1333,31 @@ EXAMPLES_C = {
 }
 EXAMPLES_D = {
     "RNDX": [X("Rejected", "PRINT RNDX", "*** SYNTAX ERR", "Undocumented token, the INPX of C; the syntax table rejects it (emulator, INFERRED [8]).")],
-    "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "Not in the manual [1]: RANGE ERR in direct mode; a crash in a program (INFERRED [8]).")],
-    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Not in the manual [1]: version D crashes (emulator, INFERRED [8]).")],
-    "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "Not in the manual [1]: in D it no longer returns the limit but a value read from RAM: -1 on POM1, 0 with zeroed RAM (INFERRED [8]).")],
-    "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "Not in the manual [1]: in D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
-    "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4 [1] p. 13.", manual=True, page="13"),
-             X("A negative address", "POKE -2048,55", None, "Stores 55 at the address -2048 [1] p. 13.", manual=True, page="13")],
+    "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "RANGE ERR in direct mode; a crash in a program (INFERRED [8]).")],
+    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Version D crashes (emulator, INFERRED [8]).")],
+    "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "In D it returns a value read from RAM, not the limit: -1 on POM1, 0 with zeroed RAM.")],
+    "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "In D it gives a wrong value or crashes (emulator, INFERRED [8]).")],
+    "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4. [1] p. 13.", manual=True, page="13"),
+             X("A negative address", "POKE -2048,55", None, "Stores 55 at the address -2048. [1] p. 13.", manual=True, page="13")],
     "PEEK": [X("A byte of memory", "PRINT PEEK(-2048)", None, "The value of the location at the address -2048.")],
     "SGN": [X("Sign", "PRINT SGN(-9)", "-1", "The sign of a negative number is -1.")],
 }
 EXAMPLES_H = {
     "^": [X("A power", "PRINT 2^3", "8", "Huston copy: the operator works (new code at $EEA6)."),
           X("Left to right", "PRINT 2*3^2", "18", "Huston copy: ^ binds tighter than * but chains from left to right (emulator, INFERRED [8]).")],
-    "COLOR=": [X("Set the colour", "COLOR= 5", "The interpreter crashes", "Not in the manual [1]: the Huston copy crashes (emulator, INFERRED [8]).")],
-    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", "The interpreter crashes", "Not in the manual [1]: the Huston copy crashes (emulator, INFERRED [8]).")],
-    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "Not in the manual [1]: the Huston copy returns 0 (emulator, INFERRED [8]).")],
-    "LOMEM": [X("A garbage value", "PRINT LOMEM", None, "Not in the manual [1]: the Huston copy returns a garbage value (emulator, INFERRED [8]).")],
+    "COLOR=": [X("Set the colour", "COLOR= 5", "The interpreter crashes", "The Huston copy crashes (emulator, INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", "The interpreter crashes", "The Huston copy crashes (emulator, INFERRED [8]).")],
+    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "The Huston copy returns 0 (emulator, INFERRED [8]).")],
+    "LOMEM": [X("A garbage value", "PRINT LOMEM", None, "The Huston copy returns a garbage value (emulator, INFERRED [8]).")],
 }
 EXAMPLES_N = {
     "HIMEM=": [X("Keeps the program", "10 PRINT 1\nHIMEM= 3500\nLIST", "   10 PRINT 1", "Nelson's patch: the program is moved up and kept (emulator, INFERRED [8]).")],
     "LOMEM=": [X("Keeps the program", "10 PRINT 1\nLOMEM= 2100\nLIST", "   10 PRINT 1", "Nelson's patch: the program is kept, the variables are cleared (emulator, INFERRED [8]).")],
-    "OFF": [X("Corrupts the pointers", "OFF", None, "Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).")],
-    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "Not in the manual [1]: no error and no effect (emulator, INFERRED [8]).")],
-    "COLOR": [X("Corrupts the pointers", "PRINT COLOR", "0", "Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).")],
-    "HIMEM": [X("Corrupts the pointers", "PRINT HIMEM", "0", "Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).")],
-    "LOMEM": [X("Corrupts the pointers", "PRINT LOMEM", "0", "Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).")],
+    "OFF": [X("Corrupts the pointers", "OFF", None, "With the patch, using it damages the program (INFERRED [8]).")],
+    "HLIN...AT": [X("A horizontal line", "HLIN 1,10 AT 5", None, "No error and no effect (emulator, INFERRED [8]).")],
+    "COLOR": [X("Corrupts the pointers", "PRINT COLOR", "0", "With the patch, using it damages the program (INFERRED [8]).")],
+    "HIMEM": [X("Corrupts the pointers", "PRINT HIMEM", "0", "With the patch, using it damages the program (INFERRED [8]).")],
+    "LOMEM": [X("Corrupts the pointers", "PRINT LOMEM", "0", "With the patch, using it damages the program (INFERRED [8]).")],
 }
 # Block structures of the core layer (docs/schema/control-structures.md): code, name, control_structure_kind, opener, closer.
 # IF...THEN has one line only: no structure.
@@ -2192,7 +2192,7 @@ def generate():
                 w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                     operation="REMOVE", redefines_id=prev["id"], description=e["diff"], difference_notes=e["diff"],
                                     usage_mode="BOTH")))
-                w(row("entry_source", dict(entry_id=eid, source_id=src, page=e.get("where"))))
+                w(row("entry_source", dict(entry_id=eid, source_id=e.get("source") or src, page=e.get("where"))))
                 del entry_latest[key]
                 continue
             assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -2201,7 +2201,7 @@ def generate():
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
                                 usage_mode=usage_mode(e), implemented=e.get("implemented", 1))))
-            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else src, page=e["page"] or e.get("where"))))
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else (e.get("source") or src), page=e["page"] or e.get("where"))))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):
                 counter["form"] += 1

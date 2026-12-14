@@ -922,7 +922,7 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000022, 300006, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000023, 300006, 3000022, 1, 'KEYWORD', 0, NULL, 300006, 300021);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300006, id, 'FULL', NULL FROM action WHERE code = 'PROG_NEW';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300004, 300006, 1, 'Erase the program', '[1] p. 10: the whole program is deleted.', '10 PRINT 1
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300004, 300006, 1, 'Erase the program', 'The whole program is deleted. [1] p. 10.', '10 PRINT 1
 SCR
 LIST', 'Nothing is listed', 0, NULL, NULL);
 
@@ -933,7 +933,7 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000024, 300007, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000025, 300007, 3000024, 1, 'KEYWORD', 0, NULL, 300007, 300022);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300007, id, 'FULL', NULL FROM action WHERE code = 'VAR_CLEAR';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300005, 300007, 1, 'Variables to zero', '[1] p. 9: CLR sets all the variables to zero.', 'A=5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300005, 300007, 1, 'Variables to zero', 'CLR sets all the variables to zero. [1] p. 9.', 'A=5
 CLR
 PRINT A', '0', 0, NULL, NULL);
 
@@ -963,7 +963,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000034, 300009, 3000033, 1, 'KEYWORD', 0, NULL, 300010, 300025);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000035, 300009, 3000033, 2, 'PARAMETER', 0, NULL, 300008, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300009, id, 'FULL', NULL FROM action WHERE code = 'MEM_SET_HIMEM';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300007, 300009, 1, 'The initial value', '[1] p. 10: sets the high memory boundary (4096 at start) and destroys the current program.', 'HIMEM= 4096', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300007, 300009, 1, 'The initial value', 'Sets the high memory boundary (4096 at start) and destroys the current program. [1] p. 10.', 'HIMEM= 4096', NULL, 0, NULL, NULL);
 
 -- LOMEM= (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300008, 300001, 'LOMEM=', 1, 'ADD', NULL, 'Sets the low memory boundary for user programs (decimal). It initializes to 2048.', NULL, 'It destroys any current user program [1] p. 10 (INFERRED [8]: it erases it).', 'DIRECT', 1);
@@ -975,7 +975,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000038, 300010, 3000036, 2, 'PARAMETER', 0, NULL, 300009, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300010, id, 'FULL', NULL FROM action WHERE code = 'MEM_SET_LOMEM';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300008, 300010, 300009, 'RANGE', 'ADD', 'The value is not below HIMEM (equal fails too); a negative value fails, because it is compared as unsigned (tested on the emulator in C, D and Huston).', 0, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300008, 300010, 1, 'The initial value', '[1] p. 10: sets the low memory boundary (2048 at start) and destroys the current program.', 'LOMEM= 2048', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300008, 300010, 1, 'The initial value', 'Sets the low memory boundary (2048 at start) and destroys the current program. [1] p. 10.', 'LOMEM= 2048', NULL, 0, NULL, NULL);
 
 -- LET (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300009, 300001, 'LET', 1, 'ADD', NULL, 'Evaluates the expression and assigns the value to the variable. The word LET is optional. The variable may be of any type: numeric, array element or string.', NULL, 'Only one subscript is allowed for the destination: A$(3,5) = ... is a syntax error [1] p. 8 rule 4. The destination must be large enough for the source (STR OVFL ERR). Strings are joined with `B$(LEN(B$)+1) = A$`: the characters of A$ go just after the last one of B$ [1] p. 8. A subscript beyond the length plus one gives STRING ERR (INFERRED [8]). The manual says a shorter source is padded with blanks: the code does not do it, LEN stays the length assigned.', 'BOTH', 1);
@@ -1024,12 +1024,12 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300013, id,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300009, 300012, NULL, 'STR_OVFL', 'ADD', 'The source has more characters than the maximum length of the destination.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300009, 300013, NULL, 'STRING', 'ADD', 'm is 0 or beyond the current length plus one (tested on the emulator).', 0, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300009, 300013, NULL, 'STR_OVFL', 'ADD', 'm is the current length plus one but beyond the maximum length, or the characters do not fit (tested on the emulator).', 1, 3);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300011, 1, 'Numeric assignment', '[1] p. 3: A = 100 assigns A = 100.', 'A = 100
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300011, 1, 'Numeric assignment', 'Assigns the value 100 to A. [1] p. 3.', 'A = 100
 PRINT A', '100', 0, 300001, '3');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300012, 2, 'A string and its substrings', 'The manual''s example of substrings [1] p. 7.', 'DIM A$(7)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300012, 2, 'A string and its substrings', 'The manual''s example of substrings: A$(2,6) gives BCDEF. [1] p. 7.', 'DIM A$(7)
 A$="ABCDEFG"
 PRINT A$(2,6)', 'BCDEF', 0, 300001, '7');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300013, 3, 'Joining two strings', 'The idiom of [1] p. 8: the characters of A$ go just after the last one of B$.', 'DIM A$(10),B$(20)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300009, 300013, 3, 'Joining two strings', 'The characters of A$ go just after the last one of B$. [1] p. 8.', 'DIM A$(10),B$(20)
 A$="AB"
 B$="CD"
 B$(LEN(B$)+1)=A$
@@ -1060,8 +1060,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000083, 300014, 3000069, 3, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000084, 300014, 3000083, 1, 'KEYWORD', 0, NULL, 300042, NULL);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300014, id, 'FULL', NULL FROM action WHERE code = 'IO_PRINT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300010, 300014, 1, 'Several items', '[1] p. 11.', 'PRINT A,C$,D(2)', NULL, 0, 300001, '11');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300010, 300014, 2, 'Messages and variables', '[1] p. 11.', 'PRINT "A$=";A$;"--END"', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300010, 300014, 1, 'Several items', 'Prints three items in one statement. [1] p. 11.', 'PRINT A,C$,D(2)', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300010, 300014, 2, 'Messages and variables', 'Prints a message, a variable and another message. [1] p. 11.', 'PRINT "A$=";A$;"--END"', NULL, 0, 300001, '11');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300010, 300014, 3, 'Print here, then there', 'A semicolon at the end keeps the cursor, in a program: typed as two direct commands, the prompt starts a new line.', '10 PRINT 1;
 20 PRINT 2
 30 END
@@ -1076,8 +1076,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000086, 300015, 3000085, 1, 'KEYWORD', 0, NULL, 300045, 300078);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000087, 300015, 3000085, 2, 'PARAMETER', 0, NULL, 300019, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300015, id, 'PARTIAL', 'prints spaces from the current position' FROM action WHERE code = 'IO_POSITION';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300011, 300015, 1, 'Spaces then text', '[1] p. 11.', 'TAB 20: PRINT "Hello"', NULL, 0, 300001, '11');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300011, 300015, 2, 'Between two PRINTs', '[1] p. 11.', 'PRINT A;:TAB 20:PRINT B', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300011, 300015, 1, 'Spaces then text', 'Skips 20 spaces, then prints Hello. [1] p. 11.', 'TAB 20: PRINT "Hello"', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300011, 300015, 2, 'Between two PRINTs', 'Prints A, skips 20 spaces and prints B on the same line. [1] p. 11.', 'PRINT A;:TAB 20:PRINT B', NULL, 0, 300001, '11');
 
 -- IF...THEN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300012, 300001, 'IF...THEN', 1, 'ADD', NULL, 'If the value of the expression is zero nothing happens and execution goes on with the next statement; if it is one the statement after THEN is executed, or a jump is made to the line number.', NULL, 'Used as a command only if the instructions after THEN are commands too. A string comparison uses only = and #; strings are compared character by character by their ASCII value; the left operand cannot be a literal [1] p. 8.', 'BOTH', 1);
@@ -1101,9 +1101,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000097, 300017, 3000093, 4, 'PARAMETER', 0, NULL, 300023, 300002);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300017, id, 'FULL', NULL FROM action WHERE code = 'FLOW_IF';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300012, 300017, 300023, 'BAD_BRANCH', 'ADD', 'The line after THEN does not exist (tested on the emulator).', 0, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300016, 1, 'A statement after THEN', '[1] p. 12.', 'IF A=B THEN C=1', NULL, 0, 300001, '12');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300017, 2, 'A line number', '[1] p. 12.', 'IF (A=B AND C=D) THEN 50', NULL, 0, 300001, '12');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300016, 3, 'NOT', '[1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300016, 1, 'A statement after THEN', 'If A equals B, C is set to 1. [1] p. 12.', 'IF A=B THEN C=1', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300017, 2, 'A line number', 'If A equals B and C equals D, execution jumps to line 50. [1] p. 12.', 'IF (A=B AND C=D) THEN 50', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300012, 300016, 3, 'NOT', 'If A is not greater than 4, the program ends. [1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
 
 -- GOTO (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300013, 300001, 'GOTO', 1, 'ADD', NULL, 'Branches to the line whose number equals the expression.', NULL, 'After a program is interrupted, GOTO n resumes it where it stopped, without clearing the variables.', 'BOTH', 1);
@@ -1115,7 +1115,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000100, 300018, 3000098, 2, 'PARAMETER', 0, NULL, 300024, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300018, id, 'FULL', NULL FROM action WHERE code = 'FLOW_GOTO';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300013, 300018, 300024, 'BAD_BRANCH', 'ADD', 'The line does not exist.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300013, 300018, 1, 'A computed line', '[1] p. 12.', 'GOTO (A+B/2)', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300013, 300018, 1, 'A computed line', 'Jumps to the line given by the expression A+B/2. [1] p. 12.', 'GOTO (A+B/2)', NULL, 0, 300001, '12');
 
 -- DIM (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300014, 300001, 'DIM', 1, 'ADD', NULL, 'Dimensions an array or a string: the array named var1 to the value of expr1, var2 to expr2, and so on. Strings and arrays can be mixed. An array or string can be dimensioned only once in a program.', NULL, 'Array variables are not initialized. Memory limits give MEM FULL ERR. A string size outside 1-255: the manual [1] says RANGE ERR, the code gives >255 ERR (INFERRED [8]). A string not dimensioned has a maximum length of 0 according to the manual [1] (1 in the code).', 'BOTH', 1);
@@ -1146,8 +1146,8 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300014, 300019, 300028, 'RANGE', 'ADD', 'A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).', 0, 3);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300014, 300019, 300026, 'STRING', 'ADD', 'A string of size 0 (tested on the emulator).', 1, 4);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300014, 300019, 300026, 'GT_255', 'ADD', 'A string of size above 255 (tested on the emulator: >256 ERR in C, >255 ERR from D).', 1, 5);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300014, 300019, 1, 'An array', '[1] p. 12.', 'DIM A(100)', NULL, 0, 300001, '12');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300014, 300019, 2, 'Strings and an array', '[1] p. 12.', 'DIM A$(20),B$(10),C(50)', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300014, 300019, 1, 'An array', 'Dimensions the array A with 100 elements. [1] p. 12.', 'DIM A(100)', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300014, 300019, 2, 'Strings and an array', 'Dimensions two strings of 20 and 10 characters and an array of 50 elements. [1] p. 12.', 'DIM A$(20),B$(10),C(50)', NULL, 0, 300001, '12');
 
 -- REM (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300015, 300001, 'REM', 1, 'ADD', NULL, 'Lets the user insert comments in a program without affecting its execution. The text follows immediately and is kept literally, spaces included; it is printed by LIST.', NULL, NULL, 'BOTH', 1);
@@ -1158,11 +1158,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000116, 300020, 3000115, 1, 'KEYWORD', 0, NULL, 300054, 300090);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000117, 300020, 3000115, 2, 'PARAMETER', 0, NULL, 300029, 300011);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300020, id, 'FULL', NULL FROM action WHERE code = 'PROG_REM';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300015, 300020, 1, 'A comment', '[1] p. 12.', 'REM THIS IS A REMARK', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300015, 300020, 1, 'A comment', 'A remark is kept in the program and ignored when it runs. [1] p. 12.', 'REM THIS IS A REMARK', NULL, 0, 300001, '12');
 
 -- OUT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300016, 300001, 'OUT', 1, 'ADD', NULL, 'Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D).', NULL, 'Documented only in [3]: it does the same as POKE in D, with another syntax.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300016, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300016, 300003, NULL);
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300021, 300016, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300030, 300021, 'value', 'NONE', 'GT_255', NULL, 'Byte to store.', 'INFERRED');
 INSERT INTO parameter_limit (parameter_id, minimum, maximum, notes, evidence) VALUES (300030, 0, 255, NULL, 'INFERRED');
@@ -1184,7 +1184,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000124, 300022, 3000123, 1, 'KEYWORD', 0, NULL, 300043, 300075);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000125, 300022, 3000123, 2, 'PARAMETER', 0, NULL, 300032, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300022, id, 'FULL', NULL FROM action WHERE code = 'MEM_CALL';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300017, 300022, 1, 'Machine code', '[1] p. 13.', 'CALL 64', NULL, 0, 300001, '13');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300017, 300022, 1, 'Machine code', 'Calls the machine-code routine at address 64. [1] p. 13.', 'CALL 64', NULL, 0, 300001, '13');
 
 -- FOR...TO...STEP (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300018, 300001, 'FOR...TO...STEP', 1, 'ADD', NULL, 'Sets a numeric variable to expr1; execution goes on until NEXT var, which adds expr3 (+1 if STEP is omitted) and repeats unless var exceeds expr2.', NULL, 'At most 8 nested loops (>8 FORS ERR). A program is interrupted only at the end of a line, so `10 FOR I=1 TO 10 STEP0: NEXT I` cannot be interrupted [1] p. 3.', 'PROGRAM', 1);
@@ -1207,7 +1207,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000136, 300023, 3000134, 2, 'PARAMETER', 0, NULL, 300036, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300023, id, 'FULL', NULL FROM action WHERE code = 'FLOW_FOR';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300018, NULL, NULL, 'GT_8_FORS', 'ADD', 'A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300018, 300023, 1, 'Counting down', '[1] p. 11.', 'FOR A= 100 TO 1 STEP -5', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300018, 300023, 1, 'Counting down', 'The loop runs A from 100 down to 1 in steps of -5. [1] p. 11.', 'FOR A= 100 TO 1 STEP -5', NULL, 0, 300001, '11');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300018, 300023, 2, 'A loop of three', 'A loop that prints 1, 2 and 3.', '10 FOR I=1 TO 3
 20 PRINT I
 30 NEXT I
@@ -1227,7 +1227,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000140, 300024, 3000139, 1, 'PARAMETER', 0, NULL, 300037, 300005);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300024, id, 'FULL', NULL FROM action WHERE code = 'FLOW_NEXT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300019, 300024, 300037, 'BAD_NEXT', 'ADD', 'The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300019, 300024, 1, 'Two loops closed at once', '[1] p. 11.', 'NEXT I,J', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300019, 300024, 1, 'Two loops closed at once', 'Closes the loops of I and J with one statement. [1] p. 11.', 'NEXT I,J', NULL, 0, 300001, '11');
 
 -- GOSUB (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300020, 300001, 'GOSUB', 1, 'ADD', NULL, 'Branches to the line whose number equals the expression, after saving the return point.', NULL, 'At most 8 nested subroutines (>8 GOSUBS ERR).', 'PROGRAM', 1);
@@ -1240,7 +1240,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300025, id, 'FULL', NULL FROM action WHERE code = 'FLOW_GOSUB';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300020, 300025, 300038, 'BAD_BRANCH', 'ADD', 'The line does not exist.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300020, NULL, NULL, 'GT_8_GOSUBS', 'ADD', 'A ninth subroutine is called while 8 are active.', 1, 2);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300020, 300025, 1, 'A subroutine', '[1] p. 12.', 'GOSUB 100', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300020, 300025, 1, 'A subroutine', 'Calls the subroutine that starts at line 100. [1] p. 12.', 'GOSUB 100', NULL, 0, 300001, '12');
 
 -- RETURN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300021, 300001, 'RETURN', 1, 'ADD', NULL, 'Returns to the line following the most recently executed GOSUB. There may be several conditional RETURNs in a subroutine.', NULL, NULL, 'PROGRAM', 1);
@@ -1250,7 +1250,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000145, 300026, 3000144, 1, 'KEYWORD', 0, NULL, 300052, 300088);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300026, id, 'FULL', NULL FROM action WHERE code = 'FLOW_RETURN';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300021, NULL, NULL, 'BAD_RETURN', 'ADD', 'There is no GOSUB to return to.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300021, 300026, 1, 'End of a subroutine', '[1] p. 12.', 'RETURN', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300021, 300026, 1, 'End of a subroutine', 'Ends a subroutine and goes back to the line after the GOSUB. [1] p. 12.', 'RETURN', NULL, 0, 300001, '12');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300021, 300026, 2, 'Call and return', 'The subroutine prints 1, then the program goes on with line 20 and prints 2.', '10 GOSUB 100
 20 PRINT 2
 30 END
@@ -1278,8 +1278,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000156, 300027, 3000153, 3, 'PARAMETER', 0, NULL, 300040, 300006);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300027, id, 'FULL', NULL FROM action WHERE code = 'IO_INPUT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300022, NULL, NULL, 'SYNTAX', 'ADD', 'Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]).', 0, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300022, 300027, 1, 'One variable', '[1] p. 11.', 'INPUT A', NULL, 0, 300001, '11');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300022, 300027, 2, 'With a prompt', '[1] p. 11 (the prompt is followed by a comma).', 'INPUT "ENTER A,A$,B(3)", A,A$,B(3)', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300022, 300027, 1, 'One variable', 'Waits for a value for A. [1] p. 11.', 'INPUT A', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300022, 300027, 2, 'With a prompt', 'Prints the message, then waits for values for A, A$ and B(3); the prompt is followed by a comma. [1] p. 11.', 'INPUT "ENTER A,A$,B(3)", A,A$,B(3)', NULL, 0, 300001, '11');
 
 -- END (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300023, 300001, 'END', 1, 'ADD', NULL, 'Stops execution of the program.', NULL, 'The last statement executed must be an END: otherwise the run ends with NO END ERR (END ERR from D).', 'PROGRAM', 1);
@@ -1289,7 +1289,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000158, 300028, 3000157, 1, 'KEYWORD', 0, NULL, 300046, 300079);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300028, id, 'FULL', NULL FROM action WHERE code = 'FLOW_END';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300023, NULL, NULL, 'NO_END', 'ADD', 'The program ran off its last line without executing an END.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300023, 300028, 1, 'Stop the program', '[1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300023, 300028, 1, 'Stop the program', 'Ends the program when A is not greater than 4. [1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300023, 300028, 2, 'Lines after END', 'Line 30 is not executed.', '10 PRINT 1
 20 END
 30 PRINT 2
@@ -1310,7 +1310,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- SIGN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300025, 300001, 'SIGN', 3, 'ADD', NULL, 'Version C only: 0 if the expression is zero, 1 if positive, -1 if negative (SGN in D).', NULL, 'Documented only in [3]: it does the same as SGN in D.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300025, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300025, 300003, NULL);
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300030, 300025, 1, NULL, NULL, NULL, 300001, NULL, 300001, -1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300042, 300030, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000164, 300030, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1323,7 +1323,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- INP (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300026, 300001, 'INP', 3, 'ADD', NULL, 'Version C only: the value (0-255) of the memory location whose decimal address is the expression (PEEK in D).', NULL, 'Documented only in [3]: it does the same as PEEK in D.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300026, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300026, 300003, NULL);
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300031, 300026, 1, NULL, NULL, NULL, 300001, NULL, 300001, 0, 255, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300043, 300031, 'address', 'NONE', NULL, NULL, 'Memory address read.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000169, 300031, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1347,7 +1347,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000178, 300032, 3000174, 4, 'KEYWORD', 1, NULL, 300066, 300105);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300032, id, 'FULL', NULL FROM action WHERE code = 'RND_VALUE';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300027, 300032, 300044, 'GT_32767', 'ADD', 'The argument is 0 (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300027, 300032, 1, 'A random number', 'A random integer from 0 to 9 [1] p. 5; the value changes at every run.', 'PRINT RND(10)', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300027, 300032, 1, 'A random number', 'A random integer from 0 to 9; the value changes at every run. [1] p. 5.', 'PRINT RND(10)', NULL, 0, NULL, NULL);
 
 -- LEN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300028, 300001, 'LEN', 3, 'ADD', NULL, 'The number of characters currently assigned to the string variable.', NULL, 'Used to join strings: `B$(LEN(B$)+1) = A$` [1] p. 8. The keyword includes the opening parenthesis.', 'BOTH', 1);
@@ -1380,7 +1380,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000188, 300035, 3000187, 1, 'KEYWORD', 0, NULL, 300012, 300028);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000189, 300035, 3000187, 2, 'PARAMETER', 0, NULL, 300048, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300035, id, 'FULL', NULL FROM action WHERE code = 'OP_POS';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300029, 300034, 1, 'Sum', '[1] p. 4.', 'PRINT 2+3', '5', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300029, 300034, 1, 'Sum', 'Adds two numbers. [1] p. 4.', 'PRINT 2+3', '5', 0, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300029, 300035, 2, 'Unary plus', 'The value is unchanged.', 'PRINT +5', '5', 0, NULL, NULL);
 
 -- - (OPERATOR)
@@ -1400,8 +1400,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000195, 300037, 3000194, 1, 'KEYWORD', 0, NULL, 300013, 300030);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000196, 300037, 3000194, 2, 'PARAMETER', 0, NULL, 300051, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300037, id, 'FULL', NULL FROM action WHERE code = 'OP_NEG';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300030, 300036, 1, 'Difference', '[1] p. 4.', 'PRINT 7-9', '-2', 0, NULL, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300030, 300037, 2, 'Negative', '[1] p. 4: -1 times the value.', 'PRINT -(3)', '-3', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300030, 300036, 1, 'Difference', 'Subtracts 9 from 7. [1] p. 4.', 'PRINT 7-9', '-2', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300030, 300037, 2, 'Negative', 'Gives minus one times the value. [1] p. 4.', 'PRINT -(3)', '-3', 0, NULL, NULL);
 
 -- * (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300031, 300001, '*', 4, 'ADD', NULL, 'The product of the two expressions.', NULL, NULL, 'BOTH', 1);
@@ -1414,7 +1414,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000199, 300038, 3000197, 2, 'KEYWORD', 0, NULL, 300014, 300031);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000200, 300038, 3000197, 3, 'PARAMETER', 0, NULL, 300053, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300038, id, 'FULL', NULL FROM action WHERE code = 'OP_MUL';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300031, 300038, 1, 'Product', '[1] p. 4.', 'PRINT 6*7', '42', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300031, 300038, 1, 'Product', 'Multiplies two numbers. [1] p. 4.', 'PRINT 6*7', '42', 0, NULL, NULL);
 
 -- / (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300032, 300001, '/', 4, 'ADD', NULL, 'The quotient, truncated to an integer.', NULL, 'What happens when dividing by zero was not tested.', 'BOTH', 1);
@@ -1428,7 +1428,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000204, 300039, 3000201, 3, 'PARAMETER', 0, NULL, 300055, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300039, id, 'FULL', NULL FROM action WHERE code = 'OP_DIV';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300032, NULL, NULL, 'GT_32767', 'ADD', 'Division by zero (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300032, 300039, 1, 'Truncating division', 'The quotient is truncated [1] p. 4.', 'PRINT 7/2', '3', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300032, 300039, 1, 'Truncating division', 'The quotient is truncated. [1] p. 4.', 'PRINT 7/2', '3', 0, NULL, NULL);
 
 -- MOD (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300033, 300001, 'MOD', 4, 'ADD', NULL, 'The remainder left after dividing the first expression by the second.', NULL, NULL, 'BOTH', 1);
@@ -1446,7 +1446,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- ^ (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300034, 300001, '^', 4, 'ADD', NULL, 'The power operator is accepted, but using it crashes the program. It works only in the Huston copy.', NULL, 'Not in the manual [1]; see [3][8].', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300034, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300034, 300003, NULL);
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300041, 300034, 1, 'Power (does not work)', NULL, NULL, 300001, NULL, 300001, -32767, 32767, 7, 'LEFT', 1, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300058, 300041, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300059, 300041, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
@@ -1476,7 +1476,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000219, 300043, 3000217, 2, 'KEYWORD', 0, NULL, 300016, 300034);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000220, 300043, 3000217, 3, 'PARAMETER', 0, NULL, 300063, 300003);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300043, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_EQ';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300035, 300042, 1, 'Comparison', 'A true relation gives 1 [1] p. 5.', 'PRINT 3=3', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300035, 300042, 1, 'Comparison', 'A true relation gives 1. [1] p. 5.', 'PRINT 3=3', '1', 0, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300035, 300043, 2, 'Strings equal', 'Strings are compared only with = and #.', 'DIM A$(3),B$(3)
 A$="X"
 B$="X"
@@ -1501,7 +1501,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000227, 300045, 3000225, 2, 'KEYWORD', 0, NULL, 300017, 300039);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000228, 300045, 3000225, 3, 'PARAMETER', 0, NULL, 300067, 300003);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300045, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_NE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300036, 300044, 1, 'Numbers not equal', 'Same as <> [1] p. 5.', 'PRINT 3#4', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300036, 300044, 1, 'Numbers not equal', 'Same as <>: 3 and 4 are not equal. [1] p. 5.', 'PRINT 3#4', '1', 0, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300036, 300045, 2, 'Strings not equal', 'Strings are compared only with = and # (<> is rejected).', 'DIM A$(3),B$(3)
 A$="X"
 B$="Y"
@@ -1518,7 +1518,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000231, 300046, 3000229, 2, 'KEYWORD', 0, NULL, 300021, 300043);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000232, 300046, 3000229, 3, 'PARAMETER', 0, NULL, 300069, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300046, id, 'FULL', NULL FROM action WHERE code = 'OP_NE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300037, 300046, 1, 'Unequal', '[1] p. 5.', 'PRINT 3<>3', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300037, 300046, 1, 'Unequal', 'A false relation gives 0. [1] p. 5.', 'PRINT 3<>3', '0', 0, NULL, NULL);
 
 -- < (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300038, 300001, '<', 4, 'ADD', NULL, '1 if the first expression is less than the second.', NULL, NULL, 'BOTH', 1);
@@ -1531,7 +1531,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000235, 300047, 3000233, 2, 'KEYWORD', 0, NULL, 300022, 300044);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000236, 300047, 3000233, 3, 'PARAMETER', 0, NULL, 300071, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300047, id, 'FULL', NULL FROM action WHERE code = 'OP_LT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300038, 300047, 1, 'Less than', '[1] p. 5.', 'PRINT 2<3', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300038, 300047, 1, 'Less than', '2 is less than 3, so the result is 1. [1] p. 5.', 'PRINT 2<3', '1', 0, NULL, NULL);
 
 -- > (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300039, 300001, '>', 4, 'ADD', NULL, '1 if the first expression is greater than the second.', NULL, NULL, 'BOTH', 1);
@@ -1544,7 +1544,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000239, 300048, 3000237, 2, 'KEYWORD', 0, NULL, 300019, 300041);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000240, 300048, 3000237, 3, 'PARAMETER', 0, NULL, 300073, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300048, id, 'FULL', NULL FROM action WHERE code = 'OP_GT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300039, 300048, 1, 'Greater than', '[1] p. 5.', 'PRINT 4>5', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300039, 300048, 1, 'Greater than', '4 is not greater than 5, so the result is 0. [1] p. 5.', 'PRINT 4>5', '0', 0, NULL, NULL);
 
 -- <= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300040, 300001, '<=', 4, 'ADD', NULL, '1 if the first expression is less than or equal to the second.', NULL, 'Also accepted with a space between the characters (< =); =< is a syntax error (emulator, INFERRED [8]).', 'BOTH', 1);
@@ -1557,7 +1557,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000243, 300049, 3000241, 2, 'KEYWORD', 0, NULL, 300020, 300042);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000244, 300049, 3000241, 3, 'PARAMETER', 0, NULL, 300075, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300049, id, 'FULL', NULL FROM action WHERE code = 'OP_LE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300040, 300049, 1, 'Less than or equal', '[1] p. 5.', 'PRINT 3<=3', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300040, 300049, 1, 'Less than or equal', '3 is equal to 3, so the result is 1. [1] p. 5.', 'PRINT 3<=3', '1', 0, NULL, NULL);
 
 -- >= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300041, 300001, '>=', 4, 'ADD', NULL, '1 if the first expression is greater than or equal to the second.', NULL, 'Also accepted with a space between the characters (> =); => is a syntax error (emulator, INFERRED [8]).', 'BOTH', 1);
@@ -1570,7 +1570,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000247, 300050, 3000245, 2, 'KEYWORD', 0, NULL, 300018, 300040);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000248, 300050, 3000245, 3, 'PARAMETER', 0, NULL, 300077, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300050, id, 'FULL', NULL FROM action WHERE code = 'OP_GE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300041, 300050, 1, 'Greater than or equal', '[1] p. 5.', 'PRINT 4>=4', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300041, 300050, 1, 'Greater than or equal', '4 is equal to 4, so the result is 1. [1] p. 5.', 'PRINT 4>=4', '1', 0, NULL, NULL);
 
 -- AND (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300042, 300001, 'AND', 4, 'ADD', NULL, '1 if neither expression equals zero, else 0.', NULL, NULL, 'BOTH', 1);
@@ -1596,7 +1596,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000255, 300052, 3000253, 2, 'KEYWORD', 0, NULL, 300024, 300046);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000256, 300052, 3000253, 3, 'PARAMETER', 0, NULL, 300081, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300052, id, 'FULL', NULL FROM action WHERE code = 'OP_OR';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300043, 300052, 1, 'One is enough', '[1] p. 5: 1 unless both are zero.', 'PRINT 0 OR 5', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300043, 300052, 1, 'One is enough', 'One non-zero operand is enough: the result is 1 unless both are zero. [1] p. 5.', 'PRINT 0 OR 5', '1', 0, NULL, NULL);
 
 -- NOT (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300044, 300001, 'NOT', 4, 'ADD', NULL, '0 if the expression is non-zero, 1 if it is zero.', NULL, 'NOT binds tighter than a comparison: write NOT (A>4) [1] p. 12.', 'BOTH', 1);
@@ -1607,8 +1607,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000258, 300053, 3000257, 1, 'KEYWORD', 0, NULL, 300036, 300066);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000259, 300053, 3000257, 2, 'PARAMETER', 0, NULL, 300082, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300053, id, 'FULL', NULL FROM action WHERE code = 'OP_NOT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300044, 300053, 1, 'Logical negation', '[1] p. 4: 1 if the expression is zero, otherwise 0.', 'PRINT NOT 0', '1', 0, NULL, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300044, 300053, 2, 'In a condition', '[1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300044, 300053, 1, 'Logical negation', 'Gives 1 if the expression is zero, otherwise 0. [1] p. 4.', 'PRINT NOT 0', '1', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300044, 300053, 2, 'In a condition', 'If A is not greater than 4, the program ends. [1] p. 12.', 'IF NOT (A>4) THEN END', NULL, 0, 300001, '12');
 
 -- ( ) (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300045, 300001, '( )', 4, 'ADD', NULL, 'Operations inside a pair of parentheses are performed before any outside.', NULL, 'Too many nested parentheses give an error (TOO LONG ERR in the manual [1]).', 'BOTH', 1);
@@ -1621,8 +1621,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000263, 300054, 3000260, 3, 'KEYWORD', 0, NULL, 300066, 300105);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300054, id, 'FULL', NULL FROM action WHERE code = 'OP_GROUP';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300045, NULL, NULL, 'TOO_LONG', 'ADD', 'Parentheses nested too deeply: in PRINT, 18 levels in C (17 accepted) and 14 in D and later (13 accepted). The limit comes from the syntax stack, so it depends on the rest of the expression (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300045, 300054, 1, 'Parentheses first', '[1] p. 12.', 'IF (A=B AND C=D) THEN 50', NULL, 0, 300001, '12');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300045, 300054, 2, 'Order of the operations', '[1] p. 3: the operations inside parentheses come first.', 'PRINT (2+3)*4', '20', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300045, 300054, 1, 'Parentheses first', 'The condition in parentheses is evaluated before THEN. [1] p. 12.', 'IF (A=B AND C=D) THEN 50', NULL, 0, 300001, '12');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300045, 300054, 2, 'Order of the operations', 'The operations inside parentheses come first. [1] p. 3.', 'PRINT (2+3)*4', '20', 0, NULL, NULL);
 
 -- Substring (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300046, 300001, 'Substring', 4, 'ADD', NULL, 'Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.', NULL, 'The destination of an assignment is different: only A$(start) = ... is allowed (see LET). The string concatenation is a procedure, not an operator.', 'BOTH', 1);
@@ -1648,19 +1648,19 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000274, 300056, 3000269, 5, 'PARAMETER', 0, NULL, 300088, 300001);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000275, 300056, 3000269, 6, 'KEYWORD', 1, NULL, 300066, 300105);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300056, id, 'FULL', NULL FROM action WHERE code = 'STR_SUBSTRING';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300055, 1, 'From the 5th character', '[1] p. 7.', 'DIM A$(7)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300055, 1, 'From the 5th character', 'Prints the characters of A$ from the 5th to the last. [1] p. 7.', 'DIM A$(7)
 A$="ABCDEFG"
 PRINT A$(5)', 'EFG', 0, 300001, '7');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300056, 2, 'Between two positions', '[1] p. 7.', 'DIM A$(7)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300056, 2, 'Between two positions', 'Prints the characters from the 2nd to the 6th. [1] p. 7.', 'DIM A$(7)
 A$="ABCDEFG"
 PRINT A$(2,6)', 'BCDEF', 0, 300001, '7');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300056, 3, 'One character', '[1] p. 7.', 'DIM A$(7)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300046, 300056, 3, 'One character', 'Prints only the first character. [1] p. 7.', 'DIM A$(7)
 A$="ABCDEFG"
 PRINT A$(1,1)', 'A', 0, 300001, '7');
 
 -- OFF (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300047, 300001, 'OFF', 1, 'ADD', NULL, 'The syntax table accepts OFF (token $0F), but nothing useful happens.', NULL, 'Not in the manual [1]. Version C: accepted, no useful effect. It looks like an attempt to turn AUTO off: it is refused while AUTO is on (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300047, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300047, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300057, 300047, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000276, 300057, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000277, 300057, 3000276, 1, 'KEYWORD', 0, NULL, 300009, 300024);
@@ -1670,7 +1670,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- COLOR= (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300048, 300001, 'COLOR=', 1, 'ADD', NULL, 'COLOR= (token $66) with a numeric expression: parsed, no effect.', NULL, 'Not in the manual [1]. Version C: no effect (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300048, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300048, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300058, 300048, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300089, 300058, 'color', 'NONE', NULL, NULL, 'Color code from the color table of the machine.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000278, 300058, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1682,7 +1682,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- PLOT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300049, 300001, 'PLOT', 1, 'ADD', NULL, 'PLOT x,y (tokens $67 and $68): parsed, no effect.', NULL, 'Not in the manual [1]. Version C: no effect (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300049, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300049, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300059, 300049, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300090, 300059, 'x', 'NONE', NULL, NULL, 'Horizontal coordinate.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300091, 300059, 'y', 'NONE', NULL, NULL, 'Vertical coordinate.', 'MANUAL');
@@ -1700,7 +1700,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- HLIN...AT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300050, 300001, 'HLIN...AT', 1, 'ADD', NULL, 'HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed; the arguments are checked, nothing is drawn.', NULL, 'Not in the manual [1]. Version C: the arguments are checked (>256 ERR above 255, RANGE ERR if y is 48 or more), nothing is drawn (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300050, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300050, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300060, 300050, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300092, 300060, 'x1', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300093, 300060, 'x2', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
@@ -1721,7 +1721,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- VLIN...AT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300051, 300001, 'VLIN...AT', 1, 'ADD', NULL, 'VLIN y1,y2 AT x (tokens $6C, $6D and $6E): accepted; the arguments are checked, nothing is drawn.', NULL, 'Not in the manual [1]. Version C: accepted, the arguments are checked (>256 ERR above 255, RANGE ERR if x is 48 or more), nothing is drawn; D, Huston and Nelson reject it (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300051, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300051, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300061, 300051, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300095, 300061, 'y1', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300096, 300061, 'y2', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
@@ -1742,7 +1742,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- VTAB (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300052, 300001, 'VTAB', 1, 'ADD', NULL, 'VTAB (token $6F) with a numeric expression: accepted, no effect.', NULL, 'Not in the manual [1]. Version C: accepted, no effect; D, Huston and Nelson reject it (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300052, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300052, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300062, 300052, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300098, 300062, 'row', 'NONE', NULL, NULL, 'Row of the text cursor position.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000300, 300062, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1753,7 +1753,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- USR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300053, 300001, 'USR', 3, 'ADD', NULL, 'USR (token $32) with an argument in parentheses: the argument is parsed and the program then crashes (the handler is $0000).', NULL, 'Not in the manual [1]. All versions: the program crashes (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300053, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300053, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300063, 300053, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300099, 300063, 'argument', 'NONE', NULL, NULL, 'Value passed to the routine.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000303, 300063, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1766,7 +1766,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- INPX (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300054, 300001, 'INPX', 3, 'ADD', NULL, 'The keyword INPX (token $33) is in the syntax table, but every use is rejected (RNDX in D: same token).', NULL, 'Not in the manual [1]. Version C: rejected (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300054, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300054, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300064, 300054, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000308, 300064, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000309, 300064, 3000308, 1, 'KEYWORD', 0, NULL, 300035, 300065);
@@ -1775,7 +1775,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- COLOR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300055, 300001, 'COLOR', 3, 'ADD', NULL, 'COLOR without an argument (token $3C) as a function: the value is garbage.', NULL, 'Not in the manual [1]. Version C: a garbage value (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300055, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300055, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300065, 300055, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000310, 300065, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000311, 300065, 3000310, 1, 'KEYWORD', 0, NULL, 300038, 300068);
@@ -1784,7 +1784,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- HIMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300056, 300001, 'HIMEM', 3, 'ADD', NULL, 'The current high memory limit (4096 at start-up). It works only in version C.', NULL, 'Not in the manual [1]. Version C: works and returns the value of HIMEM (INFERRED [8]).', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300056, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300056, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300066, 300056, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000312, 300066, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000313, 300066, 3000312, 1, 'KEYWORD', 0, NULL, 300039, 300069);
@@ -1793,7 +1793,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- LOMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300057, 300001, 'LOMEM', 3, 'ADD', NULL, 'The current low memory limit (2048 at start-up). It works only in version C.', NULL, 'Not in the manual [1]. Version C: works and returns the value of LOMEM (INFERRED [8]).', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300057, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300057, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300067, 300057, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000314, 300067, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000315, 300067, 3000314, 1, 'KEYWORD', 0, NULL, 300040, 300070);
@@ -2292,11 +2292,11 @@ INSERT INTO keyword (id, layer_id, text, operation, redefines_id, notes) VALUES 
 INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes) VALUES (300125, 300079, NULL, '6B', 'in HLIN', NULL);
 
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300058, 300002, 'INP', 3, 'REMOVE', 300026, 'Replaced by PEEK (same token $2E, same code).', 'Replaced by PEEK (same token $2E, same code).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300058, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300058, 300003, NULL);
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300059, 300002, 'SIGN', 3, 'REMOVE', 300025, 'Replaced by SGN (same token $30, same code).', 'Replaced by SGN (same token $30, same code).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300059, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300059, 300003, NULL);
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300060, 300002, 'OUT', 1, 'REMOVE', 300016, 'Replaced by POKE address,value (tokens $64 and $65, now a comma).', 'Replaced by POKE address,value (tokens $64 and $65, now a comma).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300060, 300001, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300060, 300003, NULL);
 -- PEEK (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300061, 300002, 'PEEK', 3, 'ADD', NULL, 'The value (decimal, between 0 and 255 inclusive) of the memory location whose decimal address is the expression.', NULL, 'In version C the function is INP.', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (300061, 300001, '5');
@@ -2337,8 +2337,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000330, 300070, 3000326, 4, 'PARAMETER', 0, NULL, 300103, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300070, id, 'FULL', NULL FROM action WHERE code = 'MEM_POKE';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300063, 300070, 300103, 'GT_255', 'ADD', 'The value is outside 0-255, negative values included (tested on the emulator).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300063, 300070, 1, 'A byte in memory', 'Stores 64 in location 4 [1] p. 13.', 'POKE 4,64', NULL, 0, 300001, '13');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300063, 300070, 2, 'A negative address', 'Stores 55 at the address -2048 [1] p. 13.', 'POKE -2048,55', NULL, 0, 300001, '13');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300063, 300070, 1, 'A byte in memory', 'Stores 64 in location 4. [1] p. 13.', 'POKE 4,64', NULL, 0, 300001, '13');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300063, 300070, 2, 'A negative address', 'Stores 55 at the address -2048. [1] p. 13.', 'POKE -2048,55', NULL, 0, 300001, '13');
 
 -- INPUT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300064, 300002, 'INPUT', 1, 'REPLACE', 300022, 'Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by RETURN, but if one item is a string they must be separated by RETURN (no commas).', 'Numeric items work: a bad value is refused with RETYPE LINE and asked for again.', 'The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: `*** SYNTAX ERR` and RETYPE LINE (INFERRED [8]). Answers are separated by a comma or RETURN; if an item is a string they must be separated by RETURN [1] p. 10.', 'PROGRAM', 1);
@@ -2359,14 +2359,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000341, 300071, 3000338, 3, 'PARAMETER', 0, NULL, 300105, 300006);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300071, id, 'FULL', NULL FROM action WHERE code = 'IO_INPUT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300064, NULL, NULL, 'SYNTAX', 'ADD', 'Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED [8]).', 0, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300064, 300071, 1, 'One variable', '[1] p. 11.', 'INPUT A', NULL, 0, 300001, '11');
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300064, 300071, 2, 'With a prompt', '[1] p. 11 (the prompt is followed by a comma).', 'INPUT "ENTER A,A$,B(3)", A,A$,B(3)', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300064, 300071, 1, 'One variable', 'Waits for a value for A. [1] p. 11.', 'INPUT A', NULL, 0, 300001, '11');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300064, 300071, 2, 'With a prompt', 'Prints the message, then waits for values for A, A$ and B(3); the prompt is followed by a comma. [1] p. 11.', 'INPUT "ENTER A,A$,B(3)", A,A$,B(3)', NULL, 0, 300001, '11');
 
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300065, 300002, 'INPX', 3, 'REMOVE', 300054, 'Renamed RNDX in D (same token $33, same code).', 'Renamed RNDX in D (same token $33, same code).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300065, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300065, 300008, 'section 9');
 -- RNDX (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300066, 300002, 'RNDX', 3, 'ADD', NULL, 'The keyword RNDX (token $33) is in the syntax table, but every use is rejected (INPX in C: same token).', NULL, 'Not in the manual [1]. All versions from D: rejected (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300066, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300066, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300072, 300066, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000342, 300072, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000343, 300072, 3000342, 1, 'KEYWORD', 0, NULL, 300075, 300108);
@@ -2374,12 +2374,12 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300072, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300066, 300072, 1, 'Rejected', 'Undocumented token, the INPX of C; the syntax table rejects it (emulator, INFERRED [8]).', 'PRINT RNDX', '*** SYNTAX ERR', 0, NULL, NULL);
 
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300067, 300002, 'VLIN...AT', 1, 'REMOVE', 300051, 'Rejected by the syntax table in D (accepted in C).', 'Rejected by the syntax table in D (accepted in C).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300067, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300067, 300008, 'section 9');
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, usage_mode) VALUES (300068, 300002, 'VTAB', 1, 'REMOVE', 300052, 'Rejected by the syntax table in D (accepted without effect in C).', 'Rejected by the syntax table in D (accepted without effect in C).', 'BOTH');
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300068, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300068, 300008, 'section 9');
 -- HLIN...AT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300069, 300002, 'HLIN...AT', 1, 'REPLACE', 300050, 'HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.', 'Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash.', 'Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator, INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300069, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300069, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300073, 300069, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300106, 300073, 'x1', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300107, 300073, 'x2', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
@@ -2394,34 +2394,34 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300073, id, 'FULL', 'Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash' FROM action WHERE code = 'SYS_NO_EFFECT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300069, 300073, 300108, 'RANGE', 'ADD', 'Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and program lines crash (tested on the emulator).', 0, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300069, 300073, 300107, 'GT_255', 'ADD', 'A value above 255, in direct mode (tested on the emulator).', 0, 2);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300069, 300073, 1, 'Erratic', 'Not in the manual [1]: RANGE ERR in direct mode; a crash in a program (INFERRED [8]).', 'HLIN 1,5 AT 5', '*** RANGE ERR', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300069, 300073, 1, 'Erratic', 'RANGE ERR in direct mode; a crash in a program (INFERRED [8]).', 'HLIN 1,5 AT 5', '*** RANGE ERR', 0, NULL, NULL);
 
 -- COLOR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300070, 300002, 'COLOR', 3, 'REPLACE', 300055, 'COLOR without an argument (token $3C) as a function: the program crashes.', 'The program crashes instead of giving a garbage value.', 'Version D: the program crashes (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300070, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300070, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300074, 300070, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000351, 300074, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000352, 300074, 3000351, 1, 'KEYWORD', 0, NULL, 300038, 300068);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300074, id, 'FULL', 'The program crashes' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300070, 300074, 1, 'A crash', 'Not in the manual [1]: version D crashes (emulator, INFERRED [8]).', 'PRINT COLOR', 'The interpreter crashes', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300070, 300074, 1, 'A crash', 'Version D crashes (emulator, INFERRED [8]).', 'PRINT COLOR', 'The interpreter crashes', 0, NULL, NULL);
 
 -- HIMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300071, 300002, 'HIMEM', 3, 'REPLACE', 300056, 'HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that depends on the contents of RAM above $0FFF: 0 when that RAM is zero (our emulator), -1 on POM1.', 'No longer works: it returns a value read from RAM that nothing has set.', 'Version D: seen on POM1 (-1); on our emulator with RAM filled with $FF the result is -1 too, with zeroed RAM it is 0 (INFERRED [8]). It depends on RAM that a 4 KB Apple I does not have.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300071, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300071, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300075, 300071, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000353, 300075, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000354, 300075, 3000353, 1, 'KEYWORD', 0, NULL, 300039, 300069);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300075, id, 'FULL', 'Not implemented: it returns a value read from RAM above $0FFF (-1 on POM1, 0 with zeroed RAM)' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300071, 300075, 1, 'A value from the RAM', 'Not in the manual [1]: in D it no longer returns the limit but a value read from RAM: -1 on POM1, 0 with zeroed RAM (INFERRED [8]).', 'PRINT HIMEM', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300071, 300075, 1, 'A value from the RAM', 'In D it returns a value read from RAM, not the limit: -1 on POM1, 0 with zeroed RAM.', 'PRINT HIMEM', NULL, 0, NULL, NULL);
 
 -- LOMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300072, 300002, 'LOMEM', 3, 'REPLACE', 300057, 'LOMEM without an argument (token $3E) as a function: a garbage value or a crash.', 'No longer works: garbage or a crash.', 'Version D: garbage or a crash (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300072, 300001, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300072, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300076, 300072, 1, NULL, NULL, NULL, 300001, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000355, 300076, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000356, 300076, 3000355, 1, 'KEYWORD', 0, NULL, 300040, 300070);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300076, id, 'FULL', 'Not implemented: a garbage value or a crash' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300072, 300076, 1, 'Garbage or a crash', 'Not in the manual [1]: in D it gives a wrong value or crashes (emulator, INFERRED [8]).', 'PRINT LOMEM', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300072, 300076, 1, 'Garbage or a crash', 'In D it gives a wrong value or crashes (emulator, INFERRED [8]).', 'PRINT LOMEM', NULL, 0, NULL, NULL);
 
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (300061, 300063, 'SEE_ALSO');
 INSERT INTO open_question (layer_id, position, question) VALUES (300002, 1, 'The manual says "HIMEM and LOMEM destroy any current user programs": confirmed in the code (the program is erased), but only INFERRED on the emulator [8].');
@@ -2430,7 +2430,7 @@ INSERT INTO open_question (layer_id, position, question) VALUES (300002, 1, 'The
 
 -- ^ (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300073, 300003, '^', 4, 'REPLACE', 300034, 'Raises the first expression to the power of the second.', 'The operator works: new code at $EEA6 for the token $20.', 'Not in the manual [1]. Evaluated left to right and with the same precedence as the unary operators, so it binds tighter than * (2*3^2 = 18) but a minus sign binds tighter than it (-2^2 = 4, 2^3^2 = 64) and 2^-1 = -1 (INFERRED [8]). The author of the change is not stated.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300073, 300006, NULL);
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300073, 300003, NULL);
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300077, 300073, 1, 'Power', NULL, NULL, 300006, NULL, 300001, -32767, 32767, 6, 'LEFT', 1, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300109, 300077, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300110, 300077, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
@@ -2444,7 +2444,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- PLOT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300074, 300003, 'PLOT', 1, 'REPLACE', 300049, 'PLOT x,y (tokens $67 and $68): parsed, nothing is drawn and the arguments are not checked; the result depends on the contents of zero page.', 'No range check: the result depends on the contents of zero page.', 'Huston copy: there is no RANGE ERR for y of 48 or more. With zeroed memory nothing is printed; on POM1 PLOT gives *** >32767 ERR (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300074, 300006, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300074, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300078, 300074, 1, NULL, NULL, NULL, 300006, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300111, 300078, 'x', 'NONE', NULL, NULL, 'Horizontal coordinate.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300112, 300078, 'y', 'NONE', NULL, NULL, 'Vertical coordinate.', 'MANUAL');
@@ -2458,7 +2458,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 
 -- COLOR= (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300075, 300003, 'COLOR=', 1, 'REPLACE', 300048, 'COLOR= (token $66) with a numeric expression: the program crashes.', 'The program crashes instead of doing nothing.', 'Huston copy: the program crashes (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300075, 300006, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300075, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300079, 300075, 1, NULL, NULL, NULL, 300006, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300113, 300079, 'color', 'NONE', NULL, NULL, 'Color code from the color table of the machine.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000366, 300079, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2466,11 +2466,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000368, 300079, 3000366, 2, 'PARAMETER', 0, NULL, 300113, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300079, id, 'FULL', 'The program crashes' FROM action WHERE code = 'SYS_NO_EFFECT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (300075, 300079, 300113, 'GT_255', 'ADD', 'The value is outside 0-255, negative values included (tested on the emulator).', 0, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300075, 300079, 1, 'Set the colour', 'Not in the manual [1]: the Huston copy crashes (emulator, INFERRED [8]).', 'COLOR= 5', 'The interpreter crashes', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300075, 300079, 1, 'Set the colour', 'The Huston copy crashes (emulator, INFERRED [8]).', 'COLOR= 5', 'The interpreter crashes', 0, NULL, NULL);
 
 -- HLIN...AT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300076, 300003, 'HLIN...AT', 1, 'REPLACE', 300069, 'HLIN x1,x2 AT y (tokens $69, $6A and $6B): the program crashes.', 'The program crashes instead of the erratic errors of D.', 'Huston copy: the program crashes (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300076, 300006, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300076, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300080, 300076, 1, NULL, NULL, NULL, 300006, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300114, 300080, 'x1', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300115, 300080, 'x2', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
@@ -2483,25 +2483,25 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000374, 300080, 3000369, 5, 'KEYWORD', 0, NULL, 300079, 300125);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000375, 300080, 3000369, 6, 'PARAMETER', 0, NULL, 300116, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300080, id, 'FULL', 'The program crashes' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300076, 300080, 1, 'A horizontal line', 'Not in the manual [1]: the Huston copy crashes (emulator, INFERRED [8]).', 'HLIN 1,10 AT 5', 'The interpreter crashes', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300076, 300080, 1, 'A horizontal line', 'The Huston copy crashes (emulator, INFERRED [8]).', 'HLIN 1,10 AT 5', 'The interpreter crashes', 0, NULL, NULL);
 
 -- COLOR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300077, 300003, 'COLOR', 3, 'REPLACE', 300070, 'COLOR without an argument (token $3C) as a function: it returns 0.', 'It returns 0 instead of crashing.', 'Huston copy: returns 0 (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300077, 300006, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300077, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300081, 300077, 1, NULL, NULL, NULL, 300006, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000376, 300081, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000377, 300081, 3000376, 1, 'KEYWORD', 0, NULL, 300038, 300068);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300081, id, 'FULL', 'It returns 0' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300077, 300081, 1, 'It returns 0', 'Not in the manual [1]: the Huston copy returns 0 (emulator, INFERRED [8]).', 'PRINT COLOR', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300077, 300081, 1, 'It returns 0', 'The Huston copy returns 0 (emulator, INFERRED [8]).', 'PRINT COLOR', '0', 0, NULL, NULL);
 
 -- LOMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300078, 300003, 'LOMEM', 3, 'REPLACE', 300072, 'LOMEM without an argument (token $3E) as a function: a garbage value.', 'A garbage value instead of garbage or a crash.', 'Huston copy: a garbage value (INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300078, 300006, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300078, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300082, 300078, 1, NULL, NULL, NULL, 300006, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000378, 300082, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000379, 300082, 3000378, 1, 'KEYWORD', 0, NULL, 300040, 300070);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300082, id, 'FULL', 'Not implemented: a garbage value' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300078, 300082, 1, 'A garbage value', 'Not in the manual [1]: the Huston copy returns a garbage value (emulator, INFERRED [8]).', 'PRINT LOMEM', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300078, 300082, 1, 'A garbage value', 'The Huston copy returns a garbage value (emulator, INFERRED [8]).', 'PRINT LOMEM', NULL, 0, NULL, NULL);
 
 INSERT INTO open_question (layer_id, position, question) VALUES (300003, 1, 'Who wrote the working operator ^ of the Huston copy is not stated [4][6]. The checksum program at $0300-$035F mentioned with the copy is not in the image.');
 
@@ -2535,16 +2535,16 @@ LIST', '   10 PRINT 1', 0, NULL, NULL);
 
 -- OFF (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300081, 300004, 'OFF', 1, 'REPLACE', 300047, 'OFF (token $0F): the patch overwrites its dead handler and using it corrupts the program pointers.', 'Corrupts the program pointers.', 'Using it damages the program in memory (INFERRED [8]; Nelson''s patch, C. Howell [5]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300081, 300005, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300081, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300085, 300081, 1, NULL, NULL, NULL, 300005, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000386, 300085, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000387, 300085, 3000386, 1, 'KEYWORD', 0, NULL, 300009, 300024);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300085, id, 'FULL', 'The dead handler is overwritten: it corrupts the program pointers' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300081, 300085, 1, 'Corrupts the pointers', 'Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).', 'OFF', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300081, 300085, 1, 'Corrupts the pointers', 'With the patch, using it damages the program (INFERRED [8]).', 'OFF', NULL, 0, NULL, NULL);
 
 -- HLIN...AT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300082, 300004, 'HLIN...AT', 1, 'REPLACE', 300069, 'HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, no error and no effect.', 'Back to doing nothing: no argument is checked (D is erratic).', 'Nelson''s patch: no error and no effect, even with values above 255 (emulator, INFERRED [8]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300082, 300005, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300082, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300086, 300082, 1, NULL, NULL, NULL, 300005, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300119, 300086, 'x1', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (300120, 300086, 'x2', 'NONE', NULL, NULL, 'A numeric expression.', 'MANUAL');
@@ -2557,34 +2557,34 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000393, 300086, 3000388, 5, 'KEYWORD', 0, NULL, 300079, 300125);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (3000394, 300086, 3000388, 6, 'PARAMETER', 0, NULL, 300121, 300001);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300086, id, 'FULL', 'No error and no effect' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300082, 300086, 1, 'A horizontal line', 'Not in the manual [1]: no error and no effect (emulator, INFERRED [8]).', 'HLIN 1,10 AT 5', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300082, 300086, 1, 'A horizontal line', 'No error and no effect (emulator, INFERRED [8]).', 'HLIN 1,10 AT 5', NULL, 0, NULL, NULL);
 
 -- COLOR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300083, 300004, 'COLOR', 3, 'REPLACE', 300070, 'COLOR (token $3C) as a function: the patch overwrites its dead handler and using it corrupts the program pointers.', 'Corrupts the program pointers.', 'Using it damages the program in memory (INFERRED [8]; Nelson''s patch, C. Howell [5]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300083, 300005, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300083, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300087, 300083, 1, NULL, NULL, NULL, 300005, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000395, 300087, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000396, 300087, 3000395, 1, 'KEYWORD', 0, NULL, 300038, 300068);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300087, id, 'FULL', 'The dead handler is overwritten: it corrupts the program pointers' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300083, 300087, 1, 'Corrupts the pointers', 'Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).', 'PRINT COLOR', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300083, 300087, 1, 'Corrupts the pointers', 'With the patch, using it damages the program (INFERRED [8]).', 'PRINT COLOR', '0', 0, NULL, NULL);
 
 -- HIMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300084, 300004, 'HIMEM', 3, 'REPLACE', 300071, 'HIMEM (token $3D) as a function: the patch overwrites its dead handler and using it corrupts the program pointers.', 'Corrupts the program pointers.', 'Using it damages the program in memory (INFERRED [8]; Nelson''s patch, C. Howell [5]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300084, 300005, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300084, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300088, 300084, 1, NULL, NULL, NULL, 300005, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000397, 300088, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000398, 300088, 3000397, 1, 'KEYWORD', 0, NULL, 300039, 300069);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300088, id, 'FULL', 'Not implemented: it corrupts the program pointers' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300084, 300088, 1, 'Corrupts the pointers', 'Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).', 'PRINT HIMEM', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300084, 300088, 1, 'Corrupts the pointers', 'With the patch, using it damages the program (INFERRED [8]).', 'PRINT HIMEM', '0', 0, NULL, NULL);
 
 -- LOMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (300085, 300004, 'LOMEM', 3, 'REPLACE', 300072, 'LOMEM (token $3E) as a function: the patch overwrites its dead handler and using it corrupts the program pointers.', 'Corrupts the program pointers.', 'Using it damages the program in memory (INFERRED [8]; Nelson''s patch, C. Howell [5]).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (300085, 300005, 'section 9');
+INSERT INTO entry_source (entry_id, source_id, page) VALUES (300085, 300008, 'section 9');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300089, 300085, 1, NULL, NULL, NULL, 300005, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000399, 300089, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000400, 300089, 3000399, 1, 'KEYWORD', 0, NULL, 300040, 300070);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 300089, id, 'FULL', 'Not implemented: it corrupts the program pointers' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300085, 300089, 1, 'Corrupts the pointers', 'Not in the manual [1]: with the patch, using it damages the program (INFERRED [8]).', 'PRINT LOMEM', '0', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (300085, 300089, 1, 'Corrupts the pointers', 'With the patch, using it damages the program (INFERRED [8]).', 'PRINT LOMEM', '0', 0, NULL, NULL);
 
 INSERT INTO open_question (layer_id, position, question) VALUES (300004, 1, 'Larry Nelson''s patch is attributed on the strength of C. Howell''s thread [5]; check against Nelson''s letters. Check on the Replica 1 that the same image is used (display port at $D012).');
 

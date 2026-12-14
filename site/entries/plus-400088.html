@@ -6,8 +6,8 @@
 <title>+ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797249357">
-<script src="../static/theme.js?v=1797249357"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797253644">
+<script src="../static/theme.js?v=1797253644"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -56,8 +56,7 @@
 <h1><span class="entry-name">+</span> <span class="category">Operator · Arithmetic / String</span></h1>
 <div class="subtitle md"><p>Unary plus, addition and joining of strings.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-<dt>Precedence</dt><dd><small>Unary plus:</small> <span class="tag warning">missing</span><br><small>Addition:</small> 5, left to right<br><small>Joining strings:</small> 5, left to right <small>(<a href="../dialects/ALTAIR_BASIC_2_0_8K.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Altair BASIC 2.0 (8K)</dd>
+<dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd><dt>Precedence</dt><dd><small>Unary plus:</small> <span class="tag warning">missing</span><br><small>Addition:</small> 5, left to right<br><small>Joining strings:</small> 5, left to right <small>(<a href="../dialects/ALTAIR_BASIC_2_0_8K.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Altair BASIC 2.0 (8K)</dd>
   <dt>Dialects</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></dd>
 </dl>
 
@@ -226,10 +225,10 @@
       <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
   <tr><td>10</td>
       <td><code>?OV ERROR</code></td>
-      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> The result overflows. <span class="tag warning">to verify</span></td></tr>
   <tr><td>10</td>
       <td><code>?OV ERROR</code></td>
-      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> The result overflows. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
   <tr><td>12</td>
       <td><code>?OM ERROR</code></td>
       <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A variable or array met for the first time is created and there is no room. <span class="tag warning">to verify</span></td></tr>
@@ -241,16 +240,16 @@
       <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A division by zero in the expression. <span class="tag warning">to verify</span></td></tr>
   <tr><td>24</td>
       <td><code>?TM ERROR</code></td>
-      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A string where a number is needed. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Joining strings</span> A number where a string is needed. <span class="tag warning">to verify</span></td></tr>
   <tr><td>24</td>
       <td><code>?TM ERROR</code></td>
-      <td><span class="tag">Joining strings</span> A number where a string is needed. <span class="tag warning">to verify</span></td></tr>
-  <tr><td>26</td>
-      <td><code>?OS ERROR</code></td>
-      <td><span class="tag">Joining strings</span> No room in the string space for the result. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Unary plus</span> <span class="tag">Addition</span> A string where a number is needed. <span class="tag warning">to verify</span></td></tr>
   <tr><td>26</td>
       <td><code>?OS ERROR</code></td>
       <td><span class="tag">Joining strings</span> No room in the string space for the joined string. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>26</td>
+      <td><code>?OS ERROR</code></td>
+      <td><span class="tag">Joining strings</span> No room in the string space for the result. <span class="tag warning">to verify</span></td></tr>
   <tr><td>28</td>
       <td><code>?LS ERROR</code></td>
       <td><span class="tag">Joining strings</span> The joined string is longer than 255 characters. <span class="tag warning">to verify</span></td></tr>
@@ -327,8 +326,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797249357"></script>
-<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/search_index.js?v=1797253644"></script>
+<script src="../static/search.js?v=1797253644"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

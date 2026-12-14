@@ -3411,6 +3411,9 @@ _CAPTIONS_20261213 = {
     "1|LOG|1": "Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.",
     "3|LOG|1": "Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.",
     "3|GOSUB|2": "The outer subroutine calls the inner one; each prints a line and the returns go back in order to the main program.",
+    "2|FOR...TO...STEP|1": "The loop body never runs; afterwards Z holds the first value minus the step, 1.",
+    "2|FOR...TO...STEP|3": "After the loop the variable keeps the value of its last pass.",
+    "3|GOSUB|3": "The compiler runs a subroutine that calls itself, counting down 3, 2, 1.",
     "2|FOR...TO...STEP|2": "From the 2nd edition the loop variable can be a letter followed by a digit, like X1.",
     "4|DET|1": "After MAT INV, DET holds the determinant of the matrix that was inverted: -2.",
 }

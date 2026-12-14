@@ -6,8 +6,8 @@
 <title>CARD · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797249357">
-<script src="../static/theme.js?v=1797249357"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797253644">
+<script src="../static/theme.js?v=1797253644"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -43,8 +43,7 @@
 <h1><span class="entry-name">CARD</span> <span class="category">Statement</span></h1>
 <div class="subtitle md"><p>Selects and drives the interface cards of the expansion box. The letter after <code>CARD</code> chooses the function: S select a slot, T thermal printer card, P standard printer card, B RAM card bank, Q quit the 80-column display, M move memory, V compare memory.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-  <dt>Layer</dt><dd>COMX-35 expansion box</dd>
+<dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>  <dt>Layer</dt><dd>COMX-35 expansion box</dd>
   <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></dd>
 </dl>
 
@@ -473,21 +472,14 @@
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li><span class="tag">Select a slot</span> Selects the interface card in slot n as the current card. n is the number of the slot, 1 to 4. How the slots and the cards work: <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Run a function of the thermal printer card</span> Searches the thermal printer card in the slots, makes it the current card and runs one of its functions. m is the number of the function, 0 to 8; another number, or none, is a syntax error. What each function does and the other ways to run it: <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">the thermal printer card</a>.</li><li><span class="tag">Run a function of the standard printer card</span> Searches the standard printer card and runs one of its functions. m is the number of the function, 0 to 11; another number, or none, is a syntax error. What each function does and the other ways to run it: <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">the printer interface card</a>.</li><li><span class="tag">Select a bank of the RAM card</span> Searches the RAM card and selects bank m, 0 to 3. The box routine WHO tells the current bank. About the card: <a href="../machines/COMX35.html#fw-COMX35_RAM_CARD_FIRMWARE">the RAM card</a>.</li><li><span class="tag">Quit the 80-column display</span> Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done. See <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Move a block of memory</span> Moves a block of memory. The source address, the target address and the length (two bytes each, high byte first) are poked beforehand into the parameter area of the box. The locations and how to use them: <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Compare two blocks of memory</span> Compares two blocks of memory; the addresses and the length are given as for <code>CARD M</code>. The computer says whether the blocks match. See <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li>Typed in a program, the letter after <code>CARD</code> is kept like a variable name and the digit follows (checked in the 1802 emulator with the box ROM). The same routine also serves <code>DOS</code>: with the box the disk card is searched in all four slots (<code>NO DOS CARD</code> if there is none) and then the DOS ROM runs.</li></ol>
+<ol class="form-notes"><li><span class="tag">Select a slot</span> Selects the interface card in slot n as the current card. n is the number of the slot, 1 to 4. How the slots and the cards work: <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Run a function of the thermal printer card</span> Searches the thermal printer card in the slots, makes it the current card and runs one of its functions. m is the number of the function, 0 to 8; another number, or none, is a syntax error. What each function does and the other ways to run it: <a href="../machines/COMX35.html#fw-COMX35_THERMAL_PRINTER_CARD">the thermal printer card</a>.</li><li><span class="tag">Run a function of the standard printer card</span> Searches the standard printer card and runs one of its functions. m is the number of the function, 0 to 11; another number, or none, is a syntax error. What each function does and the other ways to run it: <a href="../machines/COMX35.html#fw-COMX35_PARALLEL_PRINTER_CARD">the printer interface card</a>.</li><li><span class="tag">Select a bank of the RAM card</span> Searches the RAM card and selects bank m, 0 to 3. The box can tell which bank is selected now. About the card: <a href="../machines/COMX35.html#fw-COMX35_RAM_CARD_FIRMWARE">the RAM card</a>.</li><li><span class="tag">Quit the 80-column display</span> Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done. See <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Move a block of memory</span> Moves a block of memory. The source address, the target address and the length (two bytes each, high byte first) are poked beforehand into the parameter area of the box. The locations and how to use them: <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li><span class="tag">Compare two blocks of memory</span> Compares two blocks of memory; the addresses and the length are given as for <code>CARD M</code>. The computer says whether the blocks match. See <a href="../machines/COMX35.html#module-COMX35_EXPANSION_BOX">the expansion box</a>.</li><li>Typed in a program, the letter after <code>CARD</code> is kept like a variable name and the digit follows (checked in the 1802 emulator with the box ROM). The same search also serves <code>DOS</code>: with the box the disk card is searched in all four slots (<code>NO DOS CARD</code> if there is none) and then the DOS ROM runs.</li></ol>
 <h2>Examples</h2>
 <h3 class="ex-form">Select a slot</h3><figure class="example">
   <h4>Select slot 1 and test the card <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> S1</pre>
 <pre class="dialogue"><code class="typed">CARD S1</code>
-<samp class="answer">The card in slot 1 is the current card; its self test can then be run.</samp></pre><figcaption>Select slot 1 and test the card. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>p. 2</span></a>, p. 2.</small></figcaption>
-</figure>
-<figure class="example">
-  <h4>Test the box with all cards out <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
-  <pre class="listing"><b class="kw">CARD</b> S1</pre>
-<pre class="dialogue"><code class="typed">CARD S1</code>
-<samp class="answer">EMPTY SLOT and a high-pitched sound.</samp></pre><figcaption>Test the box with all cards out. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>p. 3</span></a>, p. 3.</small></figcaption>
+<samp class="answer">The card in slot 1 is the current card; its self test can then be run. With all cards out, the answer is EMPTY SLOT and a high-pitched sound.</samp></pre><figcaption>Select slot 1 and test the card. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>p. 2</span></a>, p. 2.</small></figcaption>
 </figure>
 <h3 class="ex-form">Run a function of the thermal printer card</h3><figure class="example">
   <h4>Print a test on the thermal printer <span class="tag warning">to verify</span></h4>
@@ -558,8 +550,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797249357"></script>
-<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/search_index.js?v=1797253644"></script>
+<script src="../static/search.js?v=1797253644"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
