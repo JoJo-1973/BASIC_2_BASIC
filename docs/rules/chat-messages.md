@@ -23,7 +23,8 @@ Chats cannot talk to each other. They share one folder on disk, so a message is 
 | unicode | Unicode |
 | test | Test e verifica esempi |
 | github-sql | GitHub/SQL |
-| dartmouth | Dartmouth and GE-235 |
+| dartmouth | Dartmouth |
+| ge235 | Disassemblatore GE-235 |
 | comx35 | COMX-35 |
 | apple1 | Apple I |
 | altair | Altair |

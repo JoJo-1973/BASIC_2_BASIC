@@ -6,8 +6,8 @@
 <title>= · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -82,25 +82,25 @@
 
 <section class="form">
   <h2>Numbers</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. p. 82, 83</span></a>, p. p. 82, 83:
+  <pre class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 82, 83</span></a>, p. 82, 83:
     <code>expr = expr</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p><strong>Returns:</strong> Integer, range <code>[0, 1]</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+  <p class="returns"><strong>Returns:</strong> Truth value: <code>TRUE</code> if true, <code>FALSE</code> otherwise.</p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">left</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Left operand.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">right</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Right operand.</td>
@@ -111,28 +111,28 @@
 </section>
 <section class="form">
   <h2>Strings</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. p. 82, 83</span></a>, p. p. 82, 83:
+  <pre class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 82, 83</span></a>, p. 82, 83:
     <code>sexpr = sexpr</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p><strong>Returns:</strong> Integer, range <code>[0, 1]</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+  <p class="returns"><strong>Returns:</strong> Truth value: <code>TRUE</code> if true, <code>FALSE</code> otherwise.</p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">left</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string expression</td>
       <td>Whole range</td>
-      <td>Left string.</td>
+      <td>Left operand.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">right</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string expression</td>
       <td>Whole range</td>
-      <td>Right string.</td>
+      <td>Right operand.</td>
     </tr>
     </tbody>
   </table>
@@ -200,10 +200,9 @@
 
 <h2>Errors</h2>
 <p class="note"><span class="tag warning">errors not recorded</span></p>
-
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Operator precedence</td>
@@ -279,8 +278,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

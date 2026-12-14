@@ -6,8 +6,8 @@
 <title>Diagnostics · Apple I BASIC D (Huston Version) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -47,19 +47,19 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">79</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">99</td></tr>
+      <td class="num">100</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">52</td></tr>
+      <td class="num">57</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">449</td></tr>
+      <td class="num">450</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">20</td></tr>
+      <td class="num">21</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">7</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">714</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">722</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>6</small></h2>
@@ -298,7 +298,7 @@ IF A$#B$ THEN PRINT 9</code></td></tr>
       <td>Order of the operations</td>
       <td><code class="diag-code">PRINT (2+3)*4</code></td></tr>
   <tr><td class="name"><a href="../entries/star-300031.html">*</a></td>
-      <td>Product</td>
+      <td>Product <small>(Multiplication)</small></td>
       <td><code class="diag-code">PRINT 6*7</code></td></tr>
   <tr><td class="name"><a href="../entries/plus-300029.html">+</a></td>
       <td>Sum <small>(Addition)</small></td>
@@ -313,16 +313,16 @@ IF A$#B$ THEN PRINT 9</code></td></tr>
       <td>Negative <small>(Negation)</small></td>
       <td><code class="diag-code">PRINT -(3)</code></td></tr>
   <tr><td class="name"><a href="../entries/slash-300032.html">/</a></td>
-      <td>Truncating division</td>
+      <td>Truncating division <small>(Division)</small></td>
       <td><code class="diag-code">PRINT 7/2</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-300038.html">&lt;</a></td>
-      <td>Less than</td>
+      <td>Less than <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 2&lt;3</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-eq-300040.html">&lt;=</a></td>
-      <td>Less than or equal</td>
+      <td>Less than or equal <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 3&lt;=3</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
-      <td>Unequal</td>
+      <td>Unequal <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 3&lt;&gt;3</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-300035.html">=</a></td>
       <td>Comparison <small>(Between numbers)</small></td>
@@ -334,16 +334,16 @@ A$=&#34;X&#34;
 B$=&#34;X&#34;
 IF A$=B$ THEN PRINT 9</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-300039.html">&gt;</a></td>
-      <td>Greater than</td>
+      <td>Greater than <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 4&gt;5</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-eq-300041.html">&gt;=</a></td>
-      <td>Greater than or equal</td>
+      <td>Greater than or equal <small>(Between numbers)</small></td>
       <td><code class="diag-code">PRINT 4&gt;=4</code></td></tr>
   <tr><td class="name"><a href="../entries/AND-300042.html">AND</a></td>
       <td>Both non-zero</td>
       <td><code class="diag-code">PRINT 3 AND 4</code></td></tr>
   <tr><td class="name"><a href="../entries/MOD-300033.html">MOD</a></td>
-      <td>Remainder</td>
+      <td>Remainder <small>(Remainder)</small></td>
       <td><code class="diag-code">PRINT 17 MOD 5</code></td></tr>
   <tr><td class="name"><a href="../entries/NOT-300044.html">NOT</a></td>
       <td>Logical negation</td>
@@ -370,18 +370,18 @@ PRINT A$(2,6)</code></td></tr>
 A$=&#34;ABCDEFG&#34;
 PRINT A$(1,1)</code></td></tr>
   <tr><td class="name"><a href="../entries/caret-300073.html">^</a></td>
-      <td>A power</td>
+      <td>A power <small>(Power)</small></td>
       <td><code class="diag-code">PRINT 2^3</code></td></tr>
   <tr><td class="name"><a href="../entries/caret-300073.html">^</a></td>
-      <td>Left to right</td>
+      <td>Left to right <small>(Power)</small></td>
       <td><code class="diag-code">PRINT 2*3^2</code></td></tr>
   </tbody>
 </table>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>99</small></h2>
-<h3>Errors of the entries to verify <small>96</small></h3>
+<h2 id="errors">Errors <small>100</small></h2>
+<h3>Errors of the entries to verify <small>97</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -400,15 +400,15 @@ PRINT A$(1,1)</code></td></tr>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CALL-300017.html">CALL</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/COLOR-300075.html">COLOR=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;255 ERR</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">expr</code></small></td>
+        <td><small><code class="par">color</code></small></td>
         <td>The value is outside 0-255, negative values included (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">color</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/DEL-300003.html">DEL</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
@@ -416,16 +416,20 @@ PRINT A$(1,1)</code></td></tr>
         <td>A negative number (tested on the emulator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_LITERAL · <code class="par">val1</code></small></td>
+        <td><small>NUM_LITERAL · <code class="par">first</code></small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_LITERAL · <code class="par">val2</code></small></td>
+        <td><small>NUM_LITERAL · <code class="par">last</code></small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
-    <tr><td class="name" rowspan="2"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/DIM-300014.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">size</code></small></td>
         <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
+        <td><small>parameter_kind</small></td>
+        <td><small>NUM_EXPR · <code class="par">length</code></small></td>
+        <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">size</code></small></td>
@@ -444,23 +448,23 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/GOSUB-300020.html">GOSUB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>expr · <code class="par">expr</code></small></td>
+        <td><small>line · <code class="par">line</code></small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/GOTO-300013.html">GOTO</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD BRANCH ERR</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>expr · <code class="par">expr</code></small></td>
+        <td><small>line · <code class="par">line</code></small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">line</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/HIMEM-300007.html">HIMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/HLIN-AT-300076.html">HLIN...AT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -488,7 +492,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>Version D: bad data typed for a numeric item (followed by RETYPE LINE: INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_ARRAY_ELEMENT · <code class="par">item</code></small></td>
+        <td><small>NUM_ARRAY_ELEMENT · <code class="par">variable</code></small></td>
         <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing).</td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/LET-300009.html">LET</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
         <td><small>manual</small></td>
@@ -500,11 +504,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code> (Numeric)</small></td>
+        <td><small>NUM_EXPR · <code class="par">expression</code> (Numeric)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">m</code> (From a position of a string)</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code> (From a position of a string)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/LIST-300001.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** SYNTAX ERR</code></a></td>
         <td><small>manual</small></td>
@@ -512,19 +516,19 @@ PRINT A$(1,1)</code></td></tr>
         <td>Typed in a program line: direct mode only (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_LITERAL · <code class="par">val1</code> (From line to line)</small></td>
+        <td><small>NUM_LITERAL · <code class="par">first</code> (From line to line)</small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_LITERAL · <code class="par">val2</code> (From line to line)</small></td>
+        <td><small>NUM_LITERAL · <code class="par">last</code> (From line to line)</small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/LOMEM-300008.html">LOMEM=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** RANGE ERR</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">expr</code></small></td>
+        <td><small><code class="par">address</code></small></td>
         <td>The value is not below HIMEM (equal fails too); a negative value fails, because it is compared as unsigned (tested on the emulator in C, D and Huston).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/NEXT-300019.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** BAD NEXT ERR</code></a></td>
         <td><small>parameter</small></td>
@@ -556,7 +560,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/RUN-300002.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_LITERAL · <code class="par">val1</code> (From a line)</small></td>
+        <td><small>NUM_LITERAL · <code class="par">line</code> (From a line)</small></td>
         <td>A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/TAB-300011.html">TAB</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -568,7 +572,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/PEEK-300061.html">PEEK</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">address</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/RND-300027.html">RND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -580,15 +584,15 @@ PRINT A$(1,1)</code></td></tr>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/USR-300053.html">USR</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">expr</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">argument</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/hash-300036.html">#</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/lparen-rparen-300045.html">( )</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
@@ -600,11 +604,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Multiplication)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Multiplication)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Multiplication)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Multiplication)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/plus-300029.html">+</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -612,11 +616,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Addition)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Addition)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Addition)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -624,7 +628,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Unary plus)</small></td>
+        <td><small>NUM_EXPR · <code class="par">operand</code> (Unary plus)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/minus-300030.html">-</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -632,11 +636,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Subtraction)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Subtraction)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Subtraction)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -644,7 +648,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Negation)</small></td>
+        <td><small>NUM_EXPR · <code class="par">operand</code> (Negation)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/slash-300032.html">/</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -652,67 +656,67 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Division)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Division)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Division)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Division)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lt-300038.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lt-eq-300040.html">&lt;=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/eq-300035.html">=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/gt-300039.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/gt-eq-300041.html">&gt;=</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Between numbers)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Between numbers)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/AND-300042.html">AND</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/MOD-300033.html">MOD</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -720,23 +724,23 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Remainder)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Remainder)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Remainder)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Remainder)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/NOT-300044.html">NOT</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">operand</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/OR-300043.html">OR</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code></small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code></small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/Substring-300046.html">Substring</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
         <td><small>action</small></td>
@@ -744,7 +748,7 @@ PRINT A$(1,1)</code></td></tr>
         <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">m</code> (From a position)</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code> (From a position)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** STRING ERR</code></a></td>
         <td><small>action</small></td>
@@ -752,11 +756,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">m</code> (Between two positions)</small></td>
+        <td><small>NUM_EXPR · <code class="par">start</code> (Between two positions)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">n</code> (Between two positions)</small></td>
+        <td><small>NUM_EXPR · <code class="par">end</code> (Between two positions)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/caret-300073.html">^</a></td>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>operator_class</small></td>
@@ -764,11 +768,11 @@ PRINT A$(1,1)</code></td></tr>
         <td>The result of the operation is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">a</code> (Power)</small></td>
+        <td><small>NUM_EXPR · <code class="par">left</code> (Power)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/APPLE1_BASIC_HUSTON.html#errors"><code>*** &gt;32767 ERR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_EXPR · <code class="par">b</code> (Power)</small></td>
+        <td><small>NUM_EXPR · <code class="par">right</code> (Power)</small></td>
         <td>A numeric expression whose value or intermediate result is outside -32767..32767.</td></tr>
   </tbody>
 </table>
@@ -789,40 +793,46 @@ PRINT A$(1,1)</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>52</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>40</small></h3>
+<h2 id="syntax">Syntax <small>57</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>45</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/AUTO-300006.html">AUTO</a></td>
       <td><code class="syntax"><span class="kw">AUTO</span> <span class="par">val1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">val2</span><span class="meta">]</span></code></td><td><code>AUTO val1, val2</code></td></tr>
+  <tr><td class="name"><a href="../entries/CALL-300017.html">CALL</a></td>
+      <td><code class="syntax"><span class="kw">CALL</span> <span class="par">address</span></code></td><td><code>CALL expr</code></td></tr>
   <tr><td class="name"><a href="../entries/DEL-300003.html">DEL</a></td>
-      <td><code class="syntax"><span class="kw">DEL</span> <span class="par">val1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">val2</span><span class="meta">]</span></code></td><td><code>DEL val1, val2</code></td></tr>
+      <td><code class="syntax"><span class="kw">DEL</span> <span class="par">first</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>DEL val1, val2</code></td></tr>
   <tr><td class="name"><a href="../entries/DIM-300014.html">DIM</a></td>
-      <td><code class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var1 (expr1), var2 (expr2) ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">length</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">length</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var1 (expr1), var2 (expr2) ...</code></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
       <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 STEP expr3</code></td></tr>
+  <tr><td class="name"><a href="../entries/GOSUB-300020.html">GOSUB</a></td>
+      <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB expr</code></td></tr>
+  <tr><td class="name"><a href="../entries/GOTO-300013.html">GOTO</a></td>
+      <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td></tr>
   <tr><td class="name"><a href="../entries/HIMEM-300007.html">HIMEM=</a></td>
-      <td><code class="syntax"><span class="kw">HIMEM=</span> <span class="par">expr</span></code></td><td><code>HIMEM = (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">HIMEM=</span> <span class="par">address</span></code></td><td><code>HIMEM = (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a statement)</small></td>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">statement</span></code></td><td><code>IF (expr) THEN statement</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-300012.html">IF...THEN</a> <small>(THEN a line number)</small></td>
       <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">line</span></code></td><td><code>IF (expr) THEN line number</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-300064.html">INPUT</a></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="kw">,</span><span class="meta">]</span> <span class="par">item</span><span class="meta">[</span>,<span class="par">item</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT item</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="kw">,</span><span class="meta">]</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT item</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-300009.html">LET</a> <small>(Numeric)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="meta">&lt;</span><span class="par">var</span> <span class="meta">|</span> <span class="par">var</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">&gt;</span> <span class="kw">=</span> <span class="par">expr</span></code></td><td><code>LET var = expr   or   var = expr (Implied LET)</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="meta">&lt;</span><span class="par">variable</span> <span class="meta">|</span> <span class="par">variable</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">&gt;</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>LET var = expr   or   var = expr (Implied LET)</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-300009.html">LET</a> <small>(String)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">expr</span></code></td><td><code>LET var = expr   or   var = expr (Implied LET)</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>LET var = expr   or   var = expr (Implied LET)</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-300009.html">LET</a> <small>(From a position of a string)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">var</span><span class="kw">(</span><span class="par">m</span><span class="kw">)</span> <span class="kw">=</span> <span class="par">expr</span></code></td><td><code>A$(5) = B$ ([1] p. 7 rule 3)</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span><span class="kw">(</span><span class="par">start</span><span class="kw">)</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>A$(5) = B$ ([1] p. 7 rule 3)</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a> <small>(Whole program)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span></code></td><td><code>LIST val1, val2</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-300001.html">LIST</a> <small>(From line to line)</small></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">val1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">val2</span><span class="meta">]</span></code></td><td><code>LIST val1, val2</code></td></tr>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">last</span><span class="meta">]</span></code></td><td><code>LIST val1, val2</code></td></tr>
   <tr><td class="name"><a href="../entries/LOMEM-300008.html">LOMEM=</a></td>
-      <td><code class="syntax"><span class="kw">LOMEM=</span> <span class="par">expr</span></code></td><td><code>LOMEM = (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">LOMEM=</span> <span class="par">address</span></code></td><td><code>LOMEM = (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-300019.html">NEXT</a></td>
       <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span><span class="meta">[</span>,<span class="par">var</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>NEXT var</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-300063.html">POKE</a></td>
@@ -831,50 +841,54 @@ PRINT A$(1,1)</code></td></tr>
       <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="kw">;</span><span class="meta">]</span><span class="meta">]</span></code></td><td><code>PRINT item(s)</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-300002.html">RUN</a> <small>(From the first line)</small></td>
       <td><code class="syntax"><span class="kw">RUN</span></code></td><td><code>RUN val1</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-300002.html">RUN</a> <small>(From a line)</small></td>
+      <td><code class="syntax"><span class="kw">RUN</span> <span class="par">line</span></code></td><td><code>RUN val1</code></td></tr>
   <tr><td class="name"><a href="../entries/TAB-300011.html">TAB</a></td>
       <td><code class="syntax"><span class="kw">TAB</span> <span class="par">expr</span></code></td><td><code>TAB (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/LEN-300028.html">LEN</a></td>
-      <td><code class="syntax"><span class="kw">LEN(</span><span class="par">var</span><span class="kw">)</span></code></td><td><code>LEN (var$)</code></td></tr>
+      <td><code class="syntax"><span class="kw">LEN(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>LEN (var$)</code></td></tr>
+  <tr><td class="name"><a href="../entries/PEEK-300061.html">PEEK</a></td>
+      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/hash-300036.html">#</a> <small>(Between numbers)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">#</span> <span class="par">b</span></code></td><td><code>expr # expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">#</span> <span class="par">right</span></code></td><td><code>expr # expr</code></td></tr>
   <tr><td class="name"><a href="../entries/hash-300036.html">#</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">#</span> <span class="par">b</span></code></td><td><code>IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">#</span> <span class="par">right</span></code></td><td><code>IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)</code></td></tr>
   <tr><td class="name"><a href="../entries/star-300031.html">*</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td><td><code>expr * expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td><td><code>expr * expr</code></td></tr>
   <tr><td class="name"><a href="../entries/plus-300029.html">+</a> <small>(Addition)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td><td><code>expr + expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>expr + expr</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-300030.html">-</a> <small>(Subtraction)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></code></td><td><code>expr - expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td><td><code>expr - expr</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-300030.html">-</a> <small>(Negation)</small></td>
-      <td><code class="syntax"><span class="kw">-</span> <span class="par">a</span></code></td><td><code>-expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">-</span> <span class="par">operand</span></code></td><td><code>-expr</code></td></tr>
   <tr><td class="name"><a href="../entries/slash-300032.html">/</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">/</span> <span class="par">b</span></code></td><td><code>expr / expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td><td><code>expr / expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-300038.html">&lt;</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td><td><code>expr &lt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>expr &lt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-eq-300040.html">&lt;=</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;=</span> <span class="par">b</span></code></td><td><code>expr &lt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;=</span> <span class="par">right</span></code></td><td><code>expr &lt;= expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;&gt;</span> <span class="par">b</span></code></td><td><code>expr &lt;&gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>expr &lt;&gt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-300035.html">=</a> <small>(Between numbers)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td><td><code>expr = expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>expr = expr</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-300035.html">=</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td><td><code>IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-300039.html">&gt;</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td><td><code>expr &gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>expr &gt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-eq-300041.html">&gt;=</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;=</span> <span class="par">b</span></code></td><td><code>expr &gt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;=</span> <span class="par">right</span></code></td><td><code>expr &gt;= expr</code></td></tr>
   <tr><td class="name"><a href="../entries/AND-300042.html">AND</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">AND</span> <span class="par">b</span></code></td><td><code>expr AND expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">AND</span> <span class="par">right</span></code></td><td><code>expr AND expr</code></td></tr>
   <tr><td class="name"><a href="../entries/MOD-300033.html">MOD</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">MOD</span> <span class="par">b</span></code></td><td><code>expr MOD expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">MOD</span> <span class="par">right</span></code></td><td><code>expr MOD expr</code></td></tr>
   <tr><td class="name"><a href="../entries/NOT-300044.html">NOT</a></td>
-      <td><code class="syntax"><span class="kw">NOT</span> <span class="par">a</span></code></td><td><code>NOT expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">NOT</span> <span class="par">operand</span></code></td><td><code>NOT expr</code></td></tr>
   <tr><td class="name"><a href="../entries/OR-300043.html">OR</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">OR</span> <span class="par">b</span></code></td><td><code>expr OR expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">OR</span> <span class="par">right</span></code></td><td><code>expr OR expr</code></td></tr>
   <tr><td class="name"><a href="../entries/Substring-300046.html">Substring</a> <small>(From a position)</small></td>
-      <td><code class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">)</span></code></td><td><code>A$(5), with A$=&#34;ABCDEFG&#34;: EFG ([1] p. 7)</code></td></tr>
+      <td><code class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">start</span><span class="kw">)</span></code></td><td><code>A$(5), with A$=&#34;ABCDEFG&#34;: EFG ([1] p. 7)</code></td></tr>
   <tr><td class="name"><a href="../entries/Substring-300046.html">Substring</a> <small>(Between two positions)</small></td>
-      <td><code class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">,</span> <span class="par">n</span><span class="kw">)</span></code></td><td><code>A$(2,6), with A$=&#34;ABCDEFG&#34;: BCDEF ([1] p. 7)</code></td></tr>
+      <td><code class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">start</span><span class="kw">,</span> <span class="par">end</span><span class="kw">)</span></code></td><td><code>A$(2,6), with A$=&#34;ABCDEFG&#34;: BCDEF ([1] p. 7)</code></td></tr>
   </tbody>
 </table>
 <h3>Forms without the manual's syntax <small>12</small></h3>
@@ -882,7 +896,7 @@ PRINT A$(1,1)</code></td></tr>
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
-  <tr><td class="name"><a href="../entries/COLOR-300075.html">COLOR=</a></td><td><code class="syntax"><span class="kw">COLOR=</span> <span class="par">expr</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/COLOR-300075.html">COLOR=</a></td><td><code class="syntax"><span class="kw">COLOR=</span> <span class="par">color</span></code></td></tr>
   <tr><td class="name"><a href="../entries/HLIN-AT-300076.html">HLIN...AT</a></td><td><code class="syntax"><span class="kw">HLIN</span> <span class="par">x1</span><span class="kw">,</span> <span class="par">x2</span> <span class="kw">AT</span> <span class="par">y</span></code></td></tr>
   <tr><td class="name"><a href="../entries/OFF-300047.html">OFF</a></td><td><code class="syntax"><span class="kw">OFF</span></code></td></tr>
   <tr><td class="name"><a href="../entries/PLOT-300074.html">PLOT</a></td><td><code class="syntax"><span class="kw">PLOT</span> <span class="par">x</span><span class="kw">,</span> <span class="par">y</span></code></td></tr>
@@ -890,27 +904,27 @@ PRINT A$(1,1)</code></td></tr>
   <tr><td class="name"><a href="../entries/HIMEM-300071.html">HIMEM</a></td><td><code class="syntax"><span class="kw">HIMEM</span></code></td></tr>
   <tr><td class="name"><a href="../entries/LOMEM-300078.html">LOMEM</a></td><td><code class="syntax"><span class="kw">LOMEM</span></code></td></tr>
   <tr><td class="name"><a href="../entries/RNDX-300066.html">RNDX</a></td><td><code class="syntax"><span class="kw">RNDX</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/USR-300053.html">USR</a></td><td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-300053.html">USR</a></td><td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">argument</span><span class="kw">)</span></code></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a></td><td><code class="syntax"><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></td><td><code class="syntax"><span class="kw">+</span> <span class="par">a</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/caret-300073.html">^</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-300029.html">+</a> <small>(Unary plus)</small></td><td><code class="syntax"><span class="kw">+</span> <span class="par">operand</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/caret-300073.html">^</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">^</span> <span class="par">right</span></code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>449</small></h2>
+<h2 id="evidence">Evidence <small>450</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">91</td><td class="num hot">3</td><td class="num"></td><td class="num"></td>      <td class="num">94</td></tr>
+<td class="num">92</td><td class="num hot">3</td><td class="num"></td><td class="num"></td>      <td class="num">95</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num">2</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">24</td><td class="num hot">11</td><td class="num">30</td><td class="num"></td>      <td class="num">65</td></tr>
+<td class="num">25</td><td class="num hot">11</td><td class="num">29</td><td class="num"></td>      <td class="num">65</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
 <td class="num"></td><td class="num hot">256</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
@@ -925,28 +939,29 @@ PRINT A$(1,1)</code></td></tr>
 <td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>94 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>95 not tested</small></h3>
 
 <ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-300009.html">LET (String) · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/hash-300036.html"># (Between strings) · a</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-300035.html">= (Between strings) · a</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-300009.html">LET (String) · expression</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/hash-300036.html"># (Between strings) · left</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-300035.html">= (Between strings) · left</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AUTO-300006.html">AUTO · val1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AUTO-300006.html">AUTO · val2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-300017.html">CALL · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-300075.html">COLOR= · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · val1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · val2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-300017.html">CALL · address</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-300075.html">COLOR= · color</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · first</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEL-300003.html">DEL · last</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · size</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · length</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · array</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · size</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · start</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · limit</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP · incr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-300020.html">GOSUB · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-300013.html">GOTO · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HIMEM-300007.html">HIMEM= · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-300020.html">GOSUB · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-300013.html">GOTO · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HIMEM-300007.html">HIMEM= · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300076.html">HLIN...AT · x1</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300076.html">HLIN...AT · x2</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/HLIN-AT-300076.html">HLIN...AT · y</a></li>
@@ -955,17 +970,17 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · condition</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-300012.html">IF...THEN (THEN a line number) · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-300064.html">INPUT · prompt</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-300064.html">INPUT · item</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · var</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-300064.html">INPUT · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · subscript</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (String) · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · m</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · val2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOMEM-300008.html">LOMEM= · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (Numeric) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (String) · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · start</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-300009.html">LET (From a position of a string) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · first</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-300001.html">LIST (From line to line) · last</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOMEM-300008.html">LOMEM= · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-300019.html">NEXT · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PLOT-300074.html">PLOT · x</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PLOT-300074.html">PLOT · y</a></li>
@@ -973,60 +988,60 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-300063.html">POKE · value</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-300010.html">PRINT · item</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-300015.html">REM · text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-300002.html">RUN (From a line) · val1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-300002.html">RUN (From a line) · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAB-300011.html">TAB · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-300024.html">ABS · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-300028.html">LEN · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-300061.html">PEEK · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-300028.html">LEN · string</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-300061.html">PEEK · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-300027.html">RND · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-300062.html">SGN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-300053.html">USR · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between strings) · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-300053.html">USR · argument</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between strings) · right</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-300045.html">( ) · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-300031.html">* · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-300031.html">* · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Addition) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Addition) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Unary plus) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Subtraction) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Subtraction) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Negation) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-300032.html">/ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-300032.html">/ · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-300038.html">&lt; · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-300038.html">&lt; · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-300040.html">&lt;= · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-300040.html">&lt;= · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-300037.html">&lt;&gt; · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-300037.html">&lt;&gt; · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between strings) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-300039.html">&gt; · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-300039.html">&gt; · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-300041.html">&gt;= · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-300041.html">&gt;= · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-300042.html">AND · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-300042.html">AND · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-300033.html">MOD · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-300033.html">MOD · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-300044.html">NOT · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-300043.html">OR · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-300043.html">OR · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-300031.html">* · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-300031.html">* · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Addition) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Addition) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Unary plus) · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Subtraction) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Subtraction) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Negation) · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-300032.html">/ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-300032.html">/ · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-300038.html">&lt; · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-300038.html">&lt; · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-300040.html">&lt;= · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-300040.html">&lt;= · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-300037.html">&lt;&gt; · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-300037.html">&lt;&gt; · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-300035.html">= (Between strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-300039.html">&gt; · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-300039.html">&gt; · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-300041.html">&gt;= · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-300041.html">&gt;= · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-300042.html">AND · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-300042.html">AND · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-300033.html">MOD · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-300033.html">MOD · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-300044.html">NOT · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-300043.html">OR · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-300043.html">OR · right</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (From a position) · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (From a position) · m</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (From a position) · start</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · m</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300073.html">^ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300073.html">^ · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · start</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) · end</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300073.html">^ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-300073.html">^ · right</a></li>
 </ul>
 <h3 id="ev-parameter_limit">Parameter limits <small>2 not tested</small></h3>
 
 <ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · size [1, 255]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-300014.html">DIM · length [1, 255]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-300063.html">POKE · value [0, 255]</a></li>
 </ul>
 <h3 id="ev-allowed_value">Allowed values <small>0 not tested</small></h3>
@@ -1051,6 +1066,7 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-300062.html">SGN → [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between numbers) → [0, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/hash-300036.html"># (Between strings) → [0, 1]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-300045.html">( ) → [-32767, 32767]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-300031.html">* → [-32767, 32767]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-300029.html">+ (Addition) → [-32767, 32767]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-300030.html">- (Subtraction) → [-32767, 32767]</a></li>
@@ -1067,8 +1083,8 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-300033.html">MOD → [-32767, 32767]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-300044.html">NOT → [0, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-300043.html">OR → [0, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (From a position)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (From a position) → (−∞, 255]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/Substring-300046.html">Substring (Between two positions) → (−∞, 255]</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/AUTO-300006.html">AUTO</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CALL-300017.html">CALL</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLR-300005.html">CLR</a></li>
@@ -1098,7 +1114,6 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SCR-300004.html">SCR</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/TAB-300011.html">TAB</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RND-300027.html">RND</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-300045.html">( )</a></li>
 </ul>
 <h3 id="ev-character_code">Character codes <small>256 not tested</small></h3>
 
@@ -1158,18 +1173,18 @@ PRINT A$(1,1)</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/APPLE1_BASIC_HUSTON.html#control">Subroutine call</a></li>
 </ul>
 
-<h2 id="features">Features <small>20</small></h2>
-<h3>Missing answers <small>3</small></h3>
+<h2 id="features">Features <small>21</small></h2>
+<h3>Missing answers <small>4</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Range of line numbers</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The body of a FOR loop is always executed at least once</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The loop variable can be changed inside the loop</a></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Range of line numbers</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The body of a FOR loop is always executed at least once</a></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">The loop variable can be changed inside the loop</a></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">String terminator character</a></td></tr></tbody>
 </table>
 <h3>Answers to verify <small>17</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Statement separator</a></td><td><code>:</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">LET keyword</a></td><td><code>Optional</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></a> ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a> NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a></small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a> The direction for negative results was not tested.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a>; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6.</span></a> The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($1A), &gt;= ($18) and &lt;&gt; ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the same in all four versions, not tested on a real machine).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Declaring the type of the variables</a></td><td><code>None</code> <small>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4, 6.</span></a> No entry of the syntax table is a type declaration (checked in the keyword table <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>There is one numeric type, the 16-bit integer.</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Statement separator</a></td><td><code>:</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">LET keyword</a></td><td><code>Optional</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></a> ("Implied LET").</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a true comparison</a></td><td><code>1</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a> NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Value produced by a false comparison</a></td><td><code>0</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a></small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How a value used as a condition is read</a></td><td><code>NONZERO</code> <small><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>: the statement after THEN is executed if the value is one; zero stops it.</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation</code> <small>The only number is the integer: the quotient is truncated <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a> The direction for negative results was not tested.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>A plain ASCII keyboard: keywords are typed letter by letter.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Five columns of eight characters <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a>; the comma moves to the next one.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Variable tab stops</a></td><td><code>No</code> <small>TAB n prints n spaces (modulo 256); it does not set tab stops.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Lowest array subscript</a></td><td><code>1</code> <small>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6.</span></a> The element A(1) is the variable A.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How string variables are stored</a></td><td><code>Declared</code> <small>DIM A$(n) sets the maximum length, from 1 to 255 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> says a shorter source is padded with blanks: the code does not do it.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($1A), &gt;= ($18) and &lt;&gt; ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the same in all four versions, not tested on a real machine).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Declaring the type of the variables</a></td><td><code>None</code> <small>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4, 6.</span></a> No entry of the syntax table is a type declaration (checked in the keyword table <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/APPLE1_BASIC_HUSTON.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>There is one numeric type, the 16-bit integer.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>2</small></h2>
@@ -1244,7 +1259,7 @@ PRINT A$(1,1)</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 </body>
 </html>

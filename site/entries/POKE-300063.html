@@ -6,8 +6,8 @@
 <title>POKE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -78,13 +78,13 @@
       <td><code class="par">address</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>The decimal address; a negative value counts from the top of memory.</td>
+      <td>Memory address.</td>
     </tr>
     <tr>
       <td><code class="par">value</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><code>[0, 255]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Between 0 and 255 inclusive.</td>
+      <td><code>0-255</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Byte to store.</td>
     </tr>
     </tbody>
   </table>
@@ -192,13 +192,13 @@
   <h4>A byte in memory <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">POKE</b> 4,64</pre>
-<figcaption>Stores 64 in location 4 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 13.</small></figcaption>
+<figcaption>Stores 64 in location 4 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>13</span></a>, p. 13.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>A negative address <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">POKE</b> -2048,55</pre>
-<figcaption>Stores 55 at the address -2048 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 13.</small></figcaption>
+<figcaption>Stores 55 at the address -2048 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>13</span></a>, p. 13.</small></figcaption>
 </figure>
 
 
@@ -230,8 +230,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -472,7 +472,21 @@ def entry_structure_blocks(d, e):
 
 
 # Actions of the statements that open or close a block: their pages always have the section Structures (rule A16)
-STRUCTURE_ACTIONS = {"FLOW_FOR", "FLOW_NEXT", "FLOW_GOSUB", "FLOW_RETURN", "FN_DEFINE", "FN_END"}
+STRUCTURE_ACTIONS = {"FLOW_FOR", "FLOW_NEXT", "FLOW_GOSUB", "FLOW_RETURN", "FLOW_ON_GOSUB", "FN_DEFINE", "FN_END"}
+
+
+def structure_required(d, e):
+    """Whether the entry must have a structure (rule A16): it has an action of a block; the definition of a function (FN_DEFINE) opens
+    a block only in the dialects that have a closing keyword (an entry with FN_END): the one-line DEF is not a structure."""
+    codes = entry_action_codes(d, e["id"]) & STRUCTURE_ACTIONS
+    if "FN_DEFINE" in codes:
+        cache = _SITE.setdefault("fn_end_dialects", {})
+        for did in d.entry_dialects[e["id"]]:
+            if did not in cache:
+                cache[did] = any("FN_END" in entry_action_codes(d, r["entry_id"]) for r in d.dialect_entries[did])
+        if not any(cache[did] for did in d.entry_dialects[e["id"]]):
+            codes = codes - {"FN_DEFINE"}
+    return bool(codes)
 
 
 def example_listing(d, code, dids):
@@ -522,7 +536,7 @@ def entry_example_groups(d, e, forms):
     def item(x):
         dids = [r["dialect_id"] for r in d.machine_dialect if r["machine_id"] == x["machine_id"] and r["dialect_id"] in all_ids] if x["machine_id"] else []
         dids = dids or all_ids
-        return {"x": x, "all": dids == all_ids, "families": fams(dids), "source": d.sources.get(x["source_id"]),
+        return {"x": x, "all": dids == all_ids and len(all_ids) > 1, "families": fams(dids), "source": d.sources.get(x["source_id"]),
                 "listing": example_listing(d, x["code"], dids), "dialogue": example_dialogue(x["code"], x["expected_result"])}
     many = len(forms) > 1
     by_form = defaultdict(list)
@@ -740,6 +754,13 @@ class SiteData:
         except sqlite3.OperationalError:      # database without operator classes
             self.operator_classes = {}
         self.type_classes = by_id(q("SELECT * FROM type_class"))
+        self.truth_values = defaultdict(dict)      # dialect_id -> {"TRUE_VALUE": value, "FALSE_VALUE": value}
+        try:
+            for r in q("SELECT dialect_id, code, value FROM v_dialect_feature_all WHERE code IN ('TRUE_VALUE', 'FALSE_VALUE')"):
+                if r["value"] not in (None, "", "None"):
+                    self.truth_values[r["dialect_id"]][r["code"]] = r["value"]
+        except sqlite3.OperationalError:
+            pass
         self.table_kinds = by_id(q("SELECT * FROM table_kind"))
         self.data_types = by_id(q("SELECT * FROM data_type"))
         self.sources = by_id(q("SELECT * FROM source"))
@@ -1139,6 +1160,24 @@ class SiteData:
 # ---------------------------------------------------------------------
 # Page contexts
 # ---------------------------------------------------------------------
+def limit_text(minimum, maximum, min_inc=1, max_inc=1):
+    """Allowed values of a parameter (rule A8): "0-9" for whole bounds that belong to the range, otherwise with the signs
+    (>= 1, x < 5, 0 < x <= 1); never the brackets of the mathematics."""
+    if minimum is None and maximum is None:
+        return None
+    f = lambda v: "%g" % v
+    whole = lambda v: v is None or float(v).is_integer()
+    if minimum is not None and maximum is not None:
+        if minimum == maximum:
+            return f(minimum)
+        if min_inc and max_inc and whole(minimum) and whole(maximum):
+            return ("%s-%s" if minimum >= 0 else "%s to %s") % (f(minimum), f(maximum))
+        return "%s %s x %s %s" % (f(minimum), "\u2264" if min_inc else "<", "\u2264" if max_inc else "<", f(maximum))
+    if minimum is not None:
+        return "%s %s" % ("\u2265" if min_inc else ">", f(minimum))
+    return "%s %s" % ("\u2264" if max_inc else "<", f(maximum))
+
+
 def interval(minimum, maximum, min_inc=1, max_inc=1):
     if minimum is None and maximum is None:
         return None
@@ -1213,6 +1252,33 @@ def keyword_unimplemented(d, did):
 COVER_ORDER = {"ENTRY": 0, "PROCEDURE": 1, "FIRMWARE": 2}
 
 
+def returns_line(d, e, f, rtype):
+    """Line "Returns:" of the Syntax section (rule of 2026-12-14): functions and operators only. Relational and logical operators:
+    fixed text with the true and false values of each dialect; the others: type of the dialect and, if recorded, the range."""
+    if d.categories[e["category_id"]]["name"] not in ("Function", "Operator"):
+        return None
+    oc = d.operator_classes.get(f.get("operator_class_id"))
+    relation = bool(oc and oc["code"] in ("RELATIONAL", "LOGICAL"))
+    if f.get("returns_value", 1) == 0:                  # no value: TAB, SPC, AT; relations that exist only in the condition of IF
+        return {"kind": "no_value", "in_if": relation}
+    if relation:
+        groups = {}
+        for did in d.entry_dialects[e["id"]]:
+            tv = d.truth_values.get(did, {})
+            groups.setdefault((tv.get("TRUE_VALUE"), tv.get("FALSE_VALUE")), []).append(d.dialects[did])
+        out = []
+        for (t, fl), dias in groups.items():
+            out.append({"true": t, "false": fl, "dialects": [dialect_name(x) for x in dias] if len(groups) > 1 else []})
+        return {"kind": "truth", "groups": out}
+    if not rtype:
+        return {"kind": "missing"}
+    tc = d.type_classes.get(rtype["type_class_id"])
+    rng = limit_text(f["return_min"], f["return_max"], f["return_min_inclusive"], f["return_max_inclusive"])
+    if not rng and tc and tc["code"] == "STRING":
+        rng = "Maximum length: %s characters" % rtype["max_length"] if rtype["max_length"] else "Any length"
+    return {"kind": "type", "type": rtype, "range": rng}
+
+
 def entry_context(d, e):
     active_dialects = [d.dialects[x] for x in d.entry_dialects[e["id"]]]
 
@@ -1245,7 +1311,7 @@ def entry_context(d, e):
                 "kinds": [d.parameter_kinds[k] for k in d.parameter_node_kinds[p["id"]]],
                 "construct": d.constructs.get(p["construct_type_id"]),
                 "table": d.table_kinds.get(p["table_kind_id"]),
-                "limits": [{"text": interval(l["minimum"], l["maximum"], l["min_inclusive"], l["max_inclusive"]),
+                "limits": [{"text": limit_text(l["minimum"], l["maximum"], l["min_inclusive"], l["max_inclusive"]),
                             "machine": d.machines.get(l["machine_id"]), "notes": l["notes"],
                             "evidence": l.get("evidence")}
                            for l in d.limits[p["id"]]],
@@ -1304,6 +1370,7 @@ def entry_context(d, e):
             "source": d.sources.get(f["source_id"]),
             "rtype": rtype,
             "rtype_class": d.type_classes.get(rtype["type_class_id"]) if rtype else None,
+            "returns": returns_line(d, e, f, rtype),
             "ret": interval(f["return_min"], f["return_max"], f["return_min_inclusive"], f["return_max_inclusive"]),
             "op_class": d.operator_classes.get(f.get("operator_class_id")),
             "feature_returns": [n for n in feature_notes if n["target"] == "RETURN" and n["form_id"] == f["id"]],
@@ -1345,7 +1412,7 @@ def entry_context(d, e):
 
     structures = entry_block_structures(d, e)
     structure_blocks = entry_structure_blocks(d, e)
-    structure_gap = not structure_blocks and bool(entry_action_codes(d, e["id"]) & STRUCTURE_ACTIONS)
+    structure_gap = not structure_blocks and structure_required(d, e)
     references = []          # kind SEE_ALSO only: the block structures are in block_structure
     if SHOW_MANUAL_REFERENCES:
         for r in d.references:
@@ -1355,6 +1422,7 @@ def entry_context(d, e):
                 references.append(("See also", d.entries[r["entry_id"]]))
     shown = {x["id"] for _, x in references} | {x["id"] for st in structures for part in st["parts"] for x, _f in part["items"]}
     same_action, same_action_more = related_by_action(d, e, shown)
+    action_sets = action_set_groups(d, e, shown | {r["entry"]["id"] for r in same_action}, {r["entry"]["name"].upper() for r in same_action})
 
     example_groups = entry_example_groups(d, e, forms)
     sources = []
@@ -1385,6 +1453,7 @@ def entry_context(d, e):
         "references": references,
         "same_action": same_action,
         "same_action_more": same_action_more,
+        "action_sets": action_sets,
         "example_groups": example_groups,
         "sources": sources,
         "tables": entry_tables(d, e, active_dialects),
@@ -1476,6 +1545,47 @@ def related_by_action(d, e, exclude):
                 found[o] = sorted(shared)[0]
     rows = sorted(({"entry": d.entries[o], "action": a} for o, a in found.items()), key=lambda x: x["entry"]["name"].upper())
     return rows[:RELATED_LIMIT], max(0, len(rows) - RELATED_LIMIT)
+
+
+def action_set_groups(d, e, exclude, exclude_names=()):
+    """Related entries (rule A15b): for each set of actions (action_collection) that holds an action of this entry, the entries of the
+    same dialect whose action is in the set (not this one, not those already shown), alphabetical, at most RELATED_LIMIT.
+    Group: {"name", "rows": [{"entry", "action"}]}."""
+    try:
+        sets = d.q("SELECT c.id, c.name, a.code FROM action_collection c JOIN action_collection_member m ON m.collection_id = c.id "
+                   "JOIN action a ON a.id = m.action_id ORDER BY c.id, m.position")
+    except sqlite3.OperationalError:          # database without the sets
+        return []
+    by_set = defaultdict(lambda: {"name": None, "codes": []})
+    for r in sets:
+        by_set[r["id"]]["name"] = r["name"]
+        by_set[r["id"]]["codes"].append(r["code"])
+    mine = entry_action_codes(d, e["id"])
+    out, used = [], set(exclude) | {e["id"]}
+    names = set(exclude_names) | {e["name"].upper()}
+    for g in by_set.values():
+        if not mine & set(g["codes"]):
+            continue
+        found = {}
+        for did in d.entry_dialects[e["id"]]:
+            for r in d.dialect_entries[did]:
+                o = r["entry_id"]
+                if o in used or o in found or d.entries[o]["name"].upper() in names:
+                    continue
+                shared = set(g["codes"]) & entry_action_codes(d, o)
+                if shared:
+                    found[o] = sorted(shared)[0]
+        rows, seen = [], set()
+        for x in sorted(({"entry": d.entries[o], "action": a} for o, a in found.items()), key=lambda x: x["entry"]["name"].upper()):
+            if x["entry"]["name"].upper() not in seen:       # an entry of the same name in another dialect counts once
+                seen.add(x["entry"]["name"].upper())
+                rows.append(x)
+        rows = rows[:RELATED_LIMIT]
+        if rows:
+            out.append({"name": g["name"], "rows": rows})
+            used |= {r["entry"]["id"] for r in rows}
+            names |= {r["entry"]["name"].upper() for r in rows}
+    return out
 
 
 def split_notes(text):
@@ -1623,6 +1733,32 @@ def dialect_has_table(d, kind, dia):
     return not (states and all(x["status"] == "NOT_APPLICABLE" for x in states))
 
 
+MACHINE_TABLE_PANELS = {"FIRMWARE_COMMANDS": "firmware"}
+
+
+def monitor_row(d, action_rows, dialects, machine=None):
+    """Row "Monitor" of the tables (user rule of 2026-12-14): the action SYS_MONITOR points to the section of the firmware that is the
+    monitor (form_action.firmware_id / procedure_action.firmware_id), not to the table of the machine. No firmware recorded: gap."""
+    fws, seen = [], set()
+    for r in action_rows:
+        fid = r.get("firmware_id") if hasattr(r, "get") else None
+        if fid and fid not in seen:
+            seen.add(fid)
+            fw = d.firmwares.get(fid)
+            if not fw:
+                continue
+            cands = [machine] if machine else [d.machines[x["machine_id"]] for dia in dialects for x in d.dialect_machines(dia["id"])]
+            mids = {fw["machine_id"]} if fw.get("machine_id") else set()
+            if fw.get("hardware_module_id"):
+                try:
+                    mids |= {x["machine_id"] for x in d.q("SELECT machine_id FROM v_machine_module WHERE hardware_module_id = ?", fw["hardware_module_id"])}
+                except sqlite3.OperationalError:
+                    pass
+            host = next((m for m in cands if m["id"] in mids), None) or (d.machines.get(fw["machine_id"]) if fw.get("machine_id") else None)
+            fws.append({"name": fw["name"], "machine": host, "anchor": "fw-" + fw["code"]})
+    return {"k": {"name": "Monitor", "code": "MONITOR"}, "why": ["action SYS_MONITOR"], "monitor": fws}
+
+
 def entry_tables(d, e, dialects):
     """Tables of the dialects used by the entry (view v_entry_table_kind), in the order of table_kind (rule A12): for each table
     the dialects that have it grouped by family; the reason is given only when it is an action."""
@@ -1637,16 +1773,62 @@ def entry_tables(d, e, dialects):
         else:
             why[r["table_kind_id"]]
     out = []
+    monitor_kinds = {r["table_kind_id"] for r in rows if r["rule"] == "ACTION" and r["detail"] == "SYS_MONITOR"}
+    monitor_done = False
     for kid in sorted(why, key=lambda k: d.table_kinds[k]["position"]):
         k = d.table_kinds[kid]
+        if kid in monitor_kinds and len(why[kid]) == 1:          # reached only through SYS_MONITOR: row Monitor
+            if not monitor_done:
+                monitor_done = True
+                acts = [fa for f in d.entry_forms[e["id"]] for fa in d.form_actions[f["id"]]
+                        if d.actions[fa["action_id"]]["code"] == "SYS_MONITOR"]
+                out.append(dict(monitor_row(d, acts, dialects), panel="tables", families=[], machines=[], machine_panel="", all=False, n=0))
+            continue
         has = [x for x in dialects if dialect_has_table(d, k, x)]
         fams = {}
         for x in has:
             fams.setdefault(x["name"], []).append(x)
         families = [(name, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m], len(m) == 1)
                     for name, m in fams.items()]
+        machines = []
+        if k["scope"] == "MACHINE":          # rule A12b: the tables of the machines of the dialects
+            for x in dialects:
+                for r in d.dialect_machines(x["id"]):
+                    st = d.table_status.get((k["id"], "M", r["machine_id"]))
+                    m = d.machines[r["machine_id"]]
+                    if not (st and st["status"] == "NOT_APPLICABLE") and m not in machines:
+                        machines.append(m)
         out.append({"k": k, "why": sorted(why[kid]), "panel": TABLE_PANELS.get(k["code"], "tables"), "families": families,
+                    "machines": machines, "machine_panel": MACHINE_TABLE_PANELS.get(k["code"], ""),
                     "all": len(has) == len(dialects) and len(dialects) > 1, "n": len(has)})
+    return out
+
+
+def procedure_tables(d, p, dia, machine):
+    """Tables that a procedure brings in through its actions (action_table_kind): the action SYS_MONITOR gives the row Monitor (link to
+    the firmware section, A12c); the others the tables of the machines (rule A12b); a machine declared not applicable is left out."""
+    try:
+        rows = d.q("SELECT DISTINCT atk.table_kind_id, a.code FROM procedure_action pa JOIN action a ON a.id = pa.action_id "
+                   "JOIN action_table_kind atk ON atk.action_id = pa.action_id WHERE pa.procedure_id = ? ORDER BY atk.table_kind_id", p["id"])
+    except sqlite3.OperationalError:
+        return []
+    out = []
+    for kid in dict.fromkeys(r["table_kind_id"] for r in rows):
+        k = d.table_kinds[kid]
+        codes = sorted({r["code"] for r in rows if r["table_kind_id"] == kid})
+        if codes == ["SYS_MONITOR"]:
+            acts = [x for x in d.procedure_actions[p["id"]] if d.actions[x["action_id"]]["code"] == "SYS_MONITOR"]
+            out.append(monitor_row(d, acts, [dia], machine))
+            continue
+        if k["scope"] != "MACHINE":
+            continue
+        cands = [machine] if machine else [d.machines[r["machine_id"]] for r in d.dialect_machines(dia["id"])]
+        ms = []
+        for m in cands:
+            st = d.table_status.get((kid, "M", m["id"]))
+            if not (st and st["status"] == "NOT_APPLICABLE") and m not in ms:
+                ms.append(m)
+        out.append({"k": k, "why": ["action " + ", ".join(codes)], "machines": ms, "machine_panel": MACHINE_TABLE_PANELS.get(k["code"], "")})
     return out
 
 
@@ -2032,7 +2214,8 @@ def dialect_context(d, dia):
         p = d.procedures[r["procedure_id"]]
         procedures.append({"p": p, "steps": d.steps[p["id"]], "machine": d.machines.get(r["machine_id"]),
                            "source": d.sources.get(p["source_id"]),
-                           "actions": [(d.actions[x["action_id"]], x) for x in d.procedure_actions[p["id"]]]})
+                           "actions": [(d.actions[x["action_id"]], x) for x in d.procedure_actions[p["id"]]],
+                           "tables": procedure_tables(d, p, dia, d.machines.get(r["machine_id"]))})
     procedures.sort(key=lambda x: (x["p"]["name"].upper(), x["p"]["id"]))
     # screen codes: for each machine that hosts the dialect, the glyph shown by each code of video memory
     # (one grid per character set of the machine; without glyphs, only the glyph number)
@@ -3403,6 +3586,8 @@ def main():
                                  "prev": order[i - 1] if i > 0 else None,
                                  "next": order[i + 1] if i + 1 < len(order) else None})
     for e in d.entries.values():
+        if e.get("operation") == "REMOVE":          # an entry removed by a higher layer has no page (no form, no description of its own)
+            continue
         write_page(entry_url(e), "entry.html", nav=nav[e["id"]], nav_rows=nav_rows(nav[e["id"]]), **entry_context(d, e))
     write_page("actions.html", "actions.html", **actions_context(d))
     if L:

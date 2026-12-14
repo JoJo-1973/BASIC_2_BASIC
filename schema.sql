@@ -1065,6 +1065,9 @@ CREATE TABLE syntax_form (
     source_id             INTEGER REFERENCES source(id),
     page                  TEXT,
     -- returned value (functions, operators, system variables)
+    -- 0 = the function produces an effect (output, cursor movement: TAB, SPC) and returns no value: the site writes
+    -- "Returns: no value"; return_type_id and return_min/max must then be empty (view v_returns_value_problem).
+    returns_value         INTEGER NOT NULL DEFAULT 1 CHECK (returns_value IN (0,1)),
     return_type_id        INTEGER REFERENCES data_type(id),
     return_min            REAL,
     return_max            REAL,
@@ -1435,6 +1438,9 @@ CREATE TABLE form_action (
     action_id   INTEGER NOT NULL REFERENCES action(id),
     coverage    TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
     notes       TEXT,                             -- e.g. 'relative coordinates'
+    -- Only for the action SYS_MONITOR: the firmware (kind MONITOR) that the statement starts; the site links to its
+    -- section of the machine page. NULL = not recorded (gap). See v_monitor_link_problem / v_monitor_link_gap.
+    firmware_id INTEGER REFERENCES firmware(id),
     PRIMARY KEY (form_id, action_id)
 ) STRICT;
 
@@ -2031,6 +2037,8 @@ CREATE TABLE procedure_action (
     action_id     INTEGER NOT NULL REFERENCES action(id),
     coverage      TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
     notes         TEXT,
+    -- Only for the action SYS_MONITOR: the firmware (kind MONITOR) that the procedure starts (see form_action).
+    firmware_id   INTEGER REFERENCES firmware(id),
     PRIMARY KEY (procedure_id, action_id)
 ) STRICT;
 CREATE INDEX idx_procedure_action_action ON procedure_action(action_id);
@@ -2783,3 +2791,26 @@ GROUP BY c.id HAVING COUNT(m.action_id) > 10 OR COUNT(m.action_id) < 2;
 CREATE VIEW v_entry_no_errors_problem AS
 SELECT e.id AS entry_id, e.name FROM entry e
 WHERE e.no_errors = 1 AND EXISTS (SELECT 1 FROM entry_error x WHERE x.entry_id = e.id);
+
+-- Must be empty: a form that returns no value but has a returned type or range.
+CREATE VIEW v_returns_value_problem AS
+SELECT f.id AS form_id, e.name FROM syntax_form f JOIN entry e ON e.id = f.entry_id
+WHERE f.returns_value = 0 AND (f.return_type_id IS NOT NULL OR f.return_min IS NOT NULL OR f.return_max IS NOT NULL);
+
+-- Must be empty: firmware_id on an action other than SYS_MONITOR, or a firmware that is not a monitor.
+CREATE VIEW v_monitor_link_problem AS
+SELECT 'FORM' AS owner, fa.form_id AS id, a.code AS action_code, fa.firmware_id
+FROM form_action fa JOIN action a ON a.id = fa.action_id LEFT JOIN firmware f ON f.id = fa.firmware_id
+WHERE fa.firmware_id IS NOT NULL AND (a.code <> 'SYS_MONITOR' OR f.kind <> 'MONITOR')
+UNION ALL
+SELECT 'PROCEDURE', pa.procedure_id, a.code, pa.firmware_id
+FROM procedure_action pa JOIN action a ON a.id = pa.action_id LEFT JOIN firmware f ON f.id = pa.firmware_id
+WHERE pa.firmware_id IS NOT NULL AND (a.code <> 'SYS_MONITOR' OR f.kind <> 'MONITOR');
+
+-- Data gap: SYS_MONITOR with no firmware recorded.
+CREATE VIEW v_monitor_link_gap AS
+SELECT 'FORM' AS owner, fa.form_id AS id FROM form_action fa JOIN action a ON a.id = fa.action_id
+WHERE a.code = 'SYS_MONITOR' AND fa.firmware_id IS NULL
+UNION ALL
+SELECT 'PROCEDURE', pa.procedure_id FROM procedure_action pa JOIN action a ON a.id = pa.action_id
+WHERE a.code = 'SYS_MONITOR' AND pa.firmware_id IS NULL;

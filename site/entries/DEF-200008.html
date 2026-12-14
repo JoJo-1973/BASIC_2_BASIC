@@ -6,8 +6,8 @@
 <title>DEF · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -91,7 +91,7 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">letter</span><span class="lit">(</span><span class="par">argument</span><span class="lit">)</span> <span class="kw">=</span> <span class="par">formula</span></pre>
+  <pre class="syntax"><span class="kw">DEF</span> <span class="kw">FN</span><span class="par">name</span><span class="lit">(</span><span class="par">argument</span><span class="lit">)</span> <span class="kw">=</span> <span class="par">expression</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 13</span></a>, p. 13:
     <code>DEF FNC(Z) = Z↑3 + 2.7*Z</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
@@ -102,22 +102,22 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">letter</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">name</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>function letter</td>
       <td>Whole range</td>
-      <td>A to Z: up to 26 functions.</td>
+      <td>Name of the function.</td>
     </tr>
     <tr>
       <td><code class="par">argument</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>variable</td>
       <td>Whole range</td>
-      <td>Used only for the definition; the manual says not to use it elsewhere in the program.</td>
+      <td>Dummy argument.</td>
     </tr>
     <tr>
-      <td><code class="par">formula</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">expression</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
-      <td>Any formula containing the argument; on one line.</td>
+      <td>Definition.</td>
     </tr>
     </tbody>
   </table>
@@ -163,8 +163,7 @@
   </tbody>
 </table>
 
-<h2>Structures</h2>
-<p><span class="tag warning">structure not recorded</span></p>
+
 <h2>Errors</h2>
 <table class="entry-errors">
   <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
@@ -186,7 +185,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Loops and subroutines in memory<br><small>action FN_DEFINE</small></td>
@@ -207,7 +206,7 @@
 40 <b class="kw">PRINT</b> FNS(30), FNL(100)
 50 <b class="kw">END</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">.5            2</samp></pre><figcaption>Lines 10-30 are in the manual. <small>Source: BASIC Instruction Manual, May 1964 (First Draft), 13.</small></figcaption>
+<samp class="answer">.5            2</samp></pre><figcaption>Defines the sine of an angle in degrees and the common logarithm, then calls both. <small>Source: <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>13</span></a>, p. 13.</small></figcaption>
 </figure>
 
 
@@ -251,8 +250,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

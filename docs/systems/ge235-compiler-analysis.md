@@ -1,5 +1,5 @@
 ---
-owner: chat "Dartmouth" (GE-235 work; consolidated by "Documentazione" 2026-12-06)
+owner: chat "Disassemblatore GE-235" (consolidated by "Documentazione" 2026-12-06)
 scope: findings from the compiler listing (BA-1..BA-3) and from the disassembly of BASICCOMPILER.TRU: tables, object vs listing, limits mechanism, error map
 status: draft
 last_review: 2026-12-06

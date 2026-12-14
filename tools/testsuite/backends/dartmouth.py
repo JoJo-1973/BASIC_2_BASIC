@@ -12,8 +12,9 @@ Contract: see tools/testsuite/backends/zx80.py and tests/PROCEDURE.md ("Paste ex
   program line gives ILLEGAL INSTRUCTION / ILLEGAL NUMBER). The whole session is saved with the Print of DTSS-Win in one log and
   `--compare` reads that log. There is no RUN.TXT.
 - left out: examples already `verified` (they were run on DTSS-Win: that is what verified means); the same program in several
-  editions is exported once (the first edition that has it). The number Tnnn follows the order of the examples in the data:
-  export and compare must be run on the same data (INDEX.md records the key of every Tnnn).
+  editions is exported once (the first edition that has it). The number Tnnn is stable: a program keeps its name (tests/dartmouth/names.json, written by --export),
+  a new program takes the next number, a name is never reused (adding, removing or verifying examples does not shift the names)
+  (INDEX.md records the key of every Tnnn).
 - expectations: the `expected` text of the example (INFERRED: written from the manuals, not from DTSS-Win); an example with
   no `expected`, or that needs INPUT, is an observation. A line `...` in the expected text stands for any number of lines.
 - reading the log (format of data/sources/dartmouth/DTSS-Win_LOG_sample.txt, md5 46d55860): a block starts at the line
@@ -31,6 +32,8 @@ Contract: see tools/testsuite/backends/zx80.py and tests/PROCEDURE.md ("Paste ex
   compilation, the later ones repeat; the line numbers of repeated messages are not read).
 - cannot do: anything beyond the text of the terminal (timing, the typewriter glyphs).
 """
+import json
+import os
 import re
 
 NAME_RE = re.compile(r"^\s*OLD(?:\s+PROGRAM\s+NAME--\s*|\s+)(T\d{3})\s*$", re.I)    # "OLD PROGRAM NAME--T001" or "OLD T001"
@@ -60,18 +63,53 @@ class Backend:
         return [], ""
 
     # ---- names and selection
+    NAMES_FILE = ("tests", "dartmouth", "names.json")
+
+    @staticmethod
+    def _key(c):
+        """The program as it is pasted (the up arrow is written ^): the key of its name."""
+        return "\n".join(x.replace("\u2191", "^") for x in c["lines"])
+
+    def _load_names(self):
+        """{program text: Tnnn}, kept in tests/dartmouth/names.json: a program keeps its name when examples are added, removed or
+        verified, and a name is never reused; a new program takes the number after the highest one (`--export` saves it)."""
+        if getattr(self, "_names", None) is None:
+            path = os.path.join(self.root, *self.NAMES_FILE)
+            data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"programs": {}}
+            self._names = {text: name for name, text in data["programs"].items()}
+            self._next = max([int(n[1:]) for n in data["programs"]] + [0]) + 1
+            self._added = False
+        return self._names
+
     def _owners(self, cases):
-        """({id: name}, [case that owns each name]) : verified examples left out, identical programs once."""
-        names, owners, by_code = {}, [], {}
+        """({id: name}, [case that owns each name]): verified examples left out, identical programs once, names stable."""
+        known = self._load_names()
+        names, owners, seen = {}, [], set()
         for c in cases:
             if c.get("verified"):
                 continue
-            code = "\n".join(c["lines"])
-            if code not in by_code:
+            key = self._key(c)
+            if key not in known:
+                known[key] = "T%03d" % self._next
+                self._next += 1
+                self._added = True
+            if key not in seen:
+                seen.add(key)
                 owners.append(c)
-                by_code[code] = "T%03d" % len(owners)
-            names[c["id"]] = by_code[code]
+            names[c["id"]] = known[key]
         return names, owners
+
+    def paste_names_save(self):
+        """Called by --export: writes the names of the new programs to tests/dartmouth/names.json."""
+        known = self._load_names()
+        if not self._added:
+            return
+        path = os.path.join(self.root, *self.NAMES_FILE)
+        data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"note": "", "programs": {}}
+        data["programs"] = {name: text for text, name in sorted(known.items(), key=lambda kv: kv[1])}
+        open(path + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(data, indent=1, ensure_ascii=False))
+        os.replace(path + ".new", path)
+        self._added = False
 
     def paste_cases(self, cases, machine=None):
         names, owners = self._owners(cases)
@@ -162,6 +200,8 @@ class Backend:
                 if m:
                     cur = m.group(1).upper()
                     blocks[cur] = []
+                elif re.match(r"^\s*OLD\b", l, re.I):
+                    cur = None                      # a mistyped OLD (`OLD T 257`) ends the block: its later RUN is not the run of the program before
                 elif cur is not None:
                     blocks[cur].append(l)
             got = {name: self._output(b) for name, b in blocks.items()}

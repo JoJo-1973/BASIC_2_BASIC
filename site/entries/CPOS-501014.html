@@ -6,8 +6,8 @@
 <title>CPOS · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -83,7 +83,7 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">CPOS</span> <span class="kw">(</span><span class="par">row</span><span class="kw">,</span> <span class="par">column</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. p. 105</span></a>, p. p. 105:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 105</span></a>, p. 105:
     <code>CPOS (expr, expr)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
@@ -95,14 +95,14 @@
     <tr>
       <td><code class="par">row</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><code>[0, 23]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Row, 0 to 23.</td>
+      <td><code>0-23</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Row of the text cursor position.</td>
     </tr>
     <tr>
       <td><code class="par">column</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><code>[0, 39]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Column, 0 to 39.</td>
+      <td><code>0-39</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Column of the text cursor position.</td>
     </tr>
     </tbody>
   </table>
@@ -141,7 +141,7 @@
         <td><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span></td>
       </tr>
       <tr>
-        <td><code>PRINT</code><br><small>TAB(n)</small></td>
+        <td><code>PRINT</code> <small>(Items)</small><br><small>TAB(n)</small></td>
         <td><span class="fam"><a href="../entries/PRINT-200062.html">Dartmouth BASIC 4th Edition</a></span></td>
       </tr>
       <tr>
@@ -181,13 +181,13 @@
       <td>Wrong number of ARGUMENTS in POKE statement <span class="tag warning">to verify</span></td></tr>
   <tr><td>29</td>
       <td><code>ERR CODE 29</code></td>
-      <td>Wrong number of arguments (the message of the manual speaks of POKE). <span class="tag warning">to verify</span></td></tr>
+      <td>Wrong number of arguments (the message speaks of POKE). <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>ROM: the handler raises error 29, whose manual text mentions POKE (shared code).</li></ol>
+<ol class="form-notes"><li>ROM: the handler raises error 29, whose message text mentions POKE <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> (shared code).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Place the cursor <span class="tag warning">to verify</span></h4>
@@ -248,8 +248,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

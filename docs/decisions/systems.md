@@ -1,6 +1,6 @@
 ---
 owner: chat "Documentazione"
-scope: Systems: decisions and facts of each machine and dialect (decisions D-0020 to D-0135 moved from docs/DECISIONS.md, one line each)
+scope: Systems: decisions and facts of each machine and dialect (decisions D-0020 to D-0166 moved from docs/DECISIONS.md, one line each)
 status: stable
 last_review: 2026-12-12
 cap: 15 KB
@@ -42,3 +42,12 @@ D-0117 | 2026-12-06 | Casio FX-700P | rule G7 of STYLE_SITE applied to the FX-70
 D-0122 | 2026-12-06 | Casio FX-700P | rule G10 of STYLE_SITE applied to the FX-700P data: what the computer displays or answers is written between double braces ({{ERR 2}}, {{42}}, ...), 15 texts of data/fx700p.py; no value changed; a rebuild is needed | docs/systems/fx700p.md
 D-0123 | 2026-12-06 | Dartmouth | rules G7 and G10 applied to the firmware texts of the GE-225/235/635; S is a reserved character only in the Datanet-30 executive of 1965 (listing [12] line 1310); in the October 1964 executive and the GE-635 it is only a key pressed while the computer types (a line with S alone not verified) | data/dartmouth.py
 D-0135 | 2026-12-11 | Dartmouth | dialect names follow M20: Dartmouth BASIC (1st Edition) to (4th Edition), firmware Datanet-30 Executive (1965); the layer names are not renamed until Interfaccia says they are shown; authors added to three sources (G13) | data/dartmouth.py
+D-0153 | 2026-12-12 | COMX-35 | POUT and TOUT are official entries of COMX BASIC V1.00: POUT searches a printer ROM card (action SYS_CARD_START, error 62 tested), TOUT has no visible effect as a direct command and hangs in a program line (tested) | docs/systems/comx35.md
+D-0154 | 2026-12-13 | COMX-35 | new dialect COMX35_BASIC_V104 (COMX BASIC V1.04, High Speed Direct Connect) in data/comx35_v104.py: BAUD replaces TOUT, serial PSAVE/PLOAD/DSAVE/DLOAD (inferred); the four COMX-35 dialect names follow the name + version rule; V1.01-V1.03 are versions of V1.00 | docs/systems/comx35.md
+D-0155 | 2026-12-12 | user | the title of the ZX80 dialect is "Sinclair ZX80 BASIC (4K)" (source: Appendix II "4K BASIC FOR ZX-80" of the ZX80 Operating Manual; "4K ROM" dropped, rule of docs/schema/levels-and-dialects.md) | docs/systems/zx80.md
+D-0156 | 2026-12-12 | Dartmouth | firmware storage commands use DISK_PROG_SAVE, DISK_PROG_LOAD, DOS_DELETE, DOS_DIRECTORY and DOS_RENAME; the TAPE command of the GE-635 (paper tape, not disk) uses TAPE_PROG_LOAD | docs/systems/dartmouth-actions.md
+D-0160 | 2026-12-11 | Altair | the two tape images of the Altair sources carry author "Micro-Soft (software)" plus the image provider; year 1975 is the year of the software, the date of the image files is to verify (G13) | data/altair.py
+D-0162 | 2026-12-12 | Apple I | Replica 1: year 2003, medium of its dialect ROM, no cassette interface and no ACI firmware; its monitor is the same ROM as the Apple-1's (statement of the editor, source not read by Claude) and belongs to the hardware module APPLE1_MONITOR_ROM (kind ROM, built in on both machines); supersedes the "Replica 1 empty" of D-0079 | docs/systems/apple1-hardware.md
+D-0163 | 2026-12-12 | Apple I | the ACI storage commands and procedures use TAPE_MEMORY_SAVE and TAPE_MEMORY_LOAD (TAPE_SAVE and TAPE_LOAD are no longer used by Apple I) | docs/systems/apple1.md
+D-0164 | 2026-12-12 | Apple I | sources without author or year (ACI disassembly page, disassemblies of BASIC): author "Unknown" and "year not stated" in the notes (G13) | docs/systems/apple1.md
+D-0166 | 2026-12-04 | Apple I | the Unicode names of the Apple I glyphs were checked against Unicode 18.0.0: no difference | docs/systems/apple1.md

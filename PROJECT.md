@@ -24,10 +24,11 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 | Documentazione | `PROJECT.md`, `docs/` (except the dossiers below), `tools/docs_*.py` |
 | Organizzazione del database | `schema.sql`, `data/base.sql`, `build_database.py`, `rebuild_all.py`, `docs/schema/` |
 | ZX80-ZX81 | `data/zx80.py`, data/zx81.py (to be written, id block 600000), `data/sources/zx80/`, `tests/zx80/`, `tools/z80/`, `docs/systems/zx80.md`, docs/systems/zx81.md (to be written) |
-| Casio FX-700P | `data/fx700p.py`, `data/sources/fx700p/`, `tests/fx700p/`, `docs/systems/fx700p.md` |
+| Casio FX-700P | `data/fx700p.py`, `data/sources/fx700p/`, `tests/fx700p/`, `docs/systems/fx700p.md`, `docs/systems/fx700p-codes-and-memory.md` |
 | Interfaccia web | `build_site.py`, `templates/`, `static/`, `render_syntax.py`, `docs/STYLE_SITE.md`, `tests/site_rules.py` |
 | Tassonomia | `taxonomy/`, `data/sources/lineage/*.csv`, `data/lineage.py` |
-| Dartmouth | `data/dartmouth.py`, `tools/gecos/`, `data/sources/dartmouth/`, dossier `docs/systems/dartmouth*.md`, `ge235*.md` |
+| Dartmouth | `data/dartmouth.py`, `data/sources/dartmouth/`, dossier `docs/systems/dartmouth*.md` |
+| Disassemblatore GE-235 | `tools/gecos/`, `tests/dartmouth/emulator/`, dossier `docs/systems/ge235*.md` (`tests/dartmouth/EMULATOR_COMPARE.md` is kept by Test) |
 | COMX-35 | `data/comx35*.py`, `data/sources/comx35/`, `docs/systems/comx35.md` |
 | Apple I, Altair | `data/apple1.py`, `data/altair.py`, their `data/sources/` folders and dossiers |
 | GitHub/SQL | `data/sources/` as a whole (what is kept, what is public), `.gitignore`, `.gitattributes`, repository and GitHub Pages; each system chat keeps writing its own subfolder |
@@ -43,7 +44,7 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 | Task | Read |
 |---|---|
 | A new dialect or machine | `docs/rules/extraction-checklist.md`, `docs/rules/id-blocks.md`, `docs/rules/data-generators.md`, `docs/schema/levels-and-dialects.md`, `docs/schema/fixed-tables.md` |
-| Entries, syntax, actions, examples | `docs/schema/syntax-forms-types-tree.md`, `docs/schema/features-and-examples.md`, `docs/schema/lexicon-and-syntax.md`, `docs/schema/operators-keywords-notation.md` |
+| Entries, syntax, actions, examples | `docs/schema/syntax-forms-types-tree.md`, `docs/schema/parameter-types-and-returns.md`, `docs/schema/features-and-examples.md`, `docs/schema/lexicon-and-syntax.md`, `docs/schema/operators-keywords-notation.md` |
 | Entry usage, implemented flag | `docs/schema/entry-usage-and-implementation.md` |
 | Keyboard, control codes, glyphs, Unicode, colours | `docs/schema/keyboard-codes.md`, `control-codes.md`, `character-sets-and-glyphs.md`, `unicode.md`, `colour-and-palettes.md` |
 | Variables and types | `docs/schema/variable-types-and-base-marks.md` |

@@ -96,11 +96,11 @@ CARD_FORMS = [  # tree, orig, title, descr, page, actions
 FORM_ERRORS = {1: ["EXP_EMPTY_SLOT", "EXP_SYNTAX_ERROR"], 2: ["EXP_NO_THERMAL_PRINTER_CARD"], 3: ["EXP_NO_PRINTER_CARD"],
                4: ["EXP_NO_RAM_CARD"], 5: [], 6: [], 7: []}
 EXAMPLES = [  # form, title, code, expected, page
-    (1, "Select slot 1 and test the card", "CARD S1", "The card in slot 1 is the current card; its self test can then be run (manual 2.1.2).", "p. 2"),
-    (1, "Test the box with all cards out", "CARD S1", "EMPTY SLOT and a high-pitched sound (manual 2.1.2, step 5).", "p. 3"),
+    (1, "Select slot 1 and test the card", "CARD S1", "The card in slot 1 is the current card; its self test can then be run.", "p. 2"),
+    (1, "Test the box with all cards out", "CARD S1", "EMPTY SLOT and a high-pitched sound.", "p. 3"),
     (6, "Move 256 bytes from $4400 to $5000",
      "POKE 48965,68\nPOKE 48966,0\nPOKE 48967,80\nPOKE 48968,0\nPOKE 48969,1\nPOKE 48970,0\nCARD M",
-     "The 256 bytes at $4400 are copied to $5000. Written from the manual's description (high byte first at $BF45-$BF4A); not in the manual.", "p. 5"),
+     "The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.", "p. 5"),
 ]
 
 POINTERS = [  # name, address, size, notes

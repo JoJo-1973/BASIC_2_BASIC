@@ -37,7 +37,8 @@ On machines where a keyword is entered with a base key and modifiers (ZX80, ZX81
 
 ## Entry categories
 
-- `RESERVED_VARIABLE` ("Reserved variable", id 6, in `data/base.sql`) is a category distinct from `SYSTEM_VARIABLE`.
+- `RESERVED_VARIABLE` ("Reserved variable", id 6, in `data/base.sql`) is every name that the language recognises as a variable with its own meaning (TI, ST, ERR, ERL, TIME, PAGE, DATE$...); the notes of the entry say whether it can be assigned.
+- There is no `SYSTEM_VARIABLE` category: BASIC dialects have no named system variables. The Sinclair "system variables" are memory cells (PEEK and POKE) and belong to the memory maps of the systems, not to the entries. The environment variables of the operating system (GW-BASIC ENVIRON) are external to BASIC and are an ordinary statement or function.
 
 ## See also
 

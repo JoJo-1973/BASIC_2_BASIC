@@ -340,6 +340,8 @@ def cmd_paste_export(dialect, rest):
             out += backend.paste_index(sel, m)
         out += ["", "Not exported: " + ("; ".join("%s (%s)" % x for x in skipped) or "none"), ""]
         print("%s: %d cases exported, %d left out" % (m, len(sel), len(skipped)))
+    if hasattr(backend, "paste_names_save"):
+        backend.paste_names_save()
     open(os.path.join(outdir, "INDEX.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("-> %s" % outdir)
     return 0

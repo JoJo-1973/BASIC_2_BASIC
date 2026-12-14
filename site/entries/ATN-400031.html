@@ -6,8 +6,8 @@
 <title>ATN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,20 +66,20 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">ATN</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></pre>
+  <pre class="syntax"><span class="kw">ATN</span><span class="lit">(</span><span class="par">expr</span><span class="lit">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
 
-  <p><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+  <p class="returns"><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">x</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code class="par">expr</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>Number whose arctangent is returned.</td>
+      <td>Numeric expression the function is applied to.</td>
     </tr>
     </tbody>
   </table>
@@ -121,10 +121,10 @@
       <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
   <tr><td>4</td>
       <td><code>?FC ERROR IN n</code></td>
-      <td>ATN was removed at cold start (answer other than <code>Y</code> to <samp class="answer">WANT SIN-COS-ATN?</samp>). <span class="tag warning">to verify</span></td></tr>
+      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
   <tr><td>4</td>
       <td><code>?FC ERROR IN n</code></td>
-      <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
+      <td>ATN was removed at cold start (answer other than <code>Y</code> to <samp class="answer">WANT SIN-COS-ATN?</samp>). <span class="tag warning">to verify</span></td></tr>
   <tr><td>5</td>
       <td><code>?OV ERROR IN n</code></td>
       <td>A calculation in the expression overflows. <span class="tag warning">to verify</span></td></tr>
@@ -146,12 +146,17 @@
 <h2>Examples</h2>
 <figure class="example">
   <h4>Arctangent of 0 <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/ALTAIR_BASIC_1_0.html">Altair BASIC 1.0</a></small></p>
   <pre class="listing"><b class="kw">PRINT</b> <b class="kw">ATN</b>(0)</pre>
 <pre class="dialogue"><code class="typed">PRINT ATN(0)</code>
 <samp class="answer"> 0 </samp></pre><figcaption>Needs <code>Y</code> at <samp class="answer">WANT SIN-COS-ATN?</samp>.</figcaption>
 </figure>
 
+<h2>Related entries</h2>
+<h3>Trigonometric functions</h3>
+<table class="related"><tr><td><a href="../entries/COS-400029.html">COS</a></td><td><a href="../actions.html#MATH_COS" class="action-code">MATH_COS</a></td></tr>
+<tr><td><a href="../entries/SIN-400030.html">SIN</a></td><td><a href="../actions.html#MATH_SIN" class="action-code">MATH_SIN</a></td></tr>
+</table>
 
 <h2>Sources</h2>
 <table class="eq-table entry-sources">
@@ -168,8 +173,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

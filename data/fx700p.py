@@ -191,6 +191,9 @@ FEATURES = [
      "From the PokecomGO2 simulator (source [9]): `I=I+4` inside `FOR I=1 TO 10` gives 5, then 10, then the loop "
      "ends. Not tested on the real machine."),
     ("ARRAY_BASE", "0", False, "There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual)."),
+    ("STRING_TERMINATOR", "None", False,
+     "A$-Z$ store their length in the last nibble of the memory, so no character ends them; the exclusive $ has a "
+     "length byte and also ends with `$FF` (source [7]). Not tested."),
     ("STRING_STORAGE", "Fixed", False,
      "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual)."),
     ("FOR_STEP", "Yes", False, "FOR ... TO ... STEP (manual)."),
@@ -617,9 +620,14 @@ def L(t, **o): return _n("LITERAL", text=t, **o)
 def P(name, kind="NUM_EXPR", **o): return _n("PARAMETER", name=name, pkind=kind, **o)
 
 
-def fn(name, arg="x"):
+FN_TREES = set()
+
+
+def fn(name, arg="expr"):
     """Function written without parentheses: SIN x."""
-    return S(K(name), P(arg))
+    t = S(K(name), P(arg))
+    FN_TREES.add(id(t))
+    return t
 
 
 def binary(op, kind="NUM_EXPR"):
@@ -627,8 +635,10 @@ def binary(op, kind="NUM_EXPR"):
 
 
 LEFT = "LEFT"
-FN_ARG = ("Constant, variable or numeric expression. Without parentheses only the number or variable "
-          "that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.")
+FN_NOTE = ("The argument can be a constant, a variable or a numeric expression. Without parentheses only the "
+           "number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.")
+ANGLE = "Angle, in current angle unit."
+EXPR = "Numeric expression the function is applied to."
 
 
 # Parameters: name -> dict(descr, conversion, error, limit=(min, max, note, min_incl, max_incl),
@@ -640,12 +650,14 @@ def E(name, cat, descr, forms, notes=None, page=None):
 
 
 def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, prec=None, op=None, assoc=None,
-      ev=None, page=None):
+      ev=None, page=None, rv=1):
+    if descr is None and id(tree) in FN_TREES:
+        descr = FN_NOTE
     return dict(tree=tree, par=par or {}, actions=list(actions), orig=orig, title=title, ret=ret, descr=descr,
-                prec=prec, op=op, assoc=assoc, ev=ev, page=page)
+                prec=prec, op=op, assoc=assoc, ev=ev, page=page, rv=rv)
 
 
-IN_PROGRAM_IGNORED = ("In a program: not known on the real machine (the manual says the tape commands work "
+IN_PROGRAM_IGNORED = ("In a program: not known on the real machine (the manual [12] says the tape commands work "
                       "only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the "
                       "command when it is reached, with no error.")
 
@@ -658,20 +670,20 @@ AREA = dict(descr="Program area whose first line is the target.", conversion="TR
 IF_LINE = dict(LINE, descr="Line to jump to when the condition is true.")
 IF_AREA = dict(AREA, descr="Program area whose first line is the jump target when the condition is true.")
 OPERANDS = {"left": dict(descr="Left operand.", ev=None), "right": dict(descr="Right operand.", ev=None)}
-STR_OPERANDS = {"left": dict(descr="Left string.", ev=None), "right": dict(descr="Right string.", ev=None)}
-FILENAME = dict(descr="Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.")
+STR_OPERANDS = OPERANDS
+FILENAME = dict(descr="Name of the file or program.")
 
 ENTRIES = [
     # ------------------------------------------------------------ commands
     E("RUN", "COMMAND", "Runs the program of the current area.", [
-        F(S(K("RUN"), O(P("n", "NUM_LITERAL"))), {"n": dict(descr="Line to start from; without it, the first line.")},
+        F(S(K("RUN"), O(P("line", "NUM_LITERAL"))), {"line": dict(descr="Target line number.", limit=(1, 9999))},
           [("PROG_RUN", "FULL", None)], orig="RUN [line number]")],
       notes="A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode.\n\n"
             "In a program: not known on the real machine. The PokecomGO2 simulator (source [9]) gives error 2 for "
             "`10 RUN 20`, probably because it skips RUN and then reads the 20 as a syntax error.", page="27"),
     E("LIST", "COMMAND", "Lists the program of the current area, or (LIST A) the programs of all areas and the "
                          "data in all memories.", [
-        F(S(K("LIST"), O(P("n", "NUM_LITERAL"))), {"n": dict(descr="Line to start from; without it, the first line.")},
+        F(S(K("LIST"), O(P("first", "NUM_LITERAL"))), {"first": dict(descr="First line of the range.", limit=(1, 9999))},
           [("PROG_LIST", "FULL", None)], orig="LIST [line number]", title="Current area", page="28"),
         F(S(K("LIST"), L("A", meaning="All program areas P0-P9")), {}, [("PROG_LIST", "FULL", "All areas, and the variables too")],
           orig="LIST A", title="All areas", page="64")],
@@ -683,9 +695,9 @@ ENTRIES = [
       notes=A_NOTE + "\n\nIn a program: not known on the real machine. In the PokecomGO2 simulator (source [9]) "
             "CLEAR in a program clears the variables like VAC (a comment of its author in the source).", page="26"),
     E("DEFM", "COMMAND", "Turns program steps into memories (variables), or shows how many memories there are.", [
-        F(S(K("DEFM"), O(P("n", "NUM_LITERAL"))),
-          {"n": dict(descr="Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. "
-                           "Without n, the number of memories is shown.", limit=(0, 196))},
+        F(S(K("DEFM"), O(P("memories", "NUM_LITERAL"))),
+          {"memories": dict(descr="Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. "
+                                  "Without it, the number of memories is shown.", limit=(0, 196))},
           [("VAR_RESERVE", "FULL", None)], orig=None)],
       notes="The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to "
             "source [2] DEFM can only be used manually on the PB-100 and FX-700P.\n\n" + IN_PROGRAM_IGNORED +
@@ -696,7 +708,8 @@ ENTRIES = [
         F(S(K("SAVE"), L("A", meaning="All program areas P0-P9"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
           [("TAPE_PROG_SAVE", "FULL", None)], orig='SAVE A ["filename"]', title="All areas")],
       notes=A_NOTE + "\n\nOnly manually. `SAVE A` records the ten programs in one file; an empty program is recorded "
-            "as empty. The tape format is in the dossier (sources [5], [7]).", page="63"),
+            "as empty. The name has up to 8 characters, in quotes; without it, the first file found. "
+            "The tape format is in the dossier (sources [5], [7]).", page="63"),
     E("LOAD", "COMMAND", "Loads from tape a program into the current area, or (LOAD A) the programs of all areas "
                          "recorded with SAVE A.", [
         F(S(K("LOAD"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -716,9 +729,9 @@ ENTRIES = [
         F(C(S(C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT")), K("="), P("expression", "NUM_EXPR")),
             S(C(P("variable", "STR_VAR"), P("variable", "STR_ARRAY_ELEMENT")), K("="), P("expression", "STR_EXPR"))),
           {"variable": dict(descr="Variable that receives the value."),
-           "expression": dict(descr="Value assigned; it must be of the same type as the variable.")},
+           "expression": dict(descr="Value assigned.")},
           [("VAR_LET", "FULL", None)], orig="Variable = Numeric Expression")],
-      notes="There is no LET keyword. `=` means \"assign\": `I=I+1` increases I by 1.", page="25"),
+      notes="The expression must be of the same type as the variable. There is no LET keyword. `=` means \"assign\": `I=I+1` increases I by 1.", page="25"),
     E("INPUT", "STATEMENT", "Stops the program and reads values from the keyboard.", [
         F(S(K("INPUT"), R(S(O(S(P("prompt", "STR_LITERAL"), L(",", att=True))),
                             C(P("variable", "NUM_VAR"), P("variable", "STR_VAR"), P("variable", "ARRAY_ELEMENT"),
@@ -827,78 +840,78 @@ ENTRIES = [
     E("CSR", "FUNCTION", "Inside PRINT: shows the next item from the given position of the display.", [
         F(S(K("CSR"), P("position")), {"position": dict(descr="Display position where the next item starts.", conversion="TRUNCATE",
                                           limit=(0, 11))},
-          [("IO_POSITION", "FULL", None)], orig="CSR n {;|,}")],
+          [("IO_POSITION", "FULL", None)], orig="CSR n {;|,}", rv=0)],
       notes="After CSR n, ';' shows the next item from position n; ',' shows nothing until the display is cleared.",
       page="53"),
     E("LEN", "FUNCTION", "Number of characters of a character variable.", [
-        F(S(K("LEN("), P("variable", "STR_VAR", att=True), L(")", att=True)),
-          {"variable": dict(descr="Character variable whose characters are counted.")},
+        F(S(K("LEN("), P("string", "STR_VAR", att=True), L(")", att=True)),
+          {"string": dict(descr="String to examine.")},
           [("STR_LEN", "FULL", None)], orig="LEN (character variable)", ret=("REAL", 0, 30))], page="55"),
     E("MID", "FUNCTION", "Part of the exclusive character variable $.", [
         F(S(K("MID("), P("start", att=True), O(S(L(",", att=True), P("count", att=True))), L(")", att=True)),
-          {"start": dict(descr="Position of the first character taken.", conversion="TRUNCATE", limit=(1, 30)),
-           "count": dict(descr="Number of characters taken; without it, all the characters up to the end.",
+          {"start": dict(descr="Position of the first character, counted from 1.", conversion="TRUNCATE", limit=(1, 30)),
+           "count": dict(descr="Number of characters.",
                          conversion="TRUNCATE", limit=(1, 30))},
           [("STR_SUBSTRING", "PARTIAL", "Only on the exclusive variable $")], orig="MID (m [, n])",
           ret=("STRING", None, None))],
-      notes="With $=\"ABCDEFGHIJ\": `MID(3,4)` = CDEF, `MID(1,2)` = AB, `MID(5)` = EFGHIJ.", page="55"),
+      notes="Without the count, all the characters up to the end are taken. With $=\"ABCDEFGHIJ\": `MID(3,4)` = CDEF, `MID(1,2)` = AB, `MID(5)` = EFGHIJ.", page="55"),
     E("VAL", "FUNCTION", "Number written in a character variable.", [
-        F(S(K("VAL("), P("variable", "STR_VAR", att=True), L(")", att=True)),
-          {"variable": dict(descr="Character variable that holds the number.")},
+        F(S(K("VAL("), P("string", "STR_VAR", att=True), L(")", att=True)),
+          {"string": dict(descr="String to examine.")},
           [("STR_TO_NUM", "FULL", None)], orig="VAL (character variable)", ret=("REAL", None, None))], page="56"),
     E("SIN", "FUNCTION", "Sine, in the current angle unit.", [
-        F(fn("SIN"), {"x": dict(descr=FN_ARG, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
+        F(fn("SIN", "angle"), {"angle": dict(descr=ANGLE, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
                                 error="MATHEMATICAL")},
           [("MATH_SIN", "FULL", None)], orig="SIN x", ret=("REAL", -1, 1))], page="61"),
     E("COS", "FUNCTION", "Cosine, in the current angle unit.", [
-        F(fn("COS"), {"x": dict(descr=FN_ARG, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
+        F(fn("COS", "angle"), {"angle": dict(descr=ANGLE, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
                                 error="MATHEMATICAL")},
           [("MATH_COS", "FULL", None)], orig="COS x", ret=("REAL", -1, 1))], page="61"),
     E("TAN", "FUNCTION", "Tangent, in the current angle unit.", [
-        F(fn("TAN"), {"x": dict(descr=FN_ARG, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
+        F(fn("TAN", "angle"), {"angle": dict(descr=ANGLE, limit=(-1440, 1440, "In degrees; 8π in radians, 1600 in gradians.", 0, 0),
                                 error="MATHEMATICAL")},
           [("MATH_TAN", "FULL", None)], orig="TAN x", ret=("REAL", None, None))], page="61"),
     E("ASN", "FUNCTION", "Arc sine, in the current angle unit.", [
-        F(fn("ASN"), {"x": dict(descr=FN_ARG, limit=(-1, 1), error="MATHEMATICAL")},
+        F(fn("ASN"), {"expr": dict(descr=EXPR, limit=(-1, 1), error="MATHEMATICAL")},
           [("MATH_ASN", "FULL", None)], orig="ASN x", ret=("REAL", None, None))], page="61"),
     E("ACS", "FUNCTION", "Arc cosine, in the current angle unit.", [
-        F(fn("ACS"), {"x": dict(descr=FN_ARG, limit=(-1, 1), error="MATHEMATICAL")},
+        F(fn("ACS"), {"expr": dict(descr=EXPR, limit=(-1, 1), error="MATHEMATICAL")},
           [("MATH_ACS", "FULL", None)], orig="ACS x", ret=("REAL", None, None))], page="61"),
     E("ATN", "FUNCTION", "Arc tangent, in the current angle unit.", [
-        F(fn("ATN"), {"x": dict(descr=FN_ARG)},
+        F(fn("ATN"), {"expr": dict(descr=EXPR)},
           [("MATH_ATN", "FULL", None)], orig="ATN x", ret=("REAL", None, None))], page="61"),
     E("SQR", "FUNCTION", "Square root.", [
-        F(fn("SQR"), {"x": dict(descr=FN_ARG, limit=(0, None), error="MATHEMATICAL")},
+        F(fn("SQR"), {"expr": dict(descr=EXPR, limit=(0, None), error="MATHEMATICAL")},
           [("MATH_SQR", "FULL", None)], orig="SQR x", ret=("REAL", 0, None))], page="61"),
     E("EXP", "FUNCTION", "The number e (2.718281828...).", [
         F(S(K("EXP"), L("1")), {}, [("MATH_EXP", "PARTIAL", "Only EXP 1, the constant e")], orig="EXP 1",
           ret=("REAL", None, None))],
-      notes="The manual calls it a command that calls out the value of the exponential table: the argument can "
+      notes="The manual [1] calls it a command that calls out the value of the exponential table: the argument can "
             "only be 1. It cannot be used in a continuous calculation nor in a multistatement. For e↑x, assign "
             "EXP 1 to a variable and use ↑.", page="61"),
     E("LN", "FUNCTION", "Natural logarithm.", [
-        F(fn("LN"), {"x": dict(descr=FN_ARG, limit=(0, None, None, 0, 1), error="MATHEMATICAL")},
+        F(fn("LN"), {"expr": dict(descr=EXPR, limit=(0, None, None, 0, 1), error="MATHEMATICAL")},
           [("MATH_LN", "FULL", None)], orig="LN x", ret=("REAL", None, None))], page="61"),
     E("LOG", "FUNCTION", "Common (base 10) logarithm.", [
-        F(fn("LOG"), {"x": dict(descr=FN_ARG, limit=(0, None, None, 0, 1), error="MATHEMATICAL")},
+        F(fn("LOG"), {"expr": dict(descr=EXPR, limit=(0, None, None, 0, 1), error="MATHEMATICAL")},
           [("MATH_LOG", "FULL", None)], orig="LOG x", ret=("REAL", None, None))], page="61"),
     E("INT", "FUNCTION", "Largest integer not greater than the argument.", [
-        F(fn("INT"), {"x": dict(descr=FN_ARG)}, [("MATH_INT", "FULL", None)], orig="INT x", ret=("REAL", None, None))],
+        F(fn("INT"), {"expr": dict(descr=EXPR)}, [("MATH_INT", "FULL", None)], orig="INT x", ret=("REAL", None, None))],
       page="61"),
     E("FRAC", "FUNCTION", "The argument without its integer part.", [
-        F(fn("FRAC"), {"x": dict(descr=FN_ARG)}, [("MATH_FRAC", "FULL", None)], orig="FRAC x", ret=("REAL", None, None))],
+        F(fn("FRAC"), {"expr": dict(descr=EXPR)}, [("MATH_FRAC", "FULL", None)], orig="FRAC x", ret=("REAL", None, None))],
       page="61"),
     E("ABS", "FUNCTION", "Absolute value.", [
-        F(fn("ABS"), {"x": dict(descr=FN_ARG)}, [("MATH_ABS", "FULL", None)], orig="ABS x", ret=("REAL", 0, None))],
+        F(fn("ABS"), {"expr": dict(descr=EXPR)}, [("MATH_ABS", "FULL", None)], orig="ABS x", ret=("REAL", 0, None))],
       page="61"),
     E("SGN", "FUNCTION", "Sign: 1 if positive, 0 if zero, -1 if negative.", [
-        F(fn("SGN"), {"x": dict(descr=FN_ARG)}, [("MATH_SGN", "FULL", None)], orig="SGN x", ret=("REAL", -1, 1))],
+        F(fn("SGN"), {"expr": dict(descr=EXPR)}, [("MATH_SGN", "FULL", None)], orig="SGN x", ret=("REAL", -1, 1))],
       page="61"),
     E("RND", "FUNCTION", "Rounds x at the digit of 10 to the power y.", [
-        F(S(K("RND("), P("x", att=True), L(",", att=True), P("y", att=True), L(")", att=True)),
-          {"x": dict(descr="Value to round."), "y": dict(descr="Power of 10 of the digit to keep: -2 rounds to hundredths.")},
+        F(S(K("RND("), P("expr", att=True), L(",", att=True), P("power", att=True), L(")", att=True)),
+          {"expr": dict(descr=EXPR), "power": dict(descr="Power of 10 of the digit to keep: -2 rounds to hundredths.")},
           [("MATH_ROUND", "FULL", None)], orig="RND (x, y)", ret=("REAL", None, None))],
-      notes="The parentheses are required. Not a random number: see RAN#. The manual rounds 12.3*4.56 = 56.088 to "
+      notes="The parentheses are required. Not a random number: see RAN#. The manual [1] rounds 12.3*4.56 = 56.088 to "
             "10^-2 and shows 56.1 (to be checked).", page="61"),
     E("RAN#", "FUNCTION", "Random number between 0 and 1.", [
         F(S(K("RAN#")), {}, [("RND_VALUE", "PARTIAL", "Only between 0 and 1")], orig="RAN #",
@@ -908,17 +921,16 @@ ENTRIES = [
         F(S(K("π")), {}, [("MATH_PI", "FULL", None)], orig=None, ret=("REAL", None, None))], page="23"),
     # ----------------------------------------------------------- operators
     E("↑", "OPERATOR", "Raise to a power.", [
-        F(S(P("base"), K("↑"), P("exponent")),
-          {"base": dict(descr="Number raised to the power; negative only when the exponent is a natural number."),
-           "exponent": dict(descr="Power the base is raised to.", ev=None)},
+        F(S(P("left"), K("↑"), P("right")),
+          {"left": dict(descr="Left operand.", ev=None), "right": dict(descr="Right operand.", ev=None)},
           [("OP_POWER", "FULL", None)], orig="x↑y", assoc=LEFT, prec=4, op="ARITHMETIC", ret=("REAL", None, None))],
-      page="12"),
+      notes="The left operand can be negative only when the right operand is a natural number.", page="12"),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("value", att=True)), {"value": dict(descr="Number whose sign is changed.", ev=None)}, [("OP_NEG", "FULL", None)], orig=None, prec=5, op="ARITHMETIC",
+        F(S(K("-"), P("operand", att=True)), {"operand": dict(descr="Operand of a unary operator.", ev=None)}, [("OP_NEG", "FULL", None)], orig=None, prec=5, op="ARITHMETIC",
           title="Change of sign", ret=("REAL", None, None)),
         F(binary("-"), OPERANDS, [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
           title="Subtraction", ret=("REAL", None, None))],
-      notes="The manual does not say where the change of sign stands in the order of calculation. It is placed "
+      notes="The manual [1] does not say where the change of sign stands in the order of calculation. It is placed "
             "**before** the power as in the PokecomGO2 simulator (source [9]), where `-2↑2` gives 4, that is "
             "`(-2)↑2`, not -4; there it can also follow another operator (`2↑-2` = 0.25, `3--2` = 5, `-2*-3` = 6) "
             "or a function (`SIN -30` = -0.5 in MODE 4). Not tested on the real machine.", page="10"),
@@ -937,18 +949,18 @@ ENTRIES = [
             "(7 characters, 30 for $).", page="24"),
     E("( )", "OPERATOR", "Parentheses: the expression inside is calculated first.", [
         F(S(L("("), P("expression", "NUM_EXPR", att=True), L(")", att=True)), {"expression": dict(descr="Numeric expression calculated first.")},
-          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING")], page="10"),
+          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("REAL", None, None))], page="10"),
 ]
 
 for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("≠", "OP_NE", "Not equal"), (">", "OP_GT", "Greater than"),
                             ("≥", "OP_GE", "Greater than or equal"), ("<", "OP_LT", "Less than"),
                             ("≤", "OP_LE", "Less than or equal")):
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: only in the comparison of IF.", [
-        F(binary(_op), OPERANDS, [(_action, "FULL", None)], orig=None, prec=1, op="RELATIONAL", title="Between numbers"),
+        F(binary(_op), OPERANDS, [(_action, "FULL", None)], orig=None, prec=1, op="RELATIONAL", title="Between numbers", rv=0),
         F(S(P("left", "STR_EXPR"), K(_op), P("right", "STR_EXPR")), STR_OPERANDS, [(_action.replace("OP_", "OP_STR_"), "FULL", None)],
           orig=None, prec=1,
-          op="RELATIONAL", title="Between strings")],
-      notes="Strings are compared by their character codes (the manual says ASCII); a number cannot be compared "
+          op="RELATIONAL", title="Between strings", rv=0)],
+      notes="Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared "
             "with a string.", page="40"))
 
 
@@ -1010,7 +1022,7 @@ EXAMPLES = {
                           "5\nFINE", "The end value is smaller than the start, but the body runs once "
                           "(so in the PokecomGO2 simulator, source [9])."),
                         X("Changing the loop variable", "10 FOR I=1 TO 10\n20 I=I+4\n30 PRINT I\n40 NEXT I",
-                          "5\n10", "NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2).")],
+                          "5\n10", "NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2 [9]).")],
     "NEXT": [X("Steps of 2", "10 FOR I=1 TO 10 STEP 2\n20 PRINT I;\n30 NEXT I", "1 3 5 7 9",
                "NEXT adds the increment of 2, so the odd numbers from 1 to 9 are printed.")],
     "STOP": [X("Pause", '10 PRINT "A"\n20 STOP\n30 PRINT "B"', "A", "[[EXE]] continues and shows {{B}}.")],
@@ -1041,8 +1053,8 @@ EXAMPLES = {
               "VAL turns the string 78963 into a number.", manual=True, page="56")],
     "SIN": [X("Sine in degrees", "MODE 4\nSIN 30", "0.5", "The sine of 30 degrees is 0.5."),
             X("Function before power", "MODE 4\nPRINT SIN 30↑2", "0.25",
-              "The function is calculated first: (SIN 30)↑2, not SIN 900 (so in PokecomGO2 and in the "
-              "manual's order of calculation).")],
+              "The function is calculated first: (SIN 30)↑2, not SIN 900 (so in PokecomGO2 [9] and in the "
+              "order of calculation of the manual [1]).")],
     "COS": [X("Cosine in degrees", "MODE 4\nCOS 60", "0.5", "The cosine of 60 degrees is 0.5.")],
     "TAN": [X("Tangent in degrees", "MODE 4\nTAN 45", "1", "The tangent of 45 degrees is 1.")],
     "ASN": [X("Arc sine", "MODE 4\nASN 0.5", "30", "The angle whose sine is 0.5 is 30 degrees.")],
@@ -1061,19 +1073,19 @@ EXAMPLES = {
     "ABS": [X("Absolute value", "ABS (-78.9/5.6)", "14.08928571", "ABS removes the sign of -78.9/5.6.", manual=True,
               page="20")],
     "SGN": [X("Sign", "SGN -2", "-1", "SGN gives -1 for a negative number.", manual=True, page="20")],
-    "RND": [X("Round", "RND (12.3*4.56,-2)", "56.1", "As printed in the manual (56.088 rounded).",
+    "RND": [X("Round", "RND (12.3*4.56,-2)", "56.1", "As printed in the manual [1] (56.088 rounded).",
               manual=True, page="20")],
     "RAN#": [X("Three-digit random number", "10 N=RND(RAN#,-4)*1000\n20 PRINT N\n30 END", None,
                "Rounds a random number and scales it to get a three-digit number.", manual=True, page="62")],
     "π": [X("Area of a circle", "10 INPUT R\n20 S=π*R↑2\n30 PRINT S", None, "Type 2: {{12.56637061}}.",
             manual=True, page="23")],
     "↑": [X("Power", "2↑10", "1024", "Raises 2 to the tenth power."),
-          X("Negative exponent", "2↑-2", "0.25", "The change of sign can follow the power sign (so in PokecomGO2).")],
+          X("Negative exponent", "2↑-2", "0.25", "The change of sign can follow the power sign (so in PokecomGO2 [9]).")],
     "-": [X("Subtraction", "2431-1593", "838", "Subtracts 1593 from 2431.", form=2, manual=True, page="12"),
-          X("Change of sign and power", "-2↑2", "4", "The change of sign is calculated first: (-2)↑2 (so in PokecomGO2).",
+          X("Change of sign and power", "-2↑2", "4", "The change of sign is calculated first: (-2)↑2 (so in PokecomGO2 [9]).",
             form=1),
-          X("Minus after minus", "3--2", "5", "Subtraction of a negative number (so in PokecomGO2).", form=2),
-          X("Minus after times", "-2*-3", "6", "So in PokecomGO2.", form=1)],
+          X("Minus after minus", "3--2", "5", "Subtraction of a negative number (so in PokecomGO2 [9]).", form=2),
+          X("Minus after times", "-2*-3", "6", "So in PokecomGO2 [9].", form=1)],
     "*": [X("Multiplication", "838*2", "1676", "Multiplies 838 by 2.", manual=True, page="12")],
     "/": [X("Division", "1E5/7", "14285.71429", "Divides 100000 by 7.", manual=True, page="10")],
     "+": [X("Addition", "741+852", "1593", "Adds 741 and 852.", form=1, manual=True, page="12"),
@@ -1352,7 +1364,8 @@ def generate():
                 return_max_inclusive=ret[4] if ret and len(ret) > 4 else 1,
                 precedence=f["prec"], associativity=f["assoc"],
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
-                evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None))))
+                evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None),
+                **({"returns_value": 0} if not f["rv"] else {}))))
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})

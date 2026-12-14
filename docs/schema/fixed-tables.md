@@ -56,7 +56,7 @@ The entry page has an "Errors" section: one line per error and cause, with the p
 
 ## Actions SYS_MONITOR and ERR_TRAP
 
-`SYS_MONITOR` (enter the machine-code monitor) uses the table kind `FIRMWARE_COMMANDS` (the monitor commands of the machine); the rule is by action, so it applies to the entries of a form with that action; the dialect page shows it only if a procedure of the dialect covers the action (the site decides). `ERR_TRAP` (id 353, group FLOW; ON ERROR GOTO, ONERR GOTO) uses `ERRORS`. The generators link the forms to the action.
+A monitor is a firmware of the machine page. Commands typed in it (WozMon) go in its Commands table; a monitor operated with keys from a menu (COMX USB MON, USB DMON) records the keys in its UI table (`firmware_input_key`, Key | Effect) and has Commands = None; the link of `SYS_MONITOR` points to the section of that firmware, not to the whole table of the machine (rule of 2026-12-14). `SYS_MONITOR` (enter the machine-code monitor) uses the table kind `FIRMWARE_COMMANDS` (the monitor commands of the machine); the rule is by action, so it applies to the entries of a form with that action; the dialect page shows it only if a procedure of the dialect covers the action (the site decides). `ERR_TRAP` (id 353, group FLOW; ON ERROR GOTO, ONERR GOTO) uses `ERRORS`. The generators link the forms to the action.
 
 ## Entries that cannot cause errors
 
@@ -70,3 +70,4 @@ BBC `*FX`, `*TAPE`, Amstrad `|DISC`, MSX `CALL _...` are commands of the firmwar
 - The entry of the word that hands the command over (`*`, `OSCLI`, `|`, `CALL _`) has the action `SYS_OS_COMMAND` (id 354, group SYSTEM; `action_table_kind` to `FIRMWARE_COMMANDS`, as `SYS_MONITOR`). A command that changes the behaviour of BASIC (`*FX`, `*KEY`, `*TAPE`) may have an entry of its own that lists only the parameters that alter BASIC (keyboard, escape, errors, default device); the other parameters stay in the firmware table.
 - Where such a command can be used (program and direct mode) goes in `usage_mode` of the entry.
 
+The link from `SYS_MONITOR` to the firmware of the monitor is the column `firmware_id` of `form_action` and `procedure_action` (kind MONITOR, only for that action; user decision 2026-12-14). The chats fill it; views `v_monitor_link_problem` (must be empty) and `v_monitor_link_gap` (SYS_MONITOR with no firmware).

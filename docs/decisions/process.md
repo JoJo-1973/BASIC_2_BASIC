@@ -1,6 +1,6 @@
 ---
 owner: chat "Documentazione"
-scope: Process: documentation, files, repository, ids and chats (decisions D-0001 to D-0149 moved from docs/DECISIONS.md, one line each)
+scope: Process: documentation, files, repository, ids and chats (decisions D-0001 to D-0158 moved from docs/DECISIONS.md, one line each)
 status: stable
 last_review: 2026-12-12
 cap: 15 KB
@@ -40,3 +40,5 @@ D-0104 | 2026-12-06 | Apple I | apple1.md split: WozMon and ACI firmware command
 D-0106 | 2026-12-06 | GitHub/SQL | .gitignore whitelist in place: 109 files of data/sources are public; _preview/ and tools/6502/images/ are ignored (local only); rules in data/sources/README.md | data/sources/README.md
 D-0148 | 2026-12-12 | COMX-35 | sub-block 510000-519999 of the COMX block registered for COMX BASIC V1.04 (HSDC): dialect 510001, layer 510002, sources 510101-510102, entries 512000-512004, syntax nodes from 6,600,001; the core keeps 500000-509999 | docs/rules/id-blocks.md
 D-0149 | 2026-12-12 | docs | the decision log is split by topic in docs/decisions/ (process, schema, site, systems, taxonomy, tests); docs/DECISIONS.md keeps the newest decisions, Documentazione moves them to their topic file when it passes 12 KB; 17 superseded or duplicated decisions moved to docs/archive/DECISIONS_superseded_2026-12-12.md; D-0088 replaced | docs/decisions/
+D-0157 | 2026-12-12 | docs | messages are closed only with tools/inbox_done.py naming each file read (no wildcards: a message arrived after the listing was closed unread, three cases found); tools/inbox.py --check checks the structure of the messages; every chat verifies its own inbox and the decisions of the messages it sent | docs/rules/chat-messages.md
+D-0158 | 2026-12-12 | docs | tools/inbox.py is the single tool for the messages: <slug> reads in full and checks (structure, cited decisions, docs_check) and records what was seen, <slug> --close closes only messages seen and unchanged, so none can be closed unread; inbox_done.py becomes a wrapper; completes D-0154 | docs/rules/chat-messages.md

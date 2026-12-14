@@ -1,8 +1,8 @@
 ---
 owner: chat "Test e verifica esempi" (reviewed 2026-12-06; the detailed procedure is tests/PROCEDURE.md)
-scope: how the test suites of the dialects are organised and who does what; outcomes, ways to test dialects without an emulator, naming of Dartmouth cases
+scope: how the test suites of the dialects are organised and who does what; static checks versus suite, the tasks of the suite, where its cases come from, outcomes, ways to test dialects without an emulator, naming of Dartmouth cases
 status: draft
-last_review: 2026-12-06
+last_review: 2026-12-14
 cap: 15 KB
 ---
 
@@ -12,6 +12,41 @@ cap: 15 KB
 - Common driver: `tools/testsuite/suite.py`. One backend per emulator or machine: `tools/testsuite/backends/<dialect>.py` (ZX80, FX-700P, Apple I, Dartmouth). Cases: `tests/<dialect>/` (`tests.json`, `examples_context.json`). The old runners runsuite.py (Apple I) and make_tests.py (Dartmouth) are deleted as obsolete (2026-12-06): Apple I joined the common suite on 2026-11-29, Dartmouth on 2026-11-30.
 - The dialect chats ask the test chat for cases and do **not** write runners.
 - Results are INFERRED; only the user sets `verified`.
+
+## Static checks (not part of the suite)
+
+No machine is needed and they run at every rebuild: the problem views of the database, `tests/site_rules.py` and `tools/docs_check.py`. They check the form of the data and of the site, not the behaviour of BASIC.
+
+## Tasks of the suite
+
+The suite runs on a machine or an emulator. State: covered = in `tests/PROCEDURE.md`; partly = cases exist, no systematic rule; to build = no generator and no case yet.
+
+| # | Task | State |
+|---|---|---|
+| 1 | Examples: does each example produce its `expected_result`? Where the machine differs, who is right? | covered (`--examples`) |
+| 2 | Parameter limits (`parameter_limit`): minimum, maximum and the value just outside, with the declared error (number and message); excluded ends tried with the adjacent value | generator built (`gen_from_db.py` lists the items); cases written: Dartmouth 3rd edition |
+| 3 | Returned values: arguments that give the extreme values of `return_min` / `return_max` and one that leaves the range; the returned type shown by an assignment or a type error; forms with `returns_value = 0` (TAB, SPC) used in an expression must be an error | generator built (items); cases written: Dartmouth 3rd edition |
+| 4 | Errors (`entry_error`): does each declared error occur, with its number and message? | the report counts the declared errors without a case; Dartmouth editions 1-3: all but MAT and `↑` covered |
+| 5 | Features of the dialect (true and false values, array base, string storage, `STRING_TERMINATOR`): does the behaviour match the recorded answer? | partly (cases from `FEATURES`) |
+| 6 | Differences between versions: for each entry with `difference_notes` a case on both versions; the declared difference exists and an undeclared one does not | partly (Apple I: cases with `machines`) |
+| 7 | `entry.no_errors = 1`: try to make the statement fail; one error shows the marker is wrong | generator built (marked entries and entries with no recorded error); Dartmouth REM, STOP, RESTORE tried |
+| 8 | Emulator against a reference machine or simulator (results INFERRED; the differences go to the chat of the emulator) | covered |
+| 9 | Coverage report per dialect: entries, forms, errors, limits, returned ranges and features with and without a case | covered: `python tools/testsuite/gen_from_db.py` writes `tests/coverage/summary.csv` and `<DIALECT>.json` |
+
+## Where the cases of tasks 2, 3, 4, 6 and 9 come from
+
+From the **built database**, read-only with `sqlite3` (a script reads; nothing is written to the database, D-0029; Letos is for people). The database already resolves the layers of a dialect (inheritance, REPLACE, REMOVE) in views such as `v_dialect_feature`, so a case is generated per dialect and not per generator file. The columns are in `schema.sql` (authoritative). Descriptions: `docs/schema/parameter-types-and-returns.md` and `docs/schema/syntax-forms-types-tree.md` (forms, parameters, `parameter_limit`, `return_type_id`, `return_min`, `return_max`, `returns_value`), `docs/schema/levels-and-dialects.md` (`difference_notes`, `redefines_id`, layers), `docs/schema/fixed-tables.md` (`entry.no_errors`), `docs/INDEX.md` for the files on errors (`entry_error`, `error`).
+
+### Generators and coverage
+
+`tools/testsuite/gen_from_db.py` is one script for all dialects: it reads the built database read-only and writes `tests/coverage/<DIALECT>.json` (one item per limit, returned range, declared error, feature, difference and no_errors candidate, with `covered`, and a `probe` line derived from the syntax tree, not run) and `tests/coverage/summary.csv`. An item is covered when a case of `tests/<dir>/tests.json` lists its key in `covers`. Cases written before the report carry no `covers`, so their dialects show 0 until tagged. `tools/testsuite/gen_dartmouth_cases.py` writes the Dartmouth cases of groups S, U and V at the end of `tests/dartmouth/tests.json` (S: requests of the Dartmouth chat; U: tasks 2 and 3; V: errors of formulas, overflow, underflow). Open: features (task 5), differences (task 6), the dialects other than Dartmouth, and the editions 4 and Card BASIC, which DTSS-Win cannot run.
+
+## Rules for every task
+
+- An expectation is written only where the data state an observable result; otherwise the case is an observation.
+- Results are INFERRED; only the user sets `verified`.
+- A difference goes to the chat of the dialect or of the emulator; the test chat does not edit the data or the examples.
+- A failure names which of the three is examined: the data are wrong, the example is wrong, or the emulator is wrong.
 
 ## Outcomes (the driver's, by kind of backend)
 
@@ -30,7 +65,7 @@ The results stay INFERRED and the differences go to the chat of the emulator, no
 
 ## Dartmouth case names
 
-The names Tnnn follow the order of the examples in `data/dartmouth.py` and then the cases of `tests.json`. Adding, removing or verifying examples in the middle of `dartmouth.py` (verified examples leave the export) shifts the names: warn the Dartmouth chat and the test chat first. The checklist and the emulator comparison are regenerated afterwards.
+The names Tnnn are stable. `tests/dartmouth/names.json` maps each program (its lines joined by newline) to its name; `suite.py dartmouth --export` writes the names of new programs there and never reuses a name. A program keeps its name when examples are added, removed or verified; a new program takes the number after the highest. Identical programs share one name. The cases of `tests.json` are appended at the END of the file. `tools/testsuite/gen_dartmouth_cases.py` appends the groups S1..S9 (rebuilds the cases whose id starts with S). The checklist and the emulator comparison are regenerated after new logs.
 
 ## Site
 

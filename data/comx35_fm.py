@@ -113,7 +113,7 @@ CARD_CALLS = {
 def word_note(word):
     w = next(x for x in WORD_TABLE if x[1] == word)
     st = {"CALL": "a `CALL` of the handler of the word", "USR": "a `USR` of the handler of the word"}.get(w[4], "the handler of the word")
-    note = ("Number %d in the manual's word list (LIJST 2). Stored in a program as %s (INFERRED, see the layer notes)." % (w[0], st))
+    note = ("Number %d in the word list [90002] (LIJST 2). Stored in a program as %s (INFERRED, see the layer notes)." % (w[0], st))
     if word in CARD_CALLS:
         note += " " + CARD_CALLS[word]
     return note
@@ -162,9 +162,9 @@ ENTRIES = [
       notes=word_note("BLOAD") + " [[CNTL + X]] is the function key of BLOAD.", usage=None),
     E("DEL", "STATEMENT", "Deletes lines X to Y from the memory; with only X, line X and everything after it.",
       [F(S(K("DEL"), P("first", NUM)), title="From a line to the end", actions=[("PROG_DELETE", "FULL", None)], orig="DEL X",
-         par=dict(first=dict(descr="First line to delete.", error="E83"))),
+         par=dict(first=dict(descr="First line of the range.", error="E83"))),
        F(S(K("DEL"), P("first", NUM), K(","), P("last", NUM)), title="A range of lines", actions=[("PROG_DELETE", "FULL", None)], orig="DEL X,Y",
-         par=dict(first=dict(descr="First line to delete.", error="E83"), last=dict(descr="Last line to delete; not smaller than the first.", error="E84")))],
+         par=dict(first=dict(descr="First line of the range.", error="E83"), last=dict(descr="Last line of the range.", error="E84")))],
       notes=word_note("DEL"), usage="DIRECT", errors=[EE(83, "One or two arguments belong to DEL."), EE(84, "The first argument is not smaller than the last.")]),
     E("TEXT", "STATEMENT", "Chooses the colour of the text, the same for input and output (X = 1 to 8, see the table *TEXT colours*).",
       [F(S(K("TEXT"), *paren(P("colour", NUM, att=True))), actions=[("SCREEN_COLOR", "FULL", "Colour of the characters, 8 values; the same colour applies to what is typed and to what is printed (manual; handler not traced in the ROM).")], orig="TEXT (X)", par=dict(colour=dict(descr="1 normal ... 8 white.", error="E73")))],
@@ -191,8 +191,8 @@ ENTRIES = [
     E("F-OFF", "STATEMENT", "Switches the function keys ([[CNTL]]) off: the normal characters come back on the screen.", [F(S(K("F-OFF")), actions=[("IO_FUNCTION_KEYS_OFF", "FULL", None)], orig="F-OFF")],
       notes=word_note("F-OFF"), usage=None),
     E("F-ON", "STATEMENT", "Switches the function keys ([[CNTL]]) on.", [F(S(K("F-ON")), actions=[("IO_FUNCTION_KEYS_ON", "FULL", None)], orig="F-ON")], notes=word_note("F-ON"), usage=None),
-    E("MON", "STATEMENT", "Calls the monitor (for the owners of a printer card with a monitor).", [F(S(K("MON")), actions=[("SYS_MONITOR", "FULL", None)], orig="MON")],
-      notes=word_note("MON"), usage=None),
+    E("MON", "STATEMENT", "Calls the monitor (for the owners of a printer card with a monitor).", [F(S(K("MON")), actions=[("MEM_EDIT", "FULL", None)], orig="MON")],
+      notes=word_note("MON") + " The routine is a prompt that shows an address and lets the user change memory; it is not a monitor with typed commands, so it has no rows of its own: the routine is in the firmware table of the printer card (INFERRED from the ROM, not run).", usage=None),
     E("CARD", "STATEMENT", "Takes the place of POUT of the COMX BASIC; it is the CARD statement of the expansion box (`CARD Sn` selects a slot).",
       [F(S(K("CARD")), actions=[("SYS_CARD_SELECT", "PARTIAL", "Syntax not described in the F&M manual; the expansion box CARD Sn selects a slot.")], orig="CARD", ev="INFERRED")],
       notes=word_note("CARD") + " The syntax and effect are not described (open question): the card statement of the expansion box is `CARD Sn`, `CARD Tm`...", usage=None),
@@ -206,7 +206,7 @@ ENTRIES = [
       notes=word_note("P-OFF"), usage=None),
     E("PLIST", "STATEMENT", "Makes a list of lines X to Y on the printer.",
       [F(S(K("PLIST"), P("first", NUM), K(","), P("last", NUM)), actions=[("PRINTER_LIST", "PARTIAL", "List on the printer.")], orig="PLIST X,Y",
-         par=dict(first=dict(descr="First line."), last=dict(descr="Last line.")))],
+         par=dict(first=dict(descr="First line of the range."), last=dict(descr="Last line of the range.")))],
       notes=word_note("PLIST"), usage=None),
     E("DUMP", "STATEMENT", "Memory dump of the addresses X to Y.",
       [F(S(K("DUMP"), P("first", NUM), K(","), P("last", NUM)), actions=[("PRINTER_DUMP", "PARTIAL", "Dump on the printer.")], orig="DUMP X,Y",
@@ -216,7 +216,7 @@ ENTRIES = [
       notes=word_note("PC-ON"), usage=None),
     E("CLIST", "STATEMENT", "Thermal printer only: compressed list of lines X to Y.",
       [F(S(K("CLIST"), P("first", NUM), K(","), P("last", NUM)), actions=[("PRINTER_LIST", "PARTIAL", "Compressed list on the thermal printer.")], orig="CLIST X,Y",
-         par=dict(first=dict(descr="First line."), last=dict(descr="Last line.")))],
+         par=dict(first=dict(descr="First line of the range."), last=dict(descr="Last line of the range.")))],
       notes=word_note("CLIST"), usage=None),
     E("P-SCR", "STATEMENT", "Thermal printer only: makes a copy of the screen; X gives the number of lines.",
       [F(S(K("P-SCR"), *paren(P("lines", NUM, att=True))), actions=[("PRINTER_COPY_SCREEN", "PARTIAL", "Screen copy on the thermal printer.")], orig="P-SCR (X)",
@@ -367,7 +367,7 @@ def generate():
         cat = c.CATEGORY[e["cat"]]
         if rep:
             idx = next(x[0] for x in WORD_TABLE if x[1] == e["name"])
-            note = ("Number %d in the manual's word list; the program has its own handler for this COMX word. " % idx)
+            note = ("Number %d in the word list [90002]; the program has its own handler for this COMX word. " % idx)
             if e["name"] == "LIST":
                 diffn = "The listing stops and goes on again with the [[SPACE]] bar."
             else:
@@ -428,7 +428,7 @@ def generate():
             w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
             for cpos, v in enumerate(cells, start=1):
                 w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
-    ts = [("ERRORS", "COMPLETE", "Errors 73-84 of the manual."), ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "The monitor called by MON is not described in the manual.")]
+    ts = [("ERRORS", "COMPLETE", "Errors 73-84 of the manual."), ("FIRMWARE_COMMANDS", "PARTIAL", "MON calls the memory examine and change routine of the printer card (action MEM_EDIT), which is listed in the firmware table of that card; it is not a monitor.")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"
           % (L_FM, q(status), q(note), q(code)))

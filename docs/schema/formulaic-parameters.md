@@ -54,7 +54,7 @@ A computed jump (an expression in place of a constant line) keeps the name: the 
 |---|---|
 | INPUT | `prompt` (Text shown before the question mark.), `variable` (Variable that receives the typed value; repeatable.) |
 | GET | `variable` (Variable that receives the character.) |
-| PRINT | `item` (Value or text to print; repeatable.) |
+| PRINT | `item` (Value or text to print; repeatable.) Labels, formulas and strings of the manual are all `item`; the syntax line is `PRINT item[,item]...` |
 | PRINT USING, FORMAT | `format` (Format string that describes the layout of the values.), `item` |
 | TAB | `column` (Column to move to.) |
 | SPC | `count` (Number of spaces to print.) |
@@ -79,6 +79,10 @@ A computed jump (an expression in place of a constant line) keeps the name: the 
 | INSTR | `string`, `search` (String to look for.), `start` (Position the search begins at.) |
 | STRING$, SPACE$ | `count`, `character` |
 | Operators | `left` (Left operand.), `right` (Right operand.), `operand` (Operand of a unary operator.) |
+| Unused argument of a function (the dialect requires it, the function ignores it: RND(0) of some dialects, FRE(0), POS(0)) | `dummy` (Not used, the function ignores it.) |
+| CHANGE (string <-> character codes) | `string` (String converted.), `array` (Array that holds or receives the character codes.) |
+| Substring `A$(m,n)` (Apple I...) | `start` (Position of the first character, counted from 1.), `end` (Position of the last character.) |
+| Parentheses `( )` | `expr` (Expression evaluated first.) |
 
 ## Colour, sound, time
 

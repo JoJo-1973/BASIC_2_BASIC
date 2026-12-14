@@ -125,13 +125,13 @@ ERR_CODES = {e["code"] for e in ERROR_ROWS}
 
 # --- the statement DOS ----------------------------------------------------------------------------
 DRV = O(S(L("/"), P("drive", "DRIVE_NUMBER")))
-FN = lambda n="file_name": P(n, "FILE_NAME")
+FN = lambda n="filename": P(n, "FILE_NAME")
 WN = S(L("*"), P("work", "NUM_EXPR"))
 ARRAYS = R(C(P("string_array", "DOS_STR_ARRAY"), P("numeric_array", "DOS_NUM_ARRAY")), sep=",", min=1, max=8)
 
 PAR = dict(
     drive=dict(descr="1 or 2; default 1 (the drive that holds the system disk at boot)."),
-    file_name=dict(descr="Name of the file between quotation marks."),
+    filename=dict(descr="Name of the file or program."),
     work=dict(descr="Work number of the text file, 1 to 6 (the manual's text says six files can be open)."),
     sadr=dict(descr="Starting address of the program or block (hexadecimal, `@hhhh`)."),
     eadr=dict(descr="Ending address of the program or block (hexadecimal, `@hhhh`)."),
@@ -532,7 +532,7 @@ def generate():
                                     "`DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files.",
                         difference_notes="The core entry only knows the token `DOS` (error 62 without the ROM card); "
                                          "with the DOS card the statement takes a sub-command and its arguments.",
-                        notes="Text-file commands also work typed directly, unlike other DOSs (manual p. 14).",
+                        notes="Text-file commands also work typed directly, unlike other DOSs [50004].",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_DOS, page="ch. 5, appendix A")))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_FDC, page="$D200")))

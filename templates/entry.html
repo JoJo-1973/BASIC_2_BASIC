@@ -44,7 +44,7 @@
   <tbody>
   {% for r in layer_chain %}
   <tr{% if r.current %} class="here"{% endif %}>
-    <td>{% if r.current %}<b>{{ r.layer.name }}</b><br><small>this page</small>{% else %}<a href="{{ root }}{{ entry_url(r.entry) }}">{{ r.layer.name }}</a>{% endif %}</td>
+    <td>{% if r.current %}<b>{{ r.layer.name }}</b><br><small>this page</small>{% elif r.entry.operation == 'REMOVE' %}{{ r.layer.name }}{% else %}<a href="{{ root }}{{ entry_url(r.entry) }}">{{ r.layer.name }}</a>{% endif %}</td>
     <td>{% if r.change %}{{ r.change|mdi }}{% else %}<span class="tag warning">differences not described</span>{% endif %}</td>
     <td>{% for fam, members, alone in r.families %}<span class="fam">{% if not alone %}<b>{{ fam }}</b>: {% endif %}{% for x, label in members %}<a href="{{ root }}{{ dialect_url(x) }}">{{ label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endfor %}</td>
   </tr>
@@ -62,7 +62,7 @@
   {% for c in x.constructs %}<p class="note">{{ c.c.name }} (<code>{{ c.c.code }}</code>): <code class="syntax">{{ c.syntax }}</code></p>{% endfor %}
   {% endif %}
   {% if x.f.original_syntax %}
-  <p class="manual">In the manual{% if x.source %} {{ source_mark(x.source, ("p. " ~ x.f.page) if x.f.page else None) }}{% endif %}{% if x.f.page %}, p. {{ x.f.page }}{% endif %}:
+  <p class="manual">{% set fpg = (x.f.page|string) if x.f.page else "" %}{% set fpg = (fpg if fpg[:1]|lower in "abcdefghijklmnopqrstuvwxyz" else "p. " ~ fpg) if fpg else "" %}In the manual{% if x.source %} {{ source_mark(x.source, fpg or None) }}{% endif %}{% if fpg %}, {{ fpg }}{% endif %}:
     <code>{{ x.f.original_syntax }}</code>
     {% if x.matches == false %}<span class="tag warning">differs from the rebuilt syntax</span>{% endif %}</p>
   {% elif x.source %}
@@ -70,8 +70,13 @@
   {% endif %}
 
 
-  {% if x.rtype %}
-  <p><strong>Returns:</strong> {{ x.rtype.name }}{% if x.rtype.suffix %} (<code>{{ x.rtype.suffix }}</code>){% endif %}{% if x.ret %}, range <code>{{ x.ret }}</code>{% endif %}{% if x.f.evidence %} {{ ev_mark(x.f.evidence) }}{% endif %}</p>
+  {% if x.returns %}
+  <p class="returns"><strong>Returns:</strong>
+  {%- if x.returns.kind == "missing" %} not recorded <span class="tag warning">type missing</span>
+  {%- elif x.returns.kind == "no_value" %} no value{% if x.returns.in_if %}; usable only in the condition of IF{% endif %}.
+  {%- elif x.returns.kind == "truth" %}{% for g in x.returns.groups %}{% if not loop.first %}; {% endif %} Truth value: {% if g.true is none or g.false is none %}not recorded <span class="tag warning">values missing</span>{% else %}<code>{{ g.true }}</code> if true, <code>{{ g.false }}</code> otherwise{% endif %}{% if g.dialects %} <small>({{ g.dialects|join(", ") }})</small>{% endif %}{% endfor %}.
+  {%- else %} {{ x.returns.type.name }}{% if x.returns.range %}, {% if x.returns.range[:1] in "0123456789-" and " " not in x.returns.range %}<code>{{ x.returns.range }}</code>{% else %}{{ x.returns.range }}{% endif %}{% endif %}{% if x.f.evidence %} {{ ev_mark(x.f.evidence) }}{% endif %}
+  {%- endif %}</p>
   {% endif %}
 
   {% if x.parameters %}
@@ -192,18 +197,18 @@
 </table>
 {% endfor %}
 {% else %}
-<p class="note"><span class="tag warning">errors not recorded</span></p>
+{% if e.no_errors %}<p class="note">This statement cannot cause errors.</p>{% else %}<p class="note"><span class="tag warning">errors not recorded</span></p>{% endif %}
 {% endif %}
 
 {% if tables %}
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   {% for t in tables %}
   <tr>
     <td>{{ t.k.name }}{% if t.why %}<br><small>{{ t.why|join(', ') }}</small>{% endif %}</td>
-    <td>{% if t.all %}All the dialects of the entry{% else %}{% for fam, members, alone in t.families %}<span class="fam">{% if not alone %}<b>{{ fam }}</b>: {% endif %}{% for x, label in members %}<a href="{{ root }}{{ dialect_url(x) }}#{{ t.panel }}">{{ label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% else %}<small>no dialect of the entry has this table</small>{% endfor %}{% endif %}</td>
+    <td>{% if t.monitor is defined %}{% for w in t.monitor %}{% if w.machine %}<a href="{{ root }}{{ machine_url(w.machine) }}#{{ w.anchor }}">{{ w.machine.name }}: {{ w.name }}</a>{% else %}{{ w.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if t.monitor %}<br><small>section of the firmware of the machine (UI, Commands)</small>{% else %}<small>monitor not recorded</small> <span class="tag warning">firmware missing</span>{% endif %}{% elif t.machines %}{% for m in t.machines %}<a href="{{ root }}{{ machine_url(m) }}{% if t.machine_panel %}#{{ t.machine_panel }}{% endif %}">{{ m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}<br><small>table of the machines of the dialect</small>{% elif t.all %}All the dialects of the entry{% else %}{% for fam, members, alone in t.families %}<span class="fam">{% if not alone %}<b>{{ fam }}</b>: {% endif %}{% for x, label in members %}<a href="{{ root }}{{ dialect_url(x) }}#{{ t.panel }}">{{ label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% else %}<small>{% if t.k.scope == 'MACHINE' %}no machine of the dialects has this table{% else %}no dialect of the entry has this table{% endif %}</small>{% endfor %}{% endif %}</td>
   </tr>
   {% endfor %}
   </tbody>
@@ -237,14 +242,14 @@
   <p class="works-in"><small>Works in: {% if it.all %}all the dialects of the entry{% else %}{% for fam, members, alone in it.families %}{% if not alone %}<b>{{ fam }}</b> {% endif %}{% for dx, label in members %}<a href="{{ root }}{{ dialect_url(dx) }}">{{ label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}{% endif %}</small></p>
   <pre class="listing">{{ it.listing }}</pre>
   {% if it.dialogue %}{{ it.dialogue }}{% endif %}
-  {% if x.description %}<figcaption>{{ x.description|mdi }}{% if it.source %} <small>Source: {{ it.source.title }}{% if x.page %}, {{ x.page }}{% endif %}.</small>{% endif %}</figcaption>
+  {% if x.description %}<figcaption>{{ x.description|mdi }}{% if it.source %} <small>Source: {{ source_mark(it.source, x.page) }}{% if x.page %}{% set pg = x.page|string %}, {{ pg if pg[:1]|lower in "abcdefghijklmnopqrstuvwxyz" else "p. " ~ pg }}{% endif %}.</small>{% endif %}</figcaption>
   {% else %}<figcaption><span class="tag warning">missing description</span></figcaption>{% endif %}
 </figure>
 {% endfor %}
 {% if g.gap %}<p><span class="tag warning">no example</span></p>{% endif %}
 {% endfor %}
 
-{% if references or same_action %}
+{% if references or same_action or action_sets %}
 <h2>Related entries</h2>
 {% if references %}<h3>See also</h3>
 <ul>{% for label, x in references %}<li><a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a></li>{% endfor %}</ul>{% endif %}
@@ -252,6 +257,10 @@
 <table class="related">{% for r in same_action %}<tr><td><a href="{{ root }}{{ entry_url(r.entry) }}">{{ r.entry.name }}</a></td><td><a href="{{ root }}actions.html#{{ r.action }}" class="action-code">{{ r.action }}</a></td></tr>
 {% endfor %}</table>
 {% if same_action_more %}<p class="note"><small>and {{ same_action_more }} more {{ 'entry' if same_action_more == 1 else 'entries' }} with the same action: <a href="{{ root }}actions.html#{{ same_action[0].action }}">the action</a></small></p>{% endif %}{% endif %}
+{% for g in action_sets %}<h3>{{ g.name }}</h3>
+<table class="related">{% for r in g.rows %}<tr><td><a href="{{ root }}{{ entry_url(r.entry) }}">{{ r.entry.name }}</a></td><td><a href="{{ root }}actions.html#{{ r.action }}" class="action-code">{{ r.action }}</a></td></tr>
+{% endfor %}</table>
+{% endfor %}
 {% endif %}
 
 <h2>Sources</h2>

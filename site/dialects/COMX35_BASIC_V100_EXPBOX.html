@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>102</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>1</small></a><a href="#notes" data-panel>Musical notes</a><a href="#procedures" data-panel>Procedures <small>6</small></a><a href="#custom-COMX35_DOS_FILE_DESCRIPTOR" data-panel>DOS file descriptor ($BC00, 42 bytes)</a><a href="#custom-COMX35_80COL_CONTROL_KEYS" data-panel>80-column control keys (manual)</a><a href="#custom-COMX35_EXPBOX_CARD_FUNCTIONS" data-panel>CARD T and CARD P functions (call addresses of the cards)</a><a href="#custom-COMX35_PRINTER_SETTINGS_RAM" data-panel>Printer settings in RAM (RS-232C card, V2.00)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_1" data-panel>DOS system parameter 1 ($BE50)</a><a href="#custom-COMX35_80COL_OUTPUT_CODES" data-panel>Codes handled by the 80-column output routine ($C24A)</a><a href="#custom-COMX35_EXPBOX_ROUTINES" data-panel>Firmware routines of the expansion box</a><a href="#custom-COMX35_PRINTER_SERIAL_PARAMETERS" data-panel>Serial interface parameters (RS-232C)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_2" data-panel>DOS system parameter 2 ($BF00)</a><a href="#custom-COMX35_80COL_INPUT" data-panel>How the 80-column input routine ($C0E9) treats the keys</a><a href="#custom-COMX35_EXPBOX_ROM_LAYOUT" data-panel>Layout of expansion.bin</a><a href="#custom-COMX35_PRINTER_MESSAGES" data-panel>Messages of the card</a><a href="#custom-COMX35_DOS_DRIVER_BLOCK" data-panel>DOS driver communication block ($BF30-$BF3C)</a><a href="#custom-COMX35_80COL_KEYWORD_MODE" data-panel>Keyword mode (CNTL-F): words typed by CNTL-letter</a><a href="#custom-COMX35_PRINTER_PARALLEL_START" data-panel>Start conditions of a parallel printer</a><a href="#custom-COMX35_DOS_HANDLER_BLOCK" data-panel>DOS handler block ($BE00)</a><a href="#custom-COMX35_80COL_RAM" data-panel>Firmware variables: manual and ROM</a><a href="#custom-COMX35_PRINTER_EXAMPLES" data-panel>Examples in the manual</a><a href="#custom-COMX35_DOS_HANDLER_ROUTINES" data-panel>DOS handler routines</a><a href="#custom-COMX35_80COL_CRTC_REGISTERS" data-panel>MC6845 register values loaded by the firmware ($C4E0)</a><a href="#custom-COMX35_PRINTER_ROM_MESSAGES" data-panel>Strings of the programs in printer.bin</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1331</small></a>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1367</small></a>
 </nav>
 
 
@@ -270,10 +270,10 @@
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Branches to the line given by the expression and leaves one level of FOR/NEXT or GOSUB nesting (clears that entry of the stack).</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
-  <tr data-text="FIXED Prints numbers with the given number of digits after the decimal point, 0 to 6, rounding; a larger value returns to the normal output." data-entry="501028">
+  <tr data-text="FIXED Prints numbers with the given number of digits after the decimal point, rounding; a larger value returns to the normal output." data-entry="501028">
     <td class="name"><a href="../entries/FIXED-501028.html">FIXED</a>
 </td>
-    <td>Prints numbers with the given number of digits after the decimal point, 0 to 6, rounding; a larger value returns to the normal output.</td>
+    <td>Prints numbers with the given number of digits after the decimal point, rounding; a larger value returns to the normal output.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="FOR...TO...STEP Starts a counted loop: the variable runs from the start value to the limit in steps of STEP (default 1). The mode of the variable (integer or floating point) is the mode of the three expressions. The sign of the step is tested with zero counted as positive." data-entry="501006">
     <td class="name"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a>
@@ -2086,11 +2086,11 @@
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td><code>Up to 65534</code> <span class="tag warning">to verify</span></td>
-      <td>The line number is a 16-bit integer (manual 4.2 of the technical manual); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</td>
+      <td>The line number is a 16-bit integer (section 4.2 of the technical manual <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations</span></a>); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The colon separates statements (manual 5.3).</td>
+      <td>The colon separates statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
       <td><code>:</code> <span class="tag warning">to verify</span></td>
@@ -2098,14 +2098,14 @@
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>Manual 5.9: LET is optional (the handler at $2500 accepts a variable at the start of a statement).</td>
+      <td>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Truth values</th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
       <td><code>TRUE</code> <span class="tag warning">to verify</span></td>
-      <td>Manual 5.3: expressions with relational operators are evaluated to true or false rather than to a numeric value.</td>
+      <td>Expressions with relational operators are evaluated to true or false rather than to a numeric value <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
       <td><code>FALSE</code> <span class="tag warning">to verify</span></td>
@@ -2113,45 +2113,45 @@
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
       <td><code>Only comparisons</code> <span class="tag warning">to verify</span></td>
-      <td>IF reads expression, relational operator, expression (ROM $2600); a number alone is not a condition (error 47 / 16 in the manual's list).</td>
+      <td>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Numbers</th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
       <td><code>Truncation (INT); INUM rounds</code> <span class="tag warning">to verify</span></td>
-      <td>Manual: INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</td>
+      <td>INT returns the integer part and stays floating point <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">FOR loops</th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The test is made at NEXT (manual FOR statement), so the body always runs once.</td>
+      <td>The test is made at NEXT <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>, so the body always runs once.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Manual FOR: the variable can be modified at any time during the loop.</td>
+      <td>The variable can be modified at any time during the loop <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>FOR var = expr TO expr [STEP expr]; ROM $2300 tests the STEP token $C0.</td>
+      <td>FOR var = expr TO expr [STEP expr].</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>Manual NEXT: without a name it returns to the last FOR; with a name it must match (error 26).</td>
+      <td>Without a name NEXT returns to the last FOR; with a name it must match (error 26) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
       <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
-      <td>INFERRED: the FOR handler copies 8 bytes (limit and step, 4 bytes each) into the loop entry ($2371-$2378); not traced further.</td>
+      <td>INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
       <td><code>The first value past the limit</code> <span class="tag warning">to verify</span></td>
-      <td>Manual FOR: the variable is incremented at NEXT and then compared; the loop ends when the sign does not match.</td>
+      <td>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
       <td><code>Yes: NEXT checks only the top frame</code></td>
-      <td>TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (ROM $2F00 compares the variable with the top frame).</td>
+      <td>TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (the ROM compares the variable with the top frame).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
       <td><code>A new frame is pushed; the old one stays</code></td>
@@ -2162,39 +2162,43 @@
   <tr><th colspan="4">Keyboard</th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
       <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>The keywords are typed letter by letter; the keyboard has no keyword mode (ver2 manual, keyboard section).</td>
+      <td>The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Screen output</th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
       <td><code>8 columns</code> <span class="tag warning">to verify</span></td>
-      <td>Manual PRINT: a comma moves to the next multiple-of-8 column.</td>
+      <td>A comma moves to the next multiple-of-8 column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>TAB (expr) in PRINT moves the cursor to any column (manual 5.10); the zones of the comma are fixed.</td>
+      <td>TAB (expr) in PRINT moves the cursor to any column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the zones of the comma are fixed.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Arrays</th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>1</code></td>
-      <td>TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements (ROM $2146-$215D).</td>
+      <td>TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Strings</th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Dynamic records after the arrays</code></td>
-      <td>TESTED in Emma (2026-12-04): each string is a record <code>letter, index, length + 1, characters, $0D</code> in the string area that starts at the pointer $4292 (end of the arrays); a new array is inserted before it and the strings move up. Up to 127 characters (manual).</td>
+      <td>TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
+      <td><code>Code 13</code></td>
+      <td>TESTED in Emma (2026-12-04): each string record ends with a carriage return.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Subroutines</th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Manual GOSUB: as deep as memory allows (the stack grows).</td>
+      <td>As deep as memory allows (the stack grows) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
@@ -12999,7 +13003,7 @@
   <li>Type the source file name (RETURN) and its drive number.</li>
   <li>Type the new file name (RETURN) and its drive number.</li>
 </ol>
-<div class="md"><p>Copies any file to a name that does not exist yet. With one drive the copy stays on the same disk.</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Copies any file to a name that does not exist yet. With one drive the copy stays on the same disk.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 <div class="procedure" id="proc-COMX35_DOS_FORMAT_DISK">
   <h3>Format a new disk (INIT) <span class="tag warning" title="Not yet verified">to verify</span></h3>
 <ol class="steps">
@@ -13008,7 +13012,7 @@
   <li>Answer DRIVER NO. (1 OR 2), DOUBLE TRACK DENSITY (Y/N) and, for single density, SINGLE(1) OR DOUBLE(2) SIDE; confirm again with Y.</li>
   <li>Type the disk name (8 characters at most) and the date (DD-MM-YY). <small>→ The verify pass prints a result for each track.</small></li>
 </ol>
-<div class="md"><p>Formats a disk and writes the volume table, the block map, the directory and a copy of BOOT. The disk is checked afterwards: <code>O.K.</code> for a good track, <code>BAD</code> for non-zero bytes, <code>R,W</code> or <code>SEEK</code> errors for damaged tracks (the block is marked unusable and the free count drops by one).</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Formats a disk and writes the volume table, the block map, the directory and a copy of BOOT. The disk is checked afterwards: <code>O.K.</code> for a good track, <code>BAD</code> for non-zero bytes, <code>R,W</code> or <code>SEEK</code> errors for damaged tracks (the block is marked unusable and the free count drops by one).</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 <div class="procedure" id="proc-COMX35_DOS_MERGE_FILES">
   <h3>Join text files (MERGE) <span class="tag warning" title="Not yet verified">to verify</span></h3>
 <ol class="steps">
@@ -13017,14 +13021,14 @@
   <li>For each source file type its name and drive; READING ... and WRITING ... are shown.</li>
   <li><code>CNTL S when FILENAME ? appears to finish.</code> <small>keys</small> <small>→ READY</small></li>
 </ol>
-<div class="md"><p>Appends text files one after the other into a new destination file. It works in steps of 20 KB, so a long file is read and written several times. Empty files cannot be merged (<code>FILE SIZE EQUAL TO ZERO</code>).</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Appends text files one after the other into a new destination file. It works in steps of 20 KB, so a long file is read and written several times. Empty files cannot be merged (<code>FILE SIZE EQUAL TO ZERO</code>).</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 <div class="procedure" id="proc-COMX35_DOS_ERROR_LOOKUP">
   <h3>Look up an error code (HELP) <span class="tag warning" title="Not yet verified">to verify</span></h3>
 <ol class="steps">
   <li><code>DOS URUN,&#34;HELP&#34; [/DR]</code> <small>→ INPUT ERROR CODE :</small></li>
   <li>Type the code (for example 123 gives PARENTHESIS MISSING); RETURN alone ends with ERROR NOT FOUND.</li>
 </ol>
-<div class="md"><p>Prints the meaning of a DOS error code.</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Prints the meaning of a DOS error code.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 <div class="procedure" id="proc-COMX35_DOS_COPY_MASTER">
   <h3>Make a working copy of the master disk <span class="tag warning" title="Not yet verified">to verify</span></h3>
 <ol class="steps">
@@ -13033,7 +13037,7 @@
   <li>For each program put the master in, <code>DOS LOAD,"name"</code>, then put the new disk in and save it with the addresses: INIT <code>@B000,@B600</code>; LOCK, UNLOCK and COPY <code>@B000,@B300</code>; HELP <code>@AF00,@B500</code>; MERGE <code>@A000,@B200</code>; DEMO (BASIC) with no address.</li>
   <li><code>RT and the [[SPACE]] bar to reset, then `DOS NEW`.</code> <small>keys</small></li>
 </ol>
-<div class="md"><p>Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for making copies). Reset with RT and the <kbd>SPACE</kbd> bar and start again with <code>DOS NEW</code> after each program.</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for making copies). Reset with RT and the <kbd>SPACE</kbd> bar and start again with <code>DOS NEW</code> after each program.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 <div class="procedure" id="proc-COMX35_DOS_LOCK_FILE">
   <h3>Protect or unprotect a file (LOCK, UNLOCK) <span class="tag warning" title="Not yet verified">to verify</span></h3>
 <ol class="steps">
@@ -13041,7 +13045,7 @@
   <li>Type the file name and RETURN, then the option number (delete, write or both); no RETURN is needed.</li>
   <li>Type the drive number (1 or 2), again without RETURN.</li>
 </ol>
-<div class="md"><p>Sets or clears the software protection of a file: delete protection (D), write protection (W) or both. Write protection is meant for text files. The hardware protection is the write-protect notch of the disk.</p></div><p><small>Source: COMX 35 DOS Technical Manual, ch. 6.</small></p></div>
+<div class="md"><p>Sets or clears the software protection of a file: delete protection (D), write protection (W) or both. Write protection is meant for text files. The hardware protection is the write-protect notch of the disk.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
 </div>
 </dialog>
 
@@ -13186,8 +13190,8 @@
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
   <tr><td rowspan="1">Firmware commands</td>      <td><code>COMX35</code></td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor or loader commands in the BASIC V1.00 machine (the DOS and F&amp;M layers come later).</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr>
   <tr><td rowspan="6">Loops and subroutines in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr>
@@ -13214,8 +13218,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
-<script src="../static/dialect.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/dialect.js?v=1797249357"></script>
 </body>
 </html>

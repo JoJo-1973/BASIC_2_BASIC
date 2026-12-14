@@ -71,7 +71,7 @@ class Basic:
         self.dtss_win = dtss_win
         self.compiler, self.symbols = compiler, symbols
         self.echo_input = echo_input or dtss_win
-        self.xp = {'restart': 0o20001} if dtss_win else {}   # experiments on the simulated executive: ret, status, perform, restart, reload, clear
+        self.xp = {'restart': 0o20001, 'blank': True} if dtss_win else {}   # experiments on the simulated executive: ret, status, perform, restart, reload, clear
         # --dtss-win: the disk call A=5 (first at the 65th DATA value) restarts the compiler at 0o20001 (HYPOTHESIS that reproduces
         # DTSS-Win: only NO END INSTRUCTION, the other messages and the source are lost)
         self.outmax = outmax
@@ -155,6 +155,10 @@ class Basic:
                     if self.xp.get('clear'):           # experiment: zero a memory range at the restart
                         for a in range(*self.xp['clear']):
                             m.wr(a, 0)
+                    if self.xp.get('blank'):           # experiment: the restarted compiler finds an empty source (just the end-of-text mark)
+                        cd = encode('')
+                        for i in range(0, len(cd), 3):
+                            m.wr(0o6000 + i // 3, (cd[i] << 12) | (cd[i + 1] << 6) | cd[i + 2])
                     if self.xp.get('reload'):          # experiment: fresh object image, source gone, `length` kept
                         ln = m.rd(0o4003)
                         m.mem = N.new(self.compiler, self.symbols)[0].mem

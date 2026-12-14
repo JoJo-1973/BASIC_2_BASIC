@@ -6,8 +6,8 @@
 <title>DATA · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -67,7 +67,7 @@
     <td><span class="fam"><a href="../dialects/DARTMOUTH_BASIC_3.html">Dartmouth BASIC 3rd Edition</a></span></td>
   </tr>
   <tr>
-    <td><a href="../entries/DATA-200100.html">Card BASIC</a></td>
+    <td>Card BASIC</td>
     <td>Removed</td>
     <td></td>
   </tr>
@@ -81,7 +81,7 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">DATA</span> <span class="par">number</span><span class="meta">[</span>,<span class="par">number</span><span class="meta">]</span><span class="meta">...</span></pre>
+  <pre class="syntax"><span class="kw">DATA</span> <span class="par">value</span><span class="meta">[</span>,<span class="par">value</span><span class="meta">]</span><span class="meta">...</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 14</span></a>, p. 14:
     <code>DATA 1, 2, 3</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
@@ -92,10 +92,10 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">number</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">value</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>number</td>
       <td>Whole range</td>
-      <td>Numbers separated by commas, as many as fit on the line.</td>
+      <td>Constant stored for READ.</td>
     </tr>
     </tbody>
   </table>
@@ -151,7 +151,7 @@
 <h2>Examples</h2>
 <figure class="example">
   <h4>Order of the data</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">10 <b class="kw">READ</b> A, B, C
 20 <b class="kw">READ</b> D1, D2, D3, D4
 30 <b class="kw">PRINT</b> A, D4
@@ -159,11 +159,11 @@
 90 <b class="kw">DATA</b> 7, 8, 9, 10
 99 <b class="kw">END</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">1             7</samp></pre><figcaption>A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7. <small>Source: BASIC Instruction Manual, May 1964 (First Draft), 14.</small></figcaption>
+<samp class="answer">1             7</samp></pre><figcaption>A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7. <small>Source: <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>14</span></a>, p. 14.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Life of a mortgage</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">1 <b class="kw">REM</b> MORTGAGE COMOPUTER
 2 <b class="kw">REM</b> YEARLY INTEREST RATE
 10 <b class="kw">DATA</b> 0.05
@@ -211,7 +211,7 @@
 <samp class="answer">                401</samp>
 <samp class="answer">                233</samp>
 <samp class="answer"> 1988           64</samp>
-<samp class="answer">                0</samp></pre><figcaption>DATA lines interleaved with REM lines; the typing slip COMOPUTER is in the original. The run prints 291 lines (to 1988): only the first and last lines are shown, the dots stand for the rest. <small>Source: DTSS-Win simulator, LIB/MORT.</small></figcaption>
+<samp class="answer">                0</samp></pre><figcaption>DATA lines interleaved with REM lines; the typing slip COMOPUTER is in the original. The run prints 291 lines (to 1988): only the first and last lines are shown, the dots stand for the rest. <small>Source: <a class="ref" href="../machines/GE225.html#source-8">[8]<span class="ref-tip"><b>DTSS-Win simulator</b><br>Thomas E. Kurtz · Dartmouth College · 2007<br>https://dtss.dartmouth.edu/DTSS-Win.zip<br>LIB/MORT</span></a>, LIB/MORT.</small></figcaption>
 </figure>
 
 
@@ -230,8 +230,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

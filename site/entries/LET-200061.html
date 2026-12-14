@@ -6,8 +6,8 @@
 <title>LET · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,7 +66,7 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">LET</span> <span class="par">variable</span> <span class="kw">=</span><span class="meta">[</span><span class="par">variable</span> <span class="kw">=</span><span class="meta">]</span><span class="meta">...</span> <span class="par">formula</span></pre>
+  <pre class="syntax"><span class="kw">LET</span> <span class="par">variable</span> <span class="kw">=</span><span class="meta">[</span><span class="par">variable</span> <span class="kw">=</span><span class="meta">]</span><span class="meta">...</span> <span class="par">expression</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 32-33</span></a>, p. 32-33:
     <code>LET X = Y = A(3,1) = 1</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
@@ -80,13 +80,13 @@
       <td><code class="par">variable</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>variable<br><small>or</small> list element<br><small>or</small> table element<br><small>or</small> string variable<br><small>or</small> string list element</td>
       <td>Whole range</td>
-      <td>Numeric or string variables or elements; several can get the same value.</td>
+      <td>Variable that receives the value.</td>
     </tr>
     <tr>
-      <td><code class="par">formula</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">expression</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula<br><small>or</small> string value</td>
       <td>Whole range</td>
-      <td>A formula, or a string for string variables.</td>
+      <td>Value assigned.</td>
     </tr>
     </tbody>
   </table>
@@ -162,16 +162,16 @@
       <td>Two subscripts for a list.</td></tr>
   <tr><td>—</td>
       <td><code>MISMATCHED STRING OPERATION</code></td>
-      <td>A string where a number is wanted.</td></tr>
-  <tr><td>—</td>
-      <td><code>MISMATCHED STRING OPERATION</code></td>
       <td>A number where a string is wanted.</td></tr>
   <tr><td>—</td>
-      <td><code>SUBSCRIPT ERROR</code></td>
-      <td>The subscript is outside the range of the list.</td></tr>
+      <td><code>MISMATCHED STRING OPERATION</code></td>
+      <td>A string where a number is wanted.</td></tr>
   <tr><td>—</td>
       <td><code>SUBSCRIPT ERROR</code></td>
       <td>A subscript is outside the range of the table.</td></tr>
+  <tr><td>—</td>
+      <td><code>SUBSCRIPT ERROR</code></td>
+      <td>The subscript is outside the range of the list.</td></tr>
   <tr><td>—</td>
       <td><code>UNDEFINED FUNCTION FN</code></td>
       <td>The formula uses an FN function that is never defined.</td></tr>
@@ -180,7 +180,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Variables in memory<br><small>action VAR_LET</small></td>
@@ -210,7 +210,7 @@
 <h2>Examples</h2>
 <figure class="example">
   <h4>Several at once <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_4.html">Dartmouth BASIC 4th Edition</a></small></p>
   <pre class="listing">10 <b class="kw">LET</b> X = Y = 1
 20 <b class="kw">LET</b> A$ = &quot;YES&quot;
 30 <b class="kw">PRINT</b> X; Y; A$
@@ -235,8 +235,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

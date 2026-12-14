@@ -6,8 +6,8 @@
 <title>POKE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -83,7 +83,7 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">POKE</span> <span class="kw">(</span><span class="par">address</span><span class="kw">,</span> <span class="par">value</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. p. 83</span></a>, p. p. 83:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 83</span></a>, p. 83:
     <code>POKE (expr1, expr2)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
@@ -95,14 +95,14 @@
     <tr>
       <td><code class="par">address</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><code>[0, 65535]</code><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <small>16-bit address.</small><br></td>
+      <td><code>0-65535</code><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> <small>16-bit address.</small><br></td>
       <td>Memory address.</td>
     </tr>
     <tr>
       <td><code class="par">value</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
-      <td><code>[0, 255]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Byte to write.</td>
+      <td><code>0-255</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Byte to store.</td>
     </tr>
     </tbody>
   </table>
@@ -172,7 +172,7 @@
   <h4>With hexadecimal values <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">POKE</b> (@1F23, #FF)</pre>
-<figcaption>With hexadecimal values. <small>Source: COMX 35 - Introduction to BASIC Programming (ver2).</small></figcaption>
+<figcaption>With hexadecimal values. <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -228,8 +228,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

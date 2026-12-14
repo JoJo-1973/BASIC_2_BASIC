@@ -456,8 +456,8 @@ def E(name, cat, descr, forms, notes=None, page=None, usage="BOTH", implemented=
 
 
 def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, ev="MANUAL", page=None,
-      prec=None, assoc=None, op=None):
-    return dict(tree=tree, par=par or {}, actions=list(actions), orig=orig, title=title, ret=ret, descr=descr,
+      prec=None, assoc=None, op=None, noret=False):
+    return dict(noret=noret, tree=tree, par=par or {}, actions=list(actions), orig=orig, title=title, ret=ret, descr=descr,
                 ev=ev, page=page, prec=prec, assoc=assoc, op=op)
 
 
@@ -558,7 +558,7 @@ ENTRIES += [
       errors=[EE(11, "The FOR/NEXT stack overflows, or FOR/NEXT is executed directly."), EE(12, "Syntax error in FOR.")],
       usage="PROGRAM",
       examples=[X("Count to three", "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I", "Prints 1, 2 and 3, one per line "
-                  "(spacing of the numbers not checked)", "Written for this entry, not from the manual.")]),
+                  "(spacing of the numbers not checked)", None)]),
     E("NEXT", "STATEMENT",
       "Ends the loop of the last FOR. With a variable name it must be the variable of the last FOR; without one it "
       "closes the last FOR.",
@@ -608,16 +608,16 @@ ENTRIES += [
       [F(S(K("CLD")), actions=[("VAR_CLEAR", "PARTIAL", "Only strings and arrays.")], orig="CLD")], usage=None),
     E("CLS", "STATEMENT", "Clears the screen from the current cursor position.",
       [F(S(K("CLS")), actions=[("SCREEN_CLS", "FULL", None)], orig="CLS")],
-      notes="The manual says the clearing starts at the cursor (CPOS can place it).", usage=None),
+      notes="The clearing starts at the cursor (CPOS can place it) [2].", usage=None),
     E("CPOS", "STATEMENT",
       "Places the cursor at the row and column given; used before CLS, PRINT or SHAPE.",
       [F(S(K("CPOS"), K("("), P("row", "NUM_EXPR", att=True), K(","), P("column", "NUM_EXPR"), K(")")),
          par=dict(row=dict(descr="Row, 0 to 23.", error="E29"), column=dict(descr="Column, 0 to 39.")),
          actions=[("IO_POSITION", "FULL", None)], orig="CPOS (expr, expr)")],
-      notes="ROM: the handler raises error 29, whose manual text mentions POKE (shared code).",
-      errors=[EE(29, "Wrong number of arguments (the message of the manual speaks of POKE).")], usage=None),
+      notes="ROM: the handler raises error 29, whose message text mentions POKE [2] (shared code).",
+      errors=[EE(29, "Wrong number of arguments (the message speaks of POKE).")], usage=None),
     E("EDIT", "STATEMENT", "Opens the line given by the expression for character editing.",
-      [F(S(K("EDIT"), P("line", "NUM_EXPR")), par=dict(line=dict(descr="Line number.")), orig="EDIT expr")],
+      [F(S(K("EDIT"), P("line", "NUM_EXPR")), par=dict(line=dict(descr="Line to edit.")), orig="EDIT expr")],
       usage="DIRECT"),
     E("EOD", "STATEMENT", "Prints the hexadecimal address of the end of the data space.",
       [F(S(K("EOD")), orig="EOD")], usage=None),
@@ -629,7 +629,7 @@ ENTRIES += [
       [F(S(K("FORMAT"), O(P("size", "NUM_EXPR"))),
          par=dict(size=dict(descr="Field size, 1 to 15; 0 = off.", error="E06")),
          actions=[("IO_FORMAT", "FULL", None)], orig="FORMAT [N]", ev="INFERRED")],
-      notes="The word is in the ROM's word table but not in the manual's keyword index; the ROM raises error 6 for it.",
+      notes="The word is in the ROM's word table but not in the keyword index of the manual [2]; the ROM raises error 6 for it.",
       errors=[EE(6, "The size is out of range.", par="size")], usage=None),
     E("LIST", "STATEMENT",
       "Lists the program: all of it, from a line, or between two lines. A line number that does not exist starts at "
@@ -688,14 +688,14 @@ ENTRIES += [
       errors=[EE(2, "Array out of range or not dimensioned."), EE(3, "Dimension error (for instance a second DIM).")],
       usage=None),
     E("FIXED", "STATEMENT",
-      "Prints numbers with the given number of digits after the decimal point, 0 to 6, rounding; a larger value "
+      "Prints numbers with the given number of digits after the decimal point, rounding; a larger value "
       "returns to the normal output.",
       [F(S(K("FIXED"), P("digits", "NUM_EXPR")), par=dict(digits=dict(descr="Digits after the point.", error="E06")),
          actions=[("IO_FORMAT", "FULL", None)], orig="FIXED expr")],
       errors=[EE(6, "The argument is out of range.", par="digits")], usage=None),
     E("REM", "STATEMENT", "Comment: the rest of the line is ignored. The character ! can be used in its place.",
       [F(S(K("REM"), O(P("text", "FREE_TEXT"))), actions=[("PROG_REM", "FULL", None)], orig="REM text")],
-      notes="Only at the start of a line is it guaranteed (manual); the rest of the line is kept as typed (INFERRED).", usage=None),
+      notes="Only at the start of a line is it guaranteed [2]; the rest of the line is kept as typed (INFERRED).", usage=None),
     E("DATA", "STATEMENT",
       "Holds the items that READ takes in order: expressions, variables and quoted strings.",
       [F(S(K("DATA"), R(P("item", "ANY_EXPR"), sep=",")), par=dict(item=dict(descr="An item.", error="E31")),
@@ -773,11 +773,11 @@ def fent(name, descr, action, ret, notes=None, errors=(), kind="NUM_EXPR", par=N
 
 ENTRIES += [
     fent("ABS", "Absolute value of the expression.", "MATH_ABS", FLT),
-    fent("SGN", "+1 for a positive value, 0 for zero, -1 for a negative one.", "MATH_SGN", FLT),
+    fent("SGN", "+1 for a positive value, 0 for zero, -1 for a negative one.", "MATH_SGN", ("FLOAT", -1, 1)),
     fent("SIN", "Sine of the angle (radians, or degrees after DEG).", "MATH_SIN", FLT, errors=[EE(15, "Argument too large to convert.")]),
     fent("COS", "Cosine of the angle (radians, or degrees after DEG).", "MATH_COS", FLT, errors=[EE(15, "Argument too large to convert.")]),
     fent("ATN", "Arctangent in radians (degrees after DEG).", "MATH_ATN", FLT,
-         notes="The manual's example prints TAN where it means ATN, and PI/3 where the value is PI/4.",
+         notes="The example of the manual [2] prints TAN where it means ATN, and PI/3 where the value is PI/4.",
          errors=[EE(15, "Argument too large to convert.")]),
     fent("EXP", "e raised to the power of the expression.", "MATH_EXP", FLT, errors=[EE(15, "Argument too large to convert.")],
          examples=[X("e squared", "PRINT EXP(6/3)", "7.3891", manual=True)]),
@@ -806,12 +806,12 @@ ENTRIES += [
        F(S(K("RND"), K("(", att=True), P("limit", "NUM_EXPR", att=True), K(")", att=True)), title="Random integer",
          par=dict(limit=dict(descr="Upper limit, not included.")), actions=[("RND_VALUE", "FULL", None)], ret=INTR,
          orig="RND (expr)")],
-      notes="The list at the head of manual 5.4.1 prints RUN where it means RND.", usage=None),
-    fent("PEEK", "Contents of the memory byte at the address, as a floating-point number.", "MEM_PEEK", FLT,
+      notes="The list at the head of section 5.4.1 [2] prints RUN where it means RND.", usage=None),
+    fent("PEEK", "Contents of the memory byte at the address, as a floating-point number.", "MEM_PEEK", ("FLOAT", 0, 255),
          par=dict(expr=dict(descr="Memory address.")), orig="PEEK (expr)"),
-    fent("USR", "Calls the machine-code routine at the address and returns its result.", "MEM_CALL", None,
+    fent("USR", "Calls the machine-code routine at the address and returns its result.", "MEM_CALL", FLT,
          par=dict(expr=dict(descr="Address of the routine.")), ev="INFERRED",
-         notes="The manual text for USR and CALL has not been read yet: the form is INFERRED from the ROM word table."),
+         notes="The text of the manual [2] for USR and CALL has not been read yet: the form is INFERRED from the ROM word table."),
     fent("ASC", "Code of the first character of the string.", "STR_CODE", FLT, kind="STR_EXPR",
          notes="The result is floating point unless an integer function is used.", errors=[EE(1, "Syntax error in ASC.")],
          orig="ASC (sexpr)"),
@@ -832,7 +832,7 @@ ENTRIES += [
     E("LEN", "FUNCTION", "Number of characters of the string variable, which must be defined.",
       [F(S(K("LEN"), K("(", att=True), P("string", "STR_VAR", att=True), K(")", att=True)),
          par=dict(string=dict(descr="A defined string variable.", error="E20")), actions=[("STR_LEN", "FULL", None)],
-         ret=FLT, orig="LEN (string var)")],
+         ret=("FLOAT", 0, 127), orig="LEN (string var)")],
       errors=[EE(20, "Syntax error in LEN.", par="string"), EE(54, "The string is not defined.", par="string")],
       usage=None),
     E("MID$", "FUNCTION",
@@ -848,16 +848,17 @@ ENTRIES += [
       [F(S(K("STR$"), K("(", att=True), P("value", "NUM_EXPR", att=True), K(")", att=True)),
          par=dict(value=dict(descr="A numeric expression.")), actions=[("STR_FROM_NUM", "FULL", None)], ret=STRR,
          orig="STR$ (expr)", ev="INFERRED")],
-      notes="It is in the ROM's word table and PRINT accepts it as a string item, but the manual does not describe it; "
+      notes="It is in the ROM's word table and PRINT accepts it as a string item, but the manual [2] does not describe it; "
             "the ROM raises error 9 (NON-EXECUTABLE function) for it. The form is a guess to test.",
       errors=[EE(9, "Function that cannot be executed.")], usage=None),
     E("TAB", "FUNCTION", "Moves the cursor to the column given (counted from 0); valid only inside PRINT.",
       [F(S(K("TAB"), K("(", att=True), P("column", "NUM_EXPR", att=True), K(")", att=True)),
          par=dict(column=dict(descr="Column.")), actions=[("IO_POSITION", "PARTIAL", "Only inside PRINT.")],
-         orig="TAB (expr)")], usage=None),
+         noret=True, orig="TAB (expr)")],
+      notes="Valid only inside PRINT, where it is an item that moves the cursor.", usage=None),
     E("MEM", "FUNCTION", "Amount of free memory (INFERRED from the name; token $EE).",
       [F(S(K("MEM")), actions=[("MEM_FREE", "FULL", None)], ret=INTR, orig="MEM", ev="INFERRED")],
-      notes="The manual text for MEM has not been read yet.", usage=None),
+      notes="The text of the manual [2] for MEM has not been read yet.", usage=None),
     E("KEY", "FUNCTION", "ASCII code of the key being pressed, or 0 if none.",
       [F(S(K("KEY")), actions=[("IO_KEY", "FULL", None)], ret=INTR, orig="KEY")], usage=None,
       examples=[X("Test a key", "IF KEY=65 THEN GOTO 100", None, "Branches while the A key is pressed.", manual=True)]),
@@ -874,8 +875,8 @@ def _bin(name, descr, action, prec, op, kind="NUM_EXPR", ret=FLT, title=None, no
              notes=notes, usage=None)
 
 
-PREC_NOTE = ("Manual 5.3: unary minus and ^ first, * and / second, + and - third, equal priorities left to right; AND, OR, "
-             "XOR and NOT have the priority of + and -. The manual does not rank the relational operators: here they "
+PREC_NOTE = ("Priorities [2]: unary minus and ^ first, * and / second, + and - third, equal priorities left to right; AND, OR, "
+             "XOR and NOT have the priority of + and -. The manual [2] does not rank the relational operators: here they "
              "are placed below (INFERRED). Observed in the Emma emulator (2026-12-04, user): IF N>127 AND N<144 GOTO 170 "
              "raised error 42 once N was above 127 and ran while N was below: AND binds tighter than >, so the line is "
              "read as N > (127 AND N) < 144 and the second < is an unacceptable line end. Use a separate IF for each "
@@ -943,17 +944,17 @@ ENTRIES += [
     E("CALL", "STATEMENT", "Calls the machine-code routine at the address (INFERRED).",
       [F(S(K("CALL"), P("address", "NUM_EXPR")), par=dict(address=dict(descr="Address of the routine.")),
          actions=[("MEM_CALL", "FULL", None)], orig="CALL expr", ev="INFERRED")],
-      notes="The manual text for CALL and USR has not been read yet: the form is inferred from the ROM word table.",
+      notes="The text of the manual [2] for CALL and USR has not been read yet: the form is inferred from the ROM word table.",
       usage=None),
     E("TIME", "STATEMENT", "Sets the alarm clock: the number of units (50 per second on PAL) after which TIMOUT fires.",
       [F(S(K("TIME"), *paren(P("units", "NUM_EXPR", att=True))), par=dict(units=dict(descr="Units of 1/50 s.", error="E29")),
          orig="TIME (expr)")],
-      notes="The manual elsewhere speaks of 60 units per second on NTSC.", errors=[EE(29, "Wrong number of arguments (the message of the manual speaks of POKE).")],
+      notes="The manual [2] elsewhere speaks of 60 units per second on NTSC.", errors=[EE(29, "Wrong number of arguments (the message speaks of POKE).")],
       usage=None),
     E("TIMOUT", "STATEMENT",
       "When the time set by TIME has elapsed, branches to the subroutine at the line given; RETURN goes back to the "
       "statement after TIMOUT. The clock can be set again inside the subroutine.",
-      [F(S(K("TIMOUT"), *paren(P("line", "NUM_EXPR", att=True))), par=dict(line=dict(descr="Line number.", error="E46", missing_line="ERROR")),
+      [F(S(K("TIMOUT"), *paren(P("line", "NUM_EXPR", att=True))), par=dict(line=dict(descr="Line of the subroutine called when the time has elapsed.", error="E46", missing_line="ERROR")),
          actions=[("FLOW_GOSUB", "PARTIAL", "Called when the time has elapsed.")], orig="TIMOUT (expr)")],
       notes="Spelled TIMOUT in the ROM; the Superboard list has TIMEOUT.", usage=None,
       examples=[X("Set the alarm subroutine", "TIMOUT(1000)", None, None, manual=True)]),
@@ -975,9 +976,9 @@ ENTRIES += [
       "Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces "
       "it with `USB` and the 1.04 ROM with `BAUD`.",
       [F(S(K("TOUT")), orig=None, ev="INFERRED")],
-      notes="Not described in the Introduction manual. It looks like the tone generator of the tape output (INFERRED, not fully "
+      notes="Not described in the Introduction manual [2]. It looks like the tone generator of the tape output (INFERRED, not fully "
             "understood). TESTED on the Emma 02: as a direct command it returns to READY; the line `10 TOUT` hangs the machine, a "
-            "fault that the Superboard V1.2 manual lists when it replaces TOUT with USB.",
+            "fault that the manual of the Superboard V1.2 [30102] lists when it replaces TOUT with USB.",
       usage=None),
     E("DOS", "STATEMENT", "Enters the disk operating system; without the ROM card it raises error 62 (INFERRED).",
       [F(S(K("DOS")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
@@ -985,7 +986,7 @@ ENTRIES += [
     E("POUT", "STATEMENT",
       "Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.",
       [F(S(K("POUT")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
-      notes="Not described in the Introduction manual. It works like DOS, which looks for the DOS card instead; the search for "
+      notes="Not described in the Introduction manual [2]. It works like DOS, which looks for the DOS card instead; the search for "
             "a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. The expansion box and the "
             "Superboard replace POUT with CARD.", usage=None),
     E("VOLUME", "STATEMENT", "Sets the volume of the sound statements issued afterwards.",
@@ -1010,11 +1011,11 @@ ENTRIES += [
       "Selects the colour of the characters printed afterwards, 1 to 12; the default is 12.",
       [F(S(K("COLOR"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Colour 1-12.", error="E67")), orig="COLOR (X)")],
-      errors=[EE(67, "The number of arguments must be 1.", par="colour")], notes="The colour numbers are in table 2.3.1 of the Introduction manual.", usage=None),
+      errors=[EE(67, "The number of arguments must be 1.", par="colour")], notes="The colour numbers are in table 2.3.1 [2].", usage=None),
     E("SCREEN", "STATEMENT", "Selects the background colour of the screen, 1 to 8; the default is 1.",
       [F(S(K("SCREEN"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Background 1-8.", error="E68")), orig="SCREEN (X)")],
-      errors=[EE(68, "The number of arguments must be 1.", par="colour")], notes="The background numbers are in table 2.3.2 of the Introduction manual.", usage=None),
+      errors=[EE(68, "The number of arguments must be 1.", par="colour")], notes="The background numbers are in table 2.3.2 [2].", usage=None),
     E("CTONE", "STATEMENT", "Turns the colour-tone effect on (non-zero) or off (zero).",
       [F(S(K("CTONE"), *paren(P("flag", "NUM_EXPR", att=True))), par=dict(flag=dict(descr="Zero = off.", error="E69")),
          orig="CTONE (X)")],
@@ -1112,8 +1113,8 @@ EXTRA_EXAMPLES = {
     "MUSIC": [X("Play a note", "MUSIC(1,4,10)", None, "DO of octave 4, amplitude 10; MUSIC(0,0,0) stops it.")],
     "TONE": [X("Continuous tone", "TONE(64,4,10)", None, "A tone of frequency step 64, octave 4.")],
     "NOISE": [X("Noise", "NOISE(4,10)", None, "Noise of range 4, amplitude 10; NOISE(0,0) stops it.")],
-    "COLOR": [X("Select a colour", "COLOR(3)\nPRINT \"X\"", None, "Prints in colour 3 of table 2.3.1 of the manual.")],
-    "SCREEN": [X("Select the background", "SCREEN(2)", None, "Background colour 2 of table 2.3.2 of the manual.")],
+    "COLOR": [X("Select a colour", "COLOR(3)\nPRINT \"X\"", None, "Prints in colour 3 of table 2.3.1 [2].")],
+    "SCREEN": [X("Select the background", "SCREEN(2)", None, "Background colour 2 of table 2.3.2 [2].")],
     "CTONE": [X("Colour-tone mode", "CTONE(1)", None, "Turns the colour-tone effect on; CTONE(0) turns it off.")],
     "SHAPE": [X("Redefine a character", 'SHAPE(65,"FF818181818181FF81")', None, "Character 65 gets a new shape (PAL: 18 hex digits).")],
 }
@@ -1165,6 +1166,106 @@ for _e in ENTRIES:
                 if "descr" not in _f["par"][_name[1]]:
                     _f["par"][_name[1]]["descr"] = PAR_DESCR[_name]
 
+# --- formulaic parameter names (rule of 2026-12-13, docs/schema/formulaic-parameters.md) -------------------------------
+# (entry, old name) -> (new name, fixed description or None to keep). Two-operand operators: a/b -> left/right; single
+# operand -> operand. The details that the old descriptions carried and the fixed text does not are added to the entry notes.
+_EXPR = "Numeric expression the function is applied to."
+FORMULAIC = {
+    ("PRINT", "item"): ("item", "Value or text to print; repeatable."),
+    ("GOTO", "line"): ("line", "Target line number."), ("GOSUB", "line"): ("line", "Target line number."),
+    ("RUN", "line"): ("line", "Target line number."),
+    ("NEXT", "variable"): ("var", "Loop control variable."),
+    ("IF", "then"): ("statement", "Statement run when the condition is true."),
+    ("LIST", "first"): ("first", "First line of the range."), ("LIST", "last"): ("last", "Last line of the range."),
+    ("DIM", "array"): ("array", "Name of the array."),
+    ("DIM", "rows"): ("size_1", "Highest subscript of the first dimension."),
+    ("DIM", "columns"): ("size_2", "Highest subscript of the second dimension."),
+    ("REM", "text"): ("text", "Comment ignored by the interpreter."),
+    ("DATA", "item"): ("value", "Constant stored for READ."),
+    ("READ", "variable"): ("variable", "Variable that receives the next DATA value."),
+    ("READ", "string"): ("variable", "Variable that receives the next DATA value."),
+    ("INPUT", "variable"): ("variable", "Variable that receives the typed value; repeatable."),
+    ("INPUT", "string"): ("variable", "Variable that receives the typed value; repeatable."),
+    ("INPUT", "prompt"): ("prompt", "Text shown before the question mark."),
+    ("LET", "variable"): ("variable", "Variable that receives the value."),
+    ("LET", "string"): ("variable", "Variable that receives the value."),
+    ("LET", "value"): ("expression", "Value assigned."), ("LET", "text"): ("expression", "Value assigned."),
+    ("LET", "row"): ("subscript_1", None), ("LET", "column"): ("subscript_2", None), ("LET", "index"): ("subscript", None),
+    ("POKE", "value"): ("value", "Byte to store."),
+    ("PEEK", "expr"): ("address", "Memory address read."),
+    ("USR", "expr"): ("address", "Address of the machine-code routine."),
+    ("CALL", "address"): ("address", "Address of the machine-code routine."),
+    ("SIN", "expr"): ("angle", "Angle, in current angle unit."), ("COS", "expr"): ("angle", "Angle, in current angle unit."),
+    ("MOD", "dividend"): ("expr_1", "Dividend."), ("MOD", "divisor"): ("expr_2", "Divisor."),
+    ("ASC", "expr"): ("string", "String to examine."), ("LEN", "string"): ("string", "String to examine."),
+    ("FVAL", "text"): ("string", "String to examine."), ("MID$", "string"): ("string", "String to examine."),
+    ("MID$", "start"): ("start", "Position of the first character, counted from 1."),
+    ("MID$", "length"): ("length", "Number of characters."),
+    ("STR$", "value"): ("number", "Number to convert."),
+    ("TAB", "column"): ("column", "Column to move to."),
+    ("CPOS", "row"): ("row", "Row of the text cursor position."), ("CPOS", "column"): ("column", "Column of the text cursor position."),
+    ("WAIT", "time"): ("time", "Duration, in the unit given by the dialect."),
+    ("COLOR", "colour"): ("color", "Color code from the color table of the machine."),
+    ("IF", "left"): ("left", "Left operand."), ("IF", "right"): ("right", "Right operand."),
+}
+for _fn in ("ABS", "SGN", "ATN", "EXP", "LOG", "SQR", "INT", "INUM", "FNUM"):
+    FORMULAIC[(_fn, "expr")] = ("expr", _EXPR)
+_OPERATORS = ("+", "-", "*", "/", "^", "AND", "OR", "XOR", "NOT", "=", "<>", ">", "<", ">=", "<=", "( )")
+FORMULAIC_NOTES = {
+    "LIST": "A first line that does not exist starts the listing at the next existing line.",
+    "IF": "The statement after THEN can be a GOTO; a bare line number is not accepted.",
+    "INPUT": "The quoted prompt text is optional.",
+}
+
+
+def _tree_params(n, acc):
+    if n["kind"] == "PARAMETER" and n["name"] not in acc:
+        acc.append(n["name"])
+    for ch in n["children"]:
+        _tree_params(ch, acc)
+    return acc
+
+
+def _rename_tree(n, mp):
+    if n["kind"] == "PARAMETER" and n["name"] in mp:
+        n["name"] = mp[n["name"]]
+    for ch in n["children"]:
+        _rename_tree(ch, mp)
+
+
+def _formulaic(entry_name, forms, errors):
+    emp = {o: n for (en, o), (n, _d) in FORMULAIC.items() if en == entry_name}
+    for f in forms:
+        if entry_name in _OPERATORS:
+            mp = {"a": "operand"} if _tree_params(f["tree"], []) == ["a"] else {"a": "left", "b": "right"}
+            dd = {"operand": "The grouped expression." if entry_name == "( )" else "Operand of a unary operator.",
+                  "left": "Left operand.", "right": "Right operand."}
+        else:
+            mp = emp
+            dd = {n: d for (en, o), (n, d) in FORMULAIC.items() if en == entry_name and d}
+        _rename_tree(f["tree"], mp)
+        newpar = {}
+        for k, v in f["par"].items():
+            nk = mp.get(k, k)
+            v = dict(v)
+            if nk in dd:
+                v["descr"] = dd[nk]
+            newpar[nk] = v
+        f["par"] = newpar
+    for x in errors:
+        if x["par"] is not None and entry_name not in _OPERATORS:
+            x["par"] = emp.get(x["par"], x["par"])
+
+
+for _e in ENTRIES:
+    if _e["name"] not in _OPERATORS and not any(en == _e["name"] for (en, _o) in FORMULAIC):
+        continue
+    _formulaic(_e["name"], _e["forms"], _e["errors"])
+    if _e["name"] in FORMULAIC_NOTES:
+        _e["notes"] = ((_e["notes"] + " ") if _e["notes"] else "") + FORMULAIC_NOTES[_e["name"]]
+PARAMETER_RENAMES = {(en, o): n for (en, o), (n, _d) in FORMULAIC.items()}
+
+
 # --- usage mode (decision 2026-12-04: the gap list of PROJECT.md asks for a value in every entry) ---------------------
 # PROGRAM only: FOR/NEXT (error 11 when executed directly), INPUT and FVAL (error 17) were already set from the manual's
 # error list; RETURN, EXIT (error 10 outside FOR/GOSUB) and DATA need an open frame or a program text. Everything else BOTH:
@@ -1175,34 +1276,35 @@ for _e in ENTRIES:
         _e["usage"] = "PROGRAM" if _e["name"] in ("RETURN", "EXIT", "DATA") else "BOTH"
 
 FEATURES += [
-    ("LINE_NUMBERS", "Up to 65534", False, "The line number is a 16-bit integer (manual 4.2 of the technical manual); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked."),
-    ("MULTIPLE_STATEMENTS", "Yes", False, "The colon separates statements (manual 5.3)."),
-    ("LET", "Optional", False, "Manual 5.9: LET is optional (the handler at $2500 accepts a variable at the start of a statement)."),
-    ("TRUE_VALUE", "TRUE", False, "Manual 5.3: expressions with relational operators are evaluated to true or false rather than to a numeric value."),
+    ("LINE_NUMBERS", "Up to 65534", False, "The line number is a 16-bit integer (section 4.2 of the technical manual [4]); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked."),
+    ("MULTIPLE_STATEMENTS", "Yes", False, "The colon separates statements [2]."),
+    ("LET", "Optional", False, "LET is optional [2]: a variable at the start of a statement is accepted."),
+    ("TRUE_VALUE", "TRUE", False, "Expressions with relational operators are evaluated to true or false rather than to a numeric value [2]."),
     ("FALSE_VALUE", "FALSE", False, "Same as TRUE_VALUE."),
-    ("TRUTH_TEST", "Only comparisons", False, "IF reads expression, relational operator, expression (ROM $2600); a number alone is not a condition (error 47 / 16 in the manual's list)."),
-    ("INTEGER_CONVERSION", "Truncation (INT); INUM rounds", False, "Manual: INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked)."),
-    ("FOR_RUNS_ONCE", "Yes", False, "The test is made at NEXT (manual FOR statement), so the body always runs once."),
-    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, "Manual FOR: the variable can be modified at any time during the loop."),
-    ("FOR_STEP", "Yes", False, "FOR var = expr TO expr [STEP expr]; ROM $2300 tests the STEP token $C0."),
-    ("NEXT_VARIABLE", "Optional", False, "Manual NEXT: without a name it returns to the last FOR; with a name it must match (error 26)."),
-    ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "INFERRED: the FOR handler copies 8 bytes (limit and step, 4 bytes each) into the loop entry ($2371-$2378); not traced further."),
-    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit", False, "Manual FOR: the variable is incremented at NEXT and then compared; the loop ends when the sign does not match."),
-    ("FOR_NESTING_CHECK", "Yes: NEXT checks only the top frame", True, "TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (ROM $2F00 compares the variable with the top frame)."),
+    ("TRUTH_TEST", "Only comparisons", False, "IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors [2])."),
+    ("INTEGER_CONVERSION", "Truncation (INT); INUM rounds", False, "INT returns the integer part and stays floating point [2]; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked)."),
+    ("FOR_RUNS_ONCE", "Yes", False, "The test is made at NEXT [2], so the body always runs once."),
+    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, "The variable can be modified at any time during the loop [2]."),
+    ("FOR_STEP", "Yes", False, "FOR var = expr TO expr [STEP expr]."),
+    ("NEXT_VARIABLE", "Optional", False, "Without a name NEXT returns to the last FOR; with a name it must match (error 26) [2]."),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further."),
+    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit", False, "The variable is incremented at NEXT and then compared; the loop ends when the sign does not match [2]."),
+    ("FOR_NESTING_CHECK", "Yes: NEXT checks only the top frame", True, "TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (the ROM compares the variable with the top frame)."),
     ("FOR_REENTRY", "A new frame is pushed; the old one stays", True, "TESTED in Emma (2026-12-04, COMX_for_array_test2.bas): FOR K=1 TO 5 executed again and again without NEXT stopped with error 11 (FOR/NEXT stack overflow) at line 50 after 1536 executions (N = 1536), so frames of the same variable accumulate. The same variable reused in a nested FOR works (test A)."),
-    ("MODAL_KEYBOARD", "No", False, "The keywords are typed letter by letter; the keyboard has no keyword mode (ver2 manual, keyboard section)."),
-    ("TAB_ZONE_WIDTH", "8 columns", False, "Manual PRINT: a comma moves to the next multiple-of-8 column."),
-    ("VARIABLE_TAB_STOPS", "Yes", False, "TAB (expr) in PRINT moves the cursor to any column (manual 5.10); the zones of the comma are fixed."),
-    ("ARRAY_BASE", "1", True, "TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements (ROM $2146-$215D)."),
-    ("STRING_STORAGE", "Dynamic records after the arrays", True, "TESTED in Emma (2026-12-04): each string is a record `letter, index, length + 1, characters, $0D` in the string area that starts at the pointer $4292 (end of the arrays); a new array is inserted before it and the strings move up. Up to 127 characters (manual)."),
-    ("GOSUB_NESTING", "Yes", False, "Manual GOSUB: as deep as memory allows (the stack grows)."),
+    ("MODAL_KEYBOARD", "No", False, "The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual [2])."),
+    ("TAB_ZONE_WIDTH", "8 columns", False, "A comma moves to the next multiple-of-8 column [2]."),
+    ("VARIABLE_TAB_STOPS", "Yes", False, "TAB (expr) in PRINT moves the cursor to any column [2]; the zones of the comma are fixed."),
+    ("ARRAY_BASE", "1", True, "TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements."),
+    ("STRING_STORAGE", "Dynamic records after the arrays", True, "TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters [2]."),
+    ("STRING_TERMINATOR", "Code 13", True, "TESTED in Emma (2026-12-04): each string record ends with a carriage return."),
+    ("GOSUB_NESTING", "Yes", False, "As deep as memory allows (the stack grows) [2]."),
     ("GOSUB_RECURSION", "Yes", False, "INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself."),
 ]
 
 TYPE_DECLARATIONS += [
     ("DEFINT", "INT32", "ALL_OR_UP_TO_LETTER", "NEW", 1,
      "Without an argument all letters return to floating point (the statement must end the line); with a letter, A up "
-     "to and including it become integer (manual 5.x).", "MANUAL"),
+     "to and including it become integer [2].", "MANUAL"),
 ]
 
 
@@ -1543,6 +1645,7 @@ PARAMETER_LIMITS = [
     ("TONE", "octave", 1, 8, "MANUAL", None),
     ("TONE", "amplitude", 0, 15, "MANUAL", None),
     ("VOLUME", "level", 0, 15, "INFERRED", "Manual: range to check."),
+    ("FIXED", "digits", 0, 6, "MANUAL", "A larger value returns to the normal output."),
     ("CPOS", "row", 0, 23, "MANUAL", None),
     ("CPOS", "column", 0, 39, "MANUAL", None),
     ("FORMAT", "size", 0, 15, "MANUAL", "0 = off."),
@@ -1825,7 +1928,7 @@ def generate():
             ("CONTROL_STRUCTURES", "PARTIAL", "layer", "FOR and GOSUB on the machine stack; field order not fully traced."),
             ("ERRORS", "COMPLETE", "layer", "Errors 0-84 of the manual's appendix; per-entry errors in entry_error."),
             ("OPERATOR_PRECEDENCE", "COMPLETE", "layer", "Manual 5.3; relational operators INFERRED; AND/OR above them seen in Emma."),
-            ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "machine", "No monitor or loader commands in the BASIC V1.00 machine (the DOS and F&M layers come later)."),
+            ("FIRMWARE_COMMANDS", "PARTIAL", "machine", "The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words)."),
             ("COLORS", "COMPLETE", "machine", "Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute."),
             ("GLYPHS", "COMPLETE", "machine", "Five glyph tables (40-column V1.00, V1.01-V1.03, V1.04; 80-column v1.0 and v1.1).")):
         w("INSERT INTO table_status (table_kind_id, %s_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"
@@ -1910,7 +2013,7 @@ def generate():
                                       return_type_id=DATA_TYPE_ID[f["ret"][0]] if f["ret"] else None,
                                       return_min=f["ret"][1] if f["ret"] else None,
                                       return_max=f["ret"][2] if f["ret"] else None, precedence=f["prec"],
-                                      associativity=f["assoc"],
+                                      associativity=f["assoc"], **({"returns_value": 0} if f["noret"] else {}),
                                       operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
                                       evidence=f["ev"])))
             par_ids = {}
@@ -1974,9 +2077,11 @@ def generate():
                 "WHERE e.id BETWEEN %d AND %d AND e.name = %s AND p.name = %s)" % (ID, ID + 99999, q(ENTRY_TITLE.get(entry, entry)), q(par)))
 
     for entry, par, mn, mx, ev, nt in PARAMETER_LIMITS:
+        par = PARAMETER_RENAMES.get((entry, par), par)
         w("INSERT INTO parameter_limit (parameter_id, machine_id, minimum, maximum, min_inclusive, max_inclusive, notes, evidence) "
           "VALUES (%s, NULL, %s, %s, 1, 1, %s, %s);" % (_pid(entry, par), q(float(mn)), q(float(mx)), q(nt), q(ev)))
     for entry, par, vals, ev in ALLOWED_VALUES:
+        par = PARAMETER_RENAMES.get((entry, par), par)
         for v, meaning in vals:
             w("INSERT INTO allowed_value (parameter_id, machine_id, value, meaning, evidence) VALUES (%s, NULL, %s, %s, %s);"
               % (_pid(entry, par), q(v), q(meaning), q(ev)))
