@@ -26,7 +26,7 @@ class Details(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "details":
-            it = {"cls": a.get("class", ""), "id": a.get("id"), "open": "open" in a, "summary": "", "tables": [],
+            it = {"cls": a.get("class", ""), "id": a.get("id"), "fw_kind": a.get("data-fw-kind", ""), "open": "open" in a, "summary": "", "tables": [],
                   "text": "", "depth": len(self.stack), "parent": self.stack[-1] if self.stack else None, "children": []}
             if it["parent"] is not None:
                 it["parent"]["children"].append(it)
@@ -91,7 +91,7 @@ def check_machine(path):
             fail("M3", name, "%s: sub-sections %s, expected Description, [UI], [General syntax], Commands" % (s["id"], subs))
         has_cmds = any(c["tables"] for c in s["children"] if re.sub(r"\s+\d+$", "", c["summary"].strip()) == "Commands")
         has_lang = any(c["tables"] for c in s["children"] if c["summary"].strip().startswith("General syntax"))   # language command tables
-        if not has_cmds and not has_lang and ("UI" in subs or "General syntax" in subs):
+        if not has_cmds and not has_lang and s["fw_kind"] != "MONITOR" and ("UI" in subs or "General syntax" in subs):    # a menu monitor: keys in the UI, Commands = None
             fail("M13", name, "%s has UI or General syntax but no commands: they are for a firmware with a pseudo-language" % s["id"])
         for c in s["children"]:
             label = re.sub(r"\s+\d+$", "", c["summary"].strip())
@@ -402,6 +402,9 @@ def check_audit():
                 fail("T5", rel, "%s: '%s'" % (msg, re.sub(r"\s+", " ", plain[max(0, m.start() - 40):m.end() + 25])))
 
 
+CONTAINER = re.compile(r'<span class="category">[^<]*· container')
+
+
 def check_entries():
     """Rule A7 (header of the entry page): class (with the type for the operators), description, Usage, Layer and Dialects are
     always there and filled; the description holds no reference to external sources and does not repeat what other fields say."""
@@ -427,7 +430,7 @@ def check_entries():
                     fail("A7", rel, "%s: '%s'" % (msg, plain[max(0, mm.start() - 30):mm.end() + 25].replace("\n", " ")))
         facts = re.search(r'<dl class="facts">(.*?)</dl>', text, flags=re.S)
         facts = facts.group(1) if facts else ""
-        for label in ("Usage", "Layer", "Dialects"):
+        for label in (("Layer", "Dialects") if CONTAINER.search(text) else ("Usage", "Layer", "Dialects")):
             row = re.search(r"<dt>%s</dt><dd>(.*?)</dd>" % label, facts, flags=re.S)
             if not row or not row.group(1).strip() or 'class="tag warning"' in row.group(1):
                 fail("A7", rel, "%s missing or not valued" % label)
@@ -569,12 +572,31 @@ def check_procedure_tables():
                 fail("A12c", rel, "the monitor is not registered as firmware (data gap)")
 
 
+def check_containers():
+    """Rule A24 (container entries): the page of a container has the section Entries (a table of the entries that belong to it, with
+    links) instead of Syntax and Examples; a child has the line "Part of" with the link to its container."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if CONTAINER.search(text):
+            if "<h2>Entries</h2>" not in text:
+                fail("A24", rel, "container without the section Entries")
+            elif "no entry belongs to it" in text:
+                fail("A24", rel, "container without children (data gap: parent_id)")
+            if '<section class="form">' in text or "<h2>Examples</h2>" in text:
+                fail("A24", rel, "container with the sections Syntax or Examples")
+        elif "<h2>Entries</h2>" in text:
+            fail("A24", rel, "the section Entries on an entry that is not a container")
+
+
 def check_errors_section():
     """Rule A11 (section Errors of the entry page): always there; a table Code / Error message / When, or the standard message;
     no parameter, rule or identifier of the error in the cause."""
     for path in sorted((SITE / "entries").glob("*.html")):
         text = path.read_text(encoding="utf-8")
         rel = str(path.relative_to(SITE))
+        if CONTAINER.search(text) and "<h2>Errors</h2>" not in text:
+            continue                              # container entry: no errors of its own (A24)
         if "<h2>Errors</h2>" not in text:
             fail("A11", rel, "no section Errors")
             continue
@@ -699,6 +721,8 @@ def check_examples():
     for path in sorted((SITE / "entries").glob("*.html")):
         text = path.read_text(encoding="utf-8")
         rel = str(path.relative_to(SITE))
+        if CONTAINER.search(text):
+            continue                              # container entry: no forms, no examples (A24)
         if "<h2>Examples</h2>" not in text:
             fail("A17", rel, "no section Examples")
             continue
@@ -809,6 +833,9 @@ def check_layer_chain():
                 fail("A20", rel, "differences not described (data gap)")
 
 
+NO_VALUE_RELATION = re.compile(r"Returns:</strong>\s*no value; usable only in the condition of IF")
+
+
 def check_operators():
     """Rule A21 (operators): the class only in the header (no line "Class:"), the precedence in the facts as "n, left to right"
     with the link to the table; an operator without precedence has the tag "missing" (data gap), except the parentheses."""
@@ -818,9 +845,11 @@ def check_operators():
         if re.search(r"<strong>Class:</strong>|<strong>Precedence:</strong>", text):
             fail("A21", rel, "class or precedence under the syntax: they are in the header and in the facts")
         m = re.search(r"<dt>Precedence</dt><dd>(.*?)</dd>", text, flags=re.S)
+        if m and NO_VALUE_RELATION.search(text):
+            continue                              # relations only inside IF (returns_value = 0): no precedence by design
         if m:
             body = re.sub(r"<small>.*?</small>", "", m.group(1), flags=re.S)
-            if "missing" in body:
+            if "missing" in body and not NO_VALUE_RELATION.search(text):
                 fail("A21", rel, "operator without precedence (data gap)")
             elif not re.search(r"\d+(, (left|right) to (right|left))?", body):
                 fail("A21", rel, "precedence not written as 'n, left to right'")
@@ -924,6 +953,7 @@ def main():
     check_returns_line()
     check_reference_numbers()
     check_procedure_tables()
+    check_containers()
     check_keywords_section()
     check_notes_section()
     check_related()

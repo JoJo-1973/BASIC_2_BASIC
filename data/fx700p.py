@@ -282,7 +282,15 @@ def EE(code, cause=None, verified=False, form=None, par=None, remove=False):
 
 # Errors of each entry, besides those of the rules and of the parameters.
 # Nothing is verified. ARGUMENT errors are inferred (the manual gives only the general rule).
+# Entries without argument whose cause is in no line of the error list of the PB-100 manual [12] (entry.no_errors):
+# inferred, not tested.
+NO_ERRORS = {"STOP", "END", "KEY", "RAN#", "π"}
+NO_ERRORS_NOTE = ("No error is known: it has no argument and the error list of the manual [12] gives no cause "
+                  "for it (inferred, not tested).")
+
 ENTRY_ERRORS = {
+    "VAC": [EE("SYNTAX", "Written in a multistatement (the manual [1] says it cannot be used there; the error is inferred).")],
+    "EXP": [EE("SYNTAX", "An argument other than 1 (the manual [1] says it can only be 1; the error is inferred).")],
     "FOR...TO...STEP": [EE("NESTING", "More than 4 nested FOR loops (manual; the FOR stack of source [7] has 4 "
                                       "places). The PokecomGO2 simulator has no limit.")],
     "NEXT": [EE("NESTING", "NEXT outside a FOR loop (manual; the PokecomGO2 simulator gives error 2).")],
@@ -1348,7 +1356,10 @@ def generate():
         entry_id.setdefault(e["name"], eid)            # the first entry with the name (references, examples)
         w(f"-- {e['name']} ({e['cat']})")
         w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=category_id(e["cat"]),
-                            description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e))))
+                            description=e["descr"],
+                            notes=(((e["notes"] + "\n\n") if e["notes"] else "") + NO_ERRORS_NOTE)
+                            if e["name"] in NO_ERRORS else e["notes"],
+                            usage_mode=usage_mode(e), no_errors=1 if e["name"] in NO_ERRORS else 0)))
         w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL, page=e["page"])))
         entry_par_ids = {}
         for k, f in enumerate(e["forms"], start=1):

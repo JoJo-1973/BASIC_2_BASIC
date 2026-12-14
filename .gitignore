@@ -10,6 +10,9 @@ __pycache__/
 # Site previews (local only)
 _preview/
 
+# Report of the site check, rewritten by rebuild_all.py at every full rebuild (local only)
+/site_check.txt
+
 # Third-party ROM images (now kept in data/sources/apple1/images/)
 tools/6502/images/
 

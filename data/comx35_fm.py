@@ -96,24 +96,23 @@ def paren(*params):
 # Calls of the printer card ROM that the handlers make (read in the image 2026-12-05, INFERRED). The handler addresses of the word table are run-time
 # addresses: in the image the code of the words from MON to CDUMP lies `$8D` higher (image address = table address + `$8D`).
 CARD_CALLS = {
-    "MON": "It calls the memory-modify routine of the printer card ROM.",
-    "PTEST": "It calls the test routine of the printer card ROM.",
-    "P-OFF": "Standard card (id 1): switches the printer off through the card ROM (PMODE0); thermal card: its own routine.",
-    "P-ON": "It calls the PMODE1 routine of the printer card ROM.",
-    "PLIST": "Switches the printer and TV on through the card ROM, runs LIST, then switches the printer off again (thermal card: its own routine).",
-    "CLIST": "Thermal card (the compressed list): it calls the card ROM.",
-    "PT-ON": "It calls the PMODE3 routine of the printer card ROM.",
-    "PC-ON": "Thermal card only (it looks for card id 2 first): it calls the card ROM.",
-    "DUMP": "It calls the memory dump of the parallel card ROM.",
-    "CDUMP": "It calls the screen dump routine of the thermal printer ROM directly.",
+    "MON": "It runs the memory examine and change function of the printer card.",
+    "PTEST": "It runs the test of the printer card.",
+    "P-OFF": "Switches the printer off (PMODE0 of the standard card; the thermal card has its own way).",
+    "P-ON": "It switches the printer on (PMODE1).",
+    "PLIST": "Switches the printer and TV on, runs LIST, then switches the printer off again (the thermal card has its own way).",
+    "CLIST": "Thermal card (the compressed list): it runs a function of the card.",
+    "PT-ON": "It switches the printer on with the TV display (PMODE3).",
+    "PC-ON": "Thermal card only (it looks for the thermal card first): it runs a function of the card.",
+    "DUMP": "It dumps memory on the printer.",
+    "CDUMP": "It prints a copy of the screen on the thermal printer.",
     "CARD": "Parses the sub-command and hands it to the CARD statement of the expansion box.",
 }
 
 
 def word_note(word):
     w = next(x for x in WORD_TABLE if x[1] == word)
-    st = {"CALL": "a `CALL` of the handler of the word", "USR": "a `USR` of the handler of the word"}.get(w[4], "the handler of the word")
-    note = ("Number %d in the word list [90002] (LIJST 2). Stored in a program as %s (INFERRED, see the layer notes)." % (w[0], st))
+    note = ("Number %d in the word list [90002] (LIJST 2). The word is stored in a program in a form of its own (INFERRED, see the layer notes)." % w[0])
     if word in CARD_CALLS:
         note += " " + CARD_CALLS[word]
     return note
@@ -167,11 +166,11 @@ ENTRIES = [
          par=dict(first=dict(descr="First line of the range.", error="E83"), last=dict(descr="Last line of the range.", error="E84")))],
       notes=word_note("DEL"), usage="DIRECT", errors=[EE(83, "One or two arguments belong to DEL."), EE(84, "The first argument is not smaller than the last.")]),
     E("TEXT", "STATEMENT", "Chooses the colour of the text, the same for input and output (X = 1 to 8, see the table *TEXT colours*).",
-      [F(S(K("TEXT"), *paren(P("colour", NUM, att=True))), actions=[("SCREEN_COLOR", "FULL", "Colour of the characters, 8 values; the same colour applies to what is typed and to what is printed (manual; handler not traced in the ROM).")], orig="TEXT (X)", par=dict(colour=dict(descr="1 normal ... 8 white.", error="E73")))],
+      [F(S(K("TEXT"), *paren(P("colour", NUM, att=True))), actions=[("SCREEN_COLOR", "FULL", "Colour of the characters, 8 values; the same colour applies to what is typed and to what is printed (manual; not checked on the machine).")], orig="TEXT (X)", par=dict(colour=dict(descr="1 normal ... 8 white.", error="E73")))],
       notes=word_note("TEXT") + " X = 1 is the normal colour: white for input, light blue for output.", usage=None,
       errors=[EE(73, "TEXT needs one argument.")]),
     E("CHAR", "STATEMENT",
-      "Chooses the use of capital and small letters (X = 1 normal, 2 small letters under SHIFT, 3 capitals under SHIFT). The computer accepts capitals and small letters "
+      "Chooses the use of capital and small letters (X = 1 normal, 2 small letters under [[SHIFT]], 3 capitals under [[SHIFT]]). The computer accepts capitals and small letters "
       "in commands and functions.",
       [F(S(K("CHAR"), *paren(P("mode", NUM, att=True))), actions=[("SCREEN_CASE_MODE", "FULL", None)], orig="CHAR (X)", par=dict(mode=dict(descr="1, 2 or 3.", error="E76")))],
       notes=word_note("CHAR") + " Not the COMX word SHAPE.", usage=None, errors=[EE(76, "CHAR needs one argument.")]),
@@ -192,7 +191,7 @@ ENTRIES = [
       notes=word_note("F-OFF"), usage=None),
     E("F-ON", "STATEMENT", "Switches the function keys ([[CNTL]]) on.", [F(S(K("F-ON")), actions=[("IO_FUNCTION_KEYS_ON", "FULL", None)], orig="F-ON")], notes=word_note("F-ON"), usage=None),
     E("MON", "STATEMENT", "Calls the monitor (for the owners of a printer card with a monitor).", [F(S(K("MON")), actions=[("MEM_EDIT", "FULL", None)], orig="MON")],
-      notes=word_note("MON") + " The routine is a prompt that shows an address and lets the user change memory; it is not a monitor with typed commands, so it has no rows of its own: the routine is in the firmware table of the printer card (INFERRED from the ROM, not run).", usage=None),
+      notes=word_note("MON") + " It shows an address and lets the user change memory; it is not a monitor with typed commands, and its function is in the firmware table of the printer card (INFERRED, not run).", usage=None),
     E("CARD", "STATEMENT", "Takes the place of POUT of the COMX BASIC; it is the CARD statement of the expansion box (`CARD Sn` selects a slot).",
       [F(S(K("CARD")), actions=[("SYS_CARD_SELECT", "PARTIAL", "Syntax not described in the F&M manual; the expansion box CARD Sn selects a slot.")], orig="CARD", ev="INFERRED")],
       notes=word_note("CARD") + " The syntax and effect are not described (open question): the card statement of the expansion box is `CARD Sn`, `CARD Tm`...", usage=None),
@@ -256,7 +255,7 @@ TABLES = [
      [("1", "normal (input white, output light blue)"), ("2", "green"), ("3", "blue"), ("4", "light blue"), ("5", "red"), ("6", "yellow"), ("7", "pink"), ("8", "white")]),
     ("COMX35_FM_CHAR_MODES", "CHAR modes", "Manual 5, CHAR (X): shaped capital and small letters.",
      ("X", "Function"),
-     [("1", "normal"), ("2", "small letters under SHIFT"), ("3", "capitals under SHIFT")]),
+     [("1", "normal"), ("2", "small letters under [[SHIFT]]"), ("3", "capitals under [[SHIFT]]")]),
     ("COMX35_FM_JOYSTICK", "Joystick values (JOY1, JOY2)", "Manual 9: the value is the direction code plus 16 if the fire button is pressed (up-left 5, up 1, up-right 9, left 4, right 8, down-left 6, down 2, down-right 10; example: right and fire = 8 + 16 = 24 is not given; the manual's example is up and fire: 1 + 16 = 17).",
      ("Direction", "Value", "With fire"),
      [("up", "1", "17"), ("down", "2", "18"), ("left", "4", "20"), ("right", "8", "24"), ("up and left", "5", "21"), ("up and right", "9", "25"),
@@ -367,7 +366,7 @@ def generate():
         cat = c.CATEGORY[e["cat"]]
         if rep:
             idx = next(x[0] for x in WORD_TABLE if x[1] == e["name"])
-            note = ("Number %d in the word list [90002]; the program has its own handler for this COMX word. " % idx)
+            note = ("Number %d in the word list [90002]; this COMX word has its own form in the program. " % idx)
             if e["name"] == "LIST":
                 diffn = "The listing stops and goes on again with the [[SPACE]] bar."
             else:

@@ -45,7 +45,7 @@
 {% for sec in sections %}
 {% if loop.first %}<span id="firmware"></span>{% endif %}
 {% set fx = sec.fx %}
-<details class="sec" id="{{ sec.id }}">
+<details class="sec" id="{{ sec.id }}"{% if sec.fw_kind %} data-fw-kind="{{ sec.fw_kind }}"{% endif %}>
 <summary><span class="sec-title">{{ 'Firmware: ' if sec.kind == 'system' else '' }}{{ sec.title }}</span> <small>{% if sec.where %}{{ sec.where }} · {% endif %}{{ sec.label }}{% if sec.commands %} · {{ sec.commands|length }} command{{ '' if sec.commands|length == 1 else 's' }}{% endif %}</small></summary>
 <div class="sec-body">
 

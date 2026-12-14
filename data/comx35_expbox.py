@@ -83,7 +83,7 @@ CARD_FORMS = [  # tree, orig, title, descr, page, actions
      "What each function does and the other ways to run it: [the printer interface card](machine:COMX35#fw-COMX35_PARALLEL_PRINTER_CARD).",
      "p. 5", [("HW_PRINTER_MODE", "PARTIAL", "Selects and drives the standard printer card.")]),
     (S(K("CARD"), L("B"), P("bank", "BANK_NUMBER")), "CARD Bm", "Select a bank of the RAM card",
-     "Searches the RAM card and selects bank m, 0 to 3. The box routine WHO tells the current bank. About the card: [the RAM card](machine:COMX35#fw-COMX35_RAM_CARD_FIRMWARE).",
+     "Searches the RAM card and selects bank m, 0 to 3. The box can tell which bank is selected now. About the card: [the RAM card](machine:COMX35#fw-COMX35_RAM_CARD_FIRMWARE).",
      "p. 5", [("MEM_BANK_SELECT", "FULL", None)]),
     (S(K("CARD"), L("Q")), "CARD Q", "Quit the 80-column display",
      "Gives up the 80-column display: the 80-column display has priority over the 40-column one until this is done. See " + BOXL + ".", "p. 6", [("SCREEN_80COL_QUIT", "FULL", None)]),
@@ -96,8 +96,7 @@ CARD_FORMS = [  # tree, orig, title, descr, page, actions
 FORM_ERRORS = {1: ["EXP_EMPTY_SLOT", "EXP_SYNTAX_ERROR"], 2: ["EXP_NO_THERMAL_PRINTER_CARD"], 3: ["EXP_NO_PRINTER_CARD"],
                4: ["EXP_NO_RAM_CARD"], 5: [], 6: [], 7: []}
 EXAMPLES = [  # form, title, code, expected, page
-    (1, "Select slot 1 and test the card", "CARD S1", "The card in slot 1 is the current card; its self test can then be run.", "p. 2"),
-    (1, "Test the box with all cards out", "CARD S1", "EMPTY SLOT and a high-pitched sound.", "p. 3"),
+    (1, "Select slot 1 and test the card", "CARD S1", "The card in slot 1 is the current card; its self test can then be run. With all cards out, the answer is EMPTY SLOT and a high-pitched sound.", "p. 2"),
     (6, "Move 256 bytes from $4400 to $5000",
      "POKE 48965,68\nPOKE 48966,0\nPOKE 48967,80\nPOKE 48968,0\nPOKE 48969,1\nPOKE 48970,0\nCARD M",
      "The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.", "p. 5"),
@@ -191,7 +190,7 @@ def generate():
                                     "the 80-column display, M move memory, V compare memory.",
                         difference_notes="`CARD` has the token `$AD` of `POUT`: without the box the statement is `POUT` and raises error 62.",
                         notes="Typed in a program, the letter after `CARD` is kept like a variable name and the digit follows (checked in the 1802 emulator with "
-                              "the box ROM). The same routine also serves `DOS`: with the box the disk card is searched in all four slots "
+                              "the box ROM). The same search also serves `DOS`: with the box the disk card is searched in all four slots "
                               "(`NO DOS CARD` if there is none) and then the DOS ROM runs.",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_MAN, page="ch. 2.2, ch. 4")))

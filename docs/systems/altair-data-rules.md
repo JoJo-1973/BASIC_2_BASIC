@@ -1,0 +1,20 @@
+---
+owner: chat "Altair"
+scope: rules applied to the Altair data in data/altair.py (block structures, entry names, parameters, errors, returned values, types); the main dossier is altair.md
+status: draft
+last_review: 2026-12-14
+cap: 15 KB
+---
+
+# Altair BASIC: data rules
+
+Rules of the site and of the schema as applied in `data/altair.py`; evidence is INFERRED and `verified` = 0 unless said otherwise.
+
+- **Block structures.** `FOR_NEXT` and `GOSUB_RETURN` in 1.0, written again with REPLACE in 2.0; `GOSUB_RETURN` has two alternative OPEN entries in 2.0 (`GOSUB`, `ON...GOSUB`). `ON...GOTO` (1.0, REPLACE in 2.0) and `ON...GOSUB` (ADD in 2.0) are separate entries; 1.0 has no `ON...GOSUB`.
+- **Entry names.** No manual page titles exist (disassemblies only), so every multi-keyword name is the keywords of the full syntax in order: `FOR...TO...STEP`, `IF...THEN` (the 2.0 alternative `GOTO` is in the syntax), `ON...GOTO`, `ON...GOSUB`, `DEF FN`. All rest on the syntax only.
+- **Site data rules.** `usage_mode` is BOTH except INPUT and DEF FN of 2.0 (PROGRAM, ID error in direct mode); the Altair has no per-statement check in 1.0 (da verificare for INPUT). Parameter names and descriptions follow the formulaic table; operator operands are `left`/`right`/`operand`. Notes are about BASIC (addresses stay in the memory maps). Example captions are the title or the specific sentence of the generator; examples without `form` belong to the only form. Block structure descriptions are the fixed sentences. The one-line `DEF FN` has no closing keyword, so it has no block structure (as in Dartmouth); reported to Organizzazione.
+- **Parameter names.** Names and descriptions follow `docs/schema/formulaic-parameters.md`. Free names with a specific description where the meaning differs: `left`/`right` of the relation in the 1.0 IF...THEN, `text` of the 1.0 PRINT, `port`, `mask`, `invert`, `count` of NULL, `argument` of FRE, POS and USR (USR has no address: the jump is patched).
+- **String terminator.** `STRING_TERMINATOR`: 1.0 "Not applicable" (no string variables), 2.0 "None" (a 4-byte descriptor holds the length), from the memory map [8]; `verified` = 0. Every function and operator form has a return type except the relational signs of 1.0, which exist only in IF (TRUE_VALUE and FALSE_VALUE are "None" there).
+- **Returned value and references.** The relational signs of 1.0 have `returns_value` = 0 (valid only inside IF). Notes of features and tables that name the listing carry `[1]` (1.0) or `[6]` (2.0): the source numbers of the id block.
+- **Errors not recorded.** `no_errors` = 1 (INFERRED, from the disassembly [1][6], `verified` = 0) on END, STOP, RESTORE, REM and DATA of 1.0 and END, STOP, REM and DATA of 2.0: they only return to the prompt, move the DATA pointer or are skipped. Errors added to 2.0 for POKE, PEEK, OUT, INP, WAIT, CHR$, LEN, VAL and STR$ from the argument conversions. The other entries with no error row (the numeric functions, PRINT, NEW, the operators) stay a gap: the argument conversion shared by the functions does not allow one reading for each.
+- **Operators and types (checked in the code, `verified` = 0).** `RELATIONAL_COMPOUND` = sequence of the single tokens; `RELATIONAL_REVERSED` = Yes (any order, any number of characters, blanks allowed: CHRGET skips them; `<=>` is always true). `DEFAULT_NUMERIC_TYPE` = Floating point, `TYPE_DECLARATION` = None (no DEFxxx), `MIXED_NUMERIC_MODES` = Not applicable. No `&H` or `&O` constants in either version: no `parameter_kind_base_mark` row and no note.

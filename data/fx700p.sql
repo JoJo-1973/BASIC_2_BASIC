@@ -1495,9 +1495,9 @@ INSERT INTO abbreviation (keyword_id, machine_id, text) VALUES (100058, 100003, 
 INSERT INTO token (keyword_id, hex_value, notes) VALUES (100058, '0D', 'Character code, not a token.');
 
 -- RUN (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100001, 2, 'RUN', 1, 'Runs the program of the current area.', 'A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode.
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100001, 2, 'RUN', 1, 'Runs the program of the current area.', 'A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode.
 
-In a program: not known on the real machine. The PokecomGO2 simulator (source [9]) gives error 2 for `10 RUN 20`, probably because it skips RUN and then reads the 20 as a syntax error.', 'DIRECT');
+In a program: not known on the real machine. The PokecomGO2 simulator (source [9]) gives error 2 for `10 RUN 20`, probably because it skips RUN and then reads the 20 as a syntax error.', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100001, 100001, '27');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100001, 100001, 1, NULL, NULL, 'RUN [line number]', 100001, '27', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100001, 100001, 'line', 'NONE', NULL, NULL, 'Target line number.', 'MANUAL');
@@ -1510,9 +1510,9 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100001, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100001, 100001, 1, 'Run from a line', 'Runs the program of the current area from line 30.', 'RUN 30', NULL, 0, NULL, NULL);
 
 -- LIST (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100002, 2, 'LIST', 1, 'Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100002, 2, 'LIST', 1, 'Lists the program of the current area, or (LIST A) the programs of all areas and the data in all memories.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
 
-In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 LIST`.', 'DIRECT');
+In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 LIST`.', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100002, 100001, '28');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100002, 100002, 1, 'Current area', NULL, 'LIST [line number]', 100001, '28', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100002, 100002, 'first', 'NONE', NULL, NULL, 'First line of the range.', 'MANUAL');
@@ -1531,9 +1531,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100002, 100003, 2, 'List everything', 'Lists all programs P0-P9 and the contents of the memories.', 'LIST A', NULL, 0, NULL, NULL);
 
 -- CLEAR (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100003, 2, 'CLEAR', 1, 'Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100003, 2, 'CLEAR', 1, 'Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
 
-In a program: not known on the real machine. In the PokecomGO2 simulator (source [9]) CLEAR in a program clears the variables like VAC (a comment of its author in the source).', 'DIRECT');
+In a program: not known on the real machine. In the PokecomGO2 simulator (source [9]) CLEAR in a program clears the variables like VAC (a comment of its author in the source).', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100003, 100001, '26');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100004, 100003, 1, 'Current area', NULL, 'CLEAR', 100001, '26', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000012, 100004, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1548,9 +1548,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100003, 100005, 2, 'Erase all programs', 'The programs of P0-P9 are erased.', 'CLEAR A', NULL, 0, 100001, '26');
 
 -- DEFM (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100004, 2, 'DEFM', 1, 'Turns program steps into memories (variables), or shows how many memories there are.', 'The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to source [2] DEFM can only be used manually on the PB-100 and FX-700P.
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100004, 2, 'DEFM', 1, 'Turns program steps into memories (variables), or shows how many memories there are.', 'The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to source [2] DEFM can only be used manually on the PB-100 and FX-700P.
 
-In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 DEFM 5`.', 'DIRECT');
+In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 DEFM 5`.', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100004, 100001, '8');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100006, 100004, 1, NULL, NULL, NULL, 100001, '8', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100003, 100006, 'memories', 'NONE', NULL, NULL, 'Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. Without it, the number of memories is shown.', 'MANUAL');
@@ -1565,9 +1565,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100004, 100006, 2, 'Show the memories', 'Without a number the display shows how many memories there are.', 'DEFM', '***VAR:56', 0, 100001, '8');
 
 -- SAVE (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100005, 2, 'SAVE', 1, 'Records on tape the program of the current area, or (SAVE A) the programs of all areas.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100005, 2, 'SAVE', 1, 'Records on tape the program of the current area, or (SAVE A) the programs of all areas.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).
 
-Only manually. `SAVE A` records the ten programs in one file; an empty program is recorded as empty. The name has up to 8 characters, in quotes; without it, the first file found. The tape format is in the dossier (sources [5], [7]).', 'DIRECT');
+Only manually. `SAVE A` records the ten programs in one file; an empty program is recorded as empty. The name has up to 8 characters, in quotes; without it, the first file found. The tape format is in the dossier (sources [5], [7]).', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100005, 100001, '63');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100007, 100005, 1, 'Current area', NULL, 'SAVE ["filename"]', 100001, '63', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100004, 100007, 'filename', 'NONE', NULL, NULL, 'Name of the file or program.', 'MANUAL');
@@ -1588,7 +1588,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100005, 100008, 2, 'Record all programs', 'Records the programs of all areas under the name FX-700P.', 'SAVE A "FX-700P"', NULL, 0, 100001, '63');
 
 -- LOAD (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100006, 2, 'LOAD', 1, 'Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).', 'DIRECT');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100006, 2, 'LOAD', 1, 'Loads from tape a program into the current area, or (LOAD A) the programs of all areas recorded with SAVE A.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100006, 100001, '63');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100009, 100006, 1, 'Current area', 'The display shows {{PF:}} and the file name. The old program is erased from the first line number of the loaded one.', 'LOAD ["filename"]', 100001, '63', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100006, 100009, 'filename', 'NONE', NULL, NULL, 'Name of the file or program.', 'MANUAL');
@@ -1609,7 +1609,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100006, 100010, 2, 'Load all programs', 'Shown while loading.', 'LOAD A "FX-700P"', 'AF:FX-700P', 0, 100001, '63');
 
 -- VER (COMMAND)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100007, 2, 'VER', 1, 'Checks that a program or data file has been recorded correctly on tape.', 'In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 VER`.', 'DIRECT');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100007, 2, 'VER', 1, 'Checks that a program or data file has been recorded correctly on tape.', 'In a program: not known on the real machine (the manual [12] says the tape commands work only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the command when it is reached, with no error. Tried with `10 VER`.', 'DIRECT', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100007, 100001, '64');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100011, 100007, 1, NULL, NULL, 'VER ["filename"]', 100001, '64', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100008, 100011, 'filename', 'NONE', NULL, NULL, 'Name of the file or program.', 'MANUAL');
@@ -1621,7 +1621,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100011, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100007, 100011, 1, 'Check a recording', 'Works like LOAD, without changing the memory.', 'VER "ABC"', NULL, 0, NULL, NULL);
 
 -- = (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100008, 2, '=', 1, 'Assignment: gives a variable the value of an expression.', 'The expression must be of the same type as the variable. There is no LET keyword. `=` means "assign": `I=I+1` increases I by 1.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100008, 2, '=', 1, 'Assignment: gives a variable the value of an expression.', 'The expression must be of the same type as the variable. There is no LET keyword. `=` means "assign": `I=I+1` increases I by 1.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100008, 100001, '25');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100012, 100008, 1, NULL, NULL, 'Variable = Numeric Expression', 100001, '25', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100009, 100012, 'variable', 'NONE', NULL, NULL, 'Variable that receives the value.', 'MANUAL');
@@ -1651,7 +1651,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT K$(1);L$', 'BOBBOB', 0, NULL, NULL);
 
 -- INPUT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100009, 2, 'INPUT', 1, 'Stops the program and reads values from the keyboard.', '[[AC]] does not end the wait for input; [[MODE]] [[0]] stops the program.', 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100009, 2, 'INPUT', 1, 'Stops the program and reads values from the keyboard.', '[[AC]] does not end the wait for input; [[MODE]] [[0]] stops the program.', 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100009, 100001, '51');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100013, 100009, 1, NULL, 'For a number an expression or a variable can be typed (`14*25`, `X`).', 'INPUT variable string', 100001, '51', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100011, 100013, 'prompt', 'NONE', NULL, NULL, 'Text shown before the question mark.', 'MANUAL');
@@ -1675,7 +1675,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT A*2', 'A=?', 0, 100001, '51');
 
 -- PRINT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100010, 2, 'PRINT', 1, 'Shows numbers and strings on the display.', 'With the printer on (MODE 7) the output is also printed.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100010, 2, 'PRINT', 1, 'Shows numbers and strings on the display.', 'With the printer on (MODE 7) the output is also printed.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100010, 100001, '52');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100014, 100010, 1, NULL, ''';'' shows the next item after the previous one; '','' shows it after the display has been cleared. The program stops with {{STOP}} on the display until [[EXE]] is pressed. A number is shown with a sign position, so `PRINT "N=";N` shows {{N= 15}}.', 'PRINT output control function {;|,} output element [{;|,} ...]', 100001, '52', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100013, 100014, 'position', 'TRUNCATE', NULL, NULL, 'Display position where the next item starts.', 'MANUAL');
@@ -1712,7 +1712,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT X;CSR 5;X↑2', NULL, 0, 100001, '53');
 
 -- GOTO (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100011, 2, 'GOTO', 1, 'Jumps to a line, or to the start of another program area.', NULL, 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100011, 2, 'GOTO', 1, 'Jumps to a line, or to the start of another program area.', NULL, 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100011, 100001, '35');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100015, 100011, 1, 'Line', NULL, 'GOTO {line number | variable}', 100001, '35', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100015, 100015, 'line', 'TRUNCATE', 'UNDEFINED_LINE', 'ERROR', 'Target line number.', 'MANUAL');
@@ -1735,7 +1735,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100011, 100016, 2, 'Another program area', 'Jumps to the first line of P5.', 'GOTO #5', NULL, 0, 100001, '35');
 
 -- IF (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100012, 2, 'IF', 1, 'Conditional jump or statement: if the comparison is false, the program goes on with the next line.', 'When the comparison is false the rest of the line is skipped as well.', 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100012, 2, 'IF', 1, 'Conditional jump or statement: if the comparison is false, the program goes on with the next line.', 'When the comparison is false the rest of the line is skipped as well.', 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100012, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100017, 100012, 1, 'Jump', 'The condition is one comparison.', 'IF comparison THEN line number', 100001, '40', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100017, 100017, 'condition', 'NONE', NULL, NULL, 'Expression tested.', 'MANUAL');
@@ -1770,7 +1770,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100012, 100018, 2, 'Conditional statement', 'B gets the value of A when A is greater.', '70 IF A>B;B=A', NULL, 0, 100001, '41');
 
 -- GOSUB (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100013, 2, 'GOSUB', 1, 'Calls a subroutine; RETURN goes back to the statement after GOSUB.', 'Up to 8 levels.', 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100013, 2, 'GOSUB', 1, 'Calls a subroutine; RETURN goes back to the statement after GOSUB.', 'Up to 8 levels.', 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100013, 100001, '56');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100019, 100013, 1, 'Line', NULL, 'GOSUB {line number | variable}', 100001, '56', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100022, 100019, 'line', 'TRUNCATE', 'UNDEFINED_LINE', 'ERROR', 'Target line number.', 'MANUAL');
@@ -1799,7 +1799,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 END', NULL, 0, NULL, NULL);
 
 -- RETURN (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100014, 2, 'RETURN', 1, 'Ends a subroutine and goes back to the statement after the GOSUB.', NULL, 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100014, 2, 'RETURN', 1, 'Ends a subroutine and goes back to the statement after the GOSUB.', NULL, 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100014, 100001, '56');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100021, 100014, 1, NULL, NULL, 'RETURN', 100001, '56', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000120, 100021, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1814,7 +1814,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 BACK', 0, NULL, NULL);
 
 -- FOR...TO...STEP (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100015, 2, 'FOR...TO...STEP', 1, 'Starts a loop: the variable goes from the start value to the end value in steps of the given increment.', 'The loop is repeated `[(e2-e1)/e3]+1` times. Up to 4 nested loops; a loop can be left with a jump but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.', 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100015, 2, 'FOR...TO...STEP', 1, 'Starts a loop: the variable goes from the start value to the end value in steps of the given increment.', 'The loop is repeated `[(e2-e1)/e3]+1` times. Up to 4 nested loops; a loop can be left with a jump but not entered. Numbers are decimal inside, so steps like 0.01 add up exactly.', 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100015, 100001, '45');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100022, 100015, 1, NULL, 'To count down the increment must be negative (`STEP -1`).', 'FOR v=e1 TO e2 [STEP e3]', 100001, '45', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100024, 100022, 'var', 'NONE', NULL, NULL, 'Loop control variable.', 'MANUAL');
@@ -1856,7 +1856,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 10', 0, NULL, NULL);
 
 -- NEXT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100016, 2, 'NEXT', 1, 'Ends a FOR loop: if the variable plus the increment does not pass the end value, the loop is repeated.', NULL, 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100016, 2, 'NEXT', 1, 'Ends a FOR loop: if the variable plus the increment does not pass the end value, the loop is repeated.', NULL, 'PROGRAM', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100016, 100001, '45');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100023, 100016, 1, NULL, NULL, 'NEXT v', 100001, '45', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100028, 100023, 'var', 'NONE', NULL, NULL, 'Loop control variable.', 'MANUAL');
@@ -1870,7 +1870,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 NEXT I', '1 3 5 7 9', 0, NULL, NULL);
 
 -- STOP (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100017, 2, 'STOP', 1, 'Stops the program for a while: [[EXE]] continues it.', NULL, 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100017, 2, 'STOP', 1, 'Stops the program for a while: [[EXE]] continues it.', 'No error is known: it has no argument and the error list of the manual [12] gives no cause for it (inferred, not tested).', 'PROGRAM', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100017, 100001, '33');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100024, 100017, 1, NULL, NULL, 'STOP', 100001, '33', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000136, 100024, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1882,7 +1882,9 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT "B"', 'A', 0, NULL, NULL);
 
 -- END (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100018, 2, 'END', 1, 'Ends the program; it cannot be continued with [[EXE]].', 'It can be omitted at the end of a program, but it marks where the subroutines begin.', 'PROGRAM');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100018, 2, 'END', 1, 'Ends the program; it cannot be continued with [[EXE]].', 'It can be omitted at the end of a program, but it marks where the subroutines begin.
+
+No error is known: it has no argument and the error list of the manual [12] gives no cause for it (inferred, not tested).', 'PROGRAM', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100018, 100001, '26');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100025, 100018, 1, NULL, NULL, 'END', 100001, '26', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000138, 100025, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1894,18 +1896,19 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 110 RETURN', '1', 0, NULL, NULL);
 
 -- VAC (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100019, 2, 'VAC', 1, 'Clears all variables (sets them to 0).', 'It cannot be used in a multistatement.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100019, 2, 'VAC', 1, 'Clears all variables (sets them to 0).', 'It cannot be used in a multistatement.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100019, 100001, '38');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100026, 100019, 1, NULL, NULL, 'VAC', 100001, '38', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000140, 100026, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000141, 100026, 1000140, 1, 'KEYWORD', 0, NULL, 100015);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100026, id, 'FULL', NULL FROM action WHERE code = 'VAR_CLEAR';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (100019, NULL, NULL, 'SYNTAX', 'ADD', 'Written in a multistatement (the manual [1] says it cannot be used there; the error is inferred).', 0, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100019, 100026, 1, 'Clear the variables', 'VAC sets A back to 0, so the program prints 0.', '10 A=5
 20 VAC
 30 PRINT A', '0', 0, NULL, NULL);
 
 -- MODE (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100020, 2, 'MODE', 1, 'Chooses the angle unit, or switches the printer on and off.', 'With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100020, 2, 'MODE', 1, 'Chooses the angle unit, or switches the printer on and off.', 'With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100020, 100001, '47');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100027, 100020, 1, 'Angle unit', NULL, 'MODE {4|5|6}', 100001, '47', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100029, 100027, 'unit', 'NONE', NULL, NULL, 'Number selecting the angle unit.', 'MANUAL');
@@ -1932,7 +1935,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 120 MODE 8', NULL, 0, 100001, '64');
 
 -- SET (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100021, 2, 'SET', 1, 'Chooses how many significant digits or decimal places the numbers are shown with.', 'SET E n: n significant digits (SET E0 gives 8); SET F n: n decimal places; SET N: back to normal. Only the display is rounded: the value in memory does not change.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100021, 2, 'SET', 1, 'Chooses how many significant digits or decimal places the numbers are shown with.', 'SET E n: n significant digits (SET E0 gives 8); SET F n: n decimal places; SET N: back to normal. Only the display is rounded: the value in memory does not change.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100021, 100001, '54');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100029, 100021, 1, NULL, NULL, 'SET {En|Fn|N}', 100001, '54', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100031, 100029, 'digits', 'NONE', NULL, NULL, 'Number of significant digits or decimal places.', 'MANUAL');
@@ -1957,7 +1960,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 1/3', '0.3333333333', 0, 100001, '20');
 
 -- PUT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100022, 2, 'PUT', 1, 'Records variables on tape.', 'The variables are recorded without their names. The tape format is in the dossier (source [7]).', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100022, 2, 'PUT', 1, 'Records variables on tape.', 'The variables are recorded without their names. The tape format is in the dossier (source [7]).', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100022, 100001, '64');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100030, 100022, 1, NULL, NULL, 'PUT ["filename"] variable', 100001, '64', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100032, 100030, 'filename', 'NONE', NULL, NULL, 'Name of the file or program.', 'MANUAL');
@@ -1977,7 +1980,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100022, 100030, 2, 'Record $ and an array', '$ must come first.', 'PUT "DT" $,A,Z(10)', NULL, 0, 100001, '64');
 
 -- GET (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100023, 2, 'GET', 1, 'Loads variables from tape.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100023, 2, 'GET', 1, 'Loads variables from tape.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100023, 100001, '64');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100031, 100023, 1, NULL, NULL, 'GET ["filename"] variable', 100001, '64', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100035, 100031, 'filename', 'NONE', NULL, NULL, 'Name of the file or program.', 'MANUAL');
@@ -1996,7 +1999,9 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100031, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100023, 100031, 1, 'Load variables', 'Loads the variables from A to Z.', 'GET "1-2" A,Z', NULL, 0, NULL, NULL);
 
 -- KEY (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100024, 2, 'KEY', 3, 'Character of the key being pressed, without waiting; empty if no key is pressed.', 'Used as `character variable = KEY`.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100024, 2, 'KEY', 3, 'Character of the key being pressed, without waiting; empty if no key is pressed.', 'Used as `character variable = KEY`.
+
+No error is known: it has no argument and the error list of the manual [12] gives no cause for it (inferred, not tested).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100024, 100001, '52');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100032, 100024, 1, NULL, NULL, 'Character variable = KEY', 100001, '52', 100002, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000176, 100032, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2006,7 +2011,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT A$', NULL, 0, 100001, '52');
 
 -- CSR (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100025, 2, 'CSR', 3, 'Inside PRINT: shows the next item from the given position of the display.', 'After CSR n, '';'' shows the next item from position n; '','' shows nothing until the display is cleared.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100025, 2, 'CSR', 3, 'Inside PRINT: shows the next item from the given position of the display.', 'After CSR n, '';'' shows the next item from position n; '','' shows nothing until the display is cleared.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100025, 100001, '53');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100033, 100025, 1, NULL, NULL, 'CSR n {;|,}', 100001, '53', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100038, 100033, 'position', 'TRUNCATE', NULL, NULL, 'Display position where the next item starts.', 'MANUAL');
@@ -2019,7 +2024,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100025, 100033, 1, 'Position', '{{A}} is shown at position 5.', 'PRINT CSR 5;"A"', NULL, 0, NULL, NULL);
 
 -- LEN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100026, 2, 'LEN', 3, 'Number of characters of a character variable.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100026, 2, 'LEN', 3, 'Number of characters of a character variable.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100026, 100001, '55');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100034, 100026, 1, NULL, NULL, 'LEN (character variable)', 100001, '55', 100001, 0, 30, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100039, 100034, 'string', 'NONE', NULL, NULL, 'String to examine.', 'MANUAL');
@@ -2033,7 +2038,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT D', '5', 0, NULL, NULL);
 
 -- MID (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100027, 2, 'MID', 3, 'Part of the exclusive character variable $.', 'Without the count, all the characters up to the end are taken. With $="ABCDEFGHIJ": `MID(3,4)` = CDEF, `MID(1,2)` = AB, `MID(5)` = EFGHIJ.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100027, 2, 'MID', 3, 'Part of the exclusive character variable $.', 'Without the count, all the characters up to the end are taken. With $="ABCDEFGHIJ": `MID(3,4)` = CDEF, `MID(1,2)` = AB, `MID(5)` = EFGHIJ.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100027, 100001, '55');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100035, 100027, 1, NULL, NULL, 'MID (m [, n])', 100001, '55', 100002, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100040, 100035, 'start', 'TRUNCATE', NULL, NULL, 'Position of the first character, counted from 1.', 'MANUAL');
@@ -2056,7 +2061,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT MID(5)', 'EFGHIJ', 0, 100001, '55');
 
 -- VAL (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100028, 2, 'VAL', 3, 'Number written in a character variable.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100028, 2, 'VAL', 3, 'Number written in a character variable.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100028, 100001, '56');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100036, 100028, 1, NULL, NULL, 'VAL (character variable)', 100001, '56', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100042, 100036, 'string', 'NONE', NULL, NULL, 'String to examine.', 'MANUAL');
@@ -2070,7 +2075,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT VAL(Z$)', '78963', 0, 100001, '56');
 
 -- SIN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100029, 2, 'SIN', 3, 'Sine, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100029, 2, 'SIN', 3, 'Sine, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100029, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100037, 100029, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'SIN x', 100001, '61', 100001, -1, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100043, 100037, 'angle', 'NONE', 'MATHEMATICAL', NULL, 'Angle, in current angle unit.', 'MANUAL');
@@ -2085,7 +2090,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 PRINT SIN 30↑2', '0.25', 0, NULL, NULL);
 
 -- COS (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100030, 2, 'COS', 3, 'Cosine, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100030, 2, 'COS', 3, 'Cosine, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100030, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100038, 100030, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'COS x', 100001, '61', 100001, -1, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100044, 100038, 'angle', 'NONE', 'MATHEMATICAL', NULL, 'Angle, in current angle unit.', 'MANUAL');
@@ -2098,7 +2103,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 COS 60', '0.5', 0, NULL, NULL);
 
 -- TAN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100031, 2, 'TAN', 3, 'Tangent, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100031, 2, 'TAN', 3, 'Tangent, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100031, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100039, 100031, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'TAN x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100045, 100039, 'angle', 'NONE', 'MATHEMATICAL', NULL, 'Angle, in current angle unit.', 'MANUAL');
@@ -2111,7 +2116,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 TAN 45', '1', 0, NULL, NULL);
 
 -- ASN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100032, 2, 'ASN', 3, 'Arc sine, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100032, 2, 'ASN', 3, 'Arc sine, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100032, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100040, 100032, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'ASN x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100046, 100040, 'expr', 'NONE', 'MATHEMATICAL', NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2124,7 +2129,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 ASN 0.5', '30', 0, NULL, NULL);
 
 -- ACS (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100033, 2, 'ACS', 3, 'Arc cosine, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100033, 2, 'ACS', 3, 'Arc cosine, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100033, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100041, 100033, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'ACS x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100047, 100041, 'expr', 'NONE', 'MATHEMATICAL', NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2137,7 +2142,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 ACS 0.5', '60', 0, NULL, NULL);
 
 -- ATN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100034, 2, 'ATN', 3, 'Arc tangent, in the current angle unit.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100034, 2, 'ATN', 3, 'Arc tangent, in the current angle unit.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100034, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100042, 100034, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'ATN x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100048, 100042, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2149,7 +2154,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 ATN 1', '45', 0, NULL, NULL);
 
 -- SQR (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100035, 2, 'SQR', 3, 'Square root.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100035, 2, 'SQR', 3, 'Square root.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100035, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100043, 100035, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'SQR x', 100001, '61', 100001, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100049, 100043, 'expr', 'NONE', 'MATHEMATICAL', NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2161,20 +2166,21 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100043, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100035, 100043, 1, 'Sum of roots', 'Adds the square roots of 2 and 5.', 'SQR 2+SQR 5', '3.65028154', 0, 100001, '20');
 
 -- EXP (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100036, 2, 'EXP', 3, 'The number e (2.718281828...).', 'The manual [1] calls it a command that calls out the value of the exponential table: the argument can only be 1. It cannot be used in a continuous calculation nor in a multistatement. For e↑x, assign EXP 1 to a variable and use ↑.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100036, 2, 'EXP', 3, 'The number e (2.718281828...).', 'The manual [1] calls it a command that calls out the value of the exponential table: the argument can only be 1. It cannot be used in a continuous calculation nor in a multistatement. For e↑x, assign EXP 1 to a variable and use ↑.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100036, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100044, 100036, 1, NULL, NULL, 'EXP 1', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000218, 100044, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000219, 100044, 1000218, 1, 'KEYWORD', 0, NULL, 100038);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000220, 100044, 1000218, 2, 'LITERAL', 0, NULL, '1');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100044, id, 'PARTIAL', 'Only EXP 1, the constant e' FROM action WHERE code = 'MATH_EXP';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (100036, NULL, NULL, 'SYNTAX', 'ADD', 'An argument other than 1 (the manual [1] says it can only be 1; the error is inferred).', 0, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100036, 100044, 1, 'Power of e', 'e is put in E, then (A+e↑1.5)/B is calculated.', '10 E=EXP 1
 20 INPUT A,B
 30 C=(A+E↑1.5)/B
 40 PRINT C', NULL, 0, 100001, '62');
 
 -- LN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100037, 2, 'LN', 3, 'Natural logarithm.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100037, 2, 'LN', 3, 'Natural logarithm.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100037, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100045, 100037, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'LN x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100050, 100045, 'expr', 'NONE', 'MATHEMATICAL', NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2186,7 +2192,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100045, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100037, 100045, 1, 'Natural logarithm', 'The natural logarithm of 90.', 'LN 90', '4.49980967', 0, 100001, '19');
 
 -- LOG (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100038, 2, 'LOG', 3, 'Common (base 10) logarithm.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100038, 2, 'LOG', 3, 'Common (base 10) logarithm.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100038, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100046, 100038, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'LOG x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100051, 100046, 'expr', 'NONE', 'MATHEMATICAL', NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2200,7 +2206,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT Z', NULL, 0, 100001, '62');
 
 -- INT (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100039, 2, 'INT', 3, 'Largest integer not greater than the argument.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100039, 2, 'INT', 3, 'Largest integer not greater than the argument.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100039, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100047, 100039, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'INT x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100052, 100047, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2211,7 +2217,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100047, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100039, 100047, 1, 'Integer part', 'INT drops the decimal part of 81.25.', 'INT (7800/96)', '81', 0, 100001, '20');
 
 -- FRAC (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100040, 2, 'FRAC', 3, 'The argument without its integer part.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100040, 2, 'FRAC', 3, 'The argument without its integer part.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100040, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100048, 100040, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'FRAC x', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100053, 100048, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2222,7 +2228,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100048, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100040, 100048, 1, 'Fractional part', 'FRAC keeps only the decimal part of 81.25.', 'FRAC (7800/96)', '0.25', 0, 100001, '20');
 
 -- ABS (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100041, 2, 'ABS', 3, 'Absolute value.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100041, 2, 'ABS', 3, 'Absolute value.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100041, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100049, 100041, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'ABS x', 100001, '61', 100001, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100054, 100049, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2233,7 +2239,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100049, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100041, 100049, 1, 'Absolute value', 'ABS removes the sign of -78.9/5.6.', 'ABS (-78.9/5.6)', '14.08928571', 0, 100001, '20');
 
 -- SGN (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100042, 2, 'SGN', 3, 'Sign: 1 if positive, 0 if zero, -1 if negative.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100042, 2, 'SGN', 3, 'Sign: 1 if positive, 0 if zero, -1 if negative.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100042, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100050, 100042, 1, NULL, 'The argument can be a constant, a variable or a numeric expression. Without parentheses only the number or variable that follows is the argument, since functions come first: `SIN A+B` is `(SIN A)+B`.', 'SGN x', 100001, '61', 100001, -1, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100055, 100050, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2244,7 +2250,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100050, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100042, 100050, 1, 'Sign', 'SGN gives -1 for a negative number.', 'SGN -2', '-1', 0, 100001, '20');
 
 -- RND (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100043, 2, 'RND', 3, 'Rounds x at the digit of 10 to the power y.', 'The parentheses are required. Not a random number: see RAN#. The manual [1] rounds 12.3*4.56 = 56.088 to 10^-2 and shows 56.1 (to be checked).', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100043, 2, 'RND', 3, 'Rounds x at the digit of 10 to the power y.', 'The parentheses are required. Not a random number: see RAN#. The manual [1] rounds 12.3*4.56 = 56.088 to 10^-2 and shows 56.1 (to be checked).', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100043, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100051, 100043, 1, NULL, NULL, 'RND (x, y)', 100001, '61', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100056, 100051, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
@@ -2259,7 +2265,9 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100051, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100043, 100051, 1, 'Round', 'As printed in the manual [1] (56.088 rounded).', 'RND (12.3*4.56,-2)', '56.1', 0, 100001, '20');
 
 -- RAN# (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100044, 2, 'RAN#', 3, 'Random number between 0 and 1.', '10 significant digits: `RND(RAN#,-4)*1000` gives a three-digit number.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100044, 2, 'RAN#', 3, 'Random number between 0 and 1.', '10 significant digits: `RND(RAN#,-4)*1000` gives a three-digit number.
+
+No error is known: it has no argument and the error list of the manual [12] gives no cause for it (inferred, not tested).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100044, 100001, '61');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100052, 100044, 1, NULL, NULL, 'RAN #', 100001, '61', 100001, 0, 1, 0, 0, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000245, 100052, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2270,7 +2278,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 END', NULL, 0, 100001, '62');
 
 -- π (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100045, 2, 'π', 3, 'The number pi (3.141592654).', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100045, 2, 'π', 3, 'The number pi (3.141592654).', 'No error is known: it has no argument and the error list of the manual [12] gives no cause for it (inferred, not tested).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100045, 100001, '23');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100053, 100045, 1, NULL, NULL, NULL, 100001, '23', 100001, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000247, 100053, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2281,7 +2289,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT S', NULL, 0, 100001, '23');
 
 -- ↑ (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100046, 2, '↑', 4, 'Raise to a power.', 'The left operand can be negative only when the right operand is a natural number.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100046, 2, '↑', 4, 'Raise to a power.', 'The left operand can be negative only when the right operand is a natural number.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100046, 100001, '12');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100054, 100046, 1, NULL, NULL, 'x↑y', 100001, '12', 100001, NULL, NULL, 1, 1, 4, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100058, 100054, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2295,7 +2303,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100046, 100054, 2, 'Negative exponent', 'The change of sign can follow the power sign (so in PokecomGO2 [9]).', '2↑-2', '0.25', 0, NULL, NULL);
 
 -- - (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100047, 2, '-', 4, 'Change of sign and subtraction.', 'The manual [1] does not say where the change of sign stands in the order of calculation. It is placed **before** the power as in the PokecomGO2 simulator (source [9]), where `-2↑2` gives 4, that is `(-2)↑2`, not -4; there it can also follow another operator (`2↑-2` = 0.25, `3--2` = 5, `-2*-3` = 6) or a function (`SIN -30` = -0.5 in MODE 4). Not tested on the real machine.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100047, 2, '-', 4, 'Change of sign and subtraction.', 'The manual [1] does not say where the change of sign stands in the order of calculation. It is placed **before** the power as in the PokecomGO2 simulator (source [9]), where `-2↑2` gives 4, that is `(-2)↑2`, not -4; there it can also follow another operator (`2↑-2` = 0.25, `3--2` = 5, `-2*-3` = 6) or a function (`SIN -30` = -0.5 in MODE 4). Not tested on the real machine.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100047, 100001, '10');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100055, 100047, 1, 'Change of sign', NULL, NULL, 100001, '10', 100001, NULL, NULL, 1, 1, 5, NULL, 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100060, 100055, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', NULL);
@@ -2317,7 +2325,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100047, 100055, 4, 'Minus after times', 'So in PokecomGO2 [9].', '-2*-3', '6', 0, NULL, NULL);
 
 -- * (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100048, 2, '*', 4, 'Multiplication.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100048, 2, '*', 4, 'Multiplication.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100048, 100001, '10');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100057, 100048, 1, NULL, NULL, NULL, 100001, '10', 100001, NULL, NULL, 1, 1, 3, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100063, 100057, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2330,7 +2338,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100057, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100048, 100057, 1, 'Multiplication', 'Multiplies 838 by 2.', '838*2', '1676', 0, 100001, '12');
 
 -- / (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100049, 2, '/', 4, 'Division.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100049, 2, '/', 4, 'Division.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100049, 100001, '10');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100058, 100049, 1, NULL, NULL, NULL, 100001, '10', 100001, NULL, NULL, 1, 1, 3, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100065, 100058, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2343,7 +2351,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 100058, id,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (100049, 100058, 1, 'Division', 'Divides 100000 by 7.', '1E5/7', '14285.71429', 0, 100001, '10');
 
 -- + (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100050, 2, '+', 4, 'Addition, and joining of strings.', '`A$="123"`, `B$="456"`: `A$+B$` = "123456". The result must fit the variable (7 characters, 30 for $).', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100050, 2, '+', 4, 'Addition, and joining of strings.', '`A$="123"`, `B$="456"`: `A$+B$` = "123456". The result must fit the variable (7 characters, 30 for $).', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100050, 100001, '24');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100059, 100050, 1, 'Addition', NULL, NULL, 100001, '24', 100001, NULL, NULL, 1, 1, 2, 'LEFT', 1, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100067, 100059, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2366,7 +2374,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT A$+B$', 'ABCD', 0, NULL, NULL);
 
 -- ( ) (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100051, 2, '( )', 4, 'Parentheses: the expression inside is calculated first.', NULL, 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100051, 2, '( )', 4, 'Parentheses: the expression inside is calculated first.', NULL, 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100051, 100001, '10');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100061, 100051, 1, NULL, NULL, NULL, 100001, '10', 100001, NULL, NULL, 1, 1, NULL, NULL, 8, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100071, 100061, 'expression', 'NONE', NULL, NULL, 'Numeric expression calculated first.', 'MANUAL');
@@ -2379,7 +2387,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 2+3*SIN(17+13)↑2', '2.75', 0, 100001, '10');
 
 -- = (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100052, 2, '=', 4, 'Equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100052, 2, '=', 4, 'Equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100052, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100062, 100052, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100072, 100062, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2407,7 +2415,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 PRINT "SAME"', 'SAME', 0, NULL, NULL);
 
 -- ≠ (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100053, 2, '≠', 4, 'Not equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100053, 2, '≠', 4, 'Not equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100053, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100064, 100053, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100076, 100064, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2435,7 +2443,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 PRINT "DIFF"', 'DIFF', 0, NULL, NULL);
 
 -- > (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100054, 2, '>', 4, 'Greater than: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100054, 2, '>', 4, 'Greater than: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100054, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100066, 100054, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100080, 100066, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2463,7 +2471,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 PRINT "YES"', 'YES', 0, NULL, NULL);
 
 -- ≥ (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100055, 2, '≥', 4, 'Greater than or equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100055, 2, '≥', 4, 'Greater than or equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100055, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100068, 100055, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100084, 100068, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2491,7 +2499,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 PRINT "YES"', 'YES', 0, NULL, NULL);
 
 -- < (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100056, 2, '<', 4, 'Less than: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100056, 2, '<', 4, 'Less than: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100056, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100070, 100056, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100088, 100070, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);
@@ -2519,7 +2527,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 PRINT "YES"', 'YES', 0, NULL, NULL);
 
 -- ≤ (OPERATOR)
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode) VALUES (100057, 2, '≤', 4, 'Less than or equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (100057, 2, '≤', 4, 'Less than or equal: only in the comparison of IF.', 'Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared with a string.', 'BOTH', 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (100057, 100001, '40');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence, returns_value) VALUES (100072, 100057, 1, 'Between numbers', NULL, NULL, 100001, '40', NULL, NULL, NULL, 1, 1, 1, NULL, 6, NULL, 0);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (100092, 100072, 'left', 'NONE', NULL, NULL, 'Left operand.', NULL);

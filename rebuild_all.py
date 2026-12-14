@@ -6,6 +6,8 @@ Runs, in order:
     3. build_site.py                     (rebuilds site/ from the database)
     4. tools/docs_check.py               (read-only check of the documentation; its output is
                                           printed, a violation does not stop or fail the rebuild)
+    5. tests/site_rules.py site          (rules of the site; with the site only: the lines go to site_check.txt, a count
+                                          per rule is printed, a violation does not stop the rebuild)
 
 Usage:
     python rebuild_all.py            -> everything
@@ -42,6 +44,29 @@ def check_docs():
         print("    Documentation check found violations (see above): fix them or report them to the owner chat.", flush=True)
 
 
+def check_site():
+    """Run the rules of the site (tests/site_rules.py) on site/; the lines go to site_check.txt and a count per rule
+    is printed; never stops the rebuild (the violations are data gaps for the chats that own the data)."""
+    print("\n=== Site check (tests/site_rules.py)", flush=True)
+    start = time.time()
+    result = subprocess.run([sys.executable, str(FOLDER / "tests" / "site_rules.py"), str(FOLDER / "site")],
+                            cwd=FOLDER, capture_output=True, text=True)
+    lines = [ln for ln in result.stdout.splitlines() if ln.strip()]
+    summary_line = lines[-1] if lines else "no output"
+    violations = [ln for ln in lines[:-1] if " " in ln]
+    (FOLDER / "site_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if result.returncode not in (0, 1):
+        print(f"    The check failed (exit code {result.returncode}): {result.stderr.strip()[-300:]}", flush=True)
+        return
+    counts = {}
+    for ln in violations:
+        rule = ln.split(" ", 1)[0]
+        counts[rule] = counts.get(rule, 0) + 1
+    for rule in sorted(counts):
+        print(f"    {rule}: {counts[rule]}", flush=True)
+    print(f"    {summary_line}; the lines are in site_check.txt ({time.time() - start:.1f} s)", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-site", action="store_true", help="do not rebuild the site")
@@ -58,6 +83,8 @@ def main():
         run("Site", FOLDER / "build_site.py")
 
     check_docs()
+    if not args.no_site:
+        check_site()
 
     print("\nEverything rebuilt.")
     return 0

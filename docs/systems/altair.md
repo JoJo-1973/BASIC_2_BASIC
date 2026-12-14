@@ -2,7 +2,7 @@
 owner: chat "Altair"
 scope: Altair BASIC in the database (machine ALTAIR_8800, dialects 1.0 and 8K 2.0); not the later versions (3.x-5.0, DOS, disk BASIC), which are not entered yet
 status: draft
-last_review: 2026-12-11
+last_review: 2026-12-14
 cap: 15 KB
 ---
 
@@ -27,13 +27,6 @@ cap: 15 KB
 - **Console.** The Altair has no video: input and output go through a Teletype ASR-33 on a serial board (statement of the editor, 2026-11-29). `video_kind` = TELEPRINTER, `video_graphics` = TEXT_ONLY, `video_provided` = EXPANSION; sound and peripherals are NULL until a source is read. GLYPHS, SCREEN_CODES, COLORS and FIRMWARE_COMMANDS are NOT_APPLICABLE.
 - **Character and key codes.** CHARACTER_CODES (128 rows) and KEYBOARD_CODES (106 rows, the ASR-33 non-parity keyboard copied from `data/dartmouth.py`) are COMPLETE. `character_code.kind` follows the code: back arrow `5FH` (deletes the last character) and `@` `40H` (cancels the line) are CONTROL, CR and LF are CONTROL, `5EH` stays PRINTABLE (it is the power operator), `60H`-`7EH` are UNUSED. The 2.0 layer REPLACEs only `00H`-`1FH` and `7DH`-`7FH`; `5FH` and `40H` are inherited.
 - **Hardware modules.** `ALTAIR_88_SIO` ("MITS 88-SIO Serial Interface Board") and `ALTAIR_88_2SIO` ("MITS 88-2SIO Dual Serial Interface Board"; kind CARD, connection BUS "S-100 bus", evidence INFERRED) exist because they change the console I/O, not the language: no layer. Names are in Title Case (M20) and the descriptions only describe the board: no ports, bit values or addresses (M16). Peripherals, memory boards, cassette and disk boards are added with the versions that use them. Dialect rows are never renamed without warning the chat "Tassonomia".
-- **Block structures (2026-12-13).** `FOR_NEXT` and `GOSUB_RETURN` in 1.0, written again with REPLACE in 2.0; `GOSUB_RETURN` has two alternative OPEN entries in 2.0 (`GOSUB`, `ON...GOSUB`). `ON...GOTO` (1.0, REPLACE in 2.0) and `ON...GOSUB` (ADD in 2.0) are separate entries; 1.0 has no `ON...GOSUB`.
-- **Entry names (2026-12-13).** No manual page titles exist (disassemblies only), so every multi-keyword name is the keywords of the full syntax in order: `FOR...TO...STEP`, `IF...THEN` (the 2.0 alternative `GOTO` is in the syntax), `ON...GOTO`, `ON...GOSUB`, `DEF FN`. All rest on the syntax only.
-- **Site data rules (2026-12-13).** `usage_mode` is BOTH except INPUT and DEF FN of 2.0 (PROGRAM, ID error in direct mode); the Altair has no per-statement check in 1.0 (da verificare for INPUT). Parameter names and descriptions follow the formulaic table; operator operands are `left`/`right`/`operand`. Notes are about BASIC (addresses stay in the memory maps). Example captions are the title or the specific sentence of the generator; examples without `form` belong to the only form. Block structure descriptions are the fixed sentences. The one-line `DEF FN` has no closing keyword, so it has no block structure (as in Dartmouth); reported to Organizzazione.
-- **Parameter names (2026-12-14).** Names and descriptions follow `docs/schema/formulaic-parameters.md`. Free names with a specific description where the meaning differs: `left`/`right` of the relation in the 1.0 IF...THEN, `text` of the 1.0 PRINT, `port`, `mask`, `invert`, `count` of NULL, `argument` of FRE, POS and USR (USR has no address: the jump is patched).
-- **String terminator (2026-12-14).** `STRING_TERMINATOR`: 1.0 "Not applicable" (no string variables), 2.0 "None" (a 4-byte descriptor holds the length), from the memory map [8]; `verified` = 0. Every function and operator form has a return type except the relational signs of 1.0, which exist only in IF (TRUE_VALUE and FALSE_VALUE are "None" there).
-- **Returned value and references (2026-12-14).** The relational signs of 1.0 have `returns_value` = 0 (valid only inside IF). Notes of features and tables that name the listing carry `[1]` (1.0) or `[6]` (2.0): the source numbers of the id block.
-- **Operators and types (checked in the code, `verified` = 0).** `RELATIONAL_COMPOUND` = sequence of the single tokens; `RELATIONAL_REVERSED` = Yes (any order, any number of characters, blanks allowed: CHRGET skips them; `<=>` is always true). `DEFAULT_NUMERIC_TYPE` = Floating point, `TYPE_DECLARATION` = None (no DEFxxx), `MIXED_NUMERIC_MODES` = Not applicable. No `&H` or `&O` constants in either version: no `parameter_kind_base_mark` row and no note.
 - **Actions.** The five actions added to the catalogue are linked: OUT -> IO_PORT_OUT, INP -> IO_PORT_IN, WAIT -> IO_PORT_WAIT, NULL -> IO_PADDING, FRE -> MEM_FREE.
 - **Examples.** Every entry has at least one example. No manual of 1.0 exists, so all are written by Claude from the disassembly (`verified` 0, no `source_id`, not run); they show the quirks read in the code.
 
@@ -50,22 +43,8 @@ cap: 15 KB
 
 ## 4. Analyses and sources
 
-| File | What it contains | State |
-|---|---|---|
-| `data/sources/altair/BASIC Ver 1-0.tap` | 27 NUL + sync byte + 4480-byte raw dump at 0000H (patched for 88-SIO rev 1) | current |
-| `data/sources/altair/BASIC Ver 1-0 for 2SIO.tap` | same tape; 24 bytes differ (ports 10H/11H, active-high status, 6850 init at 113AH) | current |
-| `data/sources/altair/BASIC_Ver_1-0.lst` | 8080 disassembly of 1.0 (md5 d2d2c3c2e78f9573379ce22a0a741b11), made by `tools/8080/mklst.py` | current |
-| `data/sources/altair/BASIC_Ver_1-0_memory_map.md` | layout, pointers, number format, errors with raising addresses, stack frames, language features, 2SIO differences (md5 03a3325b9ee54d042e6c246bb428aad4) | current |
-| `data/sources/altair/8K BASIC Ver 2-0.tap` | MITS checksum format, 26 records, all checksums OK, image 0000H-1947H, not a snapshot | current |
-| `data/sources/altair/BASIC_8K_Ver_2-0.lst` | disassembly of 2.0 (md5 92edac935a1f895957f2b2e7e253589a), made by `tools/8080/mklst20.py` | current |
-| `data/sources/altair/BASIC_8K_Ver_2-0_memory_map.md` | same content as the 1.0 map, for 2.0 (md5 b2e652d33d18a5e3a656eee802f7643f) | current |
-| `tools/8080/` | `dis8080.py` (decoder), `mklst.py`, `mklst20.py`, `header.txt`, `header20.txt`; the listings are reproducible | current |
-| `data/sources/altair/*.pdf` | manuals 1975, 1977 (4.0, 4.1) and notes on later versions; not used for 1.0 or 2.0 | to read when the later versions are entered |
-
-Facts worth knowing before touching the data:
-
-- 1.0: 43 keywords with token 80H + 2 * index; prompt READY; floating point = signed exponent byte + 24-bit two's complement mantissa (not MBF); no strings; one-dimensional arrays; FOR frame of 18 bytes (marker 82H) and GOSUB frame of 6 bytes (marker 98H) on the 8080 stack; sentinel at STREND; `:` separates statements; REM ends at the colon; a false IF skips only to the colon; `-2^2` = 4.
-- 2.0 (8K): token 80H + index; prompt OK; exponent in excess 80H; strings with 4-byte descriptors and a string space set at cold start; multi-dimensional arrays; DEF FN; FOR marker 81H and GOSUB marker 8CH; FOR restarts an open loop on the same variable; NEXT closes inner loops; RETURN discards open FOR loops; `-2^2` = -4; relational operators give -1 or 0.
+- Tapes, disassemblies, memory maps and tools, with the facts of 1.0 and 2.0 to know before touching the data: [altair-sources.md](altair-sources.md).
+- Rules applied to the data (block structures, entry names, parameters, errors, returned values, types): [altair-data-rules.md](altair-data-rules.md).
 
 ## 5. Data and generators
 

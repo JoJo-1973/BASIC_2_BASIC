@@ -6,8 +6,8 @@
 <title>Substring · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797249357">
-<script src="../static/theme.js?v=1797249357"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797253644">
+<script src="../static/theme.js?v=1797253644"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -56,8 +56,7 @@
 <h1><span class="entry-name">Substring</span> <span class="category">Operator · String</span></h1>
 <div class="subtitle md"><p>Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.</p></div>
 <dl class="facts">
-  <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
-<dt>Precedence</dt><dd><small>From a position:</small> <span class="tag warning">missing</span><br><small>Between two positions:</small> <span class="tag warning">missing</span> <small>(<a href="../dialects/APPLE1_BASIC_C.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Apple I BASIC C</dd>
+<dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd><dt>Precedence</dt><dd><small>From a position:</small> <span class="tag warning">missing</span><br><small>Between two positions:</small> <span class="tag warning">missing</span> <small>(<a href="../dialects/APPLE1_BASIC_C.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Apple I BASIC C</dd>
   <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></dd>
 </dl>
 
@@ -230,7 +229,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(5)</code>
-<samp class="answer">EFG</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
+<samp class="answer">EFG</samp></pre><figcaption>Prints the characters of A$ from the 5th to the last. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 <h3 class="ex-form">Between two positions</h3><figure class="example">
   <h4>Between two positions <span class="tag warning">to verify</span></h4>
@@ -241,7 +240,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(2,6)</code>
-<samp class="answer">BCDEF</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
+<samp class="answer">BCDEF</samp></pre><figcaption>Prints the characters from the 2nd to the 6th. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>One character <span class="tag warning">to verify</span></h4>
@@ -252,7 +251,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(1,1)</code>
-<samp class="answer">A</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
+<samp class="answer">A</samp></pre><figcaption>Prints only the first character. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 
 
@@ -284,8 +283,8 @@ A$=&quot;ABCDEFG&quot;
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797249357"></script>
-<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/search_index.js?v=1797253644"></script>
+<script src="../static/search.js?v=1797253644"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

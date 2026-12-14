@@ -70,6 +70,7 @@ Outside the folder: ROM and disk images in `Emma_02/data/Comx` (not in the repos
 - Unicode of the glyphs: `comx35.py` reads `x-comx35-40col.txt` (sets 301-303), `x-comx35-80col-v1.0.txt` (304) and `x-comx35-80col-v1.1.txt` (305) through `tools/unicode/unicode_tables.py`, and sets `inverse_of` for the 80-column codes `$80-$FF` whose bitmap is the exact complement of `$00-$7F` (123 glyphs in v1.0, 8 in v1.1; 34 of the v1.0 inverses are inverses of blanks and carry U+2588). The 17 glyphs of the 40-column set with no Unicode have a private-use code point (`unicode_pua`).
 - Tools: `tools/1802/` (`dis1802.py` disassembler, `emu1802.py` CPU only, `comx35_tokenise.py` tokeniser, `handlers1802.py`).
 - Checks: test build only; `foreign_key_check` and `integrity_check` are empty/ok on the 2026-12-06 build.
+- The entry `DOS` (551000) is only a container of the commands of the disk operating system: it has no syntax form; each command has its own entry (`DOS CAT`, `DOS SAVE`, ...).
 
 ## Parameter names (formulaic table of 2026-12-13)
 

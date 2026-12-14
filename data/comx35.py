@@ -93,6 +93,10 @@ MANUAL_PAGES = {
     ">=": "p. 83", "<=": "p. 83", "AND": "p. 83", "OR": "p. 83", "XOR": "p. 83", "NOT": "p. 83", "( )": "p. 84",
 }
 NO_MANUAL = {"STR$", "TOUT", "POUT", "DOS"}
+# Words with no argument whose ROM code raises no error (handlers table of the V1.00 disassembly: no error code, no call of the argument parser).
+# Only these four are set; every other word keeps "errors not recorded" until a source states them (rule A11).
+NO_ERRORS = {"REM", "CLS", "NEW", "END"}
+NO_ERROR_NOTE = "The ROM raises no error for this word (INFERRED from the disassembly)."
 SOURCES = [
     (SRC_ROM, "COMX-35 ROM images", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
      "comx35.bin (V1.00, md5 2abe3e8eca2bda786359e2e6cca432b2), comx35.1.1/1.2/1.3.bin, comx.1.04_hsdc.1.00_*.bin, "
@@ -614,7 +618,7 @@ ENTRIES += [
       [F(S(K("CPOS"), K("("), P("row", "NUM_EXPR", att=True), K(","), P("column", "NUM_EXPR"), K(")")),
          par=dict(row=dict(descr="Row, 0 to 23.", error="E29"), column=dict(descr="Column, 0 to 39.")),
          actions=[("IO_POSITION", "FULL", None)], orig="CPOS (expr, expr)")],
-      notes="ROM: the handler raises error 29, whose message text mentions POKE [2] (shared code).",
+      notes="A wrong argument gives error 29, whose message mentions POKE because the two words share code [2].",
       errors=[EE(29, "Wrong number of arguments (the message speaks of POKE).")], usage=None),
     E("EDIT", "STATEMENT", "Opens the line given by the expression for character editing.",
       [F(S(K("EDIT"), P("line", "NUM_EXPR")), par=dict(line=dict(descr="Line to edit.")), orig="EDIT expr")],
@@ -1127,8 +1131,8 @@ EXTRA_ACTIONS = {
     "DATA": [("DATA_DEFINE", "FULL", None)], "READ": [("DATA_READ", "FULL", None)],
     "RESTORE": [("DATA_RESTORE", "FULL", None)],
     "TOUT": [("SYS_NO_EFFECT", "FULL", "As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).")],
-    "DOS": [("SYS_NO_EFFECT", "FULL", "Without the DOS ROM card the handler raises error 62 (the DOS layer gives it a meaning).")],
-    "POUT": [("SYS_CARD_START", "FULL", "Starts the entry routine of the printer ROM card; error 62 when none is found.")],
+    "DOS": [("SYS_NO_EFFECT", "FULL", "Without the DOS ROM card the word gives error 62 (the DOS layer gives it a meaning).")],
+    "POUT": [("SYS_CARD_START", "FULL", "Starts the printer ROM card; error 62 when none is found.")],
     # actions added by the database chat (request 5, reply 2026-12-04); linked by code
     "DEFINT": [("VAR_TYPE_DECLARE", "FULL", None)], "EDIT": [("PROG_EDIT", "FULL", None)],
     "RENUMBER": [("PROG_RENUMBER", "FULL", None)], "TRACE": [("PROG_TRACE", "FULL", None)],
@@ -1921,7 +1925,7 @@ def generate():
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                                notes="Manual A.2, special characters 128-143, column 'Read from keyboard'.", operation="ADD", redefines_id=None)))
     for tk, status, scope, nt in (
-            ("KEYBOARD_CODES", "PARTIAL", "layer", "Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read."),
+            ("KEYBOARD_CODES", "PARTIAL", "layer", "Only the codes of manual A.2 for [[CNTL]]-letter, [[SHIFT]]-letter and the special keys; the key matrix is not read."),
             ("VARIABLE_LAYOUT", "PARTIAL", "layer", "Sizes of the values from the manual; array header, string storage and number formats not read."),
             ("PROGRAM_LAYOUT", "COMPLETE", "layer", "Line format and end marker from the Technical Manual dump."),
             ("MUSICAL_NOTES", "PARTIAL", "layer", "56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured."),
@@ -1995,10 +1999,11 @@ def generate():
         entry_id[e["name"]] = eid
         w("-- %s (%s)" % (e["name"], e["cat"]))
         w(row("entry", dict(id=eid, layer_id=L_CORE, name=ENTRY_TITLE.get(e["name"], e["name"]), category_id=CATEGORY[e["cat"]], operation="ADD",
-                            redefines_id=None, description=e["descr"], difference_notes=None, notes=e["notes"],
-                            usage_mode=e["usage"], implemented=e["implemented"])))
+                            redefines_id=None, description=e["descr"], difference_notes=None,
+                            notes=(((e["notes"] + " ") if e["notes"] else "") + NO_ERROR_NOTE) if e["name"] in NO_ERRORS else e["notes"],
+                            usage_mode=e["usage"], implemented=e["implemented"], no_errors=1 if e["name"] in NO_ERRORS else 0)))
         if e["name"] in NO_MANUAL:
-            w(row("entry_source", dict(entry_id=eid, source_id=SRC_ROM, page="word table of the ROM (not in the Introduction manual)")))
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_ROM, page="word table of the ROM (not in the Introduction manual [2])")))
         else:
             w(row("entry_source", dict(entry_id=eid, source_id=SRC_MAN2, page=e["page"] or MANUAL_PAGES.get(e["name"]))))
         par_by = {}

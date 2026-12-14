@@ -71,3 +71,7 @@ BBC `*FX`, `*TAPE`, Amstrad `|DISC`, MSX `CALL _...` are commands of the firmwar
 - Where such a command can be used (program and direct mode) goes in `usage_mode` of the entry.
 
 The link from `SYS_MONITOR` to the firmware of the monitor is the column `firmware_id` of `form_action` and `procedure_action` (kind MONITOR, only for that action; user decision 2026-12-14). The chats fill it; views `v_monitor_link_problem` (must be empty) and `v_monitor_link_gap` (SYS_MONITOR with no firmware).
+
+## Container entries (rule of 2026-12-14)
+
+`entry.container = 1` marks an entry that is only a container of other entries (COMX DOS: each command has its own entry); it has no form, no example and no syntax of its own. The entries that belong to it have `entry.parent_id` = the container. The page of a container lists them with links instead of the sections Syntax and Examples, and the rules on forms and examples (A17) do not apply. View `v_container_problem` must be empty (a container with forms; a parent that is not a container).

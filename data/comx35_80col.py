@@ -93,7 +93,7 @@ TABLES = [
      ("Key code", "Treatment"),
      [("$0C, $08, $02, $06", "Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key."),
       ("$80 (Enter)", "Replaced by `$0D`, echoed and returned to the BASIC."),
-      ("$41-$5A and $61-$7A (letters)", "XOR with the case mask `$41E0` (at start-up the capital keys give lower case and SHIFT gives upper case), echoed and returned."),
+      ("$41-$5A and $61-$7A (letters)", "XOR with the case mask `$41E0` (at start-up the capital keys give lower case and [[SHIFT]] gives upper case), echoed and returned."),
       ("Other codes from $20", "Converted with `$0571`, echoed and returned."),
       ("Codes below $20 other than the four above", "Converted with `$0571`. Result `$81`: echoed and returned. Result below `$1F`: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result `$1F-$83`: echoed and the routine waits for the next key (cursor keys). Result `$84` and above: returned without echo.")]),
     ("COMX35_80COL_KEYWORD_MODE", "Keyword mode (CNTL-F): words typed by CNTL-letter",

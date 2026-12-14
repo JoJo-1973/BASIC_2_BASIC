@@ -60,7 +60,7 @@ OPEN_QUESTIONS = [
 ]
 SIMPLE = {  # word -> (action, descr, notes)
     "PSAVE": ("LINK_PROG_SAVE", "Sends the program on the serial line (Q output).", "It sends a block of type 01, then the program (INFERRED from the code)."),
-    "PLOAD": ("LINK_PROG_LOAD", "Loads a program from the serial line (EF4 input).", "It reads the bytes with a receive routine timed by the two constants that `BAUD` sets (INFERRED from the code)."),
+    "PLOAD": ("LINK_PROG_LOAD", "Loads a program from the serial line (EF4 input).", "It reads the bytes at the speed that `BAUD` sets (INFERRED from the code)."),
     "DSAVE": ("LINK_DATA_SAVE", "Sends the data (numbers, strings and arrays) on the serial line.", "It sends a block of type 05, then the length and the data (INFERRED from the code)."),
     "DLOAD": ("LINK_DATA_LOAD", "Loads data from the serial line, as `DLOAD` of the cassette does.", "Counterpart of `DSAVE`, reading the bytes from the serial line (INFERRED from the code)."),
 }

@@ -6,8 +6,8 @@
 <title>COMX-35 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797249357">
-<script src="../static/theme.js?v=1797249357"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797253644">
+<script src="../static/theme.js?v=1797253644"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -122,7 +122,7 @@
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 5"><a href="../entries/CARD-571000.html">Select a bank of the RAM card</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD Bm</code></td>
-      <td>Searches the RAM card and selects bank m, 0 to 3. The box routine WHO tells the current bank.</td>
+      <td>Searches the RAM card and selects bank m, 0 to 3. The box can tell which bank is selected now.</td>
 <td><a href="../actions.html#MEM_BANK_SELECT" class="action-code" title="Select a memory bank">MEM_BANK_SELECT</a></td></tr>
   <tr><td class="cmd-name" title="COMX Expansion Box Manual, p. 6"><a href="../entries/CARD-571000.html">Quit the 80-column display</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CARD Q</code></td>
@@ -143,7 +143,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_FM_PRINTER_CARD">
+<details class="sec" id="fw-COMX35_FM_PRINTER_CARD" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Printer Interface Card (F&amp;M)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 18 commands</small></summary>
 <div class="sec-body">
 
@@ -255,7 +255,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_PARALLEL_PRINTER_CARD">
+<details class="sec" id="fw-COMX35_PARALLEL_PRINTER_CARD" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Printer Interface Card (Parallel)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 14 commands</small></summary>
 <div class="sec-body">
 
@@ -351,7 +351,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_PLOTTER_CARD">
+<details class="sec" id="fw-COMX35_PLOTTER_CARD" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Printer Interface Card (Plotter)</span> <small>A slot of COMX-35 Expansion Box · card · firmware</small></summary>
 <div class="sec-body">
 
@@ -397,7 +397,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_SERIAL_PRINTER_CARD">
+<details class="sec" id="fw-COMX35_SERIAL_PRINTER_CARD" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Printer Interface Card (Serial RS-232C)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 14 commands</small></summary>
 <div class="sec-body">
 
@@ -493,7 +493,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_THERMAL_PRINTER_CARD">
+<details class="sec" id="fw-COMX35_THERMAL_PRINTER_CARD" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Thermal Printer Interface Card</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 13 commands</small></summary>
 <div class="sec-body">
 
@@ -590,7 +590,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE">
+<details class="sec" id="fw-COMX35_DISK_CONTROLLER_CARD_FIRMWARE" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Disk Controller Card (DOS)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 24 commands</small></summary>
 <div class="sec-body">
 
@@ -717,7 +717,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_80COL_CARD_FIRMWARE">
+<details class="sec" id="fw-COMX35_80COL_CARD_FIRMWARE" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 80-Column Video Card</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 2 commands</small></summary>
 <div class="sec-body">
 
@@ -812,8 +812,8 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_SUPERBOARD_DMON">
-<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard disk monitor (USB DMON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
+<details class="sec" id="fw-COMX35_SUPERBOARD_DMON" data-fw-kind="MONITOR">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard Disk Monitor (USB DMON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
 <div class="sec-body">
 
 <details class="sub">
@@ -825,7 +825,7 @@
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$DFFF of ROM bank 6 of the Superboard</code></td><td>Superboard disk monitor (USB DMON)</td></tr></tbody>
+  <tbody><tr><td><code>$C000-$DFFF of ROM bank 6 of the Superboard</code></td><td>Superboard Disk Monitor (USB DMON)</td></tr></tbody>
 </table>
 </details>
 
@@ -833,7 +833,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Back (the key shown as DEL in the ROM text).</td></tr><tr><td><kbd>1</kbd></td><td>First menu, option 1: CHANGE.</td></tr><tr><td><kbd>2</kbd></td><td>First menu, option 2: HEXDUMP.</td></tr><tr><td><kbd>3</kbd></td><td>First menu, option 3: BACK TO BASIC.</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, SHIFT + A: set the address (ADRES:).</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, SHIFT + K: TEXT COLOR.</td></tr><tr><td><kbd>k</kbd><br><kbd>SHIFT</kbd> + <kbd>K</kbd></td><td>CHANGE screen, K: set the side (SIDE:).</td></tr><tr><td><kbd>l</kbd><br><kbd>SHIFT</kbd> + <kbd>L</kbd></td><td>CHANGE screen, L: LOAD TRACK.</td></tr><tr><td><kbd>s</kbd><br><kbd>SHIFT</kbd> + <kbd>S</kbd></td><td>CHANGE screen, S: SAVE TRACK.</td></tr><tr><td><kbd>t</kbd><br><kbd>SHIFT</kbd> + <kbd>T</kbd></td><td>CHANGE screen, T: set the track (TRACK:).</td></tr></tbody>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td><kbd>DEL</kbd>: back (the key is shown as DEL in the ROM text).</td></tr><tr><td><kbd>1</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-1">[1]<span class="ref-tip"><b>COMX-35 ROM images</b><br>COMX World Operations · Emma 02 project (data/Comx)</span></a>]: CHANGE.</td></tr><tr><td><kbd>2</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>]: HEXDUMP.</td></tr><tr><td><kbd>3</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-3">[3]<span class="ref-tip"><b>COMX 35 Introduction to BASIC Programming (ver 1)</b><br>COMX World Operations · COMX World Operations</span></a>]: BACK TO BASIC.</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>A</kbd>: set the address (ADRES:).</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>K</kbd>: TEXT COLOR.</td></tr><tr><td><kbd>k</kbd><br><kbd>SHIFT</kbd> + <kbd>K</kbd></td><td>CHANGE screen, <kbd>K</kbd>: set the side (SIDE:).</td></tr><tr><td><kbd>l</kbd><br><kbd>SHIFT</kbd> + <kbd>L</kbd></td><td>CHANGE screen, <kbd>L</kbd>: LOAD TRACK.</td></tr><tr><td><kbd>s</kbd><br><kbd>SHIFT</kbd> + <kbd>S</kbd></td><td>CHANGE screen, <kbd>S</kbd>: SAVE TRACK.</td></tr><tr><td><kbd>t</kbd><br><kbd>SHIFT</kbd> + <kbd>T</kbd></td><td>CHANGE screen, <kbd>T</kbd>: set the track (TRACK:).</td></tr></tbody>
 </table>
 </details>
 
@@ -843,7 +843,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_USB_CARD_V10">
+<details class="sec" id="fw-COMX35_USB_CARD_V10" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard Firmware V1.0</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware · 23 commands</small></summary>
 <div class="sec-body">
 
@@ -966,7 +966,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_SUPERBOARD_FW">
+<details class="sec" id="fw-COMX35_SUPERBOARD_FW" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard Firmware V2.0 (FW Build 200)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware · 116 commands</small></summary>
 <div class="sec-body">
 
@@ -1470,8 +1470,8 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_SUPERBOARD_MON">
-<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard monitor (USB MON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
+<details class="sec" id="fw-COMX35_SUPERBOARD_MON" data-fw-kind="MONITOR">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard Monitor (USB MON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
 <div class="sec-body">
 
 <details class="sub">
@@ -1483,7 +1483,7 @@
 </dl>
 <table class="small rom">
   <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
-  <tbody><tr><td><code>$C000-$DFFF of ROM bank 4 of the Superboard</code></td><td>Superboard monitor (USB MON)</td></tr></tbody>
+  <tbody><tr><td><code>$C000-$DFFF of ROM bank 4 of the Superboard</code></td><td>Superboard Monitor (USB MON)</td></tr></tbody>
 </table>
 </details>
 
@@ -1491,7 +1491,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Back (the key shown as DEL in the ROM text).</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, SHIFT + A: AUTO-INCREMENT.</td></tr><tr><td><kbd>D</kbd></td><td>CHANGE screen, SHIFT + D: DELETE.</td></tr><tr><td><kbd>I</kbd></td><td>CHANGE screen, SHIFT + I: INSERT.</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, SHIFT + K: TEXT COLOR.</td></tr><tr><td><kbd>S</kbd></td><td>CHANGE screen, SHIFT + S: STOP AUTO-INCR.</td></tr><tr><td><kbd>T</kbd></td><td>CHANGE screen, SHIFT + T: TEXT CHECK.</td></tr><tr><td><kbd>a</kbd><br><kbd>SHIFT</kbd> + <kbd>A</kbd></td><td>Main menu, option a: CHANGE (change memory).</td></tr><tr><td><kbd>b</kbd><br><kbd>SHIFT</kbd> + <kbd>B</kbd></td><td>Main menu, option b: HEXDUMP (the screen asks for a start address; <kbd>CR</kbd> goes to the next page, <kbd>DEL</kbd> goes back).</td></tr><tr><td><kbd>c</kbd><br><kbd>SHIFT</kbd> + <kbd>C</kbd></td><td>Main menu, option c: MOVE (move one block of memory to another location; the screen asks for the start address, the end address and the target).</td></tr><tr><td><kbd>d</kbd><br><kbd>SHIFT</kbd> + <kbd>D</kbd></td><td>Main menu, option d: AUTO-STORE (load memory with one and the same byte, an instruction; the screen asks for the start address, the end address and the byte).</td></tr><tr><td><kbd>e</kbd><br><kbd>SHIFT</kbd> + <kbd>E</kbd></td><td>Main menu, option e: READ REGISTERS (shows the registers saved by the last call of the register-read routine from the user program).</td></tr><tr><td><kbd>j</kbd><br><kbd>SHIFT</kbd> + <kbd>J</kbd></td><td>Main menu, option j: STOP (leave the monitor).</td></tr></tbody>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td><kbd>DEL</kbd>: back (the key is shown as DEL in the ROM text).</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>A</kbd>: AUTO-INCREMENT.</td></tr><tr><td><kbd>D</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>D</kbd>: DELETE.</td></tr><tr><td><kbd>I</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>I</kbd>: INSERT.</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>K</kbd>: TEXT COLOR.</td></tr><tr><td><kbd>S</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>S</kbd>: STOP AUTO-INCR.</td></tr><tr><td><kbd>T</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>T</kbd>: TEXT CHECK.</td></tr><tr><td><kbd>a</kbd><br><kbd>SHIFT</kbd> + <kbd>A</kbd></td><td>Main menu, <kbd>A</kbd>: CHANGE (change memory).</td></tr><tr><td><kbd>b</kbd><br><kbd>SHIFT</kbd> + <kbd>B</kbd></td><td>Main menu, <kbd>B</kbd>: HEXDUMP (the screen asks for a start address; <kbd>CR</kbd> goes to the next page, <kbd>DEL</kbd> goes back).</td></tr><tr><td><kbd>c</kbd><br><kbd>SHIFT</kbd> + <kbd>C</kbd></td><td>Main menu, <kbd>C</kbd>: MOVE (move one block of memory to another location; the screen asks for the start address, the end address and the target).</td></tr><tr><td><kbd>d</kbd><br><kbd>SHIFT</kbd> + <kbd>D</kbd></td><td>Main menu, <kbd>D</kbd>: AUTO-STORE (load memory with one and the same byte, an instruction; the screen asks for the start address, the end address and the byte).</td></tr><tr><td><kbd>e</kbd><br><kbd>SHIFT</kbd> + <kbd>E</kbd></td><td>Main menu, <kbd>E</kbd>: READ REGISTERS (shows the registers saved by the last call of the register-read routine from the user program).</td></tr><tr><td><kbd>j</kbd><br><kbd>SHIFT</kbd> + <kbd>J</kbd></td><td>Main menu, <kbd>J</kbd>: STOP (leave the monitor).</td></tr></tbody>
 </table>
 </details>
 
@@ -1501,7 +1501,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_RAM_CARD_FIRMWARE">
+<details class="sec" id="fw-COMX35_RAM_CARD_FIRMWARE" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">COMX-35 Bank-Switched RAM Card</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 2 commands</small></summary>
 <div class="sec-body">
 
@@ -1540,7 +1540,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_FM_EPROM_SWITCHBOARD_SUPERBOARD_FIRMWARE">
+<details class="sec" id="fw-COMX35_FM_EPROM_SWITCHBOARD_SUPERBOARD_FIRMWARE" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">F&amp;M EPROM Switchboard Program (Superboard Variant)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 1 command</small></summary>
 <div class="sec-body">
 
@@ -1575,7 +1575,7 @@
 
 </div>
 </details>
-<details class="sec" id="fw-COMX35_FM_EPROM_SWITCHBOARD_FIRMWARE">
+<details class="sec" id="fw-COMX35_FM_EPROM_SWITCHBOARD_FIRMWARE" data-fw-kind="CARD_ROM">
 <summary><span class="sec-title">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</span> <small>A slot of COMX-35 Expansion Box · card · firmware · 1 command</small></summary>
 <div class="sec-body">
 
@@ -2119,8 +2119,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797249357"></script>
-<script src="../static/search.js?v=1797249357"></script>
-<script src="../static/sections.js?v=1797249357"></script>
+<script src="../static/search_index.js?v=1797253644"></script>
+<script src="../static/search.js?v=1797253644"></script>
+<script src="../static/sections.js?v=1797253644"></script>
 </body>
 </html>

@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797249357">
-<script src="../static/theme.js?v=1797249357"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797253644">
+<script src="../static/theme.js?v=1797253644"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>102</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>1</small></a><a href="#notes" data-panel>Musical notes</a><a href="#procedures" data-panel>Procedures <small>6</small></a><a href="#custom-COMX35_DOS_FILE_DESCRIPTOR" data-panel>DOS file descriptor ($BC00, 42 bytes)</a><a href="#custom-COMX35_80COL_CONTROL_KEYS" data-panel>80-column control keys (manual)</a><a href="#custom-COMX35_EXPBOX_CARD_FUNCTIONS" data-panel>CARD T and CARD P functions (call addresses of the cards)</a><a href="#custom-COMX35_PRINTER_SETTINGS_RAM" data-panel>Printer settings in RAM (RS-232C card, V2.00)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_1" data-panel>DOS system parameter 1 ($BE50)</a><a href="#custom-COMX35_80COL_OUTPUT_CODES" data-panel>Codes handled by the 80-column output routine ($C24A)</a><a href="#custom-COMX35_EXPBOX_ROUTINES" data-panel>Firmware routines of the expansion box</a><a href="#custom-COMX35_PRINTER_SERIAL_PARAMETERS" data-panel>Serial interface parameters (RS-232C)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_2" data-panel>DOS system parameter 2 ($BF00)</a><a href="#custom-COMX35_80COL_INPUT" data-panel>How the 80-column input routine ($C0E9) treats the keys</a><a href="#custom-COMX35_EXPBOX_ROM_LAYOUT" data-panel>Layout of expansion.bin</a><a href="#custom-COMX35_PRINTER_MESSAGES" data-panel>Messages of the card</a><a href="#custom-COMX35_DOS_DRIVER_BLOCK" data-panel>DOS driver communication block ($BF30-$BF3C)</a><a href="#custom-COMX35_80COL_KEYWORD_MODE" data-panel>Keyword mode (CNTL-F): words typed by CNTL-letter</a><a href="#custom-COMX35_PRINTER_PARALLEL_START" data-panel>Start conditions of a parallel printer</a><a href="#custom-COMX35_DOS_HANDLER_BLOCK" data-panel>DOS handler block ($BE00)</a><a href="#custom-COMX35_80COL_RAM" data-panel>Firmware variables: manual and ROM</a><a href="#custom-COMX35_PRINTER_EXAMPLES" data-panel>Examples in the manual</a><a href="#custom-COMX35_DOS_HANDLER_ROUTINES" data-panel>DOS handler routines</a><a href="#custom-COMX35_80COL_CRTC_REGISTERS" data-panel>MC6845 register values loaded by the firmware ($C4E0)</a><a href="#custom-COMX35_PRINTER_ROM_MESSAGES" data-panel>Strings of the programs in printer.bin</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1367</small></a>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1366</small></a>
 </nav>
 
 
@@ -12900,7 +12900,7 @@
   <header><h2 id="custom-COMX35_80COL_INPUT-title">How the 80-column input routine ($C0E9) treats the keys</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><div class="md"><p>The routine is a screen editor: it polls <code>$41A3</code> until it is not zero, clears it, and handles the code. The ROM conversion routine <code>$0571</code> (table at <code>$057D</code>) is the one of the 40-column editor. INFERRED from the disassembly.</p></div><table>
   <thead><tr><th>Key code</th><th>Treatment</th></tr></thead>
-  <tbody><tr><td>$0C, $08, $02, $06</td><td>Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key.</td></tr><tr><td>$80 (Enter)</td><td>Replaced by <code>$0D</code>, echoed and returned to the BASIC.</td></tr><tr><td>$41-$5A and $61-$7A (letters)</td><td>XOR with the case mask <code>$41E0</code> (at start-up the capital keys give lower case and SHIFT gives upper case), echoed and returned.</td></tr><tr><td>Other codes from $20</td><td>Converted with <code>$0571</code>, echoed and returned.</td></tr><tr><td>Codes below $20 other than the four above</td><td>Converted with <code>$0571</code>. Result <code>$81</code>: echoed and returned. Result below <code>$1F</code>: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result <code>$1F-$83</code>: echoed and the routine waits for the next key (cursor keys). Result <code>$84</code> and above: returned without echo.</td></tr></tbody>
+  <tbody><tr><td>$0C, $08, $02, $06</td><td>Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key.</td></tr><tr><td>$80 (Enter)</td><td>Replaced by <code>$0D</code>, echoed and returned to the BASIC.</td></tr><tr><td>$41-$5A and $61-$7A (letters)</td><td>XOR with the case mask <code>$41E0</code> (at start-up the capital keys give lower case and <kbd>SHIFT</kbd> gives upper case), echoed and returned.</td></tr><tr><td>Other codes from $20</td><td>Converted with <code>$0571</code>, echoed and returned.</td></tr><tr><td>Codes below $20 other than the four above</td><td>Converted with <code>$0571</code>. Result <code>$81</code>: echoed and returned. Result below <code>$1F</code>: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result <code>$1F-$83</code>: echoed and the routine waits for the next key (cursor keys). Result <code>$84</code> and above: returned without echo.</td></tr></tbody>
 </table>
 </div>
 </dialog>
@@ -13080,7 +13080,7 @@
       <td>Codes 0-255 -&gt; glyph code &amp; $7F; bit 7 selects the colour half (INFERRED from the manual, not tested).</td></tr>
   <tr><td rowspan="6">Keyboard codes</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
-      <td>Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read.</td></tr>
+      <td>Only the codes of manual A.2 for <kbd>CNTL</kbd>-letter, <kbd>SHIFT</kbd>-letter and the special keys; the key matrix is not read.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -13213,13 +13213,13 @@
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 114 of 115 entries have at least one usage example; 141 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 114 of 115 entries have at least one usage example; 140 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797249357"></script>
-<script src="../static/search.js?v=1797249357"></script>
-<script src="../static/dialect.js?v=1797249357"></script>
+<script src="../static/search_index.js?v=1797253644"></script>
+<script src="../static/search.js?v=1797253644"></script>
+<script src="../static/dialect.js?v=1797253644"></script>
 </body>
 </html>

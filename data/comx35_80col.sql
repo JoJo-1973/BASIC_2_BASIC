@@ -152,7 +152,7 @@ INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500302, 1, '$
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500302, 2, 'Replaced by `$0D`, echoed and returned to the BASIC.');
 INSERT INTO custom_row (id, table_id, position) VALUES (56500303, 565003, 3);
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500303, 1, '$41-$5A and $61-$7A (letters)');
-INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500303, 2, 'XOR with the case mask `$41E0` (at start-up the capital keys give lower case and SHIFT gives upper case), echoed and returned.');
+INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500303, 2, 'XOR with the case mask `$41E0` (at start-up the capital keys give lower case and [[SHIFT]] gives upper case), echoed and returned.');
 INSERT INTO custom_row (id, table_id, position) VALUES (56500304, 565003, 4);
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500304, 1, 'Other codes from $20');
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500304, 2, 'Converted with `$0571`, echoed and returned.');

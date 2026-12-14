@@ -2235,7 +2235,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200040, id,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200038, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200038, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 1, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200038, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 1, 3);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200038, 200040, 1, 'A loop run zero times', 'Z is the first value minus the step [2] p. 30.', '10 FOR Z = 2 TO -2
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200038, 200040, 1, 'A loop run zero times', 'The loop body never runs; afterwards Z holds the first value minus the step, 1.', '10 FOR Z = 2 TO -2
 20 NEXT Z
 30 PRINT Z
 40 END', '1', 1, NULL, NULL);
@@ -2244,7 +2244,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 NEXT X1
 40 END', '1
 2', 1, NULL, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200038, 200040, 3, 'Value after the loop', 'The variable keeps the value of the last passage [2] p. 30.', '10 FOR X = 1 TO 2 STEP .5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200038, 200040, 3, 'Value after the loop', 'After the loop the variable keeps the value of its last pass.', '10 FOR X = 1 TO 2 STEP .5
 20 PRINT X
 30 NEXT X
 40 PRINT "AFTER", X
@@ -3078,7 +3078,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 INNER
 BACK IN OUTER
 BACK IN MAIN', 1, NULL, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200057, 200069, 3, 'A recursive subroutine', '[3] p. 28 says "Recursion is not allowed!", but the compiler runs it.', '10 LET N = 3
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200057, 200069, 3, 'A recursive subroutine', 'The compiler runs a subroutine that calls itself, counting down 3, 2, 1.', '10 LET N = 3
 20 GOSUB 100
 30 PRINT "DONE"
 40 STOP
@@ -5154,7 +5154,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 200147, id,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200112, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200112, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 1, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (200112, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 1, 3);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200112, 200147, 1, 'A loop run zero times', 'In card form: Z is the first value minus the step [2] p. 30.', '10 FOR Z = 2 TO -2
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200112, 200147, 1, 'A loop run zero times', 'In card form: The loop body never runs; afterwards Z holds the first value minus the step, 1.', '10 FOR Z = 2 TO -2
 20 NEXT Z
 30 PRINT Z
 40 END', '1', 0, NULL, NULL);
@@ -5163,7 +5163,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 NEXT X1
 40 END', '1
 2', 0, NULL, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200112, 200147, 3, 'Value after the loop', 'In card form: The variable keeps the value of the last passage [2] p. 30.', '10 FOR X = 1 TO 2 STEP .5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (200112, 200147, 3, 'Value after the loop', 'In card form: After the loop the variable keeps the value of its last pass.', '10 FOR X = 1 TO 2 STEP .5
 20 PRINT X
 30 NEXT X
 40 PRINT ''AFTER'', X
