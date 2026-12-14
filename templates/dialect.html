@@ -646,7 +646,12 @@
   {% if x.p.detail == 'STEPS' and x.steps %}{{ steps(x.steps) }}{% endif %}
   {% if x.p.description %}<div class="md">{{ x.p.description|md }}</div>{% endif %}
   {% if x.actions %}<p><small>Carries out: {% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small></p>{% endif %}
-  {% if x.source %}<p><small>Source: {{ x.source.title }}{% if x.p.page %}, {{ x.p.page }}{% endif %}.</small></p>{% endif %}
+  {% if x.tables %}<table class="eq-table entry-tables">
+    <thead><tr><th>Table</th><th>Where</th></tr></thead>
+    <tbody>{% for t in x.tables %}<tr><td>{{ t.k.name }}<br><small>{{ t.why|join(', ') }}</small></td>
+      <td>{% if t.monitor is defined %}{% for w in t.monitor %}{% if w.machine %}<a href="{{ root }}{{ machine_url(w.machine) }}#{{ w.anchor }}">{{ w.machine.name }}: {{ w.name }}</a>{% else %}{{ w.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if t.monitor %}<br><small>section of the firmware of the machine (UI, Commands)</small>{% else %}<small>monitor not recorded</small> <span class="tag warning">firmware missing</span>{% endif %}{% elif t.machines %}{% for m in t.machines %}<a href="{{ root }}{{ machine_url(m) }}{% if t.machine_panel %}#{{ t.machine_panel }}{% endif %}">{{ m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}<br><small>table of the machines of the dialect</small>{% else %}<small>no machine of the dialects has this table</small>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>{% endif %}
+  {% if x.source %}<p><small>Source: {{ source_mark(x.source, x.p.page) }}.</small></p>{% endif %}
 </div>
 {% endfor %}
 {% endcall %}

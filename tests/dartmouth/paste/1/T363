@@ -1,0 +1,2 @@
+10 PRINT RND(0)
+20 END

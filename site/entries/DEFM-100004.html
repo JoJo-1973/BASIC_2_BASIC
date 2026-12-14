@@ -6,8 +6,8 @@
 <title>DEFM · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></pre>
+  <pre class="syntax"><span class="kw">DEFM</span> <span class="meta">[</span><span class="par">memories</span><span class="meta">]</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
 
@@ -60,10 +60,10 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">memories</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric literal</td>
-      <td><code>[0, 196]</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
-      <td>Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. Without n, the number of memories is shown.</td>
+      <td><code>0-196</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
+      <td>Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. Without it, the number of memories is shown.</td>
     </tr>
     </tbody>
   </table>
@@ -108,21 +108,21 @@
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The answer is shown as <samp class="answer">***VAR:56</samp>. The exclusive character variable $ is not counted. According to source <a class="ref" href="../machines/FX700P.html#source-2">[2]<span class="ref-tip"><b>FX-730P Owner&#39;s Manual, 4-8 Using a PB-100 Program</b><br>Casio<br>https://www.manualslib.com/manual/1058309/Casio-Fx-730p.html?page=93</span></a> DEFM can only be used manually on the PB-100 and FX-700P.</li><li>In a program: not known on the real machine (the manual says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 DEFM 5</code>.</li></ol>
+<ol class="form-notes"><li>The answer is shown as <samp class="answer">***VAR:56</samp>. The exclusive character variable $ is not counted. According to source <a class="ref" href="../machines/FX700P.html#source-2">[2]<span class="ref-tip"><b>FX-730P Owner&#39;s Manual, 4-8 Using a PB-100 Program</b><br>Casio<br>https://www.manualslib.com/manual/1058309/Casio-Fx-730p.html?page=93</span></a> DEFM can only be used manually on the PB-100 and FX-700P.</li><li>In a program: not known on the real machine (the manual <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> says the tape commands work only manually). The PokecomGO2 simulator (source <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a>) accepts the line and skips the command when it is reached, with no error. Tried with <code>10 DEFM 5</code>.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Expand the memories <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></p>
   <pre class="listing"><b class="kw">DEFM</b> 30</pre>
 <pre class="dialogue"><code class="typed">DEFM 30</code>
-<samp class="answer">***VAR:56</samp></pre><figcaption>26 + 30 memories; 240 program steps are used. <small>Source: FX-700P Instruction Manual, 8.</small></figcaption>
+<samp class="answer">***VAR:56</samp></pre><figcaption>26 + 30 memories; 240 program steps are used. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>8</span></a>, p. 8.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Show the memories <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></p>
   <pre class="listing"><b class="kw">DEFM</b></pre>
 <pre class="dialogue"><code class="typed">DEFM</code>
-<samp class="answer">***VAR:56</samp></pre><figcaption>Without a number the display shows how many memories there are. <small>Source: FX-700P Instruction Manual, 8.</small></figcaption>
+<samp class="answer">***VAR:56</samp></pre><figcaption>Without a number the display shows how many memories there are. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>8</span></a>, p. 8.</small></figcaption>
 </figure>
 
 
@@ -141,8 +141,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

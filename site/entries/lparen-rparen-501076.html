@@ -6,8 +6,8 @@
 <title>( ) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -82,19 +82,19 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">(</span><span class="par">a</span><span class="kw">)</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. p. 84</span></a>, p. p. 84:
+  <pre class="syntax"><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 84</span></a>, p. 84:
     <code>(expr)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p><strong>Returns:</strong> Floating point <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+  <p class="returns"><strong>Returns:</strong> Floating point <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">operand</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>The grouped expression.</td>
@@ -113,7 +113,15 @@
       <tbody>
       <tr>
         <td><code>( )</code></td>
-        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/lparen-rparen-400037.html">1.0</a>, <a href="../entries/lparen-rparen-400037.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/lparen-rparen-300045.html">Apple I BASIC</a>, <a href="../entries/lparen-rparen-300045.html">D</a>, <a href="../entries/lparen-rparen-300045.html">D (Huston Version)</a>, <a href="../entries/lparen-rparen-300045.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/lparen-rparen-100051.html">Casio FX-700P BASIC</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lparen-rparen-200031.html">1st Edition</a>, <a href="../entries/lparen-rparen-200031.html">2nd Edition</a>, <a href="../entries/lparen-rparen-200031.html">3rd Edition</a>, <a href="../entries/lparen-rparen-200031.html">4th Edition</a></span><span class="fam"><a href="../entries/lparen-rparen-200031.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/lparen-rparen-400037.html">1.0</a>, <a href="../entries/lparen-rparen-400037.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/lparen-rparen-300045.html">Apple I BASIC</a>, <a href="../entries/lparen-rparen-300045.html">D</a>, <a href="../entries/lparen-rparen-300045.html">D (Huston Version)</a>, <a href="../entries/lparen-rparen-300045.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/lparen-rparen-100051.html">Casio FX-700P BASIC</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lparen-rparen-200031.html">1st Edition</a>, <a href="../entries/lparen-rparen-200031.html">2nd Edition</a>, <a href="../entries/lparen-rparen-200031.html">3rd Edition</a>, <a href="../entries/lparen-rparen-200031.html">4th Edition</a></span><span class="fam"><a href="../entries/lparen-rparen-200031.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>( )</code> <small>(Numeric expression)</small></td>
+        <td><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>( )</code> <small>(String expression)</small></td>
+        <td><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
       </tr>
       </tbody>
     </table>
@@ -148,7 +156,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Operator precedence</td>
@@ -214,8 +222,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

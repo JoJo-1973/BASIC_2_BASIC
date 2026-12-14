@@ -437,6 +437,18 @@ FORMULAIC_FOR = ["var", "start", "limit", "incr"]
 FORMULAIC_FOR_DESC = ["Loop control variable.", "Initial value.", "Final value.", "Increment; defaults to 1 if STEP is omitted."]
 
 
+def formulaic_descriptions():
+    """The descriptions fixed for the common statements (docs/schema/formulaic-parameters.md): accepted by the test A8."""
+    f = Path(__file__).resolve().parent.parent / "docs" / "schema" / "formulaic-parameters.md"
+    if not f.exists():
+        return set()
+    return {m.strip() for m in re.findall(r"\(([A-Z][^()`]*?\.)[;)]?", f.read_text(encoding="utf-8"))} | \
+           {m.strip() + "." for m in re.findall(r"\(([A-Z][^()`.;]*?);", f.read_text(encoding="utf-8"))}
+
+
+FORMULAIC = None
+
+
 def check_syntax_section():
     """Rule A8 (section Syntax of the entry page): the reference to the manual is a mark [n]; the parameters have descriptive names
     without spaces; Type is filled; Allowed values holds only the values (Whole range when all the values of the type are allowed);
@@ -447,6 +459,8 @@ def check_syntax_section():
         for m in re.finditer(r'<p class="manual">(.*?)</p>', text, flags=re.S):
             if 'class="ref"' not in m.group(1) and 'class="ref' not in m.group(1):
                 fail("A8", rel, "the manual is cited without a reference [n]")
+            if re.search(r"p\.\s*p\.", m.group(1)):
+                fail("A8", rel, "page written twice ('p. p.') in the reference to the manual")
         for form in re.finditer(r'<table class="parameters">(.*?)</table>', text, flags=re.S):
             names = []
             descs = []
@@ -468,12 +482,17 @@ def check_syntax_section():
                     fail("A8", rel, "parameter '%s' without allowed values" % name)
                 elif re.search(r"otherwise|error|ERR|truncat|rounded|\.\.|<=|>=", allowed):
                     fail("A8", rel, "allowed values of '%s' hold something else than values: '%s'" % (name, allowed[:60]))
+                if re.search(r"[\[(]-?[\d\u221e\u2212][^\]) ]*, ?-?[\d\u221e]", allowed):
+                    fail("A8", rel, "allowed values of '%s' written as a mathematical interval: '%s' (use 0-9 or with the signs)" % (name, allowed[:60]))
                 if not desc or desc == "missing":
                     fail("A8", rel, "parameter '%s' without description" % name)
                 else:
                     if not desc.endswith("."):
                         fail("A8", rel, "description of '%s' is not a sentence ending with a full stop: '%s'" % (name, desc[:50]))
-                    if re.fullmatch(r"\S+ (value|number|parameter|expression|variable|argument)\.?", desc, flags=re.I):
+                    global FORMULAIC
+                    if FORMULAIC is None:
+                        FORMULAIC = formulaic_descriptions()
+                    if desc not in FORMULAIC and re.fullmatch(r"\S+ (value|number|parameter|expression|variable|argument)\.?", desc, flags=re.I):
                         fail("A8", rel, "description of '%s' too generic: '%s'" % (name, desc))
                     if re.search(r"\berror\b|\bERR\b", desc):
                         fail("A8", rel, "description of '%s' holds information of the errors table: '%s'" % (name, desc[:60]))
@@ -488,6 +507,68 @@ def check_syntax_section():
                 fail("A8", rel, "the notes are not a numbered list")
 
 
+def check_returns_line():
+    """Rule A23 (line Returns: of the Syntax section): every form of a function or operator has it; statements have none;
+    a missing type or truth values are a data gap."""
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        cat = re.search(r'<span class="category">\s*([^<·]*?)\s*(?:·|<)', text)
+        cat = html_mod.unescape(cat.group(1)).strip() if cat else ""
+        lines = re.findall(r'<p class="returns">(.*?)</p>', text, flags=re.S)
+        if cat in ("Function", "Operator"):
+            if not lines:
+                fail("A23", rel, "function or operator without the line Returns:")
+            for ln in lines:
+                if "type missing" in ln:
+                    fail("A23", rel, "Returns: type not recorded (data gap)")
+                if "values missing" in ln:
+                    fail("A23", rel, "Returns: true/false values of the dialect not recorded (data gap)")
+        elif lines:
+            fail("A23", rel, "the line Returns: on a %s" % (cat or "page without category"))
+
+
+def check_reference_numbers():
+    """Rule G13 (numbers of the references, user rule of 2026-12-14): the list of the sources of a machine page is numbered 1..N
+    with no gap and no duplicate; every reference [n] of an entry page is a number of that list (same number as on the machine page)."""
+    sizes = {}
+    for path in sorted((SITE / "machines").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        ids = [int(x) for x in re.findall(r'<tr id="source-(\d+)"', text)]
+        shown = [int(x) for x in re.findall(r'<tr id="source-\d+"[^>]*><td class="num">\[(\d+)\]', text)]
+        sizes[path.name] = len(ids)
+        if ids != list(range(1, len(ids) + 1)) or shown != ids:
+            fail("G13", str(path.relative_to(SITE)), "the numbers of the sources are not 1..%d consecutive and equal to the anchors" % len(ids))
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        for mach, n in re.findall(r'href="\.\./machines/([^"#]+)#source-(\d+)"', text):
+            if mach in sizes and not 1 <= int(n) <= sizes[mach]:
+                fail("G13", str(path.relative_to(SITE)), "reference [%s] is not in the list of %s (1..%d)" % (n, mach, sizes[mach]))
+
+
+def check_procedure_tables():
+    """Rules A12b/A12c: a procedure of the dialect page and an entry page that carry out SYS_MONITOR show the row "Monitor" with the link to the
+    section of the firmware that is the monitor (not the table of the commands of the machine); no firmware recorded is a data gap."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for m in re.finditer(r'<div class="procedure" id="proc-([^"]+)">(.*?)\n</div>', text, flags=re.S):
+            if "#SYS_MONITOR" in m.group(2):
+                if "<td>Monitor<br>" not in m.group(2):
+                    fail("A12c", rel, "procedure %s carries out SYS_MONITOR without the row Monitor" % m.group(1))
+                elif "firmware missing" in m.group(2):
+                    fail("A12c", rel, "procedure %s: the monitor is not registered as firmware (data gap)" % m.group(1))
+    for path in sorted((SITE / "entries").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        sec = text.split("<h2>Tables</h2>", 1)[1] if "<h2>Tables</h2>" in text else ""
+        if "SYS_MONITOR" in sec:
+            if "Firmware commands" in sec.split("SYS_MONITOR")[0][-200:]:
+                fail("A12c", rel, "action SYS_MONITOR with the table of the firmware commands instead of the row Monitor")
+            if "firmware missing" in sec:
+                fail("A12c", rel, "the monitor is not registered as firmware (data gap)")
+
+
 def check_errors_section():
     """Rule A11 (section Errors of the entry page): always there; a table Code / Error message / When, or the standard message;
     no parameter, rule or identifier of the error in the cause."""
@@ -500,7 +581,7 @@ def check_errors_section():
         sec = text.split("<h2>Errors</h2>", 1)[1]
         sec = re.split(r"<h2>|<nav class=\"entry-nav", sec, 1)[0]
         if "errors not recorded" in sec:
-            fail("A11", rel, "errors not recorded (the data have no errors and no 'cannot cause errors' marker)")
+            fail("A11", rel, "errors not recorded (no error in entry_error and entry.no_errors = 0)")
         for m in re.finditer(r"<thead>(.*?)</thead>", sec, flags=re.S):
             cols = re.findall(r"<th[^>]*>([^<]*)</th>", m.group(1))
             if cols != ["Code", "Error message", "When"]:
@@ -548,7 +629,7 @@ def check_notes_section():
         ol = re.search(r'<ol class="form-notes">(.*?)</ol>', sec, flags=re.S)
         if ol:
             for li in re.findall(r"<li>(.*?)</li>", ol.group(1), flags=re.S):
-                plain = html_mod.unescape(re.sub(r"<[^>]+>", "", li))
+                plain = html_mod.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<span class="ref-tip">.*?</span>', "", li, flags=re.S)))
                 m = TECHNICAL.search(plain)
                 if m:
                     fail("A14", rel, "too technical for a note about BASIC: '%s'" % plain[max(0, m.start() - 30):m.end() + 30].replace("\n", " "))
@@ -563,12 +644,15 @@ def check_related():
         if "<h2>Related entries</h2>" not in text:
             continue
         sec = re.split(r"<h2>(?!Related)|<nav class=\"entry-nav", text.split("<h2>Related entries</h2>", 1)[1], 1)[0]
-        auto = re.search(r'<table class="related">(.*?)</table>', sec, flags=re.S)
-        names = re.findall(r'<td><a href="[^"]*entries/[^"]*">([^<]*)</a></td>', auto.group(1)) if auto else []
-        if len(names) > 10:
-            fail("A15", rel, "more than 10 related entries of the same action")
+        tabs = re.findall(r'<table class="related">(.*?)</table>', sec, flags=re.S)
+        names = []
+        for tab in tabs:
+            ns = re.findall(r'<td><a href="[^"]*entries/[^"]*">([^<]*)</a></td>', tab)
+            if len(ns) > 10:
+                fail("A15", rel, "more than 10 related entries in a group")
+            names += ns
         if len(names) != len(set(names)):
-            fail("A15", rel, "an entry twice among the related ones")
+            fail("A15", rel, "an entry twice among the related ones (groups of the same action and of the sets)")
         manual = re.search(r"<h3>See also</h3>(.*?)(?:<h3>|$)", sec, flags=re.S)
         if manual:
             for n in re.findall(r'<a href="[^"]*entries/[^"]*">([^<]*)</a>', manual.group(1)):
@@ -584,7 +668,7 @@ def check_structures():
         text = path.read_text(encoding="utf-8")
         rel = str(path.relative_to(SITE))
         has = "<h2>Structures</h2>" in text
-        if re.search(r'actions\.html#(FLOW_FOR|FLOW_NEXT|FLOW_GOSUB|FLOW_RETURN|FN_DEFINE|FN_END)"', text) and not has:
+        if re.search(r'actions\.html#(FLOW_FOR|FLOW_NEXT|FLOW_GOSUB|FLOW_RETURN|FLOW_ON_GOSUB)"', text) and not has:
             fail("A16", rel, "statement that opens or closes a block without the section Structures")
         if not has:
             continue
@@ -638,12 +722,17 @@ def check_examples():
                     fail("A17", rel, "an example without 'Works in'")
                 if '<pre class="output"' in f or 'class="output"' in f:
                     fail("A17", rel, "output of an example not as a dialogue")
+                if re.search(r"Source: (?!<a class=\"ref\"|<span class=\"ref\")", f):
+                    fail("A17", rel, "source of an example written as text: it is the reference [n]")
                 cap = re.search(r"<figcaption>(.*?)</figcaption>", f, flags=re.S)
                 if not cap or "missing description" in cap.group(1):
                     fail("A17", rel, "an example without caption (data gap)")
                     continue
-                c = re.sub(r"<small>.*?</small>|<[^>]+>", "", cap.group(1), flags=re.S).strip()
-                if not re.search(r"[.!?]$", c):
+                c = re.sub(r'<span class="ref-tip">.*?</span>', "", cap.group(1), flags=re.S)
+                c = re.sub(r"<small>.*?</small>|<[^>]+>", "", c, flags=re.S).strip()
+                if re.fullmatch(r"(\[\d+\][\s,.]*(p\.\s*\S+)?)+", c):
+                    fail("A17", rel, "the caption is only a source reference (data gap: description missing)")
+                elif not re.search(r"[.!?]$", c):
                     fail("A17", rel, "caption without full stop: '%s'" % c[:40])
                 if len(c) > 200:
                     fail("A17", rel, "caption too long (%d characters)" % len(c))
@@ -761,6 +850,8 @@ def check_entry_nav():
 def check_all_pages():
     for path in SITE.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
+        if re.search(r"Source: (?!<a class=\"ref\"|<span class=\"ref\")", text):
+            fail("A8b", str(path.relative_to(SITE)), "source written as text: it is the reference [n]")
         for m in re.finditer(r'<a class="tk" href="([^"]*)"([^>]*)>', text):
             if not (m.group(1).startswith("../entries/") or m.group(1) == "#keywords"):
                 fail("A5", str(path.relative_to(SITE)), "a keyword of the token grid leads to '%s': an entry or the keywords table" % m.group(1))
@@ -830,6 +921,9 @@ def main():
     check_entries()
     check_syntax_section()
     check_errors_section()
+    check_returns_line()
+    check_reference_numbers()
+    check_procedure_tables()
     check_keywords_section()
     check_notes_section()
     check_related()

@@ -6,8 +6,8 @@
 <title>Apple I BASIC D · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,8 +45,8 @@
 <nav class="table-bar" aria-label="Dialect tables">
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>64</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>8</small></a><a href="#procedures" data-panel>Procedures <small>7</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_D-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>717</small></a>
+<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>8</small></a><a href="#procedures" data-panel>Procedures <small>8</small></a>  <a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_D-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>725</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -105,10 +105,10 @@
 <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
     <td>COLOR= (token $66) with a numeric expression: parsed, no effect.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
-  <tr data-text="DEL Erases the program lines numbered from val1 to val2 inclusive, one line if val2 is omitted." data-entry="300003">
+  <tr data-text="DEL Erases the program lines numbered from first to last inclusive, one line if last is omitted." data-entry="300003">
     <td class="name"><a href="../entries/DEL-300003.html">DEL</a>
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Erases the program lines numbered from val1 to val2 inclusive, one line if val2 is omitted.</td>
+    <td>Erases the program lines numbered from first to last inclusive, one line if last is omitted.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="DIM Dimensions an array or a string: the array named var1 to the value of expr1, var2 to expr2, and so on. Strings and arrays can be mixed. An array or string can be dimensioned only once in a program." data-entry="300014">
     <td class="name"><a href="../entries/DIM-300014.html">DIM</a>
@@ -160,10 +160,10 @@
 </td>
     <td>Evaluates the expression and assigns the value to the variable. The word LET is optional. The variable may be of any type: numeric, array element or string.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
-  <tr data-text="LIST Displays the program lines from val1 to val2, one line if val2 is omitted, the whole program if both are." data-entry="300001">
+  <tr data-text="LIST Displays the program lines from first to last, one line if last is omitted, the whole program if both are." data-entry="300001">
     <td class="name"><a href="../entries/LIST-300001.html">LIST</a>
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Displays the program lines from val1 to val2, one line if val2 is omitted, the whole program if both are.</td>
+    <td>Displays the program lines from first to last, one line if last is omitted, the whole program if both are.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="LOMEM= Sets the low memory boundary for user programs (decimal). It initializes to 2048." data-entry="300008">
     <td class="name"><a href="../entries/LOMEM-300008.html">LOMEM=</a>
@@ -205,10 +205,10 @@
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Returns to the line following the most recently executed GOSUB. There may be several conditional RETURNs in a subroutine.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
-  <tr data-text="RUN Does a CLR, then runs the program from line val1, or from the lowest line if val1 is omitted." data-entry="300002">
+  <tr data-text="RUN Does a CLR, then runs the program from the given line, or from the lowest line if it is omitted." data-entry="300002">
     <td class="name"><a href="../entries/RUN-300002.html">RUN</a>
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Does a CLR, then runs the program from line val1, or from the lowest line if val1 is omitted.</td>
+    <td>Does a CLR, then runs the program from the given line, or from the lowest line if it is omitted.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="SCR SCRatches (DELetes) the entire program: nothing is saved. There is no NEW." data-entry="300004">
     <td class="name"><a href="../entries/SCR-300004.html">SCR</a>
@@ -392,10 +392,10 @@
     <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
     <table class="entries" data-class="STRING">
   <tbody>
-  <tr data-text="Substring Part of a string variable: A$(m) is the characters from the m-th to the last, A$(m,n) those from m to n inclusive. Any numeric expression may be a subscript; m must not be greater than n. Without a subscript the whole string is meant." data-entry="300046">
+  <tr data-text="Substring Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant." data-entry="300046">
     <td class="name"><a href="../entries/Substring-300046.html">Substring</a>
 </td>
-    <td>Part of a string variable: A$(m) is the characters from the m-th to the last, A$(m,n) those from m to n inclusive. Any numeric expression may be a subscript; m must not be greater than n. Without a subscript the whole string is meant.</td>
+    <td>Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   </tbody>
 </table>
@@ -1346,7 +1346,7 @@
   <tr id="err-STOPPED"><td class="num"></td>
       <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2.</span></a> The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td></tr>
   <tr id="err-STRING"><td class="num"></td>
-      <td class="nowrap"><code>*** STRING ERR</code></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(m) = ... with m beyond the length plus one: INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
+      <td class="nowrap"><code>*** STRING ERR</code></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(start) = ... with start beyond the length plus one: INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
   <tr id="err-STR_OVFL"><td class="num"></td>
       <td class="nowrap"><code>*** STR OVFL ERR</code></td><td>The number of characters assigned to a string exceeded the dimensioned value <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
   <tr id="err-SYNTAX"><td class="num"></td>
@@ -1362,7 +1362,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>3 not entered yet. 17 to verify.</p><table class="features">
+  <div class="panel-body"><p>4 not entered yet. 17 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1468,8 +1468,12 @@
   <tr><th colspan="4">Strings</th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
       <td><code>Declared</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A$(n) sets the maximum length, from 1 to 255 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The manual says a shorter source is padded with blanks: the code does not do it.</td>
+      <td>DIM A$(n) sets the maximum length, from 1 to 255 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> says a shorter source is padded with blanks: the code does not do it.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Subroutines</th></tr>
@@ -3781,7 +3785,7 @@
       <td><code class="syntax"><span class="kw">COLOR</span></code></td>
       <td>The program crashes</td></tr>
   <tr><td><a href="../entries/COLOR-300048.html">COLOR=</a></td>
-      <td><code class="syntax"><span class="kw">COLOR=</span> <span class="par">expr</span></code></td>
+      <td><code class="syntax"><span class="kw">COLOR=</span> <span class="par">color</span></code></td>
       <td>No effect</td></tr>
   <tr><td><a href="../entries/HIMEM-300071.html">HIMEM</a></td>
       <td><code class="syntax"><span class="kw">HIMEM</span></code></td>
@@ -3819,13 +3823,23 @@
   <li><code>E000.EFFFW (do not hit RETURN yet)</code> <small>monitor</small></li>
   <li><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code> <small>keys</small> <small>→ \</small></li>
 </ol>
-<div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: exit BASIC with RESET, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: exit BASIC with RESET, then:</p></div><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>2</span></a>.</small></p></div>
+<div class="procedure" id="proc-APPLE1_CALL_MONITOR">
+  <h3>Enter the monitor from BASIC <small>on Apple-1</small></h3>
+<ol class="steps">
+  <li><code>CALL -256</code> <small>→ \ (the monitor prompt)</small></li>
+</ol>
+<div class="md"><p>From BASIC, <code>CALL -256</code> invokes the system monitor (WozMon) <a class="ref" href="../machines/APPLE1.html#source-18">[18]<span class="ref-tip"><b>Statements of the editor of the project</b><br>editor of the project</span></a>: the negative address counts from the top of memory <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></a>, and -256 is $FF00, where the monitor starts. It works in every version of the BASIC (C, D, Huston, Nelson).</p></div><p><small>Carries out: <a href="../actions.html#SYS_MONITOR" class="action-code">SYS_MONITOR</a></small></p><table class="eq-table entry-tables">
+    <thead><tr><th>Table</th><th>Where</th></tr></thead>
+    <tbody><tr><td>Monitor<br><small>action SYS_MONITOR</small></td>
+      <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Apple-1: System Monitor (WozMon)</a><br><small>section of the firmware of the machine (UI, Commands)</small></td></tr></tbody>
+  </table><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-18">[18]<span class="ref-tip"><b>Statements of the editor of the project</b><br>editor of the project</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_CONCAT_STRINGS">
   <h3>Join two strings <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>B$(LEN(B$)+1) = A$</code></li>
 </ol>
-<div class="md"><p>There is no concatenation operator: the characters of A$ are assigned to the positions that follow the last character of B$ <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 8.</span></a> B$ must have room for both.</p></div><p><small>Carries out: <a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 8.</small></p></div>
+<div class="md"><p>There is no concatenation operator: the characters of A$ are assigned to the positions that follow the last character of B$ <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 8.</span></a> B$ must have room for both.</p></div><p><small>Carries out: <a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></small></p><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>8</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_LOAD_PROGRAM">
   <h3>Load a BASIC program from tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
@@ -3836,7 +3850,7 @@
 <p>(the program is loaded)</p>
 </blockquote></small></li>
 </ol>
-<div class="md"><p>The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC or later, by exiting BASIC, loading and re-entering it at E2B3 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2.</span></a></p></div><p><small>Carries out: <a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code">TAPE_MEMORY_LOAD</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p>The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC or later, by exiting BASIC, loading and re-entering it at E2B3 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2.</span></a></p></div><p><small>Carries out: <a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code">TAPE_MEMORY_LOAD</a></small></p><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>2</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_LOAD_BASIC">
   <h3>Load BASIC from tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
@@ -3847,7 +3861,7 @@
 <p>(the BASIC prompt)</p>
 </blockquote></small></li>
 </ol>
-<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>: press CLEAR SCREEN and RESET, put the tape in, then:</p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
+<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>: press CLEAR SCREEN and RESET, put the tape in, then:</p></div><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>1</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_REENTER_BASIC">
   <h3>Re-enter BASIC without losing the program <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
@@ -3855,13 +3869,13 @@
 <p>(the prompt: the program is intact)</p>
 </blockquote></small></li>
 </ol>
-<div class="md"><p>After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1.</span></a></p></div><p><small>Source: Preliminary Apple BASIC Users Manual, 1.</small></p></div>
+<div class="md"><p>After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1.</span></a></p></div><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>1</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_CONTINUE">
   <h3>Resume an interrupted program <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
   <li><code>GOTO X</code> <small>→ execution goes on at line X, variables kept</small></li>
 </ol>
-<div class="md"><p>A running program can be interrupted by pressing any key, but only at the end of a line: BASIC prints STOPPED AT X. Variables can be examined or changed with immediate commands; to resume, type GOTO X (RUN would clear the variables) <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 3.</span></a></p></div><p><small>Carries out: <a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 3.</small></p></div>
+<div class="md"><p>A running program can be interrupted by pressing any key, but only at the end of a line: BASIC prints STOPPED AT X. Variables can be examined or changed with immediate commands; to resume, type GOTO X (RUN would clear the variables) <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 3.</span></a></p></div><p><small>Carries out: <a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></small></p><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>3</span></a>.</small></p></div>
 <div class="procedure" id="proc-APPLE1_SAVE_PROGRAM">
   <h3>Save a BASIC program on tape <span class="tag warning" title="Not yet verified">to verify</span> <small>on Apple-1</small></h3>
 <ol class="steps">
@@ -3872,7 +3886,7 @@
 <p>(back in BASIC, the program is kept)</p>
 </blockquote></small></li>
 </ol>
-<div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:</p></div><p><small>Carries out: <a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code">TAPE_MEMORY_SAVE</a></small></p><p><small>Source: Preliminary Apple BASIC Users Manual, 2.</small></p></div>
+<div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:</p></div><p><small>Carries out: <a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code">TAPE_MEMORY_SAVE</a></small></p><p><small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>2</span></a>.</small></p></div>
 </div>
 </dialog>
 
@@ -3949,8 +3963,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
-<script src="../static/dialect.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/dialect.js?v=1797249357"></script>
 </body>
 </html>

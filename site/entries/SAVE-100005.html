@@ -6,8 +6,8 @@
 <title>SAVE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -65,7 +65,7 @@
       <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string literal</td>
       <td>Whole range</td>
-      <td>Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.</td>
+      <td>Name of the file or program.</td>
     </tr>
     </tbody>
   </table>
@@ -87,7 +87,7 @@
       <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>string literal</td>
       <td>Whole range</td>
-      <td>Up to 8 letters, digits or symbols, in quotes. Without it, the first file found.</td>
+      <td>Name of the file or program.</td>
     </tr>
     </tbody>
   </table>
@@ -265,7 +265,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Program in memory<br><small>action TAPE_PROG_SAVE</small></td>
@@ -275,19 +275,19 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> have only LIST, CLEAR, SAVE and LOAD).</li><li>Only manually. <code>SAVE A</code> records the ten programs in one file; an empty program is recorded as empty. The tape format is in the dossier (sources <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a>, <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>).</li></ol>
+<ol class="form-notes"><li>The <code>A</code> of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of source <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a> have only LIST, CLEAR, SAVE and LOAD).</li><li>Only manually. <code>SAVE A</code> records the ten programs in one file; an empty program is recorded as empty. The name has up to 8 characters, in quotes; without it, the first file found. The tape format is in the dossier (sources <a class="ref" href="../machines/FX700P.html#source-5">[5]<span class="ref-tip"><b>bas2fx70.c</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/programs.htm</span></a>, <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a>).</li></ol>
 <h2>Examples</h2>
 <h3 class="ex-form">Current area</h3><figure class="example">
   <h4>Record a program <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></p>
   <pre class="listing"><b class="kw">SAVE</b> &quot;ABC&quot;</pre>
-<figcaption>The tape recorder must be recording. <small>Source: FX-700P Instruction Manual, 63.</small></figcaption>
+<figcaption>The tape recorder must be recording. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>63</span></a>, p. 63.</small></figcaption>
 </figure>
 <h3 class="ex-form">All areas</h3><figure class="example">
   <h4>Record all programs <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></p>
   <pre class="listing"><b class="kw">SAVE</b> A &quot;FX-700P&quot;</pre>
-<figcaption>Records the programs of all areas under the name FX-700P. <small>Source: FX-700P Instruction Manual, 63.</small></figcaption>
+<figcaption>Records the programs of all areas under the name FX-700P. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>63</span></a>, p. 63.</small></figcaption>
 </figure>
 
 
@@ -306,8 +306,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

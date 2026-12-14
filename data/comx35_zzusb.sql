@@ -267,18 +267,18 @@ Entry 10 of the command table (`$C058` in bank 0 of the card ROM): routine at `$
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500028, 551010, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500029, 551010, 8500028, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500030, 551010, 8500028, 2, 'LITERAL', 'CD', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560011, 550002, 'USB RTCFT', 1, 'ADD', NULL, 'Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1; see the data sheet of the chip. Any other odd value counts as 1 and any other even value as 0.', NULL, NULL, 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560011, 550002, 'USB RTCFT', 1, 'ADD', NULL, 'Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1. Any other odd value counts as 1 and any other even value as 0.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560011, 530102, 'p. 14');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560011, 550101, 'table $C05E');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562013, 560011, 1, NULL, NULL, 'USB RTCFT (x)', 530102, 'p. 14', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564018, 562013, 'x', 'NONE', NULL, NULL, '0 or 1.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562013, 560011, 1, NULL, NULL, 'USB RTCFT (state)', 530102, 'p. 14', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564018, 562013, 'state', 'NONE', NULL, NULL, 'Value of the FT bit of the real-time clock, 0 or 1.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500113, 562013, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500114, 562013, 9500113, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500115, 562013, 9500113, 2, 'LITERAL', 0, NULL, 'RTCFT');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500116, 562013, 9500113, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500117, 562013, 9500113, 4, 'PARAMETER', 0, NULL, 564018, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500118, 562013, 9500113, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551011, 530002, 15, 'Set the FT bit of the clock chip', 'USB RTCFT (x)', 'Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1; see the data sheet of the chip. Any other odd value counts as 1 and any other even value as 0.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551011, 530002, 15, 'Set the FT bit of the clock chip', 'USB RTCFT (state)', 'Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1. Any other odd value counts as 1 and any other even value as 0.
 
 Entry 11 of the command table (`$C05E` in bank 0 of the card ROM): routine at `$D22A` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 14', 560011);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500031, 551011, NULL, 1, 'SEQUENCE');
@@ -405,15 +405,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560018, 550002, 'USB CLOCK', 1, 'ADD', NULL, 'Controls the clock at the top right of the screen: 0 removes and stops it, 1 shows it when no program is running, 2 shows it also while a program runs (software with its own interrupt routine may switch it off), 3 is the same as 0.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560018, 530102, 'p. 14');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560018, 550101, 'table $C09A');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562020, 560018, 1, NULL, NULL, 'USB CLOCK (x)', 530102, 'p. 14', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564023, 562020, 'x', 'NONE', NULL, NULL, '0 to 3: off, shown when idle, always shown, off.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562020, 560018, 1, NULL, NULL, 'USB CLOCK (mode)', 530102, 'p. 14', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564023, 562020, 'mode', 'NONE', NULL, NULL, '0 to 3: off, shown when idle, always shown, off.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500171, 562020, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500172, 562020, 9500171, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500173, 562020, 9500171, 2, 'LITERAL', 0, NULL, 'CLOCK');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500174, 562020, 9500171, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500175, 562020, 9500171, 4, 'PARAMETER', 0, NULL, 564023, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500176, 562020, 9500171, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551018, 530002, 22, 'Show the clock on the screen', 'USB CLOCK (x)', 'Controls the clock at the top right of the screen: 0 removes and stops it, 1 shows it when no program is running, 2 shows it also while a program runs (software with its own interrupt routine may switch it off), 3 is the same as 0.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551018, 530002, 22, 'Show the clock on the screen', 'USB CLOCK (mode)', 'Controls the clock at the top right of the screen: 0 removes and stops it, 1 shows it when no program is running, 2 shows it also while a program runs (software with its own interrupt routine may switch it off), 3 is the same as 0.
 
 Entry 18 of the command table (`$C09A` in bank 0 of the card ROM): routine at `$CAB6` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 14', 560018);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500052, 551018, NULL, 1, 'SEQUENCE');
@@ -439,8 +439,8 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560020, 550002, 'USB CHAR', 1, 'ADD', NULL, 'Re-shapes the character set. Values 0 to 3 are kept in the NVRAM and used at the next start; 4 to 7 are not. The set is the standard COMX characters (0, 4), lower case by default and upper case on SHIFT (1, 5), upper case by default and lower case on SHIFT (2, 6) or the other way round (3, 7). Without a value the last set is shaped again. `COLOR` colours only part of the characters; a `USB CHAR` after it colours them all.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560020, 530102, 'p. 17');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560020, 550101, 'table $C0AE');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562022, 560020, 1, NULL, NULL, 'USB CHAR [(x)]', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564025, 562022, 'x', 'NONE', NULL, NULL, '0 to 7: the character set; 4 to 7 are not kept.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562022, 560020, 1, NULL, NULL, 'USB CHAR [(character_set)]', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564025, 562022, 'character_set', 'NONE', NULL, NULL, '0 to 7: the character set; 4 to 7 are not kept.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500183, 562022, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500184, 562022, 9500183, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500185, 562022, 9500183, 2, 'LITERAL', 0, NULL, 'CHAR');
@@ -450,7 +450,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500189, 562022, 9500187, 2, 'PARAMETER', 0, NULL, 564025, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500190, 562022, 9500187, 3, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562022, id, 'PARTIAL', 'The whole character set.' FROM action WHERE code = 'SCREEN_DEFINE_CHAR';
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551020, 530002, 24, 'Choose the character set', 'USB CHAR [(x)]', 'Re-shapes the character set. Values 0 to 3 are kept in the NVRAM and used at the next start; 4 to 7 are not. The set is the standard COMX characters (0, 4), lower case by default and upper case on SHIFT (1, 5), upper case by default and lower case on SHIFT (2, 6) or the other way round (3, 7). Without a value the last set is shaped again. `COLOR` colours only part of the characters; a `USB CHAR` after it colours them all.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551020, 530002, 24, 'Choose the character set', 'USB CHAR [(character_set)]', 'Re-shapes the character set. Values 0 to 3 are kept in the NVRAM and used at the next start; 4 to 7 are not. The set is the standard COMX characters (0, 4), lower case by default and upper case on SHIFT (1, 5), upper case by default and lower case on SHIFT (2, 6) or the other way round (3, 7). Without a value the last set is shaped again. `COLOR` colours only part of the characters; a `USB CHAR` after it colours them all.
 
 Entry 20 of the command table (`$C0AE` in bank 0 of the card ROM): routine at `$D98D` in bank 1 (slot code `$30`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 17', 560020);
 INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551020, id, 'PARTIAL', 'The whole character set.' FROM action WHERE code = 'SCREEN_DEFINE_CHAR';
@@ -460,8 +460,8 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560021, 550002, 'USB JOY', 1, 'ADD', NULL, 'Reads joystick 1 or 2 and gives the value, or prints it.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560021, 530102, 'p. 25');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560021, 550101, 'table $C0B7');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562023, 560021, 1, NULL, 'Returns an integer.', 'INT = USB JOY (x)', 530102, 'p. 25', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564026, 562023, 'x', 'NONE', NULL, NULL, '1 or 2: the joystick.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562023, 560021, 1, NULL, 'Returns an integer.', 'INT = USB JOY (joystick)', 530102, 'p. 25', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564026, 562023, 'joystick', 'NONE', NULL, NULL, '1 or 2: the joystick.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500191, 562023, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500192, 562023, 9500191, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500193, 562023, 9500191, 2, 'LITERAL', 0, NULL, 'JOY');
@@ -469,7 +469,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500195, 562023, 9500191, 4, 'PARAMETER', 0, NULL, 564026, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500196, 562023, 9500191, 5, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562023, id, 'FULL', NULL FROM action WHERE code = 'IO_JOYSTICK';
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551021, 530002, 25, 'Read a joystick', 'USB JOY (x)', 'Reads joystick 1 or 2 and gives the value, or prints it.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551021, 530002, 25, 'Read a joystick', 'USB JOY (joystick)', 'Reads joystick 1 or 2 and gives the value, or prints it.
 
 Entry 21 of the command table (`$C0B7` in bank 0 of the card ROM): routine at `$DA13` in the same bank; type `$16` (a value is always returned (b0 = 0); it can return a string or an integer (b1); it leaves the USB routine and goes back to BASIC (b2); it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 25', 560021);
 INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551021, id, 'FULL', NULL FROM action WHERE code = 'IO_JOYSTICK';
@@ -520,8 +520,8 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500214, 562026, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500215, 562026, 9500214, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500216, 562026, 9500214, 2, 'LITERAL', 0, NULL, 'SCREEN');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562027, 560023, 2, 'Set the start-up background colour', NULL, 'USB SCREEN (x)', 530102, 'p. 16', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564032, 562027, 'x', 'NONE', NULL, NULL, 'Colour number, 1 (black) to 8 (white).', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562027, 560023, 2, 'Set the start-up background colour', NULL, 'USB SCREEN (color)', 530102, 'p. 16', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564032, 562027, 'color', 'NONE', NULL, NULL, 'Colour number, 1 (black) to 8 (white).', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500217, 562027, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500218, 562027, 9500217, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500219, 562027, 9500217, 2, 'LITERAL', 0, NULL, 'SCREEN');
@@ -531,7 +531,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562027, id, 'PARTIAL', 'The form with a colour; it is also kept for the next start.' FROM action WHERE code = 'SCREEN_BACKGROUND';
 INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551023, 530002, 27, 'Use the screen editor, or set the start-up background', 'USB SCREEN', 'Without an argument it activates the F&M screen editor and clears the screen. With a colour number (1 black, 2 green, 3 blue, 4 cyan, 5 red, 6 yellow, 7 magenta, 8 white) it sets the background colour now and at start-up: unlike `SCREEN`, the value is kept in the NVRAM. The start-up colour is black unless set.
 
-Other forms: `USB SCREEN (x)`.
+Other forms: `USB SCREEN (color)`.
 
 Entry 23 of the command table (`$C0C7` in bank 0 of the card ROM): routine at `$D314` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 16', 560023);
 INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551023, id, 'PARTIAL', 'The form with a colour; it is also kept for the next start.' FROM action WHERE code = 'SCREEN_BACKGROUND';
@@ -541,15 +541,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560024, 550002, 'USB LOGOTUNE', 1, 'ADD', NULL, 'Switches the tune of the start-up screen on (1) or off (0); the state is kept in the NVRAM.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560024, 530102, 'p. 17');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560024, 550101, 'table $C0CD');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562028, 560024, 1, NULL, NULL, 'USB LOGOTUNE (x)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564033, 562028, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562028, 560024, 1, NULL, NULL, 'USB LOGOTUNE (state)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564033, 562028, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500223, 562028, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500224, 562028, 9500223, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500225, 562028, 9500223, 2, 'LITERAL', 0, NULL, 'LOGOTUNE');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500226, 562028, 9500223, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500227, 562028, 9500223, 4, 'PARAMETER', 0, NULL, 564033, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500228, 562028, 9500223, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551024, 530002, 28, 'Switch the start-up tune on or off', 'USB LOGOTUNE (x)', 'Switches the tune of the start-up screen on (1) or off (0); the state is kept in the NVRAM.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551024, 530002, 28, 'Switch the start-up tune on or off', 'USB LOGOTUNE (state)', 'Switches the tune of the start-up screen on (1) or off (0); the state is kept in the NVRAM.
 
 Entry 24 of the command table (`$C0CD` in bank 0 of the card ROM): routine at `$D9F2` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 17', 560024);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500070, 551024, NULL, 1, 'SEQUENCE');
@@ -562,8 +562,8 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500229, 562029, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500230, 562029, 9500229, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500231, 562029, 9500229, 2, 'LITERAL', 0, NULL, 'GO40');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562030, 560025, 2, 'Use the 80-column card', NULL, 'USB GO80 [(x)]', 530102, 'p. 18', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564034, 562030, 'x', 'NONE', NULL, NULL, '0 or 1: automatic start of the 80-column card off or on.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562030, 560025, 2, 'Use the 80-column card', NULL, 'USB GO80 [(state)]', 530102, 'p. 18', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564034, 562030, 'state', 'NONE', NULL, NULL, '0 or 1: automatic start of the 80-column card off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500232, 562030, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500233, 562030, 9500232, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500234, 562030, 9500232, 2, 'LITERAL', 0, NULL, 'GO80');
@@ -574,7 +574,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500239, 562030, 9500236, 3, 'LITERAL', 0, NULL, ')');
 INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551025, 530002, 29, 'Switch between 40 and 80 columns', 'USB GO40', '`USB GO40` switches the 80-column card off and goes back to the normal 40-column video; BASIC commands after a colon on the same line are ignored. `USB GO80` switches the 80-column card on. With x it sets the automatic start of the card: on (1) or off (0); no start-up screen is shown, and on a reset the machine asks for a warm (W) or cold (other key) start.
 
-Other forms: `USB GO80 [(x)]`.
+Other forms: `USB GO80 [(state)]`.
 
 Entry 25 of the command table (`$C0D8` in bank 0 of the card ROM): routine at `$DA0C` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 18', 560025);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500073, 551025, NULL, 1, 'SEQUENCE');
@@ -583,15 +583,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560026, 550002, 'USB BOOTMSG', 1, 'ADD', NULL, 'Switches the warm-start message of the start-up screen on (1) or off (0); the state is kept in the NVRAM.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560026, 530102, 'p. 18');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560026, 550101, 'table $C0DF');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562031, 560026, 1, NULL, NULL, 'USB BOOTMSG (x)', 530102, 'p. 18', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564035, 562031, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562031, 560026, 1, NULL, NULL, 'USB BOOTMSG (state)', 530102, 'p. 18', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564035, 562031, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500240, 562031, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500241, 562031, 9500240, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500242, 562031, 9500240, 2, 'LITERAL', 0, NULL, 'BOOTMSG');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500243, 562031, 9500240, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500244, 562031, 9500240, 4, 'PARAMETER', 0, NULL, 564035, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500245, 562031, 9500240, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551026, 530002, 30, 'Switch the warm-start message on or off', 'USB BOOTMSG (x)', 'Switches the warm-start message of the start-up screen on (1) or off (0); the state is kept in the NVRAM.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551026, 530002, 30, 'Switch the warm-start message on or off', 'USB BOOTMSG (state)', 'Switches the warm-start message of the start-up screen on (1) or off (0); the state is kept in the NVRAM.
 
 Entry 26 of the command table (`$C0DF` in bank 0 of the card ROM): routine at `$DA62` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 18', 560026);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500076, 551026, NULL, 1, 'SEQUENCE');
@@ -746,7 +746,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500298, 562041, 9500291, 7, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562041, id, 'PARTIAL', 'Character memory of the video chip.' FROM action WHERE code = 'MEM_POKE';
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562042, 560034, 2, 'By character and line', NULL, 'USB CPOKE (character, line, value)', 530102, 'p. 42', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564046, 562042, 'character', 'NONE', NULL, NULL, 'Character number.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564046, 562042, 'character', 'NONE', NULL, NULL, 'Code of the character whose shape is changed.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564047, 562042, 'line', 'NONE', NULL, NULL, 'Line of the character, 0 to 15.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564048, 562042, 'value', 'NONE', NULL, NULL, 'The value to send or store.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500299, 562042, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -923,7 +923,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500361, 562051, 9500356, 5, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562051, id, 'PARTIAL', 'Character memory of the video chip.' FROM action WHERE code = 'MEM_PEEK';
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562052, 560043, 2, 'By character and line', 'Returns an integer.', 'INT = USB CPEEK (character, line)', 530102, 'p. 42', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564058, 562052, 'character', 'NONE', NULL, NULL, 'Character number.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564058, 562052, 'character', 'NONE', NULL, NULL, 'Code of the character whose shape is read.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564059, 562052, 'line', 'NONE', NULL, NULL, 'Line of the character, 0 to 15.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500362, 562052, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500363, 562052, 9500362, 1, 'LITERAL', 0, NULL, 'USB');
@@ -1121,18 +1121,18 @@ Entry 53 of the command table (`$C1C4` in bank 0 of the card ROM): routine at `$
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500157, 551053, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500158, 551053, 8500157, 1, 'LITERAL', 'DOS', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500159, 551053, 8500157, 2, 'LITERAL', 'FILECOPY', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560054, 550002, 'USB MON', 1, 'ADD', NULL, 'Starts the F&M machine-code monitor. Its program start value is kept in the first bytes of the user area, so it is saved with the program by `USB PSAVE` and must never be set below the end of that area, or the monitor crashes. A machine-code program can call the register read function of the monitor through a subroutine of the firmware.', NULL, NULL, 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560054, 550002, 'USB MON', 1, 'ADD', NULL, 'Starts the F&M machine-code monitor. Its program start value is kept in the first bytes of the user area, so it is saved with the program by `USB PSAVE` and must never be set below the end of that area, or the monitor crashes. A machine-code program can call the register read function of the monitor through a subroutine of the firmware.', NULL, 'A menu program, not a command-line monitor: the options (change memory, hexdump, move, auto-store, read registers, auto-increment, increment and decrement, delete, insert, clear, program start, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560054, 530102, 'p. 35');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560054, 550101, 'table $C1D1');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562063, 560054, 1, NULL, NULL, 'USB MON', 530102, 'p. 35', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500444, 562063, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500445, 562063, 9500444, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500446, 562063, 9500444, 2, 'LITERAL', 0, NULL, 'MON');
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562063, id, 'FULL', NULL FROM action WHERE code = 'SYS_MONITOR';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562063, id, 'FULL', 'The menu keys of the monitor are in the firmware section Superboard monitor (USB MON).' FROM action WHERE code = 'SYS_MONITOR';
 INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551054, 530002, 58, 'Start the F&M monitor', 'USB MON', 'Starts the F&M machine-code monitor. Its program start value is kept in the first bytes of the user area, so it is saved with the program by `USB PSAVE` and must never be set below the end of that area, or the monitor crashes. A machine-code program can call the register read function of the monitor through a subroutine of the firmware.
 
 Entry 54 of the command table (`$C1D1` in bank 0 of the card ROM): routine at `$D9D3` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 35', 560054);
-INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551054, id, 'FULL', NULL FROM action WHERE code = 'SYS_MONITOR';
+INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551054, id, 'FULL', 'The menu keys of the monitor are in the firmware section Superboard monitor (USB MON).' FROM action WHERE code = 'SYS_MONITOR';
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500160, 551054, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500161, 551054, 8500160, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500162, 551054, 8500160, 2, 'LITERAL', 'MON', 0);
@@ -1323,7 +1323,7 @@ Entry 64 of the command table (`$C231` in bank 0 of the card ROM): routine at `$
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500190, 551064, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500191, 551064, 8500190, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500192, 551064, 8500190, 2, 'LITERAL', 'NVLIST', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560065, 550002, 'USB CLS', 1, 'ADD', NULL, 'Clears the screen.', NULL, 'It is in the command table of the ROM but not described in the manual: the effect is from the name and the start-up code, da verificare.', 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560065, 550002, 'USB CLS', 1, 'ADD', NULL, 'Clears the screen.', NULL, 'It is in the command table of the ROM but not described in the manual [30102]: the effect is from the name and the start-up code, da verificare.', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560065, 550101, 'table $C238');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562075, 560065, 1, NULL, NULL, 'USB CLS', 550101, 'p. 71', NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500517, 562075, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1337,18 +1337,18 @@ INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, n
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500193, 551065, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500194, 551065, 8500193, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500195, 551065, 8500193, 2, 'LITERAL', 'CLS', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560066, 550002, 'USB DMON', 1, 'ADD', NULL, 'Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).', NULL, NULL, 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560066, 550002, 'USB DMON', 1, 'ADD', NULL, 'Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).', NULL, 'A menu program, not a command-line monitor: the options (address, increment and decrement, speed, track, side, save track, load track, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560066, 530102, 'p. 35');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560066, 550101, 'table $C23E');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562076, 560066, 1, NULL, NULL, 'USB DMON', 530102, 'p. 35', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500520, 562076, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500521, 562076, 9500520, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500522, 562076, 9500520, 2, 'LITERAL', 0, NULL, 'DMON');
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562076, id, 'FULL', 'The disk monitor.' FROM action WHERE code = 'SYS_MONITOR';
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562076, id, 'FULL', 'The disk monitor. Its menu keys are in the firmware section Superboard disk monitor (USB DMON).' FROM action WHERE code = 'SYS_MONITOR';
 INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551066, 530002, 70, 'Start the F&M disk monitor', 'USB DMON', 'Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).
 
 Entry 66 of the command table (`$C23E` in bank 0 of the card ROM): routine at `$D569` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 35', 560066);
-INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551066, id, 'FULL', 'The disk monitor.' FROM action WHERE code = 'SYS_MONITOR';
+INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551066, id, 'FULL', 'The disk monitor. Its menu keys are in the firmware section Superboard disk monitor (USB DMON).' FROM action WHERE code = 'SYS_MONITOR';
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500196, 551066, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500197, 551066, 8500196, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500198, 551066, 8500196, 2, 'LITERAL', 'DMON', 0);
@@ -1370,15 +1370,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560068, 550002, 'USB PTV', 1, 'ADD', NULL, 'Chooses what happens to the screen after `USB PON`: with 0 (the default) the text goes to the printer only, with 1 to the screen and the printer. With 1 the clock is switched off while the printer is on.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560068, 530102, 'p. 33');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560068, 550101, 'table $C250');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562078, 560068, 1, NULL, NULL, 'USB PTV (x)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564078, 562078, 'x', 'NONE', NULL, NULL, '0 printer only, 1 screen and printer.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562078, 560068, 1, NULL, NULL, 'USB PTV (mode)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564078, 562078, 'mode', 'NONE', NULL, NULL, '0 printer only, 1 screen and printer.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500526, 562078, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500527, 562078, 9500526, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500528, 562078, 9500526, 2, 'LITERAL', 0, NULL, 'PTV');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500529, 562078, 9500526, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500530, 562078, 9500526, 4, 'PARAMETER', 0, NULL, 564078, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500531, 562078, 9500526, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551068, 530002, 72, 'Show the text on the screen while printing', 'USB PTV (x)', 'Chooses what happens to the screen after `USB PON`: with 0 (the default) the text goes to the printer only, with 1 to the screen and the printer. With 1 the clock is switched off while the printer is on.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551068, 530002, 72, 'Show the text on the screen while printing', 'USB PTV (mode)', 'Chooses what happens to the screen after `USB PON`: with 0 (the default) the text goes to the printer only, with 1 to the screen and the printer. With 1 the clock is switched off while the printer is on.
 
 Entry 68 of the command table (`$C250` in bank 0 of the card ROM): routine at `$DA99` in bank 6 (slot code `$D0`); type `$01` (no flag set).', 'MANUAL', 530102, 'p. 33', 560068);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500202, 551068, NULL, 1, 'SEQUENCE');
@@ -1402,15 +1402,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560070, 550002, 'USB PKB', 1, 'ADD', NULL, 'Chooses whether the keys typed are also sent to the printer: yes (1, the default) or no (0).', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560070, 530102, 'p. 33');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560070, 550101, 'table $C260');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562080, 560070, 1, NULL, NULL, 'USB PKB (x)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564079, 562080, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562080, 560070, 1, NULL, NULL, 'USB PKB (state)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564079, 562080, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500535, 562080, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500536, 562080, 9500535, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500537, 562080, 9500535, 2, 'LITERAL', 0, NULL, 'PKB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500538, 562080, 9500535, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500539, 562080, 9500535, 4, 'PARAMETER', 0, NULL, 564079, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500540, 562080, 9500535, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551070, 530002, 74, 'Send the keyboard to the printer', 'USB PKB (x)', 'Chooses whether the keys typed are also sent to the printer: yes (1, the default) or no (0).
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551070, 530002, 74, 'Send the keyboard to the printer', 'USB PKB (state)', 'Chooses whether the keys typed are also sent to the printer: yes (1, the default) or no (0).
 
 Entry 70 of the command table (`$C260` in bank 0 of the card ROM): routine at `$DAC8` in bank 6 (slot code `$D0`); type `$01` (no flag set).', 'MANUAL', 530102, 'p. 33', 560070);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500208, 551070, NULL, 1, 'SEQUENCE');
@@ -1456,15 +1456,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560073, 550002, 'USB PCNTL', 1, 'ADD', NULL, 'Chooses what is printed for control characters: suppressed (1) or as hexadecimal values (0). The value is kept in the NVRAM and used by `USB PON`, `PTEST`, `PLIST` and `PPR`.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560073, 530102, 'p. 33');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560073, 550101, 'table $C27D');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562083, 560073, 1, NULL, NULL, 'USB PCNTL (x)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564082, 562083, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562083, 560073, 1, NULL, NULL, 'USB PCNTL (state)', 530102, 'p. 33', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564082, 562083, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500552, 562083, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500553, 562083, 9500552, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500554, 562083, 9500552, 2, 'LITERAL', 0, NULL, 'PCNTL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500555, 562083, 9500552, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500556, 562083, 9500552, 4, 'PARAMETER', 0, NULL, 564082, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500557, 562083, 9500552, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551073, 530002, 77, 'Choose how control characters are printed', 'USB PCNTL (x)', 'Chooses what is printed for control characters: suppressed (1) or as hexadecimal values (0). The value is kept in the NVRAM and used by `USB PON`, `PTEST`, `PLIST` and `PPR`.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551073, 530002, 77, 'Choose how control characters are printed', 'USB PCNTL (state)', 'Chooses what is printed for control characters: suppressed (1) or as hexadecimal values (0). The value is kept in the NVRAM and used by `USB PON`, `PTEST`, `PLIST` and `PPR`.
 
 Entry 73 of the command table (`$C27D` in bank 0 of the card ROM): routine at `$D87D` in bank 6 (slot code `$D0`); type `$01` (no flag set).', 'MANUAL', 530102, 'p. 33', 560073);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500217, 551073, NULL, 1, 'SEQUENCE');
@@ -1498,7 +1498,7 @@ INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, n
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500223, 551075, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500224, 551075, 8500223, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500225, 551075, 8500223, 2, 'LITERAL', 'PLIST', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560076, 550002, 'USB PPR', 1, 'ADD', NULL, 'Does the same as `PRINT`, with the output sent to the printer.', NULL, 'The manual writes `USB PPR / USB PPRINT`; the command table of the ROM holds the word `PPR` (da verificare whether `PPRINT` is also accepted).', 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560076, 550002, 'USB PPR', 1, 'ADD', NULL, 'Does the same as `PRINT`, with the output sent to the printer.', NULL, 'The manual [30102] writes `USB PPR / USB PPRINT`; the command table of the ROM holds the word `PPR` (da verificare whether `PPRINT` is also accepted).', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560076, 530102, 'p. 34');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560076, 550101, 'table $C297');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562086, 560076, 1, NULL, NULL, 'USB PPR', 530102, 'p. 34', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
@@ -1869,15 +1869,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560093, 550002, 'USB EF', 1, 'ADD', NULL, 'Reads one of the EF input flags of the processor and gives the value, or prints it.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560093, 530102, 'p. 25');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560093, 550101, 'table $C33F');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562106, 560093, 1, NULL, 'Returns an integer.', 'INT = USB EF (x)', 530102, 'p. 25', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564117, 562106, 'x', 'NONE', NULL, NULL, 'Number of the flag, 1 to 4.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562106, 560093, 1, NULL, 'Returns an integer.', 'INT = USB EF (flag)', 530102, 'p. 25', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564117, 562106, 'flag', 'NONE', NULL, NULL, 'Number of the flag, 1 to 4.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500711, 562106, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500712, 562106, 9500711, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500713, 562106, 9500711, 2, 'LITERAL', 0, NULL, 'EF');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500714, 562106, 9500711, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500715, 562106, 9500711, 4, 'PARAMETER', 0, NULL, 564117, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500716, 562106, 9500711, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551093, 530002, 97, 'Read an EF line', 'USB EF (x)', 'Reads one of the EF input flags of the processor and gives the value, or prints it.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551093, 530002, 97, 'Read an EF line', 'USB EF (flag)', 'Reads one of the EF input flags of the processor and gives the value, or prints it.
 
 Entry 93 of the command table (`$C33F` in bank 0 of the card ROM): routine at `$DA2D` in the same bank; type `$16` (a value is always returned (b0 = 0); it can return a string or an integer (b1); it leaves the USB routine and goes back to BASIC (b2); it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 25', 560093);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500277, 551093, NULL, 1, 'SEQUENCE');
@@ -2013,15 +2013,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560100, 550002, 'USB ONLINE', 1, 'ADD', NULL, 'Switches the online features (`USB HSWEB`, `URL`, `URLGET`, `URLDISP` and `BROWSER`) off (0) or on (1). Off also stops the built-in games from syncing their high scores, and removes the delays when the machine runs without a PC.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560100, 530102, 'p. 26');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560100, 550101, 'table $C37F');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562113, 560100, 1, NULL, NULL, 'USB ONLINE (x)', 530102, 'p. 26', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564126, 562113, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562113, 560100, 1, NULL, NULL, 'USB ONLINE (state)', 530102, 'p. 26', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564126, 562113, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500776, 562113, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500777, 562113, 9500776, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500778, 562113, 9500776, 2, 'LITERAL', 0, NULL, 'ONLINE');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500779, 562113, 9500776, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500780, 562113, 9500776, 4, 'PARAMETER', 0, NULL, 564126, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500781, 562113, 9500776, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551100, 530002, 104, 'Switch the online features on or off', 'USB ONLINE (x)', 'Switches the online features (`USB HSWEB`, `URL`, `URLGET`, `URLDISP` and `BROWSER`) off (0) or on (1). Off also stops the built-in games from syncing their high scores, and removes the delays when the machine runs without a PC.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551100, 530002, 104, 'Switch the online features on or off', 'USB ONLINE (state)', 'Switches the online features (`USB HSWEB`, `URL`, `URLGET`, `URLDISP` and `BROWSER`) off (0) or on (1). Off also stops the built-in games from syncing their high scores, and removes the delays when the machine runs without a PC.
 
 Entry 100 of the command table (`$C37F` in bank 0 of the card ROM): routine at `$DBFA` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 26', 560100);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500298, 551100, NULL, 1, 'SEQUENCE');
@@ -2104,8 +2104,8 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560105, 550002, 'USB COLOR', 1, 'ADD', NULL, 'Sets the colours of the characters now and at start-up; unlike `COLOR`, the value is kept in the NVRAM. The number 1 to 12 chooses a pair: the colour of normal text and the colour of the high characters (URL links); the start-up value is 12 (cyan and white).', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560105, 530102, 'p. 16');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560105, 550101, 'table $C3B1');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562119, 560105, 1, NULL, NULL, 'USB COLOR (x)', 530102, 'p. 16', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564131, 562119, 'x', 'NONE', NULL, NULL, 'Colour pair, 1 to 12.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562119, 560105, 1, NULL, NULL, 'USB COLOR (color_pair)', 530102, 'p. 16', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564131, 562119, 'color_pair', 'NONE', NULL, NULL, 'Colour pair, 1 to 12.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500809, 562119, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500810, 562119, 9500809, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500811, 562119, 9500809, 2, 'LITERAL', 0, NULL, 'COLOR');
@@ -2113,7 +2113,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500813, 562119, 9500809, 4, 'PARAMETER', 0, NULL, 564131, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500814, 562119, 9500809, 5, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562119, id, 'PARTIAL', 'Also kept for the next start.' FROM action WHERE code = 'SCREEN_COLOR';
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551105, 530002, 109, 'Set the start-up character colours', 'USB COLOR (x)', 'Sets the colours of the characters now and at start-up; unlike `COLOR`, the value is kept in the NVRAM. The number 1 to 12 chooses a pair: the colour of normal text and the colour of the high characters (URL links); the start-up value is 12 (cyan and white).
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551105, 530002, 109, 'Set the start-up character colours', 'USB COLOR (color_pair)', 'Sets the colours of the characters now and at start-up; unlike `COLOR`, the value is kept in the NVRAM. The number 1 to 12 chooses a pair: the colour of normal text and the colour of the high characters (URL links); the start-up value is 12 (cyan and white).
 
 Entry 105 of the command table (`$C3B1` in bank 0 of the card ROM): routine at `$CA48` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 16', 560105);
 INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551105, id, 'PARTIAL', 'Also kept for the next start.' FROM action WHERE code = 'SCREEN_COLOR';
@@ -2123,8 +2123,8 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560106, 550002, 'USB CTONE', 1, 'ADD', NULL, 'Sets the colour mode of the characters now and at start-up: 0 is colour and 1 is black and white. Unlike `CTONE`, the value is kept in the NVRAM.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560106, 530102, 'p. 17');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560106, 550101, 'table $C3B7');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562120, 560106, 1, NULL, NULL, 'USB CTONE (x)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564132, 562120, 'x', 'NONE', NULL, NULL, '0 colour, 1 black and white.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562120, 560106, 1, NULL, NULL, 'USB CTONE (mode)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564132, 562120, 'mode', 'NONE', NULL, NULL, '0 colour, 1 black and white.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500815, 562120, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500816, 562120, 9500815, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500817, 562120, 9500815, 2, 'LITERAL', 0, NULL, 'CTONE');
@@ -2132,7 +2132,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500819, 562120, 9500815, 4, 'PARAMETER', 0, NULL, 564132, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500820, 562120, 9500815, 5, 'LITERAL', 0, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 562120, id, 'PARTIAL', 'Also kept for the next start.' FROM action WHERE code = 'SCREEN_COLOR_MODE';
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551106, 530002, 110, 'Set the start-up colour mode', 'USB CTONE (x)', 'Sets the colour mode of the characters now and at start-up: 0 is colour and 1 is black and white. Unlike `CTONE`, the value is kept in the NVRAM.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551106, 530002, 110, 'Set the start-up colour mode', 'USB CTONE (mode)', 'Sets the colour mode of the characters now and at start-up: 0 is colour and 1 is black and white. Unlike `CTONE`, the value is kept in the NVRAM.
 
 Entry 106 of the command table (`$C3B7` in bank 0 of the card ROM): routine at `$CA40` in bank 6 (slot code `$D0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 17', 560106);
 INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT 551106, id, 'PARTIAL', 'Also kept for the next start.' FROM action WHERE code = 'SCREEN_COLOR_MODE';
@@ -2152,7 +2152,7 @@ Entry 107 of the command table (`$C3BD` in bank 0 of the card ROM): routine at `
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500319, 551107, NULL, 1, 'SEQUENCE');
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500320, 551107, 8500319, 1, 'LITERAL', 'USB', 0);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, text, attached) VALUES (8500321, 551107, 8500319, 2, 'LITERAL', 'EMAIL', 0);
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560108, 550002, 'USB AIBO', 1, 'ADD', NULL, 'Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it answers `INVALID PARAMETER`.', NULL, 'A word of the command table that the manual does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.', 'BOTH', 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560108, 550002, 'USB AIBO', 1, 'ADD', NULL, 'Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it answers `INVALID PARAMETER`.', NULL, 'A word of the command table that the manual [30102] does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560108, 550101, 'table $C3C6');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562122, 560108, 1, NULL, NULL, 'USB AIBO', 550101, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'TESTED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500824, 562122, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2168,7 +2168,7 @@ INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, des
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560109, 530102, 'p. 41');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560109, 550101, 'table $C3CE');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562123, 560109, 1, NULL, NULL, 'USB SHAPE (character, shape_string)', 530102, 'p. 41', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564133, 562123, 'character', 'NONE', NULL, NULL, 'Character number.', 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564133, 562123, 'character', 'NONE', NULL, NULL, 'Code of the character whose shape is defined.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564134, 562123, 'shape_string', 'NONE', NULL, NULL, 'The shape bytes as hexadecimal digits, two per line.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500827, 562123, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500828, 562123, 9500827, 1, 'LITERAL', 0, NULL, 'USB');
@@ -2219,15 +2219,15 @@ INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind, tex
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (560112, 550002, 'USB FLASH', 1, 'ADD', NULL, 'Since FW build 196 the screen is no longer switched off while `SHAPE`, `COLOR` and `USB CHAR` run. This command brings the old behaviour back (1) or removes it (0); the state is kept in the NVRAM.', NULL, NULL, 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560112, 530102, 'p. 17');
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (560112, 550101, 'table $C3EB');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562126, 560112, 1, NULL, NULL, 'USB FLASH (x)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564137, 562126, 'x', 'NONE', NULL, NULL, '0 or 1: off or on. Any other odd value counts as 1 and any other even value as 0.', 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (562126, 560112, 1, NULL, NULL, 'USB FLASH (state)', 530102, 'p. 17', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (564137, 562126, 'state', 'NONE', NULL, NULL, '0 or 1: off or on.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9500843, 562126, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500844, 562126, 9500843, 1, 'LITERAL', 0, NULL, 'USB');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500845, 562126, 9500843, 2, 'LITERAL', 0, NULL, 'FLASH');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500846, 562126, 9500843, 3, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (9500847, 562126, 9500843, 4, 'PARAMETER', 0, NULL, 564137, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (9500848, 562126, 9500843, 5, 'LITERAL', 0, NULL, ')');
-INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551112, 530002, 116, 'Switch the screen flash on or off', 'USB FLASH (x)', 'Since FW build 196 the screen is no longer switched off while `SHAPE`, `COLOR` and `USB CHAR` run. This command brings the old behaviour back (1) or removes it (0); the state is kept in the NVRAM.
+INSERT INTO firmware_command (id, firmware_id, position, name, syntax, description, evidence, source_id, page, entry_id) VALUES (551112, 530002, 116, 'Switch the screen flash on or off', 'USB FLASH (state)', 'Since FW build 196 the screen is no longer switched off while `SHAPE`, `COLOR` and `USB CHAR` run. This command brings the old behaviour back (1) or removes it (0); the state is kept in the NVRAM.
 
 Entry 112 of the command table (`$C3EB` in bank 0 of the card ROM): routine at `$DEA6` in bank 7 (slot code `$F0`); type `$11` (it switches the printer off (b4)).', 'MANUAL', 530102, 'p. 17', 560112);
 INSERT INTO syntax_node (id, firmware_command_id, parent_id, position, kind) VALUES (8500334, 551112, NULL, 1, 'SEQUENCE');

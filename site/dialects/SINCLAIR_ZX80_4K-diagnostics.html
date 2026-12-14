@@ -6,8 +6,8 @@
 <title>Diagnostics · Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,21 +45,21 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">1</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">2</td></tr>
+      <td class="num">3</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">30</td></tr>
+      <td class="num">38</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">127</td></tr>
+      <td class="num">129</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">6</td></tr>
+      <td class="num">7</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">1</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">9</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">178</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">190</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -69,12 +69,15 @@
   <p class="note">Sinclair ZX80 BASIC (4K)</p>
 </div>
 
-<h2 id="examples">Examples <small>2</small></h2>
-<h3>Examples to verify <small>2</small></h3>
+<h2 id="examples">Examples <small>3</small></h2>
+<h3>Examples to verify <small>3</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
   <tbody>
+  <tr><td class="name"><a href="../entries/lparen-rparen-42.html">( )</a></td>
+      <td>Parenthesised string <small>(String expression)</small></td>
+      <td><code class="diag-code">PRINT (&#34;AB&#34;)</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a></td>
       <td>Between strings <small>(Between strings)</small></td>
       <td><code class="diag-code">10 LET A$=&#34;A&#34;
@@ -111,8 +114,8 @@
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>30</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>17</small></h3>
+<h2 id="syntax">Syntax <small>38</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>24</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
@@ -130,7 +133,7 @@
   <tr><td class="name"><a href="../entries/INPUT-9.html">INPUT</a></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span></code></td><td><code>INPUT dest</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-1.html">LIST</a></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>LIST n</code></td></tr>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>LIST n</code></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-15.html">NEXT</a></td>
       <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span></code></td><td><code>NEXT a</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-20.html">POKE</a></td>
@@ -138,56 +141,71 @@
   <tr><td class="name"><a href="../entries/PRINT-8.html">PRINT</a></td>
       <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span><span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>PRINT &lt;list&gt;</code></td></tr>
   <tr><td class="name"><a href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
-      <td><code class="syntax"><span class="kw">RANDOMISE</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>RANDOMISE n</code></td></tr>
+      <td><code class="syntax"><span class="kw">RANDOMISE</span> <span class="meta">[</span><span class="par">seed</span><span class="meta">]</span></code></td><td><code>RANDOMISE n</code></td></tr>
   <tr><td class="name"><a href="../entries/REM-22.html">REM</a></td>
       <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM any text</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-2.html">RUN</a></td>
-      <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">n</span><span class="meta">]</span></code></td><td><code>RUN n</code></td></tr>
+      <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>RUN n</code></td></tr>
+  <tr><td class="name"><a href="../entries/ABS-23.html">ABS</a></td>
+      <td><code class="syntax"><span class="kw">ABS</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>ABS(n)</code></td></tr>
+  <tr><td class="name"><a href="../entries/CHRS-24.html">CHR$</a></td>
+      <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="kw">)</span></code></td><td><code>CHR$(n)</code></td></tr>
+  <tr><td class="name"><a href="../entries/CODE-25.html">CODE</a></td>
+      <td><code class="syntax"><span class="kw">CODE</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>CODE(s)</code></td></tr>
   <tr><td class="name"><a href="../entries/PEEK-26.html">PEEK</a></td>
       <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK(n)</code></td></tr>
+  <tr><td class="name"><a href="../entries/RND-27.html">RND</a></td>
+      <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>RND(n)</code></td></tr>
+  <tr><td class="name"><a href="../entries/STRS-28.html">STR$</a></td>
+      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$(n)</code></td></tr>
+  <tr><td class="name"><a href="../entries/TLS-29.html">TL$</a></td>
+      <td><code class="syntax"><span class="kw">TL$</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>TL$(s)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-30.html">USR</a></td>
+      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>USR(n)</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">s1</span> <span class="kw">&lt;</span> <span class="par">s2</span></code></td><td><code>s&lt;s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>s&lt;s</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-36.html">=</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">s1</span> <span class="kw">=</span> <span class="par">s2</span></code></td><td><code>s=s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>s=s</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-37.html">&gt;</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">s1</span> <span class="kw">&gt;</span> <span class="par">s2</span></code></td><td><code>s&gt;s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>s&gt;s</code></td></tr>
   </tbody>
 </table>
-<h3>Forms without the manual's syntax <small>13</small></h3>
+<h3>Forms without the manual's syntax <small>14</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
-  <tr><td class="name"><a href="../entries/lparen-rparen-42.html">( )</a></td><td><code class="syntax"><span class="lit">(</span><span class="par">e</span><span class="lit">)</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/star-33.html">*</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/star-star-31.html">**</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">**</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/plus-35.html">+</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/minus-32.html">-</a> <small>(Change of sign)</small></td><td><code class="syntax"><span class="kw">-</span><span class="par">a</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/minus-32.html">-</a> <small>(Subtraction)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/slash-34.html">/</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">/</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/eq-36.html">=</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/gt-37.html">&gt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/AND-40.html">AND</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">AND</span> <span class="par">b</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/NOT-39.html">NOT</a></td><td><code class="syntax"><span class="kw">NOT</span> <span class="par">a</span></code></td></tr>
-  <tr><td class="name"><a href="../entries/OR-41.html">OR</a></td><td><code class="syntax"><span class="par">a</span> <span class="kw">OR</span> <span class="par">b</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-42.html">( )</a> <small>(Numeric expression)</small></td><td><code class="syntax"><span class="lit">(</span><span class="par">expression</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lparen-rparen-42.html">( )</a> <small>(String expression)</small></td><td><code class="syntax"><span class="lit">(</span><span class="par">expression</span><span class="lit">)</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/star-33.html">*</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/star-star-31.html">**</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">**</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-35.html">+</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-32.html">-</a> <small>(Change of sign)</small></td><td><code class="syntax"><span class="kw">-</span><span class="par">operand</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/minus-32.html">-</a> <small>(Subtraction)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/slash-34.html">/</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/eq-36.html">=</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/gt-37.html">&gt;</a> <small>(Between numbers)</small></td><td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/AND-40.html">AND</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">AND</span> <span class="par">right</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/NOT-39.html">NOT</a></td><td><code class="syntax"><span class="kw">NOT</span> <span class="par">operand</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/OR-41.html">OR</a></td><td><code class="syntax"><span class="par">left</span> <span class="kw">OR</span> <span class="par">right</span></code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>127</small></h2>
+<h2 id="evidence">Evidence <small>129</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">55</td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">57</td></tr>
+<td class="num">56</td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">58</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">3</td><td class="num"></td><td class="num">37</td><td class="num">6</td>      <td class="num">46</td></tr>
+<td class="num">3</td><td class="num"></td><td class="num">38</td><td class="num">6</td>      <td class="num">47</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num">256</td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
@@ -202,7 +220,7 @@
 <td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>55 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>56 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-17.html">DIM · array</a></li>
@@ -217,55 +235,56 @@
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-9.html">INPUT · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-7.html">LET · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-7.html">LET · expression</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-1.html">LIST · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-1.html">LIST · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-15.html">NEXT · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-20.html">POKE · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-20.html">POKE · value</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-8.html">PRINT · item</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE · n</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE · seed</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-22.html">REM · text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-2.html">RUN · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-23.html">ABS · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CODE-25.html">CODE · s</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-2.html">RUN · line</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-23.html">ABS · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CODE-25.html">CODE · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-26.html">PEEK · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-28.html">STR$ · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TLS-29.html">TL$ · s</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-30.html">USR · n</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-42.html">( ) · e</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-33.html">* · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-33.html">* · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-star-31.html">** · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-star-31.html">** · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-35.html">+ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-35.html">+ · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Change of sign) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Subtraction) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Subtraction) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-34.html">/ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-34.html">/ · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between strings) · s1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between strings) · s2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between strings) · s1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between strings) · s2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between strings) · s1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between strings) · s2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-40.html">AND · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-40.html">AND · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-39.html">NOT · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-41.html">OR · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-41.html">OR · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-28.html">STR$ · number</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TLS-29.html">TL$ · string</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-30.html">USR · address</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-42.html">( ) (Numeric expression) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-42.html">( ) (String expression) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-33.html">* · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-33.html">* · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-star-31.html">** · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-star-31.html">** · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-35.html">+ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-35.html">+ · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Change of sign) · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Subtraction) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Subtraction) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-34.html">/ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-34.html">/ · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between strings) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-38.html">&lt; (Between strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between strings) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-36.html">= (Between strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between strings) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-37.html">&gt; (Between strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-40.html">AND · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-40.html">AND · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-39.html">NOT · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-41.html">OR · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-41.html">OR · right</a></li>
 </ul>
 <h3 id="ev-parameter_limit">Parameter limits <small>0 not tested</small></h3>
 <p class="nothing">Nothing left</p>
 <h3 id="ev-allowed_value">Allowed values <small>0 not tested</small></h3>
 <p class="nothing">Nothing left</p>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>40 not tested</small></h3>
+<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>41 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-23.html">ABS → [0, 32767]</a></li>
@@ -298,7 +317,8 @@
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STRS-28.html">STR$</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/TLS-29.html">TL$</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/USR-30.html">USR</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-42.html">( )</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-42.html">( ) (Numeric expression)</a></li>
+  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-42.html">( ) (String expression)</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-33.html">*</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-star-31.html">**</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-35.html">+</a></li>
@@ -364,14 +384,14 @@
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#control">Subroutine call</a></li>
 </ul>
 
-<h2 id="features">Features <small>6</small></h2>
+<h2 id="features">Features <small>7</small></h2>
 <h3>Missing answers <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>6</small></h3>
+<h3>Answers to verify <small>7</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only numeric type: integers from -32768 to 32767.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>One numeric type.</small></td></tr></tbody>
+  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The character with code 1 ends a string variable in memory; the empty string is just the terminator (ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>, inferred on an emulator).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only numeric type: integers from -32768 to 32767.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>One numeric type.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>1</small></h2>
@@ -445,7 +465,7 @@
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 </body>
 </html>

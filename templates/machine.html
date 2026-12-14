@@ -203,7 +203,7 @@
 {% endif %}
 {% for x in palettes.singles %}
 <h3 id="palette-{{ x.p.code }}">{{ x.p.name }}</h3>
-<p>{% if x.p.selector %}Selected by: {{ x.p.selector }}. {% endif %}{% if x.entry %}Statement: <a href="{{ root }}{{ entry_url(x.entry) }}">{{ x.entry.name }}</a>. {% endif %}{{ ev_mark(x.p.evidence) }}{% if x.source %} <small>({{ x.source.title }}{% if x.p.page %}, p. {{ x.p.page }}{% endif %})</small>{% endif %}</p>
+<p>{% if x.p.selector %}Selected by: {{ x.p.selector }}. {% endif %}{% if x.entry %}Statement: <a href="{{ root }}{{ entry_url(x.entry) }}">{{ x.entry.name }}</a>. {% endif %}{{ ev_mark(x.p.evidence) }}{% if x.source %} <small>({{ source_mark(x.source, x.p.page) }})</small>{% endif %}</p>
 {% if x.p.notes %}<div class="md">{{ x.p.notes|md }}</div>{% endif %}
 <div class="table-wrap"><table class="small">
   <thead><tr><th class="num">Index</th><th>Colour</th>{% for v in x.variants %}<th>With {{ v.attr.name if v.attr else v.p.name }}</th>{% endfor %}<th>Role</th><th>Notes</th></tr></thead>

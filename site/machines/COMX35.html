@@ -6,8 +6,8 @@
 <title>COMX-35 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -812,6 +812,37 @@
 
 </div>
 </details>
+<details class="sec" id="fw-COMX35_SUPERBOARD_DMON">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard disk monitor (USB DMON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Disk monitor in the card ROM (bank 6, banner <code>SBV1.2 - DMON</code>, title <code>DISK MONITOR</code>), started by <code>USB DMON</code>. It is a menu program: a first menu offers change, hexdump and back to BASIC, and the screens are driven by keys.</p><dl class="facts">
+  <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
+  <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
+</dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$DFFF of ROM bank 6 of the Superboard</code></td><td>Superboard disk monitor (USB DMON)</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p>Typed on the keyboard.</p><table class="small">
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Back (the key shown as DEL in the ROM text).</td></tr><tr><td><kbd>1</kbd></td><td>First menu, option 1: CHANGE.</td></tr><tr><td><kbd>2</kbd></td><td>First menu, option 2: HEXDUMP.</td></tr><tr><td><kbd>3</kbd></td><td>First menu, option 3: BACK TO BASIC.</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, SHIFT + A: set the address (ADRES:).</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, SHIFT + K: TEXT COLOR.</td></tr><tr><td><kbd>k</kbd><br><kbd>SHIFT</kbd> + <kbd>K</kbd></td><td>CHANGE screen, K: set the side (SIDE:).</td></tr><tr><td><kbd>l</kbd><br><kbd>SHIFT</kbd> + <kbd>L</kbd></td><td>CHANGE screen, L: LOAD TRACK.</td></tr><tr><td><kbd>s</kbd><br><kbd>SHIFT</kbd> + <kbd>S</kbd></td><td>CHANGE screen, S: SAVE TRACK.</td></tr><tr><td><kbd>t</kbd><br><kbd>SHIFT</kbd> + <kbd>T</kbd></td><td>CHANGE screen, T: set the track (TRACK:).</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
+
+</div>
+</details>
 <details class="sec" id="fw-COMX35_USB_CARD_V10">
 <summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard Firmware V1.0</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware · 23 commands</small></summary>
 <div class="sec-body">
@@ -1024,8 +1055,8 @@
       <td>Changes to a sub directory of the PC and gives back the current path (the last 127 characters if it is longer).</td>
 <td><a href="../actions.html#DOS_CHDIR" class="action-code" title="Change the current directory">DOS_CHDIR</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14"><a href="../entries/USB-RTCFT-560011.html">Set the FT bit of the clock chip</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB RTCFT (x)</code></td>
-      <td>Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1; see the data sheet of the chip. Any other odd value counts as 1 and any other even value as 0.</td>
+      <td><code>USB RTCFT (state)</code></td>
+      <td>Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1. Any other odd value counts as 1 and any other even value as 0.</td>
 <td><a href="../actions.html#HW_CLOCK_SET_BIT" class="action-code" title="Set a bit of the register of the clock chip">HW_CLOCK_SET_BIT</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14"><a href="../entries/USB-RTCPC-560012.html">Set the clock from the PC</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>USB RTCPC</code></td>
@@ -1052,7 +1083,7 @@
       <td>Recalls the program at the given start-of-program address, or at the default one. At the default address the recall works only if the original program began with <code>10 REM</code>.</td>
 <td><a href="../actions.html#PROG_RECALL" class="action-code" title="Restore the program erased by NEW or by a reset">PROG_RECALL</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 14"><a href="../entries/USB-CLOCK-560018.html">Show the clock on the screen</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB CLOCK (x)</code></td>
+      <td><code>USB CLOCK (mode)</code></td>
       <td>Controls the clock at the top right of the screen: 0 removes and stops it, 1 shows it when no program is running, 2 shows it also while a program runs (software with its own interrupt routine may switch it off), 3 is the same as 0.</td>
 <td><a href="../actions.html#TIME_CLOCK_SHOW" class="action-code" title="Show the clock on the screen">TIME_CLOCK_SHOW</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 41"><a href="../entries/USB-DCHAR-560019.html">Double the character lines</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1060,11 +1091,11 @@
       <td>Bit 0 chooses 16 lines per character instead of 9 (8 on NTSC); bit 1 clears the new lines.</td>
 <td><a href="../actions.html#SYS_SETTINGS_SET" class="action-code" title="Change a system setting">SYS_SETTINGS_SET</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17"><a href="../entries/USB-CHAR-560020.html">Choose the character set</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB CHAR [(x)]</code></td>
+      <td><code>USB CHAR [(character_set)]</code></td>
       <td>Re-shapes the character set. Values 0 to 3 are kept in the NVRAM and used at the next start; 4 to 7 are not.</td>
 <td><a href="../actions.html#SCREEN_DEFINE_CHAR" class="action-code" title="Redefine a character">SCREEN_DEFINE_CHAR</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 25"><a href="../entries/USB-JOY-560021.html">Read a joystick</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB JOY (x)</code></td>
+      <td><code>USB JOY (joystick)</code></td>
       <td>Reads joystick 1 or 2 and gives the value, or prints it.</td>
 <td><a href="../actions.html#IO_JOYSTICK" class="action-code" title="Read a joystick">IO_JOYSTICK</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 16; p. 40"><a href="../entries/USB-LINE-560022.html">Use the line editor, or draw a line</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1076,7 +1107,7 @@
       <td>Without an argument it activates the F&amp;M screen editor and clears the screen.</td>
 <td><a href="../actions.html#SCREEN_BACKGROUND" class="action-code" title="Choose the background color">SCREEN_BACKGROUND</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17"><a href="../entries/USB-LOGOTUNE-560024.html">Switch the start-up tune on or off</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB LOGOTUNE (x)</code></td>
+      <td><code>USB LOGOTUNE (state)</code></td>
       <td>Switches the tune of the start-up screen on (1) or off (0); the state is kept in the NVRAM.</td>
 <td><a href="../actions.html#SYS_SETTINGS_SET" class="action-code" title="Change a system setting">SYS_SETTINGS_SET</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18"><a href="../entries/USB-GO-560025.html">Switch between 40 and 80 columns</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1084,7 +1115,7 @@
       <td><code>USB GO40</code> switches the 80-column card off and goes back to the normal 40-column video; BASIC commands after a colon on the same line are ignored.</td>
 <td><a href="../actions.html#SYS_SETTINGS_SET" class="action-code" title="Change a system setting">SYS_SETTINGS_SET</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18"><a href="../entries/USB-BOOTMSG-560026.html">Switch the warm-start message on or off</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB BOOTMSG (x)</code></td>
+      <td><code>USB BOOTMSG (state)</code></td>
       <td>Switches the warm-start message of the start-up screen on (1) or off (0); the state is kept in the NVRAM.</td>
 <td><a href="../actions.html#SYS_SETTINGS_SET" class="action-code" title="Change a system setting">SYS_SETTINGS_SET</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 18"><a href="../entries/USB-SYSDEF-560027.html">Reset the system settings</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1252,7 +1283,7 @@
       <td>Switches the printer output off. Entry 67 of the command table (<code>$C247</code> in bank 0 of the card ROM): routine at <code>$DE26</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
 <td><a href="../actions.html#HW_PRINTER_OFF" class="action-code" title="Switch the printer off">HW_PRINTER_OFF</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33"><a href="../entries/USB-PTV-560068.html">Show the text on the screen while printing</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB PTV (x)</code></td>
+      <td><code>USB PTV (mode)</code></td>
       <td>Chooses what happens to the screen after <code>USB PON</code>: with 0 (the default) the text goes to the printer only, with 1 to the screen and the printer.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33"><a href="../entries/USB-PON-560069.html">Switch the printer on</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1260,7 +1291,7 @@
       <td>Looks for a standard printer card and, if there is none, for the thermal printer card, selects it and sends the text output to the printer; control characters are suppressed.</td>
 <td><a href="../actions.html#HW_PRINTER_ON" class="action-code" title="Switch the printer on">HW_PRINTER_ON</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33"><a href="../entries/USB-PKB-560070.html">Send the keyboard to the printer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB PKB (x)</code></td>
+      <td><code>USB PKB (state)</code></td>
       <td>Chooses whether the keys typed are also sent to the printer: yes (1, the default) or no (0).</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33"><a href="../entries/USB-PMEMDUMP-560071.html">Print a memory dump</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1272,7 +1303,7 @@
       <td>Runs the printer test routine. Entry 72 of the command table (<code>$C273</code> in bank 0 of the card ROM): routine at <code>$DD97</code> in bank 2 (slot code <code>$50</code>); type <code>$01</code> (no flag set).</td>
 <td><a href="../actions.html#HW_PRINTER_TEST" class="action-code" title="Test the printer">HW_PRINTER_TEST</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 33"><a href="../entries/USB-PCNTL-560073.html">Choose how control characters are printed</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB PCNTL (x)</code></td>
+      <td><code>USB PCNTL (state)</code></td>
       <td>Chooses what is printed for control characters: suppressed (1) or as hexadecimal values (0). The value is kept in the NVRAM and used by <code>USB PON</code>, <code>PTEST</code>, <code>PLIST</code> and <code>PPR</code>.</td>
 <td><a href="../actions.html#HW_PRINTER_MODE" class="action-code" title="Set the mode of the printer">HW_PRINTER_MODE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 34"><a href="../entries/USB-PSET-560074.html">Set the serial printer</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1352,7 +1383,7 @@
       <td>Sets the Q output line of the processor to the value, or reads it and gives the value. Other forms: <code>USB Q</code>.</td>
 <td><a href="../actions.html#IO_Q_SET" class="action-code" title="Set the Q output line of the processor">IO_Q_SET</a> <span class="tag">partial</span><br><a href="../actions.html#IO_Q_GET" class="action-code" title="Read the Q output line of the processor">IO_Q_GET</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 25"><a href="../entries/USB-EF-560093.html">Read an EF line</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB EF (x)</code></td>
+      <td><code>USB EF (flag)</code></td>
       <td>Reads one of the EF input flags of the processor and gives the value, or prints it.</td>
 <td><a href="../actions.html#IO_EF_READ" class="action-code" title="Read an EF input flag of the processor">IO_EF_READ</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 43"><a href="../entries/USB-DWIDTH-560094.html">Double the pixel width</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1380,7 +1411,7 @@
       <td>Synchronises the high scores stored in the NVRAM with the Superboard high-score server, for the games that have a score stored.</td>
 <td><a href="../actions.html#NET_HIGHSCORE_SYNC" class="action-code" title="Synchronise the high scores with the server">NET_HIGHSCORE_SYNC</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26"><a href="../entries/USB-ONLINE-560100.html">Switch the online features on or off</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB ONLINE (x)</code></td>
+      <td><code>USB ONLINE (state)</code></td>
       <td>Switches the online features (<code>USB HSWEB</code>, <code>URL</code>, <code>URLGET</code>, <code>URLDISP</code> and <code>BROWSER</code>) off (0) or on (1).</td>
 <td><a href="../actions.html#NET_ONLINE" class="action-code" title="Set or read the online state">NET_ONLINE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 26"><a href="../entries/USB-URLGET-560101.html">Fetch a screen of the set URL</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1400,11 +1431,11 @@
       <td>Opens an address in the text browser, or the home page if none is given.</td>
 <td><a href="../actions.html#NET_BROWSER" class="action-code" title="Open the browser">NET_BROWSER</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 16"><a href="../entries/USB-COLOR-560105.html">Set the start-up character colours</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB COLOR (x)</code></td>
+      <td><code>USB COLOR (color_pair)</code></td>
       <td>Sets the colours of the characters now and at start-up; unlike <code>COLOR</code>, the value is kept in the NVRAM.</td>
 <td><a href="../actions.html#SCREEN_COLOR" class="action-code" title="Choose the color of the characters">SCREEN_COLOR</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17"><a href="../entries/USB-CTONE-560106.html">Set the start-up colour mode</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB CTONE (x)</code></td>
+      <td><code>USB CTONE (mode)</code></td>
       <td>Sets the colour mode of the characters now and at start-up: 0 is colour and 1 is black and white. Unlike <code>CTONE</code>, the value is kept in the NVRAM.</td>
 <td><a href="../actions.html#SCREEN_COLOR_MODE" class="action-code" title="Choose the color mode">SCREEN_COLOR_MODE</a> <span class="tag">partial</span></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 30"><a href="../entries/USB-EMAIL-560107.html">Start the e-mail editor</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
@@ -1428,7 +1459,7 @@
       <td>Hides the line number of a <code>REM</code> line: the text after the <code>REM</code> is written over the number, so it can be used to place text on the screen.</td>
 <td><a href="../actions.html#SCREEN_REM_HIDE" class="action-code" title="Hide the numbers of the REM lines">SCREEN_REM_HIDE</a></td></tr>
   <tr><td class="cmd-name" title="COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), p. 17"><a href="../entries/USB-FLASH-560112.html">Switch the screen flash on or off</a> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td><code>USB FLASH (x)</code></td>
+      <td><code>USB FLASH (state)</code></td>
       <td>Since FW build 196 the screen is no longer switched off while <code>SHAPE</code>, <code>COLOR</code> and <code>USB CHAR</code> run. This command brings the old behaviour back (1) or removes it (0); the state is kept in the NVRAM.</td>
 <td><a href="../actions.html#SCREEN_FLASH_MODE" class="action-code" title="Choose whether the screen is switched off while the display is changed">SCREEN_FLASH_MODE</a></td></tr>
   <tr class="no-run"><td class="cmd-name">Error</td><td><code>CARD B15</code></td><td>Bank 15 is refused by the command (it holds data of the firmware); the error code was not read: <strong>da verificare</strong>.</td><td></td></tr>
@@ -1436,6 +1467,37 @@
 </table></div>
 <p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual · <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> inferred, not tested · <span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span> tested</p>
 </details>
+
+</div>
+</details>
+<details class="sec" id="fw-COMX35_SUPERBOARD_MON">
+<summary><span class="sec-title">COMX-35 Superboard V1.2 – Superboard monitor (USB MON)</span> <small>Slot 4 of COMX-35 Expansion Box · card · firmware</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>Memory monitor in the card ROM (bank 4, banner <code>SBV1.2 - MON</code>), started by <code>USB MON</code>. It is a menu program: the user picks an option with a key and the screen shows the state of the memory; no command is typed.</p><dl class="facts">
+  <dt>Connected to</dt><dd><a href="#module-COMX35_EXPANSION_BOX">COMX-35 Expansion Box</a></dd>
+  <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
+  <dt>Enables the dialect</dt><dd><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></dd>
+</dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td><code>$C000-$DFFF of ROM bank 4 of the Superboard</code></td><td>Superboard monitor (USB MON)</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>UI</summary>
+<p>Typed on the keyboard.</p><table class="small">
+  <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td>Back (the key shown as DEL in the ROM text).</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, SHIFT + A: AUTO-INCREMENT.</td></tr><tr><td><kbd>D</kbd></td><td>CHANGE screen, SHIFT + D: DELETE.</td></tr><tr><td><kbd>I</kbd></td><td>CHANGE screen, SHIFT + I: INSERT.</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, SHIFT + K: TEXT COLOR.</td></tr><tr><td><kbd>S</kbd></td><td>CHANGE screen, SHIFT + S: STOP AUTO-INCR.</td></tr><tr><td><kbd>T</kbd></td><td>CHANGE screen, SHIFT + T: TEXT CHECK.</td></tr><tr><td><kbd>a</kbd><br><kbd>SHIFT</kbd> + <kbd>A</kbd></td><td>Main menu, option a: CHANGE (change memory).</td></tr><tr><td><kbd>b</kbd><br><kbd>SHIFT</kbd> + <kbd>B</kbd></td><td>Main menu, option b: HEXDUMP (the screen asks for a start address; <kbd>CR</kbd> goes to the next page, <kbd>DEL</kbd> goes back).</td></tr><tr><td><kbd>c</kbd><br><kbd>SHIFT</kbd> + <kbd>C</kbd></td><td>Main menu, option c: MOVE (move one block of memory to another location; the screen asks for the start address, the end address and the target).</td></tr><tr><td><kbd>d</kbd><br><kbd>SHIFT</kbd> + <kbd>D</kbd></td><td>Main menu, option d: AUTO-STORE (load memory with one and the same byte, an instruction; the screen asks for the start address, the end address and the byte).</td></tr><tr><td><kbd>e</kbd><br><kbd>SHIFT</kbd> + <kbd>E</kbd></td><td>Main menu, option e: READ REGISTERS (shows the registers saved by the last call of the register-read routine from the user program).</td></tr><tr><td><kbd>j</kbd><br><kbd>SHIFT</kbd> + <kbd>J</kbd></td><td>Main menu, option j: STOP (leave the monitor).</td></tr></tbody>
+</table>
+</details>
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
 
 </div>
 </details>
@@ -2057,8 +2119,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
-<script src="../static/sections.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/sections.js?v=1797249357"></script>
 </body>
 </html>

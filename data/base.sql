@@ -367,7 +367,8 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (351,'MEM_BANK_GET','Read the number of the selected memory bank',8,NULL),
  (352,'FLOW_ON_GOSUB','Computed subroutine call',4,'Call the subroutine at the n-th line of a list'),
  (353,'ERR_TRAP','Trap errors',4,'Set a handler that takes control when an error occurs (ON ERROR GOTO, ONERR GOTO)'),
- (354,'SYS_OS_COMMAND','Pass a command to the operating system or an extension',17,'Hand the rest of the line to the operating system or to a ROM extension, which interprets it (BBC *, OSCLI; Amstrad |; MSX CALL _)');
+ (354,'SYS_OS_COMMAND','Pass a command to the operating system or an extension',17,'Hand the rest of the line to the operating system or to a ROM extension, which interprets it (BBC *, OSCLI; Amstrad |; MSX CALL _)'),
+ (355,'MEM_EDIT','Examine and change memory interactively',8,'Show a memory address and let the user type a new value for it, one address after another (the examine/change routine of a card or monitor, not a full monitor)');
 UPDATE action SET family = 'PROG_SAVE' WHERE id = 257;
 UPDATE action SET family = 'PROG_LOAD' WHERE id = 258;
 UPDATE action SET family = 'PROG_VERIFY' WHERE id = 259;
@@ -440,7 +441,8 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (27,'TYPE_DECLARATION',11,2,'Declaring the type of the variables','None / By initial letter (DEFxxx) / Other','By initial letter: statements such as DEFINT, DEFSNG, DEFDBL, DEFSTR give a type to the variables whose names start with the given letters (table Type declarations). The suffix of the name, when there is one, always wins.'),
  (28,'MIXED_NUMERIC_MODES',11,3,'Operations between different numeric types','Automatic conversion / Error / Not applicable','What happens when an expression mixes, for example, an integer and a floating point value. Not applicable: the dialect has one numeric type.'),
  (25,'RELATIONAL_REVERSED',10,2,'Reversed forms are accepted (=<, =>, ><)','Yes / No / Not applicable','Whether the compound operators can also be written with the characters in the other order. Say in the notes whether spaces between the characters are accepted. Not applicable: each compound operator is a single token or does not exist.'),
- (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.');
+ (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.'),
+ (29,'STRING_TERMINATOR',8,2,'String terminator character','Code of the character / None / Not applicable','Character that ends a string variable in memory (answer: its code, e.g. 0). None: the string has a fixed capacity or its length is stored, so no character ends it. Not applicable: the dialect has no string variables. The notes say where the character applies (stored string, input); the closing quote of a literal is not a terminator.');
 
 -- Rules that link actions to the tables an entry uses (view v_entry_table_kind).
 -- Transcoding -> character codes; variable assignment, creation and deletion

@@ -1,0 +1,2 @@
+10 PRINT RND(X)
+20 END

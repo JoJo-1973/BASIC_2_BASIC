@@ -1,6 +1,6 @@
 ---
 owner: chat "Documentazione"
-scope: Site: design, machine page, style rules (decisions D-0032 to D-0152 moved from docs/DECISIONS.md, one line each)
+scope: Site: design, machine page, style rules (decisions D-0032 to D-0171 moved from docs/DECISIONS.md, one line each; the newer ones, on the entry page, are in docs/decisions/site-entry-page.md)
 status: stable
 last_review: 2026-12-12
 cap: 15 KB
@@ -44,3 +44,5 @@ D-0145 | 2026-12-12 | Organizzazione | site order of dialects: by name, then nat
 D-0150 | 2026-12-12 | Interfaccia | G15: a dialogue between the computer and the user is a fenced block marked dialogue ({{computer}} + typed text); T5: no typographic slips; audit of the machine pages (check_audit) for G8, G10, G15, T3, T5 | docs/STYLE_SITE.md
 D-0151 | 2026-12-12 | Interfaccia | near equivalences (same action.family) are shown on the entry page and in the translator ("the device changes"); deprecated actions are never shown (deleted after the migration) | docs/site/style-entry-page.md
 D-0152 | 2026-12-12 | Interfaccia | the firmware of a module of kind ROM is the system firmware of every machine that has the module; dialects ordered by name then natural version, title = name + version | docs/site/style-machine-page.md
+D-0167 | 2026-12-13 | Interfaccia | no pages of keywords: a keyword links to the entry of the same name, the keywords table of the dialect has a "Used in" column (user decision) | docs/site/style-entry-page.md
+D-0171 | 2026-12-13 | Interfaccia | site: the entry page shows its block structure; the keywords table gives structure and role (A6); Diagnostics lists v_block_structure_problem | docs/site/style-entry-page.md

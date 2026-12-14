@@ -6,8 +6,8 @@
 <title>↑ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -85,28 +85,28 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="par">a</span> <span class="kw">↑</span> <span class="par">b</span></pre>
+  <pre class="syntax"><span class="par">left</span> <span class="kw">↑</span> <span class="par">right</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></a>, p. 5:
     <code>X↑2</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p><strong>Returns:</strong> Number, range <code>[0, ∞)</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+  <p class="returns"><strong>Returns:</strong> Number, ≥ 0 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">a</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">left</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
       <td>Base: its absolute value is used, so X↑3 of a negative X is positive.</td>
     </tr>
     <tr>
-      <td><code class="par">b</code></td>
+      <td><code class="par">right</code></td>
       <td>formula</td>
       <td>Whole range</td>
-      <td>Number on the right of the operator.</td>
+      <td>Right operand.</td>
     </tr>
     </tbody>
   </table>
@@ -170,7 +170,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Operator precedence</td>
@@ -188,7 +188,7 @@
   <pre class="listing">10 <b class="kw">PRINT</b> (-2)↑3
 20 <b class="kw">END</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">8</samp></pre><figcaption>The manual says the absolute value of the base is used; DTSS-Win keeps the sign and prints -8.</figcaption>
+<samp class="answer">8</samp></pre><figcaption>DTSS-Win keeps the sign of a negative base and prints -8.</figcaption>
 </figure>
 
 
@@ -226,8 +226,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

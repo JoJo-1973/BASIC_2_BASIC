@@ -6,8 +6,8 @@
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -46,7 +46,7 @@
   <a href="#layers" data-panel>Layers</a>
   <a href="#keywords" data-panel>Keywords <small>43</small></a>
 <a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>669</small></a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>670</small></a>
 </nav>
 
 <section class="lineage-block">
@@ -1030,7 +1030,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>1 not entered yet. 27 to verify.</p><table class="features">
+  <div class="panel-body"><p>1 not entered yet. 28 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1138,6 +1138,10 @@
       <td><code>None</code> <span class="tag warning">to verify</span></td>
       <td>No string variables: strings exist only as literals in PRINT.</td>
 </tr>
+  <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
+      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>No string variables.</td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Subroutines</th></tr>
@@ -1154,11 +1158,11 @@
   <tr><th colspan="3">Operators</th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
       <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
-      <td><code>&lt;</code>, <code>=</code> and <code>&gt;</code> are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs their bit masks (01H, 02H, 04H, table at 004EH), so <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are sequences of two tokens. Same loop in 8K 2.0 (FRMEVL, 09A9H). Read from the disassembly, not tested.</td>
+      <td><code>&lt;</code>, <code>=</code> and <code>&gt;</code> are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs their bit masks (01H, 02H, 04H, table at 004EH), so <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are sequences of two tokens. Same loop in 8K 2.0 (FRMEVL, 09A9H). Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>, not tested.</td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
       <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms, because the order does not matter. Spaces between the characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code>, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly, not tested.</td>
+      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms, because the order does not matter. Spaces between the characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code>, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>, not tested.</td>
 </tr>
   </tbody>
   <tbody>
@@ -1574,10 +1578,10 @@
       <td>Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal precedences from left to right; the unary minus applies to its operand first. Relational signs only in IF.</td></tr>
   <tr><td rowspan="1">Variables in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Read from the disassembly (routine at 0882H).</td></tr>
+      <td>Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0882H).</td></tr>
   <tr><td rowspan="1">Program in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Read from the disassembly (line entry at 0222H, relinking at 0283H).</td></tr>
+      <td>Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (line entry at 0222H, relinking at 0283H).</td></tr>
   <tr><td rowspan="1">Color codes and attributes</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No video output of its own.</td></tr>
@@ -1589,7 +1593,7 @@
       <td>No monitor: the boot loader is entered from the front panel (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>).</td></tr>
   <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-partial">partial</td>
-      <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not tested on an emulator and not checked against a manual.</td></tr>
+      <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; not tested on an emulator and not checked against a manual.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -1598,8 +1602,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
-<script src="../static/dialect.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
+<script src="../static/dialect.js?v=1797249357"></script>
 </body>
 </html>

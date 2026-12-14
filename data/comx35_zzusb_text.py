@@ -122,7 +122,7 @@ item("CLOCK", "USB CLOCK", "Show the clock on the screen",
      "(software with its own interrupt routine may switch it off), 3 is the same as 0.", "p. 14", par={"x": "0 to 3: off, shown when idle, always shown, off."})
 item("RTCFT", "USB RTCFT", "Set the FT bit of the clock chip",
      [("USB RTCFT (x)", None, None)],
-     "Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1; see the data sheet of the chip. Any other odd value counts as 1 and any other even value as 0.", "p. 14",
+     "Sets the FT bit of the real-time clock chip (an M48T58) to 0 or 1. Any other odd value counts as 1 and any other even value as 0.", "p. 14",
      par={"x": "0 or 1."})
 item("RTCPC", "USB RTCPC", "Set the clock from the PC",
      [("USB RTCPC", None, None)],
@@ -309,15 +309,17 @@ item("PLIST", "USB PLIST", "List the program on the printer",
      [("USB PLIST", None, None)], "Does the same as `LIST`, with the output sent to the printer.", "p. 34", [("PRINTER_LIST", "FULL", None)])
 item("PPR", "USB PPR", "Print on the printer",
      [("USB PPR", None, None)], "Does the same as `PRINT`, with the output sent to the printer.", "p. 34", [("PRINTER_PRINT", "FULL", None)],
-     notes="The manual writes `USB PPR / USB PPRINT`; the command table of the ROM holds the word `PPR` (da verificare whether `PPRINT` is also accepted).")
+     notes="The manual [30102] writes `USB PPR / USB PPRINT`; the command table of the ROM holds the word `PPR` (da verificare whether `PPRINT` is also accepted).")
 
 # ---- F&M monitor, games ---------------------------------------------------------------------------------
 item("MON", "USB MON", "Start the F&M monitor",
      [("USB MON", None, None)],
      "Starts the F&M machine-code monitor. Its program start value is kept in the first bytes of the user area, so it is saved with the program by `USB PSAVE` and must never be set below the "
-     "end of that area, or the monitor crashes. A machine-code program can call the register read function of the monitor through a subroutine of the firmware.", "p. 35", [("SYS_MONITOR", "FULL", None)])
+     "end of that area, or the monitor crashes. A machine-code program can call the register read function of the monitor through a subroutine of the firmware.", "p. 35", [("SYS_MONITOR", "FULL", "The menu keys of the monitor are in the firmware section Superboard monitor (USB MON).")],
+     notes="A menu program, not a command-line monitor: the options (change memory, hexdump, move, auto-store, read registers, auto-increment, increment and decrement, delete, insert, clear, program start, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).")
 item("DMON", "USB DMON", "Start the F&M disk monitor",
-     [("USB DMON", None, None)], "Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).", "p. 35", [("SYS_MONITOR", "FULL", "The disk monitor.")])
+     [("USB DMON", None, None)], "Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).", "p. 35", [("SYS_MONITOR", "FULL", "The disk monitor. Its menu keys are in the firmware section Superboard disk monitor (USB DMON).")],
+     notes="A menu program, not a command-line monitor: the options (address, increment and decrement, speed, track, side, save track, load track, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).")
 item("TENNIS", "USB TENNIS", "Play Tennismania",
      [("USB TENNIS", None, None)], "Starts the game Tennismania. The BASIC RAM it uses is saved to RAM bank 15 and restored on exit ([[CNTL + B]]); the high scores are kept in the NVRAM under software number 11.", "p. 36")
 item("SPACE", "USB SPACE", "Play Space Invaders",
@@ -436,11 +438,39 @@ item("MEMDUMP", "USB MEMDUMP", "Show a memory dump",
      [("USB MEMDUMP (start, end)", None, None)], "Shows a memory dump on the screen. If the card window is included, the slot and bank selected with `CARD Sx` and `CARD Bx` are shown.", "p. 51")
 item("CLS", "USB CLS", "Clear the screen",
      [("USB CLS", None, None)], "Clears the screen.", "p. 71", [("SCREEN_CLS", "FULL", None)],
-     notes="It is in the command table of the ROM but not described in the manual: the effect is from the name and the start-up code, da verificare.",
+     notes="It is in the command table of the ROM but not described in the manual [30102]: the effect is from the name and the start-up code, da verificare.",
      ev="INFERRED")
 item("AIBO", "USB AIBO", "Tribute text",
      [("USB AIBO", None, None)],
      "Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it answers `INVALID PARAMETER`.",
      None,
-     notes="A word of the command table that the manual does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.",
+     notes="A word of the command table that the manual [30102] does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.",
      ev="TESTED")
+
+
+# ---- descriptive names for the single `x` parameters (answer of Organizzazione, 2026-12-14): `x`/`y` stay only for pixel coordinates ----
+import re as _re
+_XNAMES = {"USB CLOCK": ("mode", "0 to 3: off, shown when idle, always shown, off."),
+           "USB RTCFT": ("state", "Value of the FT bit of the real-time clock, 0 or 1."),
+           "USB SCREEN": ("color", "Colour number, 1 (black) to 8 (white)."),
+           "USB COLOR": ("color_pair", "Colour pair, 1 to 12."),
+           "USB CTONE": ("mode", "0 colour, 1 black and white."),
+           "USB CHAR": ("character_set", "0 to 7: the character set; 4 to 7 are not kept."),
+           "USB FLASH": ("state", None), "USB LOGOTUNE": ("state", None), "USB BOOTMSG": ("state", None),
+           "USB GO": ("state", "0 or 1: automatic start of the 80-column card off or on."),
+           "USB JOY": ("joystick", "1 or 2: the joystick."),
+           "USB EF": ("flag", "Number of the flag, 1 to 4."),
+           "USB ONLINE": ("state", None), "USB PTV": ("mode", "0 printer only, 1 screen and printer."),
+           "USB PCNTL": ("state", None), "USB PKB": ("state", None)}
+for _it in ITEMS.values():
+    if _it["entry"] in _XNAMES:
+        _new, _d = _XNAMES[_it["entry"]]
+        _it["forms"] = [(_re.sub(r"\bx\b", _new, f[0]),) + tuple(f[1:]) for f in _it["forms"]]
+        _old = _it["par"].pop("x", None)
+        _it["par"][_new] = _d or _old or PD["state"]
+for _k, _d in (("USB CPEEK", "Code of the character whose shape is read."), ("USB CPOKE", "Code of the character whose shape is changed."),
+               ("USB SHAPE", "Code of the character whose shape is defined.")):
+    for _it in ITEMS.values():
+        if _it["entry"] == _k:
+            _it["par"]["character"] = _d
+

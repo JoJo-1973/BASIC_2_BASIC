@@ -6,8 +6,8 @@
 <title>( ) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -68,6 +68,7 @@
   <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
 
+  <p class="returns"><strong>Returns:</strong> Integer, -32767 to 32767 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -76,7 +77,7 @@
       <td><code class="par">expr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>Any numeric expression.</td>
+      <td>Expression evaluated first.</td>
     </tr>
     </tbody>
   </table>
@@ -92,7 +93,15 @@
       <tbody>
       <tr>
         <td><code>( )</code></td>
-        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/lparen-rparen-400037.html">1.0</a>, <a href="../entries/lparen-rparen-400037.html">2.0 (8K)</a></span><span class="fam"><a href="../entries/lparen-rparen-100051.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/lparen-rparen-501076.html">V1.00</a>, <a href="../entries/lparen-rparen-501076.html">V1.00 (Expansion Box)</a>, <a href="../entries/lparen-rparen-501076.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/lparen-rparen-501076.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lparen-rparen-200031.html">1st Edition</a>, <a href="../entries/lparen-rparen-200031.html">2nd Edition</a>, <a href="../entries/lparen-rparen-200031.html">3rd Edition</a>, <a href="../entries/lparen-rparen-200031.html">4th Edition</a></span><span class="fam"><a href="../entries/lparen-rparen-200031.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/lparen-rparen-501076.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/lparen-rparen-400037.html">1.0</a>, <a href="../entries/lparen-rparen-400037.html">2.0 (8K)</a></span><span class="fam"><a href="../entries/lparen-rparen-100051.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/lparen-rparen-501076.html">V1.00</a>, <a href="../entries/lparen-rparen-501076.html">V1.00 (Expansion Box)</a>, <a href="../entries/lparen-rparen-501076.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/lparen-rparen-501076.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/lparen-rparen-200031.html">1st Edition</a>, <a href="../entries/lparen-rparen-200031.html">2nd Edition</a>, <a href="../entries/lparen-rparen-200031.html">3rd Edition</a>, <a href="../entries/lparen-rparen-200031.html">4th Edition</a></span><span class="fam"><a href="../entries/lparen-rparen-200031.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/lparen-rparen-501076.html">F&amp;M BASIC V2.00</a></span></td>
+      </tr>
+      <tr>
+        <td><code>( )</code> <small>(Numeric expression)</small></td>
+        <td><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>( )</code> <small>(String expression)</small></td>
+        <td><span class="fam"><a href="../entries/lparen-rparen-42.html">Sinclair ZX80 BASIC (4K)</a></span></td>
       </tr>
       </tbody>
     </table>
@@ -127,13 +136,13 @@
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Too many nested parentheses give an error (TOO LONG ERR in the manual).</li></ol>
+<ol class="form-notes"><li>Too many nested parentheses give an error (TOO LONG ERR in the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Parentheses first <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">IF</b> (A=B <b class="kw">AND</b> C=D) <b class="kw">THEN</b> 50</pre>
-<figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 12.</small></figcaption>
+<figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>12</span></a>, p. 12.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Order of the operations <span class="tag warning">to verify</span></h4>
@@ -172,8 +181,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

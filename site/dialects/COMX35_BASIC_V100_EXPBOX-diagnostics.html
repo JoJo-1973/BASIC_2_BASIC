@@ -6,8 +6,8 @@
 <title>Diagnostics · COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -47,19 +47,19 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">142</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">360</td></tr>
+      <td class="num">359</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">96</td></tr>
+      <td class="num">100</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">670</td></tr>
+      <td class="num">700</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">24</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
-      <td class="num">5</td></tr>
+      <td class="num">6</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">18</td></tr>
+      <td class="num">20</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">1331</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">1367</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>16</small></h2>
@@ -652,8 +652,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Entries without examples <small>1</small></h3>
 
 <p class="diag-list"><a href="../entries/DOS-551000.html">DOS</a></p>
-<h2 id="errors">Errors <small>360</small></h2>
-<h3>Errors of the entries to verify <small>322</small></h3>
+<h2 id="errors">Errors <small>359</small></h2>
+<h3>Errors of the entries to verify <small>321</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -680,16 +680,16 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><code>CARD Bm</code> and no RAM card (text at <code>$EAD8</code>).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/COLOR-501091.html">COLOR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">67 <code>ERR CODE 67</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">colour</code></small></td>
+        <td><small><code class="par">color</code></small></td>
         <td>The number of arguments must be 1.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">67 <code>ERR CODE 67</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>colour · <code class="par">colour</code></small></td>
+        <td><small>color · <code class="par">color</code></small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/CPOS-501014.html">CPOS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">29 <code>ERR CODE 29</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Wrong number of arguments (the message of the manual speaks of POKE).</td></tr>
+        <td>Wrong number of arguments (the message speaks of POKE).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">29 <code>ERR CODE 29</code></a></td>
         <td><small>parameter</small></td>
         <td><small>row · <code class="par">row</code></small></td>
@@ -704,11 +704,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/DATA-501030.html">DATA</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">31 <code>ERR CODE 31</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">item</code></small></td>
+        <td><small><code class="par">value</code></small></td>
         <td>Syntax error in DATA.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">31 <code>ERR CODE 31</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>item · <code class="par">item</code></small></td>
+        <td><small>value · <code class="par">value</code></small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/DEFINT-501003.html">DEFINT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">4 <code>ERR CODE 4</code></a></td>
         <td><small>manual</small></td>
@@ -1684,7 +1684,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td>Syntax error in INPUT.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">33 <code>ERR CODE 33</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">string</code> (String variable)</small></td>
+        <td><small><code class="par">variable</code> (String variable)</small></td>
         <td>No such string found in the INPUT statement.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">19 <code>ERR CODE 19</code></a></td>
         <td><small>parameter</small></td>
@@ -1692,7 +1692,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">33 <code>ERR CODE 33</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>string · <code class="par">string</code> (String variable)</small></td>
+        <td><small>variable · <code class="par">variable</code> (String variable)</small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="6"><a href="../entries/LET-501034.html">LET</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">21 <code>ERR CODE 21</code></a></td>
         <td><small>manual</small></td>
@@ -1708,7 +1708,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td>Array out of range or not dimensioned.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">2 <code>ERR CODE 2</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>row · <code class="par">row</code> (Numeric)</small></td>
+        <td><small>subscript_1 · <code class="par">subscript_1</code> (Numeric)</small></td>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">21 <code>ERR CODE 21</code></a></td>
         <td><small>parameter</small></td>
@@ -1716,7 +1716,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">21 <code>ERR CODE 21</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>string · <code class="par">string</code> (String)</small></td>
+        <td><small>variable · <code class="par">variable</code> (String)</small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/LIST-501019.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">23 <code>ERR CODE 23</code></a></td>
         <td><small>manual</small></td>
@@ -1732,11 +1732,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/NEXT-501007.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">26 <code>ERR CODE 26</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">variable</code></small></td>
+        <td><small><code class="par">var</code></small></td>
         <td>The variable is not the one of the last FOR.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">26 <code>ERR CODE 26</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>variable · <code class="par">variable</code></small></td>
+        <td><small>var · <code class="par">var</code></small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/NOISE-501090.html">NOISE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">71 <code>ERR CODE 71</code></a></td>
         <td><small>manual</small></td>
@@ -1770,7 +1770,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>item · <code class="par">item</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="4"><a href="../entries/READ-501031.html">READ</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">18 <code>ERR CODE 18</code></a></td>
+    <tr><td class="name" rowspan="3"><a href="../entries/READ-501031.html">READ</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">18 <code>ERR CODE 18</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">variable</code></small></td>
         <td>A READ item is not a variable or string name.</td></tr>
@@ -1782,10 +1782,6 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No more DATA found.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">18 <code>ERR CODE 18</code></a></td>
-        <td><small>parameter</small></td>
-        <td><small>variable · <code class="par">variable</code></small></td>
-        <td></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/RENUMBER-501021.html">RENUMBER</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">63 <code>ERR CODE 63</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -1821,7 +1817,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/TIME-501078.html">TIME</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">29 <code>ERR CODE 29</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Wrong number of arguments (the message of the manual speaks of POKE).</td></tr>
+        <td>Wrong number of arguments (the message speaks of POKE).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">29 <code>ERR CODE 29</code></a></td>
         <td><small>parameter</small></td>
         <td><small>units · <code class="par">units</code></small></td>
@@ -1924,7 +1920,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td>Wrong number of arguments.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">49 <code>ERR CODE 49</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>divisor · <code class="par">divisor</code></small></td>
+        <td><small>expr_2 · <code class="par">expr_2</code></small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/SIN-501038.html">SIN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
@@ -1940,11 +1936,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td>Function that cannot be executed.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lparen-rparen-501076.html">( )</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">28 <code>ERR CODE 28</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">a</code></small></td>
+        <td><small></small></td>
         <td>Parenthesis missing.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#errors">28 <code>ERR CODE 28</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>a · <code class="par">a</code></small></td>
+        <td><small>operand · <code class="par">operand</code></small></td>
         <td></td></tr>
   </tbody>
 </table>
@@ -2070,8 +2066,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>96</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>94</small></h3>
+<h2 id="syntax">Syntax <small>100</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>98</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
@@ -2087,35 +2083,37 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/CARD-571000.html">CARD</a> <small>(Select a bank of the RAM card)</small></td>
       <td><code class="syntax"><span class="kw">CARD</span> <span class="lit">B</span> <span class="par">bank</span></code></td><td><code>CARD Bm</code></td></tr>
   <tr><td class="name"><a href="../entries/COLOR-501091.html">COLOR</a></td>
-      <td><code class="syntax"><span class="kw">COLOR</span><span class="kw">(</span><span class="par">colour</span><span class="kw">)</span></code></td><td><code>COLOR (X)</code></td></tr>
+      <td><code class="syntax"><span class="kw">COLOR</span><span class="kw">(</span><span class="par">color</span><span class="kw">)</span></code></td><td><code>COLOR (X)</code></td></tr>
   <tr><td class="name"><a href="../entries/CPOS-501014.html">CPOS</a></td>
       <td><code class="syntax"><span class="kw">CPOS</span> <span class="kw">(</span><span class="par">row</span><span class="kw">,</span> <span class="par">column</span><span class="kw">)</span></code></td><td><code>CPOS (expr, expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/CTONE-501093.html">CTONE</a></td>
       <td><code class="syntax"><span class="kw">CTONE</span><span class="kw">(</span><span class="par">flag</span><span class="kw">)</span></code></td><td><code>CTONE (X)</code></td></tr>
+  <tr><td class="name"><a href="../entries/DATA-501030.html">DATA</a></td>
+      <td><code class="syntax"><span class="kw">DATA</span> <span class="par">value</span><span class="meta">[</span>,<span class="par">value</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DATA item [, item] ...</code></td></tr>
   <tr><td class="name"><a href="../entries/DEFINT-501003.html">DEFINT</a></td>
       <td><code class="syntax"><span class="kw">DEFINT</span> <span class="meta">[</span><span class="par">last</span><span class="meta">]</span></code></td><td><code>DEFINT [var name]</code></td></tr>
   <tr><td class="name"><a href="../entries/DEFUS-501024.html">DEFUS</a></td>
       <td><code class="syntax"><span class="kw">DEFUS</span> <span class="par">address</span></code></td><td><code>DEFUS expr</code></td></tr>
   <tr><td class="name"><a href="../entries/DIM-501027.html">DIM</a></td>
-      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">rows</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">columns</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-APPF-551016.html">DOS APPF</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">APPF</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS APPF,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">APPF</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS APPF,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-CAT-551001.html">DOS CAT</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CAT</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS CAT [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CLOSE</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="meta">]</span></code></td><td><code>DOS CLOSE [,*WN]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-CREATE-551009.html">DOS CREATE</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CREATE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">/R(</span><span class="par">record_length</span><span class="lit">)</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS CREATE,*WN,&#34;F.N.&#34; [,/R(N)] [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">CREATE</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">,</span> <span class="lit">/R(</span><span class="par">record_length</span><span class="lit">)</span><span class="meta">]</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS CREATE,*WN,&#34;F.N.&#34; [,/R(N)] [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-DEL-551006.html">DOS DEL</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">DEL</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS DEL,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">DEL</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS DEL,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">GETRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>DOS GETRD,*WN,P</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">GETWR</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>DOS GETWR,*WN,P</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">LOAD</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS LOAD,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">LOAD</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS LOAD,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-OPEN-551010.html">DOS OPEN</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">OPEN</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS OPEN,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">OPEN</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS OPEN,*WN,&#34;F.N.&#34; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">PUTRD</span><span class="lit">,</span> <span class="meta">[</span><span class="lit">*</span> <span class="par">work</span><span class="lit">,</span><span class="meta">]</span> <span class="par">pointer</span></code></td><td><code>DOS PUTRD,*WN,P</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR</a></td>
@@ -2127,19 +2125,19 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-REN-551007.html">DOS REN</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">REN</span><span class="lit">,</span> <span class="par">old_name</span><span class="lit">,</span> <span class="par">new_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS REN,&lt;&#34;OLD F.N.&#34;&gt; ,&lt;&#34;NEW F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-RUN-551004.html">DOS RUN</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="kw">RUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS RUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="kw">RUN</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS RUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a BASIC program)</small></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler program)</small></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a Forth program)</small></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="lit">F</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,F [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span><span class="lit">,</span> <span class="lit">F</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,F [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE an assembler and BASIC program)</small></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-SAVE-551002.html">DOS SAVE</a> <small>(SAVE a binary file)</small></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">file_name</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span><span class="lit">,</span> <span class="lit">B</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR,B [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span><span class="lit">,</span> <span class="par">sadr</span><span class="lit">,</span> <span class="par">eadr</span><span class="lit">,</span> <span class="lit">B</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR,@EADR,B [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">file_name</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></code></td><td><code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-WRALT-551013.html">DOS WRALT</a></td>
       <td><code class="syntax"><span class="kw">DOS</span> <span class="lit">WRALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DOS WRALT,*WN,A$(X),B$(Y),...</code></td></tr>
   <tr><td class="name"><a href="../entries/DOS-WRITE-551012.html">DOS WRITE</a></td>
@@ -2159,25 +2157,23 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-501002.html">GOTO</a></td>
       <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(Numeric comparison)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span> <span class="meta">|</span> <span class="kw">&gt;</span> <span class="meta">|</span> <span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">&gt;=</span> <span class="meta">|</span> <span class="kw">&lt;=</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">then</span></code></td><td><code>IF expr relop expr [THEN] statement</code></td></tr>
+      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span> <span class="meta">|</span> <span class="kw">&gt;</span> <span class="meta">|</span> <span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">&gt;=</span> <span class="meta">|</span> <span class="kw">&lt;=</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">statement</span></code></td><td><code>IF expr relop expr [THEN] statement</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(String comparison)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">then</span></code></td><td><code>IF sexpr (= | &lt;&gt;) sexpr [THEN] statement</code></td></tr>
+      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">statement</span></code></td><td><code>IF sexpr (= | &lt;&gt;) sexpr [THEN] statement</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT var [, var] ...</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="meta">]</span> <span class="par">string</span></code></td><td><code>INPUT [&#34;text&#34;] A$</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>INPUT [&#34;text&#34;] A$</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a> <small>(Numeric)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">row</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">column</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">value</span></code></td><td><code>[LET] var = expr</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">subscript_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] var = expr</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a> <small>(String)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">string</span> <span class="meta">[</span><span class="kw">(</span><span class="par">index</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">text</span></code></td><td><code>[LET] svar = sexpr</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] svar = sexpr</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span></code></td><td><code>LIST expr</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></td>
       <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span><span class="kw">,</span> <span class="par">last</span></code></td><td><code>LIST expr, expr</code></td></tr>
   <tr><td class="name"><a href="../entries/MUSIC-501088.html">MUSIC</a></td>
       <td><code class="syntax"><span class="kw">MUSIC</span><span class="kw">(</span><span class="par">note</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>MUSIC (X, Y, Z)</code></td></tr>
-  <tr><td class="name"><a href="../entries/NEXT-501007.html">NEXT</a></td>
-      <td><code class="syntax"><span class="kw">NEXT</span> <span class="meta">[</span><span class="par">variable</span><span class="meta">]</span></code></td><td><code>NEXT [var]</code></td></tr>
   <tr><td class="name"><a href="../entries/NOISE-501090.html">NOISE</a></td>
       <td><code class="syntax"><span class="kw">NOISE</span><span class="kw">(</span><span class="par">range</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>NOISE (Y, Z)</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
@@ -2185,7 +2181,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-501001.html">PRINT</a></td>
       <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">]</span><span class="meta">...</span><span class="meta">]</span> <span class="meta">[</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">]</span><span class="meta">]</span></code></td><td><code>PRINT [item [separator item] ... [separator]]</code></td></tr>
   <tr><td class="name"><a href="../entries/READ-501031.html">READ</a></td>
-      <td><code class="syntax"><span class="kw">READ</span> <span class="meta">&lt;</span><span class="par">variable</span> <span class="meta">|</span> <span class="par">string</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">variable</span> <span class="meta">|</span> <span class="par">string</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>READ var [, var] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">READ</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>READ var [, var] ...</code></td></tr>
   <tr><td class="name"><a href="../entries/REM-501029.html">REM</a></td>
       <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM text</code></td></tr>
   <tr><td class="name"><a href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
@@ -2209,61 +2205,69 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/WAIT-501011.html">WAIT</a></td>
       <td><code class="syntax"><span class="kw">WAIT</span> <span class="kw">(</span><span class="par">time</span><span class="kw">)</span></code></td><td><code>WAIT (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/ASC-501052.html">ASC</a></td>
-      <td><code class="syntax"><span class="kw">ASC</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>ASC (sexpr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">ASC</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>ASC (sexpr)</code></td></tr>
   <tr><td class="name"><a href="../entries/CHRS-501053.html">CHR$</a></td>
       <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="meta">[</span>,<span class="par">code</span><span class="meta">]</span><span class="meta">...</span><span class="kw">)</span></code></td><td><code>CHR$ (expr [, expr] ...)</code></td></tr>
+  <tr><td class="name"><a href="../entries/COS-501039.html">COS</a></td>
+      <td><code class="syntax"><span class="kw">COS</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>COS (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/FVAL-501054.html">FVAL</a></td>
-      <td><code class="syntax"><span class="kw">FVAL</span><span class="kw">(</span><span class="par">text</span><span class="kw">)</span></code></td><td><code>FVAL (sexpr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">FVAL</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>FVAL (sexpr)</code></td></tr>
   <tr><td class="name"><a href="../entries/LEN-501055.html">LEN</a></td>
       <td><code class="syntax"><span class="kw">LEN</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>LEN (string var)</code></td></tr>
   <tr><td class="name"><a href="../entries/MIDS-501056.html">MID$</a></td>
       <td><code class="syntax"><span class="kw">MID$</span><span class="kw">(</span><span class="par">string</span><span class="kw">,</span> <span class="par">start</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">length</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>MID$ (string var, expr1 [, expr2])</code></td></tr>
   <tr><td class="name"><a href="../entries/MOD-501047.html">MOD</a></td>
-      <td><code class="syntax"><span class="kw">MOD</span><span class="kw">(</span><span class="par">dividend</span><span class="kw">,</span> <span class="par">divisor</span><span class="kw">)</span></code></td><td><code>MOD (expr1, expr2)</code></td></tr>
+      <td><code class="syntax"><span class="kw">MOD</span><span class="kw">(</span><span class="par">expr_1</span><span class="kw">,</span> <span class="par">expr_2</span><span class="kw">)</span></code></td><td><code>MOD (expr1, expr2)</code></td></tr>
+  <tr><td class="name"><a href="../entries/PEEK-501050.html">PEEK</a></td>
+      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/RND-501049.html">RND</a> <small>(Random integer)</small></td>
       <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">limit</span><span class="kw">)</span></code></td><td><code>RND (expr)</code></td></tr>
+  <tr><td class="name"><a href="../entries/SIN-501038.html">SIN</a></td>
+      <td><code class="syntax"><span class="kw">SIN</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>SIN (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/STRS-501057.html">STR$</a></td>
-      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">value</span><span class="kw">)</span></code></td><td><code>STR$ (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$ (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/TAB-501058.html">TAB</a></td>
       <td><code class="syntax"><span class="kw">TAB</span><span class="kw">(</span><span class="par">column</span><span class="kw">)</span></code></td><td><code>TAB (expr)</code></td></tr>
+  <tr><td class="name"><a href="../entries/USR-501051.html">USR</a></td>
+      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>USR (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a></td>
-      <td><code class="syntax"><span class="kw">(</span><span class="par">a</span><span class="kw">)</span></code></td><td><code>(expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>(expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/star-501063.html">*</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">*</span> <span class="par">b</span></code></td><td><code>expr * expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td><td><code>expr * expr</code></td></tr>
   <tr><td class="name"><a href="../entries/plus-501061.html">+</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">+</span> <span class="par">b</span></code></td><td><code>expr + expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>expr + expr</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-501062.html">-</a> <small>(Subtraction)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">-</span> <span class="par">b</span></code></td><td><code>expr - expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td><td><code>expr - expr</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-501062.html">-</a> <small>(Unary minus)</small></td>
-      <td><code class="syntax"><span class="kw">-</span> <span class="par">a</span></code></td><td><code>-expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">-</span> <span class="par">operand</span></code></td><td><code>-expr</code></td></tr>
   <tr><td class="name"><a href="../entries/slash-501064.html">/</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">/</span> <span class="par">b</span></code></td><td><code>expr / expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td><td><code>expr / expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-501073.html">&lt;</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;</span> <span class="par">b</span></code></td><td><code>expr &lt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>expr &lt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-eq-501075.html">&lt;=</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;=</span> <span class="par">b</span></code></td><td><code>expr &lt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;=</span> <span class="par">right</span></code></td><td><code>expr &lt;= expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a> <small>(Numbers)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;&gt;</span> <span class="par">b</span></code></td><td><code>expr &lt;&gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>expr &lt;&gt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a> <small>(Strings)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&lt;&gt;</span> <span class="par">b</span></code></td><td><code>sexpr &lt;&gt; sexpr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>sexpr &lt;&gt; sexpr</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-501070.html">=</a> <small>(Numbers)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td><td><code>expr = expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>expr = expr</code></td></tr>
   <tr><td class="name"><a href="../entries/eq-501070.html">=</a> <small>(Strings)</small></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">=</span> <span class="par">b</span></code></td><td><code>sexpr = sexpr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>sexpr = sexpr</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-501072.html">&gt;</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;</span> <span class="par">b</span></code></td><td><code>expr &gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>expr &gt; expr</code></td></tr>
   <tr><td class="name"><a href="../entries/gt-eq-501074.html">&gt;=</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">&gt;=</span> <span class="par">b</span></code></td><td><code>expr &gt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;=</span> <span class="par">right</span></code></td><td><code>expr &gt;= expr</code></td></tr>
   <tr><td class="name"><a href="../entries/AND-501066.html">AND</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">AND</span> <span class="par">b</span></code></td><td><code>expr AND expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">AND</span> <span class="par">right</span></code></td><td><code>expr AND expr</code></td></tr>
   <tr><td class="name"><a href="../entries/NOT-501069.html">NOT</a></td>
-      <td><code class="syntax"><span class="kw">NOT</span><span class="kw">(</span><span class="par">a</span><span class="kw">)</span></code></td><td><code>NOT (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">NOT</span><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>NOT (expr)</code></td></tr>
   <tr><td class="name"><a href="../entries/OR-501067.html">OR</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">OR</span> <span class="par">b</span></code></td><td><code>expr OR expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">OR</span> <span class="par">right</span></code></td><td><code>expr OR expr</code></td></tr>
   <tr><td class="name"><a href="../entries/XOR-501068.html">XOR</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">XOR</span> <span class="par">b</span></code></td><td><code>expr XOR expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">XOR</span> <span class="par">right</span></code></td><td><code>expr XOR expr</code></td></tr>
   <tr><td class="name"><a href="../entries/caret-501065.html">^</a></td>
-      <td><code class="syntax"><span class="par">a</span> <span class="kw">^</span> <span class="par">b</span></code></td><td><code>expr ^ expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">^</span> <span class="par">right</span></code></td><td><code>expr ^ expr</code></td></tr>
   </tbody>
 </table>
 <h3>Forms without the manual's syntax <small>2</small></h3>
@@ -2276,16 +2280,16 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>670</small></h2>
+<h2 id="evidence">Evidence <small>700</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">187</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">187</td></tr>
+<td class="num">186</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">186</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
-<td class="num">15</td><td class="num hot">5</td><td class="num"></td><td class="num"></td>      <td class="num">20</td></tr>
+<td class="num">46</td><td class="num hot">5</td><td class="num"></td><td class="num"></td>      <td class="num">51</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num">18</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">18</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
@@ -2304,7 +2308,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>187 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>186 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · address</a></li>
@@ -2312,35 +2316,35 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the thermal printer card) · function</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the standard printer card) · function</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a bank of the RAM card) · bank</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · colour</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · color</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · row</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · column</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DATA-501030.html">DATA · item</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DATA-501030.html">DATA · value</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFINT-501003.html">DEFINT · last</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFUS-501024.html">DEFUS · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · rows</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · columns</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_2</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CAT-551001.html">DOS CAT · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE · work</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · record_length</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · work</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · work</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · work</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · pointer</a></li>
@@ -2355,24 +2359,24 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · old_name</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · new_name</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · sadr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · eadr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · sadr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · sadr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · eadr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · file_name</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · filename</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · drive</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · work</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · string_array</a></li>
@@ -2392,34 +2396,33 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · left</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · then</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · statement</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · left</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · then</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · statement</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · prompt</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · string</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · row</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · column</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · value</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · index</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · text</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · subscript_1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · subscript_2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · expression</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · subscript</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · expression</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (From a line) · first</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Between two lines) · first</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Between two lines) · last</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · octave</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · amplitude</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-501007.html">NEXT · variable</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-501007.html">NEXT · var</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · range</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · amplitude</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE · value</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-501001.html">PRINT · item</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/READ-501031.html">READ · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/READ-501031.html">READ · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-501029.html">REM · text</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RENUMBER-501021.html">RENUMBER · step</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-501022.html">RUN (From a line) · line</a></li>
@@ -2435,13 +2438,13 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VOLUME-501087.html">VOLUME · level</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/WAIT-501011.html">WAIT · time</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-501036.html">ABS · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASC-501052.html">ASC · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASC-501052.html">ASC · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-501040.html">ATN · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CHRS-501053.html">CHR$ · code</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-501039.html">COS · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-501039.html">COS · angle</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXP-501041.html">EXP · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FNUM-501046.html">FNUM · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FVAL-501054.html">FVAL · text</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FVAL-501054.html">FVAL · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-501044.html">INT · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INUM-501045.html">INUM · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-501055.html">LEN · string</a></li>
@@ -2449,53 +2452,53 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · string</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · start</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · length</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · dividend</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · divisor</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · expr_1</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · expr_2</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK · address</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random integer) · limit</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-501037.html">SGN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-501038.html">SIN · expr</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-501038.html">SIN · angle</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-501043.html">SQR · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-501057.html">STR$ · value</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-501057.html">STR$ · number</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAB-501058.html">TAB · column</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-501051.html">USR · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-501076.html">( ) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Unary minus) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-501069.html">NOT · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · b</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · a</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · b</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-501051.html">USR · address</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-501076.html">( ) · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Unary minus) · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-501069.html">NOT · operand</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · right</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · left</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · right</a></li>
 </ul>
-<h3 id="ev-parameter_limit">Parameter limits <small>20 not tested</small></h3>
+<h3 id="ev-parameter_limit">Parameter limits <small>51 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POKE-501035.html">POKE · address [0, 65535]</a></li>
@@ -2503,12 +2506,42 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/VOLUME-501087.html">VOLUME · level [0, 15]</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CHRS-501053.html">CHR$ · code [0, 255]</a></li>
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TAB-501058.html">TAB · column [0, 39]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · colour [1, 12]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a bank of the RAM card) · bank [8, 14]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · color [1, 12]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · row [0, 23]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · column [0, 39]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · rows [1, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · columns [1, 255]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag [1, 4]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_1 [1, 255]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_2 [1, 255]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CAT-551001.html">DOS CAT · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · drive [1, 2]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE · work [1, 6]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED · digits [0, 6]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FORMAT-501018.html">FORMAT · size [0, 15]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · subscript [0, 255]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note [0, 7]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · octave [1, 8]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · amplitude [0, 15]</a></li>
@@ -2518,6 +2551,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour [1, 8]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · octave [1, 8]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · amplitude [0, 15]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TRACE-501023.html">TRACE · flag [1, 4]</a></li>
 </ul>
 <h3 id="ev-allowed_value">Allowed values <small>18 not tested</small></h3>
 
@@ -2654,15 +2688,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-501044.html">INT</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INUM-501045.html">INUM</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/KEY-501060.html">KEY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-501055.html">LEN</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-501055.html">LEN → [0, 127]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-501042.html">LOG</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK → [0, 255]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PI-501048.html">PI</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random fraction)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random integer)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-501037.html">SGN</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-501037.html">SGN → [-1, 1]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-501038.html">SIN</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-501043.html">SQR</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAB-501058.html">TAB</a></li>
@@ -2766,11 +2800,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Range of line numbers</a></td><td><code>Up to 65534</code> <small>The line number is a 16-bit integer (manual 4.2 of the technical manual); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>The colon separates statements (manual 5.3).</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Statement separator</a></td><td><code>:</code> <small>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">LET keyword</a></td><td><code>Optional</code> <small>Manual 5.9: LET is optional (the handler at $2500 accepts a variable at the start of a statement).</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a true comparison</a></td><td><code>TRUE</code> <small>Manual 5.3: expressions with relational operators are evaluated to true or false rather than to a numeric value.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a false comparison</a></td><td><code>FALSE</code> <small>Same as TRUE_VALUE.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">How a value used as a condition is read</a></td><td><code>Only comparisons</code> <small>IF reads expression, relational operator, expression (ROM $2600); a number alone is not a condition (error 47 / 16 in the manual's list).</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (INT); INUM rounds</code> <small>Manual: INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>The test is made at NEXT (manual FOR statement), so the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>Manual FOR: the variable can be modified at any time during the loop.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR var = expr TO expr [STEP expr]; ROM $2300 tests the STEP token $C0.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>Manual NEXT: without a name it returns to the last FOR; with a name it must match (error 26).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>INFERRED: the FOR handler copies 8 bytes (limit and step, 4 bytes each) into the loop entry ($2371-$2378); not traced further.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit</code> <small>Manual FOR: the variable is incremented at NEXT and then compared; the loop ends when the sign does not match.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>The keywords are typed letter by letter; the keyboard has no keyword mode (ver2 manual, keyboard section).</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>Manual PRINT: a comma moves to the next multiple-of-8 column.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>TAB (expr) in PRINT moves the cursor to any column (manual 5.10); the zones of the comma are fixed.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>Manual GOSUB: as deep as memory allows (the stack grows).</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Type of a simple numeric variable at start</a></td><td><code>Floating point</code> <small>Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Declaring the type of the variables</a></td><td><code>By initial letter (DEFxxx)</code> <small>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Operations between different numeric types</a></td><td><code>Error</code> <small>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Range of line numbers</a></td><td><code>Up to 65534</code> <small>The line number is a 16-bit integer (section 4.2 of the technical manual <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations</span></a>); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>The colon separates statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Statement separator</a></td><td><code>:</code> <small>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">LET keyword</a></td><td><code>Optional</code> <small>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a true comparison</a></td><td><code>TRUE</code> <small>Expressions with relational operators are evaluated to true or false rather than to a numeric value <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value produced by a false comparison</a></td><td><code>FALSE</code> <small>Same as TRUE_VALUE.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">How a value used as a condition is read</a></td><td><code>Only comparisons</code> <small>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (INT); INUM rounds</code> <small>INT returns the integer part and stays floating point <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>The test is made at NEXT <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>, so the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>The variable can be modified at any time during the loop <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR var = expr TO expr [STEP expr].</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>Without a name NEXT returns to the last FOR; with a name it must match (error 26) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit</code> <small>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>A comma moves to the next multiple-of-8 column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>TAB (expr) in PRINT moves the cursor to any column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the zones of the comma are fixed.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>As deep as memory allows (the stack grows) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Type of a simple numeric variable at start</a></td><td><code>Floating point</code> <small>Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Declaring the type of the variables</a></td><td><code>By initial letter (DEFxxx)</code> <small>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#features">Operations between different numeric types</a></td><td><code>Error</code> <small>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</small></td></tr></tbody>
 </table>
 
-<h2 id="tables">Tables <small>5</small></h2>
-<h3>To do or partial <small>5</small></h3>
+<h2 id="tables">Tables <small>6</small></h2>
+<h3>To do or partial <small>6</small></h3>
 
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
@@ -2778,13 +2812,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><span class="tag warning">partial</span></td><td>Only the codes of manual A.2 for CNTL-letter, SHIFT-letter and the special keys; the key matrix is not read.</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Error messages</a></td><td>COMX-35 printer interface card</td>
       <td><span class="tag warning">partial</span></td><td>Only error 80 (printer not ready) is in the manual; the card messages are in the table of messages.</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Variables in memory</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>Sizes of the values from the manual; array header, string storage and number formats not read.</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Musical notes</a></td><td>COMX-35 BASIC V1.00</td>
-      <td><span class="tag warning">partial</span></td><td>56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured.</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Loops and subroutines in memory</a></td><td>COMX-35 BASIC V1.00</td>
+      <td><span class="tag warning">partial</span></td><td>56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured.</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Firmware commands</a></td><td>COMX-35</td>
+      <td><span class="tag warning">partial</span></td><td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Loops and subroutines in memory</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr></tbody>
 </table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>18</small></h2>
+<h2 id="gaps">Gaps <small>20</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -2802,9 +2837,9 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <p class="nothing">Nothing left</p>
 <h3>Firmware states without lifetime <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Firmware without parsing mode <small>12</small></h3>
+<h3>Firmware without parsing mode <small>14</small></h3>
 
-<ul><li><a href="../machines/COMX35.html#firmware">80-Column Card Firmware (Versions 1.0 and 1.1)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Disk Controller Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Superboard Variant)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (F&amp;M)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Parallel)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Plotter)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Bank-Switched RAM Card Routines</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Serial RS-232C)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V2.0 (FW Build 200)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Thermal Printer Interface Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V1.0</a> <small>COMX-35</small></li></ul><h3>Problems of the block structures <small>0</small></h3>
+<ul><li><a href="../machines/COMX35.html#firmware">80-Column Card Firmware (Versions 1.0 and 1.1)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Disk Controller Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Superboard Variant)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (F&amp;M)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Parallel)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Plotter)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Bank-Switched RAM Card Routines</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Serial RS-232C)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard disk monitor (USB DMON)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V2.0 (FW Build 200)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard monitor (USB MON)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Thermal Printer Interface Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V1.0</a> <small>COMX-35</small></li></ul><h3>Problems of the block structures <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -2842,8 +2877,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td class="st-complete">complete</td>
       <td>Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute.</td></tr>
   <tr><td>Firmware commands</td>
-      <td class="st-not_applicable">does not exist</td>
-      <td>No monitor or loader commands in the BASIC V1.00 machine (the DOS and F&amp;M layers come later).</td></tr>
+      <td class="st-partial">partial</td>
+      <td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr>
   </tbody>
 </table>
 <h4>Colour attributes</h4>
@@ -2855,7 +2890,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 </body>
 </html>

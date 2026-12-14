@@ -366,6 +366,7 @@ PARAMETER_KINDS_1 = [
     ("FREE_TEXT", "Remark", "FREE_TEXT", None, None, "Any text up to the end of the line."),
 ]
 
+REMOVED = "(removed)"      # value of a feature row that takes away the answer inherited from a lower layer
 FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
@@ -419,6 +420,7 @@ FEATURES_1 = [
      "May manual is missing. Subscript 0 came with the 2nd edition."),
     ("STRING_STORAGE", "None", False, "No string variables: text appears only as labels in PRINT. Strings came with "
                                       "the 4th edition."),
+    ("STRING_TERMINATOR", "Not applicable", False, "No string variables (see STRING_STORAGE)."),
     ("FOR_STEP", "Yes", False, "STEP is optional: 1 when it is omitted [1] pp. 9-10."),
     ("NEXT_VARIABLE", "Required", False, "NEXT names the variable of its FOR [1] p. 9; it must be \"precisely the same "
                                          "one\" [3] p. 21, [4] p. 36."),
@@ -501,7 +503,16 @@ KEYWORDS_1 = [
 
 IF_NOTE = ("If the relation is false the program goes on with the next statement. GO TO and IF...THEN may "
            "transfer control to a REM or DATA line, which does nothing [2] p. 45.")
-PRINT_ITEM_1 = C(P("label", "LABEL"), P("formula"), S(P("label", "LABEL"), P("formula")))
+PRINT_ITEM_1 = C(P("item", "LABEL"), P("item"))
+PRINT_ITEM_DESCR = "Value or text to print; repeatable."
+
+
+def print_label_form(item_tree=None, descr=None):
+    """Second form of PRINT: a literal string directly followed by an expression, with no separator."""
+    return F(S(K("PRINT"), P("text", "LABEL"), item_tree or P("item")),
+             {"text": dict(descr="Literal string printed before the value."), "item": dict(descr=PRINT_ITEM_DESCR)},
+             [("IO_PRINT", "FULL", None)], orig='PRINT "TEXT" X', title="Label and value",
+             descr=descr or "The separator is optional between a literal string and an expression only.")
 
 ENTRIES_1 = [
     # ---------------------------------------------------------- statements
@@ -515,12 +526,12 @@ ENTRIES_1 = [
       page="7"),
     E("PRINT", "STATEMENT", "Types the values of formulas and labels on a line.", [
         F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(L(","), PRINT_ITEM_1), min=0), O(L(","))))),
-          {"label": dict(descr="Text in quotes, typed as it is."),
-           "formula": dict(descr="Any formula: its value is typed.")},
-          [("IO_PRINT", "FULL", None)], orig="PRINT",
-          descr="Commas separate the items. A label can be followed directly by a formula: `PRINT \"ROOTS =\" S+T`. "
-                "PRINT alone skips a line.")],
-      notes="Five values fit on a line, in zones of 15 characters (from [2]); the May manual shows the rule only "
+          {"item": dict(descr=PRINT_ITEM_DESCR)},
+          [("IO_PRINT", "FULL", None)], orig="PRINT", title="Items",
+          descr="Commas separate the items. PRINT alone skips a line."),
+        print_label_form(descr="A label can be followed directly by a formula: `PRINT \"ROOTS =\" S+T` [1] p. 21; "
+                               "the separator is optional only between a literal string and an expression.")],
+      notes="Five values fit on a line, in zones of 15 characters (from [2]); the May manual [1] shows the rule only "
             "by examples. Whether a final comma keeps the next PRINT on the same line is stated only in [2].\n\n"
             "DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: "
             "`PRINT \"()\"` and `PRINT \"[]\"` both print `[]`. The compiler listing of February 1965 [7] explains it "
@@ -576,7 +587,7 @@ ENTRIES_1 = [
     E("GOSUB", "STATEMENT", "Calls a subroutine: RETURN goes back to the statement after the GOSUB.", [
         F(S(K("GOSUB"), P("n", "LINE_NUMBER")), {"n": dict(LINE, ev=INF)}, [("FLOW_GOSUB", "FULL", None)],
           orig="GOSUB N", ev=INF)],
-      notes="Part II of the May manual is missing: taken from the 2nd edition manual [2] pp. 42-43, which says that "
+      notes="Part II of the May manual [1] is missing: taken from the 2nd edition manual [2] pp. 42-43, which says that "
             "a GOSUB inside a subroutine \"just won't work\": no nesting. The compiler of February 1965 (DTSS-Win) "
             "already runs nested GOSUBs correctly. Kurtz [9] writes that GOSUB \"used a stack for the return address\", "
             "which does not agree with [2].", src=SRC_OCT64, page="42-43"),
@@ -666,7 +677,7 @@ ENTRIES_1 = [
       page="5"),
     E("( )", "OPERATOR", "Parentheses: the formula inside is computed first.", [
         F(S(L("("), P("f", att=True), L(")", att=True)), {"f": dict(descr="Any formula.")}, [("OP_GROUP", "FULL", None)],
-          op="GROUPING")],
+          op="GROUPING", ret=("REAL", None, None))],
       notes="The compiler of February 1965 [7] translates round and square brackets to the same codes (table s2), so "
             "square brackets work in formulas too: `LET X = [2+3]*2` gives 10 (checked on DTSS-Win); round brackets "
             "in a label are printed square.",
@@ -1279,12 +1290,12 @@ ENTRIES_2 = [
             "of the machine).", page="45"),
     redo(_print1, "The semicolon packs the output: the next item starts at the next multiple of three characters.",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(PRINT_SEP_2, PRINT_ITEM_1), min=0), O(PRINT_SEP_2)))),
-                  {"label": dict(descr="Text in quotes, typed as it is; it fills whole zones."),
-                   "formula": dict(descr="Any formula: its value is typed.")},
-                  [("IO_PRINT", "FULL", None)], orig="PRINT",
+                  {"item": dict(descr=PRINT_ITEM_DESCR)},
+                  [("IO_PRINT", "FULL", None)], orig="PRINT", title="Items",
                   descr="',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves "
                         "to the next multiple of three characters, at least six per number. A PRINT ending with a "
-                        "comma or semicolon does not end the line; PRINT alone skips a line.")],
+                        "comma or semicolon does not end the line; PRINT alone skips a line."),
+                print_label_form()],
          notes="Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, "
                "numbers below 0.1 as `X.XXXXXE-Y` unless they fit in six decimal places; integers without a "
                "decimal point [2] pp. 31-35. On DTSS-Win (compiler of February 1965) the exponent is printed after a "
@@ -1712,6 +1723,8 @@ FEATURES_4 = [
      "still take room: for MAT the first element is (1,1) [4] pp. 53-61, [9]. In the 3rd edition MAT counted from 0."),
     ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond", False,
      "No fixed maximum length; a string longer than 60 characters needs a DIM, e.g. `DIM A$(1000)` [4] p. 75."),
+    ("STRING_TERMINATOR", REMOVED, False, "The 4th edition has string variables and no source read says how a string ends "
+                                          "in memory: the answer of the 1st edition does not hold."),
 ]
 ERRORS_4 = [
     ("INCORRECT_FORMAT", "ILLEGAL FORMAT", "The form of the statement is wrong [4] p. 70.", "REPLACE"),
@@ -1771,7 +1784,7 @@ KEYWORDS_4 = [("ON", None), ("TAB", None), ("RANDOMIZE", "RANDOM also accepted [
               ("'", "Remark to the end of the line.")]
 
 _input3 = find(ENTRIES_3, "INPUT", "STATEMENT")
-PRINT_ITEM_4 = C(P("label", "LABEL"), P("formula"), P("string", "STR_EXPR"), S(K("TAB"), L("(", att=True),
+PRINT_ITEM_4 = C(P("item", "LABEL"), P("item"), P("item", "STR_EXPR"), S(K("TAB"), L("(", att=True),
                                                                                 P("n", att=True), L(")", att=True)))
 ENTRIES_4 = [
     redo(find(ENTRIES_1, "LET", "STATEMENT"), "Strings, and several variables in one LET.",
@@ -1785,12 +1798,12 @@ ENTRIES_4 = [
          notes="`LET X = Y = A(3,1) = 1` gives all three the value 1 [4] p. 33.", page="32-33", src=None),
     redo(find(ENTRIES_3, "PRINT", "STATEMENT"), "Strings and TAB(n).",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_4, R(S(PRINT_SEP_2, PRINT_ITEM_4), min=0), O(PRINT_SEP_2)))),
-                  {"label": dict(descr="Text in quotes."), "formula": dict(descr="Any formula."),
-                   "string": dict(descr="A string variable or element."),
+                  {"item": dict(descr=PRINT_ITEM_DESCR),
                    "n": dict(descr="Column 0 to 74: integer part, taken modulo 75.", conversion="TRUNCATE")},
-                  [("IO_PRINT", "FULL", None), ("IO_POSITION", "FULL", "TAB(n)")], orig="PRINT",
+                  [("IO_PRINT", "FULL", None), ("IO_POSITION", "FULL", "TAB(n)")], orig="PRINT", title="Items",
                   descr="',' moves to the next of five zones of 15 columns; ';' packs: a number is printed as its sign "
-                        "(minus or space), the digits and one space. A final ',' or ';' keeps the line open.")],
+                        "(minus or space), the digits and one space. A final ',' or ';' keeps the line open."),
+                print_label_form(C(P("item"), P("item", "STR_EXPR")))],
          notes="Integers of more than eight digits are printed as `1.34218 E+8`; other numbers with up to six "
                "significant digits, below 0.1 in E form unless they fit in six decimal places [4] p. 41.",
          page="34, 38-42", src=None),
@@ -2839,6 +2852,65 @@ def row(table, values):
 _REL_OPS = {"=", "<>", "<", "<=", ">", ">=", "EQU", "NQU", "LSS", "LQU", "GRT", "GQU"}
 
 
+# Formulaic parameter names (docs/schema/formulaic-parameters.md, rule of 2026-12-13): only the name and the
+# description written in the database change; the keys used inside this generator stay as they are.
+# (entry name, internal name) -> (name, description or None to keep); (entry name, internal name, form position) wins.
+_L, _R = ("left", "Left operand."), ("right", "Right operand.")
+_EXPR = ("expr", "Numeric expression the function is applied to.")
+_ANGLE = ("angle", "Angle, in radians.")
+FORMULAIC = {
+    ("LET", "variable"): ("variable", "Variable that receives the value."),
+    ("LET", "formula"): ("expression", "Value assigned."),
+    ("PRINT", "n"): ("column", "Column to move to."),
+    ("TAB", "n"): ("column", "Column to move to."),
+    ("NEXT", "v"): ("var", "Loop control variable."),
+    ("GO TO", "n"): ("line", "Target line number."),
+    ("GOSUB", "n"): ("line", "Target line number."),
+    ("IF...THEN", "relation"): ("condition", "Expression tested."),
+    ("IF...THEN", "n"): ("line", "Line to jump to when the condition is true."),
+    ("DEF", "letter"): ("name", "Name of the function."),
+    ("DEF", "argument"): ("argument", "Dummy argument."),
+    ("DEF", "formula"): ("expression", "Definition."),
+    ("READ", "variable"): ("variable", "Variable that receives the next DATA value."),
+    ("INPUT", "variable"): ("variable", "Variable that receives the typed value; repeatable."),
+    ("DATA", "number"): ("value", "Constant stored for READ."),
+    ("DATA", "item"): ("value", "Constant stored for READ."),
+    ("DIM", "array"): ("array", "Name of the array."),
+    ("DIM", "n"): ("size_1", "Highest subscript of the dimension."),
+    ("DIM", "m"): ("size_2", "Highest subscript of the dimension."),
+    ("REM", "text"): ("text", "Comment ignored by the interpreter."),
+    ("'", "text"): ("text", "Comment ignored by the interpreter."),
+    ("ON...GO TO", "f"): ("index", "Expression that selects the line."),
+    ("ON...GO TO", "lines"): ("line_list", "List of target line numbers."),
+    ("FN", "letter"): ("name", "Name of the function."),
+    ("FN", "x"): ("argument", "Value passed to the function."),
+    ("RND", "x"): ("dummy", "Not used, the function ignores it."),
+    ("CHANGE...TO", "s"): ("string", "String converted."),
+    ("CHANGE...TO", "v"): ("array", "Array that holds or receives the character codes."),
+    ("↑", "a"): ("left", None), ("↑", "b"): _R,
+    ("( )", "f"): ("operand", "Operand of a unary operator."),
+    ("-", "a", 1): ("operand", "Operand of a unary operator."),
+    ("-", "a", 2): _L, ("-", "b", 2): _R,
+}
+for _n in ("SIN", "COS", "TAN", "COT"):
+    FORMULAIC[(_n, "x")] = _ANGLE
+for _n in ("ATN", "EXP", "LOG", "SQR", "ABS", "INT", "SGN"):
+    FORMULAIC[(_n, "x")] = _EXPR
+for _n in ("*", "/", "+", "=", "<>", ">", ">=", "<", "<=", "EQU", "NQU", "LSS", "LQU", "GRT", "GQU"):
+    FORMULAIC[(_n, "a")] = _L
+    FORMULAIC[(_n, "b")] = _R
+
+
+# Forms that return no value: TAB (an effect inside PRINT) and the relations, which exist only in the condition of IF
+# (feature TRUE_VALUE "None"), decisions of 2026-12-14.
+NO_VALUE_FORMS = {"TAB", "=", "<>", ">", ">=", "<", "<=", "EQU", "NQU", "LSS", "LQU", "GRT", "GQU"}
+
+
+def formulaic(ename, pname, pos):
+    return FORMULAIC.get((ename, pname, pos)) or FORMULAIC.get((ename, pname)) or (pname, None)
+
+
+
 def default_par_descr(ename, f, name):
     """Description of a parameter that the data do not describe: the operands of the operators and of the MAT statements."""
     def has(text):
@@ -3052,7 +3124,7 @@ def generate():
         for code, value, verified, notes in ld["features"]:
             old = feature_id.get(code)
             w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id) "
-              f"SELECT {lid}, id, {q(value)}, {1 if verified else 0}, {q(notes)}, {q('REPLACE' if old else 'ADD')}, "
+              f"SELECT {lid}, id, {q(value)}, {1 if verified else 0}, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
               f"{old or 'NULL'} FROM feature_kind WHERE code = {q(code)};")
             # the feature id is not explicit: find it by layer and kind
             feature_id[code] = f"(SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id " \
@@ -3125,6 +3197,7 @@ def generate():
                     return_min_inclusive=ret[3] if ret and len(ret) > 3 else 1,
                     return_max_inclusive=ret[4] if ret and len(ret) > 4 else 1,
                     precedence=f["prec"], associativity=f["assoc"],
+                    **({"returns_value": 0} if e["name"] in NO_VALUE_FORMS else {}),
                     operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
                     evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None))))
                 par_ids = {}
@@ -3135,10 +3208,11 @@ def generate():
                     par_ids[name] = counter["par"]
                     assert d.get("error") is None or d["error"] in error_id, d.get("error")
                     w(row("parameter", dict(
-                        id=counter["par"], form_id=fid, name=name,
+                        id=counter["par"], form_id=fid, name=formulaic(e["name"], name, k)[0],
                         conversion=d.get("conversion", "NONE"), error_code=d.get("error"),
                         missing_line=d.get("missing_line"),
-                        description=d.get("descr") or default_par_descr(e["name"], f, name), evidence=pev)))
+                        description=formulaic(e["name"], name, k)[1] or d.get("descr") or default_par_descr(e["name"], f, name),
+                        evidence=pev)))
                     if "limit" in d:
                         lim = d["limit"]
                         w(row("parameter_limit", dict(parameter_id=counter["par"], minimum=lim[0], maximum=lim[1],
@@ -3327,9 +3401,11 @@ _CAPTIONS_20261213 = {
     "4|COT|1": "The cotangent of an angle of .785398 radians (45 degrees) is 1.",
     "4|TAB|1": "TAB(20) moves the printing position to column 20 before the asterisk.",
     "4|NUM|1": "NUM tells how many values were typed with the last MAT INPUT, so the program can average them.",
+    "1|END|1": "The program has no line numbers, so DTSS-Win rejects it with ILLEGAL NUMBER.",
+    "1|DEF|1": "Defines the sine of an angle in degrees and the common logarithm, then calls both.",
     "1|PRINT|2": "No separator is needed between a label and a formula: the program prints ROOTS = 3.",
-    "1|SQR|1": "The manual says the absolute value is used silently; DTSS-Win prints SQUARE ROOT OF NEGATIVE NUMBER IN 10 and then 2.",
-    "1|↑|1": "The manual says the absolute value of the base is used; DTSS-Win keeps the sign and prints -8.",
+    "1|SQR|1": "The square root of -4 uses the absolute value: DTSS-Win prints SQUARE ROOT OF NEGATIVE NUMBER IN 10 and then 2.",
+    "1|↑|1": "DTSS-Win keeps the sign of a negative base and prints -8.",
     "1|INT|1": "INT cuts off the decimals in the first two editions: 7.8 gives 7 and -7.8 gives -7.",
     "1|-|1": "In the first two editions the minus sign is applied before the power: -X↑2 with X = 3 is (-X)↑2, 9.",
     "1|LOG|1": "Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.",
@@ -3501,8 +3577,25 @@ def _new_examples_20261213():
               "YES", cap, form=2)]
 
 
+def _print_forms_20261214():
+    g = globals()
+    for tab in ("EXAMPLES_1", "EXAMPLES_2", "EXAMPLES_3", "EXAMPLES_4", "EXAMPLES_C"):
+        for x in g[tab].get("PRINT", []):
+            x["form"] = 2 if x["title"] in ("Label followed by a value", "Label in single quotes") else 1
+    g["EXAMPLES_2"]["PRINT"].append(X(
+        "Label and value", '10 LET T = 7\n20 PRINT "TOTAL =" T\n30 END', "TOTAL = 7",
+        "A label followed directly by a variable needs no separator.", form=2))
+    g["EXAMPLES_4"]["PRINT"].append(X(
+        "Label and string", '10 LET N$ = "ANN"\n20 PRINT "HELLO" N$\n30 END', "HELLO ANN",
+        "A label followed directly by a string variable needs no separator.", form=2))
+    g["EXAMPLES_C"]["PRINT"].insert(0, X(
+        "Items on a card", "10 PRINT 1, 2\n20 END", " 1             2",
+        "A comma moves the second number to the next zone of 15 columns.", form=1))
+
+
 _apply_captions_20261213()
 _new_examples_20261213()
+_print_forms_20261214()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 ---
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
-scope: syntax forms and actions (the translator), data/variable/parameter types, truth values, line numbers, the syntax tree and its node kinds; columns are in schema.sql
+scope: syntax forms and actions (the translator), formulaic parameter names pointer, the syntax tree and its node kinds; types, parameters and returned value are in parameter-types-and-returns.md; columns are in schema.sql
 status: stable
 last_review: 2026-12-06
 cap: 15 KB
@@ -20,26 +20,13 @@ cap: 15 KB
 - **Substrings** (decision, 2026-11-27): extracting a substring is `STR_SUBSTRING` in every dialect (FX-700P MID, Apple I `A$(m,n)`, later Spectrum and Atari); `STR_ASSIGN_FROM` is the Apple I assignment `A$(m) = ...` (characters from m replaced).
 - **Parentheses** have the action `OP_GROUP` ("Evaluate first (parentheses)", group Mathematics), so the `( )` entries of every dialect have an action.
 
-## Types and parameters
-
-**Data type, variable type and parameter type are three different things.**
-
-- **Data type** (`data_type`, follows the layers): the values; suffix, type class, minimum, maximum, `max_length`, precision, bytes. **The limit that depends on the type comes from here** and is not repeated in the statements. ZX80: integer [-32768, 32767]; string of any length, empty included.
-- **Variable type** (`variable_kind`, follows the layers): the variables, which also differ in memory representation. Data type, number of dimensions (0 = scalar), naming rule in words and as an optional regular expression (`name_pattern`), **maximum length** (`max_name_length`: 0 = no limit) and **significant characters** (`significant_chars`: 0 = all) without the type suffix (some dialects accept names of any length but only the first characters count, others count every character but limit the length; NULL = not entered), examples. Memory layout: `variable_layout_field`. ZX80: numeric variable (letter followed by letters or digits, no length limit, all significant: `A`, `PIPPO24`), string variable (one letter + `$`, maximum length 1), numeric array (one letter, one dimension: `B(5)`), loop control variable (one letter). The type of variables fixed by suffix or DEFxxx declarations: `variable-types-and-base-marks.md`.
-- **Parameter type** (`parameter_kind`, follows the layers): what can be written for a parameter: a nature (LITERAL, EXPRESSION, CONDITION, VARIABLE, ARRAY_NAME, ARRAY_ELEMENT, FREE_TEXT, STATEMENT) plus a type class (literals, expressions, conditions) or a variable type (names; empty = any variable). ZX80 has 12: numeric literal, string literal, numeric expression, string expression, numeric variable name, string variable name, numeric array name (`B`), numeric array element (`B(3)`), loop control variable name, free text (after REM), statement (after THEN), condition (after IF). A dialect that writes the array name with empty parentheses (`B()`) is to be handled when entered. A parameter kind belongs to a layer or to a firmware (`firmware.md`).
-- `type_class` (6 rows: NUMERIC, INTEGER, REAL, STRING, BOOLEAN, ANY): shared by all dialects, does not follow the layers; used by data types and parameter types.
-- **Truth values**: a few dialects have a native **boolean** type (type class BOOLEAN, values TRUE/FALSE); most give numbers a boolean reading. Three dialect features with fixed codes (they follow the layers): `TRUE_VALUE` (value of a true comparison: -1 in many dialects, 1 in others), `FALSE_VALUE` = 0, `TRUTH_TEST` (how a value used as a condition is read; `NONZERO`: true if not 0). Some rare dialects read the empty string as false. ZX80: -1, 0, `NONZERO`; AND, OR and NOT work bit by bit, so NOT 1 = -2 is true.
-- **Condition**: parameter type with nature CONDITION, for the places where a value is reduced to a truth value (after IF); usually a relational expression whose terms can be strings (`A$="Y"`). ZX80: numeric condition, read with the truth test.
-- To check when BBC BASIC is entered: TRUE and FALSE are keywords that behave like functions without arguments (-1 and 0) and cannot be assigned: `TRUE=5` is a relational expression.
-- The parameter type is set on each **PARAMETER node** (`syntax_node.parameter_kind_id`), not on the parameter: a parameter that accepts several types is a choice of nodes pointing to the same parameter (LET: numeric variable or array element = numeric expression, or string variable = string expression). When rendering, choices that look the same are written once (`LET variable = expression`). The node has no parameter type only when the parameter is a construct.
-- A parameter can be a **construct** (`construct_type_id`). **A form returns a concrete type** (`syntax_form.return_type_id`, with minimum and maximum: SIN -> real, from -1 to 1).
-- `parameter`: `conversion` (NONE / TRUNCATE / ROUND), `table_kind_id` (e.g. COLORS), `error_code` (only the error given for a value that is **not allowed** for that parameter; errors due to the context, like ZX80 INPUT used as a command, go in `entry_error`: `fixed-tables.md`), `missing_line` for line numbers. The site shows the error as the dialect defines it (ZX80 NEXT: error 1 `1/n`).
-- **Line numbers**: the rules depend on the dialect and even on the statement (compare GOTO and LIST in Commodore BASIC). `parameter.missing_line` says what happens when the line does not exist: `NEXT_LINE` (the next existing line is used: ZX80 GO TO, GO SUB, RUN, LIST) or `ERROR`. The range of program line numbers is a dialect feature (ZX80: 1-9999, line 0 is an error); stricter ranges of a parameter go in `parameter_limit`.
-- `parameter_limit`: limits imposed by the statement, inclusive or exclusive bounds (RND: from 0 inclusive to 1 exclusive), optional `machine_id` (PLOT: screen size) and notes for limits that depend on the context (SCREEN mode). `allowed_value`: discrete, non-contiguous values.
-
 ## Formulaic parameter names
 
 See docs/schema/formulaic-parameters.md (rule of 2026-12-13): names and descriptions fixed for the statements and functions that mean the same in every dialect.
+
+## Types, parameters and returned value
+
+See docs/schema/parameter-types-and-returns.md (data and parameter types, truth values, parameters and limits, the line "Returns:").
 
 ## Syntax tree
 

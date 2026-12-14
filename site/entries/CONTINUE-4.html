@@ -6,8 +6,8 @@
 <title>CONTINUE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -52,7 +52,7 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="kw">CONTINUE</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>p. Appendix II</span></a>, p. Appendix II:
+  <p class="manual">In the manual <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>Appendix II</span></a>, Appendix II:
     <code>CONTINUE</code>
 </p>
 
@@ -97,11 +97,10 @@
 
 
 <h2>Errors</h2>
-<p class="note"><span class="tag warning">errors not recorded</span></p>
-
+<p class="note">This statement cannot cause errors.</p>
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Program in memory<br><small>action FLOW_CONTINUE</small></td>
@@ -115,7 +114,7 @@
 <h2>Examples</h2>
 <figure class="example">
   <h4>CONTINUE in a program</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> &quot;LINE1&quot;
 20 <b class="kw">PRINT</b> &quot;LINE2&quot;
 30 <b class="kw">CONTINUE</b>
@@ -125,21 +124,21 @@
 </figure>
 <figure class="example">
   <h4>CONTINUE after that run</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></small></p>
   <pre class="listing"><b class="kw">CONTINUE</b></pre>
 <pre class="dialogue"><code class="typed">CONTINUE</code>
 <samp class="answer">A screen full of LINE2.</samp></pre><figcaption>Typed after the previous example: the system variable still holds the line of the last interruption.</figcaption>
 </figure>
 <figure class="example">
   <h4>RUN after that run</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></small></p>
   <pre class="listing"><b class="kw">RUN</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
 <samp class="answer">LINE1 once, then LINE2 until the screen is full.</samp></pre><figcaption>Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.</figcaption>
 </figure>
 <figure class="example">
   <h4>Resume after STOP</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/SINCLAIR_ZX80_4K.html">Sinclair ZX80 BASIC (4K)</a></small></p>
   <pre class="listing">10 <b class="kw">STOP</b>
 20 <b class="kw">PRINT</b> &quot;AGAIN&quot;
 <b class="kw">RUN</b>
@@ -165,8 +164,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

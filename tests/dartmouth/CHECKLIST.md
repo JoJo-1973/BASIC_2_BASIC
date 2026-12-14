@@ -15,6 +15,7 @@ SUMMARY: FAIL 2, NOT TESTABLE 8, OBSERVED 228, PASS 52
 | T006 | 1: READ #1 | Data for several runs | (observation) | 1.23 2.14377 / -.2345 .276595 / 12.3 1999.86 / 1.00000 E-17 -1.00000 E-17 / 123456815 1.88168 E 24 / OUT OF DATA IN 10 | OBSERVED |
 | T007 | 1: RND #1 | Three random numbers | (observation) | .746478 .196324 4.12519 E-2 | OBSERVED |
 | T008 | 1: ↑ #1 | Power of a negative number | 8 | -8 | FAIL |
+| T291 | 2: PRINT #5 | Label and value | TOTAL = 7 | - | NOT RUN |
 | T009 | 3: INPUT #1 | Ask for two numbers | (observation) | ? 2,5 / 7 | OBSERVED |
 | T010 | 3: RESTORE #1 | Read the data twice | 1 2 1 | ILLEGAL INSTRUCTION IN 20 | NOT TESTABLE |
 | T011 | 3: SGN #1 | Signs | -1 0 1 | SQUARE ROOT OF NEGATIVE NUMBER IN 10 / 2.23607 0 1.73205 | NOT TESTABLE |
@@ -22,8 +23,16 @@ SUMMARY: FAIL 2, NOT TESTABLE 8, OBSERVED 228, PASS 52
 | T013 | 3: MAT PRINT #1 | Packed | (observation) | ILLEGAL INSTRUCTION IN 20 / ILLEGAL INSTRUCTION IN 30 | OBSERVED |
 | T014 | 3: MAT #1 | Product | 1 2 / 3 4 | ILLEGAL INSTRUCTION IN 20 / ILLEGAL INSTRUCTION IN 30 / ILLEGAL INSTRUCTION IN 40 | NOT TESTABLE |
 | T015 | 3: MAT #2 | Inverse | .5 0 / 0 .25 | ILLEGAL INSTRUCTION IN 20 / ILLEGAL INSTRUCTION IN 30 / ILLEGAL INSTRUCTION IN 40 | NOT TESTABLE |
+| T292 | 3: MAT #3 | Sum | 11 22 /  / 33 44 | - | NOT RUN |
+| T293 | 3: MAT #4 | Difference | 9 18 /  / 27 36 | - | NOT RUN |
+| T294 | 3: MAT #5 | Multiple | 2 4 /  / 6 8 | - | NOT RUN |
+| T295 | 3: MAT #6 | Zero matrix | 0 0 0 /  / 0 0 0 | - | NOT RUN |
+| T296 | 3: MAT #7 | Ones | 1 1 /  / 1 1 | - | NOT RUN |
+| T297 | 3: MAT #8 | Identity | 1 0 0 /  / 0 1 0 /  / 0 0 1 | - | NOT RUN |
+| T298 | 3: MAT #9 | Transpose | 1 4 /  / 2 5 /  / 3 6 | - | NOT RUN |
 | T016 | 3: INT #1 | Floor | 7 -3 | 7 -2 | NOT TESTABLE |
 | T017 | 3: - #1 | Minus after the power | -9 | 9 | NOT TESTABLE |
+| T299 | 3: - #2 | Subtraction | -3 | - | NOT RUN |
 | T018 | 3: / #1 | Division by zero | DIVISION BY ZERO IN 10 | 1 | NOT TESTABLE |
 | T019 | E1 LET: ILLEGAL_VARIABLE | LET: ILLEGAL VARIABLE | ILLEGAL VARIABLE IN 10 | ILLEGAL VARIABLE IN 10 | PASS |
 | T020 | E1 LET: INCORRECT_FORMAT | LET: INCORRECT FORMAT | INCORRECT FORMAT IN 10 | INCORRECT FORMAT IN 10 | PASS |
@@ -262,7 +271,7 @@ SUMMARY: FAIL 2, NOT TESTABLE 8, OBSERVED 228, PASS 52
 | T253 | R2 DIM long: 1900 | DIM 1900, program of 42 lines | (observation) | 1 (x40) | OBSERVED |
 | T254 | R2 DIM long: 1940 | DIM 1940, program of 42 lines | (observation) | 1 (x40) | OBSERVED |
 | T255 | R2 DIM long: 1960 | DIM 1960, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
-| T256 | R2 DIM long: 1980 | DIM 1980, program of 42 lines | (observation) | (nothing printed) | OBSERVED |
+| T256 | R2 DIM long: 1980 | DIM 1980, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
 | T257 | R2 DIM long: 2000 | DIM 2000, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
 | T258 | R2 DIM long: 2020 | DIM 2020, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
 | T259 | R2 DIM long: 2040 | DIM 2040, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
@@ -297,3 +306,210 @@ SUMMARY: FAIL 2, NOT TESTABLE 8, OBSERVED 228, PASS 52
 | T288 | R5 DIM long: 1957 | DIM 1957, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
 | T289 | R5 DIM long: 1958 | DIM 1958, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
 | T290 | R5 DIM long: 1959 | DIM 1959, program of 42 lines | (observation) | CUT PROGRAM OR DIMS. | OBSERVED |
+| T300 | S1 DIM long: 2041 | DIM 2041 in a 42-line program | (observation) | - | NOT RUN |
+| T301 | S1 DIM long: 2050 | DIM 2050 in a 42-line program | (observation) | - | NOT RUN |
+| T302 | S1 DIM long: 2060 | DIM 2060 in a 42-line program | (observation) | - | NOT RUN |
+| T303 | S1 DIM long: 2064 | DIM 2064 in a 42-line program | (observation) | - | NOT RUN |
+| T304 | S1 DIM long: 2068 | DIM 2068 in a 42-line program | (observation) | - | NOT RUN |
+| T305 | S1 DIM long: 2069 | DIM 2069 in a 42-line program | (observation) | - | NOT RUN |
+| T306 | S1 DIM long: 2070 | DIM 2070 in a 42-line program | (observation) | - | NOT RUN |
+| T307 | S1 DIM long: 2100 | DIM 2100 in a 42-line program | (observation) | - | NOT RUN |
+| T308 | S2 DIM 10 extra lines: 2030 | DIM 2030 with 10 lines added | (observation) | - | NOT RUN |
+| T309 | S2 DIM 10 extra lines: 2031 | DIM 2031 with 10 lines added | (observation) | - | NOT RUN |
+| T310 | S2 DIM 10 extra lines: 2032 | DIM 2032 with 10 lines added | (observation) | - | NOT RUN |
+| T311 | S2 DIM 10 extra lines: 2033 | DIM 2033 with 10 lines added | (observation) | - | NOT RUN |
+| T312 | S2 DIM 10 extra lines: 2034 | DIM 2034 with 10 lines added | (observation) | - | NOT RUN |
+| T313 | S2 DIM 10 extra lines: 2035 | DIM 2035 with 10 lines added | (observation) | - | NOT RUN |
+| T314 | S2 DIM 10 extra lines: 2036 | DIM 2036 with 10 lines added | (observation) | - | NOT RUN |
+| T315 | S2 DIM 10 extra lines: 2037 | DIM 2037 with 10 lines added | (observation) | - | NOT RUN |
+| T316 | S2 DIM 10 extra lines: 2038 | DIM 2038 with 10 lines added | (observation) | - | NOT RUN |
+| T472 | S2 DIM 80 extra lines: 1816 | DIM 1816 with 80 lines added | (observation) | - | NOT RUN |
+| T473 | S2 DIM 80 extra lines: 1817 | DIM 1817 with 80 lines added | (observation) | - | NOT RUN |
+| T474 | S2 DIM 80 extra lines: 1818 | DIM 1818 with 80 lines added | (observation) | - | NOT RUN |
+| T475 | S2 DIM 80 extra lines: 1819 | DIM 1819 with 80 lines added | (observation) | - | NOT RUN |
+| T476 | S2 DIM 80 extra lines: 1820 | DIM 1820 with 80 lines added | (observation) | - | NOT RUN |
+| T477 | S2 DIM 80 extra lines: 1821 | DIM 1821 with 80 lines added | (observation) | - | NOT RUN |
+| T478 | S2 DIM 80 extra lines: 1822 | DIM 1822 with 80 lines added | (observation) | - | NOT RUN |
+| T479 | S2 DIM 80 extra lines: 1823 | DIM 1823 with 80 lines added | (observation) | - | NOT RUN |
+| T480 | S2 DIM 80 extra lines: 1824 | DIM 1824 with 80 lines added | (observation) | - | NOT RUN |
+| T317 | S2 DIM 80 extra lines: 1825 | DIM 1825 with 80 lines added | (observation) | - | NOT RUN |
+| T318 | S2 DIM 80 extra lines: 1826 | DIM 1826 with 80 lines added | (observation) | - | NOT RUN |
+| T319 | S2 DIM 80 extra lines: 1827 | DIM 1827 with 80 lines added | (observation) | - | NOT RUN |
+| T320 | S2 DIM 80 extra lines: 1828 | DIM 1828 with 80 lines added | (observation) | - | NOT RUN |
+| T321 | S2 DIM 80 extra lines: 1829 | DIM 1829 with 80 lines added | (observation) | - | NOT RUN |
+| T322 | S2 DIM 80 extra lines: 1830 | DIM 1830 with 80 lines added | (observation) | - | NOT RUN |
+| T323 | S2 DIM 80 extra lines: 1831 | DIM 1831 with 80 lines added | (observation) | - | NOT RUN |
+| T324 | S2 DIM 80 extra lines: 1832 | DIM 1832 with 80 lines added | (observation) | - | NOT RUN |
+| T325 | S2 DIM 80 extra lines: 1833 | DIM 1833 with 80 lines added | (observation) | - | NOT RUN |
+| T481 | S2 DIM 160 extra lines: 1576 | DIM 1576 with 160 lines added | (observation) | - | NOT RUN |
+| T482 | S2 DIM 160 extra lines: 1577 | DIM 1577 with 160 lines added | (observation) | - | NOT RUN |
+| T483 | S2 DIM 160 extra lines: 1578 | DIM 1578 with 160 lines added | (observation) | - | NOT RUN |
+| T484 | S2 DIM 160 extra lines: 1579 | DIM 1579 with 160 lines added | (observation) | - | NOT RUN |
+| T485 | S2 DIM 160 extra lines: 1580 | DIM 1580 with 160 lines added | (observation) | - | NOT RUN |
+| T486 | S2 DIM 160 extra lines: 1581 | DIM 1581 with 160 lines added | (observation) | - | NOT RUN |
+| T487 | S2 DIM 160 extra lines: 1582 | DIM 1582 with 160 lines added | (observation) | - | NOT RUN |
+| T488 | S2 DIM 160 extra lines: 1583 | DIM 1583 with 160 lines added | (observation) | - | NOT RUN |
+| T489 | S2 DIM 160 extra lines: 1584 | DIM 1584 with 160 lines added | (observation) | - | NOT RUN |
+| T490 | S2 DIM 160 extra lines: 1585 | DIM 1585 with 160 lines added | (observation) | - | NOT RUN |
+| T491 | S2 DIM 160 extra lines: 1586 | DIM 1586 with 160 lines added | (observation) | - | NOT RUN |
+| T492 | S2 DIM 160 extra lines: 1587 | DIM 1587 with 160 lines added | (observation) | - | NOT RUN |
+| T493 | S2 DIM 160 extra lines: 1588 | DIM 1588 with 160 lines added | (observation) | - | NOT RUN |
+| T494 | S2 DIM 160 extra lines: 1589 | DIM 1589 with 160 lines added | (observation) | - | NOT RUN |
+| T495 | S2 DIM 160 extra lines: 1590 | DIM 1590 with 160 lines added | (observation) | - | NOT RUN |
+| T326 | S2 DIM 160 extra lines: 1591 | DIM 1591 with 160 lines added | (observation) | - | NOT RUN |
+| T327 | S2 DIM 160 extra lines: 1592 | DIM 1592 with 160 lines added | (observation) | - | NOT RUN |
+| T328 | S2 DIM 160 extra lines: 1593 | DIM 1593 with 160 lines added | (observation) | - | NOT RUN |
+| T329 | S2 DIM 160 extra lines: 1594 | DIM 1594 with 160 lines added | (observation) | - | NOT RUN |
+| T330 | S2 DIM 160 extra lines: 1595 | DIM 1595 with 160 lines added | (observation) | - | NOT RUN |
+| T331 | S2 DIM 160 extra lines: 1596 | DIM 1596 with 160 lines added | (observation) | - | NOT RUN |
+| T332 | S2 DIM 160 extra lines: 1597 | DIM 1597 with 160 lines added | (observation) | - | NOT RUN |
+| T333 | S2 DIM 160 extra lines: 1598 | DIM 1598 with 160 lines added | (observation) | - | NOT RUN |
+| T334 | S2 DIM 160 extra lines: 1599 | DIM 1599 with 160 lines added | (observation) | - | NOT RUN |
+| T335 | S3 DIM 2-D: A(19,102) | DIM A(19,102): 2060 elements | (observation) | - | NOT RUN |
+| T336 | S3 DIM 2-D: A(42,47) | DIM A(42,47): 2064 elements | (observation) | - | NOT RUN |
+| T337 | S3 DIM 2-D: A(34,58) | DIM A(34,58): 2065 elements | (observation) | - | NOT RUN |
+| T338 | S3 DIM 2-D: A(43,46) | DIM A(43,46): 2068 elements | (observation) | - | NOT RUN |
+| T339 | S4 IF relation: <= | IF with the relation '<=' | (observation) | - | NOT RUN |
+| T340 | S4 IF relation: >= | IF with the relation '>=' | (observation) | - | NOT RUN |
+| T341 | S4 IF relation: <> | IF with the relation '<>' | (observation) | - | NOT RUN |
+| T342 | S4 IF relation: =< | IF with the relation '=<' | (observation) | - | NOT RUN |
+| T343 | S4 IF relation: => | IF with the relation '=>' | (observation) | - | NOT RUN |
+| T344 | S4 IF relation: >< | IF with the relation '><' | (observation) | - | NOT RUN |
+| T345 | S4 IF relation: < = | IF with the relation '< =' | (observation) | - | NOT RUN |
+| T346 | S4 IF relation: > = | IF with the relation '> =' | (observation) | - | NOT RUN |
+| T347 | S4 IF relation: < > | IF with the relation '< >' | (observation) | - | NOT RUN |
+| T348 | S4 IF relation: = < | IF with the relation '= <' | (observation) | - | NOT RUN |
+| T349 | S4 IF relation: = > | IF with the relation '= >' | (observation) | - | NOT RUN |
+| T350 | S4 IF relation: > < | IF with the relation '> <' | (observation) | - | NOT RUN |
+| T372 | S5 INPUT answer: empty line | INPUT answered with empty line | (observation) | - | NOT RUN |
+| T373 | S5 INPUT answer: comma | INPUT answered with comma | (observation) | - | NOT RUN |
+| T374 | S5 INPUT answer: 1,2 | INPUT answered with 1,2 | (observation) | - | NOT RUN |
+| T375 | S5 INPUT answer: point | INPUT answered with point | (observation) | - | NOT RUN |
+| T376 | S5 INPUT answer: 1.2.3 | INPUT answered with 1.2.3 | (observation) | - | NOT RUN |
+| T377 | S5 INPUT answer: E5 | INPUT answered with E5 | (observation) | - | NOT RUN |
+| T378 | S5 INPUT answer: --1 | INPUT answered with --1 | (observation) | - | NOT RUN |
+| T379 | S5 INPUT answer: 1E | INPUT answered with 1E | (observation) | - | NOT RUN |
+| T380 | S5 INPUT answer: plus | INPUT answered with plus | (observation) | - | NOT RUN |
+| T381 | S5 INPUT answer: 12ABC | INPUT answered with 12ABC | (observation) | - | NOT RUN |
+| T351 | S6 Overflow: 1E38 squared | Computed overflow | (observation) | - | NOT RUN |
+| T352 | S6 Underflow: 1E-38 squared | Computed underflow | (observation) | - | NOT RUN |
+| T353 | S6 Power: 2^255 and 2^256 | Large powers | (observation) | - | NOT RUN |
+| T354 | S7 REM: at line 1 | REM as line 1 | (observation) | - | NOT RUN |
+| T355 | S7 REM: empty | REM with no text | (observation) | - | NOT RUN |
+| T356 | S7 REM: last before END | REM just before END | (observation) | - | NOT RUN |
+| T357 | S7 REM: 70 characters | REM with 70 characters | (observation) | - | NOT RUN |
+| T358 | S7 REM: jump target | GO TO a REM line | (observation) | - | NOT RUN |
+| T359 | S8 STOP: as first line | STOP as line 1 | (observation) | - | NOT RUN |
+| T360 | S8 STOP: before END | STOP in the middle | (observation) | - | NOT RUN |
+| T361 | S8 STOP: in a subroutine | STOP inside a GOSUB | (observation) | - | NOT RUN |
+| T362 | S8 STOP: no END reached | STOP only | (observation) | - | NOT RUN |
+| T363 | S9 RND: argument 0 | RND(0) | (observation) | - | NOT RUN |
+| T364 | S9 RND: negative argument | RND(-1) | (observation) | - | NOT RUN |
+| T365 | S9 RND: huge argument | RND(1E10) | (observation) | - | NOT RUN |
+| T366 | S9 RND: undefined variable | RND(X), X never assigned | (observation) | - | NOT RUN |
+| T367 | S9 RND: expression | RND(2*3-6) | (observation) | - | NOT RUN |
+| T368 | S9 RESTORE: no DATA | RESTORE with no DATA | (observation) | - | NOT RUN |
+| T369 | S9 RESTORE: as line 1 | RESTORE as line 1 | (observation) | - | NOT RUN |
+| T370 | S9 RESTORE: then READ twice | RESTORE rereads the list | (observation) | - | NOT RUN |
+| T371 | S9 RESTORE: after the end of DATA | RESTORE then one READ too many | (observation) | - | NOT RUN |
+| T382 | U1 GO TO line 1 | GO TO with line number 1 (min) | (observation) | - | NOT RUN |
+| T383 | U1 GO TO line 0 | GO TO with line number 0 (below min) | (observation) | - | NOT RUN |
+| T384 | U1 GO TO line 99999 | GO TO with line number 99999 (max) | (observation) | - | NOT RUN |
+| T385 | U1 GO TO line 100000 | GO TO with line number 100000 (above max) | (observation) | - | NOT RUN |
+| T386 | U1 GOSUB line 1 | GOSUB with line number 1 (min) | (observation) | - | NOT RUN |
+| T387 | U1 GOSUB line 0 | GOSUB with line number 0 (below min) | (observation) | - | NOT RUN |
+| T388 | U1 GOSUB line 99999 | GOSUB with line number 99999 (max) | (observation) | - | NOT RUN |
+| T389 | U1 GOSUB line 100000 | GOSUB with line number 100000 (above max) | (observation) | - | NOT RUN |
+| T390 | U1 IF...THEN line 1 | IF...THEN with line number 1 (min) | (observation) | - | NOT RUN |
+| T391 | U1 IF...THEN line 0 | IF...THEN with line number 0 (below min) | (observation) | - | NOT RUN |
+| T392 | U1 IF...THEN line 99999 | IF...THEN with line number 99999 (max) | (observation) | - | NOT RUN |
+| T393 | U1 IF...THEN line 100000 | IF...THEN with line number 100000 (above max) | (observation) | - | NOT RUN |
+| T394 | U2 relation as a value: = | PRINT 1 = 1 | (observation) | - | NOT RUN |
+| T395 | U2 relation as a value: <> | PRINT 1 <> 1 | (observation) | - | NOT RUN |
+| T396 | U2 relation as a value: > | PRINT 1 > 1 | (observation) | - | NOT RUN |
+| T397 | U2 relation as a value: >= | PRINT 1 >= 1 | (observation) | - | NOT RUN |
+| T398 | U2 relation as a value: < | PRINT 1 < 1 | (observation) | - | NOT RUN |
+| T399 | U2 relation as a value: <= | PRINT 1 <= 1 | (observation) | - | NOT RUN |
+| T400 | U3 SIN extremes | SIN at the ends of its range | (observation) | - | NOT RUN |
+| T401 | U3 COS extremes | COS at the ends of its range | (observation) | - | NOT RUN |
+| T402 | U3 ABS extremes | ABS at the ends of its range | (observation) | - | NOT RUN |
+| T403 | U3 RND extremes | RND at the ends of its range | (observation) | - | NOT RUN |
+| T404 | U3 SGN extremes | SGN at the ends of its range | (observation) | - | NOT RUN |
+| T405 | U3 SQR extremes | SQR at the ends of its range | (observation) | - | NOT RUN |
+| T406 | U3 EXP extremes | EXP at the ends of its range | (observation) | - | NOT RUN |
+| T407 | V1 ABS: ILLEGAL_FORMULA | ABS: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T408 | V2 ABS: UNDEFINED_FUNCTION | ABS: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T409 | V1 ATN: ILLEGAL_FORMULA | ATN: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T410 | V2 ATN: UNDEFINED_FUNCTION | ATN: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T411 | V1 COS: ILLEGAL_FORMULA | COS: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T412 | V2 COS: UNDEFINED_FUNCTION | COS: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T413 | V1 EXP: ILLEGAL_FORMULA | EXP: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T414 | V2 EXP: UNDEFINED_FUNCTION | EXP: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T415 | V1 INT: ILLEGAL_FORMULA | INT: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T416 | V2 INT: UNDEFINED_FUNCTION | INT: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T417 | V1 LOG: ILLEGAL_FORMULA | LOG: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T418 | V2 LOG: UNDEFINED_FUNCTION | LOG: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T419 | V1 RND: ILLEGAL_FORMULA | RND: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T420 | V2 RND: UNDEFINED_FUNCTION | RND: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T421 | V1 SIN: ILLEGAL_FORMULA | SIN: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T422 | V2 SIN: UNDEFINED_FUNCTION | SIN: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T423 | V1 SGN: ILLEGAL_FORMULA | SGN: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T424 | V2 SGN: UNDEFINED_FUNCTION | SGN: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T425 | V1 SQR: ILLEGAL_FORMULA | SQR: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T426 | V2 SQR: UNDEFINED_FUNCTION | SQR: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T427 | V1 TAN: ILLEGAL_FORMULA | TAN: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T428 | V2 TAN: UNDEFINED_FUNCTION | TAN: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T429 | V1 +: ILLEGAL_FORMULA | +: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T430 | V2 +: UNDEFINED_FUNCTION | +: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T431 | V1 -: ILLEGAL_FORMULA | -: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T432 | V2 -: UNDEFINED_FUNCTION | -: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T433 | V1 *: ILLEGAL_FORMULA | *: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T434 | V2 *: UNDEFINED_FUNCTION | *: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T435 | V1 /: ILLEGAL_FORMULA | /: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T436 | V2 /: UNDEFINED_FUNCTION | /: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T437 | V1 =: ILLEGAL_FORMULA | =: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T438 | V2 =: UNDEFINED_FUNCTION | =: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T439 | V1 <>: ILLEGAL_FORMULA | <>: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T440 | V2 <>: UNDEFINED_FUNCTION | <>: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T441 | V1 <: ILLEGAL_FORMULA | <: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T442 | V2 <: UNDEFINED_FUNCTION | <: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T443 | V1 <=: ILLEGAL_FORMULA | <=: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T444 | V2 <=: UNDEFINED_FUNCTION | <=: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T445 | V1 >: ILLEGAL_FORMULA | >: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T446 | V2 >: UNDEFINED_FUNCTION | >: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T447 | V1 >=: ILLEGAL_FORMULA | >=: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T448 | V2 >=: UNDEFINED_FUNCTION | >=: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T449 | V1 ( ): ILLEGAL_FORMULA | ( ): ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T450 | V2 ( ): UNDEFINED_FUNCTION | ( ): UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T451 | V1 PRINT: ILLEGAL_FORMULA | PRINT: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T452 | V2 PRINT: UNDEFINED_FUNCTION | PRINT: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T453 | V1 LET: ILLEGAL_FORMULA | LET: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T454 | V2 LET: UNDEFINED_FUNCTION | LET: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T455 | V1 DEF: ILLEGAL_FORMULA | DEF: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T456 | V2 DEF: UNDEFINED_FUNCTION | DEF: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T457 | V1 FOR...TO...STEP: ILLEGAL_FORMULA | FOR...TO...STEP: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T458 | V2 FOR...TO...STEP: UNDEFINED_FUNCTION | FOR...TO...STEP: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T459 | V1 FN: ILLEGAL_FORMULA | FN: ILLEGAL_FORMULA | (observation) | - | NOT RUN |
+| T460 | V2 FN: UNDEFINED_FUNCTION | FN: UNDEFINED_FUNCTION | (observation) | - | NOT RUN |
+| T461 | V3 *: OVERFLOW | *: OVERFLOW | (observation) | - | NOT RUN |
+| T462 | V3 +: OVERFLOW | +: OVERFLOW | (observation) | - | NOT RUN |
+| T463 | V3 -: OVERFLOW | -: OVERFLOW | (observation) | - | NOT RUN |
+| T464 | V3 /: OVERFLOW | /: OVERFLOW | (observation) | - | NOT RUN |
+| T465 | V3 *: UNDERFLOW | *: UNDERFLOW | (observation) | - | NOT RUN |
+| T466 | V3 /: UNDERFLOW | /: UNDERFLOW | (observation) | - | NOT RUN |
+| T467 | V3 +: UNDERFLOW | +: UNDERFLOW | (observation) | - | NOT RUN |
+| T468 | V3 -: UNDERFLOW | -: UNDERFLOW | (observation) | - | NOT RUN |
+| T469 | V4 DATA: ILLEGAL_CONSTANT | DATA: ILLEGAL_CONSTANT | (observation) | - | NOT RUN |
+| T470 | V4 IF...THEN: ILLEGAL_RELATION | IF...THEN: ILLEGAL_RELATION | (observation) | - | NOT RUN |
+| T471 | V4 LET: SUBSCRIPT_ERROR | LET: SUBSCRIPT_ERROR | (observation) | - | NOT RUN |
+| T496 | W1 no END: one-digit line number | Without END: one-digit line number | (observation) | - | NOT RUN |
+| T497 | W2 no END: three-digit line number | Without END: three-digit line number | (observation) | - | NOT RUN |
+| T498 | W3 no END: two lines | Without END: two lines | (observation) | - | NOT RUN |
+| T499 | W4 no END: three lines | Without END: three lines | (observation) | - | NOT RUN |
+| T500 | W5 no END: one character after the number | Without END: one character after the number | (observation) | - | NOT RUN |
+| T501 | W6 no END: a line with only the number (a file line: may be read as a deletion) | Without END: a line with only the number (a file line: may be read as a deletion) | (observation) | - | NOT RUN |
+| T502 | W7 no END: a long last line (60 characters after REM) | Without END: a long last line (60 characters after REM) | (observation) | - | NOT RUN |
+| T503 | W8 no END: as T052 with 3 trailing blanks | Without END: as T052 with 3 trailing blanks | (observation) | - | NOT RUN |
+| T504 | W9 no END: one wrong line in the middle | Without END: one wrong line in the middle | (observation) | - | NOT RUN |
+| T505 | W10 no END: line numbers not increasing | Without END: line numbers not increasing | (observation) | - | NOT RUN |
+| T506 | W11 no END: END is not the last line | Without END: END is not the last line | (observation) | - | NOT RUN |

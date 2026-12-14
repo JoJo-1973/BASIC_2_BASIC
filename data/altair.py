@@ -35,7 +35,7 @@ TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOO
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
 OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
                   "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
-EVIDENCE = "INFERRED"             # every row of this file: read from the disassembly
+EVIDENCE = "INFERRED"             # every row of this file: read from the disassembly [1]
 
 # ---------------------------------------------------------------------
 # Sources
@@ -245,11 +245,11 @@ FEATURES = [
     ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False,
      "`<`, `=` and `>` are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs "
      "their bit masks (01H, 02H, 04H, table at 004EH), so `<=`, `>=` and `<>` are sequences of two tokens. Same loop in 8K "
-     "2.0 (FRMEVL, 09A9H). Read from the disassembly, not tested."),
+     "2.0 (FRMEVL, 09A9H). Read from the disassembly [1], not tested."),
     ("RELATIONAL_REVERSED", "Yes", False,
      "`=<`, `=>` and `><` give the same masks as the normal forms, because the order does not matter. Spaces between the "
      "characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters "
-     "(`<<` is `<`) and `<=>`, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly, not "
+     "(`<<` is `<`) and `<=>`, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly [1], not "
      "tested."),
     ("INTEGER_CONVERSION", "Rounding down (floor)", False,
      "INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON "
@@ -261,6 +261,7 @@ FEATURES = [
     ("VARIABLE_TAB_STOPS", "No", False, None),
     ("ARRAY_BASE", "0", False, "DIM A(n) creates A(0) to A(n)."),
     ("STRING_STORAGE", "None", False, "No string variables: strings exist only as literals in PRINT."),
+    ("STRING_TERMINATOR", "Not applicable", False, "No string variables."),
     ("FOR_STEP", "Yes", False, "Also negative. STEP 0: the loop ends only when the variable equals the limit."),
     ("NEXT_VARIABLE", "Optional", False, "NEXT without a variable closes the innermost loop."),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "Limit and step are stored as values in the frame."),
@@ -439,9 +440,10 @@ def E(name, cat, descr, forms, notes=None, usage=None, diff=None, remove=False):
     return dict(name=name, cat=cat, descr=descr, forms=forms, notes=notes, usage=usage, diff=diff, remove=remove)
 
 
-def F(tree, par=None, actions=(), title=None, ret=None, descr=None, prec=None, op=None, assoc=None):
+def F(tree, par=None, actions=(), title=None, ret=None, descr=None, prec=None, op=None, assoc=None, noret=False):
+    """noret = the word has no returned value (returns_value = 0): the relational signs of 1.0, valid only inside IF."""
     return dict(tree=tree, par=par or {}, actions=list(actions), title=title, ret=ret, descr=descr,
-                prec=prec, op=op, assoc=assoc)
+                prec=prec, op=op, assoc=assoc, noret=noret)
 
 
 LINE = dict(descr="Line number written in digits.", missing_line="ERROR")
@@ -603,14 +605,14 @@ ENTRIES = [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], assoc=LEFT, prec=2, op="ARITHMETIC", ret=FLOAT)]),
     E("( )", "OPERATOR", "Parentheses: the expression inside is evaluated first.", [
         F(S(L("("), P("e", att=True), L(")", att=True)), {"e": dict(descr="Numeric expression.")},
-          [("OP_GROUP", "FULL", None)], op="GROUPING")]),
+          [("OP_GROUP", "FULL", None)], op="GROUPING", ret=FLOAT)]),
 ]
 for _op, _actions, _name in (("<", ["OP_LT", "OP_LE", "OP_NE"], "Less than"), ("=", ["OP_EQ", "OP_LE", "OP_GE"], "Equal"),
                              (">", ["OP_GT", "OP_GE", "OP_NE"], "Greater than")):
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: relational sign, only in IF.", [
         F(binary(_op), {},
           [(a, "FULL" if k == 0 else "PARTIAL", None if k == 0 else "Combined with another sign") for k, a in enumerate(_actions)],
-          op="RELATIONAL", title="In IF")],
+          op="RELATIONAL", title="In IF", noret=True)],
         notes="The three signs can be combined in any order, each one adding a case (bit mask 01 <, 02 =, 04 >). A "
               "comparison has no value outside IF."))
 
@@ -713,7 +715,7 @@ LAYER_TABLES = [
                                    "(stated by the editor), copied from data/dartmouth.py. BASIC has no function to read "
                                    "a key: the codes reach the line editor of INPUT and of direct mode, which uses "
                                    "[[RETURN]], [[SHIFT]] + [[O]] (back arrow, delete) and [[SHIFT]] + [[P]] (@, cancel the line)."),
-    ("CONTROL_STRUCTURES", "PARTIAL", "FOR and GOSUB (the only control structures of 1.0), read from the disassembly; not "
+    ("CONTROL_STRUCTURES", "PARTIAL", "FOR and GOSUB (the only control structures of 1.0), read from the disassembly [1]; not "
                                       "tested on an emulator and not checked against a manual."),
     ("ERRORS", "COMPLETE", "Printed as `?` + code + ` ERROR IN ` + line number after a new line, e.g. {{?SN ERROR IN 10}} "
                            "(table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 "
@@ -722,8 +724,8 @@ LAYER_TABLES = [
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal "
                                         "precedences from left to right; the unary minus applies to its operand first. "
                                         "Relational signs only in IF."),
-    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly (routine at 0882H)."),
-    ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly (line entry at 0222H, relinking at 0283H)."),
+    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [1] (routine at 0882H)."),
+    ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly [1] (line entry at 0222H, relinking at 0283H)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound statements."),
 ]
 MACHINE_TABLES = [
@@ -921,32 +923,39 @@ DIALECTS = [(DIALECT, [LAYER])]
 # ---------------------------------------------------------------------
 # Rules of the site (docs/site: A7, A8, A14, A16, A17), applied when the entries are written
 # ---------------------------------------------------------------------
-# A8: formulaic parameter names (docs/schema/syntax-forms-types-tree.md) and descriptions: {entry: {old name: new name}}
+# A8: formulaic parameter names and descriptions (docs/schema/formulaic-parameters.md, 2026-12-13).
+# PAR_RENAME: {entry: {old name: new name}}
+EXPR = "Numeric expression the function is applied to."
 PAR_RENAME = {
-    "RUN": {"n": "line"}, "LIST": {"n": "line"}, "GOTO": {"n": "line"}, "GOSUB": {"n": "line"},
-    "IF...THEN": {"n": "line"}, "ON...GOTO": {"n": "line_list"}, "ON...GOSUB": {"n": "line_list"},
-    "FOR...TO...STEP": {"variable": "var", "step": "incr"}, "DIM": {"n": "size"}, "NULL": {"n": "count"},
-    "DEF FN": {"parameter": "argument"}, "( )": {"e": "expression"},
+    "RUN": {"n": "line"}, "GOTO": {"n": "line"}, "GOSUB": {"n": "line"}, "LIST": {"n": "first"},
+    "IF...THEN": {"n": "line", "a": "left", "b": "right"}, "ON...GOTO": {"n": "line_list"}, "ON...GOSUB": {"n": "line_list"},
+    "FOR...TO...STEP": {"variable": "var", "step": "incr"}, "NEXT": {"variable": "var"}, "DIM": {"n": "size"},
+    "NULL": {"n": "count"}, "DEF FN": {"parameter": "argument"}, "( )": {"e": "expression"},
+    "FN": {"x": "argument"}, "USR": {"x": "argument"}, "FRE": {"x": "argument"}, "POS": {"x": "argument"},
+    "COS": {"x": "angle"}, "SIN": {"x": "angle"}, "TAN": {"x": "angle"},
+    "SGN": {"x": "expr"}, "INT": {"x": "expr"}, "ABS": {"x": "expr"}, "LOG": {"x": "expr"}, "EXP": {"x": "expr"},
+    "ATN": {"x": "expr"}, "SQR": {"x": "expr"}, "RND": {"x": "expr"}, "STR$": {"x": "number"},
+    "LEN": {"s": "string"}, "VAL": {"s": "string"}, "ASC": {"s": "string"}, "CHR$": {"n": "code"},
+    "LEFT$": {"s": "string", "n": "count"}, "RIGHT$": {"s": "string", "n": "count"},
+    "MID$": {"s": "string", "p": "start", "m": "length"},
 }
-# description of each parameter: {entry: {name after the renaming: text}}; "*" = any entry
+# description of each parameter: {entry: {name after the renaming: text}}
 PAR_DESCR = {
-    "RUN": {"line": "Line where the run starts."},
-    "LIST": {"line": "First line to list; if it does not exist, the next one."},
-    "GOTO": {"line": "Target line number."}, "GOSUB": {"line": "Target line number."},
+    "RUN": {"line": "Target line number."}, "GOTO": {"line": "Target line number."}, "GOSUB": {"line": "Target line number."},
+    "LIST": {"first": "First line of the range."},
     "LET": {"variable": "Variable that receives the value.", "expression": "Value assigned."},
-    "PRINT": {"item": "Value or text to print.", "text": "Text printed as it is, written between quotes.",
-              "column": "Column to move to; nothing happens if the head is already past it.",
-              "count": "Number of spaces to print."},
-    "INPUT": {"variable": "Variable that receives the typed value.", "prompt": "Text shown before the question mark."},
-    "IF...THEN": {"a": "Expression on the left of the relation.", "b": "Expression on the right of the relation.",
+    "PRINT": {"item": "Value or text to print; repeatable.", "text": "Text printed as it is, written between quotes.",
+              "column": "Column to move to.", "count": "Number of spaces to print."},
+    "INPUT": {"variable": "Variable that receives the typed value; repeatable.", "prompt": "Text shown before the question mark."},
+    "IF...THEN": {"left": "Expression on the left of the relation.", "right": "Expression on the right of the relation.",
                   "condition": "Expression tested.", "line": "Line to jump to when the condition is true.",
                   "statement": "Statement run when the condition is true."},
-    "ON...GOTO": {"index": "Expression selecting the line.", "line_list": "List of target line numbers."},
-    "ON...GOSUB": {"index": "Expression selecting the line.", "line_list": "List of target line numbers."},
+    "ON...GOTO": {"index": "Expression that selects the line.", "line_list": "List of target line numbers."},
+    "ON...GOSUB": {"index": "Expression that selects the line.", "line_list": "List of target line numbers."},
     "FOR...TO...STEP": {"var": "Loop control variable.", "start": "Initial value.", "limit": "Final value.",
                         "incr": "Increment; defaults to 1 if STEP is omitted."},
-    "NEXT": {"variable": "Control variable of the loop to close; it may be omitted."},
-    "DIM": {"array": "Name of the array.", "size": "Highest subscript."},
+    "NEXT": {"var": "Loop control variable."},
+    "DIM": {"array": "Name of the array.", "size": "Highest subscript of the dimension."},
     "READ": {"variable": "Variable that receives the next DATA value."},
     "DATA": {"value": "Constant stored for READ."},
     "REM": {"text": "Comment ignored by the interpreter."},
@@ -957,37 +966,24 @@ PAR_DESCR = {
     "WAIT": {"port": "Number of the port read.", "mask": "Bits tested.", "invert": "Bits inverted before the test; 0 if omitted."},
     "NULL": {"count": "Number of NUL characters sent after each new line."},
     "INP": {"port": "Number of the input port."},
-    "SGN": {"x": "Number whose sign is returned."}, "INT": {"x": "Number rounded down."},
-    "ABS": {"x": "Number whose absolute value is returned."}, "LOG": {"x": "Number whose natural logarithm is returned."},
-    "EXP": {"x": "Exponent of e."}, "COS": {"x": "Angle in radians."}, "SIN": {"x": "Angle in radians."},
-    "TAN": {"x": "Angle in radians."}, "ATN": {"x": "Number whose arctangent is returned."},
-    "SQR": {"x": "Number whose square root is returned."},
-    "RND": {"x": "Selects the number returned; in 1.0 it is evaluated but not used."},
-    "USR": {"x": "Argument passed to the user routine."},
-    "FRE": {"x": "Dummy argument; its type selects the memory counted."}, "POS": {"x": "Dummy argument; it is not used."},
-    "LEN": {"s": "String whose length is returned."}, "STR$": {"x": "Number converted to a string."},
-    "VAL": {"s": "String converted to a number."}, "ASC": {"s": "String whose first character is read."},
-    "CHR$": {"n": "Character code."}, "LEFT$": {"s": "String the characters are taken from.", "n": "Number of characters taken."},
-    "RIGHT$": {"s": "String the characters are taken from.", "n": "Number of characters taken."},
-    "MID$": {"s": "String the characters are taken from.", "p": "Position of the first character taken.",
-             "m": "Number of characters taken; to the end if omitted."},
-    "FN": {"name": "Name of a defined function.", "x": "Argument passed to the function."},
+    "SGN": {"expr": EXPR}, "INT": {"expr": EXPR}, "ABS": {"expr": EXPR}, "LOG": {"expr": EXPR}, "EXP": {"expr": EXPR},
+    "ATN": {"expr": EXPR}, "SQR": {"expr": EXPR}, "RND": {"expr": EXPR},
+    "COS": {"angle": "Angle, in radians."}, "SIN": {"angle": "Angle, in radians."}, "TAN": {"angle": "Angle, in radians."},
+    "USR": {"argument": "Value passed to the routine."},
+    "FRE": {"argument": "Dummy argument; its type selects the memory counted."}, "POS": {"argument": "Dummy argument; it is not used."},
+    "LEN": {"string": "String to examine."}, "VAL": {"string": "String to examine."}, "ASC": {"string": "String to examine."},
+    "STR$": {"number": "Number to convert."}, "CHR$": {"code": "Character code."},
+    "LEFT$": {"string": "String to examine.", "count": "Number of characters."},
+    "RIGHT$": {"string": "String to examine.", "count": "Number of characters."},
+    "MID$": {"string": "String to examine.", "start": "Position of the first character, counted from 1.",
+             "length": "Number of characters; to the end if omitted."},
+    "FN": {"name": "Name of a defined function.", "argument": "Value passed to the function."},
     "( )": {"expression": "Expression evaluated first."},
 }
-OPERAND_DESCR = {
-    "( )": {"expression": "Expression evaluated first."},
-    "^": {"left": "Base.", "right": "Exponent."},
-    "NOT": {"operand": "Number whose bits are inverted."},
-    "AND": {"left": "Left operand, converted to an integer.", "right": "Right operand, converted to an integer."},
-    "OR": {"left": "Left operand, converted to an integer.", "right": "Right operand, converted to an integer."},
-    "-": {"operand": "Number whose sign is changed.", "left": "Number the right operand is taken from.",
-          "right": "Number subtracted."},
-    "+": {"operand": "Number kept as it is.", "left": "First addend, or first string.", "right": "Second addend, or second string."},
-    "*": {"left": "Multiplicand.", "right": "Multiplier."}, "/": {"left": "Dividend.", "right": "Divisor."},
-    "<": {"left": "Value compared on the left.", "right": "Value compared on the right."},
-    "=": {"left": "Value compared on the left.", "right": "Value compared on the right."},
-    ">": {"left": "Value compared on the left.", "right": "Value compared on the right."},
-}
+OPERAND_DESCR = {"( )": {"expression": "Expression evaluated first."}}
+for _op in ("^", "NOT", "AND", "OR", "-", "+", "*", "/", "<", "=", ">"):
+    OPERAND_DESCR.setdefault(_op, {}).update({"left": "Left operand.", "right": "Right operand.",
+                                              "operand": "Operand of a unary operator."})
 # A14: notes about BASIC, not about the machine code: {("1" or "2" = layer, entry): text or None}
 NOTE_OVERRIDE = {
     ("1", "LIST"): "Tokens are printed as their reserved words, the other bytes as they are. " + STOPS_NOTE,
@@ -1323,7 +1319,8 @@ def gen_layer(spec, st, counter, w):
                 source_id=spec["src"], return_type_id=type_id[ret[0]] if ret else None,
                 return_min=ret[1] if ret else None, return_max=ret[2] if ret else None,
                 precedence=f["prec"], associativity=f["assoc"],
-                operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None, evidence=EVIDENCE)))
+                operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None, evidence=EVIDENCE,
+                **({"returns_value": 0} if f.get("noret") else {}))))
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})
@@ -1543,6 +1540,7 @@ FEATURES2 = [
     ("STRING_STORAGE", "Dynamic", False,
      "Any length from 0 to 255 in the string space, whose size is set at cold start ({{STRING SPACE}}, 200 bytes by default); "
      "garbage collection when it is full."),
+    ("STRING_TERMINATOR", "None", False, "A string variable holds a 4-byte descriptor with the length, so no character ends the string [6][8]."),
     ("FOR_NESTING_CHECK", "Yes", False,
      "NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none."),
     ("FOR_REENTRY", "Restarts the loop", False,
@@ -2075,12 +2073,12 @@ LAYER_TABLES2 = [
                                     "[[CTRL]] + [[O]] have a role [6]."),
     ("KEYBOARD_CODES", "COMPLETE", "The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role "
                                    "in 2.0."),
-    ("CONTROL_STRUCTURES", "PARTIAL", "FOR, GOSUB and the user function (DEF FN), read from the disassembly; not tested."),
+    ("CONTROL_STRUCTURES", "PARTIAL", "FOR, GOSUB and the user function (DEF FN), read from the disassembly [6]; not tested."),
     ("ERRORS", "COMPLETE", "18 codes in the table at 01A2H; printed as `?` + code + ` ERROR`, plus ` IN n` when a program "
                            "runs, then {{OK}}. Every code is raised somewhere in the code; descriptions from the conditions."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Table at 0079H: ^ 7FH, change of sign 7DH, * / 7BH, + - 79H, relational 64H, NOT "
                                         "5AH, AND 50H, OR 46H; equal precedences from left to right."),
-    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly (PTRGET 0B24H, arrays 0C4CH-0D25H, strings 0D73H)."),
+    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [6] (PTRGET 0B24H, arrays 0C4CH-0D25H, strings 0D73H)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "As in 1.0, with line numbers up to 65529."),
 ]
 OPEN_QUESTIONS2 = [

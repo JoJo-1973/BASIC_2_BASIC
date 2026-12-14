@@ -71,7 +71,7 @@ Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
 | `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `pua_registry.py`, `classify_<machine>.py` (classification of the glyphs) | chat Unicode |
 | `tools/z80/` | `asm_z80.py`, `emu_z80.py`, `zx80_keys.py`, `zx80_inkey.asm`, `zx80_runner.py`, `zx80_tokenize.py`, `README_Z80_tools.md` (see `docs/systems/zx80.md`) | chat ZX80-ZX81 |
 | `tools/6502/`, `tools/8080/`, `tools/1802/` | emulators and assemblers for the CPU (README in the folder where present) | system chats |
-| `tools/gecos/` | GE-235 tools (`README_GE235_tools.md`, `GUIDA_run_basic.md`) | chat Dartmouth |
+| `tools/gecos/` | GE-235 tools (`README_GE235_tools.md`, `GUIDA_run_basic.md`) | chat Disassemblatore GE-235 |
 | `tools/dartmouth/` | `make_tests.py`, `tests/` | chat Dartmouth / test chat |
 | `tools/testsuite/` | `suite.py` (common driver), `backends/<dialect>.py` (one per emulator): see `docs/rules/test-suites.md` | chat "Test e verifica esempi" |
 | `tools/site/` | `make_favicon.py` | chat Interfaccia web |

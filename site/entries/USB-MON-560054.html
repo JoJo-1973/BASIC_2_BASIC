@@ -6,8 +6,8 @@
 <title>USB MON · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -52,7 +52,7 @@
 <section class="form">
   <h2>Syntax</h2>
   <pre class="syntax"><span class="lit">USB</span> <span class="lit">MON</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. p. 35</span></a>, p. p. 35:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 35</span></a>, p. 35:
     <code>USB MON</code>
 </p>
 
@@ -64,21 +64,22 @@
 <h2>Equivalents in other dialects</h2>
   <div class="action">
     <p><a href="../actions.html#SYS_MONITOR" class="action-code">SYS_MONITOR</a> Enter the machine-code monitor
-</p>
+<small>— The menu keys of the monitor are in the firmware section Superboard monitor (USB MON).</small></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
       <tr>
-        <td><code>Start the F&amp;M monitor</code> <code>USB MON</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span></td>
+        <td><a href="../dialects/APPLE1_BASIC_C.html#procedures">Enter the monitor from BASIC</a> <span class="tag mark" title="Procedure">P</span>
+<br><small>CALL -256 jumps to the monitor</small></td>
+        <td><span class="fam"><b>Apple I BASIC</b>: <a href="../dialects/APPLE1_BASIC_C.html#procedures">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html#procedures">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#procedures">D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">D (Nelson&#39;s Patch)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#procedures">D (Nelson&#39;s Patch)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>Start the F&amp;M monitor</code> <code>USB MON</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>The menu keys of the monitor are in the firmware section Superboard monitor (USB MON).</small></td>
         <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
       </tr>
       <tr>
-        <td><code>Start the F&amp;M disk monitor</code> <code>USB DMON</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>The disk monitor.</small></td>
+        <td><code>Start the F&amp;M disk monitor</code> <code>USB DMON</code> <span class="tag mark" title="Firmware command of Superboard Firmware V2.0 (FW Build 200)">F</span><span class="tag warning" title="Not yet verified">to verify</span><br><small>The disk monitor. Its menu keys are in the firmware section Superboard disk monitor (USB DMON).</small></td>
         <td><span class="fam"><b>COMX BASIC</b>: <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.00 (Expansion Box)</a>, <a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_FW">F&amp;M BASIC V2.00</a></span></td>
-      </tr>
-      <tr>
-        <td><code>MON</code></td>
-        <td><span class="fam"><a href="../entries/MON-591016.html">F&amp;M BASIC V2.00</a></span></td>
       </tr>
       </tbody>
     </table>
@@ -88,23 +89,23 @@
 
 <h2>Errors</h2>
 <p class="note"><span class="tag warning">errors not recorded</span></p>
-
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
-    <td>Firmware commands<br><small>action SYS_MONITOR</small></td>
-    <td><small>no dialect of the entry has this table</small></td>
+    <td>Monitor<br><small>action SYS_MONITOR</small></td>
+    <td><a href="../machines/COMX35.html#fw-COMX35_SUPERBOARD_MON">COMX-35: Superboard monitor (USB MON)</a><br><small>section of the firmware of the machine (UI, Commands)</small></td>
   </tr>
   </tbody>
 </table>
 
-
+<h2>Notes</h2>
+<ol class="form-notes"><li>A menu program, not a command-line monitor: the options (change memory, hexdump, move, auto-store, read registers, auto-increment, increment and decrement, delete, insert, clear, program start, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Enter the machine-code monitor <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></small></p>
   <pre class="listing">USB MON</pre>
 <figcaption>Enter the machine-code monitor.</figcaption>
 </figure>
@@ -132,8 +133,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

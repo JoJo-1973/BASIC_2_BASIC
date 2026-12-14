@@ -1,0 +1,3 @@
+10 LET S = 2 - 5
+20 PRINT S
+30 END

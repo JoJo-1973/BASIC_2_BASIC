@@ -6,8 +6,8 @@
 <title>SGN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -64,22 +64,22 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">SGN</span><span class="lit">(</span><span class="par">x</span><span class="lit">)</span></pre>
+  <pre class="syntax"><span class="kw">SGN</span><span class="lit">(</span><span class="par">expr</span><span class="lit">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>:
     <code>SGN(X)</code>
-</p>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p><strong>Returns:</strong> Number, range <code>[-1, 1]</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
+  <p class="returns"><strong>Returns:</strong> Number, -1 to 1 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">x</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">expr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
-      <td>Any formula.</td>
+      <td>Numeric expression the function is applied to.</td>
     </tr>
     </tbody>
   </table>
@@ -159,6 +159,11 @@
 <samp class="answer">-1            0             1</samp></pre><figcaption>SGN gives -1, 0 or 1 for a negative number, zero or a positive number.</figcaption>
 </figure>
 
+<h2>Related entries</h2>
+<h3>Rounding and sign</h3>
+<table class="related"><tr><td><a href="../entries/ABS-200022.html">ABS</a></td><td><a href="../actions.html#MATH_ABS" class="action-code">MATH_ABS</a></td></tr>
+<tr><td><a href="../entries/INT-200049.html">INT</a></td><td><a href="../actions.html#MATH_INT" class="action-code">MATH_INT</a></td></tr>
+</table>
 
 <h2>Sources</h2>
 <table class="eq-table entry-sources">
@@ -188,8 +193,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

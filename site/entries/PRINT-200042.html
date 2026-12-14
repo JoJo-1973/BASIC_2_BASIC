@@ -6,8 +6,8 @@
 <title>PRINT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -80,8 +80,8 @@
 </table>
 
 <section class="form">
-  <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span> <span class="meta">&lt;</span><span class="par">label</span> <span class="meta">|</span> <span class="par">formula</span> <span class="meta">|</span> <span class="par">label</span> <span class="par">formula</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">]</span><span class="meta">]</span></pre>
+  <h2>Items</h2>
+  <pre class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">]</span><span class="meta">...</span> <span class="meta">[</span><span class="lit">,</span> <span class="meta">|</span> <span class="lit">;</span><span class="meta">]</span><span class="meta">]</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 31-35</span></a>, p. 31-35:
     <code>PRINT</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
@@ -92,16 +92,38 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">label</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">item</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td>label<br><small>or</small> formula</td>
+      <td>Whole range</td>
+      <td>Value or text to print; repeatable.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</section>
+<section class="form">
+  <h2>Label and value</h2>
+  <pre class="syntax"><span class="kw">PRINT</span> <span class="par">text</span> <span class="par">item</span></pre>
+  <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 31-35</span></a>, p. 31-35:
+    <code>PRINT &#34;TEXT&#34; X</code>
+<span class="tag warning">differs from the rebuilt syntax</span></p>
+
+
+
+  <table class="parameters">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><code class="par">text</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>label</td>
       <td>Whole range</td>
-      <td>Text in quotes, typed as it is; it fills whole zones.</td>
+      <td>Literal string printed before the value.</td>
     </tr>
     <tr>
-      <td><code class="par">formula</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">item</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
-      <td>Any formula: its value is typed.</td>
+      <td>Value or text to print; repeatable.</td>
     </tr>
     </tbody>
   </table>
@@ -109,7 +131,7 @@
 </section>
 
 <h2>Equivalents in other dialects</h2>
-  <div class="action">
+<h3 class="eq-form">Items</h3>  <div class="action">
     <p><a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> Write to the screen
 </p>
     <table class="eq-table">
@@ -117,7 +139,36 @@
       <tbody>
       <tr>
         <td><code>PRINT</code></td>
-        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/PRINT-400006.html">1.0</a>, <a href="../entries/PRINT-400049.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/PRINT-300010.html">Apple I BASIC</a>, <a href="../entries/PRINT-300010.html">D</a>, <a href="../entries/PRINT-300010.html">D (Huston Version)</a>, <a href="../entries/PRINT-300010.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PRINT-501001.html">V1.00</a>, <a href="../entries/PRINT-501001.html">V1.00 (Expansion Box)</a>, <a href="../entries/PRINT-501001.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/PRINT-501001.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span><span class="fam"><a href="../entries/PRINT-501001.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/PRINT-8.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/PRINT-400006.html">1.0</a>, <a href="../entries/PRINT-400049.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/PRINT-300010.html">Apple I BASIC</a>, <a href="../entries/PRINT-300010.html">D</a>, <a href="../entries/PRINT-300010.html">D (Huston Version)</a>, <a href="../entries/PRINT-300010.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PRINT-501001.html">V1.00</a>, <a href="../entries/PRINT-501001.html">V1.00 (Expansion Box)</a>, <a href="../entries/PRINT-501001.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/PRINT-501001.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/PRINT-501001.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/PRINT-8.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code> <small>(Items)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code> <small>(Label and value)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+<h3 class="eq-form">Label and value</h3>  <div class="action">
+    <p><a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> Write to the screen
+</p>
+    <table class="eq-table">
+      <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><code>PRINT</code></td>
+        <td><span class="fam"><b>Altair BASIC</b>: <a href="../entries/PRINT-400006.html">1.0</a>, <a href="../entries/PRINT-400049.html">2.0 (8K)</a></span><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/PRINT-300010.html">Apple I BASIC</a>, <a href="../entries/PRINT-300010.html">D</a>, <a href="../entries/PRINT-300010.html">D (Huston Version)</a>, <a href="../entries/PRINT-300010.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><a href="../entries/PRINT-100010.html">Casio FX-700P BASIC</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/PRINT-501001.html">V1.00</a>, <a href="../entries/PRINT-501001.html">V1.00 (Expansion Box)</a>, <a href="../entries/PRINT-501001.html">V1.02 (Super Board V1.2, Build 200)</a>, <a href="../entries/PRINT-501001.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/PRINT-501001.html">F&amp;M BASIC V2.00</a></span><span class="fam"><a href="../entries/PRINT-8.html">Sinclair ZX80 BASIC (4K)</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code> <small>(Items)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span></td>
+      </tr>
+      <tr>
+        <td><code>PRINT</code> <small>(Label and value)</small></td>
+        <td><span class="fam"><b>Dartmouth BASIC</b>: <a href="../entries/PRINT-200002.html">1st Edition</a>, <a href="../entries/PRINT-200059.html">3rd Edition</a>, <a href="../entries/PRINT-200062.html">4th Edition</a></span><span class="fam"><a href="../entries/PRINT-200099.html">Dartmouth Card BASIC</a></span></td>
       </tr>
       </tbody>
     </table>
@@ -155,7 +206,7 @@
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves to the next multiple of three characters, at least six per number. A PRINT ending with a comma or semicolon does not end the line; PRINT alone skips a line.</li><li>Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, numbers below 0.1 as <code>X.XXXXXE-Y</code> unless they fit in six decimal places; integers without a decimal point <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 31-35.</span></a> On DTSS-Win (compiler of February 1965) the exponent is printed after a space (<code>5.82077 E-9</code>, <code>1.71799 E 8</code>), and a value that rounds to an integer without being one keeps the point (<code>1.</code>, <code>-45.</code>). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 (ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on <code>OVERFLOW IN 0</code>, so the 2^30 - 1 limit holds only for computed values; <code>PRINT 1E6</code> gives 1000000, <code>PRINT 1E-7</code> gives <code>1.00000 E-7</code>; the values of RND below 0.1 print in E form (<code>4.12519 E-2</code>, <code>5.02632 E-2</code>), so a number below 0.1 is not printed in plain form here.</li></ol><h3>Features of the dialects</h3>
+<ol class="form-notes"><li><span class="tag">Items</span> ',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves to the next multiple of three characters, at least six per number. A PRINT ending with a comma or semicolon does not end the line; PRINT alone skips a line.</li><li><span class="tag">Label and value</span> The separator is optional between a literal string and an expression only.</li><li>Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, numbers below 0.1 as <code>X.XXXXXE-Y</code> unless they fit in six decimal places; integers without a decimal point <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 31-35.</span></a> On DTSS-Win (compiler of February 1965) the exponent is printed after a space (<code>5.82077 E-9</code>, <code>1.71799 E 8</code>), and a value that rounds to an integer without being one keeps the point (<code>1.</code>, <code>-45.</code>). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 (ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on <code>OVERFLOW IN 0</code>, so the 2^30 - 1 limit holds only for computed values; <code>PRINT 1E6</code> gives 1000000, <code>PRINT 1E-7</code> gives <code>1.00000 E-7</code>; the values of RND below 0.1 print in E form (<code>4.12519 E-2</code>, <code>5.02632 E-2</code>), so a number below 0.1 is not printed in plain form here.</li></ol><h3>Features of the dialects</h3>
 <p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
 <table class="eq-table features">
   <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
@@ -170,9 +221,9 @@
 </table>
 
 <h2>Examples</h2>
-<figure class="example">
+<h3 class="ex-form">Items</h3><figure class="example">
   <h4>Zones and packed output</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> 1, 2, 3
 20 <b class="kw">PRINT</b> 1; 2; 3
 30 <b class="kw">END</b></pre>
@@ -182,7 +233,7 @@
 </figure>
 <figure class="example">
   <h4>Element 0 of a list</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></small></p>
   <pre class="listing">10 <b class="kw">DIM</b> A(5)
 20 <b class="kw">LET</b> A(0) = 1
 30 <b class="kw">PRINT</b> A(0)
@@ -192,15 +243,15 @@
 </figure>
 <figure class="example">
   <h4>Semicolon</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> 2; 3
 20 <b class="kw">END</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer"> 2     3</samp></pre><figcaption>A semicolon prints the two values close together. <small>Source: DTSS-Win simulator, BASSEM.</small></figcaption>
+<samp class="answer"> 2     3</samp></pre><figcaption>A semicolon prints the two values close together. <small>Source: <a class="ref" href="../machines/GE225.html#source-8">[8]<span class="ref-tip"><b>DTSS-Win simulator</b><br>Thomas E. Kurtz · Dartmouth College · 2007<br>https://dtss.dartmouth.edu/DTSS-Win.zip<br>BASSEM</span></a>, BASSEM.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Plot of the normal curve</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></small></p>
   <pre class="listing">100 <b class="kw">REM</b> PLOT A NORMAL DISTRIBUTION CURVE
 110
 120 <b class="kw">DEF</b> FNN(X) = <b class="kw">EXP</b>(-(X↑2/2))/<b class="kw">SQR</b>(2*3.14159265)
@@ -254,7 +305,16 @@
 <samp class="answer">           *</samp>
 <samp class="answer">         *</samp>
 <samp class="answer">       *</samp>
-<samp class="answer">      *</samp></pre><figcaption>Plots the normal curve with one asterisk for each value of X, using a function defined by DEF. <small>Source: DTSS-Win simulator, LIB/NORMAL.</small></figcaption>
+<samp class="answer">      *</samp></pre><figcaption>Plots the normal curve with one asterisk for each value of X, using a function defined by DEF. <small>Source: <a class="ref" href="../machines/GE225.html#source-8">[8]<span class="ref-tip"><b>DTSS-Win simulator</b><br>Thomas E. Kurtz · Dartmouth College · 2007<br>https://dtss.dartmouth.edu/DTSS-Win.zip<br>LIB/NORMAL</span></a>, LIB/NORMAL.</small></figcaption>
+</figure>
+<h3 class="ex-form">Label and value</h3><figure class="example">
+  <h4>Label and value <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_2.html">Dartmouth BASIC 2nd Edition</a></small></p>
+  <pre class="listing">10 <b class="kw">LET</b> T = 7
+20 <b class="kw">PRINT</b> &quot;TOTAL =&quot; T
+30 <b class="kw">END</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">TOTAL = 7</samp></pre><figcaption>A label followed directly by a variable needs no separator.</figcaption>
 </figure>
 
 
@@ -273,8 +333,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

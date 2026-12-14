@@ -6,8 +6,8 @@
 <title>Substring · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,7 +54,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_C.html#entries">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC D (Nelson&#39;s Patch)</a> ›</p>
 <h1><span class="entry-name">Substring</span> <span class="category">Operator · String</span></h1>
-<div class="subtitle md"><p>Part of a string variable: A$(m) is the characters from the m-th to the last, A$(m,n) those from m to n inclusive. Any numeric expression may be a subscript; m must not be greater than n. Without a subscript the whole string is meant.</p></div>
+<div class="subtitle md"><p>Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.</p></div>
 <dl class="facts">
   <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>
 <dt>Precedence</dt><dd><small>From a position:</small> <span class="tag warning">missing</span><br><small>Between two positions:</small> <span class="tag warning">missing</span> <small>(<a href="../dialects/APPLE1_BASIC_C.html#operators">precedence table</a>)</small></dd>  <dt>Layer</dt><dd>Apple I BASIC C</dd>
@@ -64,12 +64,13 @@
 
 <section class="form">
   <h2>From a position</h2>
-  <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">)</span></pre>
+  <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">start</span><span class="kw">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7</span></a>, p. 7:
     <code>A$(5), with A$=&#34;ABCDEFG&#34;: EFG ([1] p. 7)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
+  <p class="returns"><strong>Returns:</strong> String, ≤ 255 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -81,10 +82,10 @@
       <td>A string variable.</td>
     </tr>
     <tr>
-      <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">start</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>The first character position.</td>
+      <td>Position of the first character, counted from 1.</td>
     </tr>
     </tbody>
   </table>
@@ -92,12 +93,13 @@
 </section>
 <section class="form">
   <h2>Between two positions</h2>
-  <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">m</span><span class="kw">,</span> <span class="par">n</span><span class="kw">)</span></pre>
+  <pre class="syntax"><span class="par">string</span><span class="kw">(</span><span class="par">start</span><span class="kw">,</span> <span class="par">end</span><span class="kw">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7</span></a>, p. 7:
     <code>A$(2,6), with A$=&#34;ABCDEFG&#34;: BCDEF ([1] p. 7)</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
+  <p class="returns"><strong>Returns:</strong> String, ≤ 255 <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
@@ -109,16 +111,16 @@
       <td>A string variable.</td>
     </tr>
     <tr>
-      <td><code class="par">m</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">start</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>The first character position.</td>
+      <td>Position of the first character, counted from 1.</td>
     </tr>
     <tr>
-      <td><code class="par">n</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">end</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
-      <td>The last character position, not less than m.</td>
+      <td>Position of the last character.</td>
     </tr>
     </tbody>
   </table>
@@ -217,7 +219,7 @@
 
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The destination of an assignment is different: only A$(m) = ... is allowed (see LET). The string concatenation is a procedure, not an operator.</li></ol>
+<ol class="form-notes"><li>The destination of an assignment is different: only A$(start) = ... is allowed (see LET). The string concatenation is a procedure, not an operator.</li></ol>
 <h2>Examples</h2>
 <h3 class="ex-form">From a position</h3><figure class="example">
   <h4>From the 5th character <span class="tag warning">to verify</span></h4>
@@ -228,7 +230,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(5)</code>
-<samp class="answer">EFG</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+<samp class="answer">EFG</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 <h3 class="ex-form">Between two positions</h3><figure class="example">
   <h4>Between two positions <span class="tag warning">to verify</span></h4>
@@ -239,7 +241,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(2,6)</code>
-<samp class="answer">BCDEF</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+<samp class="answer">BCDEF</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>One character <span class="tag warning">to verify</span></h4>
@@ -250,7 +252,7 @@ A$=&quot;ABCDEFG&quot;
 <pre class="dialogue"><code class="typed">DIM A$(7)</code>
 <code class="typed">A$=&quot;ABCDEFG&quot;</code>
 <code class="typed">PRINT A$(1,1)</code>
-<samp class="answer">A</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: Preliminary Apple BASIC Users Manual, 7.</small></figcaption>
+<samp class="answer">A</samp></pre><figcaption><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 7.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 
 
@@ -282,8 +284,8 @@ A$=&quot;ABCDEFG&quot;
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

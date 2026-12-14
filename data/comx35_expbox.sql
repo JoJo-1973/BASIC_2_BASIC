@@ -73,15 +73,15 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (571000, 572002, NULL, 'EXP_NO_THERMAL_PRINTER_CARD', 'ADD', '`CARD Tm` and no thermal printer card (text at `$E986`).', 0, 3);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (571000, 572003, NULL, 'EXP_NO_PRINTER_CARD', 'ADD', '`CARD Pm` and no standard printer card (text at `$EA51`).', 0, 4);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (571000, 572004, NULL, 'EXP_NO_RAM_CARD', 'ADD', '`CARD Bm` and no RAM card (text at `$EAD8`).', 0, 5);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (571000, 572001, NULL, 1, 'Select slot 1 and test the card', 'Select slot 1 and test the card.', 'CARD S1', 'The card in slot 1 is the current card; its self test can then be run (manual 2.1.2).', 0, 570002, 'p. 2');
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (571000, 572001, NULL, 2, 'Test the box with all cards out', 'Test the box with all cards out.', 'CARD S1', 'EMPTY SLOT and a high-pitched sound (manual 2.1.2, step 5).', 0, 570002, 'p. 3');
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (571000, 572001, NULL, 1, 'Select slot 1 and test the card', 'Select slot 1 and test the card.', 'CARD S1', 'The card in slot 1 is the current card; its self test can then be run.', 0, 570002, 'p. 2');
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (571000, 572001, NULL, 2, 'Test the box with all cards out', 'Test the box with all cards out.', 'CARD S1', 'EMPTY SLOT and a high-pitched sound.', 0, 570002, 'p. 3');
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (571000, 572006, NULL, 3, 'Move 256 bytes from $4400 to $5000', 'Move 256 bytes from $4400 to $5000.', 'POKE 48965,68
 POKE 48966,0
 POKE 48967,80
 POKE 48968,0
 POKE 48969,1
 POKE 48970,0
-CARD M', 'The 256 bytes at $4400 are copied to $5000. Written from the manual''s description (high byte first at $BF45-$BF4A); not in the manual.', 0, 570002, 'p. 5');
+CARD M', 'The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.', 0, 570002, 'p. 5');
 INSERT INTO open_question (layer_id, machine_id, position, question, resolved, notes) VALUES (570001, NULL, 1, 'Does the box ROM change anything else of the BASIC at `$1600-$17FF`? The comparison with the core ROM shows only the 8 changed bytes, so the lower half is a plain copy; the manual says the range overwrites the BASIC ROM only while a program runs in it.', 0, NULL);
 INSERT INTO open_question (layer_id, machine_id, position, question, resolved, notes) VALUES (570001, NULL, 2, 'BANK: the manual says `$EA5D`, the dispatch of `$E817` jumps to `$EA6D`. Which one is the entry of the handler?', 0, NULL);
 INSERT INTO open_question (layer_id, machine_id, position, question, resolved, notes) VALUES (570001, NULL, 3, 'The slot pin-out and hardware description (manual 3.2, p. 8-11) were OCR''d but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted.', 0, NULL);

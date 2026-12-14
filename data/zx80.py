@@ -186,6 +186,8 @@ FEATURES = [
     ("VARIABLE_TAB_STOPS", "No", True, None),
     ("ARRAY_BASE", "0", True, "`DIM A(n)` creates the elements A(0) to A(n)."),
     ("STRING_STORAGE", "Dynamic", False, "Strings of any length, the empty string included; no DIM for strings."),
+    ("STRING_TERMINATOR", "Code 1", False, "The character with code 1 ends a string variable in memory; "
+     "the empty string is just the terminator (ROM listing [2], inferred on an emulator)."),
     ("FOR_STEP", "No", True, "The counter always increases by 1."),
     ("NEXT_VARIABLE", "Required", True, "NEXT without a variable is a syntax error."),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, "The limit is stored in the loop variable when FOR runs."),
@@ -269,7 +271,7 @@ def EE(code, cause=None, verified=False, form=None, par=None, remove=False):
 # Errors of each entry, besides those of the rules above and of the parameters
 # (error= in the parameters). verified=True only where the data already said so.
 ENTRY_ERRORS = {
-    "LIST": [EE(c, "An error while computing n is not reported.", True, par="n", remove=True)
+    "LIST": [EE(c, "An error while computing n is not reported.", True, par="line", remove=True)
              for c in ("VARIABLE_NOT_FOUND", "SUBSCRIPT_OUT_OF_RANGE", "OVERFLOW")] +
             [EE("OUT_OF_MEMORY", "No room to add a character to the display file (PRINT-A tests the room for every character).", True)],
     "LET": [EE("OUT_OF_MEMORY", "No room for a new variable or for a longer string (BC-SPACES).", True)],
@@ -678,7 +680,7 @@ def function(name, arg, kind="NUM_EXPR"):
 
 
 def binary(op, kind="NUM_EXPR"):
-    return S(P("a", kind), K(op), P("b", kind))
+    return S(P("left", kind), K(op), P("right", kind))
 
 
 # At equal precedence the ZX80 evaluates from left to right: A>B>C means (A>B)>C.
@@ -709,18 +711,19 @@ LINE_NO_NOTE = ("The line can be an expression. If there is no such line, the ne
 ENTRIES = [
     # ------------------------------------------------------------ commands
     E("LIST", "COMMAND", "Makes a line the current line and lists the program on the upper screen.", [
-        F(S(K("LIST"), O(P("n"))),
-          {"n": dict(descr="The line that becomes the current line, shown with an inverse > after its number in the listing; without an "
-                           "argument it is 0. If there is no such line, no line is marked.")},
-          [("PROG_LIST", "FULL", None)], orig="LIST n")],
+        F(S(K("LIST"), O(P("line"))),
+          {"line": dict(descr="Line that becomes the current line.")},
+          [("PROG_LIST", "FULL", None)], orig="LIST n",
+          descr="The current line is shown with an inverse > after its number in the listing; without an argument it is 0. "
+                "If there is no such line, no line is marked. It is not the first line listed: it is not a range.")],
       notes="Can also be used in a program (tested on the machine)."+SYS_NOTE_LIST+
             " LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen, "
             "unless the current line comes before it; if the current line does not appear on the screen, the top line moves down "
             "one line at a time until it does (inferred on our emulator for short programs)."),
     E("RUN", "COMMAND", "Runs the program: same as CLEAR followed by GO TO n.", [
-        F(S(K("RUN"), O(P("n"))),
-          {"n": dict(descr="Starting line; without an argument it is 1.", missing_line="NEXT_LINE")},
-          [("PROG_RUN", "FULL", "Also clears the variables")], orig="RUN n")],
+        F(S(K("RUN"), O(P("line"))),
+          {"line": dict(descr="Target line number.", missing_line="NEXT_LINE")},
+          [("PROG_RUN", "FULL", "Also clears the variables")], orig="RUN n", descr="Without an argument it starts from line 1.")],
       notes="Can also be used in a program (tested on the machine)."),
     E("NEW", "COMMAND", "Returns the computer to its power-on state: erases program and variables.", [
         F(S(K("NEW")), actions=[("PROG_NEW", "FULL", None)], orig="NEW")],
@@ -744,16 +747,17 @@ ENTRIES = [
         F(S(K("LET"),
             C(S(C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT")), K("="), P("expression", "NUM_EXPR")),
               S(P("variable", "STR_VAR"), K("="), P("expression", "STR_EXPR")))),
-          {"variable": dict(descr="Numeric variable, string variable or array element."),
-           "expression": dict(descr="Of the same type as the variable.")},
-          [("VAR_LET", "FULL", None)], orig="LET variable = expression")],
+          {"variable": dict(descr="Variable that receives the value."),
+           "expression": dict(descr="Value assigned.")},
+          [("VAR_LET", "FULL", None)], orig="LET variable = expression",
+          descr="The variable is numeric, string or an array element; the expression has the same type as the variable.")],
       notes="An empty string is made only of the name byte and the terminator $01."),
     E("PRINT", "STATEMENT", "Writes on the upper part of the screen.", [
         F(S(K("PRINT"), O(C(P("item", "NUM_EXPR"), P("item", "STR_EXPR"))),
             R(S(C(K(";"), K(",")), O(C(P("item", "NUM_EXPR"), P("item", "STR_EXPR")), att=True)), min=0, att=True)),
-          {"item": dict(descr="Numeric or string expression. Strings appear without quotes, numbers as with STR$.")},
+          {"item": dict(descr="Value or text to print.")},
           [("IO_PRINT", "FULL", None)], orig="PRINT <list>",
-          descr="';' joins the items; ',' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.")]),
+          descr="Strings appear without quotes, numbers as with STR$. ';' joins the items; ',' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.")]),
     E("INPUT", "STATEMENT", "Reads a value from the keyboard and assigns it to a variable.", [
         F(S(K("INPUT"), C(P("variable", "NUM_VAR"), P("variable", "STR_VAR"), P("variable", "ARRAY_ELEMENT"))),
           {"variable": dict(descr="Variable that receives the typed value.")},
@@ -762,9 +766,10 @@ ENTRIES = [
       notes="Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted."),
     E("IF...THEN", "STATEMENT", "Executes the statement after THEN if the condition is not zero.", [
         F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), P("statement", "STATEMENT")),
-          {"condition": dict(descr="False if 0, true otherwise. Comparisons give -1 or 0."),
-           "statement": dict(descr="Any statement, with its keyword.")},
-          [("FLOW_IF", "FULL", "No ELSE")], orig="IF n THEN statement")]),
+          {"condition": dict(descr="Expression tested."),
+           "statement": dict(descr="Statement run when the condition is true.")},
+          [("FLOW_IF", "FULL", "No ELSE")], orig="IF n THEN statement",
+          descr="The condition is false if 0, true otherwise; comparisons give -1 or 0. The statement is any statement, with its keyword.")]),
     E("GO TO", "STATEMENT", "Jumps to the given line.", [
         F(S(K("GO TO"), P("line")), {"line": LINE_NO}, [("FLOW_GOTO", "FULL", "Accepts an expression")], orig="GO TO n", descr=LINE_NO_NOTE)]),
     E("GO SUB", "STATEMENT", "Calls the subroutine that starts at the given line; RETURN goes back to the next line.", [
@@ -794,7 +799,7 @@ ENTRIES = [
     E("DIM", "STATEMENT", "Creates an array with subscripts from 0 to n.", [
         F(S(K("DIM"), P("array", "ARRAY_NAME"), K("(", att=True), P("size", "NUM_EXPR", att=True), K(")", att=True)),
           {"array": dict(descr="Name of the array."),
-           "size": dict(descr="Highest subscript.")},
+           "size": dict(descr="Highest subscript of the dimension.")},
           [("VAR_DIM", "PARTIAL", "One dimension only, integers only")], orig="DIM a(n)",
           descr="The array name is a single letter; the array has size + 1 elements.")],
       notes="If the array already exists, the new space is reserved but the old array is still used."),
@@ -808,13 +813,13 @@ ENTRIES = [
            "value": dict(descr="Byte to store.")},
           [("MEM_POKE", "FULL", None)], orig="POKE n,n", descr="The value is taken modulo 256.")]),
     E("RANDOMISE", "STATEMENT", "Seeds the random number generator.", [
-        F(S(K("RANDOMISE"), O(P("n"))),
-          {"n": dict(descr="Seed. Without an argument, or with 0, the video frame counter is used.")},
-          [("RND_SEED", "FULL", None)], orig="RANDOMISE n")],
+        F(S(K("RANDOMISE"), O(P("seed"))),
+          {"seed": dict(descr="Value that starts the random sequence.")},
+          [("RND_SEED", "FULL", None)], orig="RANDOMISE n", descr="Without an argument, or with 0, the video frame counter is used.")],
       notes="Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). "
             "A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531."),
     E("REM", "STATEMENT", "Comment: it has no effect.", [
-        F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")},
+        F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Comment ignored by the interpreter.")},
           [("PROG_REM", "FULL", None)], orig="REM any text")],
       notes="**Bug**: a REM with no text after it swallows the next line. The first character met after REM, here the end of the line, is skipped "
             "without being compared, and the search for the end of the comment goes on through the next program line, whose line number is skipped too "
@@ -823,25 +828,27 @@ ENTRIES = [
             "(lines 118, 374, 630...). With text after REM the bug does not appear (run on our emulator, not on a real machine)."),
     # ----------------------------------------------------------- functions
     E("ABS", "FUNCTION", "Absolute value.", [
-        F(function("ABS", "n"), {"n": dict(descr="Number whose absolute value is returned.")}, [("MATH_ABS", "FULL", None)],
+        F(function("ABS", "expr"), {"expr": dict(descr="Numeric expression the function is applied to.")}, [("MATH_ABS", "FULL", None)],
           orig="ABS(n)", ret=("INT16", 0, 32767))],
       notes="`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression "
             "can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). "
             "This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument."),
     E("CHR$", "FUNCTION", "Character with the given code.", [
-        F(function("CHR$", "n"), {"n": dict(descr="Character code, taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.", ev="TESTED")},
-          [("STR_CHR", "FULL", "The ZX80's own character set, not ASCII")], orig="CHR$(n)", ret=("STRING", None, None))]),
+        F(function("CHR$", "code"), {"code": dict(descr="Character code.", ev="TESTED")},
+          [("STR_CHR", "FULL", "The ZX80's own character set, not ASCII")], orig="CHR$(n)", ret=("STRING", None, None),
+          descr="The code is taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.")]),
     E("CODE", "FUNCTION", "Code of the first character of a string.", [
-        F(function("CODE", "s", "STR_EXPR"), {"s": dict(descr="String whose first character is read.")},
+        F(function("CODE", "string", "STR_EXPR"), {"string": dict(descr="String to examine.")},
           [("STR_CODE", "FULL", "The ZX80's own character set, not ASCII")], orig="CODE(s)", ret=("INT16", 0, 255))],
       notes='`CODE("")` gives 1, the code of the string terminator.'),
     E("PEEK", "FUNCTION", "Byte stored at the given address.", [
         F(function("PEEK", "address"), {"address": dict(descr="Memory address read.")},
           [("MEM_PEEK", "FULL", None)], orig="PEEK(n)", ret=("INT16", 0, 255))]),
     E("RND", "FUNCTION", "Random integer.", [
-        F(function("RND", "n"), {"n": dict(descr="With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n "
-                           "(see the algorithm in the notes); with n=0 it is 1.", ev="TESTED")},
-          [("RND_VALUE", "FULL", "Integer from 1 to n")], orig="RND(n)", ret=("INT16", None, None))],
+        F(function("RND", "expr"), {"expr": dict(descr="Numeric expression the function is applied to.", ev="TESTED")},
+          [("RND_VALUE", "FULL", "Integer from 1 to n")], orig="RND(n)", ret=("INT16", None, None),
+          descr="With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n "
+                "(see the algorithm in the notes); with n=0 it is 1.")],
       notes="Algorithm (checked on an emulator against the sequences of `RANDOMISE 5` with `RND(100)` and "
             "`RND(-10)`, and of `RANDOMISE -5`):\n"
             "\n"
@@ -854,37 +861,37 @@ ENTRIES = [
             "number (`x AND 65535`: -10 becomes 65526); the result is read as a signed 16-bit integer.\n"
             "6. Let n = m and go back to step 2."),
     E("STR$", "FUNCTION", "Number converted to a decimal string (1 to 6 characters, including any minus sign).", [
-        F(function("STR$", "n"), {"n": dict(descr="Number converted to a string.")},
+        F(function("STR$", "number"), {"number": dict(descr="Number to convert.")},
           [("STR_FROM_NUM", "FULL", None)], orig="STR$(n)", ret=("STRING", None, None))]),
     E("TL$", "FUNCTION", "The string without its first character.", [
-        F(function("TL$", "s", "STR_EXPR"), {"s": dict(descr="String whose first character is removed.")},
+        F(function("TL$", "string", "STR_EXPR"), {"string": dict(descr="String whose first character is removed.")},
           [("STR_SUBSTRING", "PARTIAL", "Only removes the first character")], orig="TL$(s)", ret=("STRING", None, None))],
       notes='`TL$("")` gives the empty string, without any error.'),
     E("USR", "FUNCTION", "Calls a machine code routine and returns its value.", [
-        F(function("USR", "n"), {"n": dict(descr="Address of the routine.")},
+        F(function("USR", "address"), {"address": dict(descr="Address of the machine-code routine.")},
           [("MEM_CALL", "FULL", "Returns HL, or n if HL does not change")], orig="USR(n)", ret=("INT16", None, None))]),
     # ----------------------------------------------------------- operators
     E("**", "OPERATOR", "Raise to a power.", [
-        F(binary("**"), {"a": dict(descr="Base."), "b": dict(descr="Exponent.")}, [("OP_POWER", "FULL", None)], orig=None, assoc=LEFT, prec=10, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("**"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_POWER", "FULL", None)], orig=None, assoc=LEFT, prec=10, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {"a": dict(descr="Number whose sign is changed.")},
+        F(S(K("-"), P("operand", att=True)), {"operand": dict(descr="Operand of a unary operator.")},
           [("OP_NEG", "FULL", None)], orig=None, prec=9, op="ARITHMETIC", title="Change of sign", ret=("INT16", None, None)),
-        F(binary("-"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")},
+        F(binary("-"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")},
           [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", title="Subtraction", ret=("INT16", None, None))]),
     E("*", "OPERATOR", "Multiplication.", [
-        F(binary("*"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=8, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("*"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_MUL", "FULL", None)], orig=None, assoc=LEFT, prec=8, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("/", "OPERATOR", "Integer division, truncated towards zero.", [
-        F(binary("/"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_DIV", "PARTIAL", "Integer division only")], orig=None, assoc=LEFT, prec=7, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("/"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_DIV", "PARTIAL", "Integer division only")], orig=None, assoc=LEFT, prec=7, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("+", "OPERATOR", "Addition.", [
-        F(binary("+"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", ret=("INT16", None, None))]),
+        F(binary("+"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_ADD", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", ret=("INT16", None, None))]),
 ]
 
 for _op, _action, _name in (("=", "OP_EQ", "Equal"), (">", "OP_GT", "Greater than"), ("<", "OP_LT", "Less than")):
     _str_action = _action.replace("OP_", "OP_STR_")
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: -1 if true, 0 if false.", [
-        F(binary(_op), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [(_action, "FULL", None)], orig=None, assoc=LEFT, prec=5, op="RELATIONAL",
+        F(binary(_op), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [(_action, "FULL", None)], orig=None, assoc=LEFT, prec=5, op="RELATIONAL",
           title="Between numbers", ret=("INT16", -1, 0), ev="TESTED"),
-        F(S(P("s1", "STR_EXPR"), K(_op), P("s2", "STR_EXPR")), {"s1": dict(descr="Left string."), "s2": dict(descr="Right string.")},
+        F(S(P("left", "STR_EXPR"), K(_op), P("right", "STR_EXPR")), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")},
           [(_str_action, "FULL", None)], orig=f"s{_op}s", assoc=LEFT, prec=5, op="RELATIONAL", title="Between strings", ret=("INT16", -1, 0), ev="TESTED")]))
 
 BITWISE_NOTE = ("With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional "
@@ -900,15 +907,18 @@ OR_TABLE = ("Each bit of the result:\n\n"
 
 ENTRIES += [
     E("NOT", "OPERATOR", "Bitwise negation: NOT n is -n-1.", [
-        F(S(K("NOT"), P("a")), {"a": dict(descr="Number whose bits are inverted.")}, [("OP_NOT", "FULL", "Bitwise")], orig=None, prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
+        F(S(K("NOT"), P("operand")), {"operand": dict(descr="Operand of a unary operator.")}, [("OP_NOT", "FULL", "Bitwise")], orig=None, prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
     E("AND", "OPERATOR", "Bitwise conjunction.", [
-        F(binary("AND"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_AND", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=3, op="BITWISE", ret=("INT16", None, None))], notes=AND_TABLE + BITWISE_NOTE),
+        F(binary("AND"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_AND", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=3, op="BITWISE", ret=("INT16", None, None))], notes=AND_TABLE + BITWISE_NOTE),
     E("OR", "OPERATOR", "Bitwise disjunction.", [
-        F(binary("OR"), {"a": dict(descr="Left operand."), "b": dict(descr="Right operand.")}, [("OP_OR", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=2, op="BITWISE", ret=("INT16", None, None))], notes=OR_TABLE + BITWISE_NOTE),
+        F(binary("OR"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_OR", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=2, op="BITWISE", ret=("INT16", None, None))], notes=OR_TABLE + BITWISE_NOTE),
     E("( )", "OPERATOR", "Parentheses: the expression inside is evaluated before what surrounds it.", [
-        F(S(L("("), C(P("e", "NUM_EXPR", att=True), P("e", "STR_EXPR", att=True), att=True), L(")", att=True)),
-          {"e": dict(descr="Numeric or string expression.")},
-          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING")]),
+        F(S(L("("), P("expression", "NUM_EXPR", att=True), L(")", att=True)),
+          {"expression": dict(descr="Numeric expression to evaluate first.")},
+          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("INT16", None, None), title="Numeric expression"),
+        F(S(L("("), P("expression", "STR_EXPR", att=True), L(")", att=True)),
+          {"expression": dict(descr="String expression to evaluate first.")},
+          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("STRING", None, None), title="String expression")]),
 ]
 
 # ---------------------------------------------------------------------
@@ -1123,7 +1133,8 @@ EXAMPLES = {
         X("All the bits", "PRINT 85 OR 170", "255", "Prints 255.", verified=True),
     ],
     "( )": [
-        X("Change the order", "PRINT (2+3)*4", "20", "Without parentheses, 2+3*4 gives 14.", verified=True),
+        X("Change the order", "PRINT (2+3)*4", "20", "Without parentheses, 2+3*4 gives 14.", form=1, verified=True),
+        X("Parenthesised string", 'PRINT ("AB")', "AB", "A string in parentheses is the same string.", form=2),
     ],
 }
 
@@ -1421,7 +1432,10 @@ def generate():
                                           error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
                                           cause=x["cause"], verified=x["verified"], position=k)))
         for k, x in enumerate(EXAMPLES.get(e["name"], []), start=1):
-            w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]] if x["form"] else None,
+            if not x["form"]:
+                assert len(e["forms"]) == 1, ("example without form on a multi-form entry", e["name"], x["title"])
+                x = dict(x, form=1)
+            w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]],
                                   position=k, title=x["title"], description=x["description"],
                                   code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
                                   source_id=1 if x["manual"] else None)))

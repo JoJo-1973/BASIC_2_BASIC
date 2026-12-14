@@ -1,0 +1,2 @@
+10 PRINT INT(FNQ(1))
+20 END

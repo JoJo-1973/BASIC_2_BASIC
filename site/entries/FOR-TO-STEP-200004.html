@@ -6,8 +6,8 @@
 <title>FOR...TO...STEP · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797202651">
-<script src="../static/theme.js?v=1797202651"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797249357">
+<script src="../static/theme.js?v=1797249357"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -181,7 +181,7 @@
 
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
-  <thead><tr><th>Table</th><th>Dialects</th></tr></thead>
+  <thead><tr><th>Table</th><th>Where</th></tr></thead>
   <tbody>
   <tr>
     <td>Variables in memory<br><small>action FLOW_FOR</small></td>
@@ -221,7 +221,7 @@
 <h2>Examples</h2>
 <figure class="example">
   <h4>Sum of 100 fifth powers <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> &quot;SUM OF 100 FIFTH POWERS.&quot;
 20 <b class="kw">LET</b> S = 0
 30 <b class="kw">FOR</b> N = 1 <b class="kw">TO</b> 100
@@ -229,22 +229,22 @@
 50 <b class="kw">NEXT</b> N
 60 <b class="kw">PRINT</b> S
 99 <b class="kw">END</b></pre>
-<figcaption>Adds the fifth powers of 1 to 100 in a loop and prints the sum. <small>Source: BASIC Instruction Manual, May 1964 (First Draft), 9.</small></figcaption>
+<figcaption>Adds the fifth powers of 1 to 100 in a loop and prints the sum. <small>Source: <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>9</span></a>, p. 9.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Even numbers <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">20 <b class="kw">LET</b> S = 0
 30 <b class="kw">FOR</b> N = 2 <b class="kw">TO</b> 100 <b class="kw">STEP</b> 2
 40 <b class="kw">LET</b> S = S + N↑5
 50 <b class="kw">NEXT</b> N
 60 <b class="kw">PRINT</b> S
 99 <b class="kw">END</b></pre>
-<figcaption>STEP 2 adds the fifth powers of the even numbers from 2 to 100 only. <small>Source: BASIC Instruction Manual, May 1964 (First Draft), 10.</small></figcaption>
+<figcaption>STEP 2 adds the fifth powers of the even numbers from 2 to 100 only. <small>Source: <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>10</span></a>, p. 10.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Simple loop</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">10 <b class="kw">FOR</b> I = 1 <b class="kw">TO</b> 3
 20 <b class="kw">PRINT</b> I
 30 <b class="kw">NEXT</b> I
@@ -252,11 +252,11 @@
 <pre class="dialogue"><code class="typed">RUN</code>
 <samp class="answer"> 1</samp>
 <samp class="answer"> 2</samp>
-<samp class="answer"> 3</samp></pre><figcaption>Prints the loop variable for 1, 2 and 3. <small>Source: DTSS-Win simulator, BASFOR.</small></figcaption>
+<samp class="answer"> 3</samp></pre><figcaption>Prints the loop variable for 1, 2 and 3. <small>Source: <a class="ref" href="../machines/GE225.html#source-8">[8]<span class="ref-tip"><b>DTSS-Win simulator</b><br>Thomas E. Kurtz · Dartmouth College · 2007<br>https://dtss.dartmouth.edu/DTSS-Win.zip<br>BASFOR</span></a>, BASFOR.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Approximate pi</h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <p class="works-in"><small>Works in: <a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a></small></p>
   <pre class="listing">100 <b class="kw">REM</b> PIE
 110 <b class="kw">READ</b> D
 120 <b class="kw">DATA</b> 10
@@ -281,7 +281,7 @@
 <samp class="answer"> 7              3.14158</samp>
 <samp class="answer"> 8              3.14159</samp>
 <samp class="answer"> 9              3.14159</samp>
-<samp class="answer"> 10             3.14159</samp></pre><figcaption>Approximates pi with polygons whose sides are halved at every pass of the loop. <small>Source: DTSS-Win simulator, LIB/PIE.</small></figcaption>
+<samp class="answer"> 10             3.14159</samp></pre><figcaption>Approximates pi with polygons whose sides are halved at every pass of the loop. <small>Source: <a class="ref" href="../machines/GE225.html#source-8">[8]<span class="ref-tip"><b>DTSS-Win simulator</b><br>Thomas E. Kurtz · Dartmouth College · 2007<br>https://dtss.dartmouth.edu/DTSS-Win.zip<br>LIB/PIE</span></a>, LIB/PIE.</small></figcaption>
 </figure>
 
 
@@ -300,8 +300,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797202651"></script>
-<script src="../static/search.js?v=1797202651"></script>
+<script src="../static/search_index.js?v=1797249357"></script>
+<script src="../static/search.js?v=1797249357"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
