@@ -132,7 +132,8 @@ CREATE TABLE dialect (
     version     TEXT,
     author      TEXT,
     year        INTEGER,
-    notes       TEXT
+    description TEXT,                             -- 1-2 English sentences ending with a full stop: what, machine, year, what distinguishes it (header of the dialect page)
+    notes       TEXT                              -- informative notes (shown as Notes), never work notes
 ) STRICT;
 
 CREATE TABLE machine_dialect (
@@ -255,6 +256,19 @@ CREATE TABLE type_class (
     description TEXT
 ) STRICT;
 
+-- The nine standard types shared by every dialect (user specification of 2026-12-14). Nominal widths only: the real width
+-- of a dialect's type is data_type.bytes. A 40-bit floating point (Applesoft, Commodore, Spectrum) is SINGLE; BOOLEAN and
+-- CHAR exist for completeness (dialects emulate them with INTEGER); LONGLONG has no 8-bit dialect for now.
+CREATE TABLE standard_type (
+    id             INTEGER PRIMARY KEY,
+    code           TEXT    NOT NULL UNIQUE,       -- 'INTEGER', 'SINGLE', 'STRING_DYNAMIC'
+    name           TEXT    NOT NULL,
+    family         TEXT    NOT NULL CHECK (family IN ('NUMERIC','STRING')),
+    bits           INTEGER CHECK (bits > 0),      -- NULL for strings
+    mantissa_bits  INTEGER CHECK (mantissa_bits > 0),   -- floating point only
+    description    TEXT
+) STRICT;
+
 -- Concrete types of a dialect (they follow the layers).
 CREATE TABLE data_type (
     id             INTEGER PRIMARY KEY,
@@ -272,6 +286,21 @@ CREATE TABLE data_type (
                    CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id   INTEGER REFERENCES data_type(id),
     notes          TEXT,
+    -- Formal model (2026-12-14). standard_type_id NULL = no standard type corresponds (to be decided with the user).
+    standard_type_id INTEGER REFERENCES standard_type(id),
+    -- Signedness as the BASIC dialect uses it (internally the integer types are unsigned): NULL = not assessed; only the
+    -- user marks it verified.
+    is_signed      INTEGER CHECK (is_signed IN (0,1)),
+    signed_evidence TEXT   CHECK (signed_evidence IN ('MANUAL','TESTED','INFERRED')),
+    -- Floating point: bits of the mantissa (23 for SINGLE, 52 for DOUBLE), a second width when the program can choose at
+    -- initialization (17-bit mantissa), or decimal digits of the mantissa (decimal floating point).
+    mantissa_bits  INTEGER CHECK (mantissa_bits > 0),
+    mantissa_bits_alt INTEGER CHECK (mantissa_bits_alt > 0),
+    mantissa_digits INTEGER CHECK (mantissa_digits > 0),
+    -- Numeric types: 1 = the value is stored in BCD (decimal digits), 0 = binary. NULL = not assessed. Strings: NULL.
+    is_bcd         INTEGER CHECK (is_bcd IN (0,1)),
+    -- Real (non-integer) types: FIXED = fixed point, FLOATING = floating point. NULL for integers and strings.
+    point_kind     TEXT    CHECK (point_kind IN ('FIXED','FLOATING')),
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -298,6 +327,9 @@ CREATE TABLE variable_kind (
     operation      TEXT    NOT NULL DEFAULT 'ADD'
                    CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id   INTEGER REFERENCES variable_kind(id),
+    -- GENERAL = ordinary variable; LOOP_CONTROL = control variable of the FOR loops; FORMAL_PARAMETER = formal parameter in the
+    -- definition of a function or procedure (DEF FN X(A,B)); OTHER = another specialized kind.
+    role           TEXT    NOT NULL DEFAULT 'GENERAL' CHECK (role IN ('GENERAL','LOOP_CONTROL','FORMAL_PARAMETER','OTHER')),
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -490,7 +522,11 @@ CREATE TABLE table_kind (
     name        TEXT    NOT NULL,
     scope       TEXT    NOT NULL CHECK (scope IN ('DIALECT','MACHINE')),
     position    INTEGER NOT NULL DEFAULT 1,       -- display order
-    description TEXT
+    description TEXT,
+    -- 1 = optional table: a dialect or machine without rows is not a gap (the generic check of the tables skips it, the
+    -- site shows it only when it exists). User decision 2026-12-17: DEVICE_CODES; the Color, Musical notes tables of the
+    -- approved mockup too.
+    is_optional INTEGER NOT NULL DEFAULT 0 CHECK (is_optional IN (0,1))
 ) STRICT;
 
 -- State of each table for a layer (DIALECT scope) or a machine (MACHINE scope):
@@ -1212,7 +1248,10 @@ CREATE INDEX idx_block_structure_part_entry ON block_structure_part(entry_id);
 --  VARIABLE       name of a variable of variable_kind (NULL = any variable)
 --  ARRAY_NAME     name of an array of variable_kind (e.g. DIM A(10): A)
 --  ARRAY_ELEMENT  array element, name with subscripts (e.g. B(3))
---  FREE_TEXT      any text (e.g. after REM)
+--  FREE_TEXT      any text kept literally, not parsed: the text of a comment (REM, the remark of Dartmouth), or the
+--                 text of a command of a firmware
+--  FUNCTION_NAME  name of a user function or procedure being defined or called (DEF FN, DEF FUNC, DEF PROC)
+--  PROGRAM_AREA   name of a program area (Casio FX-700P: P0-P9)
 --  STATEMENT      a whole statement (e.g. after THEN)
 --  CONDITION      expression reduced to a truth value (e.g. after IF): usually
 --                 relational, its terms can also be strings (A$="Y"); the value
@@ -1228,7 +1267,7 @@ CREATE TABLE parameter_kind (
     name              TEXT    NOT NULL,
     nature            TEXT    NOT NULL CHECK (nature IN
                       ('LITERAL','EXPRESSION','CONDITION','VARIABLE','ARRAY_NAME',
-                       'ARRAY_ELEMENT','FREE_TEXT','STATEMENT')),
+                       'ARRAY_ELEMENT','FREE_TEXT','STATEMENT','FUNCTION_NAME','PROGRAM_AREA')),
     type_class_id     INTEGER REFERENCES type_class(id),      -- LITERAL, EXPRESSION, CONDITION
     variable_kind_id  INTEGER REFERENCES variable_kind(id),   -- VARIABLE, ARRAY_NAME, ARRAY_ELEMENT
     -- Numbers typed in digits (a literal). radix = 2, 8, 10 or 16: the base of the number typed WITHOUT a mark
@@ -1237,6 +1276,9 @@ CREATE TABLE parameter_kind (
     -- a radix (the unmarked form is accepted), required when radix is NULL. digits_kept = N: only the last N
     -- digits typed count, the earlier ones are dropped without an error (Apple-1 monitor: address 4, byte 2);
     -- NULL = all digits count.
+    -- Specific literal / expression of ONE data type (suffix = data_type.suffix). NULL = generic: the type class only
+    -- ("Numeric literal", "String expression"). Only for the natures LITERAL, EXPRESSION, CONDITION.
+    data_type_id      INTEGER REFERENCES data_type(id),
     radix             INTEGER CHECK (radix IN (2,8,10,16)),
     digits_kept       INTEGER CHECK (digits_kept > 0),
     notes             TEXT,
@@ -1290,6 +1332,9 @@ CREATE TABLE parameter (
     --   NEXT_LINE  the next existing line is used (ZX80 GO TO, RUN, ...)
     --   ERROR      an error is reported
     missing_line       TEXT    CHECK (missing_line IN ('NEXT_LINE','ERROR')),
+    -- 1 = the parameter is a line number (set automatically when missing_line is given). Whether it is written as a
+    -- literal or as an expression is told by the parameter kind of its node.
+    is_line_number     INTEGER NOT NULL DEFAULT 0 CHECK (is_line_number IN (0,1)),
     description        TEXT,
     evidence           TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     -- exactly one owner: a syntax form, a construct or a firmware command
@@ -2826,3 +2871,115 @@ SELECT e.id AS entry_id, e.name, 'container with forms' AS problem FROM entry e
 WHERE e.container = 1 AND EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = e.id)
 UNION ALL
 SELECT e.id, e.name, 'parent is not a container' FROM entry e JOIN entry p ON p.id = e.parent_id WHERE p.container = 0;
+
+-- A line number is also a parameter with missing_line.
+CREATE TRIGGER trg_parameter_line_number AFTER INSERT ON parameter
+WHEN NEW.missing_line IS NOT NULL AND NEW.is_line_number = 0
+BEGIN UPDATE parameter SET is_line_number = 1 WHERE id = NEW.id; END;
+
+-- Conversion functions (STR$, VAL, INT, FIX, CDBL...): which standard types they convert and how. A function is a
+-- conversion only if it has a row here.
+CREATE TABLE form_conversion (
+    id                    INTEGER PRIMARY KEY,
+    form_id               INTEGER NOT NULL REFERENCES syntax_form(id) ON DELETE CASCADE,
+    from_standard_type_id INTEGER NOT NULL REFERENCES standard_type(id),
+    to_standard_type_id   INTEGER NOT NULL REFERENCES standard_type(id),
+    mode                  TEXT    NOT NULL CHECK (mode IN ('TRUNCATE','FLOOR','ROUND','PARSE','FORMAT','CODE')),
+    notes                 TEXT,
+    evidence              TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    UNIQUE (form_id, from_standard_type_id, to_standard_type_id)
+) STRICT;
+
+-- ---- Checks of the formal model of types (docs/schema/parameter-types-and-returns.md) ----
+
+-- Lists for the owners (not errors): data types with no standard type.
+CREATE VIEW v_data_type_standard_gap AS
+SELECT d.id AS data_type_id, l.code AS layer, d.code FROM data_type d JOIN layer l ON l.id = d.layer_id
+WHERE d.standard_type_id IS NULL AND d.operation <> 'REMOVE';
+
+-- Lists: numeric types without the BCD flag, real types without fixed/floating point.
+CREATE VIEW v_data_type_numeric_gap AS
+SELECT d.id AS data_type_id, l.code AS layer, d.code,
+       CASE WHEN d.is_bcd IS NULL THEN 'is_bcd' ELSE 'point_kind' END AS missing
+FROM data_type d JOIN layer l ON l.id = d.layer_id JOIN type_class t ON t.id = d.type_class_id
+WHERE d.operation <> 'REMOVE' AND t.code IN ('NUMERIC','INTEGER','REAL','BOOLEAN')
+  AND (d.is_bcd IS NULL OR (t.code = 'REAL' AND d.point_kind IS NULL));
+
+-- Must be empty: flags on the wrong kind of type.
+CREATE VIEW v_data_type_flag_problem AS
+SELECT d.id AS data_type_id, d.code, 'is_bcd, point_kind or mantissa on a string' AS problem
+FROM data_type d JOIN type_class t ON t.id = d.type_class_id
+WHERE t.code = 'STRING' AND (d.is_bcd IS NOT NULL OR d.point_kind IS NOT NULL OR d.mantissa_bits IS NOT NULL OR d.mantissa_digits IS NOT NULL)
+UNION ALL
+SELECT d.id, d.code, 'point_kind or mantissa on an integer type'
+FROM data_type d JOIN type_class t ON t.id = d.type_class_id
+WHERE t.code = 'INTEGER' AND (d.point_kind IS NOT NULL OR d.mantissa_bits IS NOT NULL OR d.mantissa_digits IS NOT NULL)
+UNION ALL
+SELECT d.id, d.code, 'standard type of another family'
+FROM data_type d JOIN type_class t ON t.id = d.type_class_id JOIN standard_type s ON s.id = d.standard_type_id
+WHERE (t.code = 'STRING') <> (s.family = 'STRING')
+UNION ALL
+SELECT d.id, d.code, 'mantissa_bits_alt without mantissa_bits'
+FROM data_type d WHERE d.mantissa_bits_alt IS NOT NULL AND d.mantissa_bits IS NULL;
+
+-- Lists: data types with no scalar variable kind of their layer; with arrays in the layer but no indexed kind.
+CREATE VIEW v_data_type_variable_gap AS
+SELECT d.id AS data_type_id, l.code AS layer, d.code, 'no scalar variable kind' AS gap
+FROM data_type d JOIN layer l ON l.id = d.layer_id
+WHERE d.operation <> 'REMOVE' AND NOT EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions = 0)
+UNION ALL
+SELECT d.id, l.code, d.code, 'layer has arrays but no indexed kind of this type'
+FROM data_type d JOIN layer l ON l.id = d.layer_id
+WHERE d.operation <> 'REMOVE'
+  AND EXISTS (SELECT 1 FROM variable_kind v WHERE v.layer_id = d.layer_id AND v.dimensions > 0)
+  AND NOT EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions > 0);
+
+-- Lists: parameter kinds that use a specific type (data_type_id) or a specific class (INTEGER, REAL): the owners confirm each.
+CREATE VIEW v_parameter_specific_type_list AS
+SELECT pk.id AS parameter_kind_id, pk.layer_id, pk.code, pk.nature, t.code AS type_class, d.code AS data_type
+FROM parameter_kind pk LEFT JOIN type_class t ON t.id = pk.type_class_id LEFT JOIN data_type d ON d.id = pk.data_type_id
+WHERE pk.nature IN ('LITERAL','EXPRESSION','CONDITION') AND (pk.data_type_id IS NOT NULL OR t.code IN ('INTEGER','REAL'));
+
+-- Must be empty: a specific type on a nature that has none, or of another class than the kind's.
+CREATE VIEW v_parameter_kind_type_problem AS
+SELECT pk.id AS parameter_kind_id, pk.code, 'data_type_id on a nature without type' AS problem
+FROM parameter_kind pk WHERE pk.data_type_id IS NOT NULL AND pk.nature NOT IN ('LITERAL','EXPRESSION','CONDITION')
+UNION ALL
+SELECT pk.id, pk.code, 'type class differs from the one of the data type'
+FROM parameter_kind pk JOIN data_type d ON d.id = pk.data_type_id JOIN type_class t1 ON t1.id = pk.type_class_id JOIN type_class t2 ON t2.id = d.type_class_id
+WHERE t1.code NOT IN ('ANY','NUMERIC') AND t1.code <> t2.code
+UNION ALL
+SELECT pk.id, pk.code, 'class NUMERIC with a string data type'
+FROM parameter_kind pk JOIN data_type d ON d.id = pk.data_type_id JOIN type_class t1 ON t1.id = pk.type_class_id JOIN type_class t2 ON t2.id = d.type_class_id
+WHERE t1.code = 'NUMERIC' AND t2.code = 'STRING';
+
+-- Lists: line-number parameters without missing_line (what happens when the line does not exist).
+CREATE VIEW v_line_number_gap AS
+SELECT p.id AS parameter_id, p.name, p.form_id FROM parameter p WHERE p.is_line_number = 1 AND p.missing_line IS NULL;
+
+-- Must be empty: a conversion from a type to itself.
+CREATE VIEW v_form_conversion_problem AS
+SELECT c.id AS form_conversion_id, c.form_id FROM form_conversion c
+WHERE c.from_standard_type_id = c.to_standard_type_id AND c.mode NOT IN ('TRUNCATE','FLOOR','ROUND');
+
+-- Lists: variable kinds that look like a loop control variable but have role GENERAL.
+CREATE VIEW v_variable_kind_role_gap AS
+SELECT v.id AS variable_kind_id, v.layer_id, v.code FROM variable_kind v WHERE v.role = 'GENERAL' AND v.code LIKE '%LOOP%';
+
+-- Device codes (table kind DEVICE_CODES, scope DIALECT, follows the layers like the other dialect tables): the names or
+-- codes with which the statements of the dialect address the peripheral devices (printer, tape, disk, joystick, screen...).
+-- One row per device and code as the dialect writes it ('#1', 'LPT:', 'CAS:', 'device 4', drive 1...). The kind of
+-- parameter that takes them is a parameter_kind (device number, device name).
+CREATE TABLE device_code (
+    id           INTEGER PRIMARY KEY,
+    layer_id     INTEGER NOT NULL REFERENCES layer(id),
+    device       TEXT    NOT NULL,                 -- the device in plain words: 'Printer', 'Cassette tape', 'Disk drive 1'
+    code         TEXT    NOT NULL,                 -- name or number as written: '4', 'LPT:', '#2'
+    description  TEXT,                             -- Markdown: what the code selects, restrictions, statements that use it
+    source_id    INTEGER REFERENCES source(id),
+    page         TEXT,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    operation    TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id INTEGER REFERENCES device_code(id),
+    UNIQUE (layer_id, device, code)
+) STRICT;

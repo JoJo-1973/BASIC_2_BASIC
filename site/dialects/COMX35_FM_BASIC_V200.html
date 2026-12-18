@@ -6,8 +6,8 @@
 <title>F&amp;M BASIC V2.00 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,27 +37,32 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/COMX35.html">COMX-35</a> ›</p>
-<h1>F&amp;M BASIC V2.00</h1>
-<p class="dialect-header">
-  <code>COMX35_FM_BASIC_V200</code>
- · F&amp;M  · <a href="../machines/COMX35.html">COMX-35</a> (tape)</p>
-<div class="md"><p>The COMX-35 BASIC V1.00 core plus the F&amp;M layer. A dialect derived from COMX BASIC V1.00 (the taxonomy chat decides its place in the tree).</p></div>
+<h1><span class="entry-name">F&amp;M BASIC V2.00</span> <span class="category">BASIC extension</span></h1>
+<div class="subtitle md"><p>A BASIC for the COMX-35 by F&amp;M, built on the COMX BASIC V1.00: it adds printer, memory and screen-editing words and changes LIST and EDIT.</p></div><dl class="facts">
+  <dt>Machines</dt><dd><a href="../machines/COMX35.html">COMX-35</a> <small>tape</small></dd>
+  <dt>Year</dt><dd>1983 <small>year of the machine (COMX-35)</small></dd>
+  <dt>Author</dt><dd>F&amp;M</dd>
+  <dt>Based on</dt><dd><a href="../dialects/COMX35_BASIC_V100.html"><strong>COMX BASIC V1.00</strong></a> <small>(<a href="#lineage">ancestors and descendants</a>)</small></dd>  <dt>Contents</dt><dd>123 entries · 130 keywords · 2 layers</dd>
+  <dt>Code</dt><dd><code>COMX35_FM_BASIC_V200</code></dd>
+</dl>
+<h2>Notes</h2>
+<div class="md"><p>The COMX BASIC V1.00 plus the F&amp;M layer, derived from COMX BASIC V1.00. Year not stated in the sources.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-  <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>130</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>2</small></a><a href="#notes" data-panel>Musical notes</a><a href="#custom-COMX35_FM_WORD_TABLE" data-panel>F&amp;M BASIC word table</a><a href="#custom-COMX35_FM_SUB_WORDS" data-panel>Sub-words DOS and TOS</a><a href="#custom-COMX35_FM_TEXT_COLOURS" data-panel>TEXT colours</a><a href="#custom-COMX35_FM_CHAR_MODES" data-panel>CHAR modes</a><a href="#custom-COMX35_FM_JOYSTICK" data-panel>Joystick values (JOY1, JOY2)</a><a href="#custom-COMX35_FM_CTRL_KEYS" data-panel>CNTL keys of the editor</a><a href="#custom-COMX35_FM_FUNCTION_KEYS" data-panel>Function keys (LIJST 1)</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_FM_BASIC_V200-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1032</small></a>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>130</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
+<div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
+<div class="bar-group"><span class="bar-label">Optional</span>
+<a class="optional" href="#colors" data-panel>Color codes</a><a class="optional" href="#notes" data-panel>Musical notes</a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/COMX35_FM_BASIC_V200-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1032</small></a></div>
 </nav>
 
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="../lineage/family-16.html#n-F-M-BASIC-V2-00-COMX-35">F&amp;M BASIC V2.00</a>
-  <small>· <a href="../lineage/family-16.html">Independent families</a></small></p>
+<p>Family: <a href="../lineage/family-16.html">Independent families</a>.</p>
 <div class="lineage-cols">
-  <div><h3>Ancestors <small>2</small></h3>
-<ul><li><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a><span class="lnm lnm-doubt" title="Doubt: stated by a source but disputed or only probable">!</span> <small>2 generations up</small></li><li><a href="../dialects/COMX35_BASIC_V100.html"><strong>COMX BASIC V1.00</strong></a> <small>parent · 1983</small></li></ul>
-</div>
-  <div><h3>Descendants <small>0</small></h3>
+  <div><h3>Ancestors</h3>
+<p class="lin-lab">Parents</p><ul><li><a href="../dialects/COMX35_BASIC_V100.html"><strong>COMX BASIC V1.00</strong></a> <span class="tag">dialect</span> <small>1983</small></li></ul><p class="lin-lab">Earlier</p><ul><li><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a><span class="lnm lnm-doubt" title="Doubt: stated by a source but disputed or only probable">!</span> <span class="tag">dialect</span></li></ul></div>
+  <div><h3>Descendants</h3>
 <p class="note">None recorded.</p></div>
 </div>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
@@ -77,12 +82,13 @@
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
   </label>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" data-total="123"></span>
 </form>
 <div id="entry-list">
 <section class="category-entries" data-category="STATEMENT">
-<h3>Statements</h3>
+<h3>Statements <small>78</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="ALPHA Puts the string array X$ in alphabetical order; the strings of the arrays Y$ and Z$, if given, are moved along with their partners." data-entry="591006">
     <td class="name"><a href="../entries/ALPHA-591006.html">ALPHA</a>
@@ -479,8 +485,9 @@
 
 </section>
 <section class="category-entries" data-category="FUNCTION">
-<h3>Functions</h3>
+<h3>Functions <small>29</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="ABS Absolute value of the expression." data-entry="501036">
     <td class="name"><a href="../entries/ABS-501036.html">ABS</a>
@@ -632,10 +639,11 @@
 
 </section>
 <section class="category-entries" data-category="OPERATOR">
-<h3>Operators</h3>
+<h3>Operators <small>16</small></h3>
   <div class="subgroup" data-class="ARITHMETIC">
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="* Product of two numbers." data-entry="501063">
     <td class="name"><a href="../entries/star-501063.html">*</a>
@@ -669,6 +677,7 @@
   <div class="subgroup" data-class="LOGICAL">
     <h4 title="AND, OR, NOT when they work on boolean expressions">Logical</h4>
     <table class="entries" data-class="LOGICAL">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="AND Logical AND of the two values after conversion to integers." data-entry="501066">
     <td class="name"><a href="../entries/AND-501066.html">AND</a>
@@ -697,6 +706,7 @@
   <div class="subgroup" data-class="RELATIONAL">
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="&lt; True when the first is less than the second. Only used in IF; the result is a condition, not a number." data-entry="501073">
     <td class="name"><a href="../entries/lt-501073.html">&lt;</a>
@@ -735,6 +745,7 @@
   <div class="subgroup" data-class="GROUPING">
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="( ) Groups part of an expression." data-entry="501076">
     <td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a>
@@ -747,6 +758,7 @@
   </div>
 </section>
 </div>
+<p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -1903,7 +1915,7 @@
   <tr><td>Floating point</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet.</td></tr>
+      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet. Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
   <tr><td>Integer</td><td></td>
       <td>integer</td>
       <td class="nowrap">[-2.14748e+09, 2.14748e+09]</td>
@@ -1985,7 +1997,12 @@
       <td>One index, 0-255, no DIM; only the elements that have been generated exist (reading another is an error).</td></tr>
   </tbody>
 </table>
-<h3>Variables area in memory</h3>
+</div>
+</dialog>
+
+<dialog class="panel" id="varmem" aria-labelledby="varmem-title">
+  <header><h2 id="varmem-title">Variables in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Variables area in memory</h3>
 <p><strong>Before:</strong> <code>Arrays start at the pointer `$4294`; the strings start at the pointer `$4292` (end of arrays). The 26 simple numeric variables are not in this area: they sit in a fixed table at `$4300`.</code>.
 <strong>After:</strong> <code>The end-of-data pointer `$4299` marks the first free byte (value shown by EOD); free memory lies between it and the system stack.</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> Technical Manual 4.1 (pointers) and ver2 manual 5.4 (array header 5 bytes, 4 bytes per element). The fixed table at <code>$4300</code> is INFERRED from the NEXT handler (<code>$2F0E</code>: <code>$4300 + 4 x (letter - A)</code>).</p>
 <table class="pointers">
@@ -12608,7 +12625,7 @@
 </dialog>
 
 <dialog class="panel" id="control" aria-labelledby="control-title">
-  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <header><h2 id="control-title">Structures in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="control">
   <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
@@ -12665,22 +12682,6 @@
 </div>
 </dialog>
 
-<dialog class="panel" id="noeffect" aria-labelledby="noeffect-title">
-  <header><h2 id="noeffect-title">Tokens with no effect</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">Tokens that exist in the interpreter but do nothing, or are refused (undocumented or not implemented). They are not equivalent to anything.</p>
-<table>
-  <thead><tr><th>Entry</th><th>Syntax</th><th>What happens</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../entries/DOS-501085.html">DOS</a></td>
-      <td><code class="syntax"><span class="kw">DOS</span></code></td>
-      <td>Without the DOS ROM card the word gives error 62 (the DOS layer gives it a meaning).</td></tr>
-  <tr><td><a href="../entries/TOUT-501084.html">TOUT</a></td>
-      <td><code class="syntax"><span class="kw">TOUT</span></code></td>
-      <td>As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).</td></tr>
-  </tbody>
-</table>
-</div>
-</dialog>
 
 
 <dialog class="panel" id="notes" aria-labelledby="notes-title">
@@ -12805,60 +12806,471 @@
 </div>
 </dialog>
 
-<dialog class="panel" id="custom-COMX35_FM_WORD_TABLE" aria-labelledby="custom-COMX35_FM_WORD_TABLE-title">
-  <header><h2 id="custom-COMX35_FM_WORD_TABLE-title">F&amp;M BASIC word table</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The 34 words of the table at <code>$4BC7</code> of the program (offset <code>$3C7</code> of f&amp;m.basic.bin, 10 bytes per entry: four hex digits of the handler address then the word), read in the image; the numbers are the entry index, equal to the numbers of the manual's LIJST 2. The four functions POINT, TYP, JOY1 and JOY2 have a byte <code>$01</code> after the word (the others have none). Words marked changed are COMX words (or the prompt) for which F&amp;M has its own handler.</p></div><table>
-  <thead><tr><th>No.</th><th>Word</th><th>Handler</th><th>Kind</th><th>Stored as</th></tr></thead>
-  <tbody><tr><td>1</td><td>TEXT</td><td>$645C</td><td>new</td><td>CALL (@645C)</td></tr><tr><td>2</td><td>AUTO</td><td>$5A42</td><td>new</td><td>CALL (@5A42)</td></tr><tr><td>3</td><td>POINT</td><td>$5A89</td><td>new</td><td>USR (@5A89)</td></tr><tr><td>4</td><td>READY</td><td>$58FC</td><td>changed</td><td>-</td></tr><tr><td>5</td><td>QUIT</td><td>$50E2</td><td>new</td><td>CALL (@50E2)</td></tr><tr><td>6</td><td>LIST</td><td>$5AF8</td><td>changed</td><td>-</td></tr><tr><td>7</td><td>TOS</td><td>$4D00</td><td>new</td><td>CALL (@4D00)</td></tr><tr><td>8</td><td>MON</td><td>$5D74</td><td>new</td><td>CALL (@5D74)</td></tr><tr><td>9</td><td>CARD</td><td>$5D5F</td><td>new</td><td>CALL (@5D5F)</td></tr><tr><td>10</td><td>PTEST</td><td>$5D7E</td><td>new</td><td>CALL (@5D7E)</td></tr><tr><td>11</td><td>P-OFF</td><td>$5D88</td><td>new</td><td>CALL (@5D88)</td></tr><tr><td>12</td><td>P-ON</td><td>$5D9B</td><td>new</td><td>CALL (@5D9B)</td></tr><tr><td>13</td><td>PLIST</td><td>$5DA5</td><td>new</td><td>CALL (@5DA5)</td></tr><tr><td>14</td><td>CLIST</td><td>$5DCC</td><td>new</td><td>CALL (@5DCC)</td></tr><tr><td>15</td><td>PT-ON</td><td>$5DDF</td><td>new</td><td>CALL (@5DDF)</td></tr><tr><td>16</td><td>PC-ON</td><td>$5DE9</td><td>new</td><td>CALL (@5DE9)</td></tr><tr><td>17</td><td>SET</td><td>$5E01</td><td>new</td><td>CALL (@5E01)</td></tr><tr><td>18</td><td>DEFUS</td><td>$5E79</td><td>changed</td><td>-</td></tr><tr><td>19</td><td>TYP</td><td>$5E8D</td><td>new</td><td>USR (@5E8D)</td></tr><tr><td>20</td><td>DUMP</td><td>$5EE9</td><td>new</td><td>CALL (@5EE9)</td></tr><tr><td>21</td><td>CHAR</td><td>$6003</td><td>new</td><td>CALL (@6003)</td></tr><tr><td>22</td><td>COLOR</td><td>$617F</td><td>changed</td><td>-</td></tr><tr><td>23</td><td>ALPHA</td><td>$6265</td><td>new</td><td>CALL (@6265)</td></tr><tr><td>24</td><td>EDIT</td><td>$63EC</td><td>changed</td><td>-</td></tr><tr><td>25</td><td>JOY1</td><td>$64DB</td><td>new</td><td>USR (@64DB)</td></tr><tr><td>26</td><td>JOY2</td><td>$64EA</td><td>new</td><td>USR (@64EA)</td></tr><tr><td>27</td><td>J-ON</td><td>$6465</td><td>new</td><td>CALL (@6465)</td></tr><tr><td>28</td><td>F-ON</td><td>$4D96</td><td>new</td><td>CALL (@4D96)</td></tr><tr><td>29</td><td>F-OFF</td><td>$4DA0</td><td>new</td><td>CALL (@4DA0)</td></tr><tr><td>30</td><td>BLOAD</td><td>$4DAA</td><td>new</td><td>CALL (@4DAA)</td></tr><tr><td>31</td><td>BSAVE</td><td>$4DC3</td><td>new</td><td>CALL (@4DC3)</td></tr><tr><td>32</td><td>P-SCR</td><td>$6500</td><td>new</td><td>CALL (@6500)</td></tr><tr><td>33</td><td>CDUMP</td><td>$65C0</td><td>new</td><td>CALL (@65C0)</td></tr><tr><td>34</td><td>DEL</td><td>$6602</td><td>new</td><td>CALL (@6602)</td></tr></tbody>
-</table>
+
+<dialog class="panel" id="colors" aria-labelledby="colors-title">
+  <header><h2 id="colors-title">Color codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><details class="sub"><summary>Hardware colours <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Code</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td>
+      <td><span class="swatch" style="background:#000000"></span> Black</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+</tr>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#00FF00"></span> Green</td>
+      <td><code>#00FF00</code></td>
+      <td class="num">59 %</td>
+</tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#0000FF"></span> Blue</td>
+      <td><code>#0000FF</code></td>
+      <td class="num">11 %</td>
+</tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#00FFFF"></span> Cyan</td>
+      <td><code>#00FFFF</code></td>
+      <td class="num">70 %</td>
+</tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#FF0000"></span> Red</td>
+      <td><code>#FF0000</code></td>
+      <td class="num">30 %</td>
+</tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#FFFF00"></span> Yellow</td>
+      <td><code>#FFFF00</code></td>
+      <td class="num">89 %</td>
+</tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#FF00FF"></span> Magenta</td>
+      <td><code>#FF00FF</code></td>
+      <td class="num">41 %</td>
+</tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+</tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on black background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td>
+      <td><code>#E3E3E3</code></td>
+      <td class="num">89 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td>
+      <td><code>#B3B3B3</code></td>
+      <td class="num">70 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#969696"></span> White tone 59 %</td>
+      <td><code>#969696</code></td>
+      <td class="num">59 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#696969"></span> White tone 41 %</td>
+      <td><code>#696969</code></td>
+      <td class="num">41 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td>
+      <td><code>#4D4D4D</code></td>
+      <td class="num">30 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td>
+      <td><code>#1C1C1C</code></td>
+      <td class="num">11 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on green background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Green tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td>
+      <td><code>#001C00</code></td>
+      <td class="num">6 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td>
+      <td><code>#004D00</code></td>
+      <td class="num">18 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td>
+      <td><code>#006900</code></td>
+      <td class="num">24 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td>
+      <td><code>#009600</code></td>
+      <td class="num">35 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td>
+      <td><code>#00B300</code></td>
+      <td class="num">41 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td>
+      <td><code>#00E300</code></td>
+      <td class="num">52 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#00FF00"></span> Green tone 100 %</td>
+      <td><code>#00FF00</code></td>
+      <td class="num">59 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on blue background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Blue tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td>
+      <td><code>#00001C</code></td>
+      <td class="num">1 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td>
+      <td><code>#00004D</code></td>
+      <td class="num">3 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td>
+      <td><code>#000069</code></td>
+      <td class="num">5 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td>
+      <td><code>#000096</code></td>
+      <td class="num">7 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td>
+      <td><code>#0000B3</code></td>
+      <td class="num">8 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td>
+      <td><code>#0000E3</code></td>
+      <td class="num">10 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#0000FF"></span> Blue tone 100 %</td>
+      <td><code>#0000FF</code></td>
+      <td class="num">11 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on cyan background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Cyan tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td>
+      <td><code>#001C1C</code></td>
+      <td class="num">8 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td>
+      <td><code>#004D4D</code></td>
+      <td class="num">21 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td>
+      <td><code>#006969</code></td>
+      <td class="num">29 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td>
+      <td><code>#009696</code></td>
+      <td class="num">41 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td>
+      <td><code>#00B3B3</code></td>
+      <td class="num">49 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td>
+      <td><code>#00E3E3</code></td>
+      <td class="num">62 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#00FFFF"></span> Cyan tone 100 %</td>
+      <td><code>#00FFFF</code></td>
+      <td class="num">70 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on red background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Red tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td>
+      <td><code>#1C0000</code></td>
+      <td class="num">3 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td>
+      <td><code>#4D0000</code></td>
+      <td class="num">9 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td>
+      <td><code>#690000</code></td>
+      <td class="num">12 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td>
+      <td><code>#960000</code></td>
+      <td class="num">18 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td>
+      <td><code>#B30000</code></td>
+      <td class="num">21 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td>
+      <td><code>#E30000</code></td>
+      <td class="num">27 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FF0000"></span> Red tone 100 %</td>
+      <td><code>#FF0000</code></td>
+      <td class="num">30 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on yellow background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Yellow tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td>
+      <td><code>#1C1C00</code></td>
+      <td class="num">10 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td>
+      <td><code>#4D4D00</code></td>
+      <td class="num">27 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td>
+      <td><code>#696900</code></td>
+      <td class="num">36 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td>
+      <td><code>#969600</code></td>
+      <td class="num">52 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td>
+      <td><code>#B3B300</code></td>
+      <td class="num">62 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td>
+      <td><code>#E3E300</code></td>
+      <td class="num">79 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FFFF00"></span> Yellow tone 100 %</td>
+      <td><code>#FFFF00</code></td>
+      <td class="num">89 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on magenta background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Magenta tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td>
+      <td><code>#1C001C</code></td>
+      <td class="num">5 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td>
+      <td><code>#4D004D</code></td>
+      <td class="num">12 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td>
+      <td><code>#690069</code></td>
+      <td class="num">17 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td>
+      <td><code>#960096</code></td>
+      <td class="num">24 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td>
+      <td><code>#B300B3</code></td>
+      <td class="num">29 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td>
+      <td><code>#E300E3</code></td>
+      <td class="num">37 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FF00FF"></span> Magenta tone 100 %</td>
+      <td><code>#FF00FF</code></td>
+      <td class="num">41 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on white background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td>
+      <td><code>#1C1C1C</code></td>
+      <td class="num">11 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td>
+      <td><code>#4D4D4D</code></td>
+      <td class="num">30 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#696969"></span> White tone 41 %</td>
+      <td><code>#696969</code></td>
+      <td class="num">41 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#969696"></span> White tone 59 %</td>
+      <td><code>#969696</code></td>
+      <td class="num">59 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td>
+      <td><code>#B3B3B3</code></td>
+      <td class="num">70 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td>
+      <td><code>#E3E3E3</code></td>
+      <td class="num">89 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details>
+<p class="note">What each colour index means: it depends on the statement that selects the palette and on who writes the character.</p>
+<p class="note">In the rows with a range of values the outlined swatch is the colour index that the value selects.</p><div class="table-wrap"><table class="small palette">
+  <thead>
+    <tr><th rowspan="2">Selected by</th><th colspan="4" class="grp">Computer output</th><th colspan="4" class="grp">Keyboard echo</th><th rowspan="2">Notes</th></tr>
+    <tr><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th></tr>
+  </thead>
+  <tbody>
+  <tr><td><code>COLOR 1</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 2</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 3</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 4</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 5</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 6</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 7</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 8</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 9</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 10</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 11</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 12</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>SCREEN 1, CTONE 1</code></td>
+<td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>    <td><sup>3</sup></td></tr>
+  <tr><td><code>SCREEN 2, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Green tone 0 %</td><td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td><td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td><td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td><td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td><td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td><td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td><td><span class="swatch" style="background:#00FF00"></span> Green tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 3, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Blue tone 0 %</td><td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td><td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td><td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td><td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td><td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td><td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td><td><span class="swatch" style="background:#0000FF"></span> Blue tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 4, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Cyan tone 0 %</td><td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td><td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td><td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td><td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td><td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td><td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 5, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Red tone 0 %</td><td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td><td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td><td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td><td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td><td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td><td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td><td><span class="swatch" style="background:#FF0000"></span> Red tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 6, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Yellow tone 0 %</td><td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td><td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td><td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td><td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td><td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td><td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 7, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Magenta tone 0 %</td><td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td><td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td><td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td><td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td><td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td><td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 8, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> White tone 0 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>    <td><sup>2</sup></td></tr>
+  </tbody>
+</table></div>
+<p class="tnote"><sup>1</sup> Colour of each of the four glyph colour indexes. COLOR (X) also picks the index used for the characters it writes ((X-1) mod 4); how the ROM sets the colour bits of the text it prints is not read yet (INFERRED). Default COLOR (12): output index 3 = cyan, keyboard index 3 = white.</p><p class="tnote"><sup>2</sup> Each of the four indexes shows the hue of the background at the luminance of the colour that the index has without CTONE; the luminances are those of the datasheet (Table 5). Which index gets which luminance was seen in the Emma emulator with COLOR (12) only; it was not checked on a real machine. The dots take the hue of the background, so index 0 of the output palette is black and index 3 of the keyboard palette has the colour of the background (it cannot be seen). With COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with COLOR (12), so for these two groups the level follows the displayed colour and not the index: the palettes here follow the datasheet reading and are exact only for COLOR (9) to COLOR (12).</p><p class="tnote"><sup>3</sup> Seen only in the Emma emulator with COLOR (12). On a black background the dots are white and the scale is the opposite of the one of the other backgrounds: each index shows white at 100 minus the luminance it has on the other backgrounds, so index 0 of the output palette is full white and index 3 of the keyboard palette is black, the colour of the background. The levels use the datasheet luminances (Table 5); the emulator draws 24 % instead of 30 % for index 2 of the keyboard palette, because it draws the 70 % tone at 76 %. The datasheet does not describe a black background, so it is not known whether the real chip does the same.</p>
 </div>
 </dialog>
-<dialog class="panel" id="custom-COMX35_FM_SUB_WORDS" aria-labelledby="custom-COMX35_FM_SUB_WORDS-title">
-  <header><h2 id="custom-COMX35_FM_SUB_WORDS-title">Sub-words DOS and TOS</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Strings <code>DOS CAT</code>... <code>TOS NEW</code> at <code>$6E7</code> of the image and numbers 64-72 of the manual's list: the DOS words typed in full and the five TOS commands.</p></div><table>
-  <thead><tr><th>No.</th><th>Words</th></tr></thead>
-  <tbody><tr><td>64</td><td>DOS CAT</td></tr><tr><td>65</td><td>DOS SAVE</td></tr><tr><td>66</td><td>DOS LOAD</td></tr><tr><td>67</td><td>DOS RUN</td></tr><tr><td>68</td><td>TOS PSAVE</td></tr><tr><td>69</td><td>TOS PLOAD</td></tr><tr><td>70</td><td>TOS DSAVE</td></tr><tr><td>71</td><td>TOS DLOAD</td></tr><tr><td>72</td><td>TOS NEW</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_FM_TEXT_COLOURS" aria-labelledby="custom-COMX35_FM_TEXT_COLOURS-title">
-  <header><h2 id="custom-COMX35_FM_TEXT_COLOURS-title">TEXT colours</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 5 (page 2), TEXT (X): X = 1 normal, input white and output light blue; the same colour for input and output otherwise.</p></div><table>
-  <thead><tr><th>X</th><th>Colour</th></tr></thead>
-  <tbody><tr><td>1</td><td>normal (input white, output light blue)</td></tr><tr><td>2</td><td>green</td></tr><tr><td>3</td><td>blue</td></tr><tr><td>4</td><td>light blue</td></tr><tr><td>5</td><td>red</td></tr><tr><td>6</td><td>yellow</td></tr><tr><td>7</td><td>pink</td></tr><tr><td>8</td><td>white</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_FM_CHAR_MODES" aria-labelledby="custom-COMX35_FM_CHAR_MODES-title">
-  <header><h2 id="custom-COMX35_FM_CHAR_MODES-title">CHAR modes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 5, CHAR (X): shaped capital and small letters.</p></div><table>
-  <thead><tr><th>X</th><th>Function</th></tr></thead>
-  <tbody><tr><td>1</td><td>normal</td></tr><tr><td>2</td><td>small letters under <kbd>SHIFT</kbd></td></tr><tr><td>3</td><td>capitals under <kbd>SHIFT</kbd></td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_FM_JOYSTICK" aria-labelledby="custom-COMX35_FM_JOYSTICK-title">
-  <header><h2 id="custom-COMX35_FM_JOYSTICK-title">Joystick values (JOY1, JOY2)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 9: the value is the direction code plus 16 if the fire button is pressed (up-left 5, up 1, up-right 9, left 4, right 8, down-left 6, down 2, down-right 10; example: right and fire = 8 + 16 = 24 is not given; the manual's example is up and fire: 1 + 16 = 17).</p></div><table>
-  <thead><tr><th>Direction</th><th>Value</th><th>With fire</th></tr></thead>
-  <tbody><tr><td>up</td><td>1</td><td>17</td></tr><tr><td>down</td><td>2</td><td>18</td></tr><tr><td>left</td><td>4</td><td>20</td></tr><tr><td>right</td><td>8</td><td>24</td></tr><tr><td>up and left</td><td>5</td><td>21</td></tr><tr><td>up and right</td><td>9</td><td>25</td></tr><tr><td>down and left</td><td>6</td><td>22</td></tr><tr><td>down and right</td><td>10</td><td>26</td></tr><tr><td>none</td><td>0</td><td>16</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_FM_CTRL_KEYS" aria-labelledby="custom-COMX35_FM_CTRL_KEYS-title">
-  <header><h2 id="custom-COMX35_FM_CTRL_KEYS-title">CNTL keys of the editor</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3: in the editor these <kbd>CNTL</kbd> keys do something; the other <kbd>CNTL</kbd> + <kbd>A</kbd> to <kbd>CNTL</kbd> + <kbd>Z</kbd> are function keys (next table). The F&amp;M manual calls the key <kbd>CTRL</kbd>; it is the <kbd>CNTL</kbd> key of the COMX-35 keyboard.</p></div><table>
-  <thead><tr><th>Key</th><th>Function</th></tr></thead>
-  <tbody><tr><td>CNTL-C</td><td>ignore the line where the cursor is</td></tr><tr><td>CNTL-D</td><td>delete the character under the cursor</td></tr><tr><td>CNTL-I</td><td>insert (a place is made under the cursor)</td></tr><tr><td>CNTL-R</td><td>repeat the last command, without a line number</td></tr><tr><td>CNTL-T</td><td>clear the screen and put the cursor at the top left</td></tr><tr><td>CNTL-W</td><td>wipe the line from the cursor on</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_FM_FUNCTION_KEYS" aria-labelledby="custom-COMX35_FM_FUNCTION_KEYS-title">
-  <header><h2 id="custom-COMX35_FM_FUNCTION_KEYS-title">Function keys (LIJST 1)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 4, LIJST 1: each <kbd>CNTL</kbd> key types its word; the word is kept in a RAM table that is changed with POKE (<code>POKE (@44A1,n)</code> for <kbd>CNTL</kbd> + <kbd>A</kbd> and so on, one address per letter from <code>$44A1</code> to <code>$44BA</code>). <kbd>CNTL</kbd> + <kbd>C</kbd>, <kbd>CNTL</kbd> + <kbd>D</kbd>, <kbd>CNTL</kbd> + <kbd>I</kbd>, <kbd>CNTL</kbd> + <kbd>R</kbd>, <kbd>CNTL</kbd> + <kbd>T</kbd> and <kbd>CNTL</kbd> + <kbd>W</kbd> are editor keys (previous table). The addresses are those printed in the manual.</p></div><table>
-  <thead><tr><th>Key</th><th>Word</th><th>Address</th></tr></thead>
-  <tbody><tr><td>CNTL-A</td><td>AUTO</td><td>$44A1</td></tr><tr><td>CNTL-B</td><td>RENUMBER</td><td>$44A2</td></tr><tr><td>CNTL-E</td><td>EDIT</td><td>$44A5</td></tr><tr><td>CNTL-F</td><td>FORMAT</td><td>$44A6</td></tr><tr><td>CNTL-G</td><td>GOTO</td><td>$44A7</td></tr><tr><td>CNTL-H</td><td>INPUT</td><td>$44A8</td></tr><tr><td>CNTL-J</td><td>J-ON</td><td>$44AA</td></tr><tr><td>CNTL-K</td><td>KEY</td><td>$44AB</td></tr><tr><td>CNTL-L</td><td>LIST</td><td>$44AC</td></tr><tr><td>CNTL-M</td><td>MUSIC</td><td>$44AD</td></tr><tr><td>CNTL-N</td><td>NOISE</td><td>$44AE</td></tr><tr><td>CNTL-O</td><td>CPOS</td><td>$44AF</td></tr><tr><td>CNTL-P</td><td>PRINT</td><td>$44B0</td></tr><tr><td>CNTL-Q</td><td>QUIT</td><td>$44B1</td></tr><tr><td>CNTL-S</td><td>SCREEN</td><td>$44B3</td></tr><tr><td>CNTL-U</td><td>RUN</td><td>$44B5</td></tr><tr><td>CNTL-V</td><td>VOLUME</td><td>$44B6</td></tr><tr><td>CNTL-X</td><td>BLOAD</td><td>$44B8</td></tr><tr><td>CNTL-Y</td><td>COLOR</td><td>$44B9</td></tr><tr><td>CNTL-Z</td><td>BSAVE</td><td>$44BA</td></tr></tbody>
-</table>
+
+<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
+  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
 </div>
 </dialog>
 
@@ -12922,12 +13334,18 @@
   <tr><td rowspan="1">Firmware commands</td>      <td><code>COMX35</code></td>
       <td class="st-partial">partial</td>
       <td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr>
-  <tr><td rowspan="2">Loops and subroutines in memory</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="2">Structures in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr>
   <tr>      <td><code>COMX35_FM_V200_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
+  <tr><td rowspan="2">Device codes</td>      <td><code>COMX35_V100_core</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The statements of the core BASIC name no device by a code.</td></tr>
+  <tr>      <td><code>COMX35_FM_V200_layer</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The F&amp;M words name no device by a code.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -12936,8 +13354,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
-<script src="../static/dialect.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
+<script src="../static/dialect.js?v=1797594434"></script>
 </body>
 </html>

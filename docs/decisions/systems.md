@@ -1,6 +1,6 @@
 ---
 owner: chat "Documentazione"
-scope: Systems: decisions and facts of each machine and dialect (decisions D-0020 to D-0166 moved from docs/DECISIONS.md, one line each)
+scope: Systems: decisions and facts of each machine and dialect (decisions D-0020 to D-0223 moved from docs/DECISIONS.md, one line each)
 status: stable
 last_review: 2026-12-12
 cap: 15 KB
@@ -51,3 +51,8 @@ D-0162 | 2026-12-12 | Apple I | Replica 1: year 2003, medium of its dialect ROM,
 D-0163 | 2026-12-12 | Apple I | the ACI storage commands and procedures use TAPE_MEMORY_SAVE and TAPE_MEMORY_LOAD (TAPE_SAVE and TAPE_LOAD are no longer used by Apple I) | docs/systems/apple1.md
 D-0164 | 2026-12-12 | Apple I | sources without author or year (ACI disassembly page, disassemblies of BASIC): author "Unknown" and "year not stated" in the notes (G13) | docs/systems/apple1.md
 D-0166 | 2026-12-04 | Apple I | the Unicode names of the Apple I glyphs were checked against Unicode 18.0.0: no difference | docs/systems/apple1.md
+D-0201 | 2026-12-14 | Dartmouth | examples: every example has a form, captions of one sentence of at most 200 characters without source citations, at most 4 examples per form, examples not run on DTSS-Win or the emulator have verified = 0 (rule A17) | data/dartmouth.py
+D-0202 | 2026-12-14 | Dartmouth | entry.no_errors stays 0 for the entries without recorded errors until a test tries to make them fail; six examples removed from the entry pages (ids of the tests <edition>: <entry> #<k> shift) | data/dartmouth.py
+D-0205 | 2026-12-14 | Dartmouth | parameter names and descriptions follow docs/schema/formulaic-parameters.md; free names kept for PRINT label/string, RND x, MAT and CHANGE...TO (dossier) | data/dartmouth.py
+D-0211 | 2026-12-14 | Dartmouth | PRINT: all items are the parameter item; second form PRINT "text" item for a literal string followed by an expression with no separator (user decision, via Organizzazione) | data/dartmouth.py
+D-0223 | 2026-12-14 | GE-235 | owner of docs/systems/ge235*.md, tools/gecos/ and tests/dartmouth/emulator/ is the chat Disassemblatore GE-235 (slug ge235); tests/dartmouth/EMULATOR_COMPARE.md is kept by Test, which receives the emulator log from ge235 | PROJECT.md

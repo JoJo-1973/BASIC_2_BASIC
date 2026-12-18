@@ -712,3 +712,9 @@ table.entry-errors td, table.entry-errors th { padding: 0.25rem 0.4rem; text-ali
 
 table.related { border-collapse: collapse; font-size: 0.92rem; margin: 0.2rem 0; }
 table.related td { padding: 0.15rem 1.5rem 0.15rem 0; vertical-align: top; }
+.lin-lab { font-size: 0.8rem; color: var(--text-secondary, #666); margin: 0.5rem 0 0.1rem; }
+.table-bar { position: static; flex-direction: column; flex-wrap: nowrap; gap: 0.4rem; }
+.table-bar .bar-group { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.table-bar .bar-label { width: 5.5rem; font-size: 0.8rem; color: var(--muted); }
+.table-bar a.missing { color: var(--muted); background: var(--bg); }
+.table-bar a.optional { border-style: dotted; }

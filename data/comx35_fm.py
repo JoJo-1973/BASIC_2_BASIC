@@ -50,7 +50,8 @@ LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind=
                    "COMX words keep their values (128 REM... 240 KEY). Programs written with the COMX BASIC load with BLOAD; a program saved with "
                    "BSAVE holds the BASIC part only, not F&M BASIC (which must be loaded again).")
 DIALECT = dict(id=DIALECT_FM, code="COMX35_FM_BASIC_V200", name="F&M BASIC", version="V2.00", author="F&M", year=None,
-               notes="The COMX-35 BASIC V1.00 core plus the F&M layer. A dialect derived from COMX BASIC V1.00 (the taxonomy chat decides its place in the tree).")
+               description="A BASIC for the COMX-35 by F&M, built on the COMX BASIC V1.00: it adds printer, memory and screen-editing words and changes LIST and EDIT.",
+               notes="The COMX BASIC V1.00 plus the F&M layer, derived from COMX BASIC V1.00. Year not stated in the sources.")
 
 # (number in the manual's list, word, handler address from the table at $4BC7, kind, storage)
 WORD_TABLE = [

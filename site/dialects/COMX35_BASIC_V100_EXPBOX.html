@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,18 +37,37 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/COMX35.html">COMX-35</a> ›</p>
-<h1>COMX BASIC V1.00 (Expansion Box)</h1>
-<p class="dialect-header">
-  <code>COMX35_BASIC_V100_EXPBOX</code>
-  · <a href="../machines/COMX35.html">COMX-35</a> (other)</p>
-<div class="md"><p>A family: the core BASIC V1.00 plus the expansion box (required), and the layers of the cards that can be put in it, each OPTIONAL: DOS (disk controller), printer interface, 80-column board. One dialect for every combination; the optional layers are stacked in comx35_zmodules.py. Items that an optional layer replaces are listed by v_dialect_conditional_item.</p></div>
+<h1><span class="entry-name">COMX BASIC V1.00 (Expansion Box)</span> <span class="category">BASIC extension</span></h1>
+<div class="subtitle md"><p>The COMX-35 BASIC with the expansion box, which adds the CARD statement and lets a disk controller, a printer interface and an 80-column board be fitted.</p></div><dl class="facts">
+  <dt>Machines</dt><dd><a href="../machines/COMX35.html">COMX-35</a> <small>other</small></dd>
+  <dt>Year</dt><dd>1983 <small>year of the machine (COMX-35)</small></dd>
+  <dt>Author</dt><dd>COMX World Operations</dd>
+  <dt>Based on</dt><dd><a href="../dialects/COMX35_BASIC_V100.html"><strong>COMX BASIC V1.00</strong></a> <small>(<a href="#lineage">ancestors and descendants</a>)</small></dd>  <dt>Contents</dt><dd>115 entries · 102 keywords · 6 layers</dd>
+  <dt>Code</dt><dd><code>COMX35_BASIC_V100_EXPBOX</code></dd>
+</dl>
+<h2>Notes</h2>
+<div class="md"><p>A family, not a single version: the core BASIC V1.00 plus the expansion box (required) and the optional layers of the cards that fit in it (disk controller, printer interface, 80-column board). One dialect covers every combination. Year not stated in the sources.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-  <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>102</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#noeffect" data-panel>Tokens with no effect <small>1</small></a><a href="#notes" data-panel>Musical notes</a><a href="#procedures" data-panel>Procedures <small>6</small></a><a href="#custom-COMX35_DOS_FILE_DESCRIPTOR" data-panel>DOS file descriptor ($BC00, 42 bytes)</a><a href="#custom-COMX35_80COL_CONTROL_KEYS" data-panel>80-column control keys (manual)</a><a href="#custom-COMX35_EXPBOX_CARD_FUNCTIONS" data-panel>CARD T and CARD P functions (call addresses of the cards)</a><a href="#custom-COMX35_PRINTER_SETTINGS_RAM" data-panel>Printer settings in RAM (RS-232C card, V2.00)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_1" data-panel>DOS system parameter 1 ($BE50)</a><a href="#custom-COMX35_80COL_OUTPUT_CODES" data-panel>Codes handled by the 80-column output routine ($C24A)</a><a href="#custom-COMX35_EXPBOX_ROUTINES" data-panel>Firmware routines of the expansion box</a><a href="#custom-COMX35_PRINTER_SERIAL_PARAMETERS" data-panel>Serial interface parameters (RS-232C)</a><a href="#custom-COMX35_DOS_SYSTEM_PARAMETER_2" data-panel>DOS system parameter 2 ($BF00)</a><a href="#custom-COMX35_80COL_INPUT" data-panel>How the 80-column input routine ($C0E9) treats the keys</a><a href="#custom-COMX35_EXPBOX_ROM_LAYOUT" data-panel>Layout of expansion.bin</a><a href="#custom-COMX35_PRINTER_MESSAGES" data-panel>Messages of the card</a><a href="#custom-COMX35_DOS_DRIVER_BLOCK" data-panel>DOS driver communication block ($BF30-$BF3C)</a><a href="#custom-COMX35_80COL_KEYWORD_MODE" data-panel>Keyword mode (CNTL-F): words typed by CNTL-letter</a><a href="#custom-COMX35_PRINTER_PARALLEL_START" data-panel>Start conditions of a parallel printer</a><a href="#custom-COMX35_DOS_HANDLER_BLOCK" data-panel>DOS handler block ($BE00)</a><a href="#custom-COMX35_80COL_RAM" data-panel>Firmware variables: manual and ROM</a><a href="#custom-COMX35_PRINTER_EXAMPLES" data-panel>Examples in the manual</a><a href="#custom-COMX35_DOS_HANDLER_ROUTINES" data-panel>DOS handler routines</a><a href="#custom-COMX35_80COL_CRTC_REGISTERS" data-panel>MC6845 register values loaded by the firmware ($C4E0)</a><a href="#custom-COMX35_PRINTER_ROM_MESSAGES" data-panel>Strings of the programs in printer.bin</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1366</small></a>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>102</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
+<div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
+<div class="bar-group"><span class="bar-label">Optional</span>
+<a class="optional" href="#colors" data-panel>Color codes</a><a class="optional" href="#notes" data-panel>Musical notes</a><a class="optional" href="#procedures" data-panel>Procedures <small>6</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1366</small></a></div>
 </nav>
 
+<section class="lineage-block">
+<h2 id="lineage">Ancestors and descendants</h2>
+<p>Family: <a href="../lineage/family-16.html">Independent families</a>.</p>
+<div class="lineage-cols">
+  <div><h3>Ancestors</h3>
+<p class="lin-lab">Parents</p><ul><li><a href="../dialects/COMX35_BASIC_V100.html"><strong>COMX BASIC V1.00</strong></a> <span class="tag">dialect</span> <small>1983</small></li></ul><p class="lin-lab">Earlier</p><ul><li><a href="../lineage/family-16.html#n-QUEST-SUPER-BASIC">Quest Super BASIC</a><span class="lnm lnm-doubt" title="Doubt: stated by a source but disputed or only probable">!</span> <span class="tag">dialect</span></li></ul></div>
+  <div><h3>Descendants</h3>
+<p class="note">None recorded.</p></div>
+</div>
+<p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
+
+</section>
 
 <h2 id="entries">Entries <small>115</small></h2>
 <form class="filters" onsubmit="return false">
@@ -63,12 +82,13 @@
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
   </label>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" data-total="115"></span>
 </form>
 <div id="entry-list">
 <section class="category-entries" data-category="STATEMENT">
-<h3>Statements</h3>
+<h3>Statements <small>74</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="CALL Calls the machine-code routine at the address (INFERRED)." data-entry="501077">
     <td class="name"><a href="../entries/CALL-501077.html">CALL</a>
@@ -137,7 +157,7 @@
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="DOS Gives a command to the disk operating system. The word after `DOS` selects the command, and each command has an entry of its own: `DOS CAT`, `DOS SAVE`, `DOS LOAD`, `DOS RUN`, `DOS URUN`, `DOS DEL`, `DOS REN`, `DOS NEW` for the disk, and `DOS CREATE`, `DOS OPEN`, `DOS CLOSE`, `DOS WRITE`, `DOS READ`, `DOS WRALT`, `DOS RDALT`, `DOS APPF`, `DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files." data-entry="551000">
     <td class="name"><a href="../entries/DOS-551000.html">DOS</a>
-<span class="tag">redefined</span></td>
+<span class="tag">container</span><span class="tag">redefined</span></td>
     <td>Gives a command to the disk operating system. The word after <code>DOS</code> selects the command, and each command has an entry of its own: <code>DOS CAT</code>, <code>DOS SAVE</code>, <code>DOS LOAD</code>, <code>DOS RUN</code>, <code>DOS URUN</code>, <code>DOS DEL</code>, <code>DOS REN</code>, <code>DOS NEW</code> for the disk, and <code>DOS CREATE</code>, <code>DOS OPEN</code>, <code>DOS CLOSE</code>, <code>DOS WRITE</code>, <code>DOS READ</code>, <code>DOS WRALT</code>, <code>DOS RDALT</code>, <code>DOS APPF</code>, <code>DOS PUTRD</code>, <code>DOS GETRD</code>, <code>DOS PUTWR</code>, <code>DOS GETWR</code> for the text files.</td>
 <td class="layer"><code>COMX35_DOS_layer</code></td>  </tr>
   <tr data-text="DOS APPF Opens a text file and sets its pointers to the end, so that new data is added after the old." data-entry="551016">
@@ -445,8 +465,9 @@
 
 </section>
 <section class="category-entries" data-category="FUNCTION">
-<h3>Functions</h3>
+<h3>Functions <small>25</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="ABS Absolute value of the expression." data-entry="501036">
     <td class="name"><a href="../entries/ABS-501036.html">ABS</a>
@@ -578,10 +599,11 @@
 
 </section>
 <section class="category-entries" data-category="OPERATOR">
-<h3>Operators</h3>
+<h3>Operators <small>16</small></h3>
   <div class="subgroup" data-class="ARITHMETIC">
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="* Product of two numbers." data-entry="501063">
     <td class="name"><a href="../entries/star-501063.html">*</a>
@@ -615,6 +637,7 @@
   <div class="subgroup" data-class="LOGICAL">
     <h4 title="AND, OR, NOT when they work on boolean expressions">Logical</h4>
     <table class="entries" data-class="LOGICAL">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="AND Logical AND of the two values after conversion to integers." data-entry="501066">
     <td class="name"><a href="../entries/AND-501066.html">AND</a>
@@ -643,6 +666,7 @@
   <div class="subgroup" data-class="RELATIONAL">
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="&lt; True when the first is less than the second. Only used in IF; the result is a condition, not a number." data-entry="501073">
     <td class="name"><a href="../entries/lt-501073.html">&lt;</a>
@@ -681,6 +705,7 @@
   <div class="subgroup" data-class="GROUPING">
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
   <tr data-text="( ) Groups part of an expression." data-entry="501076">
     <td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a>
@@ -693,6 +718,7 @@
   </div>
 </section>
 </div>
+<p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -1595,7 +1621,7 @@
   <tr><td>Floating point</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet.</td></tr>
+      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet. Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
   <tr><td>Integer</td><td></td>
       <td>integer</td>
       <td class="nowrap">[-2.14748e+09, 2.14748e+09]</td>
@@ -1683,7 +1709,12 @@
       <td>One index, 0-255, no DIM; only the elements that have been generated exist (reading another is an error).</td></tr>
   </tbody>
 </table>
-<h3>Variables area in memory</h3>
+</div>
+</dialog>
+
+<dialog class="panel" id="varmem" aria-labelledby="varmem-title">
+  <header><h2 id="varmem-title">Variables in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Variables area in memory</h3>
 <p><strong>Before:</strong> <code>Arrays start at the pointer `$4294`; the strings start at the pointer `$4292` (end of arrays). The 26 simple numeric variables are not in this area: they sit in a fixed table at `$4300`.</code>.
 <strong>After:</strong> <code>The end-of-data pointer `$4299` marks the first free byte (value shown by EOD); free memory lies between it and the system stack.</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> Technical Manual 4.1 (pointers) and ver2 manual 5.4 (array header 5 bytes, 4 bytes per element). The fixed table at <code>$4300</code> is INFERRED from the NEXT handler (<code>$2F0E</code>: <code>$4300 + 4 x (letter - A)</code>).</p>
 <table class="pointers">
@@ -1811,10 +1842,10 @@
       <td>string</td>
       <td>A string typed between quotation marks (error 128 if a quotation mark is missing); at most 18 characters are kept in the directory (the manual says 18 in one place and 19 in another: see the open questions).</td></tr>
   <tr><td>Drive number</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>1 or 2; written after a slash, at the end of the command.</td></tr>
   <tr><td>Hexadecimal address</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>Written with the prefix <code>@</code> and four hexadecimal digits (<code>@4400</code>); address of the first or last byte.</td></tr>
   <tr><td>String array</td><td>array element</td>
       <td>string array</td>
@@ -1823,16 +1854,16 @@
       <td>floating point array</td>
       <td><code>C(x)</code> or <code>C(x,y)</code>: the name of the array and the number of elements to transfer (4 bytes each).</td></tr>
   <tr><td>Slot number</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>One digit 1-4 written right after <code>S</code>: the slot of the box.</td></tr>
   <tr><td>Thermal printer function</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>One digit 0-8 written right after <code>T</code> (manual 2.2).</td></tr>
   <tr><td>Standard printer function</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>A number 0-10 written right after <code>P</code>; the manual says the range is 1 to 11 but lists 0-6, 8 and 10 (no 7 or 9).</td></tr>
   <tr><td>RAM card bank</td><td>literal</td>
-      <td>integer</td>
+      <td>numeric</td>
       <td>One digit 0-3 written right after <code>B</code>.</td></tr>
   </tbody>
 </table>
@@ -1841,7 +1872,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Errors 0-84 of the manual's appendix; per-entry errors in entry_error.</p></div><div class="md"><p>Six messages found in the ROM (the manual names EMPTY SLOT and the three card-not-found messages); none has a number.</p></div><div class="md"><p>Errors 100-137 of appendix B, same list in the Dutch manual (108, 109 and 119 are not in either).</p></div><div class="md"><p>Only error 80 (printer not ready) is in the manual; the card messages are in the table of messages.</p></div><div class="md"><p>The manual lists no message of the board.</p></div><table>
+  <div class="panel-body"><div class="md"><p>Errors 0-84 of the manual's appendix; per-entry errors in entry_error.</p></div><div class="md"><p>Six messages found in the ROM (the manual names EMPTY SLOT and the three card-not-found messages); none has a number.</p></div><div class="md"><p>Errors 100-137 of appendix B, same list in the Dutch manual (108, 109 and 119 are not in either).</p></div><div class="md"><p>Only the printer-not-ready error is in the manual (as 80; tested as 248); the card messages are in the table of messages.</p></div><div class="md"><p>The manual lists no message of the board.</p></div><table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
   <tbody>
   <tr id="err-EXP_EMPTY_SLOT"><td class="num"></td>
@@ -2002,8 +2033,6 @@
       <td class="nowrap"><code>ERR CODE 71</code></td><td>NUMBER OF ARGUMENTS in NOISE MUST BE 2</td></tr>
   <tr id="err-E72"><td class="num">72</td>
       <td class="nowrap"><code>ERR CODE 72</code></td><td>NUMBER OF ARGUMENTS in TONE or MUSIC MUST BE 3</td></tr>
-  <tr id="err-PRN_ERR_80"><td class="num">80</td>
-      <td class="nowrap"><code>ERR CODE 80</code></td><td>The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with error 80 and BASIC goes on normally (manual 3.c). The same error code is given by the serial card (5.1.c).</td></tr>
   <tr id="err-D100"><td class="num">100</td>
       <td class="nowrap"><code>ERR CODE 100</code></td><td>Manual text: Text file record length is not fixed.</td></tr>
   <tr id="err-D101"><td class="num">101</td>
@@ -2074,6 +2103,8 @@
       <td class="nowrap"><code>ERR CODE 136</code></td><td>Manual text: Disk or file non-copyable. Dutch manual: you try to copy a protected disk or program.</td></tr>
   <tr id="err-D137"><td class="num">137</td>
       <td class="nowrap"><code>ERR CODE 137</code></td><td>Manual text: No such handler command code.</td></tr>
+  <tr id="err-PRN_ERR_248"><td class="num">248</td>
+      <td class="nowrap"><code>ERR CODE 248</code></td><td>The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with this error and BASIC goes on normally. TESTED on the Emma 02 (2026-12-18): with <code>printer.bin</code> and with the F&amp;M printer ROM 1.2, the first and the second call of <code>CARD P2</code> both end with <code>ERR CODE 248</code>. The manual (3.c) says error 80 for this case; the serial card (5.1.c) has the same text in the manual and was not tested.</td></tr>
   </tbody>
 </table>
 </div>
@@ -12630,7 +12661,7 @@
 </dialog>
 
 <dialog class="panel" id="control" aria-labelledby="control-title">
-  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <header><h2 id="control-title">Structures in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="control">
   <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
@@ -12687,19 +12718,6 @@
 </div>
 </dialog>
 
-<dialog class="panel" id="noeffect" aria-labelledby="noeffect-title">
-  <header><h2 id="noeffect-title">Tokens with no effect</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">Tokens that exist in the interpreter but do nothing, or are refused (undocumented or not implemented). They are not equivalent to anything.</p>
-<table>
-  <thead><tr><th>Entry</th><th>Syntax</th><th>What happens</th></tr></thead>
-  <tbody>
-  <tr><td><a href="../entries/TOUT-501084.html">TOUT</a></td>
-      <td><code class="syntax"><span class="kw">TOUT</span></code></td>
-      <td>As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).</td></tr>
-  </tbody>
-</table>
-</div>
-</dialog>
 
 
 <dialog class="panel" id="notes" aria-labelledby="notes-title">
@@ -12824,172 +12842,471 @@
 </div>
 </dialog>
 
-<dialog class="panel" id="custom-COMX35_DOS_FILE_DESCRIPTOR" aria-labelledby="custom-COMX35_DOS_FILE_DESCRIPTOR-title">
-  <header><h2 id="custom-COMX35_DOS_FILE_DESCRIPTOR-title">DOS file descriptor ($BC00, 42 bytes)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3.3 (page image checked). One descriptor per open file. Drive information: bit 4 always set; <code>$14</code> drive 0, <code>$18</code> drive 1, <code>$10</code> side 1, <code>$30</code> side 2. File buffer status: bit 0 sector in buffer, bit 1 sector modified.</p></div><table>
-  <thead><tr><th>Offset</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>0</td><td>1</td><td>User return file number</td></tr><tr><td>1</td><td>1</td><td>Drive information</td></tr><tr><td>2</td><td>1</td><td>Directory entry number</td></tr><tr><td>3-15</td><td>19</td><td>File name</td></tr><tr><td>16</td><td>1</td><td>File attribute</td></tr><tr><td>17</td><td>1</td><td>File type</td></tr><tr><td>18</td><td>1</td><td>Record length</td></tr><tr><td>19</td><td>1</td><td>First block number</td></tr><tr><td>1A-1C</td><td>3</td><td>Current read logical byte address</td></tr><tr><td>1D-1F</td><td>3</td><td>Current write logical byte address</td></tr><tr><td>20-21</td><td>2</td><td>Current read physical block and sector</td></tr><tr><td>22-23</td><td>2</td><td>Current write physical block and sector</td></tr><tr><td>24-26</td><td>3</td><td>File size</td></tr><tr><td>27-28</td><td>2</td><td>File buffer location</td></tr><tr><td>29</td><td>1</td><td>Starting address (high byte only)</td></tr></tbody>
-</table>
+
+<dialog class="panel" id="colors" aria-labelledby="colors-title">
+  <header><h2 id="colors-title">Color codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><details class="sub"><summary>Hardware colours <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Code</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th></tr></thead>
+  <tbody>
+  <tr><td class="num">0</td>
+      <td><span class="swatch" style="background:#000000"></span> Black</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+</tr>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#00FF00"></span> Green</td>
+      <td><code>#00FF00</code></td>
+      <td class="num">59 %</td>
+</tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#0000FF"></span> Blue</td>
+      <td><code>#0000FF</code></td>
+      <td class="num">11 %</td>
+</tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#00FFFF"></span> Cyan</td>
+      <td><code>#00FFFF</code></td>
+      <td class="num">70 %</td>
+</tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#FF0000"></span> Red</td>
+      <td><code>#FF0000</code></td>
+      <td class="num">30 %</td>
+</tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#FFFF00"></span> Yellow</td>
+      <td><code>#FFFF00</code></td>
+      <td class="num">89 %</td>
+</tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#FF00FF"></span> Magenta</td>
+      <td><code>#FF00FF</code></td>
+      <td class="num">41 %</td>
+</tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+</tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on black background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td>
+      <td><code>#E3E3E3</code></td>
+      <td class="num">89 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td>
+      <td><code>#B3B3B3</code></td>
+      <td class="num">70 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#969696"></span> White tone 59 %</td>
+      <td><code>#969696</code></td>
+      <td class="num">59 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#696969"></span> White tone 41 %</td>
+      <td><code>#696969</code></td>
+      <td class="num">41 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td>
+      <td><code>#4D4D4D</code></td>
+      <td class="num">30 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td>
+      <td><code>#1C1C1C</code></td>
+      <td class="num">11 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on green background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Green tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td>
+      <td><code>#001C00</code></td>
+      <td class="num">6 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td>
+      <td><code>#004D00</code></td>
+      <td class="num">18 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td>
+      <td><code>#006900</code></td>
+      <td class="num">24 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td>
+      <td><code>#009600</code></td>
+      <td class="num">35 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td>
+      <td><code>#00B300</code></td>
+      <td class="num">41 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td>
+      <td><code>#00E300</code></td>
+      <td class="num">52 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#00FF00"></span> Green tone 100 %</td>
+      <td><code>#00FF00</code></td>
+      <td class="num">59 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on blue background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Blue tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td>
+      <td><code>#00001C</code></td>
+      <td class="num">1 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td>
+      <td><code>#00004D</code></td>
+      <td class="num">3 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td>
+      <td><code>#000069</code></td>
+      <td class="num">5 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td>
+      <td><code>#000096</code></td>
+      <td class="num">7 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td>
+      <td><code>#0000B3</code></td>
+      <td class="num">8 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td>
+      <td><code>#0000E3</code></td>
+      <td class="num">10 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#0000FF"></span> Blue tone 100 %</td>
+      <td><code>#0000FF</code></td>
+      <td class="num">11 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on cyan background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Cyan tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td>
+      <td><code>#001C1C</code></td>
+      <td class="num">8 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td>
+      <td><code>#004D4D</code></td>
+      <td class="num">21 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td>
+      <td><code>#006969</code></td>
+      <td class="num">29 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td>
+      <td><code>#009696</code></td>
+      <td class="num">41 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td>
+      <td><code>#00B3B3</code></td>
+      <td class="num">49 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td>
+      <td><code>#00E3E3</code></td>
+      <td class="num">62 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#00FFFF"></span> Cyan tone 100 %</td>
+      <td><code>#00FFFF</code></td>
+      <td class="num">70 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on red background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Red tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td>
+      <td><code>#1C0000</code></td>
+      <td class="num">3 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td>
+      <td><code>#4D0000</code></td>
+      <td class="num">9 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td>
+      <td><code>#690000</code></td>
+      <td class="num">12 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td>
+      <td><code>#960000</code></td>
+      <td class="num">18 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td>
+      <td><code>#B30000</code></td>
+      <td class="num">21 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td>
+      <td><code>#E30000</code></td>
+      <td class="num">27 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FF0000"></span> Red tone 100 %</td>
+      <td><code>#FF0000</code></td>
+      <td class="num">30 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on yellow background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Yellow tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td>
+      <td><code>#1C1C00</code></td>
+      <td class="num">10 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td>
+      <td><code>#4D4D00</code></td>
+      <td class="num">27 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td>
+      <td><code>#696900</code></td>
+      <td class="num">36 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td>
+      <td><code>#969600</code></td>
+      <td class="num">52 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td>
+      <td><code>#B3B300</code></td>
+      <td class="num">62 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td>
+      <td><code>#E3E300</code></td>
+      <td class="num">79 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FFFF00"></span> Yellow tone 100 %</td>
+      <td><code>#FFFF00</code></td>
+      <td class="num">89 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on magenta background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> Magenta tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td>
+      <td><code>#1C001C</code></td>
+      <td class="num">5 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td>
+      <td><code>#4D004D</code></td>
+      <td class="num">12 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td>
+      <td><code>#690069</code></td>
+      <td class="num">17 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td>
+      <td><code>#960096</code></td>
+      <td class="num">24 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td>
+      <td><code>#B300B3</code></td>
+      <td class="num">29 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td>
+      <td><code>#E300E3</code></td>
+      <td class="num">37 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FF00FF"></span> Magenta tone 100 %</td>
+      <td><code>#FF00FF</code></td>
+      <td class="num">41 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details><details class="sub"><summary>CTONE tones on white background <small>8</small></summary><p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p><div class="table-wrap"><table class="small">
+  <thead><tr><th class="num">Tone</th><th>Colour</th><th>RGB</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="num">1</td>
+      <td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>
+      <td><code>#000000</code></td>
+      <td class="num">0 %</td>
+<td>Black</td></tr>
+  <tr><td class="num">2</td>
+      <td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td>
+      <td><code>#1C1C1C</code></td>
+      <td class="num">11 %</td>
+<td>Blue</td></tr>
+  <tr><td class="num">3</td>
+      <td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td>
+      <td><code>#4D4D4D</code></td>
+      <td class="num">30 %</td>
+<td>Red</td></tr>
+  <tr><td class="num">4</td>
+      <td><span class="swatch" style="background:#696969"></span> White tone 41 %</td>
+      <td><code>#696969</code></td>
+      <td class="num">41 %</td>
+<td>Magenta</td></tr>
+  <tr><td class="num">5</td>
+      <td><span class="swatch" style="background:#969696"></span> White tone 59 %</td>
+      <td><code>#969696</code></td>
+      <td class="num">59 %</td>
+<td>Green</td></tr>
+  <tr><td class="num">6</td>
+      <td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td>
+      <td><code>#B3B3B3</code></td>
+      <td class="num">70 %</td>
+<td>Cyan</td></tr>
+  <tr><td class="num">7</td>
+      <td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td>
+      <td><code>#E3E3E3</code></td>
+      <td class="num">89 %</td>
+<td>Yellow</td></tr>
+  <tr><td class="num">8</td>
+      <td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>
+      <td><code>#FFFFFF</code></td>
+      <td class="num">100 %</td>
+<td>White</td></tr>
+  </tbody>
+</table></div>
+</details>
+<p class="note">What each colour index means: it depends on the statement that selects the palette and on who writes the character.</p>
+<p class="note">In the rows with a range of values the outlined swatch is the colour index that the value selects.</p><div class="table-wrap"><table class="small palette">
+  <thead>
+    <tr><th rowspan="2">Selected by</th><th colspan="4" class="grp">Computer output</th><th colspan="4" class="grp">Keyboard echo</th><th rowspan="2">Notes</th></tr>
+    <tr><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th></tr>
+  </thead>
+  <tbody>
+  <tr><td><code>COLOR 1</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 2</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 3</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 4</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 5</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 6</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 7</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 8</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 9</code></td>
+<td><span class="swatch sel" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch sel" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 10</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch sel" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch sel" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 11</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch sel" style="background:#00FF00"></span> Green</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch sel" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>COLOR 12</code></td>
+<td><span class="swatch" style="background:#000000"></span> Black</td><td><span class="swatch" style="background:#0000FF"></span> Blue</td><td><span class="swatch" style="background:#00FF00"></span> Green</td><td><span class="swatch sel" style="background:#00FFFF"></span> Cyan</td><td><span class="swatch" style="background:#FF0000"></span> Red</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow</td><td><span class="swatch sel" style="background:#FFFFFF"></span> White</td>    <td><sup>1</sup></td></tr>
+  <tr><td><code>SCREEN 1, CTONE 1</code></td>
+<td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#000000"></span> White tone 0 %</td>    <td><sup>3</sup></td></tr>
+  <tr><td><code>SCREEN 2, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Green tone 0 %</td><td><span class="swatch" style="background:#004D00"></span> Green tone 30 %</td><td><span class="swatch" style="background:#001C00"></span> Green tone 11 %</td><td><span class="swatch" style="background:#006900"></span> Green tone 41 %</td><td><span class="swatch" style="background:#009600"></span> Green tone 59 %</td><td><span class="swatch" style="background:#00E300"></span> Green tone 89 %</td><td><span class="swatch" style="background:#00B300"></span> Green tone 70 %</td><td><span class="swatch" style="background:#00FF00"></span> Green tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 3, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Blue tone 0 %</td><td><span class="swatch" style="background:#00004D"></span> Blue tone 30 %</td><td><span class="swatch" style="background:#00001C"></span> Blue tone 11 %</td><td><span class="swatch" style="background:#000069"></span> Blue tone 41 %</td><td><span class="swatch" style="background:#000096"></span> Blue tone 59 %</td><td><span class="swatch" style="background:#0000E3"></span> Blue tone 89 %</td><td><span class="swatch" style="background:#0000B3"></span> Blue tone 70 %</td><td><span class="swatch" style="background:#0000FF"></span> Blue tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 4, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Cyan tone 0 %</td><td><span class="swatch" style="background:#004D4D"></span> Cyan tone 30 %</td><td><span class="swatch" style="background:#001C1C"></span> Cyan tone 11 %</td><td><span class="swatch" style="background:#006969"></span> Cyan tone 41 %</td><td><span class="swatch" style="background:#009696"></span> Cyan tone 59 %</td><td><span class="swatch" style="background:#00E3E3"></span> Cyan tone 89 %</td><td><span class="swatch" style="background:#00B3B3"></span> Cyan tone 70 %</td><td><span class="swatch" style="background:#00FFFF"></span> Cyan tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 5, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Red tone 0 %</td><td><span class="swatch" style="background:#4D0000"></span> Red tone 30 %</td><td><span class="swatch" style="background:#1C0000"></span> Red tone 11 %</td><td><span class="swatch" style="background:#690000"></span> Red tone 41 %</td><td><span class="swatch" style="background:#960000"></span> Red tone 59 %</td><td><span class="swatch" style="background:#E30000"></span> Red tone 89 %</td><td><span class="swatch" style="background:#B30000"></span> Red tone 70 %</td><td><span class="swatch" style="background:#FF0000"></span> Red tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 6, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Yellow tone 0 %</td><td><span class="swatch" style="background:#4D4D00"></span> Yellow tone 30 %</td><td><span class="swatch" style="background:#1C1C00"></span> Yellow tone 11 %</td><td><span class="swatch" style="background:#696900"></span> Yellow tone 41 %</td><td><span class="swatch" style="background:#969600"></span> Yellow tone 59 %</td><td><span class="swatch" style="background:#E3E300"></span> Yellow tone 89 %</td><td><span class="swatch" style="background:#B3B300"></span> Yellow tone 70 %</td><td><span class="swatch" style="background:#FFFF00"></span> Yellow tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 7, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> Magenta tone 0 %</td><td><span class="swatch" style="background:#4D004D"></span> Magenta tone 30 %</td><td><span class="swatch" style="background:#1C001C"></span> Magenta tone 11 %</td><td><span class="swatch" style="background:#690069"></span> Magenta tone 41 %</td><td><span class="swatch" style="background:#960096"></span> Magenta tone 59 %</td><td><span class="swatch" style="background:#E300E3"></span> Magenta tone 89 %</td><td><span class="swatch" style="background:#B300B3"></span> Magenta tone 70 %</td><td><span class="swatch" style="background:#FF00FF"></span> Magenta tone 100 %</td>    <td><sup>2</sup></td></tr>
+  <tr><td><code>SCREEN 8, CTONE 1</code></td>
+<td><span class="swatch" style="background:#000000"></span> White tone 0 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>    <td><sup>2</sup></td></tr>
+  </tbody>
+</table></div>
+<p class="tnote"><sup>1</sup> Colour of each of the four glyph colour indexes. COLOR (X) also picks the index used for the characters it writes ((X-1) mod 4); how the ROM sets the colour bits of the text it prints is not read yet (INFERRED). Default COLOR (12): output index 3 = cyan, keyboard index 3 = white.</p><p class="tnote"><sup>2</sup> Each of the four indexes shows the hue of the background at the luminance of the colour that the index has without CTONE; the luminances are those of the datasheet (Table 5). Which index gets which luminance was seen in the Emma emulator with COLOR (12) only; it was not checked on a real machine. The dots take the hue of the background, so index 0 of the output palette is black and index 3 of the keyboard palette has the colour of the background (it cannot be seen). With COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with COLOR (12), so for these two groups the level follows the displayed colour and not the index: the palettes here follow the datasheet reading and are exact only for COLOR (9) to COLOR (12).</p><p class="tnote"><sup>3</sup> Seen only in the Emma emulator with COLOR (12). On a black background the dots are white and the scale is the opposite of the one of the other backgrounds: each index shows white at 100 minus the luminance it has on the other backgrounds, so index 0 of the output palette is full white and index 3 of the keyboard palette is black, the colour of the background. The levels use the datasheet luminances (Table 5); the emulator draws 24 % instead of 30 % for index 2 of the keyboard palette, because it draws the 70 % tone at 76 %. The datasheet does not describe a black background, so it is not known whether the real chip does the same.</p>
 </div>
 </dialog>
-<dialog class="panel" id="custom-COMX35_80COL_CONTROL_KEYS" aria-labelledby="custom-COMX35_80COL_CONTROL_KEYS-title">
-  <header><h2 id="custom-COMX35_80COL_CONTROL_KEYS-title">80-column control keys (manual)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 2.2. The key codes are the ones of the core layer (CNTL-letter, manual A.2). The Reset key must not be used: control goes back to the 40-column output (manual 2.2.7). CNTL-F is not in the manual: see the keyword mode table.</p></div><table>
-  <thead><tr><th>Key</th><th>Code</th><th>Function</th></tr></thead>
-  <tbody><tr><td>CNTL-L</td><td>$0C</td><td>Shift lock: lower case letters become upper case and vice versa; other keys unchanged. Again to leave (manual 2.2.2).</td></tr><tr><td>CNTL-H</td><td>$08</td><td>Home: clears the screen and puts the cursor at the top left (2.2.3).</td></tr><tr><td>CNTL-B</td><td>$02</td><td>Inverse display: new characters are dark on a bright background; again to leave (2.2.4).</td></tr><tr><td>CNTL-T</td><td>$14</td><td>Built-in self test (2.2.5).</td></tr><tr><td>CNTL-Q</td><td>$11</td><td>Back to the 40-column display (2.2.6).</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_EXPBOX_CARD_FUNCTIONS" aria-labelledby="custom-COMX35_EXPBOX_CARD_FUNCTIONS-title">
-  <header><h2 id="custom-COMX35_EXPBOX_CARD_FUNCTIONS-title">CARD T and CARD P functions (call addresses of the cards)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 2.2, p. 4-5 (page image read). The CALL is the equivalent assembly call; before it the card must be enabled with <code>OUT 1</code> (from BASIC any CARD Tm or CARD Pm does it). The manual says m of CARD P is 1 to 11 but lists no 7 and no 9.</p></div><table>
-  <thead><tr><th>Statement</th><th>Function</th><th>Equivalent call</th></tr></thead>
-  <tbody><tr><td>CARD T0</td><td>mode preselection</td><td>CALL (@C040)</td></tr><tr><td>CARD T1</td><td>switch off the thermal printer with 8 line feeds</td><td>CALL (@C050)</td></tr><tr><td>CARD T2</td><td>enter the thermal printer text mode</td><td>CALL (@C060)</td></tr><tr><td>CARD T3</td><td>switch on the printer and the TV display</td><td>CALL (@C080)</td></tr><tr><td>CARD T4</td><td>disable keyboard input</td><td>CALL (@C0A0)</td></tr><tr><td>CARD T5</td><td>memory dump (hex and ASCII)</td><td>CALL (@C0C0)</td></tr><tr><td>CARD T6</td><td>switch the printer to no line space</td><td>CALL (@C0D0)</td></tr><tr><td>CARD T7</td><td>self test</td><td>CALL (@C0E0)</td></tr><tr><td>CARD T8</td><td>create screen image</td><td>CALL (@C0F0)</td></tr><tr><td>CARD P0</td><td>selection routine</td><td>CALL (@C040)</td></tr><tr><td>CARD P1</td><td>switch off the printer</td><td>CALL (@C050)</td></tr><tr><td>CARD P2</td><td>switch on the printer with control characters suppressed</td><td>CALL (@C060)</td></tr><tr><td>CARD P3</td><td>switch on the printer</td><td>CALL (@C070)</td></tr><tr><td>CARD P4</td><td>switch on the printer and TV display mode with control characters suppressed</td><td>CALL (@C080)</td></tr><tr><td>CARD P5</td><td>switch on the printer and TV display mode</td><td>CALL (@C090)</td></tr><tr><td>CARD P6</td><td>disable keyboard input to the printer</td><td>CALL (@C0A0)</td></tr><tr><td>CARD P7</td><td>serial interface settings (RS-232C card only; DUMMY in the parallel card ROM)</td><td>CALL (@C0B0)</td></tr><tr><td>CARD P8</td><td>memory dump</td><td>CALL (@C0C0)</td></tr><tr><td>CARD P9</td><td>not used (DUMMY)</td><td>CALL (@C0D0)</td></tr><tr><td>CARD P10</td><td>self test</td><td>CALL (@C0E0)</td></tr><tr><td>CARD P11</td><td>not used (DUMMY)</td><td>CALL (@C0F0)</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_SETTINGS_RAM" aria-labelledby="custom-COMX35_PRINTER_SETTINGS_RAM-title">
-  <header><h2 id="custom-COMX35_PRINTER_SETTINGS_RAM-title">Printer settings in RAM (RS-232C card, V2.00)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 5.1 and 5.2 (the table of the RAM and ROM addresses and the bits). The values are those of the manual: the ROM printer.bin V1.00 does not have them.</p></div><table>
-  <thead><tr><th>RAM</th><th>ROM</th><th>Default</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$41B0</td><td>$C7FC</td><td>$02</td><td>bits 0-5 stop bits; bit 6 special characters to the printer (1) or replaced by hex (0); bit 7 TV also (1)</td></tr><tr><td>$41B1</td><td>$C7FD</td><td>$16</td><td>baud rate code: 110 = $80, 300 = $2E, 600 = $16, 1200 = $0A</td></tr><tr><td>$41B2</td><td>$C7FE</td><td>$08</td><td>bits 0-3 data bits (5, 7, 8); bit 4 send parity; bit 5 even parity; bit 6 no line feed</td></tr><tr><td>$41B3</td><td>$C7FF</td><td>$05</td><td>pause after CR in units of 10 ms</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_DOS_SYSTEM_PARAMETER_1" aria-labelledby="custom-COMX35_DOS_SYSTEM_PARAMETER_1-title">
-  <header><h2 id="custom-COMX35_DOS_SYSTEM_PARAMETER_1-title">DOS system parameter 1 ($BE50)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3.4 (page image checked).</p></div><table>
-  <thead><tr><th>Offset</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>0-9</td><td>10</td><td>System registers save location</td></tr><tr><td>A</td><td>1</td><td>Current descriptor number</td></tr><tr><td>B</td><td>1</td><td>Number of descriptors created (maximum 6)</td></tr><tr><td>C</td><td>1</td><td>End of file</td></tr><tr><td>D-F</td><td>3</td><td>Step rate found (<code>$ABCDEF</code>)</td></tr><tr><td>10</td><td>1</td><td>Language that called the DOS: 0 BASIC, 1 assembler</td></tr><tr><td>11</td><td>1</td><td>Read status: 0 read, 1 read alternate, 2 read record</td></tr><tr><td>12</td><td>1</td><td>First dimension value (one-dimensional)</td></tr><tr><td>13</td><td>1</td><td>Second dimension value (two-dimensional)</td></tr><tr><td>14</td><td>1</td><td>First dimension value (for user peek)</td></tr><tr><td>15</td><td>1</td><td>Second dimension value (for user peek)</td></tr><tr><td>16</td><td>1</td><td>File buffer status</td></tr><tr><td>17</td><td>1</td><td>Current drive number used</td></tr><tr><td>18</td><td>1</td><td>Boot flag</td></tr><tr><td>19-1B</td><td>3</td><td>External DOS flag: <code>$ABCDEF</code> means external RAM is used</td></tr><tr><td>1C-1D</td><td>2</td><td>External DOS entry point</td></tr><tr><td>1E</td><td>1</td><td>Stack location saved</td></tr><tr><td>1F</td><td>1</td><td>Number of external jump table entries</td></tr><tr><td>20</td><td>1</td><td>Status after read or write of a sector</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_80COL_OUTPUT_CODES" aria-labelledby="custom-COMX35_80COL_OUTPUT_CODES-title">
-  <header><h2 id="custom-COMX35_80COL_OUTPUT_CODES-title">Codes handled by the 80-column output routine ($C24A)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Read on the disassembly of <code>80column.1.1.bin</code> (identical code in v1.0): the dispatch at <code>$C29B</code> compares the code in RF.1 with these values in this order; any other code is written to the screen memory after XOR with the inverse mask (so codes 0-255 all have a glyph). INFERRED: nothing here was run on a board.</p></div><table>
-  <thead><tr><th>Code</th><th>Name</th><th>Effect in 80 columns</th><th>Core layer (40 columns)</th></tr></thead>
-  <tbody><tr><td>$02 (2)</td><td>CNTL-B</td><td>Toggles the inverse mask <code>$41DE</code> (<code>$00</code> / <code>$80</code>).</td><td>Graphic symbol 2</td></tr><tr><td>$06 (6)</td><td>CNTL-F</td><td>Toggles the keyword mode flag <code>$41DF</code>. Not in the manual.</td><td>Graphic symbol 6</td></tr><tr><td>$08 (8)</td><td>CNTL-H</td><td>Home: reloads the 16 CRTC registers, clears the screen memory to spaces, home address and cursor to 0.</td><td>Graphic symbol 8</td></tr><tr><td>$0A (10)</td><td>Line feed</td><td>Cursor down one row, same column; below row 23 the screen scrolls (the start address moves by 80 and the new last row is blanked).</td><td>Line feed (the print routine tests <code>$0A</code> before its table)</td></tr><tr><td>$0C (12)</td><td>CNTL-L</td><td>Toggles the case mask <code>$41E0</code> (<code>$20</code> / <code>$00</code>).</td><td>Graphic symbol 12</td></tr><tr><td>$0D (13)</td><td>Carriage return</td><td>Cursor to column 0 of the same row (it does not go down).</td><td>Carriage return (tested before the table)</td></tr><tr><td>$11 (17)</td><td>CNTL-Q</td><td>Writes <code>$1409</code> and <code>$1406</code> back into the two hook stubs: the BASIC returns to the 40-column output.</td><td>Graphic symbol 17</td></tr><tr><td>$14 (20)</td><td>CNTL-T</td><td>Self test: reinitialises the board, fills the screen with the glyphs <code>$20-$7F</code> and <code>$A0-$FF</code> and tests the screen RAM; the loop stops on CNTL-Q (INFERRED).</td><td>Graphic symbol 20</td></tr><tr><td>$80 (128)</td><td>Cursor up</td><td>One row up; stops at row 0.</td><td>Cursor up</td></tr><tr><td>$81 (129)</td><td>Cursor right</td><td>One column right (wraps to the next row at column 79); also reads the character under the cursor into RF.1.</td><td>Cursor right (moves right in the ROM, see the core layer)</td></tr><tr><td>$82 (130)</td><td>Cursor down</td><td>Same as line feed.</td><td>Line feed</td></tr><tr><td>$83 (131)</td><td>Cursor left</td><td>One column left (wraps to the end of the previous row); stops at the top left.</td><td>Cursor left</td></tr><tr><td>$84 (132)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Carriage return</td></tr><tr><td>$85 (133)</td><td>-</td><td>Not handled: written to the screen as a glyph.</td><td>Clear to end of screen</td></tr><tr><td>$86 (134)</td><td>Delete</td><td>One column left, then writes a space (wraps like <code>$83</code>).</td><td>Same as <code>$83</code> (cursor left)</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_EXPBOX_ROUTINES" aria-labelledby="custom-COMX35_EXPBOX_ROUTINES-title">
-  <header><h2 id="custom-COMX35_EXPBOX_ROUTINES-title">Firmware routines of the expansion box</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 4.1, p. 12-13 (addresses read on the page image). The ROM confirms the dispatch of <code>$E817</code>: after the token (<code>$AC</code> goes to DOCARD) it tests the letter after <code>$D1</code>: S to <code>$EB57</code>, T to <code>$E8FB</code>, P to <code>$E9AA</code>, B to <code>$EA6D</code>, M to <code>$ECB8</code>, V to <code>$ED1E</code>, Q to <code>$EB0A</code>, anything else to the syntax error. The manual gives <code>$EA5D</code> for BANK and the branch goes to <code>$EA6D</code> (not checked which is the entry).</p></div><table>
-  <thead><tr><th>Name</th><th>Address</th><th>Purpose</th></tr></thead>
-  <tbody><tr><td>CARD</td><td>$E817</td><td>Entry of the statement handler (CARD and DOS)</td></tr><tr><td>DOCARD</td><td>$E86D</td><td>DOS statement: calls SEARCH for the DOS card, then jumps to the DOS ROM (<code>$D003</code>)</td></tr><tr><td>CHANGE</td><td>$E8AF</td><td>Changes the input and output hooks when another card is selected during 80-column display</td></tr><tr><td>THERMAL</td><td>$E8FB</td><td>CARD Tm handler</td></tr><tr><td>PRINTER</td><td>$E9AA</td><td>CARD Pm handler</td></tr><tr><td>BANK</td><td>$EA5D</td><td>CARD Bm handler</td></tr><tr><td>WHO</td><td>$EAD0</td><td>Tells the current bank of the RAM card</td></tr><tr><td>QUIT</td><td>$EB0A</td><td>Quit the 80-column display</td></tr><tr><td>SEARCH</td><td>$EB19</td><td>Searches the card whose id is stored where RC points; callable from assembly</td></tr><tr><td>SELECT</td><td>$EB57</td><td>CARD Sn handler</td></tr><tr><td>ECHO</td><td>$EBF5</td><td>Sound effect for an error message; callable from assembly</td></tr><tr><td>INPUT</td><td>$EC3E</td><td>New input hook: switches between the current card and the 80-column card</td></tr><tr><td>OUTPUT</td><td>$EC6D</td><td>New output hook: switches between the current card and the 80-column card</td></tr><tr><td>MOVE</td><td>$ECB8</td><td>Memory move (CARD M); parameters in <code>$BF45-$BF4A</code></td></tr><tr><td>MOVEC</td><td>$ECED</td><td>Memory move with the source in R8, the target in RA and the length in <code>$BF49-$BF4A</code></td></tr><tr><td>VERF</td><td>$ED1E</td><td>Memory compare (CARD V); parameters in <code>$BF45-$BF4A</code></td></tr><tr><td>VERFC</td><td>$ED54</td><td>Memory compare with R8, RA and the length</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_SERIAL_PARAMETERS" aria-labelledby="custom-COMX35_PRINTER_SERIAL_PARAMETERS-title">
-  <header><h2 id="custom-COMX35_PRINTER_SERIAL_PARAMETERS-title">Serial interface parameters (RS-232C)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 1.g and 5.2: the choices asked by the settings program (C0B0), with the default. The manual's first list gives 110, 200, 600 and 1200 baud and the second 110, 200, 600, 1200 as well, but the baud code table has 300 and no 200: 300 is meant (INFERRED). The pause is 0-255 in the first list and 10-2550 ms in the second (units of 10 ms).</p></div><table>
-  <thead><tr><th>Parameter</th><th>Possible values</th><th>Default</th></tr></thead>
-  <tbody><tr><td>Baud rate</td><td>110, 300, 600, 1200</td><td>600</td></tr><tr><td>Number of data bits</td><td>5, 7, 8</td><td>8</td></tr><tr><td>Parity bit</td><td>even, odd, none</td><td>none</td></tr><tr><td>Line feed character</td><td>suppressed, not suppressed</td><td>not suppressed</td></tr><tr><td>Number of stop bits</td><td>1 - 64</td><td>2</td></tr><tr><td>Pause after CR</td><td>10 - 2550 ms (0 - 255 units)</td><td>50 ms</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_DOS_SYSTEM_PARAMETER_2" aria-labelledby="custom-COMX35_DOS_SYSTEM_PARAMETER_2-title">
-  <header><h2 id="custom-COMX35_DOS_SYSTEM_PARAMETER_2-title">DOS system parameter 2 ($BF00)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3.5 (page image checked). Boot test (bytes 4-6 and D-F): <code>$789ABC</code> the disk has been initialised but not booted; <code>$123456</code> booted and initialised.</p></div><table>
-  <thead><tr><th>Offset</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>0</td><td>1</td><td>Directory entries used, drive 1</td></tr><tr><td>1</td><td>1</td><td>Blocks occupied, drive 1</td></tr><tr><td>2</td><td>1</td><td>Single or double track density, drive 1</td></tr><tr><td>3</td><td>1</td><td>Single or double side, drive 1</td></tr><tr><td>4-6</td><td>3</td><td>Boot test, drive 1</td></tr><tr><td>7</td><td>1</td><td>Driver on or off after use (default on)</td></tr><tr><td>8</td><td>1</td><td>Logical error number</td></tr><tr><td>9</td><td>1</td><td>Directory entries used, drive 2</td></tr><tr><td>A</td><td>1</td><td>Blocks occupied, drive 2</td></tr><tr><td>B</td><td>1</td><td>Single or double track density, drive 2</td></tr><tr><td>C</td><td>1</td><td>Single or double side, drive 2</td></tr><tr><td>D-F</td><td>3</td><td>Boot test, drive 2</td></tr><tr><td>10-20</td><td>17</td><td>String name and array number pointed to by the file descriptor pointer</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_80COL_INPUT" aria-labelledby="custom-COMX35_80COL_INPUT-title">
-  <header><h2 id="custom-COMX35_80COL_INPUT-title">How the 80-column input routine ($C0E9) treats the keys</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The routine is a screen editor: it polls <code>$41A3</code> until it is not zero, clears it, and handles the code. The ROM conversion routine <code>$0571</code> (table at <code>$057D</code>) is the one of the 40-column editor. INFERRED from the disassembly.</p></div><table>
-  <thead><tr><th>Key code</th><th>Treatment</th></tr></thead>
-  <tbody><tr><td>$0C, $08, $02, $06</td><td>Executed at once by the output routine (shift lock, home, inverse, keyword mode); the BASIC never sees them; the routine waits for the next key.</td></tr><tr><td>$80 (Enter)</td><td>Replaced by <code>$0D</code>, echoed and returned to the BASIC.</td></tr><tr><td>$41-$5A and $61-$7A (letters)</td><td>XOR with the case mask <code>$41E0</code> (at start-up the capital keys give lower case and <kbd>SHIFT</kbd> gives upper case), echoed and returned.</td></tr><tr><td>Other codes from $20</td><td>Converted with <code>$0571</code>, echoed and returned.</td></tr><tr><td>Codes below $20 other than the four above</td><td>Converted with <code>$0571</code>. Result <code>$81</code>: echoed and returned. Result below <code>$1F</code>: in keyword mode the word of the table is typed, otherwise the code is returned without echo (so the BASIC prints CNTL-Q and CNTL-T, which the output routine executes: INFERRED). Result <code>$1F-$83</code>: echoed and the routine waits for the next key (cursor keys). Result <code>$84</code> and above: returned without echo.</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_EXPBOX_ROM_LAYOUT" aria-labelledby="custom-COMX35_EXPBOX_ROM_LAYOUT-title">
-  <header><h2 id="custom-COMX35_EXPBOX_ROM_LAYOUT-title">Layout of expansion.bin</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The EPROM (2732) is chip-selected at <code>$E800-$EFFF</code> and at <code>$1600-$17FF</code> (manual 3.1). INFERRED from comparing the file with the BASIC ROM <code>comx35.bin</code>.</p></div><table>
-  <thead><tr><th>File offsets</th><th>CPU address</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$000-$7FF</td><td>$1000-$17FF</td><td>Copy of the BASIC ROM with 8 bytes changed: <code>$1227-$122A</code> <code>POUT</code> becomes <code>CARD</code> (<code>$AD</code>), <code>$1558-$155B</code> handlers of <code>DOS</code> and <code>CARD</code> both become <code>$E817</code></td></tr><tr><td>$800-$FFF</td><td>$E800-$EFFF</td><td>Box firmware (code up to about <code>$EDA5</code>, then <code>$FF</code>)</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_MESSAGES" aria-labelledby="custom-COMX35_PRINTER_MESSAGES-title">
-  <header><h2 id="custom-COMX35_PRINTER_MESSAGES-title">Messages of the card</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3 (parallel) and 5.1 (serial), and the ROM strings of printer.bin. The manual is V2.00, the ROM V1.00: the title text and the spelling of DEVICE NOT SELECT(ED) differ.</p></div><table>
-  <thead><tr><th>Where</th><th>Text</th><th>When</th></tr></thead>
-  <tbody><tr><td>Serial, V2.00 manual</td><td>PRINTER DRIVER V2.00 / DEVICE NOT READY</td><td>After a CALL, the DTR line (pin 20 of the RS-232 plug) is not high: the printer is not ready; the user must make it ready and press a key. If still not ready the program stops with error 80.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PARALLEL INTERFACE V2.00 / DEVICE BUSY OR OFF</td><td>After a CALL the printer is not ready (paper out, off-line...); press a key to try again; error 80 if it is still not ready.</td></tr><tr><td>Parallel, V2.00 manual</td><td>PRINTER DRIVER V2.00 / ACKNOWLEDGE FAULT, DEVICE NOT SELECT, DEVICE BUSY, PAPER EMPTY, DEVICE NOT SELECT, CHECK DEVICE HIT ANY KEY TO CONTINUE</td><td>During printing: no acknowledge within 37 ms after a character (ASCII 0 is sent first), or the printer signals a fault. The program is not stopped until the key is pressed.</td></tr><tr><td>ROM V1.00 (<code>$C14F</code>)</td><td>PARALLEL INTERFACE  V1.00 / &lt;DEVICE  BUSY OR OFF&gt;</td><td>As the V2.00 text above.</td></tr><tr><td>ROM V1.00 (<code>$C19D-$C232</code>)</td><td>PARALLEL INTERFACE  V1.00 / &lt;ACKNOWLEDGE FAULT&gt; &lt;DEVICE BUSY&gt; &lt;PAPER EMPTY&gt; &lt;DEVICE NOT SELECTED&gt; &lt;CHECK DEVICE &amp; HIT ANY KEY TO CONTINUE&gt;</td><td>As above.</td></tr><tr><td>ROM V1.00 (<code>$C3FC</code>)</td><td>&lt;NO-SUCH-COMMAND&gt;</td><td><code>CALL (@C040,n)</code> with n of 11 or more.</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_DOS_DRIVER_BLOCK" aria-labelledby="custom-COMX35_DOS_DRIVER_BLOCK-title">
-  <header><h2 id="custom-COMX35_DOS_DRIVER_BLOCK-title">DOS driver communication block ($BF30-$BF3C)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Appendix D (page image checked). The DRIVER at <code>$C002</code> reads these bytes. Drive and side: <code>$14</code> drive 1 side 1, <code>$34</code> drive 1 side 2, <code>$18</code> drive 2 side 1, <code>$38</code> drive 2 side 2. Command: 0 restore (head to track 0), 1 seek, 2 read sector, 3 write sector. Density: 0 single, <code>$FF</code> double. Stepping rate: 0 = 30 ms, 1 = 20 ms, 2 = 12 ms, 3 = 6 ms.</p></div><table>
-  <thead><tr><th>Address</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$BF30</td><td>1</td><td>Command code</td></tr><tr><td>$BF31</td><td>1</td><td>Drive number and side number</td></tr><tr><td>$BF32</td><td>1</td><td>Track number 0-34</td></tr><tr><td>$BF33</td><td>1</td><td>Sector number 0-15</td></tr><tr><td>$BF34</td><td>1</td><td>Single or double track density</td></tr><tr><td>$BF35</td><td>1</td><td>High byte of buffer location</td></tr><tr><td>$BF36</td><td>1</td><td>Low byte of buffer location</td></tr><tr><td>$BF37</td><td>1</td><td>Stepping rate</td></tr><tr><td>$BF38</td><td>1</td><td>Previous drive</td></tr><tr><td>$BF39</td><td>1</td><td>Current drive track number</td></tr><tr><td>$BF3A</td><td>1</td><td>Previous drive track number</td></tr><tr><td>$BF3B</td><td>1</td><td>Read or write status</td></tr><tr><td>$BF3C</td><td>1</td><td>Seek status</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_80COL_KEYWORD_MODE" aria-labelledby="custom-COMX35_80COL_KEYWORD_MODE-title">
-  <header><h2 id="custom-COMX35_80COL_KEYWORD_MODE-title">Keyword mode (CNTL-F): words typed by CNTL-letter</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Not in the manual. With the mode on, the key whose converted code is n (CNTL-A = 1 ... CNTL-Z = 26) types the word at <code>$C4F0 + 8*(n-1)</code> into the line, one character at a time, up to the first space (routine <code>$C4B6</code>). Empty slots type nothing. The words are plain text: the manual does not say how the BASIC reads <code>DOSCAT</code>, <code>DOSSAVE</code>, <code>DOSDEL</code> (no space).</p></div><table>
-  <thead><tr><th>Code</th><th>Key</th><th>Word</th></tr></thead>
-  <tbody><tr><td>1</td><td>CNTL-A</td><td>INPUT</td></tr><tr><td>4</td><td>CNTL-D</td><td>DOSCAT</td></tr><tr><td>5</td><td>CNTL-E</td><td>EDIT</td></tr><tr><td>7</td><td>CNTL-G</td><td>LIST</td></tr><tr><td>14</td><td>CNTL-N</td><td>NEW</td></tr><tr><td>15</td><td>CNTL-O</td><td>PEEK</td></tr><tr><td>16</td><td>CNTL-P</td><td>PR</td></tr><tr><td>17</td><td>CNTL-Q</td><td>POKE</td></tr><tr><td>20</td><td>CNTL-T</td><td>CALL</td></tr><tr><td>21</td><td>CNTL-U</td><td>CARD</td></tr><tr><td>22</td><td>CNTL-V</td><td>DOSSAVE</td></tr><tr><td>23</td><td>CNTL-W</td><td>DOSDEL</td></tr><tr><td>24</td><td>CNTL-X</td><td>RUN</td></tr><tr><td>25</td><td>CNTL-Y</td><td>READ</td></tr><tr><td>26</td><td>CNTL-Z</td><td>RETURN</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_PARALLEL_START" aria-labelledby="custom-COMX35_PRINTER_PARALLEL_START-title">
-  <header><h2 id="custom-COMX35_PRINTER_PARALLEL_START-title">Start conditions of a parallel printer</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 3.a-d: the printer is started only if all four conditions hold. A printer that does not set a line shows the messages of the table of messages. Manual 3.c: if the printer is not ready a key press is expected and the error 80 follows.</p></div><table>
-  <thead><tr><th>Signal</th><th>Required</th></tr></thead>
-  <tbody><tr><td>BUSY</td><td>low</td></tr><tr><td>PAPER EMPTY</td><td>low</td></tr><tr><td>SELECTED</td><td>high</td></tr><tr><td>ACKNOWLEDGE</td><td>received (within 37 ms after the first character, ASCII 0)</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_DOS_HANDLER_BLOCK" aria-labelledby="custom-COMX35_DOS_HANDLER_BLOCK-title">
-  <header><h2 id="custom-COMX35_DOS_HANDLER_BLOCK-title">DOS handler block ($BE00)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 7.3, p. 46. Printed address of the last register is <code>BE01</code>: a misprint for <code>BE11</code>.</p></div><table>
-  <thead><tr><th>Address</th><th>Size</th><th>Contents</th></tr></thead>
-  <tbody><tr><td>$BE00</td><td>2</td><td>HD.BLK7: register 7</td></tr><tr><td>$BE02</td><td>2</td><td>HD.BLK8: register 8</td></tr><tr><td>$BE04</td><td>2</td><td>HD.BLK9: register 9</td></tr><tr><td>$BE06</td><td>2</td><td>HD.BLKA: register A</td></tr><tr><td>$BE08</td><td>2</td><td>HD.BLKB: register B</td></tr><tr><td>$BE0A</td><td>2</td><td>HD.BLKC: register C</td></tr><tr><td>$BE0C</td><td>2</td><td>HD.BLKD: register D</td></tr><tr><td>$BE0E</td><td>2</td><td>HD.BLKE: register E</td></tr><tr><td>$BE10</td><td>1</td><td>HD.BLKAD: D accumulator</td></tr><tr><td>$BE11</td><td>2</td><td>HD.BLKF: register F</td></tr><tr><td>$BE13</td><td>30</td><td>HD.FN: file name and tokens</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_80COL_RAM" aria-labelledby="custom-COMX35_80COL_RAM-title">
-  <header><h2 id="custom-COMX35_80COL_RAM-title">Firmware variables: manual and ROM</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The manual (4.4) gives addresses <code>$B000-$B005</code>; the code of both ROM versions uses <code>$41D8-$41E0</code> and never refers to <code>$B0xx</code>. The ROM addresses are the ones that matter on a real board.</p></div><table>
-  <thead><tr><th>Manual name</th><th>Manual address</th><th>ROM address</th><th>Meaning</th></tr></thead>
-  <tbody><tr><td>SPACES</td><td>$B000</td><td>$41DA</td><td>Column of the cursor</td></tr><tr><td>LCOUNT</td><td>$B001</td><td>$41DB</td><td>Row of the cursor</td></tr><tr><td>CURHI, CURLO</td><td>$B001, $B002 (overlap LCOUNT)</td><td>$41DC, $41DD</td><td>Cursor displacement from home (two consecutive bytes)</td></tr><tr><td>CAP</td><td>$B004</td><td>$41E0</td><td>Case mask (shift lock)</td></tr><tr><td>REVERSE</td><td>$B005</td><td>$41DE</td><td>Inverse mask</td></tr><tr><td>-</td><td>-</td><td>$41D8, $41D9</td><td>Home address (hardware scroll)</td></tr><tr><td>-</td><td>-</td><td>$41DF</td><td>Keyword mode flag</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_EXAMPLES" aria-labelledby="custom-COMX35_PRINTER_EXAMPLES-title">
-  <header><h2 id="custom-COMX35_PRINTER_EXAMPLES-title">Examples in the manual</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 2 (printed page 4): the three examples of the printer commands and the two examples in 1.b. None was run: the effects are the manual's.</p></div><table>
-  <thead><tr><th>Program</th><th>Effect</th></tr></thead>
-  <tbody><tr><td>CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Prints the whole program on the printer (nothing on the TV). To print only lines 100 to 200: <code>CALL (@C040,1): LIST 100,200: CALL (@C040,0)</code>.</td></tr><tr><td>CPOS (0,0): CLS: CALL (@C040,1): LIST: CALL (@C040,0)</td><td>Variant 1: nothing on the TV; with <code>CALL (@C040,3)</code> the short program is also shown on the TV.</td></tr><tr><td>CALL (@C060): LIST: CALL (@C050)</td><td>Example 1: prints the whole program and switches the card off; the special characters are replaced by their hexadecimal value.</td></tr><tr><td>CALL (@C070): LIST: CALL (@C050)</td><td>Example 2: as 1, but the special characters are printed too.</td></tr><tr><td>10 CALL (@C070)  20 FOR I=1 TO 128  30 PRINT I;CHR$(I);  40 NEXT  50 CALL (@C050)</td><td>Example 3: line 10 switches the card on, line 30 prints the numbers and characters 1 to 128 (the printer may receive control characters and do strange things), line 50 switches off. The program can be stopped with CONTROL-P: the card is switched off automatically.</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_DOS_HANDLER_ROUTINES" aria-labelledby="custom-COMX35_DOS_HANDLER_ROUTINES-title">
-  <header><h2 id="custom-COMX35_DOS_HANDLER_ROUTINES-title">DOS handler routines</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Manual 7.2, p. 44-46 (page images checked). Codes 1-28 are routines (parameters in registers, handler 2 at <code>$B700</code>, or in the handler block); 128-143 run the DOS commands with the same effect as typing them (handler at <code>$B72C</code>). Any other code gives error 137.</p></div><table>
-  <thead><tr><th>Code</th><th>Name</th><th>Purpose</th></tr></thead>
-  <tbody><tr><td>1</td><td>CKFN</td><td>Check that the file name (RB points to it, from the opening to the closing quotation-mark token) is in the directory, else error 130</td></tr><tr><td>2</td><td>CKFN+3</td><td>Look for the file: D=0 on return if found, D=1 if not</td></tr><tr><td>3</td><td>CKFN-3</td><td>The file name must not be in the directory, else error</td></tr><tr><td>5</td><td>FD.ADD</td><td>R8 gets the address of the file descriptor (file open or created)</td></tr><tr><td>10</td><td>SCHDIR</td><td>Load directory sector RF.0 into <code>$BE80</code>; R9 points to the attribute of that entry</td></tr><tr><td>18</td><td>PHYRW</td><td>Read (D bit 7 = 0) or write (1) the sector given in RC.0 (sector) and RC.1 (track) from/to the buffer RE; D holds drive and side</td></tr><tr><td>23</td><td>FILLFD</td><td>Move RF.0 bytes from R8 to R7</td></tr><tr><td>24</td><td>PHYBLK</td><td>Compute block and sector from the read (D=0) or write (D=3) pointer; error 103 if the pointer is past the end of the file</td></tr><tr><td>25</td><td>SRHFRBLK</td><td>Search a free block, mark it in the block map, update the free count and the file descriptor</td></tr><tr><td>28</td><td>RWSETR</td><td>Read (D=0) or write (D=3) the designated sector to or from the buffer</td></tr><tr><td>128-143</td><td>SAVE, LOAD, RUN, DEL, OPEN, CREATE, APPF, URUN, CLOSE, GETRD, PUTRD, GETWR, PUTWR, READ, WRITE, NEW</td><td>In this order, one code each: 128 SAVE ... 143 NEW (OPEN is 132, as in the manual's example)</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_80COL_CRTC_REGISTERS" aria-labelledby="custom-COMX35_80COL_CRTC_REGISTERS-title">
-  <header><h2 id="custom-COMX35_80COL_CRTC_REGISTERS-title">MC6845 register values loaded by the firmware ($C4E0)</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The 16 bytes at <code>$C4E0</code> of the ROM are written to registers R0-R15 by the initialisation (INFERRED from the disassembly of <code>$C011</code>; the descriptions are the manual's, 4.1). The dot clock is 14.31818 MHz divided by 7 for the character clock (manual 3).</p></div><table>
-  <thead><tr><th>Register</th><th>Value</th><th>Meaning</th></tr></thead>
-  <tbody><tr><td>R0</td><td>$81</td><td>Horizontal total (129)</td></tr><tr><td>R1</td><td>$50</td><td>Horizontal displayed: 80 characters</td></tr><tr><td>R2</td><td>$66</td><td>Horizontal sync position</td></tr><tr><td>R3</td><td>$14</td><td>Sync width</td></tr><tr><td>R4</td><td>$22</td><td>Vertical total</td></tr><tr><td>R5</td><td>$00</td><td>Vertical total adjust</td></tr><tr><td>R6</td><td>$18</td><td>Vertical displayed: 24 rows</td></tr><tr><td>R7</td><td>$1B</td><td>Vertical sync position</td></tr><tr><td>R8</td><td>$00</td><td>Interlace mode: non-interlaced</td></tr><tr><td>R9</td><td>$08</td><td>Maximum scan line address (9 lines per row)</td></tr><tr><td>R10</td><td>$48</td><td>Cursor start</td></tr><tr><td>R11</td><td>$08</td><td>Cursor end</td></tr><tr><td>R12</td><td>$00</td><td>Start address high</td></tr><tr><td>R13</td><td>$00</td><td>Start address low</td></tr><tr><td>R14</td><td>$00</td><td>Cursor address high</td></tr><tr><td>R15</td><td>$00</td><td>Cursor address low</td></tr></tbody>
-</table>
-</div>
-</dialog>
-<dialog class="panel" id="custom-COMX35_PRINTER_ROM_MESSAGES" aria-labelledby="custom-COMX35_PRINTER_ROM_MESSAGES-title">
-  <header><h2 id="custom-COMX35_PRINTER_ROM_MESSAGES-title">Strings of the programs in printer.bin</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Read in the ROM (INFERRED, not in the manual): <code>START:</code> (<code>$C455</code>), <code>END  :</code> (<code>$C46D</code>), <code>TEST1</code> (<code>$C5C0</code>), <code>TEST  2</code> (<code>$C60F</code>), <code>HI-FAIL</code> (<code>$C635</code>), <code>LO-FAIL</code> (<code>$C652</code>), <code>SOURCE=</code> (<code>$C673</code>), <code>DEST=</code> (<code>$C684</code>), <code>COPY(Y/N) ?</code> (<code>$C697</code>), <code>WRITE FAIL AT</code> (<code>$C6C9</code>), <code>WRITE=</code> (<code>$C6E3</code>), <code>READ=</code> (<code>$C6F4</code>), <code>MODIFY ADDRESS:</code> (<code>$C714</code>), <code>CHANGE FAIL: M=</code> (<code>$C771</code>).</p></div><table>
-  <thead><tr><th>String</th><th>Program</th></tr></thead>
-  <tbody><tr><td>START: / END  :</td><td>memory dump (prompts)</td></tr><tr><td>TEST1, TEST  2, HI-FAIL, LO-FAIL</td><td>memory test of the dump program (not in the manual)</td></tr><tr><td>SOURCE= / DEST= / COPY(Y/N) ? / WRITE FAIL AT / WRITE= / READ=</td><td>memory copy</td></tr><tr><td>MODIFY ADDRESS: / CHANGE FAIL: M=</td><td>modify memory</td></tr></tbody>
-</table>
+
+<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
+  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
 </div>
 </dialog>
 
@@ -13107,7 +13424,7 @@
       <td>Errors 100-137 of appendix B, same list in the Dutch manual (108, 109 and 119 are not in either).</td></tr>
   <tr>      <td><code>COMX35_PRINTER_layer</code></td>
       <td class="st-partial">partial</td>
-      <td>Only error 80 (printer not ready) is in the manual; the card messages are in the table of messages.</td></tr>
+      <td>Only the printer-not-ready error is in the manual (as 80; tested as 248); the card messages are in the table of messages.</td></tr>
   <tr>      <td><code>COMX35_80COL_layer</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>The manual lists no message of the board.</td></tr>
@@ -13192,7 +13509,7 @@
   <tr><td rowspan="1">Firmware commands</td>      <td><code>COMX35</code></td>
       <td class="st-partial">partial</td>
       <td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr>
-  <tr><td rowspan="6">Loops and subroutines in memory</td>      <td><code>COMX35_V100_core</code></td>
+  <tr><td rowspan="6">Structures in memory</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr>
   <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
@@ -13210,6 +13527,24 @@
   <tr>      <td><code>COMX35_THERMAL_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
+  <tr><td rowspan="6">Device codes</td>      <td><code>COMX35_V100_core</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The statements of the core BASIC name no device by a code.</td></tr>
+  <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The card statements select cards by slot, not by device code.</td></tr>
+  <tr>      <td><code>COMX35_DOS_layer</code></td>
+      <td class="st-complete">complete</td>
+      <td>The drives are named <code>/1</code> and <code>/2</code> in the commands of the Dutch disk manual.</td></tr>
+  <tr>      <td><code>COMX35_PRINTER_layer</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The printer card is driven by its own statements, not by device codes.</td></tr>
+  <tr>      <td><code>COMX35_80COL_layer</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The 80-column board adds no device code.</td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>The printer card is driven by its own statements, not by device codes.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -13218,8 +13553,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
-<script src="../static/dialect.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
+<script src="../static/dialect.js?v=1797594434"></script>
 </body>
 </html>

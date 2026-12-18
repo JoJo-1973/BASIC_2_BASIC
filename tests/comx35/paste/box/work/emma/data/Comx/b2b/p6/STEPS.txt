@@ -1,0 +1,11 @@
+PROBE 6 - F5 sent to Emma 02 from outside (PowerShell)
+Question: can a script save the screen (the F5 of probe 3) without a keypress by you? Which windows does Emma open and how are they titled?
+Setup: none by hand; the script copies b2b_p6.xml and p6.key.txt into the Emma folder (data\Xml\Comx and data\Comx\b2b\p6).
+Run (PowerShell, in this folder): .\p6.ps1 -Emma "C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02"
+(if PowerShell refuses to run scripts: powershell -ExecutionPolicy Bypass -File .\p6.ps1 -Emma "...")
+Do not touch keyboard or mouse for about 20 seconds. The script writes p6_output.txt here.
+Write in RESULT.txt:
+  a. Did Emma start and type the key file (B2B-P6, the listing)?  b. Is p6_output.txt there: copy "windows of the process" (how many windows, which titles, visible or not).
+  c. Did AppActivate print True?  d. Is there a new png in data\Comx\b2b\p6\ (name, time)? Is the text readable?
+  e. Did the script stop Emma by itself (window gone)?  f. Any error message of PowerShell (copy it).
+If nothing is saved, try again with -WaitS 10, then say so. The AutoHotkey fallback comes next.

@@ -163,13 +163,15 @@ MACHINE_PERIPHERALS = [
 L_C, L_D, L_H, L_N = ID + 1, ID + 2, ID + 3, ID + 4
 LAYERS = [
     dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC C", kind="CORE", author="Steve Wozniak", year=1976,
-         notes="The earliest copy known, from the disassembly 01 [3]. Differs from D in INP(addr) for PEEK, OUT value TO "
+         notes="Revision C of the Apple I BASIC; revisions A and B are known only from the notes of W. Sander [4] and no copy survives; revision D follows. "
+               "The earliest copy known, from the disassembly 01 [3]. Differs from D in INP(addr) for PEEK, OUT value TO "
                "addr for POKE addr,value, SIGN for SGN, a numeric INPUT that is parsed but crashes, VLIN and VTAB "
                "accepted without effect and the message >256. The keywords of the syntax table that do nothing useful are "
                "entries with implemented = 0 [8]. Unused slots of the syntax table (no keyword): $02, $21, $2B, $2C, $41, "
                "$4A-$4C, $73, $75-$77; $74 is an internal marker written by INPUT."),
     dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC D", kind="LAYER", author="Steve Wozniak", year=1976,
-         notes="The version of the Preliminary Apple BASIC Users Manual of October 1976 [1]: PEEK, POKE, SGN, numeric "
+         notes="Revision D of the Apple I BASIC; it follows revision C. "
+               "The version of the Preliminary Apple BASIC Users Manual of October 1976 [1]: PEEK, POKE, SGN, numeric "
                "INPUT with RETYPE LINE. Coincides with the disassemblies of E. Smith and W. Gayler and with W. Sander's "
                "\"Basic D\" [4]."),
     dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC D (Huston Version)", kind="LAYER", author=None, year=1977,
@@ -185,16 +187,16 @@ LAYERS = [
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default, medium)
-    (dict(id=ID + 1, code="APPLE1_BASIC_C", name="Apple I BASIC", version="C", author="Steve Wozniak", year=1976,
-          notes="Earliest known copy; numeric INPUT and the operator ^ do not work."),
+    (dict(id=ID + 1, code="APPLE1_BASIC_C", description='The BASIC of the Apple-1 in its earliest known copy, 1976: numeric INPUT and the operator ^ do not work.', name="Apple I BASIC", version="C", author="Steve Wozniak", year=1976,
+          notes="Revision C of the Apple I BASIC; revisions A and B are known only from the notes of W. Sander [4] and no copy survives; revision D follows. Earliest known copy; numeric INPUT and the operator ^ do not work."),
      [L_C], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 2, code="APPLE1_BASIC_D", name="Apple I BASIC", version="D", author="Steve Wozniak", year=1976,
-          notes="The version of the October 1976 manual."),
+    (dict(id=ID + 2, code="APPLE1_BASIC_D", description='The BASIC of the Apple-1 described by the Preliminary Apple BASIC Users Manual of October 1976: PEEK, POKE, SGN and numeric INPUT with RETYPE LINE.', name="Apple I BASIC", version="D", author="Steve Wozniak", year=1976,
+          notes="Revision D of the Apple I BASIC; it follows revision C. The version of the October 1976 manual."),
      [L_C, L_D], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 3, code="APPLE1_BASIC_HUSTON", name="Apple I BASIC", version="D (Huston Version)", author=None, year=1977,
+    (dict(id=ID + 3, code="APPLE1_BASIC_HUSTON", description='The BASIC of the Apple-1 as circulated about 1977-1978: version D with a working ^ operator.', name="Apple I BASIC", version="D (Huston Version)", author=None, year=1977,
           notes="Version D with a working ^ operator."),
      [L_C, L_D, L_H], [(APPLE1, 1, "TAPE")]),
-    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", name="Apple I BASIC", version="D (Nelson's Patch)",
+    (dict(id=ID + 4, code="APPLE1_BASIC_NELSON", description='A private patch of version D, about 1980, in which HIMEM= and LOMEM= keep the program; the image used by the Replica 1.', name="Apple I BASIC", version="D (Nelson's Patch)",
           author="Larry Nelson", year=1980,
           notes="Version D patched so that HIMEM= and LOMEM= keep the program; the image used by Pagetable, the "
                 "Replica 1 and POM1 (with the display port at $D012)."),
@@ -365,11 +367,19 @@ def d_replaced_tokens():
 # Data types, variable types, parameter types, memory
 # ---------------------------------------------------------------------
 INT16 = "INT16"
+# Formal model of types (rule of 2026-12-14): INT16 is the INTEGER standard type, binary, signed as the manual gives -32767 to 32767
+# [1] p. 4; the string has its maximum length declared with DIM [1] p. 6: STRING_FIXED. is_signed is only recorded as stated.
+DATA_TYPE_FORMAL = {INT16: dict(standard_type_id=3, is_bcd=0, is_signed=1, signed_evidence="MANUAL"),
+                    "LINE16": dict(standard_type_id=3, is_bcd=0, is_signed=1, signed_evidence="INFERRED"),
+                    "STRING": dict(standard_type_id=8)}
 DATA_TYPES_C = [
     # code, name, suffix, class, min, max, max_length, precision, bytes, notes
     (INT16, "Integer", None, "INTEGER", -32767, 32767, None, "16 bits, signed", 2,
      "The only number type. The manual gives -32767 to 32767 [1] p. 4; a result outside gives >32767 ERR. "
      "Division truncates. Stored in two bytes, little endian."),
+    ("LINE16", "Line number", None, "INTEGER", 0, 32767, None, "16 bits, signed", 2,
+     "The type of the line numbers of a program: stored in two bytes, binary, little endian, signed like the integer type (INFERRED [8]). The range 0-32767 is the "
+     "largest line number the tests accepted (an error follows above it); whether a larger number could be a Long literal was not tested."),
     ("STRING", "String", "$", "STRING", None, None, 255, None, None,
      "A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that "
      "varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to "
@@ -433,8 +443,9 @@ PROGRAM_LAYOUT_EVIDENCE = "INFERRED"
 
 PARAMETER_KINDS_C = [
     # code, name, nature, type class, variable type, notes
-    ("NUM_EXPR", "Numeric expression", "EXPRESSION", "INTEGER", None, "Subexpressions in parentheses nest at most to a limit (TOO MANY PARENS)."),
-    ("NUM_LITERAL", "Number (line number or value)", "LITERAL", "INTEGER", None, None),
+    ("NUM_EXPR", "Numeric expression", "EXPRESSION", "NUMERIC", None, "Subexpressions in parentheses nest at most to a limit (TOO MANY PARENS)."),
+    ("NUM_LITERAL", "Number (value)", "LITERAL", "NUMERIC", None, None),
+    ("LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None, "A literal of the type Line number: an integer literal from 0 to 32767."),
     ("STR_EXPR", "String expression", "EXPRESSION", "STRING", None,
      "A string variable, a substring or a literal: there is no concatenation operator."),
     ("STR_LITERAL", "String literal", "LITERAL", "STRING", None, "Between quotation marks; the string cannot contain one."),
@@ -442,7 +453,7 @@ PARAMETER_KINDS_C = [
     ("STR_VAR", "String variable name", "VARIABLE", None, "STRING", None),
     ("NUM_ARRAY_NAME", "Numeric array name", "ARRAY_NAME", None, "NUMERIC_ARRAY", None),
     ("NUM_ARRAY_ELEMENT", "Numeric array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", None),
-    ("CONDITION", "Condition", "CONDITION", "INTEGER", None, "Any expression: zero is false, anything else true."),
+    ("CONDITION", "Condition", "CONDITION", "NUMERIC", None, "Any expression: zero is false, anything else true."),
     ("STATEMENT", "Statement", "STATEMENT", None, None, None),
     ("FREE_TEXT", "Free text", "FREE_TEXT", None, None, "The text of a REM, kept literally, spaces included."),
 ]
@@ -521,6 +532,9 @@ ERROR_RULES_C = [
 ERROR_RULES_C += [
     ("PARAMETER_KIND", "NUM_LITERAL", "GT_32767",
      "A number typed above 32767 (tested in LIST, DEL, AUTO and RUN). A negative number is not accepted at all: SYNTAX ERR.", False),
+    ("PARAMETER_KIND", "LINE_NUMBER", "GT_32767",
+     "A line number typed above 32767 (tested in LIST, DEL, AUTO and RUN). "
+     "A negative number is not accepted at all: SYNTAX ERR.", False),
     ("PARAMETER_KIND", "NUM_ARRAY_ELEMENT", "RANGE",
      "A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element "
      "(tested, in reading and in writing).", False),
@@ -621,7 +635,7 @@ def item():
 
 
 def line2(cmd_ctx, comma_ctx):
-    return S(K(cmd_ctx[0], ctx=cmd_ctx[1]), P("first", "NUM_LITERAL"), O(S(K(",", ctx=comma_ctx), P("last", "NUM_LITERAL"))))
+    return S(K(cmd_ctx[0], ctx=cmd_ctx[1]), P("first", "LINE_NUMBER"), O(S(K(",", ctx=comma_ctx), P("last", "LINE_NUMBER"))))
 
 
 VAL = dict(descr="A line number.")
@@ -630,20 +644,20 @@ ENTRIES_C = [
     E("LIST", "STATEMENT",
       "Displays the program lines from first to last, one line if last is omitted, the whole program if both are.",
       [F(S(K("LIST", ctx="no argument")), actions=[("PROG_LIST", "FULL", None)], title="Whole program", orig="LIST val1, val2"),
-       F(S(K("LIST", ctx="with line numbers"), P("first", "NUM_LITERAL"),
-           O(S(K(",", ctx="in LIST"), P("last", "NUM_LITERAL")))),
+       F(S(K("LIST", ctx="with line numbers"), P("first", "LINE_NUMBER"),
+           O(S(K(",", ctx="in LIST"), P("last", "LINE_NUMBER")))),
          par=dict(first=dict(descr="First line of the range."), last=dict(descr="Last line of the range.")), actions=[("PROG_LIST", "FULL", None)], title="From line to line",
          orig="LIST val1, val2")],
       page="10", usage="DIRECT"),
     E("RUN", "STATEMENT",
       "Does a CLR, then runs the program from the given line, or from the lowest line if it is omitted.",
       [F(S(K("RUN", ctx="no argument")), actions=[("PROG_RUN", "FULL", None)], title="From the first line", orig="RUN val1"),
-       F(S(K("RUN", ctx="with a line number"), P("line", "NUM_LITERAL")), par=dict(line=dict(descr="Target line number.")),
+       F(S(K("RUN", ctx="with a line number"), P("line", "LINE_NUMBER")), par=dict(line=dict(descr="Target line number.", error="BAD_BRANCH", missing_line="ERROR")),
          actions=[("PROG_RUN", "FULL", None)], title="From a line", orig="RUN val1")],
       notes="After an interruption GOTO n resumes the program without clearing the variables; RUN clears everything [1] p. 3.",
       page="10", usage="DIRECT"),
     E("DEL", "STATEMENT", "Erases the program lines numbered from first to last inclusive, one line if last is omitted.",
-      [F(S(K("DEL"), P("first", "NUM_LITERAL"), O(S(K(",", ctx="in DEL"), P("last", "NUM_LITERAL")))),
+      [F(S(K("DEL"), P("first", "LINE_NUMBER"), O(S(K(",", ctx="in DEL"), P("last", "LINE_NUMBER")))),
          par=dict(first=dict(descr="First line of the range."), last=dict(descr="Last line of the range.")), actions=[("PROG_DELETE", "FULL", None)], orig="DEL val1, val2")],
       page="10", usage="DIRECT"),
     E("SCR", "STATEMENT", "SCRatches (DELetes) the entire program: nothing is saved. There is no NEW.",
@@ -654,7 +668,7 @@ ENTRIES_C = [
     E("AUTO", "STATEMENT",
       "Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). "
       "Control-D ends AUTO.",
-      [F(S(K("AUTO"), P("val1", "NUM_LITERAL"), O(S(K(",", ctx="in AUTO"), P("val2", "NUM_LITERAL")))),
+      [F(S(K("AUTO"), P("val1", "LINE_NUMBER"), O(S(K(",", ctx="in AUTO"), P("val2", "NUM_LITERAL")))),
          par=dict(val1=dict(descr="The first line number."), val2=dict(descr="The increment between lines; ten if omitted.")),
          actions=[("PROG_AUTO", "FULL", None)], orig="AUTO val1, val2")],
       notes="The undocumented command OFF also turns AUTO off, but is refused while AUTO is on (INFERRED [8]).",
@@ -718,9 +732,9 @@ ENTRIES_C = [
          par=dict(condition=dict(descr="Expression tested."),
                   statement=dict(descr="Statement run when the condition is true.")),
          actions=[("FLOW_IF", "FULL", None)], title="THEN a statement", orig="IF (expr) THEN statement"),
-       F(S(K("IF"), P("condition", "CONDITION"), K("THEN", ctx="line number"), P("line", "NUM_LITERAL")),
+       F(S(K("IF"), P("condition", "CONDITION"), K("THEN", ctx="line number"), P("line", "LINE_NUMBER")),
          par=dict(condition=dict(descr="Expression tested."),
-                  line=dict(descr="Line to jump to when the condition is true.")),
+                  line=dict(descr="Line to jump to when the condition is true.", error="BAD_BRANCH", missing_line="ERROR")),
          actions=[("FLOW_IF", "FULL", None)], title="THEN a line number", orig="IF (expr) THEN line number")],
       notes="Used as a command only if the instructions after THEN are commands too. A string comparison uses only = and #; "
             "strings are compared character by character by their ASCII value; the left operand cannot be a literal [1] p. 8.",
@@ -1419,6 +1433,7 @@ TABLES_C = [
     ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only: the interpreter has no other loops or user functions. From the listing "
                                        "[8] (frames in page 1, counts in $FB and $FC) and tests on the emulator."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
+    ("DEVICE_CODES", "NOT_APPLICABLE", "The BASIC addresses no device: it has no statement for a printer, a tape or a disk; programs are saved and loaded with the monitor [1] pp. 1-2."),
 ]
 MACHINE_TABLES = {
     APPLE1: [("GLYPHS", "COMPLETE", "The 64 glyphs of the Signetics 2513 CM2140 [12], 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered."),
@@ -1835,9 +1850,9 @@ FIRMWARE_COMMANDS = [
 # Parameter kinds of the firmware (not of a dialect): number typed in hexadecimal without a mark, only the last digits count.
 FW_PARAMETER_KINDS = [
     # id, firmware, code, name, digits_kept, notes
-    (ID + 901, ID + 1, "ADDRESS", "Address (monitor)", 4, "Hexadecimal, no mark; only the last four digits typed count."),
-    (ID + 902, ID + 1, "BYTE", "Byte (monitor)", 2, "Hexadecimal, no mark; only the last two digits typed count."),
-    (ID + 903, ID + 2, "ADDRESS", "Address (cassette interface)", 4, "Hexadecimal, no mark; only the last four digits typed count."),
+    (ID + 901, ID + 1, "ADDRESS", "Address (monitor)", 4, "Unsigned 16-bit integer literal, hexadecimal, no mark; only the last four digits typed count."),
+    (ID + 902, ID + 1, "BYTE", "Byte (monitor)", 2, "Unsigned 8-bit integer literal, hexadecimal, no mark; only the last two digits typed count."),
+    (ID + 903, ID + 2, "ADDRESS", "Address (cassette interface)", 4, "Unsigned 16-bit integer literal, hexadecimal, no mark; only the last four digits typed count."),
 ]
 FW_IGNORED = [
     (ID + 1, 0x20, 0x2D, "Every code below `.`: the space and `! \" # $ % & ' ( ) * + , -`. They separate two numbers."),
@@ -2093,7 +2108,8 @@ def generate():
             old = type_id.get(code)
             w(row("data_type", dict(id=counter["dt"], layer_id=lid, code=code, name=name, suffix=suffix,
                                     type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, max_length=maxlen, precision=prec,
-                                    bytes=nbytes, operation="REPLACE" if old else "ADD", redefines_id=old, notes=notes)))
+                                    bytes=nbytes, operation="REPLACE" if old else "ADD", redefines_id=old, notes=notes,
+                                    **DATA_TYPE_FORMAL.get(code, {}))))
             type_id[code] = counter["dt"]
         for code, name, dtype, dims, rule, pattern, maxlen, sig, examples, notes in ld["variable_kinds"]:
             counter["vk"] += 1
@@ -2134,6 +2150,7 @@ def generate():
             w(row("parameter_kind", dict(id=counter["pk"], layer_id=lid, code=code, name=name, nature=nature,
                                          type_class_id=TYPE_CLASS[cls] if cls else None,
                                          variable_kind_id=vkind_id[vkind] if vkind else None, notes=notes,
+                                         data_type_id=type_id["LINE16"] if code == "LINE_NUMBER" else None,
                                          operation="REPLACE" if old else "ADD", redefines_id=old)))
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:

@@ -130,7 +130,7 @@ def link_keys(html):
 # show when the cursor is over it. [n] is the source whose id is the first id of the system's block + n; write_page
 # sets the block of the page (REFS["base"]) and the sources (REFS["sources"]).
 REFS = {"inlink": False, "base": None, "sources": {}, "ranks": {}, "block_machine": {}, "root": ""}
-REF_MARK = re.compile(r"\[(\d{1,6})\](?:[,;]?\s*((?:pp?|ch|chap|chapter|sect?|section)\.?\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?(?:\s*,\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?)*|\u00a7\s*\d+[\w.]*))?")
+REF_MARK = re.compile(r"(?<!\[)\[(\d{1,6})\](?!\])(?:[,;]?\s*((?:pp?|ch|chap|chapter|sect?|section)\.?\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?(?:\s*,\s*\d+[\w.]*(?:\s*[-\u2013]\s*\d+[\w.]*)?)*|\u00a7\s*\d+[\w.]*))?")
 _HTML_PIECE = re.compile(r"(<code[^>]*>.*?</code>|<[^>]+>)", re.S)
 
 
@@ -152,12 +152,16 @@ def source_block(sid):
     return 0 if sid < 100000 else sid // 100000 * 100000
 
 
+SOURCE_PAREN = re.compile(r"\s*\((?:see\s+)?(?:sources?\s+)(\[\d{1,6}\](?:\s*,\s*\[\d{1,6}\])*(?:[,;]\s*(?:pp?|ch|sect?)\.?\s*\d+[\w.\u2013-]*)?)\)(\.?)")
+
+
 def link_refs(html):
     """Turn the references of an HTML text (outside <code> and tags) into marks with a tip; a number that is
     not a source of the system stays as it is."""
     base = REFS["base"]
     if base is None or "[" not in html:
         return html
+    html = SOURCE_PAREN.sub(lambda m: ". " + m.group(1), html)          # "text (source [1])." -> "text. [1]" (rule A17)
 
     def mark(mt):
         src = REFS["sources"].get(base + int(mt.group(1)))
@@ -1850,7 +1854,7 @@ def dialect_context(d, dia):
         items = sorted((x for x in entries if x["category_id"] == c["id"]), key=lambda x: x["name"].upper())
         if not items:
             continue
-        rows = [{"e": x, "layer": d.layers[x["layer_id"]], "usage": usage_mode(x)} for x in items]
+        rows = [{"e": x, "layer": d.layers[x["layer_id"]], "usage": usage_mode(x), "container": bool(x.get("container"))} for x in items]
         # operators: subgroups by class (an entry appears under every class of its forms)
         subgroups = []
         if c["code"] == "OPERATOR" and d.operator_classes:
@@ -2260,9 +2264,24 @@ def dialect_context(d, dia):
     errors_notes = [st["notes"] for t in tables if t["k"]["code"] == "ERRORS"
                     for _, st in t["owners"] if st and st["notes"]]
     custom = d.custom_for(layer_ids, machine_ids)
+    # colours and palettes of the machines of the dialect (panel Color codes): the same data as the machine page
+    machine_colours = []
+    for x in machines:
+        cc, pp = color_context(d, x["m"]), palette_context(d, x["m"])
+        if cc["tables"] or cc["large"] or pp["paired"] or pp["singles"]:
+            machine_colours.append({"m": x["m"], "colors": cc, "palettes": pp})
+    # state of the tables of the kinds shown in the bar: "na" when every owner says it does not exist
+    kind_na = {t["k"]["code"]: bool(t["owners"]) and all(st and st["status"] == "NOT_APPLICABLE" for _, st in t["owners"]) for t in tables}
 
-    return {"dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
-            "tables": tables, "custom": custom, "program_layout": program_layout, "memory_areas": memory_areas,
+    # year of the dialect; when the data has none, the year of the hardware it runs on (rule A25, the earliest machine with a year)
+    year_shown = {"year": dia["year"], "from_machine": None}
+    if not dia["year"]:
+        main = [x for x in machines if x["r"]["is_default"]] or machines          # the machine of the dialect; never another one
+        dated = sorted((x["m"]["year"], x["m"]["name"]) for x in main if x["m"]["year"])
+        if dated:
+            year_shown = {"year": dated[0][0], "from_machine": dated[0][1]}
+    return {"year_shown": year_shown, "dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
+            "tables": tables, "custom": custom, "machine_colours": machine_colours, "kind_na": kind_na, "program_layout": program_layout, "memory_areas": memory_areas,
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "base_constants": base_constants, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
@@ -2450,7 +2469,8 @@ def diagnostics_context(d, dia):
         for owner, st in t["owners"]:
             if st and st["status"] in ("TO_DO", "PARTIAL"):
                 tables_todo.append({"k": t["k"], "owner": owner, "st": st})
-        if all(st is None for _, st in t["owners"]):
+        if all(st is None for _, st in t["owners"]) and not t["k"].get("is_optional"):
+            # optional kinds (table_kind.is_optional: Device codes, Color codes, Musical notes) are not a gap without a status
             tables_no_status.append(t["k"])
 
     # 8. gaps
@@ -3457,7 +3477,9 @@ def lineage_data(d):
              "VERIFIED": sum(1 for n in nodes.values() if n["status"] == "VERIFIED"),
              "UNVERIFIED": sum(1 for n in nodes.values() if n["status"] == "UNVERIFIED"),
              "DOUBT": sum(1 for n in nodes.values() if n["status"] == "DOUBT")}
-    return {"families": families, "fam": fam, "nodes": nodes, "trees": trees, "parties": parties,
+    version_edges = [{"parent": nodes[e["parent_id"]], "child": nodes[e["child_id"]], "status": e["status"]}
+                     for es in parents.values() for e in es if e["kind"] == "VERSION"]
+    return {"families": families, "fam": fam, "nodes": nodes, "trees": trees, "parties": parties, "version_edges": version_edges,
             "reserves": reserves, "groups": groups, "by_parent": by_parent, "stats": stats}
 
 
@@ -3478,6 +3500,10 @@ def lineage_block(d, L, dialect_id):
             out["ancestors" if r["relation"] == "ANCESTOR" else "descendants"].append(item)
     if not out["self"]:
         return None
+    me = out["self"]["id"]
+    sk = lambda n: (n["year_from"] if n["year_from"] is not None else 9999, n["name"].upper())
+    out["predecessors"] = sorted((e["parent"] for e in L["version_edges"] if e["child"]["id"] == me), key=sk)
+    out["successors"] = sorted((e["child"] for e in L["version_edges"] if e["parent"]["id"] == me), key=sk)
     out["ancestors"].sort(key=lambda x: (-x["depth"], x["node"]["name"].upper()))
     out["descendants"].sort(key=lambda x: (x["depth"], x["node"]["name"].upper()))
     return out

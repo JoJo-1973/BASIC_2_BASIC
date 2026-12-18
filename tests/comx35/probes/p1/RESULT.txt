@@ -1,0 +1,44 @@
+PROBE 1 RESULT (fill in; user's observations only)
+Date: 17 december 2016
+Command line that worked: & '.\Emma 02.exe' -p -c=comx -x="b2b_p1.xml" -v
+Observations (a, b, c ...):
+a: yes
+b: yes
+c: yes
+d:
+PS C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02> & '.\Emma 02.exe' -p -c=comx -x="b2b_p1.xml" -v
+PS C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02> Configuring COMX-35
+
+Configuring Cassette
+        EF 4: signal input
+
+Configuring MC6845 on group 3
+        D000-D7FF: Video RAM
+        D800: CRTC address register, D801: CRTC data register
+        EF 4: Display enable
+
+Configuring Video Interface System CDP 1869/1870
+        Output 3 to 7: VIS OUT 3 to 7
+        EF 1: display/non display period
+        Page RAM Size = 1 KB
+        Character RAM Size = 2 KB
+        128 Characters with size: 6x9 (max 6x16)
+
+Configuring CDP1871 Keyboard
+        Input 3: read data
+        EF 3: keyboard DA
+        EF 2: keyboard RPT
+
+Configuring WD1770 Floppy Disk Controller on group 0
+        Q = 1 & output 2: register select
+        Q = 0 & output 2: write register
+        Q = 1 & input 2: INTRQ
+        Q = 0 & input 2: read register
+        EF 4: DRQ
+        Disk geometry: 2 side, 35 tracks, 16 sectors per track and 128 bytes per sector
+
+
+e: I had to close the window. ESC and CTRL-C did not work.
+Files copied here:
+
+Full run took about 2 seconds.

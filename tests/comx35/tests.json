@@ -1,0 +1,1927 @@
+[
+ {
+  "id": "smoke-print-two-lines",
+  "machines": [
+   "box"
+  ],
+  "title": "Program with two PRINT lines runs and prints both",
+  "description": "Smoke case of the Emma 02 pipeline (same shape as probe 4).",
+  "lines": [
+   "10 PRINT \"L01\"",
+   "20 PRINT \"L02\""
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "L01",
+   "L02"
+  ]
+ },
+ {
+  "id": "smoke-list-format",
+  "machines": [
+   "box"
+  ],
+  "title": "LIST prints the line number, one blank and the statement",
+  "description": "Smoke case of the pipeline: LIST of a one-line program (format seen in probe 4).",
+  "lines": [
+   "10 PRINT \"A\""
+  ],
+  "run": [
+   "LIST"
+  ],
+  "screen": [
+   "10 PRINT \"A\""
+  ]
+ },
+ {
+  "id": "smoke-pout-in-box",
+  "machines": [
+   "box"
+  ],
+  "title": "POUT in a program with the expansion box (observation)",
+  "description": "POUT as a program line with the box ROM: Emma resets the emulation after RUN (seen by the user, 17/12/2026); the printer file stops at the echo of RUN. Observation only.",
+  "lines": [
+   "10 POUT"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "reset": true
+ },
+ {
+  "id": "smoke-error-then-card",
+  "machines": [
+   "box"
+  ],
+  "title": "Error in a program, then the printer card is switched on again (observation)",
+  "description": "After the reset of C003 the printer is off and the first key typed is lost: the screen of C004 shows ARD P2 (the C lost), ERR CODE 21, then PRINT \"B2B-END\" typed on the screen only. A blank line does not absorb the loss. Observation: a case that resets the machine cannot be read from the printer file.",
+  "lines": [
+   "10 POUT"
+  ],
+  "run": [
+   "RUN",
+   "",
+   "CARD P2",
+   ""
+  ]
+ },
+ {
+  "id": "smoke-reset-4-blanks",
+  "machines": [
+   "box"
+  ],
+  "title": "POUT reset, 4 blank lines, CARD P2, sentinel (observation)",
+  "description": "After the reset of C003 the first keys are swallowed while Emma waits for a key at the banner (user, 17/12/2026): how many blank lines are needed before CARD P2 arrives whole? The screen at the end shows it.",
+  "lines": [
+   "10 POUT"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "reset": true
+ },
+ {
+  "id": "printer-not-ready-printer-bin",
+  "machines": [
+   "box"
+  ],
+  "title": "CARD P2 without a printer, called twice, slot 1 = printer.bin (2 KB parallel card of the manual) (observation)",
+  "description": "Probe 7 as a suite case: error code after <DEVICE BUSY OR OFF> (248 or 80) and whether the second call gives the same code; whether AFTER-1 and AFTER-2 appear whole. No printer element, so the result is the screenshot only (RUN_ALL waits 60 s; 4 blank lines after each CARD P2: with 2 the run stopped at <DEVICE BUSY OR OFF> on 17/12/2026).",
+  "raw_keys": [
+   "PRINT \"BEFORE\"",
+   "CARD P2",
+   "",
+   "",
+   "",
+   "",
+   "PRINT \"AFTER-1\"",
+   "CARD P2",
+   "",
+   "",
+   "",
+   "",
+   "PRINT \"AFTER-2\""
+  ],
+  "slot1_rom": "printer.bin",
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true
+ },
+ {
+  "id": "printer-not-ready-fm-printer",
+  "machines": [
+   "box"
+  ],
+  "title": "CARD P2 without a printer, called twice, slot 1 = f&m.printer.1.2.bin (observation)",
+  "description": "Probe 7 as a suite case: error code after <DEVICE BUSY OR OFF> (248 or 80) and whether the second call gives the same code; whether AFTER-1 and AFTER-2 appear whole. No printer element, so the result is the screenshot only (RUN_ALL waits 60 s; 4 blank lines after each CARD P2: with 2 the run stopped at <DEVICE BUSY OR OFF> on 17/12/2026).",
+  "raw_keys": [
+   "PRINT \"BEFORE\"",
+   "CARD P2",
+   "",
+   "",
+   "",
+   "",
+   "PRINT \"AFTER-1\"",
+   "CARD P2",
+   "",
+   "",
+   "",
+   "",
+   "PRINT \"AFTER-2\""
+  ],
+  "slot1_rom": "f&m.printer.1.2.bin",
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true
+ },
+ {
+  "id": "X250 ABS",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "ABS: Absolute value",
+  "description": "Example 250 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT ABS(-5)"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X251 SGN",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "SGN: Sign",
+  "description": "Example 251 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: -1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT SGN(-5)"
+  ],
+  "screen": [
+   "-1"
+  ]
+ },
+ {
+  "id": "X252 SIN",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "SIN: Sine in radians",
+  "description": "Example 252 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 0 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT SIN(0)"
+  ],
+  "screen": [
+   "0"
+  ]
+ },
+ {
+  "id": "X253 COS",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "COS: Cosine in radians",
+  "description": "Example 253 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT COS(0)"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X254 ATN",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "ATN: Arctangent",
+  "description": "Example 254 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 0.785398 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT ATN(1)"
+  ],
+  "screen": [
+   "0.785398"
+  ]
+ },
+ {
+  "id": "X255 EXP",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "EXP: e squared",
+  "description": "Example 255 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 7.3891 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT EXP(6/3)"
+  ],
+  "screen": [
+   "7.3891"
+  ]
+ },
+ {
+  "id": "X256 LOG",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "LOG: Natural logarithm",
+  "description": "Example 256 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 0 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT LOG(1)"
+  ],
+  "screen": [
+   "0"
+  ]
+ },
+ {
+  "id": "X257 SQR",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "SQR: Square root",
+  "description": "Example 257 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 4 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT SQR(16)"
+  ],
+  "screen": [
+   "4"
+  ]
+ },
+ {
+  "id": "X258 INT",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "INT: Integer part",
+  "description": "Example 258 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 3 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT INT(3.7)"
+  ],
+  "screen": [
+   "3"
+  ]
+ },
+ {
+  "id": "X259 INUM",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "INUM: Rounding to integer",
+  "description": "Example 259 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 4 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT INUM(3.7)"
+  ],
+  "screen": [
+   "4"
+  ]
+ },
+ {
+  "id": "X260 FNUM",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "FNUM: Rounding to floating point",
+  "description": "Example 260 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 4 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT FNUM(3.7)"
+  ],
+  "screen": [
+   "4"
+  ]
+ },
+ {
+  "id": "X261 MOD",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "MOD: Remainder",
+  "description": "Example 261 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT MOD(7,3)"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X262 PI",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "PI: The constant",
+  "description": "Example 262 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 3.14159 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT PI"
+  ],
+  "screen": [
+   "3.14159"
+  ]
+ },
+ {
+  "id": "X263 RND",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "RND: Random fraction",
+  "description": "Example 263 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT RND"
+  ]
+ },
+ {
+  "id": "X264 RND",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "RND: Random integer",
+  "description": "Example 264 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT RND(6)"
+  ]
+ },
+ {
+  "id": "X267 ASC",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "ASC: Code of a character",
+  "description": "Example 267 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 65 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"A\"",
+   "PRINT ASC(A$)"
+  ],
+  "screen": [
+   "65"
+  ]
+ },
+ {
+  "id": "X268 CHR$",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "CHR$: Three characters",
+  "description": "Example 268 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: ABC [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT CHR$(#41,#42,#43)"
+  ],
+  "screen": [
+   "ABC"
+  ]
+ },
+ {
+  "id": "X269 FVAL",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "FVAL: Evaluate a string",
+  "description": "Example 269 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "1 LET A$=\"2*3\"",
+   "10 PRINT FVAL(A$)"
+  ],
+  "run": [
+   "RUN"
+  ]
+ },
+ {
+  "id": "X270 LEN",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "LEN: Length of a string",
+  "description": "Example 270 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"HELLO\"",
+   "PRINT LEN(A$)"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X271 MID$",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "MID$: Part of a string",
+  "description": "Example 271 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: ELL [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"HELLO\"",
+   "PRINT MID$(A$,2,3)"
+  ],
+  "screen": [
+   "ELL"
+  ]
+ },
+ {
+  "id": "X272 STR$",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "STR$: Number to string",
+  "description": "Example 272 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT STR$(12)"
+  ]
+ },
+ {
+  "id": "X273 TAB",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "TAB: Move the cursor",
+  "description": "Example 273 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT TAB(10);\"X\""
+  ]
+ },
+ {
+  "id": "X274 MEM",
+  "machines": [
+   "box"
+  ],
+  "block": "B01-functions",
+  "title": "MEM: Free memory",
+  "description": "Example 274 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT MEM"
+  ]
+ },
+ {
+  "id": "X276 +",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "+: Sum of numbers",
+  "description": "Example 276 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 2+3"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X277 +",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "+: Joining strings",
+  "description": "Example 277 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: ABCD [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"AB\"+\"CD\"",
+   "PRINT A$"
+  ],
+  "screen": [
+   "ABCD"
+  ]
+ },
+ {
+  "id": "X278 -",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "-: Subtraction",
+  "description": "Example 278 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 7-2"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X279 -",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "-: Unary minus",
+  "description": "Example 279 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: -3 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT -4+1"
+  ],
+  "screen": [
+   "-3"
+  ]
+ },
+ {
+  "id": "X280 *",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "*: Product",
+  "description": "Example 280 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 42 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 6*7"
+  ],
+  "screen": [
+   "42"
+  ]
+ },
+ {
+  "id": "X281 /",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "/: Quotient",
+  "description": "Example 281 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 3.5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 7/2"
+  ],
+  "screen": [
+   "3.5"
+  ]
+ },
+ {
+  "id": "X282 ^",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "^: Power",
+  "description": "Example 282 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 8 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 2^3"
+  ],
+  "screen": [
+   "8"
+  ]
+ },
+ {
+  "id": "X283 AND",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "AND: Logical AND",
+  "description": "Example 283 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 8 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 12 AND 10"
+  ],
+  "screen": [
+   "8"
+  ]
+ },
+ {
+  "id": "X284 OR",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "OR: Logical OR",
+  "description": "Example 284 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 14 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 12 OR 10"
+  ],
+  "screen": [
+   "14"
+  ]
+ },
+ {
+  "id": "X285 XOR",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "XOR: Logical XOR",
+  "description": "Example 285 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 6 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT 12 XOR 10"
+  ],
+  "screen": [
+   "6"
+  ]
+ },
+ {
+  "id": "X286 NOT",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "NOT: Logical NOT",
+  "description": "Example 286 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT NOT(0)"
+  ]
+ },
+ {
+  "id": "X287 =",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "=: Numbers",
+  "description": "Example 287 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 3=3 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X288 =",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "=: Strings",
+  "description": "Example 288 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"X\"",
+   "IF A$=\"X\" THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X289 <>",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "<>: Numbers",
+  "description": "Example 289 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 3<>4 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X290 <>",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "<>: Strings",
+  "description": "Example 290 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"X\"",
+   "IF A$<>\"Y\" THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X291 >",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": ">: Greater than",
+  "description": "Example 291 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 4>3 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X292 <",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "<: Less than",
+  "description": "Example 292 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 3<4 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X293 >=",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": ">=: Greater or equal",
+  "description": "Example 293 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 4>=4 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X294 <=",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "<=: Less or equal",
+  "description": "Example 294 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF 4<=4 THEN PRINT 1"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X295 ( )",
+  "machines": [
+   "box"
+  ],
+  "block": "B02-operators",
+  "title": "( ): Parentheses change the order",
+  "description": "Example 295 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 20 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT (2+3)*4"
+  ],
+  "screen": [
+   "20"
+  ]
+ },
+ {
+  "id": "X218 END",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "END: Stop the program",
+  "description": "Example 218 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 PRINT 1",
+   "20 END",
+   "30 PRINT 2"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X219 EXIT",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "EXIT: Leave a subroutine",
+  "description": "Example 219 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 GOSUB 100",
+   "20 END",
+   "100 EXIT 20"
+  ],
+  "run": [
+   "RUN"
+  ]
+ },
+ {
+  "id": "X220 FOR...TO...STEP",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "FOR...TO...STEP: Count to three",
+  "description": "Example 220 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: Prints 1, 2 and 3, one per line (spacing of the numbers not checked) [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 PRINT I",
+   "30 NEXT I"
+  ],
+  "run": [
+   "RUN"
+  ]
+ },
+ {
+  "id": "X221 NEXT",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "NEXT: Close a loop",
+  "description": "Example 221 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 / 2 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 PRINT I",
+   "30 NEXT I"
+  ],
+  "run": [
+   "RUN"
+  ]
+ },
+ {
+  "id": "X222 GOSUB",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "GOSUB: Call a subroutine",
+  "description": "Example 222 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: SUB [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 GOSUB 100",
+   "20 END",
+   "100 PRINT \"SUB\"",
+   "110 RETURN"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "SUB"
+  ]
+ },
+ {
+  "id": "X223 RETURN",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "RETURN: Come back",
+  "description": "Example 223 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: BACK [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 GOSUB 100",
+   "20 PRINT \"BACK\"",
+   "30 END",
+   "100 RETURN"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "BACK"
+  ]
+ },
+ {
+  "id": "X236 RUN",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "RUN: Run the program",
+  "description": "Example 236 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 PRINT 1"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X241 DIM",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "DIM: Array of ten elements",
+  "description": "Example 241 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 DIM A(10)",
+   "20 LET A(1)=5",
+   "30 PRINT A(1)"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X243 REM",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "REM: Comment",
+  "description": "Example 243 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 REM THE NEXT LINE PRINTS 1",
+   "20 PRINT 1"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X245 READ",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "READ: Read data",
+  "description": "Example 245 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 READ A",
+   "20 PRINT A",
+   "30 DATA 5"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "5"
+  ]
+ },
+ {
+  "id": "X246 RESTORE",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "RESTORE: Read again",
+  "description": "Example 246 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 5 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 READ A",
+   "20 RESTORE",
+   "30 READ B",
+   "40 PRINT A;B",
+   "50 DATA 5"
+  ],
+  "run": [
+   "RUN"
+  ]
+ },
+ {
+  "id": "X247 INPUT",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "INPUT: Read a number",
+  "description": "Example 247 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 INPUT A",
+   "20 PRINT A"
+  ],
+  "run": [
+   "RUN",
+   "7"
+  ]
+ },
+ {
+  "id": "X348 IF...THEN",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "IF...THEN: Compare two numbers",
+  "description": "Example 348 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: YES [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 IF 1<2 THEN PRINT \"YES\""
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "YES"
+  ]
+ },
+ {
+  "id": "X349 LIST",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "LIST: List the whole program",
+  "description": "Example 349 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: The two program lines. [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 PRINT \"A\"",
+   "20 PRINT \"B\""
+  ],
+  "run": [
+   "LIST"
+  ]
+ },
+ {
+  "id": "X350 LIST",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "LIST: List from line 20",
+  "description": "Example 350 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: Line 20 only. [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 PRINT \"A\"",
+   "20 PRINT \"B\""
+  ],
+  "run": [
+   "LIST 20"
+  ]
+ },
+ {
+  "id": "X351 RUN",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "RUN: Run from line 20",
+  "description": "Example 351 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: B [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 PRINT \"A\"",
+   "20 PRINT \"B\""
+  ],
+  "run": [
+   "RUN 20"
+  ],
+  "screen": [
+   "B"
+  ]
+ },
+ {
+  "id": "X352 RUN",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "RUN: Run with converted branches",
+  "description": "Example 352 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: B [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 GOTO 30",
+   "20 PRINT \"A\"",
+   "30 PRINT \"B\""
+  ],
+  "run": [
+   "RUN +"
+  ],
+  "screen": [
+   "B"
+  ]
+ },
+ {
+  "id": "X353 INPUT",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "INPUT: Input a string",
+  "description": "Example 353 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: The name typed is printed back. [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 INPUT \"NAME\";A$",
+   "20 PRINT A$"
+  ],
+  "run": [
+   "RUN",
+   "JOHN"
+  ]
+ },
+ {
+  "id": "X354 LET",
+  "machines": [
+   "box"
+  ],
+  "block": "B03-programs",
+  "title": "LET: Assign a string",
+  "description": "Example 354 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: HELLO [observation unless `screen` is set: report what the machine prints]",
+  "lines": [
+   "10 LET A$=\"HELLO\"",
+   "20 PRINT A$"
+  ],
+  "run": [
+   "RUN"
+  ],
+  "screen": [
+   "HELLO"
+  ]
+ },
+ {
+  "id": "X215 PRINT",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "PRINT: Print a string",
+  "description": "Example 215 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: HI COMX-35 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PR \"HI COMX-35\""
+  ],
+  "screen": [
+   "HI COMX-35"
+  ]
+ },
+ {
+  "id": "X216 GOTO",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "GOTO: Computed branch",
+  "description": "Example 216 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "raw_keys": [
+   "GOTO 100*(A-B)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X217 DEFINT",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "DEFINT: Four integer variables",
+  "description": "Example 217 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DEFINT D"
+  ]
+ },
+ {
+  "id": "X224 IF...THEN",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "IF...THEN: Several statements after the condition",
+  "description": "Example 224 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "raw_keys": [
+   "IF A$ = \"LIST\" LET B=3 : GOTO 100"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X226 CLD",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "CLD: Clear strings and arrays",
+  "description": "Example 226 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LET A$=\"X\"",
+   "CLD"
+  ]
+ },
+ {
+  "id": "X227 CLS",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "CLS: Clear the screen",
+  "description": "Example 227 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "CLS"
+  ]
+ },
+ {
+  "id": "X228 CPOS",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "CPOS: Place the cursor",
+  "description": "Example 228 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "CPOS(5,10)",
+   "PRINT \"X\""
+  ]
+ },
+ {
+  "id": "X229 EDIT",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "EDIT: Edit a line",
+  "description": "Example 229 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "EDIT 10"
+  ]
+ },
+ {
+  "id": "X230 EOD",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "EOD: End of data",
+  "description": "Example 230 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "EOD"
+  ]
+ },
+ {
+  "id": "X231 EOP",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "EOP: End of program",
+  "description": "Example 231 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "EOP"
+  ]
+ },
+ {
+  "id": "X232 FORMAT",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "FORMAT: Field of six",
+  "description": "Example 232 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "FORMAT 6",
+   "PRINT 12"
+  ]
+ },
+ {
+  "id": "X233 LIST",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "LIST: List a range",
+  "description": "Example 233 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "LIST 10,30"
+  ]
+ },
+ {
+  "id": "X234 NEW",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "NEW: Erase the program",
+  "description": "Example 234 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "NEW"
+  ]
+ },
+ {
+  "id": "X235 RENUMBER",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "RENUMBER: Renumber by ten",
+  "description": "Example 235 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "RENUMBER"
+  ]
+ },
+ {
+  "id": "X237 TRACE",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "TRACE: Trace on",
+  "description": "Example 237 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "TRACE 1"
+  ]
+ },
+ {
+  "id": "X238 DEFUS",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "DEFUS: Move the user space",
+  "description": "Example 238 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DEFUS @4800"
+  ]
+ },
+ {
+  "id": "X239 DEG",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "DEG: Degrees",
+  "description": "Example 239 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 1 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DEG",
+   "PRINT SIN(90)"
+  ],
+  "screen": [
+   "1"
+  ]
+ },
+ {
+  "id": "X240 RAD",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "RAD: Radians",
+  "description": "Example 240 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 0 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "RAD",
+   "PRINT SIN(0)"
+  ],
+  "screen": [
+   "0"
+  ]
+ },
+ {
+  "id": "X242 FIXED",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "FIXED: Two decimals",
+  "description": "Example 242 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 3.14 [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "FIXED 2",
+   "PRINT 3.14159"
+  ],
+  "screen": [
+   "3.14"
+  ]
+ },
+ {
+  "id": "X244 DATA",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "DATA: Mixed items",
+  "description": "Example 244 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DATA 2*A, A$(1), \"HELLO\", B"
+  ]
+ },
+ {
+  "id": "X248 LET",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "LET: Hexadecimal and decimal values",
+  "description": "Example 248 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "raw_keys": [
+   "LET B=#F8: C=@1F3"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X249 POKE",
+  "machines": [
+   "box"
+  ],
+  "block": "B04-commands",
+  "title": "POKE: With hexadecimal values",
+  "description": "Example 249 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "POKE (@1F23, #FF)"
+  ]
+ },
+ {
+  "id": "X225 WAIT",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "WAIT: Short pause",
+  "description": "Example 225 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "WAIT(100)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X265 PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "PEEK: Read a byte",
+  "description": "Example 265 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT PEEK(@4200)"
+  ]
+ },
+ {
+  "id": "X266 USR",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "USR: Call and use the result",
+  "description": "Example 266 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PRINT USR(@4400)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X275 KEY",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "KEY: Test a key",
+  "description": "Example 275 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "IF KEY=65 THEN GOTO 100"
+  ]
+ },
+ {
+  "id": "X296 CALL",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "CALL: Call machine code",
+  "description": "Example 296 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "CALL @4400"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X297 TIME",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "TIME: Set the alarm",
+  "description": "Example 297 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "TIME(500)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X298 TIMOUT",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "TIMOUT: Set the alarm subroutine",
+  "description": "Example 298 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "TIMOUT(1000)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X299 PSAVE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "PSAVE: Save the program",
+  "description": "Example 299 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PSAVE"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X300 PLOAD",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "PLOAD: Load a program",
+  "description": "Example 300 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "PLOAD"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X301 DSAVE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "DSAVE: Save the data",
+  "description": "Example 301 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DSAVE"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X302 DLOAD",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "DLOAD: Load the data",
+  "description": "Example 302 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DLOAD"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X303 TOUT",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "TOUT: Direct command",
+  "description": "Example 303 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "TOUT"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X304 DOS",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "DOS: Without the card",
+  "description": "Example 304 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "DOS"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X305 POUT",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "POUT: Without the card",
+  "description": "Example 305 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "POUT"
+  ],
+  "reset": true
+ },
+ {
+  "id": "X306 VOLUME",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "VOLUME: Volume 10",
+  "description": "Example 306 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "VOLUME(10)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X307 MUSIC",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "MUSIC: Play a note",
+  "description": "Example 307 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "MUSIC(1,4,10)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X308 TONE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "TONE: Continuous tone",
+  "description": "Example 308 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "TONE(64,4,10)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X309 NOISE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "NOISE: Noise",
+  "description": "Example 309 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "NOISE(4,10)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X310 COLOR",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "COLOR: Select a colour",
+  "description": "Example 310 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "COLOR(3)",
+   "PRINT \"X\""
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X311 SCREEN",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "SCREEN: Select the background",
+  "description": "Example 311 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "SCREEN(2)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X312 CTONE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "CTONE: Colour-tone mode",
+  "description": "Example 312 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "CTONE(1)"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "X313 SHAPE",
+  "machines": [
+   "box"
+  ],
+  "block": "B05-hardware",
+  "title": "SHAPE: Redefine a character",
+  "description": "Example 313 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "lines": [],
+  "run": [
+   "SHAPE(65,\"FF818181818181FF81\")"
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XR1 RENUMBER: no branches",
+  "machines": [
+   "box"
+  ],
+  "block": "B06-renumber",
+  "title": "RENUMBER: no branches",
+  "description": "Baseline: RENUMBER on a program with no GOTO or GOSUB (B04 gave `0 COMP BR`). [observation]",
+  "lines": [
+   "10 PRINT 1",
+   "20 PRINT 2"
+  ],
+  "run": [
+   "RENUMBER",
+   "LIST"
+  ]
+ },
+ {
+  "id": "XR2 RENUMBER: two branches",
+  "machines": [
+   "box"
+  ],
+  "block": "B06-renumber",
+  "title": "RENUMBER: two branches",
+  "description": "RENUMBER on a program with a GOTO and a GOSUB: does the count change (2 COMP BR?) and are the targets rewritten in the listing? [observation]",
+  "lines": [
+   "10 GOTO 30",
+   "20 PRINT \"A\"",
+   "30 GOSUB 50",
+   "40 END",
+   "50 PRINT \"B\"",
+   "60 RETURN"
+  ],
+  "run": [
+   "RENUMBER",
+   "LIST"
+  ]
+ },
+ {
+  "id": "XR3 RENUMBER: after RUN +",
+  "machines": [
+   "box"
+  ],
+  "block": "B06-renumber",
+  "title": "RENUMBER: after RUN +",
+  "description": "RUN + converts the branches first; then RENUMBER: the count after the conversion. [observation]",
+  "lines": [
+   "10 GOTO 30",
+   "20 PRINT \"A\"",
+   "30 GOSUB 50",
+   "40 END",
+   "50 PRINT \"B\"",
+   "60 RETURN"
+  ],
+  "run": [
+   "RUN +",
+   "RENUMBER",
+   "LIST"
+  ]
+ },
+ {
+  "id": "XE1 plain",
+  "machines": [
+   "box"
+  ],
+  "block": "B00-errors",
+  "title": "Error text: plain",
+  "description": "Printer on, a division by zero (ERR CODE 8), then the sentinel. [observation: compare printout with the screenshot; the error is PRINT 1/0, ERR CODE 8; POUT typed directly with the card on hangs the machine, 18/12/2026]",
+  "raw_keys": [
+   "CARD P2",
+   "",
+   "PRINT 1/0",
+   "PRINT \"B2B-END\""
+  ]
+ },
+ {
+  "id": "XE2 empty line after",
+  "machines": [
+   "box"
+  ],
+  "block": "B00-errors",
+  "title": "Error text: empty line after",
+  "description": "The same with an empty line after the error. [observation: compare printout with the screenshot; the error is PRINT 1/0, ERR CODE 8; POUT typed directly with the card on hangs the machine, 18/12/2026]",
+  "raw_keys": [
+   "CARD P2",
+   "",
+   "PRINT 1/0",
+   "",
+   "PRINT \"B2B-END\""
+  ]
+ },
+ {
+  "id": "XE3 empty line, then close",
+  "machines": [
+   "box"
+  ],
+  "block": "B00-errors",
+  "title": "Error text: empty line, then close",
+  "description": "Empty line, then the printer is switched off (CARD P1) before Emma is stopped; no sentinel: wait 15 s and take the screenshot. [observation: compare printout with the screenshot; the error is PRINT 1/0, ERR CODE 8; POUT typed directly with the card on hangs the machine, 18/12/2026]",
+  "raw_keys": [
+   "CARD P2",
+   "",
+   "PRINT 1/0",
+   "",
+   "CARD P1",
+   ""
+  ],
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XE4 no printer",
+  "machines": [
+   "box"
+  ],
+  "block": "B00-errors",
+  "title": "Error text: no printer",
+  "description": "No printer card: the error text is on the screen only; wait 15 s and take the screenshot. [observation: compare printout with the screenshot; the error is PRINT 1/0, ERR CODE 8; POUT typed directly with the card on hangs the machine, 18/12/2026]",
+  "raw_keys": [
+   "PRINT 1/0"
+  ],
+  "wait_s": 15,
+  "screen_only": true,
+  "no_printer": true
+ }
+]

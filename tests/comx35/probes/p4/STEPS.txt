@@ -1,0 +1,11 @@
+PROBE 4 - pacing with a 20-line program (rewritten 17/12/2026 for the box: CARD P2)
+Question: are all 20 program lines typed without loss, and is the printer file an exact record that a program can compare?
+Setup: copy b2b_p4.xml to EMMA\data\Xml\Comx\ and p4.key.txt to EMMA\data\Comx\b2b\p4\ (the folder must contain no printout*.txt: delete old ones, a second start would write printout.1.txt).
+Run: "Emma 02.exe" -p -c=comx -x="b2b_p4.xml" -v
+The keys: 20 program lines, CARD P2 (printer on, text only), an empty line, LIST, RUN, PRINT "B2B-END".
+Expected in printout.txt (CR line ends): the echo of LIST, the 20 lines 10 PRINT "L01" ... 200 PRINT "L20", the echo of RUN, the output L01 ... L20, the echo of PRINT "B2B-END" and B2B-END.
+Write in RESULT.txt:
+  a. Copy printout.txt next to RESULT.txt. Are the 20 lines of the LIST exactly those of p4.key.txt (nothing missing, doubled or changed)?
+  b. Are L01..L20 all in the output of RUN?  c. Does the file end with B2B-END, READY and the prompt?
+  d. Total time of the run in seconds, and the time until printout.txt reaches its final size (look at the size while Emma runs: complete before you close Emma?).
+  e. If characters are lost: line number and position, and whether it changes with a slower or faster clock.

@@ -1,0 +1,11 @@
+PROBE 7 - error 248 or 80 when the printer is not ready (asked by the COMX-35 chat, 17/12/2026)
+Question: the card says <DEVICE BUSY OR OFF> and, after a key, Emma showed ERR CODE 248 with f&m.printer.1.2.bin in slot 1; the data say 80. Is 248 a property of the ROM (printer.bin against f&m.printer.1.2.bin) or of the state after the first key press?
+Two runs, same key file p7.key.txt (folder EMMA\data\Comx\b2b\p7\; copy the NEW p7.key.txt, the old copy of a probe was used once by mistake):
+  Run A: b2b_p7a.xml = box configuration with printer.bin (2 KB parallel card of the manual) in slot 1, no printer element.
+  Run B: b2b_p7b.xml = the same with f&m.printer.1.2.bin (as probe 5b).
+Copy both XML files to EMMA\data\Xml\Comx\. Run: "Emma 02.exe" -p -c=comx -x="b2b_p7a.xml" -v   (then b2b_p7b.xml)
+Keys: PRINT "BEFORE" / CARD P2 / (key) / (key) / PRINT "AFTER-1" / CARD P2 / (key) / (key) / PRINT "AFTER-2": the card is called twice.
+For each run write exactly (a screenshot of the end is enough, or the text):
+  a. The text after the first CARD P2: banner, <DEVICE BUSY OR OFF>, error code (80? 248?), READY.
+  b. The same after the second CARD P2: same code or not?  c. Do AFTER-1 and AFTER-2 appear whole (or with lost letters)?
+Do not interpret.

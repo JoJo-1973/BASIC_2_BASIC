@@ -106,6 +106,8 @@ MACHINE_MODULES = [
 ]
 
 DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version="1.0",
+               description="The first BASIC of the MITS Altair 8800, 1975: numbers only (no strings), one-dimensional arrays "
+                           "and ON...GOTO as the only computed jump.",
                author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                notes="The first BASIC for the Altair, announced in the April 1975 issue of \"Computer Notes\" (readme [2]); "
                      "start-up banner {{8080 BASIC VER 1.0}} [1]. Prompt {{READY}}, SCRATCH instead of NEW. Numbers only (no "
@@ -140,6 +142,9 @@ VARIABLE_KINDS = [
      "Only the first two characters count: names that start with the same two are the same variable [1] (routine at "
      "0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created "
      "(value 0) the first time it is met, also when it is only read."),
+    (ID + 3, "LOOP_VAR", "Loop control variable", "FLOAT32", 0,
+     "same names as the numeric variables", r"^[A-Z][A-Z0-9]*$", None, 2, "I, J1",
+     "The control variable of FOR and NEXT: a simple numeric variable [1]."),
     (ID + 2, "NUMERIC_ARRAY", "Numeric array", "FLOAT32", 1,
      "same names as the numeric variables; an element is written with one subscript in parentheses",
      r"^[A-Z][A-Z0-9]*$", None, 2, "A(5), B1(I)",
@@ -178,6 +183,7 @@ PARAMETER_KINDS = [
     (ID + 7, "ARRAY_ELEMENT", "Array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", "E.g. A(3)."),
     (ID + 8, "FREE_TEXT", "Free text", "FREE_TEXT", None, None, None),
     (ID + 9, "STATEMENT", "Statement", "STATEMENT", None, None, None),
+    (ID + 10, "LOOP_VAR", "Loop control variable name", "VARIABLE", None, "LOOP_VAR", None),
 ]
 
 # ---------------------------------------------------------------------
@@ -521,13 +527,13 @@ ENTRIES = [
           [("FLOW_ON_GOTO", "FULL", "Only GOTO")])],
       notes="1.0 has no ON...GOSUB: the syntax check after the index expects the GOTO token (90H)."),
     E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
-        F(S(K("FOR"), P("variable", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
+        F(S(K("FOR"), P("variable", "LOOP_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
           {"variable": dict(descr="Simple numeric variable."), "start": dict(descr="Start value."),
            "limit": dict(descr="Evaluated once."), "step": dict(descr="Evaluated once; 1 if omitted; can be negative.")},
           [("FLOW_FOR", "FULL", None)])],
       notes="See the control structure FOR: 18-byte frame on the 8080 stack."),
     E("NEXT", "STATEMENT", "Adds the step to the loop variable and repeats the loop while the limit is not passed.", [
-        F(S(K("NEXT"), O(P("variable", "NUM_VAR"))),
+        F(S(K("NEXT"), O(P("variable", "LOOP_VAR"))),
           {"variable": dict(descr="Must be the variable of the innermost loop; may be omitted.")},
           [("FLOW_NEXT", "FULL", "One variable only")])]),
     E("END", "STATEMENT", "Ends the program and returns to {{READY}}.", [
@@ -727,6 +733,7 @@ LAYER_TABLES = [
     ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [1] (routine at 0882H)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly [1] (line entry at 0222H, relinking at 0283H)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound statements."),
+    ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [1]."),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "NOT_APPLICABLE", "No video output of its own: BASIC writes to a serial terminal chosen by the user "
@@ -1037,6 +1044,23 @@ def caption(x):
     return d
 
 
+# Formal model of types (docs/schema/parameter-types-and-returns.md, 2026-12-14); `is_signed` = 1 on the word of the user (2026-12-14: negative numbers are accepted), evidence INFERRED.
+# The 24-bit mantissa is the real width of the type; a 4-byte floating point is SINGLE.
+DT_FORMAL = {"FLOAT32": dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", mantissa_bits=24, is_signed=1,
+                         signed_evidence="INFERRED"),
+             "STRING": dict(standard_type_id=9)}
+VK_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FORMAL_PARAMETER": "FORMAL_PARAMETER", "USER_FUNCTION": "OTHER"}
+# Conversion functions: {(layer, entry): (from standard type, to standard type, mode, note)}; standard ids: INTEGER 3, SINGLE 6,
+# STRING_DYNAMIC 9. Evidence INFERRED.
+CONVERSIONS = {
+    ("1", "INT"): (6, 6, "FLOOR", "Rounds down, also for negative numbers; the result is still a real number."),
+    ("2", "STR$"): (6, 9, "FORMAT", "As PRINT writes the number, with the leading space."),
+    ("2", "VAL"): (9, 6, "PARSE", None),
+    ("2", "ASC"): (9, 6, "CODE", "The result is a floating-point number, like every number of the dialect."),
+    ("2", "CHR$"): (3, 9, "CODE", "The argument is converted to an integer from 0 to 255."),
+}
+
+
 def fix_entry(e, layer_key):
     """Applies the renaming of the parameters, their descriptions and the notes of PAR_RENAME, PAR_DESCR and NOTE_OVERRIDE."""
     import copy
@@ -1137,7 +1161,7 @@ def gen_layer(spec, st, counter, w):
         op, old = opx(type_id.get(code))
         w(row("data_type", dict(id=counter["dt"], layer_id=lid, code=code, name=name, suffix=suffix,
                                 type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, precision=prec, bytes=nbytes,
-                                notes=notes, operation=op, redefines_id=old)))
+                                notes=notes, operation=op, redefines_id=old, **DT_FORMAL.get(code, {}))))
         type_id[code] = counter["dt"]
     for code, name, dtype, dims, rule, pattern, maxlen, sig, examples, notes in spec["variable_kinds"]:
         counter["vk"] += 1
@@ -1145,7 +1169,7 @@ def gen_layer(spec, st, counter, w):
         w(row("variable_kind", dict(id=counter["vk"], layer_id=lid, code=code, name=name, data_type_id=type_id[dtype],
                                     dimensions=dims, name_rule=rule, name_pattern=pattern, max_name_length=maxlen,
                                     significant_chars=sig, examples=examples, notes=notes, operation=op,
-                                    redefines_id=old)))
+                                    redefines_id=old, role=VK_ROLE.get(code, "GENERAL"))))
         vkind_id[code] = counter["vk"]
     for vcode, layouts in spec["variable_layouts"].items():
         for n, (lname, fields) in enumerate(layouts, start=1):
@@ -1336,6 +1360,10 @@ def gen_layer(spec, st, counter, w):
                                         description=d.get("descr"), evidence=EVIDENCE if d else None)))
             node(f["tree"], fid, None, 1, par_ids)
             entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
+            if k == 1 and (layer_key, e["name"]) in CONVERSIONS:
+                cf, ct, cm, cn = CONVERSIONS[(layer_key, e["name"])]
+                w(row("form_conversion", dict(form_id=fid, from_standard_type_id=cf, to_standard_type_id=ct, mode=cm,
+                                              notes=cn, evidence=EVIDENCE)))
             for code, coverage, note in f["actions"]:
                 w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
                   f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
@@ -1409,6 +1437,8 @@ SOURCES += [
      "Memory map, strings, stack frames, errors and features read from the disassembly [6]."),
 ]
 DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", version="2.0 (8K)",
+                description="The 8K BASIC of the MITS Altair 8800, 1975: adds strings, DEF FN, multi-dimensional arrays and "
+                            "ON...GOSUB to the first version.",
                 author="Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)", year=1975,
                 notes="Banner {{ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]}}; the authors are named in the copyright text "
                       "printed when `A` is the answer to {{MEMORY SIZE}} [6]. Year from the taxonomy node Altair BASIC "
@@ -1446,6 +1476,10 @@ VARIABLE_KINDS2 = [
      "Bit 7 of the second name byte marks a string variable, so A and A$ are different variables [6] (routine at 0B24H)."),
     ("STRING_ARRAY", "String array", "STRING", 255, STR_RULE + "; subscripts in parentheses",
      r"^[A-Z][A-Z0-9]*\$$", None, 2, "A$(3)", "Elements are 4-byte descriptors."),
+    ("FORMAL_PARAMETER", "Formal parameter", "FLOAT32", 0,
+     "same names as the numeric variables", r"^[A-Z][A-Z0-9]*$", None, 2, "X, A1",
+     "The dummy argument written in DEF FN: a numeric variable that holds the value of the call only while the function "
+     "is evaluated [6]."),
     ("USER_FUNCTION", "User function", "FLOAT32", 0, "FN followed by a letter and an optional letter or digit",
      r"^FN[A-Z][A-Z0-9]?$", None, 2, "FNA, FNB2",
      "Defined by DEF and kept in the area of the simple variables, 6 bytes like a variable. In the code the name "
@@ -1489,7 +1523,8 @@ PARAMETER_KINDS2 = [
     ("STR_ELEMENT", "String array element", "ARRAY_ELEMENT", None, "STRING_ARRAY", "E.g. A$(2)."),
     ("STR_ARRAY_NAME", "String array name", "ARRAY_NAME", None, "STRING_ARRAY", None),
     ("ANY_EXPR", "Expression", "EXPRESSION", "ANY", None, "Numeric or string expression."),
-    ("FN_NAME", "Function name", "VARIABLE", None, "USER_FUNCTION", "The letters after FN."),
+    ("FN_NAME", "Function name", "FUNCTION_NAME", None, None, "The letters after FN."),
+    ("FORMAL_VAR", "Formal parameter name", "VARIABLE", None, "FORMAL_PARAMETER", None),
     ("STR_DATA", "Data item", "LITERAL", "ANY", None,
      "A number, or a string, with or without quotes (without quotes it ends at a comma or a colon)."),
 ]
@@ -1745,14 +1780,14 @@ ENTRIES2 = [
           [("FLOW_ON_GOSUB", "FULL", None)])],
       notes="Pushes the same 6-byte GOSUB frame as GOSUB (marker 8CH)."),
     E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the start value to the limit by the step.", [
-        F(S(K("FOR"), P("variable", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
+        F(S(K("FOR"), P("variable", "LOOP_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("step")))),
           {"variable": dict(descr="Simple numeric variable."), "start": dict(descr="Start value."),
            "limit": dict(descr="Evaluated once."), "step": dict(descr="Evaluated once; 1 if omitted.")},
           [("FLOW_FOR", "FULL", None)])],
       diff="A FOR on a variable whose loop is still open restarts that loop instead of opening a new one.",
       notes="See the control structure FOR: 18-byte frame on the 8080 stack, marker 81H."),
     E("NEXT", "STATEMENT", "Ends a loop: adds the step and repeats while the limit is not passed.", [
-        F(S(K("NEXT"), O(R(P("variable", "NUM_VAR"), sep=","))),
+        F(S(K("NEXT"), O(R(P("variable", "LOOP_VAR"), sep=","))),
           {"variable": dict(descr="Loop variable; inner loops are closed until its loop is found. With several "
                                   "variables, one loop each.")},
           [("FLOW_NEXT", "FULL", None)])],
@@ -1776,7 +1811,7 @@ ENTRIES2 = [
         F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")}, [("PROG_REM", "FULL", None)])],
       diff="The comment goes to the end of the line (1.0: up to the first colon)."),
     E("DEF FN", "STATEMENT", "Defines a one-line function of one numeric parameter.", [
-        F(S(K("DEF"), K("FN"), P("name", "FN_NAME", att=True), L("(", att=True), P("parameter", "NUM_VAR", att=True),
+        F(S(K("DEF"), K("FN"), P("name", "FN_NAME", att=True), L("(", att=True), P("parameter", "FORMAL_VAR", att=True),
             L(")", att=True), K("="), P("expression")),
           {"name": dict(descr="One letter, optionally a second letter or digit."),
            "parameter": dict(descr="Numeric variable that stands for the argument."),
@@ -2081,6 +2116,7 @@ def tty_key_rows2(layer_id, machine_id):
 
 
 LAYER_TABLES2 = [
+    ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [6]."),
     ("CHARACTER_CODES", "COMPLETE", "Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, [[CTRL]] + [[C]] and "
                                     "[[CTRL]] + [[O]] have a role [6]."),
     ("KEYBOARD_CODES", "COMPLETE", "The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role "

@@ -76,7 +76,9 @@ def generate():
                               "(slot 4): see the firmware COMX35_SUPERBOARD_FW and COMX_Superboard_firmware_analysis.md. The `USB` and `DOS` statements that the card adds are the entries of this layer.")))
     w("UPDATE layer SET hardware_module_id = (SELECT id FROM hardware_module WHERE code = 'COMX35_SUPERBOARD') WHERE id = %d;" % L_SB)
     w(row("dialect", dict(id=DIALECT_SB, code="COMX35_SUPERBOARD_BASIC", name="COMX BASIC", version="V1.02 (Super Board V1.2, Build 200)", author="Ed Keefe, Marcel van Tongeren",
-                          year=2016, notes="The COMX-35 BASIC with the patches and additions of the Superboard card (USB statements, text errors, expressions as arguments). "
+                          year=2016,
+                          description="The COMX-35 BASIC as patched and extended for the Superboard card, 2016: it adds the USB words for a PC link, a clock and text error messages.",
+                          notes="The COMX-35 BASIC with the patches and additions of the Superboard card (USB statements, text errors, expressions as arguments). "
                                            "Derives from the COMX BASIC V1.01-V1.03 family (closest comx35.1.1.bin)." )))
     w(row("dialect_layer", dict(dialect_id=DIALECT_SB, layer_id=c.L_CORE, position=1, presence="REQUIRED")))
     w(row("dialect_layer", dict(dialect_id=DIALECT_SB, layer_id=L_SB, position=2, presence="REQUIRED")))
@@ -225,6 +227,17 @@ def generate():
     w("UPDATE form_action SET coverage = 'FULL', notes = NULL WHERE form_id IN (SELECT f.id FROM syntax_form f JOIN entry e ON e.id = f.entry_id "
       "WHERE e.layer_id = %d AND ((e.name = 'USB DATE' AND f.title IN ('Read the date', 'Set the date')) OR (e.name = 'USB TIME' AND f.title IN ('Read the time', 'Set the time')) "
       "OR (e.name = 'USB Q' AND f.title IN ('Read the Q line', 'Set the Q line')))) AND notes LIKE '%%reads%%';" % L_SB)
+    # USB is only a container of the USB commands (rule of 2026-12-14): it replaces TOUT and each command has its own entry
+    core_tout = c.ID + 1001 + [x["name"] for x in c.ENTRIES].index("TOUT")
+    w(row("entry", dict(id=D + 0, layer_id=L_SB, name="USB", category_id=c.CATEGORY["STATEMENT"], operation="REPLACE", redefines_id=core_tout,
+                        description="Gives a command to the Superboard. The word after `USB` selects the command, and each command has an entry of its own, "
+                                    "for example `USB MON`, `USB DMON`, `USB CLOCK` or `USB SCREEN`.",
+                        difference_notes="The Superboard BASIC has the word `USB` where the COMX BASIC has `TOUT`.",
+                        notes="This entry only groups the commands of the Superboard: it has no syntax of its own, and each command has its own entry.",
+                        usage_mode="BOTH", implemented=1)))
+    w(row("entry_source", dict(entry_id=D + 0, source_id=SRC_ROM, page="token of the word USB in the Superboard ROM")))
+    w(f"UPDATE entry SET container = 1 WHERE id = {D + 0};")
+    w(f"UPDATE entry SET parent_id = {D + 0} WHERE layer_id = {L_SB} AND name LIKE 'USB %';")
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

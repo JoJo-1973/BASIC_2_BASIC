@@ -6,8 +6,8 @@
 <title>COMX-35 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -69,7 +69,7 @@
       <td><a href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html#machine-data">Machine data</a></td></tr>
   <tr><td><a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>
 </td>
-      <td>other</td><td class="num">226</td><td></td>
+      <td>other</td><td class="num">227</td><td></td>
       <td><a href="../dialects/COMX35_SUPERBOARD_BASIC-diagnostics.html#machine-data">Machine data</a></td></tr>
   <tr><td><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a>
 </td>
@@ -833,7 +833,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard.</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td><kbd>DEL</kbd>: back (the key is shown as DEL in the ROM text).</td></tr><tr><td><kbd>1</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-1">[1]<span class="ref-tip"><b>COMX-35 ROM images</b><br>COMX World Operations · Emma 02 project (data/Comx)</span></a>]: CHANGE.</td></tr><tr><td><kbd>2</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>]: HEXDUMP.</td></tr><tr><td><kbd>3</kbd></td><td>First menu, [<a class="ref" href="../machines/COMX35.html#source-3">[3]<span class="ref-tip"><b>COMX 35 Introduction to BASIC Programming (ver 1)</b><br>COMX World Operations · COMX World Operations</span></a>]: BACK TO BASIC.</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>A</kbd>: set the address (ADRES:).</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>K</kbd>: TEXT COLOR.</td></tr><tr><td><kbd>k</kbd><br><kbd>SHIFT</kbd> + <kbd>K</kbd></td><td>CHANGE screen, <kbd>K</kbd>: set the side (SIDE:).</td></tr><tr><td><kbd>l</kbd><br><kbd>SHIFT</kbd> + <kbd>L</kbd></td><td>CHANGE screen, <kbd>L</kbd>: LOAD TRACK.</td></tr><tr><td><kbd>s</kbd><br><kbd>SHIFT</kbd> + <kbd>S</kbd></td><td>CHANGE screen, <kbd>S</kbd>: SAVE TRACK.</td></tr><tr><td><kbd>t</kbd><br><kbd>SHIFT</kbd> + <kbd>T</kbd></td><td>CHANGE screen, <kbd>T</kbd>: set the track (TRACK:).</td></tr></tbody>
+  <tbody><tr><td><kbd>CNTL</kbd> + <kbd>D</kbd></td><td><kbd>DEL</kbd>: back (the key is shown as DEL in the ROM text).</td></tr><tr><td><kbd>1</kbd></td><td>First menu, <kbd>1</kbd>: CHANGE.</td></tr><tr><td><kbd>2</kbd></td><td>First menu, <kbd>2</kbd>: HEXDUMP.</td></tr><tr><td><kbd>3</kbd></td><td>First menu, <kbd>3</kbd>: BACK TO BASIC.</td></tr><tr><td><kbd>A</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>A</kbd>: set the address (ADRES:).</td></tr><tr><td><kbd>K</kbd></td><td>CHANGE screen, <kbd>SHIFT</kbd> + <kbd>K</kbd>: TEXT COLOR.</td></tr><tr><td><kbd>k</kbd><br><kbd>SHIFT</kbd> + <kbd>K</kbd></td><td>CHANGE screen, <kbd>K</kbd>: set the side (SIDE:).</td></tr><tr><td><kbd>l</kbd><br><kbd>SHIFT</kbd> + <kbd>L</kbd></td><td>CHANGE screen, <kbd>L</kbd>: LOAD TRACK.</td></tr><tr><td><kbd>s</kbd><br><kbd>SHIFT</kbd> + <kbd>S</kbd></td><td>CHANGE screen, <kbd>S</kbd>: SAVE TRACK.</td></tr><tr><td><kbd>t</kbd><br><kbd>SHIFT</kbd> + <kbd>T</kbd></td><td>CHANGE screen, <kbd>T</kbd>: set the track (TRACK:).</td></tr></tbody>
 </table>
 </details>
 
@@ -2019,7 +2019,8 @@
 <td>White</td></tr>
   </tbody>
 </table></div>
-</details></div>
+</details>
+</div>
 </details>
 
 <details class="sec" id="palettes">
@@ -2074,16 +2075,17 @@
 <td><span class="swatch" style="background:#000000"></span> White tone 0 %</td><td><span class="swatch" style="background:#4D4D4D"></span> White tone 30 %</td><td><span class="swatch" style="background:#1C1C1C"></span> White tone 11 %</td><td><span class="swatch" style="background:#696969"></span> White tone 41 %</td><td><span class="swatch" style="background:#969696"></span> White tone 59 %</td><td><span class="swatch" style="background:#E3E3E3"></span> White tone 89 %</td><td><span class="swatch" style="background:#B3B3B3"></span> White tone 70 %</td><td><span class="swatch" style="background:#FFFFFF"></span> White tone 100 %</td>    <td><sup>2</sup></td></tr>
   </tbody>
 </table></div>
-<p class="tnote"><sup>1</sup> Colour of each of the four glyph colour indexes. COLOR (X) also picks the index used for the characters it writes ((X-1) mod 4); how the ROM sets the colour bits of the text it prints is not read yet (INFERRED). Default COLOR (12): output index 3 = cyan, keyboard index 3 = white.</p><p class="tnote"><sup>2</sup> Each of the four indexes shows the hue of the background at the luminance of the colour that the index has without CTONE; the luminances are those of the datasheet (Table 5). Which index gets which luminance was seen in the Emma emulator with COLOR (12) only; it was not checked on a real machine. The dots take the hue of the background, so index 0 of the output palette is black and index 3 of the keyboard palette has the colour of the background (it cannot be seen). With COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with COLOR (12), so for these two groups the level follows the displayed colour and not the index: the palettes here follow the datasheet reading and are exact only for COLOR (9) to COLOR (12).</p><p class="tnote"><sup>3</sup> Seen only in the Emma emulator with COLOR (12). On a black background the dots are white and the scale is the opposite of the one of the other backgrounds: each index shows white at 100 minus the luminance it has on the other backgrounds, so index 0 of the output palette is full white and index 3 of the keyboard palette is black, the colour of the background. The levels use the datasheet luminances (Table 5); the emulator draws 24 % instead of 30 % for index 2 of the keyboard palette, because it draws the 70 % tone at 76 %. The datasheet does not describe a black background, so it is not known whether the real chip does the same.</p></div>
+<p class="tnote"><sup>1</sup> Colour of each of the four glyph colour indexes. COLOR (X) also picks the index used for the characters it writes ((X-1) mod 4); how the ROM sets the colour bits of the text it prints is not read yet (INFERRED). Default COLOR (12): output index 3 = cyan, keyboard index 3 = white.</p><p class="tnote"><sup>2</sup> Each of the four indexes shows the hue of the background at the luminance of the colour that the index has without CTONE; the luminances are those of the datasheet (Table 5). Which index gets which luminance was seen in the Emma emulator with COLOR (12) only; it was not checked on a real machine. The dots take the hue of the background, so index 0 of the output palette is black and index 3 of the keyboard palette has the colour of the background (it cannot be seen). With COLOR (1) and COLOR (5) the emulator gives each displayed colour the same level as with COLOR (12), so for these two groups the level follows the displayed colour and not the index: the palettes here follow the datasheet reading and are exact only for COLOR (9) to COLOR (12).</p><p class="tnote"><sup>3</sup> Seen only in the Emma emulator with COLOR (12). On a black background the dots are white and the scale is the opposite of the one of the other backgrounds: each index shows white at 100 minus the luminance it has on the other backgrounds, so index 0 of the output palette is full white and index 3 of the keyboard palette is black, the colour of the background. The levels use the datasheet luminances (Table 5); the emulator draws 24 % instead of 30 % for index 2 of the keyboard palette, because it draws the 70 % tone at 76 %. The datasheet does not describe a black background, so it is not known whether the real chip does the same.</p>
+</div>
 </details>
 <details class="sec" id="sources">
 <summary><span class="sec-title">Sources</span></summary>
 <div class="sec-body">
 <table class="small sources">
   <thead><tr><th class="num">#</th><th>Title</th><th>Author</th><th>Publisher</th><th class="num">Year</th><th>URL</th></tr></thead>
-  <tbody><tr id="source-1"><td class="num">[1]</td><td>COMX-35 ROM images</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-2"><td class="num">[2]</td><td>COMX 35 - Introduction to BASIC Programming (ver2)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
-<tr id="source-3"><td class="num">[3]</td><td>COMX 35 Introduction to BASIC Programming (ver 1)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+  <tbody><tr id="source-1" data-nd="1"><td class="num">[1]</td><td>COMX-35 ROM images</td><td>COMX World Operations</td><td>Emma 02 project (data/Comx)</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-2" data-nd="1"><td class="num">[2]</td><td>COMX 35 - Introduction to BASIC Programming (ver2)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
+<tr id="source-3" data-nd="1"><td class="num">[3]</td><td>COMX 35 Introduction to BASIC Programming (ver 1)</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
 <tr id="source-4"><td class="num">[4]</td><td>COMX 35 Technical Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
 <tr id="source-5"><td class="num">[5]</td><td>CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)</td><td>RCA</td><td>RCA</td><td class="num">n.d.</td><td></td></tr>
 <tr id="source-6"><td class="num">[6]</td><td>COMX 35 DOS Technical Manual</td><td>COMX World Operations</td><td>COMX World Operations</td><td class="num">n.d.</td><td></td></tr>
@@ -2119,8 +2121,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
-<script src="../static/sections.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
+<script src="../static/sections.js?v=1797594434"></script>
 </body>
 </html>

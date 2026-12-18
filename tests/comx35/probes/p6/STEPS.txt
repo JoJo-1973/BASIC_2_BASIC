@@ -1,0 +1,23 @@
+PROBE 6 - F5 sent to Emma 02 from outside (PowerShell)
+Question: can a script save the screen (the F5 of probe 3) without a keypress by you? Which windows does Emma open and how are they titled?
+Setup: none by hand; the script copies b2b_p6.xml and p6.key.txt into the Emma folder (data\Xml\Comx and data\Comx\b2b\p6).
+Run (PowerShell, in this folder): .\p6.ps1 -Emma "C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02"
+(if PowerShell refuses to run scripts: powershell -ExecutionPolicy Bypass -File .\p6.ps1 -Emma "...")
+Do not touch keyboard or mouse for about 20 seconds. The script writes p6_output.txt here.
+Write in RESULT.txt:
+  a. Did Emma start and type the key file (B2B-P6, the listing)?  b. Is p6_output.txt there: copy "windows of the process" (how many windows, which titles, visible or not).
+  c. Did AppActivate print True?  d. Is there a new png in data\Comx\b2b\p6\ (name, time)? Is the text readable?
+  e. Did the script stop Emma by itself (window gone)?  f. Any error message of PowerShell (copy it).
+If nothing is saved, try again with -WaitS 10, then say so. The AutoHotkey fallback comes next.
+
+ROUND 1 RESULT (user, 17/12/2026): Emma started and typed the key file; the windows of the process are VIS 1870 and MC6845 (both visible) plus hidden ones; AppActivate printed True; SendKeys F5 sent; NO png appeared. The copy error in the output is harmless (the script was run from the copy of the folder inside Emma's data folder).
+ROUND 2: p6b.ps1 tries four other ways, in order, and stops at the first that saves a png:
+  A keybd_event F5 (key down, 150 ms, key up) on the VIS 1870 window brought to the front
+  B PostMessage WM_KEYDOWN/WM_KEYUP F5 to the VIS 1870 window (no focus needed)
+  C the same PostMessage to the MC6845 window
+  D keybd_event on the MC6845 window
+Run: .\p6b.ps1 -Emma "C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02"   (do not touch keyboard or mouse for about 30 seconds; run it from the project copy of this folder or from Emma's data folder, both work now)
+Write in RESULT.txt under ROUND 2: which way printed WORKED (or NONE), the png name and time, and whether the picture is readable; copy p6b_output.txt here.
+If NONE: AutoHotkey next (install, then I write the script).
+
+ROUND 2, first attempt (user, 17/12/2026): NONE, but only because the run failed before any key was sent: the PowerShell window already held the type `W` defined by p6.ps1 (Add-Type error "il nome del tipo 'W' esiste già"), so `[W]::Find` did not exist. p6b.ps1 now uses the type B2BWin2 and defines it only when missing. Retry in a NEW PowerShell window (or the same one: it works now). Before the retry check that no `Emma 02.exe` of the failed run is still open (pid 16496 in p6b_output.txt): close it by hand if it is.

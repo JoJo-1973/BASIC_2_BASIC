@@ -1727,6 +1727,172 @@
    "entry": "SAVE",
    "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "INT16",
+   "standard": null,
+   "key": "type:INT16:range",
+   "what": "the ends of the range -32768.0 .. 32767.0 and the value just outside each",
+   "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "STRING",
+   "standard": null,
+   "key": "type:STRING:suffix",
+   "what": "the suffix '$' makes a variable of this type",
+   "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:LOOP_CONTROL:name",
+   "variable_kind": "LOOP_CONTROL",
+   "what": "name rule: one letter ^[A-Z]$; maximum length 1, significant characters 0",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC:name",
+   "variable_kind": "NUMERIC",
+   "what": "name rule: letter followed by letters or digits ^[A-Z][A-Z0-9]*$; maximum length 0, significant characters 0",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC_ARRAY:name",
+   "variable_kind": "NUMERIC_ARRAY",
+   "what": "name rule: one letter; an element is written with one integer subscript in parentheses ^[A-Z]$; maximum length 1, significant characters 0",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC_ARRAY:index",
+   "variable_kind": "NUMERIC_ARRAY",
+   "what": "indexed variable of 1 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING:name",
+   "variable_kind": "STRING",
+   "what": "name rule: one letter followed by $ ^[A-Z]\\$$; maximum length 1, significant characters 0",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ARRAY_ELEMENT:accepts",
+   "parameter_kind": "ARRAY_ELEMENT",
+   "nature": "ARRAY_ELEMENT",
+   "what": "the nature ARRAY_ELEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ARRAY_NAME:accepts",
+   "parameter_kind": "ARRAY_NAME",
+   "nature": "ARRAY_NAME",
+   "what": "the nature ARRAY_NAME",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:CONDITION:accepts",
+   "parameter_kind": "CONDITION",
+   "nature": "CONDITION",
+   "what": "the nature CONDITION",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:FREE_TEXT:accepts",
+   "parameter_kind": "FREE_TEXT",
+   "nature": "FREE_TEXT",
+   "what": "the nature FREE_TEXT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:LOOP_VAR:accepts",
+   "parameter_kind": "LOOP_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_EXPR:accepts",
+   "parameter_kind": "NUM_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_LITERAL:accepts",
+   "parameter_kind": "NUM_LITERAL",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_VAR:accepts",
+   "parameter_kind": "NUM_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STATEMENT:accepts",
+   "parameter_kind": "STATEMENT",
+   "nature": "STATEMENT",
+   "what": "the nature STATEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_EXPR:accepts",
+   "parameter_kind": "STR_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_LITERAL:accepts",
+   "parameter_kind": "STR_LITERAL",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_VAR:accepts",
+   "parameter_kind": "STR_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
   }
  ]
 }

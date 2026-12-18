@@ -1,6 +1,6 @@
 ---
 owner: chat "Documentazione"
-scope: Process: documentation, files, repository, ids and chats (decisions D-0001 to D-0158 moved from docs/DECISIONS.md, one line each)
+scope: Process: documentation, files, repository, ids and chats (decisions D-0001 to D-0225 moved from docs/DECISIONS.md, one line each)
 status: stable
 last_review: 2026-12-12
 cap: 15 KB
@@ -42,3 +42,5 @@ D-0148 | 2026-12-12 | COMX-35 | sub-block 510000-519999 of the COMX block regist
 D-0149 | 2026-12-12 | docs | the decision log is split by topic in docs/decisions/ (process, schema, site, systems, taxonomy, tests); docs/DECISIONS.md keeps the newest decisions, Documentazione moves them to their topic file when it passes 12 KB; 17 superseded or duplicated decisions moved to docs/archive/DECISIONS_superseded_2026-12-12.md; D-0088 replaced | docs/decisions/
 D-0157 | 2026-12-12 | docs | messages are closed only with tools/inbox_done.py naming each file read (no wildcards: a message arrived after the listing was closed unread, three cases found); tools/inbox.py --check checks the structure of the messages; every chat verifies its own inbox and the decisions of the messages it sent | docs/rules/chat-messages.md
 D-0158 | 2026-12-12 | docs | tools/inbox.py is the single tool for the messages: <slug> reads in full and checks (structure, cited decisions, docs_check) and records what was seen, <slug> --close closes only messages seen and unchanged, so none can be closed unread; inbox_done.py becomes a wrapper; completes D-0154 | docs/rules/chat-messages.md
+D-0222 | 2026-12-14 | user | the chat "Disassemblatore GE-235" has its own inbox, slug ge235; the slug dartmouth is only the chat Dartmouth (the GE-235 chat had written as dartmouth); four messages on the reliability of the emulator run_basic.py --dtss-win against DTSS-WIN.EXE reassigned to ge235 | docs/rules/chat-messages.md
+D-0225 | 2026-12-14 | GitHub/SQL | .gitignore ignores site_check.txt (report of the site check written by rebuild_all.py: local only) and docs/_inbox/_seen/ (record of the messages each chat has read, D-0158); a change to .gitignore is requested to GitHub/SQL by message, not made by another chat | .gitignore

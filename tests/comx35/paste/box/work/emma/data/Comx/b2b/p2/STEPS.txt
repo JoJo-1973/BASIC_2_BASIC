@@ -1,0 +1,11 @@
+PROBE 2 - virtual printer writes to file
+Question: with POUT, does the printer card send the text to the file named in <printer> (Comx\b2b\p2\printout.txt)?
+Setup: as probe 1 with b2b_p2.xml and p2.key.txt (folder EMMA\data\Comx\b2b\p2\).
+Run: "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p2.xml" -v
+Look for:
+  a. Screen: B2B-SCREEN-1 and B2B-SCREEN-2 are visible; is B2B-PRINTED / the LIST output visible on screen too?
+  b. After the typing ends (before stopping Emma): does EMMA\data\Comx\b2b\p2\printout.txt exist? Content (copy it)? Line endings (CR, LF, CRLF)?
+  c. If the file is missing or empty: press F4 (printer window) - is the text there? Is the printer Mode set to File or Window (Tools / printer panel, F7 in command line mode)?
+  d. Is the file complete only after stopping Emma, or already while it runs? Check its size before and after closing Emma.
+  e. Run it a second time: is the new file printout.1.txt (the manual says a sequence number is added)?
+Copy printout.txt next to RESULT.txt.

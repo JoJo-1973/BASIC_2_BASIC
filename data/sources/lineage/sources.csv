@@ -164,3 +164,6 @@ S_FM_BASIC_ROM;f&m.basic.bin (8 KB, md5 73188502d2b5756117060de35e26e238), F&M E
 S_SUPERBOARD_MANUAL;COMX-35 Superboard manual (Superboard_V1_2_Manual.pdf);;;;MANUAL;;;
 S_SUPERBOARD_ROM_IMAGES;Superboard firmware images in the Usb FW folder of the Emma 02 distribution (sb.0000.bin 16 KB, sb.c000-0..7.bin, sb.e000.bin, sb.f800.bin) compared with the COMX ROMs by the COMX-35 chat;;;;OTHER;;Byte comparison, 16 KB.;
 S_ALTAIR_2_0_DISASSEMBLY;Altair BASIC 2.0 (8K) - 8080 disassembly (BASIC_8K_Ver_2-0.lst) and memory map, chat Altair;;;;OTHER;;Banner read in the disassembly of 8K BASIC Ver 2-0.tap.;
+S_COMX_EXPBOX_MANUAL;COMX Expansion Box Manual;;COMX World Operations;;MANUAL;;"CARD statement (printed p. 4); read by the chat COMX-35, not re-read by Tassonomia.";
+S_COMX_EXPBOX_ROM;expansion.bin (4 KB, md5 6bf6b4f4bcb51e4691f133eef15e68b1), Emma 02 distribution;;;;OTHER;;Offsets $000-$7FF are the BASIC ROM $1000-$17FF with 8 bytes changed (POUT replaced by CARD).;
+S_FRUITCAKE_ZX80_ROMUPGRADE;ZX80 ROM upgrade history (fruitcake.plus.com);;Fruitcake;;WEB;http://www.fruitcake.plus.com/Sinclair/ZX80/ROMUpgrade/ZX80_ROMUpgrade.htm;"Read through a page summary, not the full text; no dump of the original ROM is mentioned.";

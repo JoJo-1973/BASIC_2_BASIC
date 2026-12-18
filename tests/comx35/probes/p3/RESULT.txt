@@ -1,0 +1,10 @@
+PROBE 3 RESULT (fill in; user's observations only)
+Date: 17 december 2026
+Command line that worked: & '.\Emma 02.exe' -p -c=comx -x="b2b_p3.xml" -v
+Observations (a, b, c ...):
+a: yes
+b: data\Comx\b2b\p3\shot.png
+c: shot.1.png
+d: yes
+e: NONE
+Files copied here:

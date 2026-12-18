@@ -2428,9 +2428,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:CLS:candidate",
+   "key": "no_errors:CLS:marked",
    "entry": "CLS",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -2463,9 +2463,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:END:candidate",
+   "key": "no_errors:END:marked",
    "entry": "END",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -2512,9 +2512,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:NEW:candidate",
+   "key": "no_errors:NEW:marked",
    "entry": "NEW",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -2561,9 +2561,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:REM:candidate",
+   "key": "no_errors:REM:marked",
    "entry": "REM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -2627,6 +2627,195 @@
    "key": "no_errors:XOR:candidate",
    "entry": "XOR",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT",
+   "standard": null,
+   "key": "type:FLOAT:range",
+   "what": "the ends of the range -1.70141e+38 .. 1.70141e+38 and the value just outside each",
+   "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT",
+   "standard": null,
+   "key": "type:FLOAT:precision",
+   "what": "digits kept: mantissa None bits / None decimal digits / 6 digits",
+   "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "INT32",
+   "standard": null,
+   "key": "type:INT32:range",
+   "what": "the ends of the range -2147483647.0 .. 2147483647.0 and the value just outside each",
+   "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "INT32",
+   "standard": null,
+   "key": "type:INT32:precision",
+   "what": "digits kept: mantissa None bits / None decimal digits / exact",
+   "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "STRING",
+   "standard": null,
+   "key": "type:STRING:suffix",
+   "what": "the suffix '$' makes a variable of this type",
+   "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:FLOAT_ARRAY:name",
+   "variable_kind": "FLOAT_ARRAY",
+   "what": "name rule: A single letter A-Z followed by ( ^[A-Z]\\($; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:FLOAT_ARRAY:index",
+   "variable_kind": "FLOAT_ARRAY",
+   "what": "indexed variable of 2 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:FLOAT_VARIABLE:name",
+   "variable_kind": "FLOAT_VARIABLE",
+   "what": "name rule: A single letter A-Z ^[A-Z]$; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:INTEGER_ARRAY:name",
+   "variable_kind": "INTEGER_ARRAY",
+   "what": "name rule: A single letter A-Z followed by (, declared with DEFINT ^[A-Z]\\($; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:INTEGER_ARRAY:index",
+   "variable_kind": "INTEGER_ARRAY",
+   "what": "indexed variable of 2 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:INTEGER_VARIABLE:name",
+   "variable_kind": "INTEGER_VARIABLE",
+   "what": "name rule: A single letter A-Z, declared with DEFINT ^[A-Z]$; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING_ARRAY:name",
+   "variable_kind": "STRING_ARRAY",
+   "what": "name rule: A single letter A-Z followed by $( ^[A-Z]\\$\\($; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING_ARRAY:index",
+   "variable_kind": "STRING_ARRAY",
+   "what": "indexed variable of 1 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING_VARIABLE:name",
+   "variable_kind": "STRING_VARIABLE",
+   "what": "name rule: A single letter A-Z followed by $ ^[A-Z]\\$$; maximum length 1, significant characters 1",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ANY_EXPR:accepts",
+   "parameter_kind": "ANY_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:FREE_TEXT:accepts",
+   "parameter_kind": "FREE_TEXT",
+   "nature": "FREE_TEXT",
+   "what": "the nature FREE_TEXT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_ARRAY_NAME:accepts",
+   "parameter_kind": "NUM_ARRAY_NAME",
+   "nature": "ARRAY_NAME",
+   "what": "the nature ARRAY_NAME",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_EXPR:accepts",
+   "parameter_kind": "NUM_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted (radix 10)",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_VAR:accepts",
+   "parameter_kind": "NUM_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STATEMENT:accepts",
+   "parameter_kind": "STATEMENT",
+   "nature": "STATEMENT",
+   "what": "the nature STATEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_EXPR:accepts",
+   "parameter_kind": "STR_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_VAR:accepts",
+   "parameter_kind": "STR_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
    "covered": false
   }
  ]

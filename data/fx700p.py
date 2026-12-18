@@ -88,6 +88,9 @@ OTHER_MACHINES = [
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)", notes="The Casio PB-100 sold under the Radio Shack name."),
 ]
 DIALECT = dict(id=2, code="CASIO_FX700P", name="Casio FX-700P BASIC", version=None, author="Casio", year=None,
+               description="The BASIC of the Casio FX-700P pocket computer, shared with the PB-100 and the TRS-80 PC-4: "
+                           "statements and functions are typed with the S and F keys, there is no LET, and comparisons "
+                           "are only possible inside IF.",
                notes="BASIC of a programmable calculator: numeric variables A-Z, character variables A$-Z$ "
                      "of up to 7 characters and the exclusive character variable $ of up to 30. The same "
                      "BASIC runs on the Casio PB-100 (less memory, no F key for the functions) and on its "
@@ -153,13 +156,26 @@ SOURCES = [
      "interface sold with the PC-4 (year not stated)."),
 ]
 
+# Formal model of the types (user answers 2026-12-14): REAL is a single-precision (SINGLE) decimal floating-point number,
+# BCD, signed, with 12 mantissa digits in use; the strings have a fixed allocation in memory (STRING_FIXED).
+TYPE_FORMAL = {
+    "REAL": dict(standard_type_id=6, point_kind="FLOATING", is_bcd=1, mantissa_digits=12, is_signed=1,
+                 signed_evidence="MANUAL"),
+    "STRING": dict(standard_type_id=8),
+}
+# Conversion functions: (entry, form position) -> (from standard type, to standard type, mode, note, evidence)
+CONVERSIONS = {
+    ("INT", 1): (6, 6, "FLOOR", "Largest integer not greater than the argument; the result is still a real number (no integer type).", "MANUAL"),
+    ("VAL", 1): (8, 6, "PARSE", None, "MANUAL"),
+}
+
 DATA_TYPES = [
     # id, code, name, suffix, class, minimum, maximum, bytes, notes
     (ID + 1, "REAL", "Real number", None, "REAL", -9.999999999e99, 9.999999999e99, None,
-     "Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits, "
-     "the display shows 10 (8 with an exponent). Below 1E-99 the result becomes 0; above the range: error 3. "
+     "Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits [1], stored as "
+     "12 decimal digits [7]; the display has 10 mantissa positions, minus sign included (8 with an exponent) [1]. Below 1E-99 the result becomes 0; above the range: error 3. "
      "A memory takes the place of 8 program steps. In a program a number is stored as its characters; the "
-     "exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent (source [5])."),
+     "exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent [5]."),
     (ID + 2, "STRING", "Character string", "$", "STRING", None, None, None,
      "Up to 7 characters in a character variable (A$-Z$), up to 30 in the exclusive character variable $. "
      "Only joining (+) and comparison are possible."),
@@ -541,14 +557,17 @@ LAYER_TABLES = [
                                    "the position of its glyph. $00-$7F characters, $80-$C6 tokens, $FE and $FF "
                                    "control codes. Codes with a blank glyph, and the @ and \\ of bas2fx70, to be "
                                    "checked."),
+    ("DEVICE_CODES", "NOT_APPLICABLE", "The printer and the tape recorder are not addressed by a name or number: "
+                                       "MODE 7 and 8 switch the printer on and off, and SAVE, LOAD, VER, PUT and GET "
+                                       "use the tape recorder."),
     ("KEYBOARD_CODES", "TO_DO", "KEY gives the character of the key pressed; whether keys have codes is not known."),
     ("ERRORS", "COMPLETE", "Shown as {{ERRn Pa-l}}: n = error code, a = program area, l = line number "
                            "(in manual calculation only {{ERRn}}). There is no error 8."),
     ("OPERATOR_PRECEDENCE", "PARTIAL", "From p. 10: functions, power, multiplication and division, addition and "
                                       "subtraction; left to right at the same level (the manual's example "
                                       "`2+3*SIN(17+13)↑2` = 2.75 puts the function before the power). The change of "
-                                      "sign is placed before the power as in the PokecomGO2 simulator (source [9]: "
-                                      "`-2↑2` = 4); not tested on the real machine."),
+                                      "sign is placed before the power as in the PokecomGO2 simulator, where "
+                                      "`-2↑2` = 4. [9] Not tested on the real machine."),
     ("VARIABLE_LAYOUT", "COMPLETE", "From source [7]. The RAM has 4-bit words, so the fields are given in nibbles. "
                                     "Each memory takes 16 nibbles (8 steps). Memory map of the FX-700P: $0000-$00FF "
                                     "buffers, $0100 ANS, $0110 seed of RAN#, $0120 position for MID, $0140-$01BF FOR "
@@ -609,6 +628,7 @@ PARAMETER_KINDS = [
      "Two numeric expressions, or two character expressions, joined by = ≠ > ≥ < ≤. Strings are compared by "
      "their character codes; numbers and strings cannot be compared."),
     (ID + 10, "STATEMENT", "Statement", "STATEMENT", None, None, None),
+    (ID + 12, "PROGRAM_AREA", "Program area", "PROGRAM_AREA", None, None, "The digit 0-9 of a program area P0-P9, written after #."),
 ]
 
 
@@ -768,12 +788,12 @@ ENTRIES = [
     E("GOTO", "STATEMENT", "Jumps to a line, or to the start of another program area.", [
         F(S(K("GOTO"), P("line")), {"line": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
           orig="GOTO {line number | variable}", title="Line"),
-        F(S(K("GOTO"), L("#"), P("area", att=True)), {"area": AREA},
+        F(S(K("GOTO"), L("#"), P("area", "PROGRAM_AREA", att=True)), {"area": AREA},
           [("FLOW_GOTO", "PARTIAL", "To the first line of program area P0-P9")], title="Program area")],
       page="35"),
     E("IF", "STATEMENT", "Conditional jump or statement: if the comparison is false, the program goes on with "
                          "the next line.", [
-        F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), C(P("line"), S(L("#"), P("area", att=True)))),
+        F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), C(P("line"), S(L("#"), P("area", "PROGRAM_AREA", att=True)))),
           {"condition": dict(descr="Expression tested."), "line": IF_LINE, "area": IF_AREA},
           [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison THEN line number", title="Jump",
           descr="The condition is one comparison."),
@@ -786,7 +806,7 @@ ENTRIES = [
     E("GOSUB", "STATEMENT", "Calls a subroutine; RETURN goes back to the statement after GOSUB.", [
         F(S(K("GOSUB"), P("line")), {"line": LINE}, [("FLOW_GOSUB", "FULL", "Accepts an expression")],
           orig="GOSUB {line number | variable}", title="Line"),
-        F(S(K("GOSUB"), L("#"), P("area", att=True)), {"area": AREA},
+        F(S(K("GOSUB"), L("#"), P("area", "PROGRAM_AREA", att=True)), {"area": AREA},
           [("FLOW_GOSUB", "PARTIAL", "Subroutine at the start of program area P0-P9")], title="Program area")],
       notes="Up to 8 levels.", page="56"),
     E("RETURN", "STATEMENT", "Ends a subroutine and goes back to the statement after the GOSUB.", [
@@ -1259,14 +1279,16 @@ def generate():
     for tid, code, name, suffix, cls, mn, mx, nbytes, notes in DATA_TYPES:
         type_id[code] = tid
         w(row("data_type", dict(id=tid, layer_id=layer_id, code=code, name=name, suffix=suffix,
-                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes)))
+                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes,
+                                **TYPE_FORMAL.get(code, {}))))
     w("")
     variable_kind_id = {}
     for vid, code, name, dtype, dims, rule, pattern, max_length, significant, examples, notes in VARIABLE_KINDS:
         variable_kind_id[code] = vid
         w(row("variable_kind", dict(id=vid, layer_id=layer_id, code=code, name=name, data_type_id=type_id[dtype],
                                     dimensions=dims, name_rule=rule, name_pattern=pattern, max_name_length=max_length,
-                                    significant_chars=significant, examples=examples, notes=notes)))
+                                    significant_chars=significant, examples=examples, notes=notes,
+                                    role="OTHER" if code == "EXCLUSIVE_STRING" else "GENERAL")))
     for code, fields in VARIABLE_LAYOUTS.items():
         for k, (name, offset, size, descr) in enumerate(fields, start=1):
             w(row("variable_layout_field", dict(variable_kind_id=variable_kind_id[code], position=k, name=name,
@@ -1377,6 +1399,10 @@ def generate():
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
                 evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None),
                 **({"returns_value": 0} if not f["rv"] else {}))))
+            if (e["name"], k) in CONVERSIONS:
+                cf, ct, cm, cn, cev = CONVERSIONS[(e["name"], k)]
+                w(row("form_conversion", dict(form_id=fid, from_standard_type_id=cf, to_standard_type_id=ct,
+                                              mode=cm, notes=cn, evidence=cev)))
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})

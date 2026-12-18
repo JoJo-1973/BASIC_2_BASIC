@@ -1,0 +1,10 @@
+PROBE 3 - screenshot
+Question: how is a screen dump produced and where does the file go?
+Setup: b2b_p3.xml, p3.key.txt in EMMA\data\Comx\b2b\p3\.
+Run: "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p3.xml" -v
+Then, when the typing is finished: press F5 (documented: writes the screen to the VideoDump file; the default name is screendump.x.png, x counts up).
+Look for:
+  a. Does F5 work in command-line mode? b. Where is the file (expected EMMA\data\Comx\b2b\p3\shot.png or screendump.1.png elsewhere)? Format?
+  c. Press F5 twice: second file name?  d. Is B2B-P3 / SHOT / the listing readable in the picture?
+  e. Can a dump be triggered without a keypress (menu F7, command line, XML)? If you find none, write NONE: then a driver would have to send F5 to the window from outside.
+Copy the png files next to RESULT.txt.

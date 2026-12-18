@@ -35,7 +35,7 @@
       sec.hidden = !rows;
     });
     var total = Object.keys(seen).length;
-    count.textContent = total + (total === 1 ? " entry" : " entries");
+    count.textContent = "Showing " + total + " of " + (count.dataset.total || total);
     try { sessionStorage.setItem(KEY, selCat.value); } catch (e) {}
   }
   if (selCat) {

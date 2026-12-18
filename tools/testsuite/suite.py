@@ -67,7 +67,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
 BACKENDS = {"zx80": "backends.zx80", "apple1": "backends.apple1", "fx700p": "backends.fx700p",
-            "dartmouth": "backends.dartmouth"}
+            "dartmouth": "backends.dartmouth", "comx35": "backends.comx35"}
 
 
 def load_backend(dialect, runnable=True):
@@ -331,6 +331,7 @@ def cmd_paste_export(dialect, rest):
         os.makedirs(d, exist_ok=True)
         out += ["## Version %s: %d cases" % (m, len(sel)), "", "| File | Cases |", "|---|---|"]
         for fname, ids, text in backend.paste_batches(sel, m, n):
+            os.makedirs(os.path.dirname(os.path.join(d, fname)), exist_ok=True)   # a backend may group files in sub-folders (COMX-35: one folder per block)
             if isinstance(text, bytes):
                 open(os.path.join(d, fname), "wb").write(text)
             else:

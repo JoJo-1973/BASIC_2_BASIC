@@ -1,0 +1,12 @@
+PROBE 5 - POUT/TOUT with and without a printer element
+Question: V1.00-V1.03 items of docs/systems/comx35-open.md: what POUT and TOUT do (card entry runs? output switched to the printer?).
+Two runs with the same key file p5.key.txt (folder EMMA\data\Comx\b2b\p5\):
+  Run A (printer element present): b2b_p5.xml
+  Run B (no printer element): b2b_p5_noprinter.xml
+Run: "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p5.xml" -v      (then the same with b2b_p5_noprinter.xml)
+Expected keys typed: PRINT "A-TV" / POUT / PRINT "B-AFTER-POUT" / TOUT / PRINT "C-AFTER-TOUT".
+Look for, in each run:
+  a. Which of the three texts appear on screen? Is anything printed (printout.txt in run A)?
+  b. After POUT, does the machine hang, print an error or return the prompt?  c. After TOUT is the output back on screen?
+  d. Run A only: content of printout.txt (copy).
+Write exactly what you see; do not interpret.

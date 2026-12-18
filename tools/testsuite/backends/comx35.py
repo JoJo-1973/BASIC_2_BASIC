@@ -1,0 +1,293 @@
+"""COMX-35 backend of the test suite: the cases run in Emma 02 started from the command line, nothing runs inside this suite.
+
+Strategy and the probes that support it: tests/PROCEDURE.md ("COMX-35 on Emma 02"), tests/comx35/probes/. STATE: written on
+17/12/2026 after five probes, NOT RUN end to end (the run script was never executed). Results are INFERRED until the user sets `verified`.
+
+How a case runs (all of it TESTED in the probes, but not yet together):
+- machine "box": the XML of the box with the parallel printer card (fdc-print-32k-80col.xml of Emma 02, changed per case: printer dirname
+  and file, <keyfile>). Emma 02 itself is not part of the repository: --export reads the XML from the folder named by the environment
+  variable B2B_EMMA_DIR (the folder with `Emma 02.exe`), or from ../Emma_02 next to the project folder.
+- keys (file `Cnnn.key.txt`, CR LF, an empty first line as the COMX needs): the program lines, `CARD P2` (printer on, text only: the
+  results go to the printer file, not to the screen), an empty line (the card waits for a key after its banner), the commands
+  of the case (`run`, default `RUN`), and `PRINT "B2B-END"` as the end sentinel. Capitals only (Emma types them unshifted).
+- output: the file of the virtual printer (CR line ends, the echo of every key typed after `CARD P2` is in it: lines that start with
+  `:`). The result of a case is what follows the echo of its first command up to the echo of the sentinel; blank lines and `READY` are
+  dropped. An error is a line of the output (`ERR CODE 21`).
+- run script `RUN_ALL.ps1` (written by --export, Windows PowerShell): works on a private copy of the Emma folder whose emma_02.ini has
+  Enable_Printer=1, Print_Mode=0, Use_Exit_Key=1; for each case: no old printout*.txt (a second start would write printout.1.txt),
+  start Emma with -p -c=comx -x=<xml>, wait until the printer file ends with B2B-END, READY and the prompt (limit 30 s, parameter -TimeoutS), stop only the
+  process it started, copy the file to results\\Cnnn.txt. `--compare results\\*.txt` reads those files (the stem of the name is the case).
+- cannot do: anything that appears on the screen only (colours, cursor, 80 columns, error messages that are not printed): the case says
+  "screen_only": true and is NOT TESTABLE; a screenshot: `RUN_ALL.ps1 -Screenshots` sends F5 with keybd_event to the MC6845 window (probe 6: the only way that worked; the dump is the
+  VIS 1870 screen, 240x216 px) and copies shot.png to results\\Cnnn.png; never run with the script, the images are looked at by hand.
+- cases: tests/comx35/tests.json: {id, machines ["box"], title, lines [program lines], run [commands, default ["RUN"]], screen [expected
+  lines] (missing = observation), screen_only}. The file name Cnnn is the order number kept in tests/comx35/names.json (stable, never reused).
+"""
+import json
+import os
+import re
+
+SENTINEL = 'PRINT "B2B-END"'
+CARD_ON = "CARD P2"
+
+
+class Backend:
+    name = "comx35"
+    supports_keys = False
+    machines = ("box",)
+    data_file = "comx35"
+    paste = True
+    paste_only = True
+    paste_from_examples = False
+    compare_needs_machine = False
+    NAMES_FILE = ("tests", "comx35", "names.json")
+
+    def __init__(self, project_root):
+        self.root = project_root
+
+    def run_case(self, lines, keys=None, max_steps=None, machine=None):
+        raise SystemExit("comx35 has no emulator in the suite: --export writes the run folder for Emma 02, --compare reads the printer files")
+
+    def split_screen(self, result):
+        return [], ""
+
+    # ---- names (stable: a case keeps its number)
+    def _load_names(self):
+        if getattr(self, "_names", None) is None:
+            path = os.path.join(self.root, *self.NAMES_FILE)
+            data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"cases": {}}
+            self._names = dict(data["cases"])
+            self._next = max([int(v[1:]) for v in self._names.values()] + [0]) + 1
+            self._added = False
+        return self._names
+
+    def _name(self, cid):
+        names = self._load_names()
+        if cid not in names:
+            names[cid] = "C%03d" % self._next
+            self._next += 1
+            self._added = True
+        return names[cid]
+
+    def paste_names_save(self):
+        names = self._load_names()
+        if not self._added:
+            return
+        path = os.path.join(self.root, *self.NAMES_FILE)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        data = {"note": "case id -> file name; never reused", "cases": dict(sorted(names.items(), key=lambda kv: kv[1]))}
+        open(path + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(data, indent=1, ensure_ascii=False))
+        os.replace(path + ".new", path)
+        self._added = False
+
+    # ---- selection
+    def paste_cases(self, cases, machine=None):
+        out, skipped = [], []
+        for c in cases:
+            if machine and machine not in (c.get("machines") or self.machines):
+                continue
+            if c.get("verified"):
+                skipped.append((c["id"], "already verified"))
+                continue
+            out.append(dict(c, file=self._name(c["id"])))
+        return out, skipped
+
+    # ---- export
+    def _emma_dir(self):
+        for d in (os.environ.get("B2B_EMMA_DIR"), os.path.join(self.root, "..", "Emma_02"), os.path.join(self.root, "..", "Emma 02")):
+            if d and os.path.exists(os.path.join(d, "data", "Xml", "Comx", "fdc-print-32k-80col.xml")):
+                return d
+        raise SystemExit("Emma 02 folder not found: set B2B_EMMA_DIR to the folder with `Emma 02.exe` (data\\Xml\\Comx\\fdc-print-32k-80col.xml)")
+
+    def _xml(self, c):
+        s = open(os.path.join(self._emma_dir(), "data", "Xml", "Comx", "fdc-print-32k-80col.xml"), encoding="utf-8", newline="").read()
+        d = "Comx/b2b/run/%s" % c["file"]
+        if c.get("slot1_rom"):
+            assert s.count("f&amp;m.printer.1.2.bin") == 1
+            s = s.replace("f&amp;m.printer.1.2.bin", c["slot1_rom"].replace("&", "&amp;"))
+        s = s.replace("<config>FDC, Standard Printer, 32K RAM &amp; 80 Column Card</config>", "<config>B2B %s</config>" % c["file"])
+        m = re.search(r"    <printer type=\"parallel\">.*?</printer>\r?\n", s, re.S)
+        assert m, "printer element not found in the Emma XML"
+        if c.get("no_printer"):   # no printer element: the card finds no printer; result on the screen only
+            pr = ""
+            s = s.replace("<key_input>0x1bc, 0x39a, 0x5344, 0xc10c</key_input>", "<key_input>0x1bc, 0x39a, 0x5344, 0xc10c, 0xc26e</key_input>")   # the card waits for a key at 0xC26E (debugger, user, 18/12/2026)
+        else:
+            pr = m.group(0).replace("<out>2</out>", "<out>2</out>\n        <dirname>%s</dirname>\n        <filename>printout.txt</filename>" % d)
+        key = "\n    <keyfile>\n        <dirname>%s</dirname>\n        <filename>%s.key.txt</filename>\n    </keyfile>\n" % (d, c["file"])
+        key += "\n    <videodump>\n        <dirname>%s</dirname>\n        <filename>shot.png</filename>\n    </videodump>\n" % d
+        return s.replace(m.group(0), pr + key)
+
+    @staticmethod
+    def _keys(c):
+        if c.get("raw_keys") is not None:   # the case gives the key lines itself (capitals only, no sentinel, no card)
+            assert all(x == x.upper() for x in c["raw_keys"]), "%s: not in capitals" % c["id"]
+            return ("\r\n".join([""] + c["raw_keys"]) + "\r\n").encode("ascii")
+        lines = [x for x in c["lines"]]
+        run = c.get("run") or ["RUN"]
+        for x in lines + run:
+            assert x == x.upper(), "%s: not in capitals: %r (Emma types capitals unshifted)" % (c["id"], x)
+        if c.get("reset"):   # the run resets the emulation (banner waits for a key, printer is off): 4 blank lines, then the card, then the sentinel
+            keys = [""] + lines + run + [""] * 4 + [CARD_ON, "", SENTINEL]
+        else:
+            keys = [""] + lines + [CARD_ON, ""] + run + [SENTINEL]
+        return ("\r\n".join(keys) + "\r\n").encode("ascii")
+
+    def paste_batches(self, cases, machine=None, n=12):
+        """Cases without `block` go in the export folder itself; a case with `block` goes in the sub-folder of its block, with its
+        own RUN_ALL.ps1 (a block is run and read on its own)."""
+        files = []
+        groups = {}
+        for c in cases:
+            groups.setdefault(c.get("block"), []).append(c)
+        for block, cs in groups.items():
+            pre = (block + "/") if block else ""
+            for c in cs:
+                files.append((pre + c["file"] + ".key.txt", [c["id"]], self._keys(c)))
+                files.append((pre + "b2b_%s.xml" % c["file"], [c["id"]], self._xml(c).encode("utf-8")))
+            files.append((pre + "RUN_ALL.ps1", [c["id"] for c in cs], self._script([c["file"] for c in cs], {c["file"]: c["wait_s"] for c in cs if c.get("wait_s")}).encode("ascii")))
+        return files
+
+    @staticmethod
+    def _script(names, waits=None):
+        ps = r'''# RUN_ALL.ps1 - generated by `suite.py comx35 --export`. NOT RUN YET (written 17/12/2026). Read it before you run it.
+# Usage (PowerShell, from the folder of this file):  .\RUN_ALL.ps1 -Emma "C:\...\Emma_02"
+# Works on a private copy of the Emma folder (the original is not touched), starts Emma once per case and stops only that process.
+param([Parameter(Mandatory=$true)][string]$Emma, [string]$Work = "$PSScriptRoot\work", [int]$TimeoutS = 30, [switch]$Screenshots, [string[]]$Only)
+$wait = @{__WAIT__}   # cases with no printer file: wait this many seconds, the screenshot is the only result
+if ($Screenshots -or $wait.Count -gt 0) {   # F5 reaches Emma only this way (probe 6): keybd_event with the MC6845 window in front; the dump is the VIS 1870 screen
+  $src2 = @"
+using System; using System.Text; using System.Runtime.InteropServices;
+public class B2BShot {
+  public delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+  public static bool F5(uint pid, string title) {
+    IntPtr w = IntPtr.Zero;
+    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p);
+      if (p == pid && IsWindowVisible(h)) { var s = new StringBuilder(256); GetWindowText(h, s, 256); if (s.ToString().Contains(title)) w = h; }
+      return true; }, IntPtr.Zero);
+    if (w == IntPtr.Zero) return false;
+    keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero); SetForegroundWindow(w);
+    System.Threading.Thread.Sleep(700);
+    keybd_event(0x74, 0x3F, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(150); keybd_event(0x74, 0x3F, 2, UIntPtr.Zero);
+    return true;
+  }
+}
+"@
+  if (-not ([System.Management.Automation.PSTypeName]'B2BShot').Type) { Add-Type $src2 }
+}
+$names = @(__NAMES__)
+function Read-All([string]$dir) {   # printout.txt, printout.1.txt, ...: Emma opens a new file after a reset of the emulation
+  $files = Get-ChildItem $dir -Filter "printout*.txt" -ErrorAction SilentlyContinue | Sort-Object { if ($_.Name -match '\.(\d+)\.txt$') { [int]$Matches[1] } else { 0 } }
+  $t = ""; foreach ($f in $files) { $r = Read-Shared $f.FullName; if ($r) { $t += $r } }
+  return $t
+}
+function Read-Shared([string]$f) {   # Emma keeps the printer file open: read it with sharing (ReadAllText fails with "in use")
+  if (-not (Test-Path $f)) { return $null }
+  try { $fs = New-Object IO.FileStream($f, 'Open', 'Read', 'ReadWrite'); $sr = New-Object IO.StreamReader($fs, [Text.Encoding]::ASCII); $t = $sr.ReadToEnd(); $sr.Close(); return $t } catch { return $null }
+}
+$app = Join-Path $Work "emma"
+if (-not (Test-Path $app)) { Copy-Item $Emma $app -Recurse }
+$ini = Join-Path $app "emma_02.ini"
+if (Test-Path $ini) {
+  $t = Get-Content $ini -Raw
+  foreach ($kv in @(@("Enable_Printer","1"),@("Print_Mode","0"),@("Use_Exit_Key","1"))) { $t = $t -replace ("(?m)^" + $kv[0] + "=.*$"), ($kv[0] + "=" + $kv[1]) }
+  Set-Content $ini $t -NoNewline
+} else { Write-Warning "no emma_02.ini yet: run Emma once with the GUI, set the printer to File, close, then run this again" }
+New-Item -ItemType Directory -Force (Join-Path $PSScriptRoot "results") | Out-Null
+foreach ($n in $names) {
+  if ($Only -and ($Only -notcontains $n)) { continue }
+  $dir = Join-Path $app "data\Comx\b2b\run\$n"
+  New-Item -ItemType Directory -Force $dir | Out-Null
+  Get-ChildItem $dir -Filter "printout*.txt" -ErrorAction SilentlyContinue | Remove-Item
+  Get-ChildItem $dir -Filter "shot*.png" -ErrorAction SilentlyContinue | Remove-Item
+  Copy-Item (Join-Path $PSScriptRoot "$n.key.txt") $dir -Force
+  Copy-Item (Join-Path $PSScriptRoot "b2b_$n.xml") (Join-Path $app "data\Xml\Comx") -Force
+  $p = Start-Process (Join-Path $app "Emma 02.exe") -ArgumentList "-p","-c=comx","-x=b2b_$n.xml" -WorkingDirectory $app -PassThru
+  $out = Join-Path $dir "printout.txt"; $t0 = Get-Date; $done = $false
+  while (-not $wait.ContainsKey($n) -and ((Get-Date) - $t0).TotalSeconds -lt $TimeoutS) {
+    Start-Sleep -Milliseconds 500
+    $s = Read-All $dir
+    if ($s -and ($s -match 'B2B-END\s*\r+READY\r+:\s*$')) { $done = $true; break }
+  }
+  if ($wait.ContainsKey($n)) { Start-Sleep -Seconds $wait[$n]; $done = $true }
+  if ($Screenshots -or $wait.ContainsKey($n)) {   # also after a timeout: the screen is then the only evidence
+    Start-Sleep -Seconds 1
+    $sent = [B2BShot]::F5([uint32]$p.Id, "MC6845"); Start-Sleep -Seconds 2
+    $shot = Join-Path $dir "shot.png"
+    if ($sent -and (Test-Path $shot)) { Copy-Item $shot (Join-Path $PSScriptRoot "results\$n.png") -Force } else { Write-Host "$n no screenshot" }
+  }
+  Start-Sleep -Seconds 1
+  Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+  New-Item -ItemType Directory -Force (Join-Path $PSScriptRoot "results") | Out-Null
+  Get-ChildItem $dir -Filter "printout*.txt" -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName (Join-Path $PSScriptRoot ("results\$n." + $_.Name)) -Force }
+  [IO.File]::WriteAllText((Join-Path $PSScriptRoot "results\$n.txt"), (Read-All $dir), [Text.Encoding]::ASCII)
+  if ($done) { Write-Host "$n ok" } else { Write-Host "$n TIMEOUT (results\$n.txt holds what arrived)" }
+}
+'''
+        return ps.replace("__NAMES__", ",".join('"%s"' % n for n in names)).replace("__WAIT__", "; ".join('"%s"=%d' % (k, v) for k, v in sorted((waits or {}).items()))).replace("\r\n", "\n")
+
+    def paste_index(self, cases, machine=None):
+        cell = lambda t: str(t or "").replace("|", "\\|").replace("\n", "<br>")
+        out = ["", "| Block | Name | Case | What | Expected (INFERRED) |", "|---|---|---|---|---|"]
+        for c in cases:
+            out.append("| %s | %s | %s | %s | %s |" % (c.get("block") or "-", c["file"], cell(c["id"]), cell(c.get("title")),
+                       cell("\n".join(c["screen"])) if "screen" in c else "(observation)"))
+        blocks = sorted({c["block"] for c in cases if c.get("block")})
+        out += ["", "Run (Windows PowerShell; read RUN_ALL.ps1 first). One block at a time, from the folder of the block; give every block the same `-Work` "
+                "folder so that the private copy of Emma is made once:", "", "```"]
+        for b in blocks:
+            out.append(r'cd %s; .\RUN_ALL.ps1 -Emma "C:\path\to\Emma_02" -Work "C:\path\to\work"' % b)
+        out += ["```", "",
+                "Then, per block: `python tools/testsuite/suite.py comx35 --compare <block>\\results\\*.txt --report FILE`.", "",
+                "Prerequisites checked in the probes: `-p -c=comx -x=<xml>` starts without GUI; the printer needs Enable_Printer=1 and Print_Mode=0 in "
+                "emma_02.ini (the script sets them in its private copy); a second start writes printout.1.txt (the script removes old files); "
+                "ESC closes Emma only with Use_Exit_Key=1."]
+        return out
+
+    # ---- results
+    @staticmethod
+    def _output(text, first_run, others=()):
+        """Lines after the echo of the first command of the run up to the echo of the sentinel; blanks, READY and the echo of the
+        other commands of the run (`others`) dropped."""
+        lines = [x.rstrip() for x in re.split(r"[\r\n]+", text)]
+        start = 0
+        for k, l in enumerate(lines):
+            if l.strip() == ":" + first_run:
+                start = k + 1
+                break
+        out = []
+        drop = {":" + x.strip() for x in others}
+        for l in lines[start:]:
+            if l.strip() == ":" + SENTINEL:
+                break
+            if not l.strip() or l.strip() == "READY" or l.strip() in drop:
+                continue
+            out.append(l)
+        return out
+
+    def paste_compare(self, cases, machine, transcripts):
+        by_file = {c["file"]: c for c in cases}
+        found = {}
+        for fname, text in transcripts:
+            stem = re.match(r"^(C\d{3})", os.path.basename(fname.replace("\\", "/")), re.I)
+            if not stem:
+                continue
+            name = stem.group(1).upper()
+            c = by_file.get(name)
+            first = ((c.get("run") or ["RUN"])[0]) if c else "RUN"
+            exp = [x.rstrip() for x in c["screen"] if x.strip()] if c and "screen" in c else None
+            found[c["id"] if c else name] = (self._output(text, first, ((c.get("run") or ["RUN"])[1:]) if c else ()), exp, c["id"] if c else name)
+        return found
+
+    @staticmethod
+    def not_testable(c):
+        return "the result is on the screen only" if c.get("screen_only") else None
+
+    def paste_match(self, got, exp):
+        norm = lambda l: " ".join(l.split())
+        return [norm(x) for x in got] == [norm(x) for x in exp]

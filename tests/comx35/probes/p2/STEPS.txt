@@ -1,0 +1,36 @@
+PROBE 2 - virtual printer writes to file
+Question: with POUT, does the printer card send the text to the file named in <printer> (Comx\b2b\p2\printout.txt)?
+Setup: as probe 1 with b2b_p2.xml and p2.key.txt (folder EMMA\data\Comx\b2b\p2\).
+Run: "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p2.xml" -v
+Look for:
+  a. Screen: B2B-SCREEN-1 and B2B-SCREEN-2 are visible; is B2B-PRINTED / the LIST output visible on screen too?
+  b. After the typing ends (before stopping Emma): does EMMA\data\Comx\b2b\p2\printout.txt exist? Content (copy it)? Line endings (CR, LF, CRLF)?
+  c. If the file is missing or empty: press F4 (printer window) - is the text there? Is the printer Mode set to File or Window (Tools / printer panel, F7 in command line mode)?
+  d. Is the file complete only after stopping Emma, or already while it runs? Check its size before and after closing Emma.
+  e. Run it a second time: is the new file printout.1.txt (the manual says a sequence number is added)?
+Copy printout.txt next to RESULT.txt.
+
+ROUND 2 (17/12/2026, after the first run: printer file missing, F4/F7 crash)
+Finding: emma_02.ini (portable, in the Emma folder) holds global settings that the XML does not set: Enable_Printer=0 and Print_Mode=1. With the printer disabled no file is written.
+Do this once, with Emma closed:
+  1. Start Emma WITH the GUI (no -c): "Emma 02.exe" -p, choose COMX-35 and b2b_p2.xml, open the printer controls, tick the printer enable box, set the mode selector to File, set the print file to printout.txt, start, close. (Saved on exit: Save_On_Exit=1.)
+  2. Open emma_02.ini and copy into RESULT.txt the lines Enable_Printer, Print_Mode and the Print_File lines of the section [Comx/b2b_p2.xml] and its /Dir section.
+  3. Repeat the command-line run of round 1 and answer a-e again (file exists? content? size while running / after closing?).
+If the GUI shows no printer box, write that instead and stop.
+For probe 1 (e): to allow ESC as exit key, tick the Exit key box in Settings / Function and Hot Keys (ini: Use_Exit_Key=1), then retry ESC in a command-line run and write the result in RESULT.txt of probe 1.
+
+ROUND 3 (17/12/2026): POUT gives ERR CODE 21 here
+Finding: this XML has the expansion box ROM (expansion.bin at $E000); with the box the printer card is reached by CARD Pm, not by POUT (docs/systems/comx35.md). The first key file was wrong for this machine, not Emma.
+Two variants, same setup as before (copy b2b_p2b.xml, b2b_p2c.xml to data\Xml\Comx and p2b.key.txt, p2c.key.txt to data\Comx\b2b\p2\):
+  b: "Emma 02.exe" -p -c=comx -x="b2b_p2b.xml" -v    (keys: CARD P1, then an empty line, then PRINT, LIST)
+  c: "Emma 02.exe" -p -c=comx -x="b2b_p2c.xml" -v    (keys: CALL (@C050) in place of CARD P1)
+For each write in RESULT.txt: what the screen shows after the card command (driver message? waits for a key? ERR CODE?), whether B2B-PRINTED and the LIST appear on the screen, whether printout.txt exists in data\Comx\b2b\p2\ (content, size, line ends), and whether ESC closes Emma (Use_Exit_Key is now 1).
+Note: the slot 1 ROM of this XML is f&m.printer.1.2.bin; the manual card ROM is printer.bin: the entries may differ.
+
+ROUND 4 (17/12/2026): results of round 3 explained
+Round 3 (user): CARD P1 gives READY and the output stays on the screen; CALL (@C050) resets the machine while the key file keeps going; ESC closes Emma; no printout.txt.
+Reading: the card entries are PMODE0 = printer OFF (n = 0 = CARD P1 = CALL (@C050)), PMODE1 = printer on (n = 1 = CARD P2 = CALL (@C060)), PMODE3 = printer on with the TV (n = 3 = CARD P4); see data/comx35_firmware.py and the printer analysis. So round 3 only switched the printer off, which is why nothing changed (the reset after CALL (@C050) is unexplained: write it down as it is).
+Two variants (same setup: b2b_p2d.xml, b2b_p2e.xml to data\Xml\Comx; p2d.key.txt, p2e.key.txt to data\Comx\b2b\p2\):
+  d: CARD P2 (printer on, text only: the screen should show nothing of what follows)
+  e: CARD P4 (printer on with TV: the text appears on screen AND goes to the printer)
+Same questions as round 3. If the parallel card waits for a key or shows <DEVICE NOT READY> / ERR CODE 80, copy the screen text exactly.

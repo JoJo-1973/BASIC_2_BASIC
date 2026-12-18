@@ -42,3 +42,19 @@ Items that stay INFERRED or "da verificare" until a run on a machine or emulator
 - **`USB CLS`, `USB AIBO`**: effect and error answers as listed above; descriptions of the V1.2 words are written from the name and the code, not from a manual.
 - **Monitors** (`USB MON`, `USB DMON`): menu programs (tried by the user on the Emma 02), recorded as the firmware `COMX35_SUPERBOARD_MON` (bank 4) and `COMX35_SUPERBOARD_DMON` (bank 6) with their keys in the UI table and no commands. The key codes are INFERRED from the disassembly; to test on the Emma 02: the codes of the other keys ([[S]], [[K]], [[N]], [[V]], [[SHIFT + C]], [[SHIFT + P]], [[SHIFT + +]], [[SHIFT + -]], [[CNTL + .]] and the `+`/`-` keys of the disk monitor) are not read yet. `MON` of F&M BASIC: next item.
 - **`MON` of F&M BASIC** (with a printer card): expected to call the examine/change-memory routine (`MODIFY ADDRESS:`), not a menu monitor; reminder sent to Test on 2026-12-14.
+
+## 3. Proposal for the type model (2026-12-17, to run with the test suite)
+
+Four answers wait for the suite; each has a proposed check on the Emma 02 (V1.00 ROM, no cards unless stated). Everything found is entered as TESTED.
+
+1. **Floating point format (mantissa width, 4 bytes = 1 exponent + 3 mantissa?).** Store known values in a variable, read the bytes of its cell with `PEEK` (cell address from the variable layout table) and decode them. Values: 1, 2, 0.5, -1, 3, 0.1, 0.170141E39. Precision: compare `PRINT 16777216+1` and `16777217` in floating mode (a 23-bit mantissa with hidden bit cannot hold 2^24+1) and in integer mode (`DEFINT`); `PRINT 0.1+0.2`; a loop that adds 0.1. BCD would show decimal digits in the bytes of 0.1.
+2. **Literal kinds (generic or specific).** For each: try an expression and a variable where the manual shows a literal: `CARD S1+1`, `CARD SA` (box), `DOS CAT /1+1`, `DOS CAT /A`, `DOS READ,*1,@4400+1` (disk card), `CARD T1`, `CARD P1`, `CARD B1+1` (RAM card). A literal accepted only as digits confirms the generic numeric literal; a different answer (error code, silent) goes into the kind notes.
+3. **FNUM.** `PRINT FNUM(3.7)`, `PRINT FNUM(4)`, `DEFINT A: A=5: PRINT FNUM(A)`, `PRINT FNUM(-3.5)`, `PRINT FNUM("A")` (error?), `PRINT INUM(FNUM(3.7))`: what type the argument must be and how .5 is rounded.
+4. **Years of V1.04, F&M V2.00 and the Expansion Box.** Not a test: read the copyright texts and dates of the ROM images (strings), the F&M and box manuals and the Emma 02 pages; otherwise the user's own knowledge. Until then the notes say "Year not stated in the sources."
+
+## 4. Results of the Emma 02 probes of 2026-12-17 (Test chat; TESTED, verified stays 0)
+
+- `POUT`: `ERR CODE 62` on the bare machine, `ERR CODE 21` with the box ROM (the word is replaced by `CARD`): agrees with the data. `TOUT`: no error, no visible effect (the tone is not checkable).
+- `CARD P1`, `P2`, `P4` agree with PMODE0, PMODE1, PMODE3. `CARD P2` on the bare machine: `ERR CODE 21`.
+- Printer card with no printer behind it (F&M printer ROM 1.2, slot 1): `CARD P2` prints the driver message and `<DEVICE  BUSY OR OFF>`, waits for a key, then shows `ERR CODE 248`. Probe 7 (2026-12-18): the same `ERR CODE 248` with `printer.bin` and with the F&M ROM, at the first and at the second call. The data now say 248 (TESTED); the manual says 80 and the ROM code raises $50 (80) there: the difference between the disassembly and the machine is not explained.
+- `CALL (@C050)` reset the machine while the key file went on: cause not known.

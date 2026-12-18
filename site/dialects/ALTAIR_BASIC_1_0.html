@@ -6,8 +6,8 @@
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,29 +37,32 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> ›</p>
-<h1>Altair BASIC 1.0</h1>
-<p class="dialect-header">
-  <code>ALTAIR_BASIC_1_0</code>
- · Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff) · 1975  · <a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> (tape)</p>
+<h1><span class="entry-name">Altair BASIC 1.0</span> <span class="category">BASIC version</span></h1>
+<div class="subtitle md"><p>The first BASIC of the MITS Altair 8800, 1975: numbers only (no strings), one-dimensional arrays and ON...GOTO as the only computed jump.</p></div><dl class="facts">
+  <dt>Machines</dt><dd><a href="../machines/ALTAIR_8800.html">MITS Altair 8800</a> <small>tape</small></dd>
+  <dt>Year</dt><dd>1975</dd>
+  <dt>Author</dt><dd>Micro-Soft (Bill Gates, Paul Allen, Monte Davidoff)</dd>
+  <dt>Predecessors</dt><dd>Altair BASIC</dd>  <dt>Successors</dt><dd><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a></dd>  <dt>Contents</dt><dd>40 entries · 43 keywords · 1 layer</dd>
+  <dt>Code</dt><dd><code>ALTAIR_BASIC_1_0</code></dd>
+</dl>
+<h2>Notes</h2>
 <div class="md"><p>The first BASIC for the Altair, announced in the April 1975 issue of "Computer Notes" (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>); start-up banner <samp class="answer">8080 BASIC VER 1.0</samp> <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Prompt <samp class="answer">READY</samp>, SCRATCH instead of NEW. Numbers only (no string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; for 1.0 in particular they are not stated by the sources read.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-  <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>43</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>670</small></a>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>43</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Codes</span><a class="missing" href="#characters" data-panel title="Not entered yet">Character codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
+<div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
+  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>667</small></a></div>
 </nav>
 
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="../lineage/family-6a.html#n-ALTAIR-BASIC-1-0">Altair BASIC 1.0</a>
-  <small>· <a href="../lineage/family-6a.html">Microsoft: 8080/Z80 and CP/M branch</a> · announced April 1975</small></p>
+<p>Family: <a href="../lineage/family-6a.html">Microsoft: 8080/Z80 and CP/M branch</a>. The revisions of this dialect are listed in the header.</p>
 <div class="lineage-cols">
-  <div><h3>Ancestors <small>1</small></h3>
-<ul><li><a href="../lineage/family-6a.html#n-ALTAIR-BASIC">Altair BASIC</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>parent · 1975</small></li></ul>
-</div>
-  <div><h3>Descendants <small>1</small></h3>
-<ul><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html"><strong>Altair BASIC 2.0 (8K)</strong></a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <small>child · 1 July 1975 (Wikipedia)</small></li></ul>
-</div>
+  <div><h3>Ancestors</h3>
+<p class="lin-lab">Parents</p><ul><li><a href="../lineage/family-6a.html#n-ALTAIR-BASIC">Altair BASIC</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <span class="tag">dialect</span> <small>1975</small></li></ul></div>
+  <div><h3>Descendants</h3>
+<p class="lin-lab">Children</p><ul><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html"><strong>Altair BASIC 2.0 (8K)</strong></a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <span class="tag">version</span> <small>1 July 1975 (Wikipedia)</small></li></ul></div>
 </div>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
 
@@ -78,12 +81,13 @@
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
   </label>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" data-total="40"></span>
 </form>
 <div id="entry-list">
 <section class="category-entries" data-category="STATEMENT">
-<h3>Statements</h3>
+<h3>Statements <small>21</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="CLEAR Clears variables and arrays, restores the DATA pointer and empties the stack." data-entry="400004">
     <td class="name"><a href="../entries/CLEAR-400004.html">CLEAR</a>
@@ -195,8 +199,9 @@
 
 </section>
 <section class="category-entries" data-category="FUNCTION">
-<h3>Functions</h3>
+<h3>Functions <small>10</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="ABS Absolute value." data-entry="400024">
     <td class="name"><a href="../entries/ABS-400024.html">ABS</a>
@@ -253,10 +258,11 @@
 
 </section>
 <section class="category-entries" data-category="OPERATOR">
-<h3>Operators</h3>
+<h3>Operators <small>9</small></h3>
   <div class="subgroup" data-class="ARITHMETIC">
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="* Multiplication." data-entry="400035">
     <td class="name"><a href="../entries/star-400035.html">*</a>
@@ -290,6 +296,7 @@
   <div class="subgroup" data-class="RELATIONAL">
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="&lt; Less than: relational sign, only in IF." data-entry="400038">
     <td class="name"><a href="../entries/lt-400038.html">&lt;</a>
@@ -313,6 +320,7 @@
   <div class="subgroup" data-class="GROUPING">
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="( ) Parentheses: the expression inside is evaluated first." data-entry="400037">
     <td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a>
@@ -325,6 +333,7 @@
   </div>
 </section>
 </div>
+<p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -888,6 +897,12 @@
       <td>2</td>
       <td><code>A, B1, XY</code></td>
       <td>Only the first two characters count: names that start with the same two are the same variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
+  <tr><td>Loop control variable</td><td>Floating point</td><td class="num">0</td>
+      <td>same names as the numeric variables</td>
+      <td></td>
+      <td>2</td>
+      <td><code>I, J1</code></td>
+      <td>The control variable of FOR and NEXT: a simple numeric variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   <tr><td>Numeric array</td><td>Floating point</td><td class="num">1</td>
       <td>same names as the numeric variables; an element is written with one subscript in parentheses</td>
       <td></td>
@@ -896,7 +911,12 @@
       <td>One dimension. Without DIM an array is created with 11 elements (0 to 10) the first time it is used; DIM A(n) creates n+1 elements. Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   </tbody>
 </table>
-<h3>Variables area in memory</h3>
+</div>
+</dialog>
+
+<dialog class="panel" id="varmem" aria-labelledby="varmem-title">
+  <header><h2 id="varmem-title">Variables in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Variables area in memory</h3>
 <p><strong>Before:</strong> nothing.
 <strong>After:</strong> <code>six $FF bytes (sentinel)</code>. <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span> Simple variables from VARTAB to ARYTAB, arrays from ARYTAB to STREND. CLEAR and DIM write six FFH bytes at STREND; before every statement the interpreter checks the first four, and gives OC if the stack has overwritten them. Free memory and the 8080 stack follow, the stack growing down from MEMTOP.</p>
 <table class="pointers">
@@ -986,6 +1006,9 @@
       <td></td></tr>
   <tr><td>Statement</td><td>statement</td>
       <td></td>
+      <td></td></tr>
+  <tr><td>Loop control variable name</td><td>variable</td>
+      <td>loop control variable</td>
       <td></td></tr>
   </tbody>
 </table>
@@ -1483,7 +1506,7 @@
 </dialog>
 
 <dialog class="panel" id="control" aria-labelledby="control-title">
-  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <header><h2 id="control-title">Structures in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="control">
   <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
@@ -1553,6 +1576,18 @@
 
 
 
+<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
+  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+</div>
+</dialog>
+<dialog class="panel" id="characters" aria-labelledby="characters-title">
+  <header><h2 id="characters-title">Character codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+</div>
+</dialog>
+
+
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
   <header><h2 id="tables-title">All tables</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="table-status">
@@ -1591,9 +1626,12 @@
   <tr><td rowspan="1">Firmware commands</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No monitor: the boot loader is entered from the front panel (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>).</td></tr>
-  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+  <tr><td rowspan="1">Structures in memory</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-partial">partial</td>
       <td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; not tested on an emulator and not checked against a manual.</td></tr>
+  <tr><td rowspan="1">Device codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -1602,8 +1640,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
-<script src="../static/dialect.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
+<script src="../static/dialect.js?v=1797594434"></script>
 </body>
 </html>
