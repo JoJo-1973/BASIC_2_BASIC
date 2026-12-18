@@ -1,6 +1,6 @@
 {
  "dialect": "COMX35_BASIC_V104",
- "tests_dir": null,
+ "tests_dir": "comx35",
  "items": [
   {
    "task": 2,
@@ -2662,7 +2662,7 @@
   {
    "task": 10,
    "datatype": "FLOAT",
-   "standard": null,
+   "standard": "SINGLE",
    "key": "type:FLOAT:range",
    "what": "the ends of the range -1.70141e+38 .. 1.70141e+38 and the value just outside each",
    "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
@@ -2671,7 +2671,7 @@
   {
    "task": 10,
    "datatype": "FLOAT",
-   "standard": null,
+   "standard": "SINGLE",
    "key": "type:FLOAT:precision",
    "what": "digits kept: mantissa None bits / None decimal digits / 6 digits",
    "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
@@ -2679,8 +2679,17 @@
   },
   {
    "task": 10,
+   "datatype": "FLOAT",
+   "standard": "SINGLE",
+   "key": "type:FLOAT:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": false
+  },
+  {
+   "task": 10,
    "datatype": "INT32",
-   "standard": null,
+   "standard": "LONG",
    "key": "type:INT32:range",
    "what": "the ends of the range -2147483647.0 .. 2147483647.0 and the value just outside each",
    "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
@@ -2689,7 +2698,16 @@
   {
    "task": 10,
    "datatype": "INT32",
-   "standard": null,
+   "standard": "LONG",
+   "key": "type:INT32:width",
+   "what": "width 4 bytes, signed: -2147483648 .. 2147483647 and one more at each end",
+   "expect": "derived from bytes and is_signed; compare with the machine",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "INT32",
+   "standard": "LONG",
    "key": "type:INT32:precision",
    "what": "digits kept: mantissa None bits / None decimal digits / exact",
    "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
@@ -2697,8 +2715,17 @@
   },
   {
    "task": 10,
+   "datatype": "INT32",
+   "standard": "LONG",
+   "key": "type:INT32:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": false
+  },
+  {
+   "task": 10,
    "datatype": "STRING",
-   "standard": null,
+   "standard": "STRING_DYNAMIC",
    "key": "type:STRING:suffix",
    "what": "the suffix '$' makes a variable of this type",
    "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
@@ -2846,6 +2873,62 @@
    "nature": "VARIABLE",
    "what": "the nature VARIABLE",
    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:INT:SINGLE:SINGLE",
+   "entry": "INT",
+   "what": "SINGLE -> SINGLE, mode TRUNCATE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:INUM:SINGLE:LONG",
+   "entry": "INUM",
+   "what": "SINGLE -> LONG, mode ROUND",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:FNUM:SINGLE:SINGLE",
+   "entry": "FNUM",
+   "what": "SINGLE -> SINGLE, mode ROUND",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:ASC:STRING_DYNAMIC:SINGLE",
+   "entry": "ASC",
+   "what": "STRING_DYNAMIC -> SINGLE, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:CHR$:SINGLE:STRING_DYNAMIC",
+   "entry": "CHR$",
+   "what": "SINGLE -> STRING_DYNAMIC, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:FVAL:STRING_DYNAMIC:SINGLE",
+   "entry": "FVAL",
+   "what": "STRING_DYNAMIC -> SINGLE, mode PARSE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:STR$:SINGLE:STRING_DYNAMIC",
+   "entry": "STR$",
+   "what": "SINGLE -> STRING_DYNAMIC, mode FORMAT",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
    "covered": false
   }
  ]

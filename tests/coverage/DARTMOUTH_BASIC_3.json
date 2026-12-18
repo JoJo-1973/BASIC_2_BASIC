@@ -322,7 +322,7 @@
    "error": "OVERFLOW",
    "number": null,
    "message": "OVERFLOW",
-   "cause": "The result is too large.",
+   "cause": "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.",
    "rule": "OPERATOR_CLASS",
    "verified": 1,
    "probe": "1 * 1",
@@ -374,7 +374,7 @@
    "error": "OVERFLOW",
    "number": null,
    "message": "OVERFLOW",
-   "cause": "The result is too large.",
+   "cause": "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.",
    "rule": "OPERATOR_CLASS",
    "verified": 1,
    "probe": "1 + 1",
@@ -426,7 +426,7 @@
    "error": "OVERFLOW",
    "number": null,
    "message": "OVERFLOW",
-   "cause": "The result is too large.",
+   "cause": "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.",
    "rule": "OPERATOR_CLASS",
    "verified": 1,
    "probe": "- 1",
@@ -491,7 +491,7 @@
    "error": "OVERFLOW",
    "number": null,
    "message": "OVERFLOW",
-   "cause": "The result is too large.",
+   "cause": "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.",
    "rule": "OPERATOR_CLASS",
    "verified": 1,
    "probe": "1 / 1",
@@ -1713,7 +1713,7 @@
    "error": "OVERFLOW",
    "number": null,
    "message": "OVERFLOW",
-   "cause": "The result is too large.",
+   "cause": "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.",
    "rule": "OPERATOR_CLASS",
    "verified": 1,
    "probe": "1 ↑ 1",
@@ -2071,9 +2071,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:REM:candidate",
+   "key": "no_errors:REM:marked",
    "entry": "REM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -2085,9 +2085,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:STOP:candidate",
+   "key": "no_errors:STOP:marked",
    "entry": "STOP",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {

@@ -110,6 +110,11 @@ def build_db_groups():
             key = "limit:%s:line:%s" % (stmt, what)
             out.append(case("U1 %s line %d" % (stmt, n), "3", lines, "%s with line number %d (%s)" % (stmt, n, what),
                             "Line number %d as the target of %s: accepted or which error?" % (n, stmt), SRC % key, covers=[key]))
+    # U4: the largest line number the system really accepts (the manuals say 99999, DTSS-Win refused 99999 in U1: T384, T388, T392; 10001 was accepted).
+    for n in (20000, 30000, 32767, 32768, 50000, 65535, 65536, 99998):
+        out.append(case("U4 GO TO line %d" % n, "3", ["10 GO TO %d" % n, "%d END" % n], "GO TO with line number %d (largest accepted)" % n,
+                        "Line number %d as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999)" % n,
+                        "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured", covers=[]))
     for op in ("=", "<>", ">", ">=", "<", "<="):
         key = "return:%s:expression" % op
         out.append(case("U2 relation as a value: %s" % op, "3", ["10 PRINT 1 %s 1" % op, "20 END"], "PRINT 1 %s 1" % op,

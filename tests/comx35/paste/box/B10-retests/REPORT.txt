@@ -1,0 +1,10 @@
+B10-retests - COMX-35 BASIC V1.00, Emma 02, box, no printer. 27 cases C212-C238. Read 18/12/2026 from the screenshots. All INFERRED.
+CPOS (program: CLS, CPOS(r,c), PRINT "X", GOTO 40; the X shows the cursor position; the logo "COMX BASIC V1.00" sits on row 1 and is not cleared by CLS):
+- CPOS(0,1): X on the top row (row 0, half cut) at column 1. CPOS(1,1): X over the O of the logo (row 1, column 1). CPOS(23,1): X on the last text row. CPOS(24,1): X on the top row again (wraps to row 0). CPOS(-1,1): X on the row of the ":NEW" line (row 7), column 1 - no error.
+- CPOS(1,0): X on column 0 of row 1. CPOS(1,39): X on the last column. CPOS(1,40): X on column 0. CPOS(1,-1): X on column 23 of row 1. No error for any of them.
+ERRORS (one probe per case)
+- STR$() E9, CPOS(1) E29, CTONE(1,2) E69, DEFINT 5 E4, A(300)=1 E2: as recorded. SQR(1E38) prints .1E+20, no error (E15 not raised). GOSUB 10 on line 10: ERR CODE 13 AT LINE 10 (recorded E13 confirmed; it takes longer than 15 s).
+- COS(1E38) and SIN(1E38): the machine is still busy after 60 s, nothing printed (C221, C222). The debugger would show whether it loops or has stopped.
+NO ERRORS: DEFUS 5: no error. NEW 1: ERR CODE 42 (an argument is an error, like CLS 1). EDIT 9999 alone: the editor opens on an empty line (" EDIT 9999" shown) and waits; no READY.
+LINE NUMBERS: 65534 PRINT 1 is stored and listed. 65535: the screen is corrupted and the machine is left in a strange state (C233): a known bug of this ROM, fixed in later releases (user, 18/12/2026). 65536 is listed as "0 PRINT 3" (wrapped).
+HEX PREFIX: LET C=@01F3 and PRINT @01F3 give 499; PRINT @1F3 gives ERR CODE 27. @ needs four hex digits (#F8 with two digits works).

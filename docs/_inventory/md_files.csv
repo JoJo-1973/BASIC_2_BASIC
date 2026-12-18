@@ -30,8 +30,8 @@ data/sources/comx35/COMX_thermal_printer_card_analysis.md;2028;9;COMX-35 thermal
 data/sources/comx35/COMX_web_sources_notes.md;2699;22;"Notes from the comx35.com pages (read 2026-12-04; secondary source)";comx35;systems/comx35 (inventari);resta, da aggiornare;da_aggiornare;0;0;c991990edeaa0d4650236d2a7f28c595
 data/sources/dartmouth/D30_vs_DTSSWin.md;2922;52;D-30 Executive (Phase Four, 5 Oct 1965) vs DTSS-Win shell;dartmouth;systems/dartmouth (analisi, link);resta, linkare dal dossier;attivo;0;0;fb7fcb2cf418bfb215ae8df21b0b355e
 data/sources/lineage/README.md;6380;62;Lineage export (phase 0);Tassonomia;schema/lineage (link);resta, linkare;attivo;3;0;551d6beb9556bb09191016e1628ad7b5
-docs/DECISIONS.md;8134;63;Decision log;Documentazione;docs/;resta;attivo;28;0;63d8394f55ec8ae4096aa964b03d9738
-docs/INDEX.md;31612;182;Index of the .md files;Documentazione;docs/;resta;attivo;39;6;91ad97dbae3478ae7fbaed194b994117
+docs/DECISIONS.md;9132;67;Decision log;Documentazione;docs/;resta;attivo;28;0;8d0bcdde442592c633a13246fac7eacd
+docs/INDEX.md;31612;182;Index of the .md files;Documentazione;docs/;resta;attivo;39;6;2e10653328c84196d28fdd1cf39c9f62
 docs/OPEN_QUESTIONS.md;2355;20;Open questions;Documentazione;docs/;resta;attivo;0;5;bd17c34d776b4d4d705638eee4d8d028
 docs/STYLE_SITE.md;8348;94;"Style rules of the site (owner: chat ""Interfaccia web"")";Interfaccia web;docs/site/;migra in docs/site/;attivo;6;0;cd9696de64dbcbac224d1fdcbc73b381
 docs/TEMPLATE_DOSSIER.md;2073;56;<Title>;Documentazione;docs/;resta;attivo;5;2;dd965d979a31cdf1764bef4fdce877db
@@ -126,7 +126,7 @@ docs/systems/altair-sources.md;2553;29;Altair BASIC: analyses and sources;Docume
 docs/systems/altair.md;7312;56;Altair BASIC;Documentazione;docs/;resta;attivo;3;2;efd8531aef96e199a382fe2eb68a894e
 docs/systems/apple1-hardware.md;4401;31;Apple I: firmware, keyboard, glyphs and machine page;Documentazione;docs/;resta;attivo;1;2;c910259a8bb6fa245352e0e62bfd2474
 docs/systems/apple1.md;12154;64;Apple I BASIC;Documentazione;docs/;resta;attivo;2;2;766e77b1b251f0da02385e601e17ff69
-docs/systems/comx35-open.md;11105;61;COMX-35: open questions and test items;Documentazione;docs/;resta;attivo;0;5;5a360058fb3fd283613f720838db24d8
+docs/systems/comx35-open.md;13425;76;COMX-35: open questions and test items;Documentazione;docs/;resta;attivo;0;5;27ca1beea6dbec22af23ce227a3bc810
 docs/systems/comx35.md;11782;81;COMX-35 (and derivatives);Documentazione;docs/;resta;attivo;2;5;9fb2383cfb01e01bce221e35ee4ceae5
 docs/systems/dartmouth-actions.md;1275;17;Dartmouth BASIC: actions added to `data/base.sql`;Documentazione;docs/;resta;attivo;0;0;cc0606f91f6154d61cc31c3fa6de8a0e
 docs/systems/dartmouth-asr33-keyboard.md;1809;20;Dartmouth: ASR-33 keyboard codes;Documentazione;docs/;resta;attivo;1;0;351f5b456d9cdc29459e58e5c59a0aae
@@ -147,15 +147,14 @@ docs/systems/zx80-rom-check.md;2743;21;ZX80: ROM listing check;Documentazione;do
 docs/systems/zx80.md;11384;72;ZX80;Documentazione;docs/;resta;attivo;3;2;44d13bd97b8c008769a82402379fd8a4
 taxonomy/Albero_BASIC_definitivo.md;49026;226;Albero genealogico del BASIC — versione definitiva (famiglie);Tassonomia;fuori ambito (proprietario: Tassonomia);resta, indicizzare;attivo;6;3;a887453408e9430c4f74657f1e68945c
 taxonomy/Relazioni_non_genealogiche_BASIC.md;6370;65;Relazioni non genealogiche tra dialetti BASIC;Tassonomia;fuori ambito (proprietario: Tassonomia);resta, indicizzare;attivo;1;0;813af1abd4533932832ce4332c565e39
-tests/PROCEDURE.md;36835;164;Test suites for the dialects: one procedure;da_decidere;rules + systems (misto);integrare in fase 0/3;da_verificare;1;4;e169171ec74ff21b385fd77c0807d4b5
+tests/PROCEDURE.md;40996;171;Test suites for the dialects: one procedure;da_decidere;rules + systems (misto);integrare in fase 0/3;da_verificare;1;4;f1beae75adfa69962db1a27712dfc327
 tests/apple1/README.md;4259;55;Apple I BASIC test suite;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;2d682037b80e956918a9195d18265526
 tests/apple1/pom1/C_report.md;5006;73;Checklist: apple1 C;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;ae9e03794f5ac3ac74c9b16f5c2dbcaa
 tests/apple1/pom1/D_report.md;4958;73;Checklist: apple1 D;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;36f0bc2fa0412be167dbc904a3e4a4ff
 tests/apple1/pom1/H_report.md;4785;71;Checklist: apple1 H;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;587caa1794b0978b01cfbdb9d162b2bb
 tests/apple1/pom1/INDEX.md;1608;29;Paste export: apple1;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;b5a3e71b849f189344ae9717ea331a9e
 tests/apple1/pom1/N_report.md;4842;71;Checklist: apple1 N;apple1;systems/apple1;resta, linkare dal dossier;attivo;0;0;36364cc7c29077015e3497fa83d626e5
-tests/comx35/paste/INDEX.md;22289;374;Paste export: comx35;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;d48149ddb596d122c5b38bd8a9faac9e
-tests/comx35/paste/box/B01-functions/REPORT.md;9304;123;Checklist: comx35;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;755945adaff57e8a447cfa25aee2dbc2
+tests/comx35/paste/INDEX.md;58492;778;Paste export: comx35;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;d9d40e87fb80d169f039666bc41555e9
 tests/dartmouth/CHECKLIST.md;69568;582;Checklist: dartmouth;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;3b0857e4128753f674a8fad5ebebfb6e
 tests/dartmouth/EMULATOR_COMPARE.md;12455;111;GE-235 emulator (run_basic.py) against DTSS-Win: suite of 236 tests;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;c1053d73fd73947f051cb991c2a84e95
 tests/dartmouth/paste/INDEX.md;178608;2891;Paste export: dartmouth;dartmouth;systems/dartmouth (decisioni sparse);integrare in fase 0/3;da_verificare;0;0;3349a4d46beb9c97bf27923141335eb4

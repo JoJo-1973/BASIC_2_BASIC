@@ -113,6 +113,14 @@ class Backend:
             s = s.replace("<key_input>0x1bc, 0x39a, 0x5344, 0xc10c</key_input>", "<key_input>0x1bc, 0x39a, 0x5344, 0xc10c, 0xc26e</key_input>")   # the card waits for a key at 0xC26E (debugger, user, 18/12/2026)
         else:
             pr = m.group(0).replace("<out>2</out>", "<out>2</out>\n        <dirname>%s</dirname>\n        <filename>printout.txt</filename>" % d)
+        if c.get("cassette") or c.get("cassette_dir"):   # a file for the tape deck: PSAVE/DSAVE should not open the file dialog of the operating system (EXPERIMENT, user 18/12/2026: the dialog stops the run)
+            mc = re.search(r"(<ef>4</ef>[ \t]*\r?\n)([ \t]*<keyclear />)", s)
+            assert mc and s.count("<cassette decks=") == 1
+            if c.get("cassette_dir"):   # read the tape file written by another case (its file id, e.g. C241): the folder of that case
+                add = "        <dirname>Comx/b2b/run/%s</dirname>\n        <filename>tape.wav</filename>\n" % c["cassette_dir"]
+            else:
+                add = ("        <dirname>%s</dirname>\n" % d if c["cassette"] in (True, "dir") else "") + ("        <filename>tape.wav</filename>\n" if c["cassette"] in (True, "file") else "")
+            s = s[:mc.end(1)] + add + s[mc.start(2):]
         key = "\n    <keyfile>\n        <dirname>%s</dirname>\n        <filename>%s.key.txt</filename>\n    </keyfile>\n" % (d, c["file"])
         key += "\n    <videodump>\n        <dirname>%s</dirname>\n        <filename>shot.png</filename>\n    </videodump>\n" % d
         return s.replace(m.group(0), pr + key)

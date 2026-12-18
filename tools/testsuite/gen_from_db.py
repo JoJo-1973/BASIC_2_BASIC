@@ -28,7 +28,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB = os.path.join(ROOT, "basic2basic.db")
 OUT = os.path.join(ROOT, "tests", "coverage")
-TESTDIR = {"SINCLAIR": "zx80", "CASIO": "fx700p", "DARTMOUTH": "dartmouth", "APPLE1": "apple1"}
+TESTDIR = {"SINCLAIR": "zx80", "CASIO": "fx700p", "DARTMOUTH": "dartmouth", "APPLE1": "apple1", "COMX35": "comx35"}
+COMX_TESTED = ("COMX35_BASIC_V100", "COMX35_BASIC_V100_EXPBOX")   # the COMX-35 cases run on the box (BASIC V1.00): only these dialects count them as covered
 PLACE = {"NUM_LITERAL": "1", "NUM_EXPR": "1", "STR_LITERAL": '"A"', "STR_EXPR": '"A"', "NUM_VAR": "A", "STR_VAR": "A$", "ARRAY_NAME": "A",
          "ARRAY_ELEMENT": "A(1)", "LOOP_VAR": "I", "FREE_TEXT": "X", "STATEMENT": "REM", "CONDITION": "1=1"}
 
@@ -95,6 +96,8 @@ def machines_of(db, dialect_id):
 def case_keys(dirname, dcode):
     keys = set()
     if not dirname:
+        return keys
+    if dirname == "comx35" and dcode not in COMX_TESTED:
         return keys
     p = os.path.join(ROOT, "tests", dirname, "tests.json")
     if os.path.exists(p):

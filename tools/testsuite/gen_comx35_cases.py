@@ -34,11 +34,33 @@ BLOCKS = [   # (block, title, example ids)
     ("B05-hardware", "Memory, machine code, tape, sound, colour, timing (screen only; may hang or reset)",
      [225, 265, 266, 275, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313]),
 ]
-PROG_BR = ["10 GOTO 30", '20 PRINT "A"', "30 GOSUB 50", "40 END", '50 PRINT "B"', "60 RETURN"]
-RENUMBER_CASES = [   # (name, program, commands, what it shows): user, 18/12/2026: the message `0 COMP BR` of RENUMBER may mean 0 compiled branches (see RUN +)
-    ("no branches", ["10 PRINT 1", "20 PRINT 2"], ["RENUMBER", "LIST"], "Baseline: RENUMBER on a program with no GOTO or GOSUB (B04 gave `0 COMP BR`)."),
-    ("two branches", PROG_BR, ["RENUMBER", "LIST"], "RENUMBER on a program with a GOTO and a GOSUB: does the count change (2 COMP BR?) and are the targets rewritten in the listing?"),
-    ("after RUN +", PROG_BR, ["RUN +", "RENUMBER", "LIST"], "RUN + converts the branches first; then RENUMBER: the count after the conversion."),
+COLOUR_PROG = ["10 FOR I=1 TO 12", "20 COLOR(I)", '30 PRINT "COLOUR";I', "40 NEXT I"]
+COLOUR_CASES = [   # (name, commands before RUN, what it shows): user, 18/12/2026: CTONE(1) turned the whole screen almost black; text of every colour 1-12 shows what the tone effect does
+    ("CTONE off", [], "Reference: the twelve colours of COLOR(I), one line each, with the default background and no tone effect."),
+    ("CTONE on", ["CTONE(1)"], "The same twelve lines after CTONE(1): in this mode the colour is a luminance of a single hue (INFERRED); do the twelve lines differ?"),
+    ("CTONE on, background 5", ["CTONE(1)", "SCREEN(5)"], "CTONE(1) and a different background: SCREEN(5); is each line visible against it?"),
+]
+MYSTERIES = [   # (name, case fields, what it shows): the three open points of 18/12/2026 (procedure in tests/PROCEDURE.md)
+    ("1a error with printer and TV (CARD P4)", dict(raw_keys=["CARD P4", "", "PRINT 1/0", 'PRINT "B2B-END"'], wait_s=20, screen_only=True), "Mystery 1: PRINT 1/0 with the printer on (CARD P4: printer and TV): does the error text reach the screen and the file?"),
+    ("1b other error with the printer on", dict(raw_keys=["CARD P2", "", "GOTO 999", 'PRINT "B2B-END"'], wait_s=20, screen_only=True), "Mystery 1: GOTO 999 (ERR CODE 46) with the printer on: the machine goes on (C071) or stops like PRINT 1/0 (C114)?"),
+    ("1c PRINT 1/0 and four empty lines", dict(raw_keys=["CARD P2", "", "PRINT 1/0", "", "", "", "", 'PRINT "B2B-END"'], wait_s=20, screen_only=True), "Mystery 1: PRINT 1/0 with the printer on and four empty lines after it (as after a reset)."),
+    ("2a string INPUT, no printer", dict(raw_keys=["10 INPUT A$", "20 PRINT A$", "RUN", "JOHN"], no_printer=True, wait_s=15, screen_only=True), "Mystery 2: INPUT of a string with the printer off: does the program go on after JOHN?"),
+    ("2b string INPUT in quotes, no printer", dict(raw_keys=["10 INPUT A$", "20 PRINT A$", "RUN", '"JOHN"'], no_printer=True, wait_s=15, screen_only=True), "Mystery 2: the same with the answer in quotes."),
+    ("2c string INPUT with a prompt, no printer", dict(raw_keys=['10 INPUT "NAME";A$', "20 PRINT A$", "RUN", "JOHN"], no_printer=True, wait_s=15, screen_only=True), "Mystery 2: the example of the data (prompt NAME) with the printer off."),
+    ("2d string INPUT, printer on", dict(lines=["10 INPUT A$", "20 PRINT A$"], run=["RUN", "JOHN"]), "Mystery 2: the same program with the printer on (30 s timeout if it hangs)."),
+    ("4a LET with # alone", dict(raw_keys=["LET B=#F8", "PRINT B"], no_printer=True, wait_s=15, screen_only=True), "Reply of comx35 18/12/2026: LET B=#F8 on its own line: which part of the manual example gives ERR CODE 27?"),
+    ("4b LET with @ alone", dict(raw_keys=["LET C=@1F3", "PRINT C"], no_printer=True, wait_s=15, screen_only=True), "Reply of comx35 18/12/2026: LET C=@1F3 on its own line."),
+    ("3c PSAVE with a tape directory only", dict(raw_keys=["10 PRINT 1", "PSAVE"], no_printer=True, cassette="dir", wait_s=20, screen_only=True), "Mystery 3: 18/12/2026 PSAVE with <dirname> and <filename> restarts the machine (banner again, no tape.wav). Only <dirname>."),
+    ("3d PSAVE with a tape file name only", dict(raw_keys=["10 PRINT 1", "PSAVE"], no_printer=True, cassette="file", wait_s=20, screen_only=True), "Mystery 3: only <filename> (tape.wav), no <dirname>."),
+    ("3a PSAVE with a tape file", dict(raw_keys=["10 PRINT 1", "PSAVE"], no_printer=True, cassette=True, wait_s=20, screen_only=True), "Mystery 3: PSAVE with <dirname> and <filename> in the <cassette> element: no file dialog? Look in work\\emma\\data\\Comx\\b2b\\run\\<case>\\ for tape.wav."),
+    ("3b DSAVE with a tape file", dict(raw_keys=["10 PRINT 1", "DSAVE"], no_printer=True, cassette=True, wait_s=20, screen_only=True), "Mystery 3: DSAVE with the same tape file."),
+]
+PROG_BR = ["5 GOTO 17", '8 PRINT "A"', "17 GOSUB 40", "25 END", "30 GOTO 10*A", '40 PRINT "B"', "44 RETURN"]   # irregular numbers (RENUMBER must change them), two fixed branches, one computed branch (line 30, never run)
+RENUMBER_CASES = [   # (name, program, commands, what it shows). The data say: RENUMBER prints the number of COMPUTED branches that cannot be renumbered (`0 COMP BR`); the first reading (compiled branches, see RUN +) was the user's guess of 18/12/2026
+    ("no branches", ["3 PRINT 1", "9 PRINT 2"], ["RENUMBER", "LIST"], "Baseline: irregular numbers, no GOTO or GOSUB: the lines become 10, 20 and the count is 0."),
+    ("fixed and computed branches", PROG_BR, ["LIST", "RENUMBER", "LIST"], "Two fixed branches (GOTO 17, GOSUB 40) and one computed branch (GOTO 10*A): are the fixed targets rewritten, and is the count 1 (computed branches)?"),
+    ("before and after RUN +", PROG_BR, ["LIST", "RENUMBER", "LIST", "RUN +", "LIST", "RENUMBER", "LIST"], "One session: the listing, RENUMBER, the listing, RUN + (converts the branches), the listing, RENUMBER, the listing: the count and the targets before and after the conversion."),
+    ("with an argument", PROG_BR, ["RENUMBER 100", "LIST"], "RENUMBER 100: the first line and the increment are 100 (data of the form)."),
 ]
 ERROR_PROBES = [   # (name, key lines, what it shows); capitals only
     ("plain", ["CARD P2", "", "PRINT 1/0", 'PRINT "B2B-END"'], "Printer on, a division by zero (ERR CODE 8), then the sentinel."),
@@ -106,6 +128,8 @@ def main():
                  "lines": lines, "run": run}
             if machine_readable(exp) and i not in KEYS:
                 c["screen"] = [exp.strip()]
+            if i == 216:   # GOTO to a line that does not exist: ERR CODE 46 as recorded (18/12/2026, Emma 02)
+                c["covers"] = ["error:0:GOTO:E46"]
             if i in ERRORS:
                 c["raw_keys"] = lines + run; c["no_printer"] = True; c["wait_s"] = 15; c["screen_only"] = True
                 c.pop("lines"); c.pop("run")
@@ -114,9 +138,20 @@ def main():
             if i in RESET:
                 c["reset"] = True
             cases.append(c)
+    for k, (name, fields, why) in enumerate(MYSTERIES, start=1):
+        c = {"id": "XM%d %s" % (k, name), "machines": ["box"], "block": "B09-mysteries", "title": "Mystery %s" % name, "description": why + " [observation]"}
+        c.update(fields)
+        cases.append(c)
+    for k, (name, pre, why) in enumerate(COLOUR_CASES, start=1):
+        cases.append({"id": "XC%d COLOUR: %s" % (k, name), "machines": ["box"], "block": "B07-colour", "title": "Colours 1-12: %s" % name,
+                      "description": why + " [observation: screenshot only; no printer, the output is on the screen]",
+                      "raw_keys": pre + COLOUR_PROG + ["RUN"], "no_printer": True, "wait_s": 15, "screen_only": True})
     for k, (name, prog, cmds, why) in enumerate(RENUMBER_CASES, start=1):
         cases.append({"id": "XR%d RENUMBER: %s" % (k, name), "machines": ["box"], "block": "B06-renumber", "title": "RENUMBER: %s" % name,
                       "description": why + " [observation]", "lines": prog, "run": cmds})
+    cases.append({"id": "XR4 RUN+ without a space", "machines": ["box"], "block": "B06-renumber", "title": "RUN+ typed without a space",
+                  "description": "The manual and the examples write `RUN +`; is `RUN+` accepted? No printer: if it is an error the text is on the screen (screenshot). [observation]",
+                  "raw_keys": PROG_BR + ["RUN+", "LIST"], "no_printer": True, "wait_s": 15, "screen_only": True})
     for k, (name, keys, why) in enumerate(ERROR_PROBES, start=1):   # where does the text of an error go? (user, 18/12/2026: printers buffer; an empty line, then closing the channel, flushes)
         c = {"id": "XE%d %s" % (k, name), "machines": ["box"], "block": "B00-errors", "title": "Error text: %s" % name,
              "description": why + " [observation: compare printout with the screenshot; the error is PRINT 1/0, ERR CODE 8; POUT typed directly with the card on hangs the machine, 18/12/2026]", "raw_keys": keys}
@@ -126,13 +161,13 @@ def main():
             c["wait_s"] = 15; c["screen_only"] = True; c["no_printer"] = True
         cases.append(c)
     print("%d cases, %d left out %s" % (len(cases), len(left), left))
-    for block, btitle, bids in BLOCKS + [("B06-renumber", "RENUMBER on programs with and without branches", []), ("B00-errors", "Where the text of an error goes", [])]:
+    for block, btitle, bids in BLOCKS + [("B06-renumber", "RENUMBER on programs with and without branches", []), ("B07-colour", "Colours 1-12 with and without CTONE", []), ("B09-mysteries", "The three open points: error with the printer on, string INPUT, tape file", []), ("B00-errors", "Where the text of an error goes", []), ("B10-retests", "Probes of B08 and B09 that gave no readable answer", []), ("B11-tape", "Tape round trip: PSAVE to PLOAD, DSAVE to DLOAD", []), ("B12-input", "INPUT with a prompt: forms of the separator", []), ("B13-tape2", "DSAVE and DLOAD of an array and of variables set in a program", [])]:
         n = [c for c in cases if c["block"] == block]
         print("  %-14s %2d cases, %2d with an expected result  (%s)" % (block, len(n), sum(1 for c in n if "screen" in c), btitle))
     if dry:
         return 0
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("X")]
+    keep = [c for c in old if not c["id"].startswith("X") or c["id"].startswith(("XB", "XT"))]   # XB cases belong to gen_comx35_coverage_cases.py
     open(PATH + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(keep + cases, indent=1, ensure_ascii=False))
     os.replace(PATH + ".new", PATH)
     print("-> %s (%d cases)" % (PATH, len(keep) + len(cases)))

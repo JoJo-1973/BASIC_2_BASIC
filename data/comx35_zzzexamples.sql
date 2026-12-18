@@ -14,7 +14,7 @@ INSERT INTO example (entry_id, form_id, machine_id, position, title, description
 20 PRINT "A"
 30 PRINT "B"
 RUN +', 'B', 0, NULL, NULL FROM syntax_form f WHERE f.id = 502027;
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) SELECT f.entry_id, f.id, NULL, COALESCE((SELECT MAX(x.position) FROM example x WHERE x.entry_id = f.entry_id), 0) + 1, 'Input a string', 'Input a string.', '10 INPUT "NAME";A$
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) SELECT f.entry_id, f.id, NULL, COALESCE((SELECT MAX(x.position) FROM example x WHERE x.entry_id = f.entry_id), 0) + 1, 'Input a string', 'Input a string.', '10 INPUT "NAME" A$
 20 PRINT A$
 RUN', 'The name typed is printed back.', 0, NULL, NULL FROM syntax_form f WHERE f.id = 502039;
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) SELECT f.entry_id, f.id, NULL, COALESCE((SELECT MAX(x.position) FROM example x WHERE x.entry_id = f.entry_id), 0) + 1, 'Assign a string', 'Assign a string.', '10 LET A$="HELLO"

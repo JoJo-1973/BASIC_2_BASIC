@@ -2516,7 +2516,7 @@ Then Print the whole session to one log and give it to `suite.py dartmouth --com
 
 Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (already verified); 2: FOR...TO...STEP #3 (already verified); 2: FOR...TO...STEP #4 (already verified); 2: STOP #1 (already verified); 2: STOP #2 (already verified); 2: PRINT #1 (already verified); 2: PRINT #2 (already verified); 2: PRINT #3 (already verified); 2: PRINT #4 (already verified)
 
-## Version 3: 71 cases
+## Version 3: 79 cases
 
 | File | Cases |
 |---|---|
@@ -2577,6 +2577,14 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | `3/T391` | U1 IF...THEN line 0 |
 | `3/T392` | U1 IF...THEN line 99999 |
 | `3/T393` | U1 IF...THEN line 100000 |
+| `3/T573` | U4 GO TO line 20000 |
+| `3/T574` | U4 GO TO line 30000 |
+| `3/T575` | U4 GO TO line 32767 |
+| `3/T576` | U4 GO TO line 32768 |
+| `3/T577` | U4 GO TO line 50000 |
+| `3/T578` | U4 GO TO line 65535 |
+| `3/T579` | U4 GO TO line 65536 |
+| `3/T580` | U4 GO TO line 99998 |
 | `3/T394` | U2 relation as a value: = |
 | `3/T395` | U2 relation as a value: <> |
 | `3/T396` | U2 relation as a value: > |
@@ -2651,6 +2659,14 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | T391 | U1 IF...THEN line 0 | IF...THEN with line number 0 (below min) | (observation) | Line number 0 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T392 | U1 IF...THEN line 99999 | IF...THEN with line number 99999 (max) | (observation) | Line number 99999 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T393 | U1 IF...THEN line 100000 | IF...THEN with line number 100000 (above max) | (observation) | Line number 100000 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T573 | U4 GO TO line 20000 | GO TO with line number 20000 (largest accepted) | (observation) | Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T574 | U4 GO TO line 30000 | GO TO with line number 30000 (largest accepted) | (observation) | Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T575 | U4 GO TO line 32767 | GO TO with line number 32767 (largest accepted) | (observation) | Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T576 | U4 GO TO line 32768 | GO TO with line number 32768 (largest accepted) | (observation) | Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T577 | U4 GO TO line 50000 | GO TO with line number 50000 (largest accepted) | (observation) | Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T578 | U4 GO TO line 65535 | GO TO with line number 65535 (largest accepted) | (observation) | Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T579 | U4 GO TO line 65536 | GO TO with line number 65536 (largest accepted) | (observation) | Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T580 | U4 GO TO line 99998 | GO TO with line number 99998 (largest accepted) | (observation) | Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T394 | U2 relation as a value: = | PRINT 1 = 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T395 | U2 relation as a value: <> | PRINT 1 <> 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T396 | U2 relation as a value: > | PRINT 1 > 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
@@ -2839,6 +2855,30 @@ T392
 run
 old
 T393
+run
+old
+T573
+run
+old
+T574
+run
+old
+T575
+run
+old
+T576
+run
+old
+T577
+run
+old
+T578
+run
+old
+T579
+run
+old
+T580
 run
 old
 T394
