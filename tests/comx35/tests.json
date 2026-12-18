@@ -137,6 +137,2409 @@
   "screen_only": true
  },
  {
+  "id": "XB1 limit: CHR$ code",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CHR$ code",
+  "description": "Task 2: CHR$, parameter code: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT CHR$(0)",
+   "PRINT CHR$(-1)",
+   "PRINT CHR$(255)",
+   "PRINT CHR$(256)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CHR$:code:above max",
+   "limit:CHR$:code:below min",
+   "limit:CHR$:code:max",
+   "limit:CHR$:code:min"
+  ]
+ },
+ {
+  "id": "XB2 limit: COLOR color",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: COLOR color",
+  "description": "Task 2: COLOR, parameter color: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "COLOR(1)",
+   "COLOR(0)",
+   "COLOR(12)",
+   "COLOR(13)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:COLOR:color:above max",
+   "limit:COLOR:color:below min",
+   "limit:COLOR:color:max",
+   "limit:COLOR:color:min"
+  ]
+ },
+ {
+  "id": "XB3 limit: CTONE flag",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CTONE flag",
+  "description": "Task 2: CTONE, parameter flag: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CTONE(1)",
+   "CTONE(0)",
+   "CTONE(4)",
+   "CTONE(5)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CTONE:flag:above max",
+   "limit:CTONE:flag:below min",
+   "limit:CTONE:flag:max",
+   "limit:CTONE:flag:min"
+  ]
+ },
+ {
+  "id": "XB4 limit: DIM size_1",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: DIM size_1",
+  "description": "Task 2: DIM, parameter size_1: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(1)",
+   "DIM B(0)",
+   "DIM C(255)",
+   "DIM D(256)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:DIM:size_1:above max",
+   "limit:DIM:size_1:below min",
+   "limit:DIM:size_1:max",
+   "limit:DIM:size_1:min"
+  ]
+ },
+ {
+  "id": "XB5 limit: DIM size_2",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: DIM size_2",
+  "description": "Task 2: DIM, parameter size_2: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(1,1)",
+   "DIM B(1,0)",
+   "DIM C(1,255)",
+   "DIM D(1,256)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:DIM:size_2:above max",
+   "limit:DIM:size_2:below min",
+   "limit:DIM:size_2:max",
+   "limit:DIM:size_2:min"
+  ]
+ },
+ {
+  "id": "XB6 limit: FIXED digits",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: FIXED digits",
+  "description": "Task 2: FIXED, parameter digits: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "FIXED 0",
+   "FIXED -1",
+   "FIXED 6",
+   "FIXED 7",
+   "PRINT PI"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:FIXED:digits:above max",
+   "limit:FIXED:digits:below min",
+   "limit:FIXED:digits:max",
+   "limit:FIXED:digits:min"
+  ]
+ },
+ {
+  "id": "XB7 limit: FORMAT size",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: FORMAT size",
+  "description": "Task 2: FORMAT, parameter size: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "FORMAT 0",
+   "FORMAT -1",
+   "FORMAT 15",
+   "FORMAT 16",
+   "PRINT 12"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:FORMAT:size:above max",
+   "limit:FORMAT:size:below min",
+   "limit:FORMAT:size:max",
+   "limit:FORMAT:size:min"
+  ]
+ },
+ {
+  "id": "XB8 limit: LET subscript",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: LET subscript",
+  "description": "Task 2: LET, parameter subscript: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(255)",
+   "A(0)=1",
+   "A(-1)=1",
+   "A(255)=1",
+   "A(256)=1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:LET:subscript:above max",
+   "limit:LET:subscript:below min",
+   "limit:LET:subscript:max",
+   "limit:LET:subscript:min"
+  ]
+ },
+ {
+  "id": "XB9 limit: MUSIC note",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: MUSIC note",
+  "description": "Task 2: MUSIC, parameter note: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "MUSIC(0,1,1)",
+   "MUSIC(-1,1,1)",
+   "MUSIC(7,1,1)",
+   "MUSIC(8,1,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:MUSIC:note:above max",
+   "limit:MUSIC:note:below min",
+   "limit:MUSIC:note:max",
+   "limit:MUSIC:note:min"
+  ]
+ },
+ {
+  "id": "XB10 limit: MUSIC octave",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: MUSIC octave",
+  "description": "Task 2: MUSIC, parameter octave: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "MUSIC(1,1,1)",
+   "MUSIC(1,0,1)",
+   "MUSIC(1,8,1)",
+   "MUSIC(1,9,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:MUSIC:octave:above max",
+   "limit:MUSIC:octave:below min",
+   "limit:MUSIC:octave:max",
+   "limit:MUSIC:octave:min"
+  ]
+ },
+ {
+  "id": "XB11 limit: MUSIC amplitude",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: MUSIC amplitude",
+  "description": "Task 2: MUSIC, parameter amplitude: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "MUSIC(1,1,0)",
+   "MUSIC(1,1,-1)",
+   "MUSIC(1,1,15)",
+   "MUSIC(1,1,16)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:MUSIC:amplitude:above max",
+   "limit:MUSIC:amplitude:below min",
+   "limit:MUSIC:amplitude:max",
+   "limit:MUSIC:amplitude:min"
+  ]
+ },
+ {
+  "id": "XB12 limit: NOISE range",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: NOISE range",
+  "description": "Task 2: NOISE, parameter range: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NOISE(0,1)",
+   "NOISE(-1,1)",
+   "NOISE(8,1)",
+   "NOISE(9,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:NOISE:range:above max",
+   "limit:NOISE:range:below min",
+   "limit:NOISE:range:max",
+   "limit:NOISE:range:min"
+  ]
+ },
+ {
+  "id": "XB13 limit: NOISE amplitude",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: NOISE amplitude",
+  "description": "Task 2: NOISE, parameter amplitude: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NOISE(1,0)",
+   "NOISE(1,-1)",
+   "NOISE(1,15)",
+   "NOISE(1,16)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:NOISE:amplitude:above max",
+   "limit:NOISE:amplitude:below min",
+   "limit:NOISE:amplitude:max",
+   "limit:NOISE:amplitude:min"
+  ]
+ },
+ {
+  "id": "XB14 limit: POKE address",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: POKE address",
+  "description": "Task 2: POKE, parameter address: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "POKE(@4500,1)",
+   "POKE(-1,1)",
+   "POKE(@FFFF,1)",
+   "POKE(65536,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:POKE:address:above max",
+   "limit:POKE:address:below min",
+   "limit:POKE:address:max",
+   "limit:POKE:address:min"
+  ]
+ },
+ {
+  "id": "XB15 limit: POKE value",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: POKE value",
+  "description": "Task 2: POKE, parameter value: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "POKE(@4500,0)",
+   "POKE(@4500,-1)",
+   "POKE(@4500,255)",
+   "POKE(@4500,256)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:POKE:value:above max",
+   "limit:POKE:value:below min",
+   "limit:POKE:value:max",
+   "limit:POKE:value:min"
+  ]
+ },
+ {
+  "id": "XB16 limit: SCREEN colour",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: SCREEN colour",
+  "description": "Task 2: SCREEN, parameter colour: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "SCREEN(1)",
+   "SCREEN(0)",
+   "SCREEN(8)",
+   "SCREEN(9)",
+   "SCREEN(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:SCREEN:colour:above max",
+   "limit:SCREEN:colour:below min",
+   "limit:SCREEN:colour:max",
+   "limit:SCREEN:colour:min"
+  ]
+ },
+ {
+  "id": "XB17 limit: TAB column",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: TAB column",
+  "description": "Task 2: TAB, parameter column: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT TAB(0);\"X\"",
+   "PRINT TAB(-1);\"X\"",
+   "PRINT TAB(39);\"X\"",
+   "PRINT TAB(40);\"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:TAB:column:above max",
+   "limit:TAB:column:below min",
+   "limit:TAB:column:max",
+   "limit:TAB:column:min"
+  ]
+ },
+ {
+  "id": "XB18 limit: TONE frequency",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: TONE frequency",
+  "description": "Task 2: TONE, parameter frequency: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "TONE(1,1,1)",
+   "TONE(0,1,1)",
+   "TONE(128,1,1)",
+   "TONE(129,1,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:TONE:frequency:above max",
+   "limit:TONE:frequency:below min",
+   "limit:TONE:frequency:max",
+   "limit:TONE:frequency:min"
+  ]
+ },
+ {
+  "id": "XB19 limit: TONE octave",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: TONE octave",
+  "description": "Task 2: TONE, parameter octave: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "TONE(1,1,1)",
+   "TONE(1,0,1)",
+   "TONE(1,8,1)",
+   "TONE(1,9,1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:TONE:octave:above max",
+   "limit:TONE:octave:below min",
+   "limit:TONE:octave:max",
+   "limit:TONE:octave:min"
+  ]
+ },
+ {
+  "id": "XB20 limit: TONE amplitude",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: TONE amplitude",
+  "description": "Task 2: TONE, parameter amplitude: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "TONE(1,1,0)",
+   "TONE(1,1,-1)",
+   "TONE(1,1,15)",
+   "TONE(1,1,16)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:TONE:amplitude:above max",
+   "limit:TONE:amplitude:below min",
+   "limit:TONE:amplitude:max",
+   "limit:TONE:amplitude:min"
+  ]
+ },
+ {
+  "id": "XB21 limit: TRACE flag",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: TRACE flag",
+  "description": "Task 2: TRACE, parameter flag: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "TRACE 1",
+   "TRACE 0",
+   "TRACE 4",
+   "TRACE 5"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:TRACE:flag:above max",
+   "limit:TRACE:flag:below min",
+   "limit:TRACE:flag:max",
+   "limit:TRACE:flag:min"
+  ]
+ },
+ {
+  "id": "XB22 limit: VOLUME level",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: VOLUME level",
+  "description": "Task 2: VOLUME, parameter level: the minimum, one below, the maximum, one above (the recorded limits). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "VOLUME(0)",
+   "VOLUME(-1)",
+   "VOLUME(15)",
+   "VOLUME(16)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:VOLUME:level:above max",
+   "limit:VOLUME:level:below min",
+   "limit:VOLUME:level:max",
+   "limit:VOLUME:level:min"
+  ]
+ },
+ {
+  "id": "XB23 limit: CPOS row min",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS row min",
+  "description": "Task 2: CPOS row, min: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(0,1)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB24 limit: CPOS row below min",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS row below min",
+  "description": "Task 2: CPOS row, below min: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(-1,1)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB25 limit: CPOS row max",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS row max",
+  "description": "Task 2: CPOS row, max: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(23,1)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB26 limit: CPOS row above max",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS row above max",
+  "description": "Task 2: CPOS row, above max: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(24,1)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB27 limit: CPOS column min",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS column min",
+  "description": "Task 2: CPOS column, min: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(1,0)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB28 limit: CPOS column below min",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS column below min",
+  "description": "Task 2: CPOS column, below min: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(1,-1)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB29 limit: CPOS column max",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS column max",
+  "description": "Task 2: CPOS column, max: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(1,39)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB30 limit: CPOS column above max",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "limit: CPOS column above max",
+  "description": "Task 2: CPOS column, above max: where does the X appear, or which error? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLS",
+   "CPOS(1,40)",
+   "PRINT \"X\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB31 return: SGN",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: SGN",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT SGN(-7)",
+   "PRINT SGN(0)",
+   "PRINT SGN(7)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:SGN:range"
+  ]
+ },
+ {
+  "id": "XB32 return: PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: PEEK",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "POKE(@4500,0)",
+   "PRINT PEEK(@4500)",
+   "POKE(@4500,255)",
+   "PRINT PEEK(@4500)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:PEEK:range"
+  ]
+ },
+ {
+  "id": "XB33 return: LEN of a string of 160",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: LEN of a string of 160",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "10 A$=\"0123456789\"",
+   "20 FOR I=1 TO 4",
+   "30 A$=A$+A$",
+   "40 NEXT I",
+   "50 PRINT LEN(A$)",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:LEN:range"
+  ]
+ },
+ {
+  "id": "XB34 return: TAB in an expression",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: TAB in an expression",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1+TAB(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:TAB:expression"
+  ]
+ },
+ {
+  "id": "XB35 return: comparisons 1",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: comparisons 1",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1=1",
+   "PRINT 1=2",
+   "PRINT 1<>1",
+   "PRINT 1<>2"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:<>:range",
+   "return:=:range"
+  ]
+ },
+ {
+  "id": "XB36 return: comparisons 2",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "return: comparisons 2",
+  "description": "Task 3: the value an entry returns at its ends, or that it is an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 2>1",
+   "PRINT 1>2",
+   "PRINT 1<2",
+   "PRINT 2<1",
+   "PRINT 1>=1",
+   "PRINT 1<=0"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "return:<:range",
+   "return:<=:range",
+   "return:>:range",
+   "return:>=:range"
+  ]
+ },
+ {
+  "id": "XB37 error: group 1 (( ) E28, ASC E1, ATN E15, CHR$ E37, COLOR E67)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 1 (( ) E28, ASC E1, ATN E15, CHR$ E37, COLOR E67)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT (1+2",
+   "PRINT ASC(5)",
+   "PRINT ATN(1E38)",
+   "PRINT CHR$()",
+   "COLOR(1,2)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:( ):E28",
+   "error:0:ASC:E01",
+   "error:0:ATN:E15",
+   "error:0:CHR$:E37",
+   "error:0:COLOR:E67"
+  ]
+ },
+ {
+  "id": "XB38 error: group 2 (COS E15, CPOS E29, CTONE E69, DEFINT E4, DIM E2)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 2 (COS E15, CPOS E29, CTONE E69, DEFINT E4, DIM E2)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT COS(1E38)",
+   "CPOS(1)",
+   "CTONE(1,2)",
+   "DEFINT 5",
+   "A(300)=1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB39 error: group 3 (DIM E3, EXIT E10, EXP E15, FIXED E6, FOR...TO...STEP E11)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 3 (DIM E3, EXIT E10, EXP E15, FIXED E6, FOR...TO...STEP E11)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(5)",
+   "DIM B(5)",
+   "EXIT 1",
+   "PRINT EXP(1E38)",
+   "FIXED 99",
+   "FOR I=1 TO 3"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:DIM:E03",
+   "error:0:EXIT:E10",
+   "error:0:EXP:E15",
+   "error:0:FIXED:E06",
+   "error:0:FOR...TO...STEP:E11"
+  ]
+ },
+ {
+  "id": "XB40 error: group 4 (FOR...TO...STEP E12, FORMAT E6, FVAL E1, FVAL E17, GOSUB E46)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 4 (FOR...TO...STEP E12, FORMAT E6, FVAL E1, FVAL E17, GOSUB E46)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "FOR I=1",
+   "FORMAT 99",
+   "PRINT FVAL(\"A\")",
+   "FVAL(\"1\")",
+   "GOSUB 999"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:FOR...TO...STEP:E12",
+   "error:0:FORMAT:E06",
+   "error:0:FVAL:E01",
+   "error:0:FVAL:E17",
+   "error:0:GOSUB:E46"
+  ]
+ },
+ {
+  "id": "XB41 error: group 5 (GOTO E46, IF...THEN E16, IF...THEN E47, INPUT E17, INUM E15)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 5 (GOTO E46, IF...THEN E16, IF...THEN E47, INPUT E17, INUM E15)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "GOTO 999",
+   "IF 1 PRINT 1",
+   "IF 1=1 REM",
+   "INPUT A",
+   "PRINT INUM(1E38)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:GOTO:E46",
+   "error:0:IF...THEN:E16",
+   "error:0:IF...THEN:E47",
+   "error:0:INPUT:E17",
+   "error:0:INUM:E15"
+  ]
+ },
+ {
+  "id": "XB42 error: group 6 (LEN E20, LEN E54, LET E2, LET E21, LET E34)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 6 (LEN E20, LEN E54, LET E2, LET E21, LET E34)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT LEN()",
+   "PRINT LEN(Z$)",
+   "Z(5)=1",
+   "LET =1",
+   "LET A 1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:LEN:E20",
+   "error:0:LEN:E54",
+   "error:0:LET:E02",
+   "error:0:LET:E21",
+   "error:0:LET:E34"
+  ]
+ },
+ {
+  "id": "XB43 error: group 7 (LIST E23, LOG E8, LOG E15, MID$ E25, MOD E49)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 7 (LIST E23, LOG E8, LOG E15, MID$ E25, MOD E49)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "LIST A",
+   "PRINT LOG(-1)",
+   "PRINT LOG(1E38)",
+   "PRINT MID$(A$)",
+   "PRINT MOD(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:LIST:E23",
+   "error:0:LOG:E08",
+   "error:0:LOG:E15",
+   "error:0:MID$:E25",
+   "error:0:MOD:E49"
+  ]
+ },
+ {
+  "id": "XB44 error: group 8 (MUSIC E72, NOISE E71, POKE E29, PRINT E30, RUN E46)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 8 (MUSIC E72, NOISE E71, POKE E29, PRINT E30, RUN E46)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "MUSIC(1,1)",
+   "NOISE(1)",
+   "POKE(1)",
+   "PRINT 1+",
+   "RUN 999"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:MUSIC:E72",
+   "error:0:NOISE:E71",
+   "error:0:POKE:E29",
+   "error:0:PRINT:E30",
+   "error:0:RUN:E46"
+  ]
+ },
+ {
+  "id": "XB45 error: group 9 (SCREEN E68, SHAPE E72, SIN E15, SQR E15, STR$ E9)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 9 (SCREEN E68, SHAPE E72, SIN E15, SQR E15, STR$ E9)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "SCREEN(1,2)",
+   "SHAPE(1)",
+   "PRINT SIN(1E38)",
+   "PRINT SQR(1E38)",
+   "PRINT STR$()"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:SCREEN:E68",
+   "error:0:SHAPE:E72"
+  ]
+ },
+ {
+  "id": "XB46 error: group 10 (TIME E29, TIMOUT E46, TONE E72, VOLUME E70, WAIT E6)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 10 (TIME E29, TIMOUT E46, TONE E72, VOLUME E70, WAIT E6)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "TIME(1,2)",
+   "TIMOUT(1,2)",
+   "TONE(1)",
+   "VOLUME(1,2)",
+   "WAIT(-1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:TIME:E29",
+   "error:0:TIMOUT:E46",
+   "error:0:TONE:E72",
+   "error:0:VOLUME:E70",
+   "error:0:WAIT:E06"
+  ]
+ },
+ {
+  "id": "XB47 error: group 11 (DATA E31, READ E32, READ E18)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 11 (DATA E31, READ E32, READ E18)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DATA 1,,2",
+   "20 READ A",
+   "RUN",
+   "NEW",
+   "10 READ A",
+   "RUN",
+   "NEW",
+   "10 READ 5",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:DATA:E31",
+   "error:0:READ:E18",
+   "error:0:READ:E32"
+  ]
+ },
+ {
+  "id": "XB48 error: group 12 (NEXT E26, EXIT E46)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 12 (NEXT E26, EXIT E46)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 FOR I=1 TO 2",
+   "20 NEXT J",
+   "RUN",
+   "NEW",
+   "10 GOSUB 100",
+   "20 END",
+   "100 EXIT 999",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:EXIT:E46",
+   "error:0:NEXT:E26"
+  ]
+ },
+ {
+  "id": "XB49 error: group 13 (GOSUB E13)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "error: group 13 (GOSUB E13)",
+  "description": "Task 4: one probe per recorded error; the author's guess of what raises it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 GOSUB 10",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:GOSUB:E13"
+  ]
+ },
+ {
+  "id": "XB50 no error: group 1 (* + - / ^)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 1 (* + - / ^)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1E38*1E38",
+   "PRINT 1E38+1E38",
+   "PRINT -1E38-1E38",
+   "PRINT 1/0",
+   "PRINT 0^-1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:*:candidate",
+   "no_errors:+:candidate",
+   "no_errors:-:candidate",
+   "no_errors:/:candidate",
+   "no_errors:^:candidate"
+  ]
+ },
+ {
+  "id": "XB51 no error: group 2 (< > = <> <=)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 2 (< > = <> <=)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1<\"A\"",
+   "PRINT \"A\">1",
+   "PRINT 1=\"A\"",
+   "PRINT 1<>\"A\"",
+   "PRINT 1<=\"A\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:<:candidate",
+   "no_errors:<=:candidate",
+   "no_errors:<>:candidate",
+   "no_errors:=:candidate",
+   "no_errors:>:candidate"
+  ]
+ },
+ {
+  "id": "XB52 no error: group 3 (>= AND OR XOR NOT)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 3 (>= AND OR XOR NOT)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1>=\"A\"",
+   "PRINT \"A\" AND 1",
+   "PRINT 1E10 OR 1",
+   "PRINT -1 XOR 1E10",
+   "PRINT NOT(\"A\")"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:>=:candidate",
+   "no_errors:AND:candidate",
+   "no_errors:NOT:candidate",
+   "no_errors:OR:candidate",
+   "no_errors:XOR:candidate"
+  ]
+ },
+ {
+  "id": "XB53 no error: group 4 (ABS SGN INT FNUM PEEK)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 4 (ABS SGN INT FNUM PEEK)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT ABS(\"A\")",
+   "PRINT SGN(\"A\")",
+   "PRINT INT(1E38)",
+   "PRINT FNUM(1E38)",
+   "PRINT PEEK(65536)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:ABS:candidate",
+   "no_errors:FNUM:candidate",
+   "no_errors:INT:candidate",
+   "no_errors:PEEK:candidate",
+   "no_errors:SGN:candidate"
+  ]
+ },
+ {
+  "id": "XB54 no error: group 5 (MEM PI RND TAB KEY)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 5 (MEM PI RND TAB KEY)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT MEM(1)",
+   "PRINT PI(1)",
+   "PRINT RND(-1)",
+   "PRINT TAB(1)",
+   "PRINT KEY(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:KEY:candidate",
+   "no_errors:MEM:candidate",
+   "no_errors:PI:candidate",
+   "no_errors:RND:candidate",
+   "no_errors:TAB:candidate"
+  ]
+ },
+ {
+  "id": "XB55 no error: group 6 (CLD CLS DEG RAD END)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 6 (CLD CLS DEG RAD END)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CLD 1",
+   "CLS 1",
+   "DEG 1",
+   "RAD 1",
+   "END 1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:CLD:candidate",
+   "no_errors:CLS:marked",
+   "no_errors:DEG:candidate",
+   "no_errors:END:marked",
+   "no_errors:RAD:candidate"
+  ]
+ },
+ {
+  "id": "XB56 no error: group 7 (EOD EOP RESTORE RETURN TRACE)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 7 (EOD EOP RESTORE RETURN TRACE)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "EOD 1",
+   "EOP 1",
+   "RESTORE 999",
+   "RETURN",
+   "TRACE 9"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:EOD:candidate",
+   "no_errors:EOP:candidate",
+   "no_errors:RESTORE:candidate",
+   "no_errors:RETURN:candidate",
+   "no_errors:TRACE:candidate"
+  ]
+ },
+ {
+  "id": "XB57 no error: group 8 (EDIT DEFUS NEW)",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "no error: group 8 (EDIT DEFUS NEW)",
+  "description": "Task 7: try to make the entry fail; an error means it must not be marked no_errors. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "EDIT 9999",
+   "DEFUS 5",
+   "NEW 1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:EDIT:candidate"
+  ]
+ },
+ {
+  "id": "XB58 feature: array base",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: array base",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(3)",
+   "A(0)=1",
+   "A(1)=2",
+   "PRINT A(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:ARRAY_BASE"
+  ]
+ },
+ {
+  "id": "XB59 feature: true and false",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: true and false",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1=1",
+   "PRINT 1=2",
+   "IF 1=1 PRINT 7",
+   "IF 1 PRINT 8"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:FALSE_VALUE",
+   "feature:TRUE_VALUE",
+   "feature:TRUTH_TEST"
+  ]
+ },
+ {
+  "id": "XB60 feature: print zones and separator",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: print zones and separator",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1,2",
+   "PRINT \"A\",\"B\"",
+   "PRINT 1:PRINT 2"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:MULTIPLE_STATEMENTS",
+   "feature:STATEMENT_SEPARATOR",
+   "feature:TAB_ZONE_WIDTH"
+  ]
+ },
+ {
+  "id": "XB61 feature: integer conversion",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: integer conversion",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT INT(2.7)",
+   "PRINT INT(-2.7)",
+   "PRINT INUM(2.5)",
+   "PRINT INUM(-2.5)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:INTEGER_CONVERSION"
+  ]
+ },
+ {
+  "id": "XB62 feature: FOR runs once",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: FOR runs once",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 FOR I=5 TO 1",
+   "20 PRINT \"IN\"",
+   "30 NEXT I",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:FOR_RUNS_ONCE"
+  ]
+ },
+ {
+  "id": "XB63 feature: FOR value after the loop",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: FOR value after the loop",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 FOR I=1 TO 3",
+   "20 NEXT I",
+   "30 PRINT I",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:FOR_VALUE_AFTER_LOOP"
+  ]
+ },
+ {
+  "id": "XB64 feature: FOR step and NEXT without a variable",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: FOR step and NEXT without a variable",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 FOR I=3 TO 1 STEP -1",
+   "20 PRINT I",
+   "30 NEXT",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:FOR_STEP",
+   "feature:NEXT_VARIABLE"
+  ]
+ },
+ {
+  "id": "XB65 feature: LET optional and default type",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: LET optional and default type",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=5",
+   "PRINT A",
+   "PRINT 7/2"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:DEFAULT_NUMERIC_TYPE",
+   "feature:LET"
+  ]
+ },
+ {
+  "id": "XB66 feature: integer variables and mixed modes",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: integer variables and mixed modes",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DEFINT B",
+   "B=7/2",
+   "PRINT B",
+   "PRINT B+0.5"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:MIXED_NUMERIC_MODES",
+   "feature:TYPE_DECLARATION"
+  ]
+ },
+ {
+  "id": "XB67 feature: relational signs",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: relational signs",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "IF 2>=1 PRINT \"A\"",
+   "IF 2=>1 PRINT \"B\"",
+   "IF 1<>2 PRINT \"C\"",
+   "IF 1><2 PRINT \"D\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:RELATIONAL_COMPOUND",
+   "feature:RELATIONAL_REVERSED"
+  ]
+ },
+ {
+  "id": "XB68 feature: line numbers",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "feature: line numbers",
+  "description": "Task 5: does the behaviour match the recorded answer? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "65534 PRINT 1",
+   "65535 PRINT 2",
+   "LIST"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XB69 type: FLOAT range",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: FLOAT range",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1.7E38",
+   "PRINT 1.8E38",
+   "PRINT -1.7E38",
+   "PRINT 1E38*10"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "type:FLOAT:range"
+  ]
+ },
+ {
+  "id": "XB70 type: FLOAT precision",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: FLOAT precision",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1/3",
+   "PRINT 0.1+0.2",
+   "PRINT 1234567.89",
+   "PRINT 16777217"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "type:FLOAT:bcd",
+   "type:FLOAT:precision"
+  ]
+ },
+ {
+  "id": "XB71 type: INT32",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: INT32",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DEFINT A",
+   "A=2147483647",
+   "PRINT A",
+   "A=2147483648",
+   "PRINT A"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "type:INT32:bcd",
+   "type:INT32:precision",
+   "type:INT32:range",
+   "type:INT32:width"
+  ]
+ },
+ {
+  "id": "XB72 type: variable names",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: variable names",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "AB=1",
+   "PRINT A",
+   "A$=\"X\"",
+   "AB$=\"Y\"",
+   "PRINT A$"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "type:STRING:suffix",
+   "variable:FLOAT_VARIABLE:name",
+   "variable:STRING_VARIABLE:name"
+  ]
+ },
+ {
+  "id": "XB73 type: array indices",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: array indices",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(2,2)",
+   "A(2,2)=5",
+   "PRINT A(2,2)",
+   "DIM B$(3)",
+   "B$(3)=\"Z\"",
+   "PRINT B$(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "variable:FLOAT_ARRAY:index",
+   "variable:STRING_ARRAY:index"
+  ]
+ },
+ {
+  "id": "XB74 type: conversions",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: conversions",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT INT(-2.5)",
+   "PRINT INUM(-2.5)",
+   "PRINT FNUM(2.5)",
+   "PRINT ASC(\"A\")",
+   "PRINT CHR$(66)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "conversion:ASC:STRING_DYNAMIC:SINGLE",
+   "conversion:CHR$:SINGLE:STRING_DYNAMIC",
+   "conversion:FNUM:SINGLE:SINGLE",
+   "conversion:INT:SINGLE:SINGLE",
+   "conversion:INUM:SINGLE:LONG"
+  ]
+ },
+ {
+  "id": "XB75 type: conversions 2 and parameters",
+  "machines": [
+   "box"
+  ],
+  "block": "B08-coverage",
+  "title": "type: conversions 2 and parameters",
+  "description": "Task 10: types, variables, parameters and conversions of the formal model. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT FVAL(\"12\")",
+   "PRINT STR$(12.5)",
+   "PRINT LEN(\"A\"+\"B\")",
+   "PRINT ABS(2+3)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "conversion:FVAL:STRING_DYNAMIC:SINGLE",
+   "conversion:STR$:SINGLE:STRING_DYNAMIC",
+   "parameter:NUM_EXPR:accepts",
+   "parameter:STR_EXPR:accepts"
+  ]
+ },
+ {
+  "id": "XT1 CPOS row (0,1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS row (0,1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (0,1) with column 1, or column (0,1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(0,1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:row:min"
+  ]
+ },
+ {
+  "id": "XT2 CPOS row (-1,1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS row (-1,1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (-1,1) with column 1, or column (-1,1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(-1,1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:row:below min"
+  ]
+ },
+ {
+  "id": "XT3 CPOS row (23,1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS row (23,1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (23,1) with column 1, or column (23,1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(23,1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:row:max"
+  ]
+ },
+ {
+  "id": "XT4 CPOS row (24,1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS row (24,1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (24,1) with column 1, or column (24,1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(24,1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:row:above max"
+  ]
+ },
+ {
+  "id": "XT5 CPOS row (1,1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS row (1,1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (1,1) with column 1, or column (1,1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(1,1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT6 CPOS column (1,0)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS column (1,0)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (1,0) with column 1, or column (1,0) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(1,0)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:column:min"
+  ]
+ },
+ {
+  "id": "XT7 CPOS column (1,-1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS column (1,-1)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (1,-1) with column 1, or column (1,-1) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(1,-1)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:column:below min"
+  ]
+ },
+ {
+  "id": "XT8 CPOS column (1,39)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS column (1,39)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (1,39) with column 1, or column (1,39) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(1,39)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:column:max"
+  ]
+ },
+ {
+  "id": "XT9 CPOS column (1,40)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS column (1,40)",
+  "description": "Where does the X appear (row 0 is the top row)? Row (1,40) with column 1, or column (1,40) with row 1. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 CLS",
+   "20 CPOS(1,40)",
+   "30 PRINT \"X\"",
+   "40 GOTO 40",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "limit:CPOS:column:above max"
+  ]
+ },
+ {
+  "id": "XT10 COS(1E38)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "COS(1E38)",
+  "description": "The first probe of B08 group 2 left the machine busy for more than 15 s: wait 60 s. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT COS(1E38)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [
+   "error:0:COS:E15"
+  ]
+ },
+ {
+  "id": "XT11 SIN(1E38)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "SIN(1E38)",
+  "description": "Same for SIN. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT SIN(1E38)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [
+   "error:0:SIN:E15"
+  ]
+ },
+ {
+  "id": "XT12 SQR(1E38)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "SQR(1E38)",
+  "description": "Was behind SIN in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT SQR(1E38)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:SQR:E15"
+  ]
+ },
+ {
+  "id": "XT13 STR$()",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "STR$()",
+  "description": "Was behind SIN in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT STR$()"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:STR$:E09"
+  ]
+ },
+ {
+  "id": "XT14 CPOS(1)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CPOS(1)",
+  "description": "Was behind COS in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:CPOS:E29"
+  ]
+ },
+ {
+  "id": "XT15 CTONE(1,2)",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "CTONE(1,2)",
+  "description": "Was behind COS in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CTONE(1,2)"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:CTONE:E69"
+  ]
+ },
+ {
+  "id": "XT16 DEFINT 5",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "DEFINT 5",
+  "description": "Was behind COS in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DEFINT 5"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:DEFINT:E04"
+  ]
+ },
+ {
+  "id": "XT17 A(300)=1",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "A(300)=1",
+  "description": "Was behind COS in B08 (an array that is not dimensioned, index 300). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A(300)=1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "error:0:DIM:E02"
+  ]
+ },
+ {
+  "id": "XT18 EDIT 9999 alone",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "EDIT 9999 alone",
+  "description": "In B08 the editor swallowed DEFUS and NEW: what does EDIT of a missing line show? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "EDIT 9999"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT19 DEFUS 5",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "DEFUS 5",
+  "description": "Was behind EDIT in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DEFUS 5"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:DEFUS:candidate"
+  ]
+ },
+ {
+  "id": "XT20 NEW 1",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "NEW 1",
+  "description": "Was behind EDIT in B08. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW 1"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "no_errors:NEW:marked"
+  ]
+ },
+ {
+  "id": "XT21 line 65534",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "line 65534",
+  "description": "Highest line numbers, one line at a time (B08 was garbled). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "65534 PRINT 1",
+   "LIST"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": [
+   "feature:LINE_NUMBERS"
+  ]
+ },
+ {
+  "id": "XT22 line 65535",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "line 65535",
+  "description": "Highest line number. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "65535 PRINT 2",
+   "LIST"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT23 line 65536",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "line 65536",
+  "description": "One above. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "65536 PRINT 3",
+   "LIST"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT24 GOSUB recursion",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "GOSUB recursion",
+  "description": "B08 showed no error in 15 s (E13 expected): wait 60 s. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 GOSUB 10",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT25 LET with @ and four digits",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "LET with @ and four digits",
+  "description": "B09: LET C=@1F3 gave ERR CODE 27; does @01F3 work? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "LET C=@01F3",
+   "PRINT C"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT26 PRINT @1F3",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "PRINT @1F3",
+  "description": "Same prefix in PRINT, three digits. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT @1F3"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT27 PRINT @01F3",
+  "machines": [
+   "box"
+  ],
+  "block": "B10-retests",
+  "title": "PRINT @01F3",
+  "description": "Same prefix in PRINT, four digits. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT @01F3"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT28 PLOAD of the tape of C241",
+  "machines": [
+   "box"
+  ],
+  "block": "B11-tape",
+  "title": "PLOAD of the tape of C241",
+  "description": "C241 saved `10 PRINT 1` with PSAVE: does PLOAD bring it back (LIST, RUN)? Do not run C241 again before this case. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "PLOAD",
+   "LIST",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 40,
+  "screen_only": true,
+  "covers": [],
+  "cassette_dir": "C241"
+ },
+ {
+  "id": "XT29 DSAVE with variables",
+  "machines": [
+   "box"
+  ],
+  "block": "B11-tape",
+  "title": "DSAVE with variables",
+  "description": "Saves two variables to a tape file in the folder of the case. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=5",
+   "B=7",
+   "DSAVE"
+  ],
+  "no_printer": true,
+  "wait_s": 40,
+  "screen_only": true,
+  "covers": [],
+  "cassette": true
+ },
+ {
+  "id": "XT30 DLOAD of the tape of the DSAVE case",
+  "machines": [
+   "box"
+  ],
+  "block": "B11-tape",
+  "title": "DLOAD of the tape of the DSAVE case",
+  "description": "A is 0 before DLOAD; are A=5 and B=7 back after it? Do not run C244 again before this case. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT A",
+   "DLOAD",
+   "PRINT A,B"
+  ],
+  "no_printer": true,
+  "wait_s": 40,
+  "screen_only": true,
+  "covers": [],
+  "cassette_dir": "C244"
+ },
+ {
+  "id": "XT31 INPUT prompt without a separator",
+  "machines": [
+   "box"
+  ],
+  "block": "B12-input",
+  "title": "INPUT prompt without a separator",
+  "description": "The example of the manual written as `INPUT \"NAME\" A$`: prompt, answer JOHN, then PRINT A$. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 INPUT \"NAME\" A$",
+   "20 PRINT A$",
+   "RUN",
+   "JOHN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT32 INPUT prompt with a comma",
+  "machines": [
+   "box"
+  ],
+  "block": "B12-input",
+  "title": "INPUT prompt with a comma",
+  "description": "The same with a comma after the prompt. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 INPUT \"NAME\",A$",
+   "20 PRINT A$",
+   "RUN",
+   "JOHN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XT33 DSAVE of an array",
+  "machines": [
+   "box"
+  ],
+  "block": "B13-tape2",
+  "title": "DSAVE of an array",
+  "description": "C245: DLOAD left A and B at 0. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM A(2)",
+   "A(1)=5",
+   "A(2)=7",
+   "DSAVE"
+  ],
+  "no_printer": true,
+  "wait_s": 40,
+  "screen_only": true,
+  "covers": [],
+  "cassette": true
+ },
+ {
+  "id": "XT34 DSAVE of variables set by a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B13-tape2",
+  "title": "DSAVE of variables set by a program",
+  "description": "C245: DLOAD left A and B at 0. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 A=5",
+   "20 B=7",
+   "30 DSAVE",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 40,
+  "screen_only": true,
+  "covers": [],
+  "cassette": true
+ },
+ {
   "id": "X250 ABS",
   "machines": [
    "box"
@@ -207,13 +2610,13 @@
   ],
   "block": "B01-functions",
   "title": "ATN: Arctangent",
-  "description": "Example 254 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 0.785398 [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 254 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: .785399 [observation unless `screen` is set: report what the machine prints]",
   "lines": [],
   "run": [
    "PRINT ATN(1)"
   ],
   "screen": [
-   "0.785398"
+   ".785399"
   ]
  },
  {
@@ -223,13 +2626,13 @@
   ],
   "block": "B01-functions",
   "title": "EXP: e squared",
-  "description": "Example 255 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 7.3891 [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 255 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 7.38906 [observation unless `screen` is set: report what the machine prints]",
   "lines": [],
   "run": [
    "PRINT EXP(6/3)"
   ],
   "screen": [
-   "7.3891"
+   "7.38906"
   ]
  },
  {
@@ -410,13 +2813,16 @@
   ],
   "block": "B01-functions",
   "title": "FVAL: Evaluate a string",
-  "description": "Example 269 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 269 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 6 [observation unless `screen` is set: report what the machine prints]",
   "lines": [
-   "1 LET A$=\"2*3\"",
-   "10 PRINT FVAL(A$)"
+   "10 LET A$=\"2*3\"",
+   "20 PRINT FVAL(A$)"
   ],
   "run": [
    "RUN"
+  ],
+  "screen": [
+   "6"
   ]
  },
  {
@@ -596,13 +3002,13 @@
   ],
   "block": "B02-operators",
   "title": "^: Power",
-  "description": "Example 282 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 8 [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 282 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 7.99999 [observation unless `screen` is set: report what the machine prints]",
   "lines": [],
   "run": [
    "PRINT 2^3"
   ],
   "screen": [
-   "8"
+   "7.99999"
   ]
  },
  {
@@ -660,10 +3066,13 @@
   ],
   "block": "B02-operators",
   "title": "NOT: Logical NOT",
-  "description": "Example 286 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 286 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 255 [observation unless `screen` is set: report what the machine prints]",
   "lines": [],
   "run": [
    "PRINT NOT(0)"
+  ],
+  "screen": [
+   "255"
   ]
  },
  {
@@ -1009,7 +3418,7 @@
   ],
   "block": "B03-programs",
   "title": "RESTORE: Read again",
-  "description": "Example 246 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 5 5 [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 246 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 55 [observation unless `screen` is set: report what the machine prints]",
   "lines": [
    "10 READ A",
    "20 RESTORE",
@@ -1019,6 +3428,9 @@
   ],
   "run": [
    "RUN"
+  ],
+  "screen": [
+   "55"
   ]
  },
  {
@@ -1136,7 +3548,7 @@
   "title": "INPUT: Input a string",
   "description": "Example 353 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: The name typed is printed back. [observation unless `screen` is set: report what the machine prints]",
   "lines": [
-   "10 INPUT \"NAME\";A$",
+   "10 INPUT \"NAME\" A$",
    "20 PRINT A$"
   ],
   "run": [
@@ -1187,6 +3599,9 @@
   "block": "B04-commands",
   "title": "GOTO: Computed branch",
   "description": "Example 216 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "covers": [
+   "error:0:GOTO:E46"
+  ],
   "raw_keys": [
    "GOTO 100*(A-B)"
   ],
@@ -1495,10 +3910,13 @@
   ],
   "block": "B05-hardware",
   "title": "PEEK: Read a byte",
-  "description": "Example 265 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: none [observation unless `screen` is set: report what the machine prints]",
+  "description": "Example 265 of the database (layer COMX35_V100_core), typed as it stands. Expected result recorded: 80 [observation unless `screen` is set: report what the machine prints]",
   "lines": [],
   "run": [
    "PRINT PEEK(@4200)"
+  ],
+  "screen": [
+   "80"
   ]
  },
  {
@@ -1800,16 +4218,302 @@
   "screen_only": true
  },
  {
+  "id": "XM1 1a error with printer and TV (CARD P4)",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 1a error with printer and TV (CARD P4)",
+  "description": "Mystery 1: PRINT 1/0 with the printer on (CARD P4: printer and TV): does the error text reach the screen and the file? [observation]",
+  "raw_keys": [
+   "CARD P4",
+   "",
+   "PRINT 1/0",
+   "PRINT \"B2B-END\""
+  ],
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM2 1b other error with the printer on",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 1b other error with the printer on",
+  "description": "Mystery 1: GOTO 999 (ERR CODE 46) with the printer on: the machine goes on (C071) or stops like PRINT 1/0 (C114)? [observation]",
+  "raw_keys": [
+   "CARD P2",
+   "",
+   "GOTO 999",
+   "PRINT \"B2B-END\""
+  ],
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM3 1c PRINT 1/0 and four empty lines",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 1c PRINT 1/0 and four empty lines",
+  "description": "Mystery 1: PRINT 1/0 with the printer on and four empty lines after it (as after a reset). [observation]",
+  "raw_keys": [
+   "CARD P2",
+   "",
+   "PRINT 1/0",
+   "",
+   "",
+   "",
+   "",
+   "PRINT \"B2B-END\""
+  ],
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM4 2a string INPUT, no printer",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 2a string INPUT, no printer",
+  "description": "Mystery 2: INPUT of a string with the printer off: does the program go on after JOHN? [observation]",
+  "raw_keys": [
+   "10 INPUT A$",
+   "20 PRINT A$",
+   "RUN",
+   "JOHN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XM5 2b string INPUT in quotes, no printer",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 2b string INPUT in quotes, no printer",
+  "description": "Mystery 2: the same with the answer in quotes. [observation]",
+  "raw_keys": [
+   "10 INPUT A$",
+   "20 PRINT A$",
+   "RUN",
+   "\"JOHN\""
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XM6 2c string INPUT with a prompt, no printer",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 2c string INPUT with a prompt, no printer",
+  "description": "Mystery 2: the example of the data (prompt NAME) with the printer off. [observation]",
+  "raw_keys": [
+   "10 INPUT \"NAME\";A$",
+   "20 PRINT A$",
+   "RUN",
+   "JOHN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XM7 2d string INPUT, printer on",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 2d string INPUT, printer on",
+  "description": "Mystery 2: the same program with the printer on (30 s timeout if it hangs). [observation]",
+  "lines": [
+   "10 INPUT A$",
+   "20 PRINT A$"
+  ],
+  "run": [
+   "RUN",
+   "JOHN"
+  ]
+ },
+ {
+  "id": "XM8 4a LET with # alone",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 4a LET with # alone",
+  "description": "Reply of comx35 18/12/2026: LET B=#F8 on its own line: which part of the manual example gives ERR CODE 27? [observation]",
+  "raw_keys": [
+   "LET B=#F8",
+   "PRINT B"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XM9 4b LET with @ alone",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 4b LET with @ alone",
+  "description": "Reply of comx35 18/12/2026: LET C=@1F3 on its own line. [observation]",
+  "raw_keys": [
+   "LET C=@1F3",
+   "PRINT C"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XM10 3c PSAVE with a tape directory only",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 3c PSAVE with a tape directory only",
+  "description": "Mystery 3: 18/12/2026 PSAVE with <dirname> and <filename> restarts the machine (banner again, no tape.wav). Only <dirname>. [observation]",
+  "raw_keys": [
+   "10 PRINT 1",
+   "PSAVE"
+  ],
+  "no_printer": true,
+  "cassette": "dir",
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM11 3d PSAVE with a tape file name only",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 3d PSAVE with a tape file name only",
+  "description": "Mystery 3: only <filename> (tape.wav), no <dirname>. [observation]",
+  "raw_keys": [
+   "10 PRINT 1",
+   "PSAVE"
+  ],
+  "no_printer": true,
+  "cassette": "file",
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM12 3a PSAVE with a tape file",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 3a PSAVE with a tape file",
+  "description": "Mystery 3: PSAVE with <dirname> and <filename> in the <cassette> element: no file dialog? Look in work\\emma\\data\\Comx\\b2b\\run\\<case>\\ for tape.wav. [observation]",
+  "raw_keys": [
+   "10 PRINT 1",
+   "PSAVE"
+  ],
+  "no_printer": true,
+  "cassette": true,
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XM13 3b DSAVE with a tape file",
+  "machines": [
+   "box"
+  ],
+  "block": "B09-mysteries",
+  "title": "Mystery 3b DSAVE with a tape file",
+  "description": "Mystery 3: DSAVE with the same tape file. [observation]",
+  "raw_keys": [
+   "10 PRINT 1",
+   "DSAVE"
+  ],
+  "no_printer": true,
+  "cassette": true,
+  "wait_s": 20,
+  "screen_only": true
+ },
+ {
+  "id": "XC1 COLOUR: CTONE off",
+  "machines": [
+   "box"
+  ],
+  "block": "B07-colour",
+  "title": "Colours 1-12: CTONE off",
+  "description": "Reference: the twelve colours of COLOR(I), one line each, with the default background and no tone effect. [observation: screenshot only; no printer, the output is on the screen]",
+  "raw_keys": [
+   "10 FOR I=1 TO 12",
+   "20 COLOR(I)",
+   "30 PRINT \"COLOUR\";I",
+   "40 NEXT I",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XC2 COLOUR: CTONE on",
+  "machines": [
+   "box"
+  ],
+  "block": "B07-colour",
+  "title": "Colours 1-12: CTONE on",
+  "description": "The same twelve lines after CTONE(1): in this mode the colour is a luminance of a single hue (INFERRED); do the twelve lines differ? [observation: screenshot only; no printer, the output is on the screen]",
+  "raw_keys": [
+   "CTONE(1)",
+   "10 FOR I=1 TO 12",
+   "20 COLOR(I)",
+   "30 PRINT \"COLOUR\";I",
+   "40 NEXT I",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
+  "id": "XC3 COLOUR: CTONE on, background 5",
+  "machines": [
+   "box"
+  ],
+  "block": "B07-colour",
+  "title": "Colours 1-12: CTONE on, background 5",
+  "description": "CTONE(1) and a different background: SCREEN(5); is each line visible against it? [observation: screenshot only; no printer, the output is on the screen]",
+  "raw_keys": [
+   "CTONE(1)",
+   "SCREEN(5)",
+   "10 FOR I=1 TO 12",
+   "20 COLOR(I)",
+   "30 PRINT \"COLOUR\";I",
+   "40 NEXT I",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
+ },
+ {
   "id": "XR1 RENUMBER: no branches",
   "machines": [
    "box"
   ],
   "block": "B06-renumber",
   "title": "RENUMBER: no branches",
-  "description": "Baseline: RENUMBER on a program with no GOTO or GOSUB (B04 gave `0 COMP BR`). [observation]",
+  "description": "Baseline: irregular numbers, no GOTO or GOSUB: the lines become 10, 20 and the count is 0. [observation]",
   "lines": [
-   "10 PRINT 1",
-   "20 PRINT 2"
+   "3 PRINT 1",
+   "9 PRINT 2"
   ],
   "run": [
    "RENUMBER",
@@ -1817,47 +4521,99 @@
   ]
  },
  {
-  "id": "XR2 RENUMBER: two branches",
+  "id": "XR2 RENUMBER: fixed and computed branches",
   "machines": [
    "box"
   ],
   "block": "B06-renumber",
-  "title": "RENUMBER: two branches",
-  "description": "RENUMBER on a program with a GOTO and a GOSUB: does the count change (2 COMP BR?) and are the targets rewritten in the listing? [observation]",
+  "title": "RENUMBER: fixed and computed branches",
+  "description": "Two fixed branches (GOTO 17, GOSUB 40) and one computed branch (GOTO 10*A): are the fixed targets rewritten, and is the count 1 (computed branches)? [observation]",
   "lines": [
-   "10 GOTO 30",
-   "20 PRINT \"A\"",
-   "30 GOSUB 50",
-   "40 END",
-   "50 PRINT \"B\"",
-   "60 RETURN"
+   "5 GOTO 17",
+   "8 PRINT \"A\"",
+   "17 GOSUB 40",
+   "25 END",
+   "30 GOTO 10*A",
+   "40 PRINT \"B\"",
+   "44 RETURN"
   ],
   "run": [
+   "LIST",
    "RENUMBER",
    "LIST"
   ]
  },
  {
-  "id": "XR3 RENUMBER: after RUN +",
+  "id": "XR3 RENUMBER: before and after RUN +",
   "machines": [
    "box"
   ],
   "block": "B06-renumber",
-  "title": "RENUMBER: after RUN +",
-  "description": "RUN + converts the branches first; then RENUMBER: the count after the conversion. [observation]",
+  "title": "RENUMBER: before and after RUN +",
+  "description": "One session: the listing, RENUMBER, the listing, RUN + (converts the branches), the listing, RENUMBER, the listing: the count and the targets before and after the conversion. [observation]",
   "lines": [
-   "10 GOTO 30",
-   "20 PRINT \"A\"",
-   "30 GOSUB 50",
-   "40 END",
-   "50 PRINT \"B\"",
-   "60 RETURN"
+   "5 GOTO 17",
+   "8 PRINT \"A\"",
+   "17 GOSUB 40",
+   "25 END",
+   "30 GOTO 10*A",
+   "40 PRINT \"B\"",
+   "44 RETURN"
   ],
   "run": [
+   "LIST",
+   "RENUMBER",
+   "LIST",
    "RUN +",
+   "LIST",
    "RENUMBER",
    "LIST"
   ]
+ },
+ {
+  "id": "XR4 RENUMBER: with an argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B06-renumber",
+  "title": "RENUMBER: with an argument",
+  "description": "RENUMBER 100: the first line and the increment are 100 (data of the form). [observation]",
+  "lines": [
+   "5 GOTO 17",
+   "8 PRINT \"A\"",
+   "17 GOSUB 40",
+   "25 END",
+   "30 GOTO 10*A",
+   "40 PRINT \"B\"",
+   "44 RETURN"
+  ],
+  "run": [
+   "RENUMBER 100",
+   "LIST"
+  ]
+ },
+ {
+  "id": "XR4 RUN+ without a space",
+  "machines": [
+   "box"
+  ],
+  "block": "B06-renumber",
+  "title": "RUN+ typed without a space",
+  "description": "The manual and the examples write `RUN +`; is `RUN+` accepted? No printer: if it is an error the text is on the screen (screenshot). [observation]",
+  "raw_keys": [
+   "5 GOTO 17",
+   "8 PRINT \"A\"",
+   "17 GOSUB 40",
+   "25 END",
+   "30 GOTO 10*A",
+   "40 PRINT \"B\"",
+   "44 RETURN",
+   "RUN+",
+   "LIST"
+  ],
+  "no_printer": true,
+  "wait_s": 15,
+  "screen_only": true
  },
  {
   "id": "XE1 plain",

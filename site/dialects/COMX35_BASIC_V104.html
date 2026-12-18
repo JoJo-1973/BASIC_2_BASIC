@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.04 (High Speed Direct Connect) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797594434">
-<script src="../static/theme.js?v=1797594434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797606434">
+<script src="../static/theme.js?v=1797606434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,7 +53,7 @@
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#colors" data-panel>Color codes</a><a class="optional" href="#notes" data-panel>Musical notes</a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V104-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>901</small></a></div>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V104-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>924</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -340,10 +340,10 @@
 </td>
     <td>Plays a continuous tone: frequency step (128 steps), octave 1-8, amplitude.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
-  <tr data-text="TOUT Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces it with `USB` and the 1.04 ROM with `BAUD`." data-entry="501084">
+  <tr data-text="TOUT Has no visible effect when typed as a direct command on the bare machine; with the printer card switched on, the output that follows goes to the screen (TESTED). In a program line it hangs the machine. The Superboard replaces it with `USB` and the 1.04 ROM with `BAUD`." data-entry="501084">
     <td class="name"><a href="../entries/TOUT-501084.html">TOUT</a>
 </td>
-    <td>Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces it with <code>USB</code> and the 1.04 ROM with <code>BAUD</code>.</td>
+    <td>Has no visible effect when typed as a direct command on the bare machine; with the printer card switched on, the output that follows goes to the screen (TESTED). In a program line it hangs the machine. The Superboard replaces it with <code>USB</code> and the 1.04 ROM with <code>BAUD</code>.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="TRACE With a non-zero value every executed line prints TR (line number); zero turns the trace off." data-entry="501023">
     <td class="name"><a href="../entries/TRACE-501023.html">TRACE</a>
@@ -1513,11 +1513,11 @@
   <tr><td>Floating point</td><td></td>
       <td>real</td>
       <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet. Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
+      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet. The largest value is 1.7E38 (printed .17E+39); 1.8E38 gives error 15. Six digits are printed and the number is cut, not rounded, and a number below 1 is printed without the zero before the point (TESTED on the Emma 02). Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
   <tr><td>Integer</td><td></td>
       <td>integer</td>
       <td class="nowrap">[-2.14748e+09, 2.14748e+09]</td>
-      <td>exact</td><td class="num">4</td><td>32-bit signed integers; a number typed without a decimal point or exponent is an integer (manual 5.2). Four bytes per array element (manual 3.x).</td></tr>
+      <td>exact</td><td class="num">4</td><td>32-bit signed integers; a number typed without a decimal point or exponent is an integer (manual 5.2). Four bytes per array element (manual 3.x). The largest value is 2147483647; the next number gives error 44 (TESTED on the Emma 02).</td></tr>
   <tr><td>String</td><td><code>$</code></td>
       <td>string</td>
       <td class="nowrap">max 127 characters</td>
@@ -1540,13 +1540,13 @@
       <td>hexadecimal</td><td></td><td class="num">8</td>
       <td><a href="#tokens" data-panel title="8-bit hexadecimal constant"><code>$E2</code></a> <small>8-bit hexadecimal constant</small></td>
       <td></td>
-      <td>Manual 5.2-5.3: #F8. Digits limit and letter case not tested.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+      <td>Manual 5.2-5.3: #F8. Tested on the Emma 02: <code>LET B=#F8</code> gives 248. Letter case not tested.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr><td>Numeric expression <small>expression</small></td>
       <td class="nowrap"><code>@<i>digits</i></code> <small>optional</small></td>
-      <td>hexadecimal</td><td></td><td class="num">16</td>
+      <td>hexadecimal</td><td>4</td><td class="num">16</td>
       <td><a href="#tokens" data-panel title="16-bit hexadecimal constant"><code>$D0</code></a> <small>16-bit hexadecimal constant</small></td>
       <td></td>
-      <td>Manual: @1F3, @1F23. Digits limit and letter case not tested.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
+      <td>Manual: @1F3, @1F23. Tested on the Emma 02: <code>@1F3</code> gives error 27 and <code>@01F3</code> is accepted, so four digits are needed.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -12920,8 +12920,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797594434"></script>
-<script src="../static/search.js?v=1797594434"></script>
-<script src="../static/dialect.js?v=1797594434"></script>
+<script src="../static/search_index.js?v=1797606434"></script>
+<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/dialect.js?v=1797606434"></script>
 </body>
 </html>

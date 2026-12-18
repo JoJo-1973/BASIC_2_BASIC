@@ -1,0 +1,12 @@
+B09-mysteries - COMX-35 BASIC V1.00, Emma 02, box. Read 18/12/2026 from the screenshots and printer files. All INFERRED.
+1 ERROR WITH THE PRINTER ON
+- C203 (CARD P2, PRINT 1/0, four empty lines): the machine does not answer; the printer file ends at "PRINT 1/0"; the next lines are never typed.
+- C201 (CARD P4 = printer and TV, PRINT 1/0): the machine answers afterwards (a following command, damaged by lost keys, gives ERR CODE 21), so it does NOT stop; but the text of the error is not on the screen nor in the printer file. C202 (CARD P2, GOTO 999): the machine answers; the first keys after the error are lost (ERR CODE 21 on the damaged command), the error text is on neither. So: PRINT 1/0 with CARD P2 stops, with CARD P4 it does not; the cause needs the debugger (case C203).
+2 STRING INPUT (resolved)
+- INPUT A$ then JOHN: works with the printer off (C204: ?JOHN / JOHN), with the answer in quotes (C205: ?"JOHN" / "JOHN"), and with the printer on (C207: printer file ?JOHN, JOHN, READY).
+- INPUT "NAME";A$ gives ERR CODE 21 AT LINE 10 after the prompt NAME? and the answer (C206). The manual's form with a prompt is not accepted; the earlier "hang" was this error with the printer on (the printer goes off, the text is lost).
+3 PSAVE / DSAVE (rerun 18/12/2026 after the generator was fixed; C210 and C211 are void)
+- C239 (<cassette> with only <dirname>): the file selector of the operating system opens and waits for a .wav file (user).
+- C240 (only <filename>tape.wav</filename>), C241 (PSAVE, <dirname> and <filename>), C242 (DSAVE, both): no selector; the machine pauses 5-6 s (user), then prints READY. A tape.wav is written: C241 1279140 bytes, mono, 16 bit, 22050 Hz, 29.0 s; C242 1120738 bytes, 25.4 s; C240 the same size as C241 in the default folder data\Comx of the private copy (no <dirname>). So with a file name in the <cassette> element PSAVE and DSAVE save to the tape file without a dialog; without a name the dialog opens. The pause is the writing of the tape (Emma runs it faster than 29 s). Not read: the content of the .wav (a PLOAD of it would show whether it holds the program).
+4 LET with # and @
+- LET B=#F8 then PRINT B: 248 (C208). LET C=@1F3: ERR CODE 27 (C209); see B10: @ needs four hex digits.

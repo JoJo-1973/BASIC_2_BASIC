@@ -1784,16 +1784,16 @@
   },
   {
    "task": 7,
-   "key": "no_errors:REM:candidate",
+   "key": "no_errors:REM:marked",
    "entry": "REM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
    "task": 7,
-   "key": "no_errors:STOP:candidate",
+   "key": "no_errors:STOP:marked",
    "entry": "STOP",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {

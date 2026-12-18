@@ -1731,7 +1731,7 @@
   {
    "task": 10,
    "datatype": "INT16",
-   "standard": null,
+   "standard": "INTEGER",
    "key": "type:INT16:range",
    "what": "the ends of the range -32768.0 .. 32767.0 and the value just outside each",
    "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
@@ -1739,8 +1739,26 @@
   },
   {
    "task": 10,
+   "datatype": "INT16",
+   "standard": "INTEGER",
+   "key": "type:INT16:width",
+   "what": "width 2 bytes, signed: -32768 .. 32767 and one more at each end",
+   "expect": "derived from bytes and is_signed; compare with the machine",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "INT16",
+   "standard": "INTEGER",
+   "key": "type:INT16:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": false
+  },
+  {
+   "task": 10,
    "datatype": "STRING",
-   "standard": null,
+   "standard": "STRING_DYNAMIC",
    "key": "type:STRING:suffix",
    "what": "the suffix '$' makes a variable of this type",
    "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
@@ -1752,6 +1770,14 @@
    "variable_kind": "LOOP_CONTROL",
    "what": "name rule: one letter ^[A-Z]$; maximum length 1, significant characters 0",
    "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:LOOP_CONTROL:role",
+   "variable_kind": "LOOP_CONTROL",
+   "what": "role LOOP_CONTROL",
+   "expect": "the variable can be used only where its role says",
    "covered": false
   },
   {
@@ -1892,6 +1918,30 @@
    "nature": "VARIABLE",
    "what": "the nature VARIABLE",
    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:CHR$:INTEGER:STRING_DYNAMIC",
+   "entry": "CHR$",
+   "what": "INTEGER -> STRING_DYNAMIC, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:CODE:STRING_DYNAMIC:INTEGER",
+   "entry": "CODE",
+   "what": "STRING_DYNAMIC -> INTEGER, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:STR$:INTEGER:STRING_DYNAMIC",
+   "entry": "STR$",
+   "what": "INTEGER -> STRING_DYNAMIC, mode FORMAT",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
    "covered": false
   }
  ]

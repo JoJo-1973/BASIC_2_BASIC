@@ -21,7 +21,7 @@ INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (500006, 'COMX 35 DOS Technical Manual', 'COMX World Operations', 'COMX World Operations', NULL, 'MANUAL', NULL, 'Local copy data/sources/comx35/COMX35_DOS_technical_manual.pdf (for the later DOS layer).');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (500007, 'COMX-35 ROM analysis notes (this project)', NULL, 'BASIC 2 BASIC', 2026, 'OTHER', NULL, 'data/sources/comx35/COMX_*.md and COMX_BASIC_V1.00_handlers.csv, produced in the chat ''COMX-35 (e derivati)'' with tools/1802/dis1802.py and emu1802.py; results are INFERRED until tested.');
 INSERT INTO layer (id, code, name, kind, author, year, notes) VALUES (500001, 'COMX35_V100_core', 'COMX-35 BASIC V1.00', 'CORE', NULL, 1983, 'The BASIC of the first ROM revision (md5 2abe3e8eca2bda786359e2e6cca432b2, 16 KB; token table at $1100, dispatch table at $1500). Revisions 1.01-1.04 differ by a few bytes that do not touch the language (notes only, decision 2026-12-04); the DOS and the 80-column board commands will be later layers.');
-INSERT INTO dialect (id, code, name, version, author, year, description, notes) VALUES (500001, 'COMX35_BASIC_V100', 'COMX BASIC', 'V1.00', 'COMX World Operations', 1983, 'The BASIC of the COMX-35, a home computer of COMX World Operations, 1983: numbers on 32 bits, six-digit floating point, and words for tape, disk and printer that need extra ROM cards.', 'The BASIC of the ROM V1.00, with its words, errors and tables, read in the ROM and in the Introduction manual [2]. The versions V1.01 to V1.03 of the ROM are the same dialect.');
+INSERT INTO dialect (id, code, name, version, author, year, description, notes) VALUES (500001, 'COMX35_BASIC_V100', 'COMX BASIC', 'V1.00', 'COMX World Operations', 1983, 'The BASIC of the COMX-35, a home computer of COMX World Operations, 1983: numbers on 32 bits, six-digit floating point, and words for tape, disk and printer that need extra ROM cards.', 'The BASIC of the ROM V1.00, with its words, errors and tables, read in the ROM and in the Introduction manual [2]. The versions V1.01 to V1.03 of the ROM are the same dialect. Line numbers up to 65534 are accepted; 65535 corrupts the screen (a known bug of this ROM, fixed in later releases) and 65536 wraps to line 0 (TESTED on the Emma 02).');
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (500001, 500001, 1);
 INSERT INTO machine_dialect (machine_id, dialect_id, medium, is_default) VALUES (500001, 500001, 'ROM', 1);
 INSERT INTO dialect (id, code, name, version, author, year, description, notes) VALUES (570001, 'COMX35_BASIC_V100_EXPBOX', 'COMX BASIC', 'V1.00 (Expansion Box)', 'COMX World Operations', NULL, 'The COMX-35 BASIC with the expansion box, which adds the CARD statement and lets a disk controller, a printer interface and an 80-column board be fitted.', 'A family, not a single version: the core BASIC V1.00 plus the expansion box (required) and the optional layers of the cards that fit in it (disk controller, printer interface, 80-column board). One dialect covers every combination. Year not stated in the sources.');
@@ -1684,7 +1684,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501003, 502003, NULL, 1, 'Four integer variables', 'A, B, C and D (and the arrays A(), B(), C(), D()) are integer.', 'DEFINT D', NULL, 0, 500002, NULL);
 
 -- END (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501004, 500001, 'END', 1, 'ADD', NULL, 'Stops the program and returns to direct mode; it can appear anywhere in the program.', NULL, 'The BASIC gives no error for this word (INFERRED, not run).', 'BOTH', 1, 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501004, 500001, 'END', 1, 'ADD', NULL, 'Stops the program and returns to direct mode; it can appear anywhere in the program.', NULL, NULL, 'BOTH', 1, 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (501004, 500002, 'p. 100');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (502004, 501004, 1, NULL, NULL, 'END', 500002, 'p. 100', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000024, 502004, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1818,6 +1818,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502011, id, 'FULL', NULL FROM action WHERE code = 'FLOW_IF';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501010, 502011, 503014, 'E16', 'ADD', 'A relational operator other than = or <> is used with strings, or the operator is not acceptable.', 0, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501010, 502010, NULL, 'E47', 'ADD', 'Unacceptable operation in the IF statement.', 0, 2);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501010, 502011, 503014, 'E54', 'ADD', 'A string variable of the condition has not been set (TESTED on the Emma 02: `IF A$ = "LIST" LET B=3 : GOTO 100` with A$ not set).', 0, 3);
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501010, 502011, NULL, 1, 'Several statements after the condition', 'Both statements after the condition run only when A$ is LIST.', 'IF A$ = "LIST" LET B=3 : GOTO 100', NULL, 0, 500002, NULL);
 
 -- WAIT (STATEMENT)
@@ -1845,7 +1846,7 @@ INSERT INTO example (entry_id, form_id, machine_id, position, title, description
 CLD', NULL, 0, NULL, NULL);
 
 -- CLS (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501013, 500001, 'CLS', 1, 'ADD', NULL, 'Clears the screen from the current cursor position.', NULL, 'The clearing starts at the cursor (CPOS can place it) [2]. The BASIC gives no error for this word (INFERRED, not run).', 'BOTH', 1, 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501013, 500001, 'CLS', 1, 'ADD', NULL, 'Clears the screen from the current cursor position.', NULL, 'The clearing starts at the cursor (CPOS can place it) [2].', 'BOTH', 1, 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (501013, 500002, 'p. 105');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (502014, 501013, 1, NULL, NULL, 'CLS', 500002, 'p. 105', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000080, 502014, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1911,7 +1912,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (5000099, 502019, 5000098, 1, 'PARAMETER', 0, NULL, 503021, 500801);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502019, id, 'FULL', NULL FROM action WHERE code = 'IO_FORMAT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501018, 502019, 503021, 'E06', 'ADD', 'The size is out of range.', 0, 1);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501018, 502019, NULL, 1, 'Field of six', 'INFERRED: the number is printed in a field of six characters.', 'FORMAT 6
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501018, 502019, NULL, 1, 'Field of six', 'The number is printed in a field of six characters, so 12 comes out with four spaces before it (TESTED on the Emma 02).', 'FORMAT 6
 PRINT 12', NULL, 0, NULL, NULL);
 
 -- LIST (STATEMENT)
@@ -1940,7 +1941,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501019, 502022, NULL, 1, 'List a range', 'Lists the lines from 10 to 30.', 'LIST 10,30', NULL, 0, NULL, NULL);
 
 -- NEW (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501020, 500001, 'NEW', 1, 'ADD', NULL, 'Erases the program, initialises BASIC, the user space and the data space, and resets all variables to floating point.', NULL, 'The BASIC gives no error for this word (INFERRED, not run).', 'BOTH', 1, 1);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501020, 500001, 'NEW', 1, 'ADD', NULL, 'Erases the program, initialises BASIC, the user space and the data space, and resets all variables to floating point.', NULL, NULL, 'BOTH', 1, 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (501020, 500002, 'p. 37, 108');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (502023, 501020, 1, NULL, NULL, 'NEW', 500002, 'p. 37, 108', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000110, 502023, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2117,11 +2118,11 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000163, 502037, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000164, 502037, 5000163, 1, 'KEYWORD', 0, NULL, 500430, 500430);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502037, id, 'FULL', NULL FROM action WHERE code = 'DATA_RESTORE';
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501032, 502037, NULL, 1, 'Read again', 'Both variables get the first item.', '10 READ A
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501032, 502037, NULL, 1, 'Read again', 'Both variables get the first item; the two numbers are printed with no space between them (TESTED on the Emma 02).', '10 READ A
 20 RESTORE
 30 READ B
 40 PRINT A;B
-50 DATA 5', '5 5', 0, NULL, NULL);
+50 DATA 5', '55', 0, NULL, NULL);
 
 -- INPUT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501033, 500001, 'INPUT', 1, 'ADD', NULL, 'Reads values from the keyboard into variables, with the prompt ?. A string variable must be alone in the list. An optional quoted text is printed before the prompt.', NULL, 'The quoted prompt text is optional.', 'PROGRAM', 1, 0);
@@ -2145,7 +2146,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502039, id,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501033, 502038, NULL, 'E17', 'ADD', 'INPUT executed directly.', 0, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501033, 502038, NULL, 'E19', 'ADD', 'Syntax error in INPUT.', 0, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501033, 502039, 503038, 'E33', 'ADD', 'No such string found in the INPUT statement.', 0, 3);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501033, 502038, NULL, 1, 'Read a number', 'Waits for a number and prints it back.', '10 INPUT A
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501033, 502038, NULL, 1, 'Read a number', 'Waits for a number and prints it back; on the Emma 02 the answer 7 shows ?7 and then 7 (TESTED).', '10 INPUT A
 20 PRINT A', NULL, 0, NULL, NULL);
 
 -- LET (STATEMENT)
@@ -2191,7 +2192,8 @@ INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502041, id,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501034, 502040, NULL, 'E21', 'ADD', 'Syntax error in the assignment.', 0, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501034, 502040, NULL, 'E34', 'ADD', 'Missing equal sign in the assignment.', 0, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501034, 502040, NULL, 'E02', 'ADD', 'Array out of range or not dimensioned.', 0, 3);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501034, 502040, NULL, 1, 'Hexadecimal and decimal values', 'Hexadecimal and decimal values.', 'LET B=#F8: C=@1F3', NULL, 0, 500002, NULL);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501034, 502040, NULL, 'E27', 'ADD', 'A number or a letter is expected: a hexadecimal constant with `@` has fewer than four digits (TESTED on the Emma 02: `@1F3` gives this error, `@01F3` is accepted).', 0, 4);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501034, 502040, NULL, 1, 'Hexadecimal and decimal values', 'The manual shows this line; on the Emma 02 `@1F3` gives ERR CODE 27 because `@` needs four hexadecimal digits: `@01F3` works (TESTED).', 'LET B=#F8: C=@1F3', NULL, 0, 500002, NULL);
 
 -- POKE (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501035, 500001, 'POKE', 1, 'ADD', NULL, 'Writes the byte value into memory at the address; use with extreme caution.', NULL, NULL, 'BOTH', 1, 0);
@@ -2276,7 +2278,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000231, 502047, 5000227, 4, 'KEYWORD', 1, NULL, 500468, 500468);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502047, id, 'FULL', NULL FROM action WHERE code = 'MATH_ATN';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501040, 502047, NULL, 'E15', 'ADD', 'Argument too large to convert.', 0, 1);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501040, 502047, NULL, 1, 'Arctangent', 'The result is PI/4 radians.', 'PRINT ATN(1)', '0.785398', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501040, 502047, NULL, 1, 'Arctangent', 'The result is PI/4 radians; the machine prints no zero before the point (TESTED on the Emma 02).', 'PRINT ATN(1)', '.785399', 0, NULL, NULL);
 
 -- EXP (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501041, 500001, 'EXP', 3, 'ADD', NULL, 'e raised to the power of the expression.', NULL, NULL, 'BOTH', 1, 0);
@@ -2290,7 +2292,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000236, 502048, 5000232, 4, 'KEYWORD', 1, NULL, 500468, 500468);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502048, id, 'FULL', NULL FROM action WHERE code = 'MATH_EXP';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501041, 502048, NULL, 'E15', 'ADD', 'Argument too large to convert.', 0, 1);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501041, 502048, NULL, 1, 'e squared', 'e squared.', 'PRINT EXP(6/3)', '7.3891', 0, 500002, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501041, 502048, NULL, 1, 'e squared', 'The manual shows 7.3891; the machine prints 7.38906 (TESTED on the Emma 02).', 'PRINT EXP(6/3)', '7.38906', 0, 500002, NULL);
 
 -- LOG (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501042, 500001, 'LOG', 3, 'ADD', NULL, 'Natural logarithm of the expression.', NULL, NULL, 'BOTH', 1, 0);
@@ -2416,7 +2418,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (5000281, 502058, 5000278, 3, 'PARAMETER', 1, NULL, 503062, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000282, 502058, 5000278, 4, 'KEYWORD', 1, NULL, 500468, 500468);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502058, id, 'FULL', NULL FROM action WHERE code = 'MEM_PEEK';
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501050, 502058, NULL, 1, 'Read a byte', 'The byte at address $4200, the start of the user space.', 'PRINT PEEK(@4200)', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501050, 502058, NULL, 1, 'Read a byte', 'The byte at address $4200, the start of the user space; the Emma 02 gave 80 (TESTED).', 'PRINT PEEK(@4200)', '80', 0, NULL, NULL);
 
 -- USR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501051, 500001, 'USR', 3, 'ADD', NULL, 'Calls the machine-code routine at the address and returns its result.', NULL, 'The text of the manual [2] for USR and CALL has not been read yet: the form is INFERRED from the ROM word table.', 'BOTH', 1, 0);
@@ -2475,8 +2477,8 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502062, id, 'PARTIAL', 'Evaluates a whole expression.' FROM action WHERE code = 'STR_TO_NUM';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501054, 502062, NULL, 'E17', 'ADD', 'FVAL executed directly.', 0, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501054, 502062, NULL, 'E01', 'ADD', 'Syntax error in the string.', 0, 2);
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501054, 502062, NULL, 1, 'Evaluate a string', 'Evaluates the expression held in the string; it cannot be executed directly.', 'LET A$="2*3"
-10 PRINT FVAL(A$)', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501054, 502062, NULL, 1, 'Evaluate a string', 'Evaluates the expression held in the string; it cannot be executed directly. RUN clears the variables, so the string is set inside the program.', '10 LET A$="2*3"
+20 PRINT FVAL(A$)', '6', 0, NULL, NULL);
 
 -- LEN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501055, 500001, 'LEN', 3, 'ADD', NULL, 'Number of characters of the string variable, which must be defined.', NULL, NULL, 'BOTH', 1, 0);
@@ -2621,6 +2623,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000351, 502073, 5000349, 2, 'KEYWORD', 0, NULL, 500475, 500475);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (5000352, 502073, 5000349, 3, 'PARAMETER', 0, NULL, 503081, 500801);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502073, id, 'FULL', NULL FROM action WHERE code = 'OP_DIV';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (501064, 502073, NULL, 'E08', 'ADD', 'Division by zero (TESTED on the Emma 02: `PRINT 1/0` with no printer on the screen shows ERR CODE 8).', 0, 1);
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501064, 502073, NULL, 1, 'Quotient', 'Quotient.', 'PRINT 7/2', '3.5', 0, NULL, NULL);
 
 -- ^ (OPERATOR)
@@ -2634,7 +2637,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000355, 502074, 5000353, 2, 'KEYWORD', 0, NULL, 500459, 500459);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (5000356, 502074, 5000353, 3, 'PARAMETER', 0, NULL, 503083, 500801);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502074, id, 'FULL', NULL FROM action WHERE code = 'OP_POWER';
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501065, 502074, NULL, 1, 'Power', 'Power.', 'PRINT 2^3', '8', 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501065, 502074, NULL, 1, 'Power', 'The result is not exact: the machine prints 7.99999 (TESTED on the Emma 02).', 'PRINT 2^3', '7.99999', 0, NULL, NULL);
 
 -- AND (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501066, 500001, 'AND', 4, 'ADD', NULL, 'Logical AND of the two values after conversion to integers.', NULL, NULL, 'BOTH', 1, 0);
@@ -2686,7 +2689,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (5000372, 502078, 5000369, 3, 'PARAMETER', 1, NULL, 503090, 500801);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000373, 502078, 5000369, 4, 'KEYWORD', 1, NULL, 500468, 500468);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502078, id, 'FULL', NULL FROM action WHERE code = 'OP_NOT';
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501069, 502078, NULL, 1, 'Logical NOT', 'The operand must be in parentheses; the result is the integer complement (to check).', 'PRINT NOT(0)', NULL, 0, NULL, NULL);
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501069, 502078, NULL, 1, 'Logical NOT', 'The operand must be in parentheses; the machine prints 255 (TESTED on the Emma 02).', 'PRINT NOT(0)', '255', 0, NULL, NULL);
 
 -- = (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501070, 500001, '=', 4, 'ADD', NULL, 'True when the two values are equal. Only used in IF; the result is a condition, not a number.', NULL, 'Strings can be compared only with = and <>.', 'BOTH', 1, 0);
@@ -2877,13 +2880,13 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501083, 502094, NULL, 1, 'Load the data', 'Loads the variables from the tape.', 'DLOAD', NULL, 0, NULL, NULL);
 
 -- TOUT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501084, 500001, 'TOUT', 1, 'ADD', NULL, 'Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces it with `USB` and the 1.04 ROM with `BAUD`.', NULL, 'Not described in the Introduction manual [2]. It looks like the tone generator of the tape output (INFERRED, not fully understood). TESTED on the Emma 02: as a direct command it returns to READY; the line `10 TOUT` hangs the machine, a fault that the manual of the Superboard V1.2 [30102] lists when it replaces TOUT with USB.', 'BOTH', 1, 0);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501084, 500001, 'TOUT', 1, 'ADD', NULL, 'Has no visible effect when typed as a direct command on the bare machine; with the printer card switched on, the output that follows goes to the screen (TESTED). In a program line it hangs the machine. The Superboard replaces it with `USB` and the 1.04 ROM with `BAUD`.', NULL, 'Not described in the Introduction manual [2]. It looks like the tone generator of the tape output (INFERRED, not fully understood). TESTED on the Emma 02: as a direct command it returns to READY; the line `10 TOUT` hangs the machine, a fault that the manual of the Superboard V1.2 [30102] lists when it replaces TOUT with USB. TESTED on the Emma 02 (2026-12-18) with a printer card switched on by `CARD P2`: after `TOUT` the commands typed next appear on the screen again.', 'BOTH', 1, 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (501084, 500001, 'word table of the ROM (not in the Introduction manual [2])');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (502095, 501084, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000431, 502095, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (5000432, 502095, 5000431, 1, 'KEYWORD', 0, NULL, 500453, 500453);
-INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502095, id, 'FULL', 'As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501084, 502095, NULL, 1, 'Direct command', 'Returns to READY with no visible effect (TESTED on the Emma 02); as a program line it hangs.', 'TOUT', NULL, 0, NULL, NULL);
+INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 502095, id, 'FULL', 'On the bare machine it has no visible effect as a direct command; with the printer on, the output goes to the screen (TESTED); in a program line it hangs.' FROM action WHERE code = 'SYS_NO_EFFECT';
+INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501084, 502095, NULL, 1, 'Direct command', 'Returns to READY with no visible effect on the bare machine; with the printer on, the output goes to the screen (TESTED on the Emma 02); as a program line it hangs.', 'TOUT', NULL, 0, NULL, NULL);
 
 -- DOS (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501085, 500001, 'DOS', 1, 'ADD', NULL, 'Enters the disk operating system; without the ROM card it raises error 62 (INFERRED).', NULL, 'Part of the DOS layer, to describe when that layer is added.', 'BOTH', 1, 0);
@@ -2896,7 +2899,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) VALUES (501085, 502096, NULL, 1, 'Without the card', 'Without the DOS ROM card the BASIC raises error 62.', 'DOS', NULL, 0, NULL, NULL);
 
 -- POUT (STATEMENT)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501086, 500001, 'POUT', 1, 'ADD', NULL, 'Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.', NULL, 'Not described in the Introduction manual [2]. It works like DOS, which looks for the DOS card instead; the search for a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. The expansion box and the Superboard replace POUT with CARD.', 'BOTH', 1, 0);
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors) VALUES (501086, 500001, 'POUT', 1, 'ADD', NULL, 'Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.', NULL, 'Not described in the Introduction manual [2]. It works like DOS, which looks for the DOS card instead; the search for a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. With the box ROM, a program line `POUT` gave error 21 and, typed directly with the printer card on, the machine stopped answering (TESTED, cause not known). The expansion box and the Superboard replace POUT with CARD.', 'BOTH', 1, 0);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (501086, 500001, 'word table of the ROM (not in the Introduction manual [2])');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (502097, 501086, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5000435, 502097, NULL, 1, 'SEQUENCE', 0, NULL);

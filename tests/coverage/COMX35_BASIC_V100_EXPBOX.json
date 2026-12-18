@@ -1,6 +1,6 @@
 {
  "dialect": "COMX35_BASIC_V100_EXPBOX",
- "tests_dir": null,
+ "tests_dir": "comx35",
  "items": [
   {
    "task": 2,
@@ -60,7 +60,7 @@
    "expect": "accepted",
    "notes": "One byte.",
    "probe": "CHR$ ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -72,7 +72,7 @@
    "expect": "error E37",
    "notes": "One byte.",
    "probe": "CHR$ ( -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -84,7 +84,7 @@
    "expect": "accepted",
    "notes": "One byte.",
    "probe": "CHR$ ( 255 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -96,7 +96,7 @@
    "expect": "error E37",
    "notes": "One byte.",
    "probe": "CHR$ ( 256 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -108,7 +108,7 @@
    "expect": "accepted",
    "notes": "Table 2.3.1; the ROM splits the value into a group of four and an index ($0C2E-$0C45).",
    "probe": "COLOR ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -120,7 +120,7 @@
    "expect": "error E67",
    "notes": "Table 2.3.1; the ROM splits the value into a group of four and an index ($0C2E-$0C45).",
    "probe": "COLOR ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -132,7 +132,7 @@
    "expect": "accepted",
    "notes": "Table 2.3.1; the ROM splits the value into a group of four and an index ($0C2E-$0C45).",
    "probe": "COLOR ( 12 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -144,7 +144,7 @@
    "expect": "error E67",
    "notes": "Table 2.3.1; the ROM splits the value into a group of four and an index ($0C2E-$0C45).",
    "probe": "COLOR ( 13 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -156,7 +156,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CPOS ( 0 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -168,7 +168,7 @@
    "expect": "error E29",
    "notes": null,
    "probe": "CPOS ( -1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -180,7 +180,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CPOS ( 23 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -192,7 +192,7 @@
    "expect": "error E29",
    "notes": null,
    "probe": "CPOS ( 24 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -204,7 +204,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CPOS ( 1 , 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -216,7 +216,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "CPOS ( 1 , -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -228,7 +228,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CPOS ( 1 , 39 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -240,7 +240,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "CPOS ( 1 , 40 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -252,7 +252,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CTONE ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -264,7 +264,7 @@
    "expect": "error E69",
    "notes": null,
    "probe": "CTONE ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -276,7 +276,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "CTONE ( 4 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -288,7 +288,7 @@
    "expect": "error E69",
    "notes": null,
    "probe": "CTONE ( 5 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -300,7 +300,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -312,7 +312,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -324,7 +324,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -336,7 +336,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -348,7 +348,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -360,7 +360,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -372,7 +372,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -384,7 +384,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": null,
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1452,7 +1452,7 @@
    "expect": "accepted",
    "notes": "A larger value returns to the normal output.",
    "probe": "FIXED 0",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1464,7 +1464,7 @@
    "expect": "error E06",
    "notes": "A larger value returns to the normal output.",
    "probe": "FIXED -1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1476,7 +1476,7 @@
    "expect": "accepted",
    "notes": "A larger value returns to the normal output.",
    "probe": "FIXED 6",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1488,7 +1488,7 @@
    "expect": "error E06",
    "notes": "A larger value returns to the normal output.",
    "probe": "FIXED 7",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1500,7 +1500,7 @@
    "expect": "accepted",
    "notes": "0 = off.",
    "probe": "FORMAT",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1512,7 +1512,7 @@
    "expect": "error E06",
    "notes": "0 = off.",
    "probe": "FORMAT",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1524,7 +1524,7 @@
    "expect": "accepted",
    "notes": "0 = off.",
    "probe": "FORMAT",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1536,7 +1536,7 @@
    "expect": "error E06",
    "notes": "0 = off.",
    "probe": "FORMAT",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1548,7 +1548,7 @@
    "expect": "accepted",
    "notes": "Index of a string array.",
    "probe": "A$ = \"A\"",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1560,7 +1560,7 @@
    "expect": "an error (see notes)",
    "notes": "Index of a string array.",
    "probe": "A$ = \"A\"",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1572,7 +1572,7 @@
    "expect": "accepted",
    "notes": "Index of a string array.",
    "probe": "A$ = \"A\"",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1584,7 +1584,7 @@
    "expect": "an error (see notes)",
    "notes": "Index of a string array.",
    "probe": "A$ = \"A\"",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1596,7 +1596,7 @@
    "expect": "accepted",
    "notes": "0 = off, 1-7 = DO to TI.",
    "probe": "MUSIC ( 0 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1608,7 +1608,7 @@
    "expect": "error E72",
    "notes": "0 = off, 1-7 = DO to TI.",
    "probe": "MUSIC ( -1 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1620,7 +1620,7 @@
    "expect": "accepted",
    "notes": "0 = off, 1-7 = DO to TI.",
    "probe": "MUSIC ( 7 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1632,7 +1632,7 @@
    "expect": "error E72",
    "notes": "0 = off, 1-7 = DO to TI.",
    "probe": "MUSIC ( 8 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1644,7 +1644,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "MUSIC ( 1 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1656,7 +1656,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "MUSIC ( 1 , 0 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1668,7 +1668,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "MUSIC ( 1 , 8 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1680,7 +1680,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "MUSIC ( 1 , 9 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1692,7 +1692,7 @@
    "expect": "accepted",
    "notes": "One program text of the manual says 0-9.",
    "probe": "MUSIC ( 1 , 1 , 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1704,7 +1704,7 @@
    "expect": "an error (see notes)",
    "notes": "One program text of the manual says 0-9.",
    "probe": "MUSIC ( 1 , 1 , -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1716,7 +1716,7 @@
    "expect": "accepted",
    "notes": "One program text of the manual says 0-9.",
    "probe": "MUSIC ( 1 , 1 , 15 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1728,7 +1728,7 @@
    "expect": "an error (see notes)",
    "notes": "One program text of the manual says 0-9.",
    "probe": "MUSIC ( 1 , 1 , 16 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1740,7 +1740,7 @@
    "expect": "accepted",
    "notes": "0 with amplitude 0 = off; 1-8 = ranges.",
    "probe": "NOISE ( 0 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1752,7 +1752,7 @@
    "expect": "error E71",
    "notes": "0 with amplitude 0 = off; 1-8 = ranges.",
    "probe": "NOISE ( -1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1764,7 +1764,7 @@
    "expect": "accepted",
    "notes": "0 with amplitude 0 = off; 1-8 = ranges.",
    "probe": "NOISE ( 8 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1776,7 +1776,7 @@
    "expect": "error E71",
    "notes": "0 with amplitude 0 = off; 1-8 = ranges.",
    "probe": "NOISE ( 9 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1788,7 +1788,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "NOISE ( 1 , 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1800,7 +1800,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "NOISE ( 1 , -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1812,7 +1812,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "NOISE ( 1 , 15 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1824,7 +1824,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "NOISE ( 1 , 16 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1836,7 +1836,7 @@
    "expect": "accepted",
    "notes": "16-bit address.",
    "probe": "POKE ( 0 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1848,7 +1848,7 @@
    "expect": "error E29",
    "notes": "16-bit address.",
    "probe": "POKE ( -1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1860,7 +1860,7 @@
    "expect": "accepted",
    "notes": "16-bit address.",
    "probe": "POKE ( 65535 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1872,7 +1872,7 @@
    "expect": "error E29",
    "notes": "16-bit address.",
    "probe": "POKE ( 65536 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1884,7 +1884,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "POKE ( 1 , 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1896,7 +1896,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "POKE ( 1 , -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1908,7 +1908,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "POKE ( 1 , 255 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1920,7 +1920,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "POKE ( 1 , 256 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1932,7 +1932,7 @@
    "expect": "accepted",
    "notes": "Table 2.3.2; the ROM keeps the three low bits of X - 1 ($0BF1-$0BF4).",
    "probe": "SCREEN ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1944,7 +1944,7 @@
    "expect": "error E68",
    "notes": "Table 2.3.2; the ROM keeps the three low bits of X - 1 ($0BF1-$0BF4).",
    "probe": "SCREEN ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1956,7 +1956,7 @@
    "expect": "accepted",
    "notes": "Table 2.3.2; the ROM keeps the three low bits of X - 1 ($0BF1-$0BF4).",
    "probe": "SCREEN ( 8 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1968,7 +1968,7 @@
    "expect": "error E68",
    "notes": "Table 2.3.2; the ROM keeps the three low bits of X - 1 ($0BF1-$0BF4).",
    "probe": "SCREEN ( 9 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1980,7 +1980,7 @@
    "expect": "accepted",
    "notes": "Forty columns.",
    "probe": "TAB ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -1992,7 +1992,7 @@
    "expect": "an error (see notes)",
    "notes": "Forty columns.",
    "probe": "TAB ( -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2004,7 +2004,7 @@
    "expect": "accepted",
    "notes": "Forty columns.",
    "probe": "TAB ( 39 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2016,7 +2016,7 @@
    "expect": "an error (see notes)",
    "notes": "Forty columns.",
    "probe": "TAB ( 40 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2028,7 +2028,7 @@
    "expect": "accepted",
    "notes": "ROM $0B64-$0B67 sends (value - 1) AND $7F as the divider N of the CDP1869, so 0 and 128 give the same divisor (128); the manual says 128 steps. Whether the ROM rejects values outside 1-128 was not read.",
    "probe": "TONE ( 1 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2040,7 +2040,7 @@
    "expect": "error E72",
    "notes": "ROM $0B64-$0B67 sends (value - 1) AND $7F as the divider N of the CDP1869, so 0 and 128 give the same divisor (128); the manual says 128 steps. Whether the ROM rejects values outside 1-128 was not read.",
    "probe": "TONE ( 0 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2052,7 +2052,7 @@
    "expect": "accepted",
    "notes": "ROM $0B64-$0B67 sends (value - 1) AND $7F as the divider N of the CDP1869, so 0 and 128 give the same divisor (128); the manual says 128 steps. Whether the ROM rejects values outside 1-128 was not read.",
    "probe": "TONE ( 128 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2064,7 +2064,7 @@
    "expect": "error E72",
    "notes": "ROM $0B64-$0B67 sends (value - 1) AND $7F as the divider N of the CDP1869, so 0 and 128 give the same divisor (128); the manual says 128 steps. Whether the ROM rejects values outside 1-128 was not read.",
    "probe": "TONE ( 129 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2076,7 +2076,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TONE ( 1 , 1 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2088,7 +2088,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TONE ( 1 , 0 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2100,7 +2100,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TONE ( 1 , 8 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2112,7 +2112,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TONE ( 1 , 9 , 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2124,7 +2124,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TONE ( 1 , 1 , 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2136,7 +2136,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TONE ( 1 , 1 , -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2148,7 +2148,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TONE ( 1 , 1 , 15 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2160,7 +2160,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TONE ( 1 , 1 , 16 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2172,7 +2172,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TRACE 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2184,7 +2184,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TRACE 0",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2196,7 +2196,7 @@
    "expect": "accepted",
    "notes": null,
    "probe": "TRACE 4",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2208,7 +2208,7 @@
    "expect": "an error (see notes)",
    "notes": null,
    "probe": "TRACE 5",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2220,7 +2220,7 @@
    "expect": "accepted",
    "notes": "Manual: range to check.",
    "probe": "VOLUME ( 0 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2232,7 +2232,7 @@
    "expect": "error E70",
    "notes": "Manual: range to check.",
    "probe": "VOLUME ( -1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2244,7 +2244,7 @@
    "expect": "accepted",
    "notes": "Manual: range to check.",
    "probe": "VOLUME ( 15 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 2,
@@ -2256,7 +2256,7 @@
    "expect": "error E70",
    "notes": "Manual: range to check.",
    "probe": "VOLUME ( 16 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2265,7 +2265,7 @@
    "what": "range of the returned value",
    "expect": "within -1.0 .. 1.0; one argument that leaves the range",
    "probe": "SGN ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2274,7 +2274,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 255.0; one argument that leaves the range",
    "probe": "PEEK ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2283,7 +2283,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 127.0; one argument that leaves the range",
    "probe": "LEN ( A$ )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2292,7 +2292,7 @@
    "what": "returns_value = 0 used in an expression",
    "expect": "error",
    "probe": "TAB ( 1 )",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2301,7 +2301,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 = 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2310,7 +2310,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 <> 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2319,7 +2319,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 > 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2328,7 +2328,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 < 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2337,7 +2337,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 >= 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 3,
@@ -2346,7 +2346,7 @@
    "what": "range of the returned value",
    "expect": "within 0.0 .. 1.0; one argument that leaves the range",
    "probe": "1 <= 1",
-   "covered": false
+   "covered": true
   },
   {
    "task": 4,
@@ -5565,7 +5565,7 @@
    "feature": "Range of line numbers",
    "recorded": "Up to 65534",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5573,7 +5573,7 @@
    "feature": "Multiple statements per line",
    "recorded": "Yes",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5581,7 +5581,7 @@
    "feature": "Statement separator",
    "recorded": ":",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5589,7 +5589,7 @@
    "feature": "LET keyword",
    "recorded": "Optional",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5597,7 +5597,7 @@
    "feature": "Value produced by a true comparison",
    "recorded": "TRUE",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5605,7 +5605,7 @@
    "feature": "Value produced by a false comparison",
    "recorded": "FALSE",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5613,7 +5613,7 @@
    "feature": "How a value used as a condition is read",
    "recorded": "Only comparisons",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5621,7 +5621,7 @@
    "feature": "Conversion of non-integer values to integers",
    "recorded": "Truncation (INT); INUM rounds",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5629,7 +5629,7 @@
    "feature": "The body of a FOR loop is always executed at least once",
    "recorded": "Yes",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5653,7 +5653,7 @@
    "feature": "Width of the fixed tabulation zones",
    "recorded": "8 columns",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5669,7 +5669,7 @@
    "feature": "Lowest array subscript",
    "recorded": "1",
    "verified": 1,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5685,7 +5685,7 @@
    "feature": "FOR has a STEP",
    "recorded": "Yes",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5693,7 +5693,7 @@
    "feature": "The variable after NEXT",
    "recorded": "Optional",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5709,7 +5709,7 @@
    "feature": "Value of the loop variable after the last iteration",
    "recorded": "The first value past the limit",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5749,7 +5749,7 @@
    "feature": "How <=, >= and <> are written",
    "recorded": "One token each",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5757,7 +5757,7 @@
    "feature": "Reversed forms are accepted (=<, =>, ><)",
    "recorded": "No",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5765,7 +5765,7 @@
    "feature": "Type of a simple numeric variable at start",
    "recorded": "Floating point",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5773,7 +5773,7 @@
    "feature": "Declaring the type of the variables",
    "recorded": "By initial letter (DEFxxx)",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5781,7 +5781,7 @@
    "feature": "Operations between different numeric types",
    "recorded": "Error",
    "verified": 0,
-   "covered": false
+   "covered": true
   },
   {
    "task": 5,
@@ -5810,91 +5810,91 @@
    "key": "no_errors:*:candidate",
    "entry": "*",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:+:candidate",
    "entry": "+",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:-:candidate",
    "entry": "-",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:/:candidate",
    "entry": "/",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:<:candidate",
    "entry": "<",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:<=:candidate",
    "entry": "<=",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:<>:candidate",
    "entry": "<>",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:=:candidate",
    "entry": "=",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:>:candidate",
    "entry": ">",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:>=:candidate",
    "entry": ">=",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:^:candidate",
    "entry": "^",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:ABS:candidate",
    "entry": "ABS",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:AND:candidate",
    "entry": "AND",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -5908,28 +5908,28 @@
    "key": "no_errors:CLD:candidate",
    "entry": "CLD",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:CLS:marked",
    "entry": "CLS",
    "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:DEFUS:candidate",
    "entry": "DEFUS",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:DEG:candidate",
    "entry": "DEG",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -5950,91 +5950,91 @@
    "key": "no_errors:EDIT:candidate",
    "entry": "EDIT",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:END:marked",
    "entry": "END",
    "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:EOD:candidate",
    "entry": "EOD",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:EOP:candidate",
    "entry": "EOP",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:FNUM:candidate",
    "entry": "FNUM",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:INT:candidate",
    "entry": "INT",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:KEY:candidate",
    "entry": "KEY",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:MEM:candidate",
    "entry": "MEM",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:NEW:marked",
    "entry": "NEW",
    "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:NOT:candidate",
    "entry": "NOT",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:OR:candidate",
    "entry": "OR",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:PEEK:candidate",
    "entry": "PEEK",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:PI:candidate",
    "entry": "PI",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -6048,7 +6048,7 @@
    "key": "no_errors:RAD:candidate",
    "entry": "RAD",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -6062,35 +6062,35 @@
    "key": "no_errors:RESTORE:candidate",
    "entry": "RESTORE",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:RETURN:candidate",
    "entry": "RETURN",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:RND:candidate",
    "entry": "RND",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:SGN:candidate",
    "entry": "SGN",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
    "key": "no_errors:TAB:candidate",
    "entry": "TAB",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -6104,7 +6104,7 @@
    "key": "no_errors:TRACE:candidate",
    "entry": "TRACE",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 7,
@@ -6118,52 +6118,79 @@
    "key": "no_errors:XOR:candidate",
    "entry": "XOR",
    "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
    "datatype": "FLOAT",
-   "standard": null,
+   "standard": "SINGLE",
    "key": "type:FLOAT:range",
    "what": "the ends of the range -1.70141e+38 .. 1.70141e+38 and the value just outside each",
    "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
    "datatype": "FLOAT",
-   "standard": null,
+   "standard": "SINGLE",
    "key": "type:FLOAT:precision",
    "what": "digits kept: mantissa None bits / None decimal digits / 6 digits",
    "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
-   "covered": false
+   "covered": true
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT",
+   "standard": "SINGLE",
+   "key": "type:FLOAT:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": true
   },
   {
    "task": 10,
    "datatype": "INT32",
-   "standard": null,
+   "standard": "LONG",
    "key": "type:INT32:range",
    "what": "the ends of the range -2147483647.0 .. 2147483647.0 and the value just outside each",
    "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
    "datatype": "INT32",
-   "standard": null,
+   "standard": "LONG",
+   "key": "type:INT32:width",
+   "what": "width 4 bytes, signed: -2147483648 .. 2147483647 and one more at each end",
+   "expect": "derived from bytes and is_signed; compare with the machine",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "datatype": "INT32",
+   "standard": "LONG",
    "key": "type:INT32:precision",
    "what": "digits kept: mantissa None bits / None decimal digits / exact",
    "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
-   "covered": false
+   "covered": true
+  },
+  {
+   "task": 10,
+   "datatype": "INT32",
+   "standard": "LONG",
+   "key": "type:INT32:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": true
   },
   {
    "task": 10,
    "datatype": "STRING",
-   "standard": null,
+   "standard": "STRING_DYNAMIC",
    "key": "type:STRING:suffix",
    "what": "the suffix '$' makes a variable of this type",
    "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6179,7 +6206,7 @@
    "variable_kind": "FLOAT_ARRAY",
    "what": "indexed variable of 2 dimension(s)",
    "expect": "first and last index accepted, one outside refused (see also the array base feature)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6187,7 +6214,7 @@
    "variable_kind": "FLOAT_VARIABLE",
    "what": "name rule: A single letter A-Z ^[A-Z]$; maximum length 1, significant characters 1",
    "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6227,7 +6254,7 @@
    "variable_kind": "STRING_ARRAY",
    "what": "indexed variable of 1 dimension(s)",
    "expect": "first and last index accepted, one outside refused (see also the array base feature)",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6235,7 +6262,7 @@
    "variable_kind": "STRING_VARIABLE",
    "what": "name rule: A single letter A-Z followed by $ ^[A-Z]\\$$; maximum length 1, significant characters 1",
    "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6325,7 +6352,7 @@
    "nature": "EXPRESSION",
    "what": "an expression is accepted (radix 10)",
    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6370,7 +6397,7 @@
    "nature": "EXPRESSION",
    "what": "an expression is accepted",
    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
-   "covered": false
+   "covered": true
   },
   {
    "task": 10,
@@ -6389,6 +6416,62 @@
    "what": "a literal is accepted, an expression is refused (radix 10)",
    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
    "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:INT:SINGLE:SINGLE",
+   "entry": "INT",
+   "what": "SINGLE -> SINGLE, mode TRUNCATE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:INUM:SINGLE:LONG",
+   "entry": "INUM",
+   "what": "SINGLE -> LONG, mode ROUND",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:FNUM:SINGLE:SINGLE",
+   "entry": "FNUM",
+   "what": "SINGLE -> SINGLE, mode ROUND",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:ASC:STRING_DYNAMIC:SINGLE",
+   "entry": "ASC",
+   "what": "STRING_DYNAMIC -> SINGLE, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:CHR$:SINGLE:STRING_DYNAMIC",
+   "entry": "CHR$",
+   "what": "SINGLE -> STRING_DYNAMIC, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:FVAL:STRING_DYNAMIC:SINGLE",
+   "entry": "FVAL",
+   "what": "STRING_DYNAMIC -> SINGLE, mode PARSE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
+  },
+  {
+   "task": 10,
+   "key": "conversion:STR$:SINGLE:STRING_DYNAMIC",
+   "entry": "STR$",
+   "what": "SINGLE -> STRING_DYNAMIC, mode FORMAT",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": true
   }
  ]
 }

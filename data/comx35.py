@@ -59,7 +59,7 @@ DIALECTS = [
           description="The BASIC of the COMX-35, a home computer of COMX World Operations, 1983: numbers on 32 bits, six-digit floating point, and words for tape, "
                       "disk and printer that need extra ROM cards.",
           notes="The BASIC of the ROM V1.00, with its words, errors and tables, read in the ROM and in the Introduction manual [2]. "
-                "The versions V1.01 to V1.03 of the ROM are the same dialect."),
+                "The versions V1.01 to V1.03 of the ROM are the same dialect. Line numbers up to 65534 are accepted; 65535 corrupts the screen (a known bug of this ROM, fixed in later releases) and 65536 wraps to line 0 (TESTED on the Emma 02)."),
      [L_CORE], [(COMX35, 1, "ROM")]),
     # The family of the expansion box (id fixed by comx35_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
     # because comx35_dos.sql (procedures) loads before comx35_expbox.sql; the box layer and the optional layers of the
@@ -97,7 +97,7 @@ MANUAL_PAGES = {
 NO_MANUAL = {"STR$", "TOUT", "POUT", "DOS"}
 # Words with no argument whose ROM code raises no error (handlers table of the V1.00 disassembly: no error code, no call of the argument parser).
 # Only these four are set; every other word keeps "errors not recorded" until a source states them (rule A11).
-NO_ERRORS = {"REM", "CLS", "NEW", "END"}
+NO_ERRORS = {"REM"}
 NO_ERROR_NOTE = "The BASIC gives no error for this word (INFERRED, not run)."
 SOURCES = [
     (SRC_ROM, "COMX-35 ROM images", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
@@ -601,7 +601,9 @@ ENTRIES += [
             "(INFERRED from the ROM); a string constant on the left is not in that list (to test).",
       errors=[EE(16, "A relational operator other than = or <> is used with strings, or the operator is not acceptable.",
                  form=2, par="left"),
-              EE(47, "Unacceptable operation in the IF statement.")],
+              EE(47, "Unacceptable operation in the IF statement."),
+              EE(54, "A string variable of the condition has not been set (TESTED on the Emma 02: `IF A$ = \"LIST\" LET B=3 : GOTO 100` with A$ not set).",
+                 form=2, par="left")],
       usage=None,
       examples=[X("Several statements after the condition", 'IF A$ = "LIST" LET B=3 : GOTO 100', None,
                   "Both statements after the condition run only when A$ is LIST.", form=2, manual=True)]),
@@ -746,8 +748,9 @@ ENTRIES += [
       notes="After the target the ROM accepts a string variable or a numeric one, then a subscript in parentheses, then the "
             "equal sign: array elements are valid targets (INFERRED from the ROM).",
       errors=[EE(21, "Syntax error in the assignment."), EE(34, "Missing equal sign in the assignment."),
-              EE(2, "Array out of range or not dimensioned.")], usage=None,
-      examples=[X("Hexadecimal and decimal values", "LET B=#F8: C=@1F3", None, None, manual=True)]),
+              EE(2, "Array out of range or not dimensioned."),
+              EE(27, "A number or a letter is expected: a hexadecimal constant with `@` has fewer than four digits (TESTED on the Emma 02: `@1F3` gives this error, `@01F3` is accepted).")], usage=None,
+      examples=[X("Hexadecimal and decimal values", "LET B=#F8: C=@1F3", None, "The manual shows this line; on the Emma 02 `@1F3` gives ERR CODE 27 because `@` needs four hexadecimal digits: `@01F3` works (TESTED).", manual=True)]),
     E("POKE", "STATEMENT",
       "Writes the byte value into memory at the address; use with extreme caution.",
       [F(S(K("POKE"), K("("), P("address", "NUM_EXPR", att=True), K(","), P("value", "NUM_EXPR"), K(")")),
@@ -786,7 +789,7 @@ ENTRIES += [
          notes="The example of the manual [2] prints TAN where it means ATN, and PI/3 where the value is PI/4.",
          errors=[EE(15, "Argument too large to convert.")]),
     fent("EXP", "e raised to the power of the expression.", "MATH_EXP", FLT, errors=[EE(15, "Argument too large to convert.")],
-         examples=[X("e squared", "PRINT EXP(6/3)", "7.3891", manual=True)]),
+         examples=[X("e squared", "PRINT EXP(6/3)", "7.38906", "The manual shows 7.3891; the machine prints 7.38906 (TESTED on the Emma 02).", manual=True)]),
     fent("LOG", "Natural logarithm of the expression.", "MATH_LN", FLT,
          errors=[EE(8, "The argument is negative."), EE(15, "Argument too large to convert.")]),
     fent("SQR", "Square root of the expression.", "MATH_SQR", FLT, errors=[EE(15, "Argument too large to convert.")]),
@@ -873,12 +876,12 @@ ENTRIES += [
 ]
 
 
-def _bin(name, descr, action, prec, op, kind="NUM_EXPR", ret=FLT, title=None, notes=None, ev="MANUAL"):
+def _bin(name, descr, action, prec, op, kind="NUM_EXPR", ret=FLT, title=None, notes=None, ev="MANUAL", errors=()):
     return E(name, "OPERATOR", descr,
              [F(S(P("a", kind), K(name), P("b", kind)), par=dict(a=dict(descr="Left operand."), b=dict(descr="Right operand.")),
                 actions=[(action, "FULL", None)], title=title, ret=ret, prec=prec, op=op, assoc="LEFT",
                 orig=f"expr {name} expr", ev=ev)],
-             notes=notes, usage=None)
+             notes=notes, usage=None, errors=errors)
 
 
 PREC_NOTE = ("Priorities [2]: unary minus and ^ first, * and / second, + and - third, equal priorities left to right; AND, OR, "
@@ -896,7 +899,8 @@ ENTRIES += [
        F(S(K("-"), P("a", "NUM_EXPR")), par=dict(a=dict(descr="The operand.")), actions=[("OP_NEG", "FULL", None)],
          title="Unary minus", ret=FLT, prec=5, op="ARITHMETIC", assoc="RIGHT", orig="-expr")], usage=None),
     _bin("*", "Product of two numbers.", "OP_MUL", 4, "ARITHMETIC"),
-    _bin("/", "Quotient of two numbers.", "OP_DIV", 4, "ARITHMETIC"),
+    _bin("/", "Quotient of two numbers.", "OP_DIV", 4, "ARITHMETIC",
+         errors=[EE(8, "Division by zero (TESTED on the Emma 02: `PRINT 1/0` with no printer on the screen shows ERR CODE 8).")]),
     _bin("^", "First number raised to the power of the second.", "OP_POWER", 5, "ARITHMETIC"),
     _bin("AND", "Logical AND of the two values after conversion to integers.", "OP_AND", 3, "LOGICAL", ret=INTR),
     _bin("OR", "Logical OR of the two values after conversion to integers.", "OP_OR", 3, "LOGICAL", ret=INTR),
@@ -979,12 +983,12 @@ ENTRIES += [
       [F(S(K("DLOAD")), actions=[("TAPE_DATA_LOAD", "FULL", None)], orig="DLOAD")],
       errors=[EE(57, "The file is not a BASIC program.")], usage=None),
     E("TOUT", "STATEMENT",
-      "Has no visible effect when typed as a direct command; in a program line it hangs the machine. The Superboard replaces "
+      "Has no visible effect when typed as a direct command on the bare machine; with the printer card switched on, the output that follows goes to the screen (TESTED). In a program line it hangs the machine. The Superboard replaces "
       "it with `USB` and the 1.04 ROM with `BAUD`.",
       [F(S(K("TOUT")), orig=None, ev="INFERRED")],
       notes="Not described in the Introduction manual [2]. It looks like the tone generator of the tape output (INFERRED, not fully "
             "understood). TESTED on the Emma 02: as a direct command it returns to READY; the line `10 TOUT` hangs the machine, a "
-            "fault that the manual of the Superboard V1.2 [30102] lists when it replaces TOUT with USB.",
+            "fault that the manual of the Superboard V1.2 [30102] lists when it replaces TOUT with USB. TESTED on the Emma 02 (2026-12-18) with a printer card switched on by `CARD P2`: after `TOUT` the commands typed next appear on the screen again.",
       usage=None),
     E("DOS", "STATEMENT", "Enters the disk operating system; without the ROM card it raises error 62 (INFERRED).",
       [F(S(K("DOS")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
@@ -993,7 +997,7 @@ ENTRIES += [
       "Starts the printer ROM card found in one of the three card slots; without such a card it raises error 62.",
       [F(S(K("POUT")), orig=None, ev="INFERRED")], errors=[EE(62, "ROM or ROM card not present.")],
       notes="Not described in the Introduction manual [2]. It works like DOS, which looks for the DOS card instead; the search for "
-            "a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. The expansion box and the "
+            "a printer card is INFERRED from the ROM, error 62 is TESTED on the Emma 02 without cards. With the box ROM, a program line `POUT` gave error 21 and, typed directly with the printer card on, the machine stopped answering (TESTED, cause not known). The expansion box and the "
             "Superboard replace POUT with CARD.", usage=None),
     E("VOLUME", "STATEMENT", "Sets the volume of the sound statements issued afterwards.",
       [F(S(K("VOLUME"), *paren(P("level", "NUM_EXPR", att=True))), par=dict(level=dict(descr="Volume; the range is to check (0-15).", error="E70")),
@@ -1045,7 +1049,7 @@ EXTRA_EXAMPLES = {
     "-": [X("Subtraction", "PRINT 7-2", "5", form=1), X("Unary minus", "PRINT -4+1", "-3", form=2)],
     "*": [X("Product", "PRINT 6*7", "42")],
     "/": [X("Quotient", "PRINT 7/2", "3.5")],
-    "^": [X("Power", "PRINT 2^3", "8")],
+    "^": [X("Power", "PRINT 2^3", "7.99999", "The result is not exact: the machine prints 7.99999 (TESTED on the Emma 02).")],
     "=": [X("Numbers", "IF 3=3 THEN PRINT 1", "1", form=1), X("Strings", 'LET A$="X"\nIF A$="X" THEN PRINT 1', "1", form=2)],
     "<>": [X("Numbers", "IF 3<>4 THEN PRINT 1", "1", form=1), X("Strings", 'LET A$="X"\nIF A$<>"Y" THEN PRINT 1', "1", form=2)],
     ">": [X("Greater than", "IF 4>3 THEN PRINT 1", "1")],
@@ -1055,12 +1059,12 @@ EXTRA_EXAMPLES = {
     "AND": [X("Logical AND", "PRINT 12 AND 10", "8", "Both values are converted to integers: 1100 AND 1010 = 1000.")],
     "OR": [X("Logical OR", "PRINT 12 OR 10", "14", "1100 OR 1010 = 1110.")],
     "XOR": [X("Logical XOR", "PRINT 12 XOR 10", "6", "1100 XOR 1010 = 0110.")],
-    "NOT": [X("Logical NOT", "PRINT NOT(0)", None, "The operand must be in parentheses; the result is the integer complement (to check).")],
+    "NOT": [X("Logical NOT", "PRINT NOT(0)", "255", "The operand must be in parentheses; the machine prints 255 (TESTED on the Emma 02).")],
     "ABS": [X("Absolute value", "PRINT ABS(-5)", "5")],
     "SGN": [X("Sign", "PRINT SGN(-5)", "-1")],
     "SIN": [X("Sine in radians", "PRINT SIN(0)", "0")],
     "COS": [X("Cosine in radians", "PRINT COS(0)", "1")],
-    "ATN": [X("Arctangent", "PRINT ATN(1)", "0.785398", "The result is PI/4 radians.")],
+    "ATN": [X("Arctangent", "PRINT ATN(1)", ".785399", "The result is PI/4 radians; the machine prints no zero before the point (TESTED on the Emma 02).")],
     "LOG": [X("Natural logarithm", "PRINT LOG(1)", "0")],
     "SQR": [X("Square root", "PRINT SQR(16)", "4")],
     "INT": [X("Integer part", "PRINT INT(3.7)", "3", "The result stays floating point.")],
@@ -1070,25 +1074,25 @@ EXTRA_EXAMPLES = {
     "PI": [X("The constant", "PRINT PI", "3.14159")],
     "RND": [X("Random fraction", "PRINT RND", None, "A number from 0 up to 1, different at each run.", form=1),
             X("Random integer", "PRINT RND(6)", None, "An integer from 0 to 5.", form=2)],
-    "PEEK": [X("Read a byte", "PRINT PEEK(@4200)", None, "The byte at address $4200, the start of the user space.")],
+    "PEEK": [X("Read a byte", "PRINT PEEK(@4200)", "80", "The byte at address $4200, the start of the user space; the Emma 02 gave 80 (TESTED).")],
     "USR": [X("Call and use the result", "PRINT USR(@4400)", None, "Runs the machine-code routine at $4400 (INFERRED form).")],
     "MEM": [X("Free memory", "PRINT MEM", None, "The amount of free memory (INFERRED).")],
     "ASC": [X("Code of a character", 'LET A$="A"\nPRINT ASC(A$)', "65")],
     "LEN": [X("Length of a string", 'LET A$="HELLO"\nPRINT LEN(A$)', "5")],
     "MID$": [X("Part of a string", 'LET A$="HELLO"\nPRINT MID$(A$,2,3)', "ELL")],
     "STR$": [X("Number to string", "PRINT STR$(12)", None, "INFERRED form: the ROM accepts STR$ as a PRINT item.")],
-    "FVAL": [X("Evaluate a string", 'LET A$="2*3"\n10 PRINT FVAL(A$)', None, "Evaluates the expression held in the string; it cannot be executed directly.")],
+    "FVAL": [X("Evaluate a string", '10 LET A$="2*3"\n20 PRINT FVAL(A$)', "6", "Evaluates the expression held in the string; it cannot be executed directly. RUN clears the variables, so the string is set inside the program.")],
     "TAB": [X("Move the cursor", 'PRINT TAB(10);"X"', None, "Prints X at column 10.")],
     "END": [X("Stop the program", "10 PRINT 1\n20 END\n30 PRINT 2", "1", "Line 30 is not reached.")],
     "EXIT": [X("Leave a subroutine", "10 GOSUB 100\n20 END\n100 EXIT 20", None, "Branches to line 20 and removes the GOSUB level.")],
     "GOSUB": [X("Call a subroutine", '10 GOSUB 100\n20 END\n100 PRINT "SUB"\n110 RETURN', "SUB")],
     "RETURN": [X("Come back", '10 GOSUB 100\n20 PRINT "BACK"\n30 END\n100 RETURN', "BACK")],
     "NEXT": [X("Close a loop", "10 FOR I=1 TO 2\n20 PRINT I\n30 NEXT I", "1\n2")],
-    "INPUT": [X("Read a number", "10 INPUT A\n20 PRINT A", None, "Waits for a number and prints it back.")],
+    "INPUT": [X("Read a number", "10 INPUT A\n20 PRINT A", None, "Waits for a number and prints it back; on the Emma 02 the answer 7 shows ?7 and then 7 (TESTED).")],
     "DIM": [X("Array of ten elements", "10 DIM A(10)\n20 LET A(1)=5\n30 PRINT A(1)", "5")],
     "REM": [X("Comment", "10 REM THE NEXT LINE PRINTS 1\n20 PRINT 1", "1")],
     "READ": [X("Read data", "10 READ A\n20 PRINT A\n30 DATA 5", "5")],
-    "RESTORE": [X("Read again", "10 READ A\n20 RESTORE\n30 READ B\n40 PRINT A;B\n50 DATA 5", "5 5", "Both variables get the first item.")],
+    "RESTORE": [X("Read again", "10 READ A\n20 RESTORE\n30 READ B\n40 PRINT A;B\n50 DATA 5", "55", "Both variables get the first item; the two numbers are printed with no space between them (TESTED on the Emma 02).")],
     "CLD": [X("Clear strings and arrays", 'LET A$="X"\nCLD', None, "A$ no longer exists afterwards.")],
     "CLS": [X("Clear the screen", "CLS", None, "The screen is cleared from the cursor.")],
     "CPOS": [X("Place the cursor", 'CPOS(5,10)\nPRINT "X"', None, "Prints X at row 5, column 10.")],
@@ -1096,7 +1100,7 @@ EXTRA_EXAMPLES = {
     "EOD": [X("End of data", "EOD", None, "Prints the hexadecimal address of the end of the data space.")],
     "EOP": [X("End of program", "EOP", None, "Prints the hexadecimal address of the end of the program.")],
     "FIXED": [X("Two decimals", "FIXED 2\nPRINT 3.14159", "3.14")],
-    "FORMAT": [X("Field of six", "FORMAT 6\nPRINT 12", None, "INFERRED: the number is printed in a field of six characters.")],
+    "FORMAT": [X("Field of six", "FORMAT 6\nPRINT 12", None, "The number is printed in a field of six characters, so 12 comes out with four spaces before it (TESTED on the Emma 02).")],
     "LIST": [X("List a range", "LIST 10,30", None, "Lists the lines from 10 to 30.", form=3)],
     "NEW": [X("Erase the program", "NEW", None, "The program is erased and the variables become floating point.")],
     "RENUMBER": [X("Renumber by ten", "RENUMBER", None, "The lines are numbered 10, 20, 30...")],
@@ -1112,7 +1116,7 @@ EXTRA_EXAMPLES = {
     "PLOAD": [X("Load a program", "PLOAD", None, "Loads a program from the tape after clearing the user memory.")],
     "DSAVE": [X("Save the data", "DSAVE", None, "Writes the variables to the tape.")],
     "DLOAD": [X("Load the data", "DLOAD", None, "Loads the variables from the tape.")],
-    "TOUT": [X("Direct command", "TOUT", None, "Returns to READY with no visible effect (TESTED on the Emma 02); as a program line it hangs.")],
+    "TOUT": [X("Direct command", "TOUT", None, "Returns to READY with no visible effect on the bare machine; with the printer on, the output goes to the screen (TESTED on the Emma 02); as a program line it hangs.")],
     "DOS": [X("Without the card", "DOS", None, "Without the DOS ROM card the BASIC raises error 62.")],
     "POUT": [X("Without the card", "POUT", None, "Without a printer ROM card the BASIC raises error 62 (TESTED on the Emma 02).")],
     "VOLUME": [X("Volume 10", "VOLUME(10)", None, "Applies to the sound statements that follow.")],
@@ -1132,7 +1136,7 @@ assert not EXTRA_EXAMPLES, EXTRA_EXAMPLES.keys()
 EXTRA_ACTIONS = {
     "DATA": [("DATA_DEFINE", "FULL", None)], "READ": [("DATA_READ", "FULL", None)],
     "RESTORE": [("DATA_RESTORE", "FULL", None)],
-    "TOUT": [("SYS_NO_EFFECT", "FULL", "As a direct command it has no visible effect; in a program line it hangs (INFERRED purpose: tape tone).")],
+    "TOUT": [("SYS_NO_EFFECT", "FULL", "On the bare machine it has no visible effect as a direct command; with the printer on, the output goes to the screen (TESTED); in a program line it hangs.")],
     "DOS": [("SYS_NO_EFFECT", "FULL", "Without the DOS ROM card the word gives error 62 (the DOS layer gives it a meaning).")],
     "POUT": [("SYS_CARD_START", "FULL", "Starts the printer ROM card; error 62 when none is found.")],
     # actions added by the database chat (request 5, reply 2026-12-04); linked by code

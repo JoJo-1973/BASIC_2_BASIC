@@ -21350,6 +21350,118 @@
   ]
  },
  {
+  "id": "U4 GO TO line 20000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 20000",
+   "20000 END"
+  ],
+  "title": "GO TO with line number 20000 (largest accepted)",
+  "description": "Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 30000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 30000",
+   "30000 END"
+  ],
+  "title": "GO TO with line number 30000 (largest accepted)",
+  "description": "Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 32767",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 32767",
+   "32767 END"
+  ],
+  "title": "GO TO with line number 32767 (largest accepted)",
+  "description": "Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 32768",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 32768",
+   "32768 END"
+  ],
+  "title": "GO TO with line number 32768 (largest accepted)",
+  "description": "Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 50000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 50000",
+   "50000 END"
+  ],
+  "title": "GO TO with line number 50000 (largest accepted)",
+  "description": "Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 65535",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 65535",
+   "65535 END"
+  ],
+  "title": "GO TO with line number 65535 (largest accepted)",
+  "description": "Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 65536",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 65536",
+   "65536 END"
+  ],
+  "title": "GO TO with line number 65536 (largest accepted)",
+  "description": "Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 99998",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 99998",
+   "99998 END"
+  ],
+  "title": "GO TO with line number 99998 (largest accepted)",
+  "description": "Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
   "id": "U2 relation as a value: =",
   "machines": [
    "3"

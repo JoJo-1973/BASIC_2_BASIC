@@ -532,7 +532,7 @@ def generate():
                                     "`DOS PUTRD`, `DOS GETRD`, `DOS PUTWR`, `DOS GETWR` for the text files.",
                         difference_notes="The core entry only knows the token `DOS` (error 62 without the ROM card); "
                                          "with the DOS card the statement takes a sub-command and its arguments.",
-                        notes="This entry only groups the commands of the disk operating system: it has no syntax of its own, and each command has its own entry. Text-file commands also work typed directly, unlike other DOSs [50004].",
+                        notes="This entry only groups the commands of the disk operating system: it has no syntax of its own, and each command has its own entry. Text-file commands also work typed directly, unlike other DOSs [50004]. On the Emma 02 (TESTED, 2026-12-18) with the disk controller card and no disk, `DOS` printed `COMX DOS V1.4 COPYRIGHT BY COMX - 1984` and then ERR CODE 126.",
                         usage_mode="BOTH", implemented=1)))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_DOS, page="ch. 5, appendix A")))
     w(row("entry_source", dict(entry_id=eid, source_id=SRC_FDC, page="$D200")))
