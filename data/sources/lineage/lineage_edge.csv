@@ -218,3 +218,6 @@ TELMAC_SBASIC;TELMAC_SBASIC_EXPANSION_ROM_2;DESCENT;UNVERIFIED;"Expansion of SBA
 COMX_BASIC;COMX_DOS;DESCENT;VERIFIED;"The DOS statement is in the base ROM; the sub-commands are added by the controller firmware (DOS manual 1.3)."
 COMX_BASIC;F_M_BASIC_V2_00_COMX_35;DESCENT;VERIFIED;"Token values of COMX BASIC kept; 29 new words; EDIT and LIST replaced (F&M manual and ROM)."
 COMX_BASIC;COMX_SUPERBOARD_BASIC;DESCENT;VERIFIED;"Child of the COMX BASIC V1.00-V1.03 group: about 1,930 bytes differ from each of those ROMs and 2,747 from V1.04; the exact version is not distinguishable (2-5 bytes between V1.00 and V1.03)."
+COMX_BASIC;COMX_BASIC_V1_00_EXPANSION_BOX;DESCENT;VERIFIED;"The box ROM is a copy of part of the BASIC ROM with 8 bytes changed; POUT becomes CARD."
+SINCLAIR_4K_BASIC_ZX80;SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;VERSION;UNVERIFIED;Planned drop-in replacement of the 4K ROM.
+SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;SINCLAIR_8K_BASIC_ZX81;VERSION;UNVERIFIED;"The ROM sold in 1981 is the ZX81 ROM; the prototype differs from it (arrays from 0, commands dropped for the printer)."

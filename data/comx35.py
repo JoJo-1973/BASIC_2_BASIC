@@ -55,18 +55,20 @@ LAYERS = [
 ]
 
 DIALECTS = [
-    (dict(id=ID + 1, code="COMX35_BASIC_V100", name="COMX BASIC", version="V1.00", author=None, year=1983,
-          notes="Stage 1: only the machine data is loaded (no entries yet)."),
+    (dict(id=ID + 1, code="COMX35_BASIC_V100", name="COMX BASIC", version="V1.00", author="COMX World Operations", year=1983,
+          description="The BASIC of the COMX-35, a home computer of COMX World Operations, 1983: numbers on 32 bits, six-digit floating point, and words for tape, "
+                      "disk and printer that need extra ROM cards.",
+          notes="The BASIC of the ROM V1.00, with its words, errors and tables, read in the ROM and in the Introduction manual [2]. "
+                "The versions V1.01 to V1.03 of the ROM are the same dialect."),
      [L_CORE], [(COMX35, 1, "ROM")]),
     # The family of the expansion box (id fixed by comx35_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
     # because comx35_dos.sql (procedures) loads before comx35_expbox.sql; the box layer and the optional layers of the
     # cards (DOS, printer, 80 columns) are stacked on it by comx35_expbox.py and comx35_zmodules.py.
     (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX BASIC",
-          version="V1.00 (Expansion Box)", author=None, year=None,
-          notes="A family: the core BASIC V1.00 plus the expansion box (required), and the layers of the cards that can be "
-                "put in it, each OPTIONAL: DOS (disk controller), printer interface, 80-column board. One dialect for every "
-                "combination; the optional layers are stacked in comx35_zmodules.py. Items that an optional layer replaces "
-                "are listed by v_dialect_conditional_item."),
+          version="V1.00 (Expansion Box)", author="COMX World Operations", year=None,
+          description="The COMX-35 BASIC with the expansion box, which adds the CARD statement and lets a disk controller, a printer interface and an 80-column board be fitted.",
+          notes="A family, not a single version: the core BASIC V1.00 plus the expansion box (required) and the optional layers of the cards that fit in it "
+                "(disk controller, printer interface, 80-column board). One dialect covers every combination. Year not stated in the sources."),
      [L_CORE], [(COMX35, 0, "OTHER")]),
 ]
 
@@ -96,16 +98,16 @@ NO_MANUAL = {"STR$", "TOUT", "POUT", "DOS"}
 # Words with no argument whose ROM code raises no error (handlers table of the V1.00 disassembly: no error code, no call of the argument parser).
 # Only these four are set; every other word keeps "errors not recorded" until a source states them (rule A11).
 NO_ERRORS = {"REM", "CLS", "NEW", "END"}
-NO_ERROR_NOTE = "The ROM raises no error for this word (INFERRED from the disassembly)."
+NO_ERROR_NOTE = "The BASIC gives no error for this word (INFERRED, not run)."
 SOURCES = [
     (SRC_ROM, "COMX-35 ROM images", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
      "comx35.bin (V1.00, md5 2abe3e8eca2bda786359e2e6cca432b2), comx35.1.1/1.2/1.3.bin, comx.1.04_hsdc.1.00_*.bin, "
-     "80column.1.0.bin and 80column.1.1.bin. Kept in the Emma_02 folder, not copied into this project."),
+     "80column.1.0.bin and 80column.1.1.bin. Kept in the Emma_02 folder, not copied into this project. Year not stated."),
     (SRC_MAN2, "COMX 35 - Introduction to BASIC Programming (ver2)", "COMX World Operations", "COMX World Operations",
      None, "MANUAL", None, "Local copy data/sources/comx35/COMX 35 - Introduction to BASIC Programming (ver2).pdf; "
-     "the pages cited are the printed ones (PDF page = printed page + 23)."),
+     "the pages cited are the printed ones (PDF page = printed page + 23). Year not stated."),
     (SRC_MAN1, "COMX 35 Introduction to BASIC Programming (ver 1)", "COMX World Operations", "COMX World Operations",
-     None, "MANUAL", None, "Local copy data/sources/comx35/; to compare section by section with ver2."),
+     None, "MANUAL", None, "Local copy data/sources/comx35/; to compare section by section with ver2. Year not stated."),
     (SRC_TECH, "COMX 35 Technical Manual", "COMX World Operations", "COMX World Operations", None, "MANUAL", None,
      "Local copy data/sources/comx35/COMX35_Technical_Manual.pdf."),
     (SRC_CDP, "CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)", "RCA", "RCA", None, "OTHER", None,

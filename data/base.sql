@@ -19,6 +19,17 @@ INSERT INTO type_class (id, code, description) VALUES
  (5,'ANY','Any type'),
  (6,'BOOLEAN','Native boolean: TRUE or FALSE (few dialects; most use numbers, see the features TRUE_VALUE, FALSE_VALUE, TRUTH_TEST)');
 
+INSERT INTO standard_type (id, code, name, family, bits, mantissa_bits, description) VALUES
+ (1,'BOOLEAN','Boolean','NUMERIC',NULL,NULL,'Truth value; almost always emulated by INTEGER (0 = false, 1 or -1 = true: features TRUE_VALUE, FALSE_VALUE).'),
+ (2,'CHAR','Character','NUMERIC',8,NULL,'8-bit value; almost always emulated by INTEGER.'),
+ (3,'INTEGER','Integer','NUMERIC',16,NULL,'16-bit integer: in every BASIC dialect.'),
+ (4,'LONG','Long integer','NUMERIC',32,NULL,'32-bit integer: the more advanced dialects.'),
+ (5,'LONGLONG','64-bit integer','NUMERIC',64,NULL,'64-bit integer: no 8-bit dialect known.'),
+ (6,'SINGLE','Single precision','NUMERIC',32,23,'Floating point with a 23-bit mantissa; formats of 40 bit (Applesoft, Commodore, Spectrum) are equivalent.'),
+ (7,'DOUBLE','Double precision','NUMERIC',64,52,'Floating point with a 52-bit mantissa: the more advanced dialects.'),
+ (8,'STRING_FIXED','String of fixed length','STRING',NULL,NULL,'Declared with DIM (its length is part of the declaration).'),
+ (9,'STRING_DYNAMIC','String of dynamic length','STRING',NULL,NULL,'No declaration: the length changes with the value.');
+
 -- No SYSTEM_VARIABLE category either (removed 2026-12-13: BASIC has no named system variables; the Sinclair ones are memory cells).
 -- No COMMAND category (removed 2026-11-27): commands are statements with entry.usage_mode = DIRECT.
 INSERT INTO category (id, code, name) VALUES
@@ -50,7 +61,11 @@ INSERT INTO table_kind (id, code, name, scope, position, description) VALUES
  (1,'COLORS','Color codes and attributes','MACHINE',9,'Tables color and attribute'),
  (10,'MUSICAL_NOTES','Musical notes','DIALECT',10,'Value of each note in the sound statements (table musical_note)'),
  (11,'FIRMWARE_COMMANDS','Firmware commands','MACHINE',11,'Commands of the monitor or loader of the machine (tables firmware, firmware_command)'),
- (12,'CONTROL_STRUCTURES','Loops and subroutines in memory','DIALECT',12,'How the state of FOR, GOSUB and the other control structures is kept (tables control_structure, control_structure_field)');
+ (12,'CONTROL_STRUCTURES','Structures in memory','DIALECT',12,'How the state of FOR, GOSUB and the other control structures is kept (tables control_structure, control_structure_field)'),
+ (13,'DEVICE_CODES','Device codes','DIALECT',13,'Names or codes with which the dialect addresses the devices: printer, tape, disk, joystick... (table device_code)');
+
+-- Optional tables (no rows is not a gap): colors, musical notes, device codes.
+UPDATE table_kind SET is_optional = 1 WHERE code IN ('COLORS','MUSICAL_NOTES','DEVICE_CODES');
 
 INSERT INTO action_group (id, code, name) VALUES
  (1,'GRAPHICS','Graphics'),
@@ -434,7 +449,7 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (19,'FOR_VALUE_AFTER_LOOP',4,6,'Value of the loop variable after the last iteration','e.g. limit + 1',NULL),
  (20,'FOR_NESTING_CHECK',4,7,'NEXT must match the innermost open loop','Yes / No','Yes: a NEXT for an outer loop closes the inner ones or gives an error. No: NEXT looks only at its own variable.'),
  (21,'FOR_REENTRY',4,8,'FOR on a variable that already is a loop variable','Restarts the loop / Opens a nested loop / Error','What happens when a second FOR uses the variable of a loop that is still open.'),
- (22,'GOSUB_NESTING',9,1,'Nested subroutine calls','Yes / No','Whether a subroutine can call another; the depth is in the table Loops and subroutines in memory.'),
+ (22,'GOSUB_NESTING',9,1,'Nested subroutine calls','Yes / No','Whether a subroutine can call another; the depth is in the table Structures in memory.'),
  (23,'GOSUB_RECURSION',9,2,'A subroutine can call itself','Yes / No',NULL),
  (24,'RELATIONAL_COMPOUND',10,1,'How <=, >= and <> are written','One token each / Sequence of the single tokens / None','One token each: the interpreter has a token for each of them (or one character, e.g. a single key). Sequence of the single tokens: the text is the sequence of the tokens of <, > and =, so the order and the spaces between them depend on the parser (see RELATIONAL_REVERSED). None: the dialect has only the single operators.'),
  (26,'DEFAULT_NUMERIC_TYPE',11,1,'Type of a simple numeric variable at start','e.g. Floating point / 16-bit integer','The type a variable has when nothing says otherwise: no suffix in the name and no declaration (DEFINT ...). The data types are in the table Data types.'),

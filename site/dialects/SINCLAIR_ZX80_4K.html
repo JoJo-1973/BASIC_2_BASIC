@@ -6,8 +6,8 @@
 <title>Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -37,28 +37,33 @@
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/ZX80.html">Sinclair ZX80</a> ›</p>
-<h1>Sinclair ZX80 BASIC (4K)</h1>
-<p class="dialect-header">
-  <code>SINCLAIR_ZX80_4K</code>
- · John Grant (Nine Tiles) · 1980  · <a href="../machines/ZX80.html">Sinclair ZX80</a> (rom)</p>
-<div class="md"><p>Integer-only BASIC.</p></div>
+<h1><span class="entry-name">Sinclair ZX80 BASIC (4K)</span> <span class="category">BASIC dialect</span></h1>
+<div class="subtitle md"><p>The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.</p></div><dl class="facts">
+  <dt>Machines</dt><dd><a href="../machines/ZX80.html">Sinclair ZX80</a> <small>rom</small></dd>
+  <dt>Year</dt><dd>1980</dd>
+  <dt>Author</dt><dd>John Grant (Nine Tiles)</dd>
+  <dt>Based on</dt><dd><small>no ancestor recorded (<a href="#lineage">ancestors and descendants</a>)</small></dd>  <dt>Successors</dt><dd>Sinclair 8K BASIC (ZX80 prototype) <small>· no known copy</small></dd>  <dt>Contents</dt><dd>42 entries · 48 keywords · 1 layer</dd>
+  <dt>Code</dt><dd><code>SINCLAIR_ZX80_4K</code></dd>
+</dl>
+<h2>Notes</h2>
+<div class="md"><p>Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-  <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>48</small></a>
-<a href="#tokens" data-panel>Token codes</a><a href="#operators" data-panel>Operator precedence</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#features" data-panel>Features</a><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#program" data-panel>Program in memory</a><a href="#control" data-panel>Loops and subroutines</a><a href="#procedures" data-panel>Procedures <small>1</small></a>  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>190</small></a>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>48</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
+<div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
+<div class="bar-group"><span class="bar-label">Optional</span>
+<a class="optional" href="#procedures" data-panel>Procedures <small>1</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>190</small></a></div>
 </nav>
 
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="../lineage/family-10.html#n-SINCLAIR-4K-BASIC-ZX80">Sinclair ZX80 BASIC (4K)</a>
-  <small>· <a href="../lineage/family-10.html">Sinclair</a> · 1980</small></p>
+<p>Family: <a href="../lineage/family-10.html">Sinclair</a>. The revisions of this dialect are listed in the header.</p>
 <div class="lineage-cols">
-  <div><h3>Ancestors <small>0</small></h3>
+  <div><h3>Ancestors</h3>
 <p class="note">None recorded.</p></div>
-  <div><h3>Descendants <small>6</small></h3>
-<ul><li><a href="../lineage/family-10.html#n-SINCLAIR-8K-BASIC-ZX81">Sinclair 8K BASIC (ZX81)</a> <small>child · 1981</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-48-BASIC">Sinclair 48 BASIC</a> <small>2 generations down · 1982</small></li><li><a href="../lineage/family-10.html#n-BETA-BASIC">Beta BASIC</a> <small>3 generations down · 1983</small></li><li><a href="../lineage/family-10.html#n-LASER-BASIC">Laser BASIC</a> <small>3 generations down · 1986</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-128-PLUS-3-BASIC">Sinclair 128 / +3 BASIC</a> <small>3 generations down · 1985–1987</small></li><li><a href="../lineage/family-10.html#n-YS-MEGABASIC">YS MegaBasic</a> <small>3 generations down · 1984</small></li></ul>
-</div>
+  <div><h3>Descendants</h3>
+<p class="lin-lab">Children</p><ul><li><a href="../lineage/family-10.html#n-SINCLAIR-8K-BASIC-ZX80-PROTOTYPE">Sinclair 8K BASIC (ZX80 prototype)</a><span class="lnm lnm-unverified" title="Unverified: the genealogy has not been read on a source yet">?</span> <span class="tag">version</span> <small>announced 11 September 1980 · no known copy</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-8K-BASIC-ZX81">Sinclair 8K BASIC (ZX81)</a> <span class="tag">dialect</span> <small>1981</small></li></ul><p class="lin-lab">Later</p><ul><li><a href="../lineage/family-10.html#n-SINCLAIR-48-BASIC">Sinclair 48 BASIC</a> <span class="tag">dialect</span> <small>1982</small></li><li><a href="../lineage/family-10.html#n-BETA-BASIC">Beta BASIC</a> <span class="tag">extension</span> <small>1983</small></li><li><a href="../lineage/family-10.html#n-LASER-BASIC">Laser BASIC</a> <span class="tag">extension</span> <small>1986</small></li><li><a href="../lineage/family-10.html#n-SINCLAIR-128-PLUS-3-BASIC">Sinclair 128 / +3 BASIC</a> <span class="tag">dialect</span> <small>1985–1987 · no known copy</small></li><li><a href="../lineage/family-10.html#n-YS-MEGABASIC">YS MegaBasic</a> <span class="tag">extension</span> <small>1984</small></li></ul></div>
 </div>
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
 
@@ -77,12 +82,13 @@
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
   </label>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" data-total="42"></span>
 </form>
 <div id="entry-list">
 <section class="category-entries" data-category="STATEMENT">
-<h3>Statements</h3>
+<h3>Statements <small>22</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="CLEAR Clears all variables." data-entry="18">
     <td class="name"><a href="../entries/CLEAR-18.html">CLEAR</a>
@@ -199,8 +205,9 @@
 
 </section>
 <section class="category-entries" data-category="FUNCTION">
-<h3>Functions</h3>
+<h3>Functions <small>8</small></h3>
   <table class="entries">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="ABS Absolute value." data-entry="23">
     <td class="name"><a href="../entries/ABS-23.html">ABS</a>
@@ -247,10 +254,11 @@
 
 </section>
 <section class="category-entries" data-category="OPERATOR">
-<h3>Operators</h3>
+<h3>Operators <small>12</small></h3>
   <div class="subgroup" data-class="ARITHMETIC">
     <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="* Multiplication." data-entry="33">
     <td class="name"><a href="../entries/star-33.html">*</a>
@@ -284,6 +292,7 @@
   <div class="subgroup" data-class="BITWISE">
     <h4 title="AND, OR, NOT and similar when they work on single bits">Bitwise</h4>
     <table class="entries" data-class="BITWISE">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="AND Bitwise conjunction." data-entry="40">
     <td class="name"><a href="../entries/AND-40.html">AND</a>
@@ -307,6 +316,7 @@
   <div class="subgroup" data-class="RELATIONAL">
     <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="&lt; Less than: -1 if true, 0 if false." data-entry="38">
     <td class="name"><a href="../entries/lt-38.html">&lt;</a>
@@ -330,6 +340,7 @@
   <div class="subgroup" data-class="GROUPING">
     <h4 title="Parentheses">Grouping</h4>
     <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
   <tr data-text="( ) Parentheses: the expression inside is evaluated before what surrounds it." data-entry="42">
     <td class="name"><a href="../entries/lparen-rparen-42.html">( )</a>
@@ -342,6 +353,7 @@
   </div>
 </section>
 </div>
+<p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -869,7 +881,12 @@
       <td></td></tr>
   </tbody>
 </table>
-<h3>Variables area in memory</h3>
+</div>
+</dialog>
+
+<dialog class="panel" id="varmem" aria-labelledby="varmem-title">
+  <header><h2 id="varmem-title">Variables in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><h3>Variables area in memory</h3>
 <p><strong>Before:</strong> nothing.
 <strong>After:</strong> <code>$80</code>. <span class="evm evm-manual" title="Stated by a source, not tested">M</span></p>
 <table class="pointers">
@@ -2866,7 +2883,7 @@
 </dialog>
 
 <dialog class="panel" id="control" aria-labelledby="control-title">
-  <header><h2 id="control-title">Loops and subroutines in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <header><h2 id="control-title">Structures in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table class="control">
   <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
@@ -2916,6 +2933,13 @@
 
 
 
+
+
+<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
+  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+</div>
+</dialog>
 
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -3053,9 +3077,12 @@ This writes the machine code over the REM text. <small>→ No report is printed 
   <tr><td rowspan="1">Firmware commands</td>      <td><code>ZX80</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No monitor: the ROM starts BASIC at power-on.</td></tr>
-  <tr><td rowspan="1">Loops and subroutines in memory</td>      <td><code>ZX80_4K_core</code></td>
+  <tr><td rowspan="1">Structures in memory</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
       <td>FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>.</td></tr>
+  <tr><td rowspan="1">Device codes</td>      <td><code>ZX80_4K_core</code></td>
+      <td class="st-not_applicable">does not exist</td>
+      <td>No statement addresses a device by name or number: SAVE and LOAD use the tape sockets with no file name and there is no printer or disk command. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -3064,8 +3091,8 @@ This writes the machine code over the REM text. <small>→ No report is printed 
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
-<script src="../static/dialect.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
+<script src="../static/dialect.js?v=1797594434"></script>
 </body>
 </html>

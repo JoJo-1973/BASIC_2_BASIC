@@ -20979,12 +20979,13 @@
    "2"
   ],
   "lines": [
-   "10 GOSUB 100",
+   "10 GOSUB 40",
    "20 PRINT 2",
-   "30 END",
-   "100 PRINT 1",
-   "110 STOP",
-   "120 RETURN"
+   "30 GO TO 70",
+   "40 PRINT 1",
+   "50 STOP",
+   "60 RETURN",
+   "70 END"
   ],
   "title": "STOP inside a GOSUB",
   "description": "STOP with a GOSUB open. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
@@ -22564,8 +22565,8 @@
    "1"
   ],
   "lines": [
-   "10 LET A=1E30",
-   "20 LET B=1E30",
+   "10 LET A=1E40",
+   "20 LET B=1E40",
    "30 PRINT A * B",
    "40 END"
   ],
@@ -22584,8 +22585,8 @@
    "1"
   ],
   "lines": [
-   "10 LET A=1E38",
-   "20 LET B=1E38",
+   "10 LET A=5E76",
+   "20 LET B=5E76",
    "30 PRINT A + B",
    "40 END"
   ],
@@ -22604,8 +22605,8 @@
    "1"
   ],
   "lines": [
-   "10 LET A=1E38",
-   "20 LET B=-1E38",
+   "10 LET A=5E76",
+   "20 LET B=-5E76",
    "30 PRINT A - B",
    "40 END"
   ],
@@ -22624,8 +22625,8 @@
    "1"
   ],
   "lines": [
-   "10 LET A=1E30",
-   "20 LET B=1E-30",
+   "10 LET A=1E40",
+   "20 LET B=1E-40",
    "30 PRINT A / B",
    "40 END"
   ],
@@ -22941,5 +22942,1374 @@
   "description": "Program 11 of the probes without END. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "request of the chat Dartmouth, 2026-12-14-1145 (probe 11); the raw log is needed: the characters after IN, the number of messages, the TIME line",
   "no_end": false
+ },
+ {
+  "id": "X1 REAL range: 5.78E76",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 5.78E76",
+   "20 END"
+  ],
+  "title": "REAL near its end: 5.78E76",
+  "description": "Recorded range of the type: -5.7896E76 .. 5.7896E76; the value is 5.78E76. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:range; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:range"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X1 REAL range: 5.79E76",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 5.79E76",
+   "20 END"
+  ],
+  "title": "REAL near its end: 5.79E76",
+  "description": "Recorded range of the type: -5.7896E76 .. 5.7896E76; the value is 5.79E76. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:range; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:range"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X1 REAL range: -5.78E76",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT -5.78E76",
+   "20 END"
+  ],
+  "title": "REAL near its end: -5.78E76",
+  "description": "Recorded range of the type: -5.7896E76 .. 5.7896E76; the value is -5.78E76. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:range; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:range"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X1 REAL range: -5.79E76",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT -5.79E76",
+   "20 END"
+  ],
+  "title": "REAL near its end: -5.79E76",
+  "description": "Recorded range of the type: -5.7896E76 .. 5.7896E76; the value is -5.79E76. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:range; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:range"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 1+1E-7",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1+1E-7",
+   "20 PRINT A-1",
+   "30 END"
+  ],
+  "title": "1+1E-7 minus 1",
+  "description": "Does the sum keep the 1E-7? (recorded: mantissa 30 bits, 9 digits) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 1+1E-8",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1+1E-8",
+   "20 PRINT A-1",
+   "30 END"
+  ],
+  "title": "1+1E-8 minus 1",
+  "description": "Does the sum keep the 1E-8? (recorded: mantissa 30 bits, 9 digits) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 1+1E-9",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1+1E-9",
+   "20 PRINT A-1",
+   "30 END"
+  ],
+  "title": "1+1E-9 minus 1",
+  "description": "Does the sum keep the 1E-9? (recorded: mantissa 30 bits, 9 digits) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 1+1E-10",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1+1E-10",
+   "20 PRINT A-1",
+   "30 END"
+  ],
+  "title": "1+1E-10 minus 1",
+  "description": "Does the sum keep the 1E-10? (recorded: mantissa 30 bits, 9 digits) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 2^29 plus 1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=2^29",
+   "20 LET B=A+1",
+   "30 PRINT B-A",
+   "40 END"
+  ],
+  "title": "2^29 + 1 - 2^29",
+  "description": "1 if the mantissa still holds the unit at 2^29, 0 if it does not (recorded: 30 bits). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 2^30 plus 1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=2^30",
+   "20 LET B=A+1",
+   "30 PRINT B-A",
+   "40 END"
+  ],
+  "title": "2^30 + 1 - 2^30",
+  "description": "1 if the mantissa still holds the unit at 2^30, 0 if it does not (recorded: 30 bits). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 2^31 plus 1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=2^31",
+   "20 LET B=A+1",
+   "30 PRINT B-A",
+   "40 END"
+  ],
+  "title": "2^31 + 1 - 2^31",
+  "description": "1 if the mantissa still holds the unit at 2^31, 0 if it does not (recorded: 30 bits). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 2^32 plus 1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=2^32",
+   "20 LET B=A+1",
+   "30 PRINT B-A",
+   "40 END"
+  ],
+  "title": "2^32 + 1 - 2^32",
+  "description": "1 if the mantissa still holds the unit at 2^32, 0 if it does not (recorded: 30 bits). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X2 REAL precision: 1/3 and 2/3",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT 1/3",
+   "20 PRINT 2/3",
+   "30 PRINT 1/7",
+   "40 END"
+  ],
+  "title": "Thirds and sevenths",
+  "description": "Digits printed and rounded of 1/3, 2/3 and 1/7. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:precision; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:precision"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X3 REAL binary: 0.1+0.2-0.3",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT .1+.2-.3",
+   "20 PRINT .1*3-.3",
+   "30 LET A=.1",
+   "40 PRINT A+A+A-.3",
+   "50 END"
+  ],
+  "title": "0.1 three times against 0.3",
+  "description": "A binary type leaves a tiny difference, a decimal one gives 0. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) type:REAL:bcd, type:LONG:bcd; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "type:REAL:bcd",
+   "type:LONG:bcd"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: A1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A1=5",
+   "20 PRINT A1",
+   "30 END"
+  ],
+  "title": "Variable named A1",
+  "description": "Recorded name rule: one letter, or one letter and one digit; this name is legal. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: Z9",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET Z9=5",
+   "20 PRINT Z9",
+   "30 END"
+  ],
+  "title": "Variable named Z9",
+  "description": "Recorded name rule: one letter, or one letter and one digit; this name is legal. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: AB",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET AB=5",
+   "20 PRINT AB",
+   "30 END"
+  ],
+  "title": "Variable named AB",
+  "description": "Recorded name rule: one letter, or one letter and one digit; this name is illegal. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: A10",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A10=5",
+   "20 PRINT A10",
+   "30 END"
+  ],
+  "title": "Variable named A10",
+  "description": "Recorded name rule: one letter, or one letter and one digit; this name is illegal. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: 1A",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET 1A=5",
+   "20 PRINT 1A",
+   "30 END"
+  ],
+  "title": "Variable named 1A",
+  "description": "Recorded name rule: one letter, or one letter and one digit; this name is illegal. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 name: A and A1 differ",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1",
+   "20 LET A1=2",
+   "30 PRINT A,A1",
+   "40 END"
+  ],
+  "title": "A and A1 are two variables",
+  "description": "Two names that share their first letter stay separate. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:NUMERIC:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:NUMERIC:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 list name: A1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A1(5)",
+   "20 LET A1(1)=2",
+   "30 PRINT A1(1)",
+   "40 END"
+  ],
+  "title": "List named A1",
+  "description": "Recorded rule: a list is one letter with a subscript. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LIST:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LIST:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table name: A1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A1(2,2)",
+   "20 LET A1(1,1)=2",
+   "30 PRINT A1(1,1)",
+   "40 END"
+  ],
+  "title": "Table named A1",
+  "description": "Recorded rule: a table is one letter with two subscripts. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 list name: AB",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM AB(5)",
+   "20 LET AB(1)=2",
+   "30 PRINT AB(1)",
+   "40 END"
+  ],
+  "title": "List named AB",
+  "description": "Recorded rule: a list is one letter with a subscript. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LIST:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LIST:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table name: AB",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM AB(2,2)",
+   "20 LET AB(1,1)=2",
+   "30 PRINT AB(1,1)",
+   "40 END"
+  ],
+  "title": "Table named AB",
+  "description": "Recorded rule: a table is one letter with two subscripts. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:name; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:name"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 loop variable: I",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "FOR variable I",
+  "description": "Loop control variable: one letter in the 1st edition, one letter and a digit from the 2nd. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LOOP_VAR:name, variable:LOOP_VAR:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LOOP_VAR:name",
+   "variable:LOOP_VAR:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 loop variable: I1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR I1=1 TO 2",
+   "20 PRINT I1",
+   "30 NEXT I1",
+   "40 END"
+  ],
+  "title": "FOR variable I1",
+  "description": "Loop control variable: one letter in the 1st edition, one letter and a digit from the 2nd. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LOOP_VAR:name, variable:LOOP_VAR:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LOOP_VAR:name",
+   "variable:LOOP_VAR:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 loop variable: IJ",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR IJ=1 TO 2",
+   "20 PRINT IJ",
+   "30 NEXT IJ",
+   "40 END"
+  ],
+  "title": "FOR variable IJ",
+  "description": "Loop control variable: one letter in the 1st edition, one letter and a digit from the 2nd. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LOOP_VAR:name, variable:LOOP_VAR:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LOOP_VAR:name",
+   "variable:LOOP_VAR:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 function parameter: X",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(X)=X+1",
+   "20 PRINT FNA(1)",
+   "30 END"
+  ],
+  "title": "DEF FNA(X)",
+  "description": "Formal parameter of a function: recorded rule one letter, or one letter and a digit. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:FN_PARAM:name, variable:FN_PARAM:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:FN_PARAM:name",
+   "variable:FN_PARAM:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 function parameter: X1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(X1)=X1+1",
+   "20 PRINT FNA(1)",
+   "30 END"
+  ],
+  "title": "DEF FNA(X1)",
+  "description": "Formal parameter of a function: recorded rule one letter, or one letter and a digit. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:FN_PARAM:name, variable:FN_PARAM:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:FN_PARAM:name",
+   "variable:FN_PARAM:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 function parameter: XY",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(XY)=XY+1",
+   "20 PRINT FNA(1)",
+   "30 END"
+  ],
+  "title": "DEF FNA(XY)",
+  "description": "Formal parameter of a function: recorded rule one letter, or one letter and a digit. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:FN_PARAM:name, variable:FN_PARAM:role; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:FN_PARAM:name",
+   "variable:FN_PARAM:role"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 list index: A(10)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(10)=1",
+   "20 PRINT A(10)",
+   "30 END"
+  ],
+  "title": "List element 10 without DIM",
+  "description": "Without DIM a list has 10 elements (index from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LIST:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LIST:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 list index: A(11)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(11)=1",
+   "20 PRINT A(11)",
+   "30 END"
+  ],
+  "title": "List element 11 without DIM",
+  "description": "Without DIM a list has 10 elements (index from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:LIST:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:LIST:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table index: A(10,10)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(10,10)=1",
+   "20 PRINT A(10,10)",
+   "30 END"
+  ],
+  "title": "Table element 10,10 without DIM",
+  "description": "Without DIM a table is 10 by 10 (indices from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table index: A(11,11)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(11,11)=1",
+   "20 PRINT A(11,11)",
+   "30 END"
+  ],
+  "title": "Table element 11,11 without DIM",
+  "description": "Without DIM a table is 10 by 10 (indices from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table index: A(1,11)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(1,11)=1",
+   "20 PRINT A(1,11)",
+   "30 END"
+  ],
+  "title": "Table element 1,11 without DIM",
+  "description": "Without DIM a table is 10 by 10 (indices from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X4 table index: A(11,1)",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(11,1)=1",
+   "20 PRINT A(11,1)",
+   "30 END"
+  ],
+  "title": "Table element 11,1 without DIM",
+  "description": "Without DIM a table is 10 by 10 (indices from 1). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) variable:TABLE:index; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "variable:TABLE:index"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_LITERAL: DATA literal",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 5",
+   "20 READ A",
+   "30 PRINT A",
+   "40 END"
+  ],
+  "title": "DATA literal",
+  "description": "A number in DATA. Recorded kind: NUM_LITERAL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_LITERAL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_LITERAL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_LITERAL: DATA expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 1+2",
+   "20 READ A",
+   "30 PRINT A",
+   "40 END"
+  ],
+  "title": "DATA expression",
+  "description": "An expression in DATA: refused if DATA takes literals only. Recorded kind: NUM_LITERAL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_LITERAL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_LITERAL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_LITERAL: DATA variable",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET B=3",
+   "20 DATA B",
+   "30 READ A",
+   "40 PRINT A",
+   "50 END"
+  ],
+  "title": "DATA variable",
+  "description": "A variable in DATA. Recorded kind: NUM_LITERAL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_LITERAL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_LITERAL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LINE_NUMBER: GO TO literal",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GO TO 30",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "GO TO literal",
+  "description": "A literal line number. Recorded kind: LINE_NUMBER. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LINE_NUMBER:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LINE_NUMBER:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LINE_NUMBER: GO TO expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 GO TO 20+10",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "GO TO expression",
+  "description": "A computed line number. Recorded kind: LINE_NUMBER. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LINE_NUMBER:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LINE_NUMBER:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LINE_NUMBER: GO TO variable",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=30",
+   "20 GO TO A",
+   "30 END"
+  ],
+  "title": "GO TO variable",
+  "description": "A variable as line number. Recorded kind: LINE_NUMBER. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LINE_NUMBER:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LINE_NUMBER:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LABEL: PRINT label",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"AB\"",
+   "20 END"
+  ],
+  "title": "PRINT label",
+  "description": "A label in PRINT. Recorded kind: LABEL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LABEL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LABEL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LABEL: PRINT label sum",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT \"A\"+\"B\"",
+   "20 END"
+  ],
+  "title": "PRINT label sum",
+  "description": "Two labels added: not an expression. Recorded kind: LABEL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LABEL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LABEL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_EXPR: PRINT expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 PRINT (1+2)*3",
+   "20 PRINT 2^3-1",
+   "30 END"
+  ],
+  "title": "PRINT expression",
+  "description": "Expressions in PRINT. Recorded kind: NUM_EXPR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_EXPR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_EXPR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_EXPR: LET expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1+2*3",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "LET expression",
+  "description": "An expression in LET. Recorded kind: NUM_EXPR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_EXPR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_EXPR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_VAR: READ variable",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 4",
+   "20 READ A",
+   "30 PRINT A",
+   "40 END"
+  ],
+  "title": "READ variable",
+  "description": "A variable in READ. Recorded kind: NUM_VAR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_VAR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_VAR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_VAR: READ literal",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 4",
+   "20 READ 5",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "READ literal",
+  "description": "A literal in READ: refused. Recorded kind: NUM_VAR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_VAR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_VAR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_VAR: READ expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 4",
+   "20 READ A+1",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "READ expression",
+  "description": "An expression in READ: refused. Recorded kind: NUM_VAR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_VAR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_VAR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter ANY_VAR: READ element",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DATA 4",
+   "20 READ A(1)",
+   "30 PRINT A(1)",
+   "40 END"
+  ],
+  "title": "READ element",
+  "description": "A list element in READ. Recorded kind: ANY_VAR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:ANY_VAR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:ANY_VAR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter FN_ARGUMENT: DEF argument literal",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNA(5)=1",
+   "20 PRINT FNA(2)",
+   "30 END"
+  ],
+  "title": "DEF argument literal",
+  "description": "A literal as formal parameter: refused. Recorded kind: FN_ARGUMENT. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:FN_ARGUMENT:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:FN_ARGUMENT:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter FN_LETTER: DEF function name AB",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FNAB(X)=X",
+   "20 PRINT FNAB(2)",
+   "30 END"
+  ],
+  "title": "DEF function name AB",
+  "description": "A function name with two letters. Recorded kind: FN_LETTER. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:FN_LETTER:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:FN_LETTER:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter FN_LETTER: DEF function name 1",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DEF FN1(X)=X",
+   "20 PRINT FN1(2)",
+   "30 END"
+  ],
+  "title": "DEF function name 1",
+  "description": "A function name with a digit. Recorded kind: FN_LETTER. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:FN_LETTER:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:FN_LETTER:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter CONDITION: IF without relation",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A=1",
+   "20 IF A THEN 40",
+   "30 PRINT 0",
+   "40 END"
+  ],
+  "title": "IF without relation",
+  "description": "A value alone as condition. Recorded kind: CONDITION. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:CONDITION:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:CONDITION:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter CONDITION: IF relation",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 IF 1=1 THEN 30",
+   "20 PRINT 0",
+   "30 END"
+  ],
+  "title": "IF relation",
+  "description": "A relation as condition. Recorded kind: CONDITION. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:CONDITION:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:CONDITION:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter ARRAY_NAME: DIM literal name",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM 5(5)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM literal name",
+  "description": "A number where the array name goes: refused. Recorded kind: ARRAY_NAME. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:ARRAY_NAME:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:ARRAY_NAME:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LOOP_VAR: FOR literal variable",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 FOR 5=1 TO 2",
+   "20 PRINT 1",
+   "30 NEXT 5",
+   "40 END"
+  ],
+  "title": "FOR literal variable",
+  "description": "A number as loop variable: refused. Recorded kind: LOOP_VAR. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LOOP_VAR:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LOOP_VAR:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter LIST_ELEMENT: LET list element",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(1)=1",
+   "20 PRINT A(1)",
+   "30 END"
+  ],
+  "title": "LET list element",
+  "description": "A list element on the left of LET. Recorded kind: LIST_ELEMENT. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:LIST_ELEMENT:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:LIST_ELEMENT:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter TABLE_ELEMENT: LET table element",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 LET A(1,1)=1",
+   "20 PRINT A(1,1)",
+   "30 END"
+  ],
+  "title": "LET table element",
+  "description": "A table element on the left of LET. Recorded kind: TABLE_ELEMENT. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:TABLE_ELEMENT:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:TABLE_ELEMENT:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X5 parameter NUM_LITERAL: DIM size expression",
+  "machines": [
+   "1"
+  ],
+  "lines": [
+   "10 DIM A(2+3)",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "DIM size expression",
+  "description": "An expression as the size of a DIM: refused if DIM takes a literal. Recorded kind: NUM_LITERAL. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) parameter:NUM_LITERAL:accepts; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "parameter:NUM_LITERAL:accepts"
+  ],
+  "editions": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "id": "X6 INT: rounding rule",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT INT(2.5)",
+   "20 PRINT INT(-2.5)",
+   "30 PRINT INT(2.4)",
+   "40 PRINT INT(.5)",
+   "50 PRINT INT(-.5)",
+   "60 END"
+  ],
+  "title": "INT at both sides of the rule",
+  "description": "Recorded: FLOOR in the 3rd edition (-3 for -2.5); the compiler of February 1965 that DTSS-Win runs may truncate (-2). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) conversion:INT:SINGLE:SINGLE; expected values INFERRED: expected = OBSERVED",
+  "covers": [
+   "conversion:INT:SINGLE:SINGLE"
+  ],
+  "editions": [
+   "3"
+  ]
  }
 ]

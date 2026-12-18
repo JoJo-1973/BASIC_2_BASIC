@@ -4,6 +4,7 @@
 <p class="note legend"><span class="lnm lnm-unverified">?</span> not yet read on a source · <span class="lnm lnm-doubt">!</span> stated by a source but disputed or only probable · no mark: read on a source. This is not the evidence mark of the syntax facts.</p>
 {% endmacro %}
 {% macro node_link(n) %}{% if n.documented %}<a href="{{ root }}{{ n.url }}"><strong>{{ n.name }}</strong></a>{% else %}<a href="{{ root }}{{ n.anchor }}">{{ n.name }}</a>{% endif %}{% endmacro %}
+{% macro rev_node(n) %}{% if n.documented %}<a href="{{ root }}{{ n.url }}">{{ n.name }}</a>{% else %}{{ n.name }}{% if n.status == 'UNVERIFIED' %} <small>· no known copy</small>{% endif %}{% endif %}{% endmacro %}
 {% macro node_line(t) %}
 {% set n = t.n %}
 <span class="ln-name">{% if n.documented %}<a href="{{ root }}{{ n.url }}"><strong>{{ n.name }}</strong></a>{% else %}<strong>{{ n.name }}</strong>{% endif %}</span>{{ st_mark(n.status) }}

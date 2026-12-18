@@ -73,7 +73,7 @@ def build():
         case("S7 REM: jump target", "1", ["10 GO TO 30", "20 PRINT 1", "30 REM TARGET", "40 PRINT 2", "50 END"], "GO TO a REM line", "A jump to a REM line.", SRC2),
         case("S8 STOP: as first line", "2", ["1 STOP", "10 PRINT 1", "20 END"], "STOP as line 1", "STOP at the very first line.", SRC2),
         case("S8 STOP: before END", "2", ["10 PRINT 1", "20 STOP", "30 PRINT 2", "40 END"], "STOP in the middle", "Does the program stop silently, and what is printed?", SRC2),
-        case("S8 STOP: in a subroutine", "2", ["10 GOSUB 100", "20 PRINT 2", "30 END", "100 PRINT 1", "110 STOP", "120 RETURN"], "STOP inside a GOSUB", "STOP with a GOSUB open.", SRC2),
+        case("S8 STOP: in a subroutine", "2", ["10 GOSUB 40", "20 PRINT 2", "30 GO TO 70", "40 PRINT 1", "50 STOP", "60 RETURN", "70 END"], "STOP inside a GOSUB", "STOP with a GOSUB open.", SRC2),
         case("S8 STOP: no END reached", "2", ["10 STOP", "20 END"], "STOP only", "STOP as the only statement.", SRC2),
         case("S9 RND: argument 0", "1", ["10 PRINT RND(0)", "20 END"], "RND(0)", "RND with argument 0.", SRC2),
         case("S9 RND: negative argument", "1", ["10 PRINT RND(-1)", "20 END"], "RND(-1)", "RND with a negative argument.", SRC2),
@@ -90,11 +90,11 @@ def build():
         for pre, ent in tag.items():
             if c["id"].startswith(pre):
                 c["covers"] = ["no_errors:%s:candidate" % ent]
-    return out + build_db_groups() + build_error_groups() + build_noend_groups()
+    return out + build_db_groups() + build_error_groups() + build_noend_groups() + build_type_groups()
 
 
 def build_db_groups():
-    """Groups U1..U3 V1..V4 and W1..W11: tasks 2 and 3 of docs/rules/test-suites.md for the 3rd edition, from `tests/coverage/DARTMOUTH_BASIC_3.json`
+    """Groups U1..U3 V1..V4, W1..W11 and X1..X6: tasks 2 and 3 of docs/rules/test-suites.md for the 3rd edition, from `tests/coverage/DARTMOUTH_BASIC_3.json`
     (python tools/testsuite/gen_from_db.py): limits of the line numbers, relations used as values, extremes of the numeric functions.
     The `covers` keys are those of the coverage report."""
     SRC = "database (parameter_limit / syntax_form of the Dartmouth 3rd edition) via tools/testsuite/gen_from_db.py: item %s; expected values INFERRED: expected = OBSERVED"
@@ -150,7 +150,7 @@ def build_error_groups():
         tail = ["20 NEXT I", "30 END"] if ent.startswith("FOR") else (["20 END"] if ent != "FN" else ["20 DEF FNA(X)=X", "30 END"])
         add("V1 %s: ILLEGAL_FORMULA" % ent, [bad] + tail, ent, "ILLEGAL_FORMULA", "A badly written formula in %s." % ent)
         add("V2 %s: UNDEFINED_FUNCTION" % ent, [undef] + tail, ent, "UNDEFINED_FUNCTION", "A formula in %s that calls a function never defined." % ent)
-    for op, a, b in (("*", "1E30", "1E30"), ("+", "1E38", "1E38"), ("-", "1E38", "-1E38"), ("/", "1E30", "1E-30")):
+    for op, a, b in (("*", "1E40", "1E40"), ("+", "5E76", "5E76"), ("-", "5E76", "-5E76"), ("/", "1E40", "1E-40")):
         add("V3 %s: OVERFLOW" % op, ["10 LET A=%s" % a, "20 LET B=%s" % b, "30 PRINT A %s B" % op, "40 END"], op, "OVERFLOW", "A result above the largest number.")
     for op, a, b in (("*", "1E-30", "1E-30"), ("/", "1E-30", "1E30"), ("+", "1E-38", "-1E-38"), ("-", "1E-38", "1E-38")):
         add("V3 %s: UNDERFLOW" % op, ["10 LET A=%s" % a, "20 LET B=%s" % b, "30 PRINT A %s B" % op, "40 END"], op, "UNDERFLOW", "A result below the smallest number.")
@@ -179,10 +179,82 @@ def build_noend_groups():
     return out
 
 
+def build_type_groups():
+    """Groups X1..X6: task 10 of docs/rules/test-suites.md (types) for the Dartmouth editions 1-3, from the items `type:`, `variable:`,
+    `parameter:`, `conversion:` of tests/coverage/DARTMOUTH_BASIC_n.json. The same program stands for the editions listed in `editions`
+    (the item exists with the same name in each); observations: expected = OBSERVED."""
+    SRC = "database (data_type, variable_kind, parameter_kind, form_conversion of the Dartmouth editions) via tools/testsuite/gen_from_db.py: item(s) %s; expected values INFERRED: expected = OBSERVED"
+    out = []
+
+    def add(cid, lines, title, desc, keys, machine="1", editions=("1", "2", "3"), **extra):
+        c = case(cid, machine, lines, title, desc, SRC % ", ".join(keys), covers=list(keys), editions=list(editions), **extra)
+        out.append(c)
+    P = lambda *ls: [("%d %s" % (10 * (i + 1), l)) for i, l in enumerate(ls)] + ["%d END" % (10 * (len(ls) + 1))]
+    # X1: the ends of the range of REAL, +-5.7896E76
+    for k, v in enumerate(("5.78E76", "5.79E76", "-5.78E76", "-5.79E76")):
+        add("X1 REAL range: %s" % v, P("PRINT %s" % v), "REAL near its end: %s" % v, "Recorded range of the type: -5.7896E76 .. 5.7896E76; the value is %s." % v, ["type:REAL:range"])
+    # X2: digits kept
+    for e in (7, 8, 9, 10):
+        add("X2 REAL precision: 1+1E-%d" % e, P("LET A=1+1E-%d" % e, "PRINT A-1"), "1+1E-%d minus 1" % e, "Does the sum keep the 1E-%d? (recorded: mantissa 30 bits, 9 digits)" % e, ["type:REAL:precision"])
+    for e in (29, 30, 31, 32):
+        add("X2 REAL precision: 2^%d plus 1" % e, P("LET A=2^%d" % e, "LET B=A+1", "PRINT B-A"), "2^%d + 1 - 2^%d" % (e, e), "1 if the mantissa still holds the unit at 2^%d, 0 if it does not (recorded: 30 bits)." % e, ["type:REAL:precision"])
+    add("X2 REAL precision: 1/3 and 2/3", P("PRINT 1/3", "PRINT 2/3", "PRINT 1/7"), "Thirds and sevenths", "Digits printed and rounded of 1/3, 2/3 and 1/7.", ["type:REAL:precision"])
+    # X3: binary or BCD
+    add("X3 REAL binary: 0.1+0.2-0.3", P("PRINT .1+.2-.3", "PRINT .1*3-.3", "LET A=.1", "PRINT A+A+A-.3"), "0.1 three times against 0.3", "A binary type leaves a tiny difference, a decimal one gives 0.", ["type:REAL:bcd", "type:LONG:bcd"])
+    # X4: names and indices
+    for nm, ok in (("A1", True), ("Z9", True), ("AB", False), ("A10", False), ("1A", False)):
+        add("X4 name: %s" % nm, P("LET %s=5" % nm, "PRINT %s" % nm), "Variable named %s" % nm, "Recorded name rule: one letter, or one letter and one digit; this name is %s." % ("legal" if ok else "illegal"), ["variable:NUMERIC:name"])
+    add("X4 name: A and A1 differ", P("LET A=1", "LET A1=2", "PRINT A,A1"), "A and A1 are two variables", "Two names that share their first letter stay separate.", ["variable:NUMERIC:name"])
+    for nm in ("A1", "AB"):
+        add("X4 list name: %s" % nm, P("DIM %s(5)" % nm, "LET %s(1)=2" % nm, "PRINT %s(1)" % nm), "List named %s" % nm, "Recorded rule: a list is one letter with a subscript.", ["variable:LIST:name"])
+        add("X4 table name: %s" % nm, P("DIM %s(2,2)" % nm, "LET %s(1,1)=2" % nm, "PRINT %s(1,1)" % nm), "Table named %s" % nm, "Recorded rule: a table is one letter with two subscripts.", ["variable:TABLE:name"])
+    for nm in ("I", "I1", "IJ"):
+        add("X4 loop variable: %s" % nm, P("FOR %s=1 TO 2" % nm, "PRINT %s" % nm, "NEXT %s" % nm), "FOR variable %s" % nm, "Loop control variable: one letter in the 1st edition, one letter and a digit from the 2nd.", ["variable:LOOP_VAR:name", "variable:LOOP_VAR:role"])
+    for nm in ("X", "X1", "XY"):
+        add("X4 function parameter: %s" % nm, P("DEF FNA(%s)=%s+1" % (nm, nm), "PRINT FNA(1)"), "DEF FNA(%s)" % nm, "Formal parameter of a function: recorded rule one letter, or one letter and a digit.", ["variable:FN_PARAM:name", "variable:FN_PARAM:role"])
+    for a in ("10", "11"):
+        add("X4 list index: A(%s)" % a, P("LET A(%s)=1" % a, "PRINT A(%s)" % a), "List element %s without DIM" % a, "Without DIM a list has 10 elements (index from 1).", ["variable:LIST:index"])
+    for a in ("10,10", "11,11", "1,11", "11,1"):
+        add("X4 table index: A(%s)" % a, P("LET A(%s)=1" % a, "PRINT A(%s)" % a), "Table element %s without DIM" % a, "Without DIM a table is 10 by 10 (indices from 1).", ["variable:TABLE:index"])
+    # X5: what each kind of parameter accepts
+    cases = [
+        ("NUM_LITERAL", "DATA literal", P("DATA 5", "READ A", "PRINT A"), "A number in DATA."),
+        ("NUM_LITERAL", "DATA expression", P("DATA 1+2", "READ A", "PRINT A"), "An expression in DATA: refused if DATA takes literals only."),
+        ("NUM_LITERAL", "DATA variable", P("LET B=3", "DATA B", "READ A", "PRINT A"), "A variable in DATA."),
+        ("LINE_NUMBER", "GO TO literal", ["10 GO TO 30", "20 PRINT 1", "30 END"], "A literal line number."),
+        ("LINE_NUMBER", "GO TO expression", ["10 GO TO 20+10", "20 PRINT 1", "30 END"], "A computed line number."),
+        ("LINE_NUMBER", "GO TO variable", ["10 LET A=30", "20 GO TO A", "30 END"], "A variable as line number."),
+        ("LABEL", "PRINT label", P('PRINT "AB"'), "A label in PRINT."),
+        ("LABEL", "PRINT label sum", P('PRINT "A"+"B"'), "Two labels added: not an expression."),
+        ("NUM_EXPR", "PRINT expression", P("PRINT (1+2)*3", "PRINT 2^3-1"), "Expressions in PRINT."),
+        ("NUM_EXPR", "LET expression", P("LET A=1+2*3", "PRINT A"), "An expression in LET."),
+        ("NUM_VAR", "READ variable", P("DATA 4", "READ A", "PRINT A"), "A variable in READ."),
+        ("NUM_VAR", "READ literal", P("DATA 4", "READ 5", "PRINT 1"), "A literal in READ: refused."),
+        ("NUM_VAR", "READ expression", P("DATA 4", "READ A+1", "PRINT 1"), "An expression in READ: refused."),
+        ("ANY_VAR", "READ element", P("DATA 4", "READ A(1)", "PRINT A(1)"), "A list element in READ."),
+        ("FN_ARGUMENT", "DEF argument literal", P("DEF FNA(5)=1", "PRINT FNA(2)"), "A literal as formal parameter: refused."),
+        ("FN_LETTER", "DEF function name AB", P("DEF FNAB(X)=X", "PRINT FNAB(2)"), "A function name with two letters."),
+        ("FN_LETTER", "DEF function name 1", P("DEF FN1(X)=X", "PRINT FN1(2)"), "A function name with a digit."),
+        ("CONDITION", "IF without relation", ["10 LET A=1", "20 IF A THEN 40", "30 PRINT 0", "40 END"], "A value alone as condition."),
+        ("CONDITION", "IF relation", ["10 IF 1=1 THEN 30", "20 PRINT 0", "30 END"], "A relation as condition."),
+        ("ARRAY_NAME", "DIM literal name", P("DIM 5(5)", "PRINT 1"), "A number where the array name goes: refused."),
+        ("LOOP_VAR", "FOR literal variable", P("FOR 5=1 TO 2", "PRINT 1", "NEXT 5"), "A number as loop variable: refused."),
+        ("LIST_ELEMENT", "LET list element", P("LET A(1)=1", "PRINT A(1)"), "A list element on the left of LET."),
+        ("TABLE_ELEMENT", "LET table element", P("LET A(1,1)=1", "PRINT A(1,1)"), "A table element on the left of LET."),
+        ("NUM_LITERAL", "DIM size expression", P("DIM A(2+3)", "PRINT 1"), "An expression as the size of a DIM: refused if DIM takes a literal."),
+    ]
+    for kind, name, lines, desc in cases:
+        add("X5 parameter %s: %s" % (kind, name), lines, name, desc + " Recorded kind: %s." % kind, ["parameter:%s:accepts" % kind])
+    # X6: INT, floor in the 3rd edition (the compiler of 1965 truncates)
+    add("X6 INT: rounding rule", P("PRINT INT(2.5)", "PRINT INT(-2.5)", "PRINT INT(2.4)", "PRINT INT(.5)", "PRINT INT(-.5)"), "INT at both sides of the rule",
+        "Recorded: FLOOR in the 3rd edition (-3 for -2.5); the compiler of February 1965 that DTSS-Win runs may truncate (-2).", ["conversion:INT:SINGLE:SINGLE"], machine="3", editions=("3",))
+    return out
+
+
 def main(argv):
     cases = json.load(open(PATH, encoding="utf-8"))
     old = len(cases)
-    cases = [c for c in cases if c["id"][:1] not in ("S", "U", "V", "W")]       # groups S1..S9 and U1..U3 V1..V4 and W1..W11 are rebuilt (they are all at the end)
+    cases = [c for c in cases if c["id"][:1] not in ("S", "U", "V", "W", "X")]       # groups S1..S9 and U1..U3 V1..V4, W1..W11 and X1..X6 are rebuilt (they are all at the end)
     assert len(cases) == 277, len(cases)
     have = {c["id"] for c in cases}
     new = [c for c in build() if c["id"] not in have]

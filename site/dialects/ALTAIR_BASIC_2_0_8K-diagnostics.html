@@ -6,8 +6,8 @@
 <title>Diagnostics · Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797253644">
-<script src="../static/theme.js?v=1797253644"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797594434">
+<script src="../static/theme.js?v=1797594434"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -47,7 +47,7 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">75</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">552</td></tr>
+      <td class="num">546</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">72</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
@@ -57,9 +57,9 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">5</td></tr>
+      <td class="num">7</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">1091</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">1087</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>5</small></h2>
@@ -386,8 +386,8 @@ PRINT -A</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>552</small></h2>
-<h3>Errors of the entries to verify <small>552</small></h3>
+<h2 id="errors">Errors <small>546</small></h2>
+<h3>Errors of the entries to verify <small>546</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -396,14 +396,10 @@ PRINT -A</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Nothing to continue: after an error, an edit of the program, NEW or CLEAR.</td></tr>
-    <tr><td class="name" rowspan="11"><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">22 <code>?ID ERROR</code></a></td>
+    <tr><td class="name" rowspan="9"><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">22 <code>?ID ERROR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>DEF in direct mode.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">argument</code></small></td>
-        <td>The name does not start with a letter.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
@@ -416,10 +412,6 @@ PRINT -A</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
         <td>A calculation in the expression overflows.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">argument</code></small></td>
-        <td>A new variable is created and there is no room for it.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">expression</code></small></td>
@@ -460,16 +452,12 @@ PRINT -A</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>INT_EXPR · <code class="par">size</code></small></td>
         <td>A string where a number is needed.</td></tr>
-    <tr><td class="name" rowspan="27"><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
+    <tr><td class="name" rowspan="25"><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No stack room for the 18-byte frame.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
         <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">var</code></small></td>
-        <td>The name does not start with a letter.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">start</code></small></td>
         <td>The expression is malformed (missing operand, parenthesis or operator).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
@@ -504,10 +492,6 @@ PRINT -A</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">incr</code></small></td>
         <td>A calculation in the expression overflows.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">var</code></small></td>
-        <td>A new variable is created and there is no room for it.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
         <td><small>parameter_kind</small></td>
         <td><small>NUM_EXPR · <code class="par">start</code></small></td>
@@ -700,18 +684,10 @@ PRINT -A</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>LINE_NUMBER · <code class="par">first</code></small></td>
         <td>The number is above 32759.</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/NEXT-400056.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">0 <code>?NF ERROR</code></a></td>
+    <tr><td class="name" rowspan="1"><a href="../entries/NEXT-400056.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">0 <code>?NF ERROR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>No FOR frame of that variable on the stack.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">var</code></small></td>
-        <td>The name does not start with a letter.</td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">12 <code>?OM ERROR</code></a></td>
-        <td><small>parameter_kind</small></td>
-        <td><small>NUM_VAR · <code class="par">var</code></small></td>
-        <td>A new variable is created and there is no room for it.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/NULL-400065.html">NULL</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>?SN ERROR</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -2992,14 +2968,14 @@ PRINT -A</code></td></tr>
 
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
-  <tbody><tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#tables">Loops and subroutines in memory</a></td><td>Altair BASIC 1.0</td>
-      <td><span class="tag warning">partial</span></td><td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; not tested on an emulator and not checked against a manual.</td></tr><tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#tables">Loops and subroutines in memory</a></td><td>Altair BASIC 2.0 (8K)</td>
+  <tbody><tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#tables">Structures in memory</a></td><td>Altair BASIC 1.0</td>
+      <td><span class="tag warning">partial</span></td><td>FOR and GOSUB (the only control structures of 1.0), read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; not tested on an emulator and not checked against a manual.</td></tr><tr><td><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#tables">Structures in memory</a></td><td>Altair BASIC 2.0 (8K)</td>
       <td><span class="tag warning">partial</span></td><td>FOR, GOSUB and the user function (DEF FN), read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; not tested.</td></tr></tbody>
 </table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>5</small></h2>
+<h2 id="gaps">Gaps <small>7</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -3022,9 +2998,9 @@ PRINT -A</code></td></tr>
 <p class="nothing">Nothing left</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
-<h3>Variable types without name length <small>5</small></h3>
+<h3>Variable types without name length <small>7</small></h3>
 
-<ul><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function</a>: <small>max_name_length not entered</small></li></ul><h3>Memory areas without prologue or epilogue <small>0</small></h3>
+<ul><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Loop control variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Formal parameter</a>: <small>max_name_length not entered</small></li><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function</a>: <small>max_name_length not entered</small></li></ul><h3>Memory areas without prologue or epilogue <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
 <h2 id="machine-data">Machine data</h2>
@@ -3050,7 +3026,7 @@ PRINT -A</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797253644"></script>
-<script src="../static/search.js?v=1797253644"></script>
+<script src="../static/search_index.js?v=1797594434"></script>
+<script src="../static/search.js?v=1797594434"></script>
 </body>
 </html>

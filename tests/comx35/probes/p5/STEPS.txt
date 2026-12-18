@@ -1,0 +1,12 @@
+PROBE 5 - POUT, TOUT and CARD on two machines (rewritten 17/12/2026)
+Question (docs/systems/comx35-open.md, V1.00-V1.03): what POUT and TOUT do. Known: in the box configuration POUT gives ERR CODE 21; the dossier says error 62 on the bare machine (TESTED earlier). No Emma XML has a printer card without the box (the Superboard XMLs replace POUT by CARD), so "POUT with a printer card" cannot be run in Emma.
+Two runs with the same key file p5.key.txt (folder EMMA\data\Comx\b2b\p5\): PRINT "A-TV" / POUT / PRINT "B-AFTER-POUT" / TOUT / PRINT "C-AFTER-TOUT" / CARD P2 / PRINT "D-AFTER-CARD".
+  Run A: b2b_p5a.xml = bare NTSC machine (no box, no cards). Copy it to EMMA\data\Xml\Comx\.
+    "Emma 02.exe" -p -c=comx -x="b2b_p5a.xml" -v
+  Run B: b2b_p5b.xml = box configuration, no printer element. Copy it the same way.
+    "Emma 02.exe" -p -c=comx -x="b2b_p5b.xml" -v
+(b2b_p5.xml in this folder is obsolete: do not use it.)
+Write for each run, exactly as the screen shows (nothing interpreted):
+  a. Which of the texts A-TV, B-AFTER-POUT, C-AFTER-TOUT, D-AFTER-CARD appear?
+  b. The error codes after POUT, TOUT and CARD P2 (or none), and whether READY comes back each time.
+  c. Run A: does the key file start at all (the bare XML has key_input addresses; if nothing is typed write that and stop)? If the <keyfile> element at the end of the XML is refused, write the message.

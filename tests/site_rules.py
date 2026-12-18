@@ -305,6 +305,7 @@ def check_titles():
     for path in sorted((SITE / "dialects").glob("*.html")):
         m = re.search(r"<h1[^>]*>(.*?)</h1>", path.read_text(encoding="utf-8"), re.S)
         if m:
+            m = re.search(r"(.*)", re.sub(r'<span class="category".*?</span>', "", m.group(1), flags=re.S), re.S)      # the kind label (A25) is not part of the name
             b = bad_title(re.sub(r"^Diagnostics ", "", re.sub(r"<small.*", "", m.group(1), flags=re.S)))
             if b:
                 fail("M20", "dialects/" + path.name, "dialect title '%s': capital letter missing on %s" % (re.sub(r"<[^>]+>", "", m.group(1))[:60], ", ".join(b)))
@@ -510,6 +511,38 @@ def check_syntax_section():
                 fail("A8", rel, "the notes are not a numbered list")
 
 
+def check_reference_placement():
+    """A26: a source reference follows the full stop of the sentence it supports ("text. [1]"); never "(source [1])"."""
+    pat = re.compile(r"\((?:see\s+)?(?:sources?\s+)(?:<(?:a|span)[^>]*class=\"ref\"|\[\d)", re.I)
+    for path in sorted(SITE.rglob("*.html")):
+        if pat.search(path.read_text(encoding="utf-8")):
+            fail("A26", str(path.relative_to(SITE)), "reference written as \"(source [n])\": put it after the full stop")
+
+
+def check_table_bar():
+    """A29: the table bar of the dialect page has the groups Language, Codes, Memory in this order (Optional when it has something),
+    every link opens a panel of the page, and the panel "Tokens with no effect" does not exist."""
+    order = ["Language", "Codes", "Memory", "Optional"]
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        nav = re.search(r'<nav class="table-bar".*?</nav>', text, re.S)
+        rel = "dialects/" + path.name
+        if not nav:
+            fail("A29", rel, "no table bar")
+            continue
+        labels = re.findall(r'<span class="bar-label">(.*?)</span>', nav.group(0))
+        if labels != [x for x in order if x in labels] or labels[:3] != order[:3]:
+            fail("A29", rel, "groups of the table bar: %s" % labels)
+        panels = set(re.findall(r'<dialog class="panel" id="([^"]+)"', text))
+        for target in re.findall(r'<a [^>]*href="#([\w-]+)"[^>]*data-panel', nav.group(0)):
+            if target not in panels:
+                fail("A29", rel, "the bar link #%s opens no panel" % target)
+        if "noeffect" in text:
+            fail("A29", rel, "panel of the tokens with no effect (removed by decision)")
+
+
 def check_returns_line():
     """Rule A23 (line Returns: of the Syntax section): every form of a function or operator has it; statements have none;
     a missing type or truth values are a data gap."""
@@ -587,6 +620,45 @@ def check_containers():
                 fail("A24", rel, "container with the sections Syntax or Examples")
         elif "<h2>Entries</h2>" in text:
             fail("A24", rel, "the section Entries on an entry that is not a container")
+
+
+def check_dialect_header():
+    """Rule A25 (header of the dialect page): name with the kind (BASIC dialect, version, extension, standard) of the genealogy, a
+    description (a sentence, not a technical note), the facts Machines, Year, Author, Based on, Contents and Code; gaps have the tag."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        h1 = re.search(r'<h1><span class="entry-name">.*?</h1>', text, flags=re.S)
+        if not h1:
+            fail("A25", rel, "no header with name and kind")
+            continue
+        if "kind missing" in h1.group(0):
+            fail("A25", rel, "kind of the dialect missing (not in the genealogy)")
+        sub = re.search(r'<(?:div|p) class="subtitle[^"]*">(.*?)</(?:div|p)>', text, flags=re.S)
+        plain = re.sub(r"<[^>]+>", "", sub.group(1)).strip() if sub else ""
+        if not sub or "missing" in plain:
+            fail("A25", rel, "description missing (data gap)")
+        elif re.search(r"(?i)stage \d|to be (loaded|entered)|no entries yet|only the machine data", plain):
+            fail("A25", rel, "the description is a work note: '%s'" % plain[:50])
+        elif not plain.endswith("."):
+            fail("A25", rel, "description not ending with a full stop: '%s'" % plain[:50])
+        nt = re.search(r"<h2>Notes</h2>\s*<div class=\"md\">(.*?)</div>", text, flags=re.S)
+        if nt:
+            plain_n = re.sub(r"<[^>]+>", "", nt.group(1)).strip()
+            if re.search(r"(?i)stage \d|to be (loaded|entered)|no entries yet|only the machine data|^todo", plain_n) or len(plain_n) < 25:
+                fail("A25", rel, "the notes of the dialect are not informative: '%s'" % plain_n[:50])
+        facts = re.search(r'<dl class="facts">(.*?)</dl>', text, flags=re.S)
+        facts = facts.group(1) if facts else ""
+        for label in ("Machines", "Year", "Author", "Based on", "Contents", "Code"):
+            row = re.search(r"<dt>%s</dt><dd>(.*?)</dd>" % label, facts, flags=re.S)
+            if label == "Based on" and not row and "<dt>Predecessors</dt>" in facts:
+                continue                    # only revisions of the same dialect: the row Predecessors replaces it
+            if not row or not row.group(1).strip():
+                fail("A25", rel, "fact %s missing in the header" % label)
+            elif 'class="tag warning"' in row.group(1):
+                fail("A25", rel, "%s: %s (data gap)" % (label, re.sub(r"<[^>]+>", "", row.group(1)).strip()))
 
 
 def check_errors_section():
@@ -756,7 +828,7 @@ def check_examples():
                 c = re.sub(r"<small>.*?</small>|<[^>]+>", "", c, flags=re.S).strip()
                 if re.fullmatch(r"(\[\d+\][\s,.]*(p\.\s*\S+)?)+", c):
                     fail("A17", rel, "the caption is only a source reference (data gap: description missing)")
-                elif not re.search(r"[.!?]$", c):
+                elif not re.search(r"[.!?]$", re.sub(r"(\s*\[\d+\])+$", "", c)):          # a closing reference [n] after the full stop is fine
                     fail("A17", rel, "caption without full stop: '%s'" % c[:40])
                 if len(c) > 200:
                     fail("A17", rel, "caption too long (%d characters)" % len(c))
@@ -951,9 +1023,12 @@ def main():
     check_syntax_section()
     check_errors_section()
     check_returns_line()
+    check_table_bar()
+    check_reference_placement()
     check_reference_numbers()
     check_procedure_tables()
     check_containers()
+    check_dialect_header()
     check_keywords_section()
     check_notes_section()
     check_related()

@@ -44,7 +44,7 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 | Task | Read |
 |---|---|
 | A new dialect or machine | `docs/rules/extraction-checklist.md`, `docs/rules/id-blocks.md`, `docs/rules/data-generators.md`, `docs/schema/levels-and-dialects.md`, `docs/schema/fixed-tables.md` |
-| Entries, syntax, actions, examples | `docs/schema/syntax-forms-types-tree.md`, `docs/schema/parameter-types-and-returns.md`, `docs/schema/features-and-examples.md`, `docs/schema/lexicon-and-syntax.md`, `docs/schema/operators-keywords-notation.md` |
+| Entries, syntax, actions, examples | `docs/schema/syntax-forms-types-tree.md`, `docs/schema/parameter-types-and-returns.md`, `docs/schema/action-rules-and-special-entries.md`, `docs/rules/types-filling-order.md`, `docs/schema/features-and-examples.md`, `docs/schema/lexicon-and-syntax.md`, `docs/schema/operators-keywords-notation.md` |
 | Entry usage, implemented flag | `docs/schema/entry-usage-and-implementation.md` |
 | Keyboard, control codes, glyphs, Unicode, colours | `docs/schema/keyboard-codes.md`, `control-codes.md`, `character-sets-and-glyphs.md`, `unicode.md`, `colour-and-palettes.md` |
 | Variables and types | `docs/schema/variable-types-and-base-marks.md` |

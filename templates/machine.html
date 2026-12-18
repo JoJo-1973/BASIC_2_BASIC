@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_evidence.html" import ev_mark %}
+{% from "_colors.html" import colour_tables, palette_tables with context %}
 {% block title %}{{ m.name }}{% endblock %}
 {% block mainclass %}medium{% endblock %}
 {% block content %}
@@ -146,31 +147,7 @@
 <details class="sec" id="colors">
 <summary><span class="sec-title">Colours</span></summary>
 <div class="sec-body">
-{% for s in colors.large %}
-<p><strong>{{ s.name }}</strong>: {{ s.colors }} colours{% if s.red_bits or s.green_bits or s.blue_bits %} ({{ s.red_bits or 0 }} bits red, {{ s.green_bits or 0 }} green, {{ s.blue_bits or 0 }} blue){% endif %}. The table would be too long: the colours follow a rule.</p>
-{% if s.pattern %}<p>Pattern: <code>{{ s.pattern }}</code></p>{% endif %}
-{% if s.rule %}<div class="md">{{ s.rule|md }}</div>{% endif %}
-{% if s.notes %}<div class="md note">{{ s.notes|md }}</div>{% endif %}
-{% endfor %}
-{% for t in colors.tables %}
-{% if colors.tables|length > 1 %}<details class="sub"><summary>{{ t.name or 'Hardware colours' }} <small>{{ t.rows|length }}</small></summary>{% endif %}
-{% if t.derived %}<p class="note">RGB values marked as derived are a convention (computed from the colour code), not a measure of the machine's output.</p>{% endif %}
-{% if t.table_note %}<div class="md note">{{ t.table_note|mdi }}</div>{% endif %}
-<div class="table-wrap"><table class="small">
-  <thead><tr><th class="num">{{ "Tone" if t.tone else "Code" }}</th><th>Colour{% for k in t.header.get('Colour', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th>RGB{% for k in t.header.get('RGB', []) %}<sup>{{ k }}</sup>{% endfor %}</th><th class="num" title="Luminance, with the period coefficients 0.299 R + 0.587 G + 0.114 B">Luminance</th>{% if t|has_notes %}<th>Notes</th>{% endif %}</tr></thead>
-  <tbody>
-  {% for r in t.rows %}
-  <tr><td class="num">{{ r.no if t.tone else r.c.code }}</td>
-      <td>{% if r.c.rgb %}<span class="swatch" style="background:{{ r.c.rgb }}"></span> {% endif %}{{ r.c.name }}</td>
-      <td>{% if r.c.rgb %}<code>{{ r.c.rgb }}</code>{% endif %}</td>
-      <td class="num">{% if r.lum is not none %}{{ r.lum }} %{% endif %}</td>
-      {% if t|has_notes %}<td>{% if r.note.text %}{{ r.note.text|mdi }}{% endif %}{% for k in r.note.refs %}<sup>{{ k }}</sup>{% endfor %}</td>{% endif %}</tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-{% for k, text in t.foot %}<p class="tnote"><sup>{{ k }}</sup> {{ text|mdi }}</p>{% endfor %}
-{% if colors.tables|length > 1 %}</details>{% endif %}
-{% endfor %}
+{{ colour_tables(colors) }}
 </div>
 </details>
 {% endif %}
@@ -180,38 +157,7 @@
 <details class="sec" id="palettes">
 <summary><span class="sec-title">Palettes</span></summary>
 <div class="sec-body">
-<p class="note">What each colour index means: it depends on the statement that selects the palette and on who writes the character.</p>
-{% set pt = palettes.paired %}
-{% if pt %}
-{% if pt.ranges %}<p class="note">In the rows with a range of values the outlined swatch is the colour index that the value selects.</p>{% endif %}
-{% if pt.table_note %}<div class="md note">{{ pt.table_note|mdi }}</div>{% endif %}
-<div class="table-wrap"><table class="small palette">
-  <thead>
-    <tr><th rowspan="2">Selected by</th>{% if pt.width %}<th colspan="{{ pt.width }}" class="grp">Computer output</th>{% endif %}{% if pt.echo_width %}<th colspan="{{ pt.echo_width }}" class="grp">Keyboard echo</th>{% endif %}<th rowspan="2">Notes</th></tr>
-    <tr>{% for i in range(pt.width) %}<th class="num">{{ i }}</th>{% endfor %}{% for i in range(pt.echo_width) %}<th class="num">{{ i }}</th>{% endfor %}</tr>
-  </thead>
-  <tbody>
-  {% for r in pt.rows %}
-  <tr><td><code>{{ r.label }}</code></td>
-    {% for i in range(pt.width) %}{% set e = r.out[i] if i < r.out|length else none %}<td>{% if e %}<span class="swatch{% if r.selected == i %} sel{% endif %}" style="background:{{ e.rgb }}"></span> {{ e.color_name }}{% endif %}</td>{% endfor %}
-    {% for i in range(pt.echo_width) %}{% set e = r.echo[i] if i < r.echo|length else none %}<td>{% if e %}<span class="swatch{% if r.selected == i %} sel{% endif %}" style="background:{{ e.rgb }}"></span> {{ e.color_name }}{% endif %}</td>{% endfor %}
-    <td>{% if r.note.text %}{{ r.note.text|mdi }}{% endif %}{% for k in r.note.refs %}<sup>{{ k }}</sup>{% endfor %}</td></tr>
-  {% endfor %}
-  </tbody>
-</table></div>
-{% for k, text in pt.foot %}<p class="tnote"><sup>{{ k }}</sup> {{ text|mdi }}</p>{% endfor %}
-{% endif %}
-{% for x in palettes.singles %}
-<h3 id="palette-{{ x.p.code }}">{{ x.p.name }}</h3>
-<p>{% if x.p.selector %}Selected by: {{ x.p.selector }}. {% endif %}{% if x.entry %}Statement: <a href="{{ root }}{{ entry_url(x.entry) }}">{{ x.entry.name }}</a>. {% endif %}{{ ev_mark(x.p.evidence) }}{% if x.source %} <small>({{ source_mark(x.source, x.p.page) }})</small>{% endif %}</p>
-{% if x.p.notes %}<div class="md">{{ x.p.notes|md }}</div>{% endif %}
-<div class="table-wrap"><table class="small">
-  <thead><tr><th class="num">Index</th><th>Colour</th>{% for v in x.variants %}<th>With {{ v.attr.name if v.attr else v.p.name }}</th>{% endfor %}<th>Role</th><th>Notes</th></tr></thead>
-  <tbody>{% for e in x.entries %}<tr><td class="num">{{ e.idx }}</td><td>{% if e.rgb %}<span class="swatch" style="background:{{ e.rgb }}"></span> {% endif %}{{ e.color_name }}</td>
-    {% for v in x.variants %}{% set ve = v.e.get(e.idx) %}<td>{% if ve %}<span class="swatch" style="background:{{ ve.rgb }}"></span> {{ ve.color_name }}{% endif %}</td>{% endfor %}
-    <td>{{ e.role or '' }}</td><td>{{ (e.attribute_effect or e.notes)|mdi }}</td></tr>{% endfor %}</tbody>
-</table></div>
-{% endfor %}
+{{ palette_tables(palettes) }}
 </div>
 </details>
 {% endif %}

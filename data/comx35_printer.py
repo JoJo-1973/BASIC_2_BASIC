@@ -42,7 +42,7 @@ LAYER = dict(id=L_PR, code="COMX35_PRINTER_layer", name="COMX-35 printer interfa
                    "of the cable; jumper J1 forces the parallel interface). Version numbers: the letter V and three digits; the first "
                    "changes with big changes, the second with changes that need a new assembly, the third with small ones.")
 MESSAGES = [  # code, number, text, cause
-    ("PRN_ERR_80", 80, "ERR CODE 80", "The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with error 80 and BASIC goes on normally (manual 3.c). The same error code is given by the serial card (5.1.c)."),
+    ("PRN_ERR_248", 248, "ERR CODE 248", "The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with this error and BASIC goes on normally. TESTED on the Emma 02 (2026-12-18): with `printer.bin` and with the F&M printer ROM 1.2, the first and the second call of `CARD P2` both end with `ERR CODE 248`. The manual (3.c) says error 80 for this case; the serial card (5.1.c) has the same text in the manual and was not tested."),
 ]
 
 POINTERS = [  # name, kind, address, size, fixed, points_to, notes, evidence
@@ -77,14 +77,14 @@ TABLES = [
     ("COMX35_PRINTER_MESSAGES", "Messages of the card",
      "Manual 3 (parallel) and 5.1 (serial), and the ROM strings of printer.bin. The manual is V2.00, the ROM V1.00: the title text and the spelling of DEVICE NOT SELECT(ED) differ.",
      ("Where", "Text", "When"),
-     [("Serial, V2.00 manual", "PRINTER DRIVER V2.00 / DEVICE NOT READY", "After a CALL, the DTR line (pin 20 of the RS-232 plug) is not high: the printer is not ready; the user must make it ready and press a key. If still not ready the program stops with error 80."),
-      ("Parallel, V2.00 manual", "PARALLEL INTERFACE V2.00 / DEVICE BUSY OR OFF", "After a CALL the printer is not ready (paper out, off-line...); press a key to try again; error 80 if it is still not ready."),
+     [("Serial, V2.00 manual", "PRINTER DRIVER V2.00 / DEVICE NOT READY", "After a CALL, the DTR line (pin 20 of the RS-232 plug) is not high: the printer is not ready; the user must make it ready and press a key. If still not ready the program stops with an error (80 in the manual; 248 seen on the parallel card, see the table of errors)."),
+      ("Parallel, V2.00 manual", "PARALLEL INTERFACE V2.00 / DEVICE BUSY OR OFF", "After a CALL the printer is not ready (paper out, off-line...); press a key to try again; an error if it is still not ready (80 in the manual; 248 tested)."),
       ("Parallel, V2.00 manual", "PRINTER DRIVER V2.00 / ACKNOWLEDGE FAULT, DEVICE NOT SELECT, DEVICE BUSY, PAPER EMPTY, DEVICE NOT SELECT, CHECK DEVICE HIT ANY KEY TO CONTINUE", "During printing: no acknowledge within 37 ms after a character (ASCII 0 is sent first), or the printer signals a fault. The program is not stopped until the key is pressed."),
       ("ROM V1.00 (`$C14F`)", "PARALLEL INTERFACE  V1.00 / <DEVICE  BUSY OR OFF>", "As the V2.00 text above."),
       ("ROM V1.00 (`$C19D-$C232`)", "PARALLEL INTERFACE  V1.00 / <ACKNOWLEDGE FAULT> <DEVICE BUSY> <PAPER EMPTY> <DEVICE NOT SELECTED> <CHECK DEVICE & HIT ANY KEY TO CONTINUE>", "As above."),
       ("ROM V1.00 (`$C3FC`)", "<NO-SUCH-COMMAND>", "`CALL (@C040,n)` with n of 11 or more.")]),
     ("COMX35_PRINTER_PARALLEL_START", "Start conditions of a parallel printer",
-     "Manual 3.a-d: the printer is started only if all four conditions hold. A printer that does not set a line shows the messages of the table of messages. Manual 3.c: if the printer is not ready a key press is expected and the error 80 follows.",
+     "Manual 3.a-d: the printer is started only if all four conditions hold. A printer that does not set a line shows the messages of the table of messages. Manual 3.c: if the printer is not ready a key press is expected and an error follows (80 in the manual; 248 tested on the parallel card).",
      ("Signal", "Required"),
      [("BUSY", "low"), ("PAPER EMPTY", "low"), ("SELECTED", "high"), ("ACKNOWLEDGE", "received (within 37 ms after the first character, ASCII 0)")]),
     ("COMX35_PRINTER_EXAMPLES", "Examples in the manual",
@@ -144,7 +144,7 @@ def generate():
             w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
             for cpos, v in enumerate(cells, start=1):
                 w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
-    ts = [("ERRORS", "PARTIAL", "Only error 80 (printer not ready) is in the manual; the card messages are in the table of messages."),
+    ts = [("ERRORS", "PARTIAL", "Only the printer-not-ready error is in the manual (as 80; tested as 248); the card messages are in the table of messages."),
           ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor: three small programs started by CALL (table of programs).")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"

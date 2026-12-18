@@ -39,6 +39,16 @@ ID = 200000                       # offset of every explicit id of this dialect
 # ---------------------------------------------------------------------
 # References to the base data (data/base.sql)
 # ---------------------------------------------------------------------
+# formal model of types (D-0230 and following): standard type, BCD flag, fixed/floating point, mantissa width.
+# is_signed 1 for the numbers (negative numbers are supported, user 2026-12-17); NULL for LONG (line numbers). Key: (layer id, data type code). Filled after the layers are defined.
+TYPE_FORMAL_SPEC = {
+    ("L1", "REAL"): dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", mantissa_bits=30, is_signed=1, signed_evidence="MANUAL"),
+    ("L4", "REAL"): dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", is_signed=1, signed_evidence="MANUAL"),
+    ("L4", "STRING"): dict(standard_type_id=9),
+    ("L1", "LONG"): dict(standard_type_id=4, is_bcd=0),
+}
+PKIND_TYPE = {"LINE_NUMBER": "LONG", "LINE_LIST": "LONG"}
+VARIABLE_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FN_PARAM": "FORMAL_PARAMETER"}
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
 
@@ -150,12 +160,12 @@ MACHINES = [
          cpu="GE-225 (20-bit words)", char_encoding="ASCII",
          notes="With a Datanet-30 communications computer handling the Teletype terminals (Model 33 and 35), the first "
                "Dartmouth Time-Sharing System: the first BASIC programs ran on it on 1 May 1964. Replaced by the "
-               "faster GE-235 around June 1964 (source [5])."),
+               "faster GE-235 around June 1964. [5]"),
     dict(id=GE235, code="GE235", name="General Electric GE-235", manufacturer="General Electric", year=None,
          cpu="GE-235 (20-bit words: three 6-bit characters)", char_encoding="ASCII",
          notes="The faster GE-225, with the Datanet-30: the Dartmouth Time-Sharing System from mid-1964 to 1967 "
                "(Phase I). Floating point of about 30 bits of mantissa (nine to ten digits), binary exponent from "
-               "-256 to 255 (source [6]). The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the "
+               "-256 to 255. [6] The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the "
                "Datanet-30 as the GE-265, with a copy of the Dartmouth system, from early 1965 [9]."),
     dict(id=GE635, code="GE635", name="General Electric GE-635", manufacturer="General Electric", year=None,
          cpu="GE-635 (36-bit words)", char_encoding="ASCII",
@@ -164,7 +174,7 @@ MACHINES = [
                "spring 1967, was the BASIC of this machine [9]. The 3rd edition stayed on the GE-235."),
 ]
 # Basic facts of the machine page (decision of 2026-12-05): the programs are typed on Teletype terminals (Model 33 and 35),
-# printing terminals on a separate unit (source [5], [9]); the sources say nothing about sound, so sound_kind stays NULL.
+# printing terminals on a separate unit [5], [9]; the sources say nothing about sound, so sound_kind stays NULL.
 for _m in MACHINES:
     _m.update(video_kind="TELEPRINTER", video_graphics="TEXT_ONLY", video_provided="EXPANSION")
 # Peripherals (machine_peripheral): machine, kind, provided, notes. Only what the sources say: the high-speed printer of Card BASIC.
@@ -174,6 +184,10 @@ MACHINE_PERIPHERALS = [
      "The Teletype terminals are the video of the machine, not a peripheral. Disk, paper tape and card reader: not checked."),
 ]
 L1, L2, L3, L4, L5 = ID + 1, ID + 2, ID + 3, ID + 4, ID + 5
+TYPE_FORMAL = {(globals()[a], c): v for (a, c), v in TYPE_FORMAL_SPEC.items()}
+# statements that cannot cause an error (entry.no_errors): REM takes any text and STOP has no parameter; DTSS-Win ran
+# REM in five cases and STOP in three with no message (tests T354-T360, T362, 2026-12-18); the Card compiler was not tried.
+NO_ERRORS = {(L1, "REM"), (L2, "STOP"), (L5, "STOP")}
 LAYERS = [
     dict(id=L1, code="DARTMOUTH_1ED_core", name="Dartmouth BASIC, 1st edition", kind="CORE",
          author="John G. Kemeny, Thomas E. Kurtz", year=1964,
@@ -211,26 +225,26 @@ LAYERS = [
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default)
-    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", name="Dartmouth BASIC", version="1st Edition",
+    (dict(id=ID + 1, code="DARTMOUTH_BASIC_1", description="The original Dartmouth BASIC of May 1964, compiled and run from Teletype terminals on the Dartmouth Time-Sharing System of the GE-225. It works on numbers only.", name="Dartmouth BASIC", version="1st Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The original BASIC, compiled (compile and go) on the Dartmouth Time-Sharing System and used from "
                 "Teletype terminals. Only numbers: strings can be printed as labels, not stored."),
      [L1], [(GE225, 1), (GE235, 0)]),
-    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", name="Dartmouth BASIC", version="2nd Edition",
+    (dict(id=ID + 2, code="DARTMOUTH_BASIC_2", description="The October 1964 revision of Dartmouth BASIC, running on the GE-235 time-sharing system. It is still numbers-only and is described in the same manual as Card BASIC.", name="Dartmouth BASIC", version="2nd Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="The October 1964 version. The same manual describes Card BASIC (batch, with MAT), entered as its own dialect."),
      [L1, L2], [(GE235, 1)]),
-    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", name="Dartmouth BASIC", version="3rd Edition",
+    (dict(id=ID + 3, code="DARTMOUTH_BASIC_3", description="The 1966 Dartmouth BASIC, the first version called an edition, running on the GE-235. Its INPUT statement makes programs interactive.", name="Dartmouth BASIC", version="3rd Edition",
           author="John G. Kemeny, Thomas E. Kurtz", year=1966,
           notes="The first version called an \"edition\"; INPUT makes programs interactive. GE-235 only: Dartmouth "
                 "stopped developing it in 1965, knowing it would move to the GE-635, and it stayed in use until "
                 "autumn 1967 [9]."),
      [L1, L2, L3], [(GE235, 1)]),
-    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", name="Dartmouth BASIC", version="4th Edition",
+    (dict(id=ID + 4, code="DARTMOUTH_BASIC_4", description="The January 1968 Dartmouth BASIC for the GE-635, the version most later BASICs descend from. It adds string variables, ON...GO TO, TAB and RANDOMIZE.", name="Dartmouth BASIC", version="4th Edition",
           author="Dartmouth College", year=1968,
           notes="The version most later BASICs descend from: string variables, ON...GO TO, TAB, RANDOMIZE."),
      [L1, L2, L3, L4], [(GE635, 1)]),
-    (dict(id=ID + 5, code="DARTMOUTH_CARD_BASIC", name="Dartmouth Card BASIC", version=None,
+    (dict(id=ID + 5, code="DARTMOUTH_CARD_BASIC", description="A parallel version of the 2nd edition for decks of punched cards on the GE-235, released in October 1964. It prints on the high-speed printer and adds matrix statements.", name="Dartmouth Card BASIC", version=None,
           author="John G. Kemeny, Thomas E. Kurtz", year=1964,
           notes="Released in October 1964. A parallel version of the 2nd edition for decks of punched cards: longer programs, no limit on the "
                 "data, faster output on the high-speed printer, matrix statements [2] p. 50."),
@@ -322,10 +336,13 @@ INF = "INFERRED"     # evidence of the facts taken from the October 1964 manual 
 # 1st EDITION (core) - May 1964 [1]
 # =====================================================================
 DATA_TYPES_1 = [
+    ("LONG", "Long integer", None, "INTEGER", None, None, None, None,
+     "Not a type of variables: the type of the line numbers, which go up to 99999 and so do not fit 16 bits (more than "
+     "65535)."),
     # code, name, suffix, class, minimum, maximum, max_length, precision, notes
     ("REAL", "Number", None, "REAL", -5.7896e76, 5.7896e76, None, "9 digits",
-     "Floating point on the GE-225/235: about 30 bits of mantissa (the manual says up to 9 digits, \"the limit of "
-     "accuracy of the computer\"), binary exponent from -256 to 255 (source [6]), so magnitudes from about "
+     "Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (the manual says up to 9 digits, \"the limit of "
+     "accuracy of the computer\"), binary exponent from -256 to 255 [6], so magnitudes from about "
      "4.31809E-78 to 5.78960E76 (the limits printed in the GE manual [3], p. 37). A constant has up to 9 digits, "
      "a decimal point and a minus sign, and can be followed by E and a power of ten: `5E1`, `2.39E-12` [1] p. 5."),
 ]
@@ -336,6 +353,10 @@ VARIABLE_KINDS_1 = [
      "A, X, N5, X0, K9", "286 names. Only capital letters exist on the Teletype [1] p. 5. The manual does not say "
                          "what an unassigned variable holds; Kurtz [9] says that variables were first set to zero "
                          "in the 4th edition."),
+    ("LOOP_VAR", "Control loop variable", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
+     "I, X, N5", "The variable of FOR...NEXT: a simple variable, not a list or table element [1] p. 9."),
+    ("FN_PARAM", "Formal parameter", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
+     "Z, X1", "The dummy variable in DEF FN: it keeps its own value outside the definition."),
     ("LIST", "List", "REAL", 1, "one letter followed by a subscript in parentheses", r"^[A-Z]$", 1, 0, "A(5), B(I+1)",
      "A one-dimensional array (vector). Part II of the manual [1] is missing: from the 2nd edition manual [2] and "
      "from source [5], whose description of the 1st edition is that a list needs no DIM up to 10 elements, numbered "
@@ -351,12 +372,14 @@ VARIABLE_KINDS_1 = [
 PARAMETER_KINDS_1 = [
     # code, name, nature, type class, variable kind, notes
     ("NUM_LITERAL", "Number", "LITERAL", "NUMERIC", None, "Up to 9 digits, decimal point, sign, E and exponent."),
-    ("LINE_NUMBER", "Line number", "LITERAL", "INTEGER", None, "1 to 99999, written as digits."),
+    ("LINE_NUMBER", "Line number", "LITERAL", "INTEGER", None, "1 to 99999, written as digits. A literal of the type LONG."),
     ("LABEL", "Label", "LITERAL", "STRING", None, "Text in quotes, printed as it is."),
-    ("FN_LETTER", "Function letter", "LITERAL", "STRING", None, "One letter A-Z, written right after FN: FNA to FNZ."),
+    ("FN_LETTER", "Function letter", "FUNCTION_NAME", None, None, "One letter A-Z, written right after FN: FNA to FNZ."),
     ("NUM_EXPR", "Formula", "EXPRESSION", "NUMERIC", None,
      "Numbers, variables, list and table elements, functions and the operators + - * / ↑, with parentheses."),
     ("NUM_VAR", "Variable", "VARIABLE", None, "NUMERIC", None),
+    ("LOOP_VAR", "Loop variable", "VARIABLE", None, "LOOP_VAR", "The control variable of FOR and NEXT."),
+    ("FN_ARGUMENT", "Formal parameter", "VARIABLE", None, "FN_PARAM", "The dummy variable of DEF FN."),
     ("LIST_ELEMENT", "List element", "ARRAY_ELEMENT", None, "LIST", "E.g. A(I)."),
     ("TABLE_ELEMENT", "Table element", "ARRAY_ELEMENT", None, "TABLE", "E.g. B(I,J)."),
     ("ANY_VAR", "Variable or element", "VARIABLE", None, None, "A variable or an element of a list or table."),
@@ -371,10 +394,10 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; statements are run in the order of their numbers, whatever the order they were "
-     "typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19."),
+     "typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000 and 10001 are accepted, but `GO TO 99999`, `GOSUB 99999` and `IF...THEN 99999` give ILLEGAL NUMBER IN 10 as `GO TO 100000` does, and a jump to line 0 gives UNDEFINED NUMBER (tests T135, T136, T382-T393): the largest number the compiler accepts was not measured."),
     ("MULTIPLE_STATEMENTS", "No", False, "One statement per line."),
     ("STATEMENT_SEPARATOR", "None", False, None),
-    ("LET", "Mandatory", False, "Every assignment starts with LET: `10 A=5*5` is not a statement (source [5])."),
+    ("LET", "Mandatory", False, "Every assignment starts with LET: `10 A=5*5` is not a statement. [5]"),
     ("TRUE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
     ("FALSE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
     ("TRUTH_TEST", "Relation only", False, "IF needs a relation between two formulas; a formula alone is not a condition."),
@@ -389,7 +412,7 @@ FEATURES_1 = [
      "In the compiler of February 1965 [7] (object run on the emulator of the GE-235, INFERRED, 2026-12-04) `=<`, `=>` and `><` "
      "give ILLEGAL FORMULA IN the line of the IF (not ILLEGAL RELATION), with or without a blank between the characters "
      "(`= <`, `= >`, `> <` too); `<=`, `>=` and `<>` work, also with a blank in between (`< =`, `> =`, `< >`), because "
-     "blanks are deleted first. The manuals show only `<=`, `>=` and `<>`. Not tried on DTSS-Win itself, nor on the 1964 "
+     "blanks are deleted first. The manuals show only `<=`, `>=` and `<>`. DTSS-Win itself gives the same answers (tests T339-T350, 2026-12-18). Not tried on the 1964 "
      "compiler or the compilers of the 3rd and 4th editions (to verify)."),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
      "The only numeric type is the floating-point number of the GE-225/235 (data type REAL), for variables, subscripts, "
@@ -440,11 +463,14 @@ ERRORS_1 = [
     # code, message, description. The May manual [1] p. 19 shows five messages (marked); the others are the
     # error stops of the October 1964 manual [2] pp. 53-54, assumed to exist already.
     ("ILLEGAL_FORMULA", "ILLEGAL FORMULA", "The commonest error: missing parentheses, illegal variable names, "
-                                           "missing multiplication signs, illegal numbers. Shown in [1] p. 19."),
+                                           "missing multiplication signs, illegal numbers. Shown in [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, "
+                                           "2026-12-18) prints it for `PRINT (1+` and `PRINT FNA(1+)` but hangs, printing nothing, on a formula ending with "
+                                           "an operator in PRINT, LET, DEF and FOR (`PRINT 1+`, tests T449-T459)."),
     ("INCORRECT_FORMAT", "INCORRECT FORMAT", "The form of the statement is wrong, especially IF...THEN and FOR. "
                                              "Shown in [1] p. 19."),
     ("END_NOT_LAST", "END IS NOT LAST", "A statement has a number greater than END (also two END statements). "
-                                        "Shown in [1] p. 19."),
+                                        "Shown in [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) does not print it for "
+                                        "`10 END` followed by `20 PRINT 5`: nothing is printed (test T506)."),
     ("UNDEFINED_NUMBER", "UNDEFINED NUMBER", "GO TO or IF...THEN names a line number that does not exist. Shown "
                                              "in [1] p. 19."),
     ("NO_DATA", "NO DATA", "The program has READ but no DATA statement. Shown in [1] p. 19."),
@@ -457,7 +483,7 @@ ERRORS_1 = [
                                                    "From [2]."),
     ("ILLEGAL_INSTRUCTION", "ILLEGAL INSTRUCTION", "The word after the line number is not a statement. From [2]."),
     ("ILLEGAL_VARIABLE", "ILLEGAL VARIABLE", "From [2]."),
-    ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
+    ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). The eleven cases W1-W11 of 2026-12-18 (one line, a three-digit number, two or three lines, a bad line, a blank-only line, a long REM, trailing blanks, unordered numbers) all give the same ten messages and never NO END INSTRUCTION; the number after IN is empty for `1 PRINT 5`, 23 for `123 PRINT 5` and 0 for the others, and a wrong line is reported before the series (`ILLEGAL INSTRUCTION IN 10`, `INCORRECT FORMAT IN 20`). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
     ("UNDEFINED_FUNCTION", "UNDEFINED FUNCTION", "A function FN is used but never defined with DEF. From [2]."),
     ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]. In the compiler of February 1965 [7]: more than 240 lines, or "
                                              "the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): "
@@ -543,7 +569,7 @@ ENTRIES_1 = [
         F(S(K("END")), {}, [("FLOW_END", "FULL", None)], orig="END")], page="4"),
     E("FOR...TO...STEP", "STATEMENT", "Starts a loop: the variable goes from the first value to the second in "
                                       "steps of 1 or of the STEP value.", [
-        F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
+        F(S(K("FOR"), P("var", "LOOP_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
           {"var": dict(descr="Loop control variable."),
            "start": dict(descr="Initial value."), "limit": dict(descr="Final value."),
            "incr": dict(descr="Increment; defaults to 1 if STEP is omitted.")},
@@ -552,7 +578,7 @@ ENTRIES_1 = [
             "GE-225 truncated its binary results: .1 was slightly less, so `FOR X = 1 TO 10 STEP .1` reached 10, "
             "while `FOR X = 10 TO 1 STEP -.1` did not reach 1 [9].", page="9-10"),
     E("NEXT", "STATEMENT", "Ends the loop of the FOR with the same variable.", [
-        F(S(K("NEXT"), P("v", "NUM_VAR")), {"v": dict(descr="The variable of the FOR.")},
+        F(S(K("NEXT"), P("v", "LOOP_VAR")), {"v": dict(descr="The variable of the FOR.")},
           [("FLOW_NEXT", "FULL", None)], orig="NEXT V")], page="9"),
     E("GO TO", "STATEMENT", "Jumps to a line.", [
         F(S(K("GO TO"), P("n", "LINE_NUMBER")), {"n": LINE}, [("FLOW_GOTO", "FULL", None)], orig="GO TO N")],
@@ -563,7 +589,7 @@ ENTRIES_1 = [
           [("FLOW_IF", "PARTIAL", "Only a jump, no ELSE")], orig="IF F1 α F2 THEN N")],
       notes=IF_NOTE, page="11-12"),
     E("DEF", "STATEMENT", "Defines a function FNA to FNZ with one argument.", [
-        F(S(K("DEF"), K("FN"), P("letter", "FN_LETTER", att=True), L("(", att=True), P("argument", "NUM_VAR", att=True),
+        F(S(K("DEF"), K("FN"), P("letter", "FN_LETTER", att=True), L("(", att=True), P("argument", "FN_ARGUMENT", att=True),
             L(")", att=True), K("="), P("formula")),
           {"letter": dict(descr="A to Z: up to 26 functions."),
            "argument": dict(descr="Used only for the definition; the manual says not to use it elsewhere in the "
@@ -606,7 +632,10 @@ ENTRIES_1 = [
     E("REM", "STATEMENT", "Remark: does nothing.", [
         F(S(K("REM"), O(P("text", "FREE_TEXT"))), {"text": dict(descr="Any text.")},
           [("PROG_REM", "FULL", None)], orig="REM", ev=INF)],
-      notes="Taken from the 2nd edition manual [2] p. 45 (Part II of [1] is missing).", src=SRC_OCT64, page="45"),
+      notes="Taken from the 2nd edition manual [2] p. 45 (Part II of [1] is missing). It takes any text up to the end of "
+            "the line and cannot fail: DTSS-Win (compiler of February 1965) ran it as line 1, with no text, just before END, "
+            "with 70 characters and as the target of a GO TO with no message (tests T354-T358, INFERRED).",
+      src=SRC_OCT64, page="45"),
     # ----------------------------------------------------------- functions
     E("SIN", "FUNCTION", "Sine; the argument is in radians.", [
         F(fn("SIN"), {"x": FN_ARG}, [("MATH_SIN", "FULL", None)], orig="SIN(X)", ret=("REAL", -1, 1))], page="5"),
@@ -660,7 +689,7 @@ ENTRIES_1 = [
           ret=("REAL", None, None)),
         F(binary("-"), {}, [("OP_SUB", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", title="Subtraction",
           ret=("REAL", None, None))],
-      notes="A leading minus sign comes **before** the power: `-X↑2` is `(-X)↑2` (source [6]); corrected in the "
+      notes="A leading minus sign comes **before** the power: `-X↑2` is `(-X)↑2`. [6] Corrected in the "
             "3rd edition.", page="5"),
     E("*", "OPERATOR", "Multiplication; it must always be written.", [
         F(binary("*"), {}, [("OP_MUL", "FULL", None)], prec=3, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
@@ -801,7 +830,7 @@ EXAMPLES_1 = {
              "ROOT OF FUNCTION.\nROOT = .837585", manual=True, page="22")],
     "↑": [X("Power of a negative number", "10 PRINT (-2)↑3\n20 END", "8", "The absolute value of the base is used "
             "according to [1] p. 5 and [2] p. 9; DTSS-Win (compiler of February 1965) prints -8.")],
-    "-": [X("Minus before the power", "10 LET X = 3\n20 PRINT -X↑2\n30 END", "9", "`(-X)↑2` (source [6]); "
+    "-": [X("Minus before the power", "10 LET X = 3\n20 PRINT -X↑2\n30 END", "9", "`(-X)↑2`. [6] "
             "checked on DTSS-Win (compiler of February 1965).", form=1, verified=True)],
     "*": [X("Product", "10 PRINT 6*7\n20 END", "42")],
     "/": [X("Division from the left", "10 PRINT 24/4/2\n20 END", "3")],
@@ -839,6 +868,7 @@ OPEN_QUESTIONS_1 = [
 
 TABLES_1 = [
     # table kind, status, notes (DIALECT scope)
+    ("DEVICE_CODES", "NOT_APPLICABLE", "No statement names a device: the output goes to the Teletype, or to the high-speed printer in Card BASIC [2] p. 50, and the input comes from the keyboard or from the cards."),
     ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case "
                                     "only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes "
                                     "(ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL "
@@ -1266,7 +1296,7 @@ PRINT_SEP_2 = C(L(","), L(";"))
 _for1, _next1 = find(ENTRIES_1, "FOR...TO...STEP", "STATEMENT"), find(ENTRIES_1, "NEXT", "STATEMENT")
 ENTRIES_2 = [
     redo(_for1, "The loop variable can be any unsubscripted variable (FOR X1).",
-         forms=[F(S(K("FOR"), P("var", "NUM_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
+         forms=[F(S(K("FOR"), P("var", "LOOP_VAR"), K("="), P("start"), K("TO"), P("limit"), O(S(K("STEP"), P("incr")))),
                   {"var": dict(descr="Loop control variable."),
                    "start": dict(descr="Initial value."),
                    "limit": dict(descr="Final value."),
@@ -1277,7 +1307,7 @@ ENTRIES_2 = [
                "Z is 1, the first value minus the step [2] p. 30. At most 26 FOR in a program [2] p. 55.",
          page="29-30, 56", src=None),
     redo(_next1, "Any unsubscripted variable.",
-         forms=[F(S(K("NEXT"), P("v", "NUM_VAR")), {"v": dict(descr="The variable of the FOR: X, X1.")},
+         forms=[F(S(K("NEXT"), P("v", "LOOP_VAR")), {"v": dict(descr="The variable of the FOR: X, X1.")},
                   [("FLOW_NEXT", "FULL", None)], orig="NEXT <unsubscripted variable>")], page="29, 56", src=None),
     redo(find(ENTRIES_1, "DATA", "STATEMENT"), "Up to 300 numbers.",
          notes="Never executed: it can be anywhere. Up to 300 numbers in all [2] p. 55.", page="27, 56", src=None),
@@ -1287,7 +1317,9 @@ ENTRIES_2 = [
         F(S(K("STOP")), {}, [("FLOW_STOP", "FULL", None)], orig="STOP")],
       notes="It can replace a GO TO the END line where a program has several ends [2] p. 45. The command STOP typed "
             "at the Teletype, which stops whatever is going on, belongs to the time-sharing system (see the firmware "
-            "of the machine).", page="45"),
+            "of the machine). It has no parameter and cannot fail: DTSS-Win (compiler of February 1965) stops silently, "
+            "as line 1, in the middle of the program and as the only statement before END (tests T359, T360, T362, INFERRED); inside a subroutine it ends the run at once, with no "
+            "message (T568: only the 1 before the STOP is printed).", page="45"),
     redo(_print1, "The semicolon packs the output: the next item starts at the next multiple of three characters.",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(PRINT_SEP_2, PRINT_ITEM_1), min=0), O(PRINT_SEP_2)))),
                   {"item": dict(descr=PRINT_ITEM_DESCR)},
@@ -1373,7 +1405,7 @@ TABLES_2 = [
                            "(irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); "
                            "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); "
                            "DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is "
-                           "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each "
+                           "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each "
                            "single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. "
                            "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, "
                            "which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): "
@@ -1382,9 +1414,9 @@ TABLES_2 = [
                            "Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 "
                            "(DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
                            "rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. "
-                           "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN; "
+                           "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); "
                            "0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
-                           "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message; OVERFLOW: see the final tests. "
+                           "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. "
                            "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). "
                            "Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
                            "OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), "
@@ -1479,7 +1511,7 @@ ERRORS_3 = [
     ("ABS_RAISED_TO_POWER", "ABSOLUTE VALUE RAISED TO POWER", "A negative base with a non-integer exponent: the "
                                                              "absolute value is used and the program goes on [3] p. 37.",
      None),
-    ("OVERFLOW", "OVERFLOW", "A result of about 5.78960E76 or more [3] p. 37.", None),
+    ("OVERFLOW", "OVERFLOW", "A result of about 5.78960E76 or more [3] p. 37. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) prints no message and the value printed is not the result: 1E38 squared is 1.00000 E 76 and ten times that prints 0, 2^255 and 2^256 print 0, `1E40*1E40` prints 0, `5E76+5E76` and `5E76-(-5E76)` print 5.00000 E 76 (the first operand), `1E40/1E-40` prints 1.00000 E 40 (the dividend) (tests T351, T353, T569-T572). The user judges it most likely an inexactness of the simulator DTSS-Win (2026-12-18), so the rule of the manual stands: the message OVERFLOW; the emulator of the object gives other values (T351: 7.45834 E-78).", None),
     ("UNDERFLOW", "UNDERFLOW", "A result smaller than about 4.31809E-78: it becomes 0 [3] p. 37.", None),
     ("EXP_TOO_LARGE", "EXP TOO LARGE", "[3] p. 37.", None),
     ("LOG_NEGATIVE", "LOG OF NEGATIVE NUMBER", "The logarithm of the absolute value is used [3] p. 37.", None),
@@ -1487,7 +1519,7 @@ ERRORS_3 = [
     ("SQR_NEGATIVE", "SQUARE ROOT OF A NEGATIVE NUMBER", "The root of the absolute value is used [3] p. 37.", None),
 ]
 ERROR_RULES_3 = [
-    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is too large.", True),
+    ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.", True),
     ("OPERATOR_CLASS", "ARITHMETIC", "UNDERFLOW", "The result is too small: it becomes 0.", True),
 ]
 KEYWORDS_3 = [("INPUT", None), ("RESTORE", None), ("SGN", None), ("MAT", "Starts every matrix statement."),
@@ -1565,7 +1597,7 @@ ENTRIES_3 = [
                   title="Change of sign", ret=("REAL", None, None)),
                 F(binary("-"), {}, [("OP_SUB", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", title="Subtraction",
                   ret=("REAL", None, None))],
-         notes="A leading minus is now applied after the power: `-X↑2` is `-(X↑2)` (source [5]).", page=None,
+         notes="A leading minus is now applied after the power: `-X↑2` is `-(X↑2)`. [5]", page=None,
          src=SRC_WIKI),
     redo(find(ENTRIES_1, "↑", "OPERATOR"), "A negative base with an integer exponent gives the right result.",
          descr="Raise to a power.",
@@ -1671,7 +1703,7 @@ TABLES_3 = [
                                    "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time "
                            "errors only print a message and the program goes on."),
-    ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power (source [5])."),
+    ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power. [5]"),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound."),
@@ -1693,10 +1725,16 @@ DATA_TYPES_4 = [
 VARIABLE_KINDS_4 = [
     ("NUMERIC", "Variable", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
      "A, X, N5, X0, K9", "All variables are 0 when the program starts [4] p. 15."),
+    ("LOOP_VAR", "Control loop variable", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
+     "I, X, N5", "The variable of FOR...NEXT."),
+    ("FN_PARAM", "Formal parameter", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
+     "Z, X1", "The dummy variable in DEF FN."),
     ("STRING", "String variable", "STRING", 0, "a variable name followed by $", r"^[A-Z][0-9]?\$$", 2, 0, "A$, C7$",
      "Empty when the program starts (not stated)."),
     ("STRING_LIST", "String list", "STRING", 1, "one letter followed by $ and a subscript in parentheses", r"^[A-Z]\$$",
      1, 0, "V$(3)", "One dimension only: there are no string tables [4] p. 63."),
+    # the numeric lists and tables point to the data type REAL of this layer
+    *[k[:9] + ("As in the earlier editions.",) for k in VARIABLE_KINDS_1 if k[0] in ("LIST", "TABLE")],
 ]
 PARAMETER_KINDS_4 = [
     ("STR_LITERAL", "String", "LITERAL", "STRING", None,
@@ -1709,7 +1747,8 @@ PARAMETER_KINDS_4 = [
     ("CONDITION", "Relation", "CONDITION", "ANY", None,
      "Two formulas, or two strings, joined by one relation: = < <= > >= <>. Strings are compared in alphabetical "
      "order, trailing blanks ignored [4] p. 65."),
-    ("LINE_LIST", "Line numbers", "LITERAL", "INTEGER", None, "Line numbers separated by commas."),
+    ("LINE_LIST", "Line numbers", "LITERAL", "INTEGER", None, "Line numbers separated by commas. Literals of the type LONG."),
+    ("CODE_LIST", "Numeric list", "ARRAY_NAME", None, "LIST", "The list of character codes of CHANGE...TO: one letter."),
 ]
 FEATURES_4 = [
     ("INTEGER_CONVERSION", "Integer part (floor)", False,
@@ -1843,23 +1882,23 @@ ENTRIES_4 = [
         F(S(K("RANDOMIZE")), {}, [("RND_SEED", "PARTIAL", "No seed value: an unpredictable start")], orig="RANDOMIZE")],
       notes="Without it RND gives the same numbers at every run: leave it out while debugging [4] p. 45.", page="45"),
     E("CHANGE...TO", "STATEMENT", "Turns a string into a list of character codes, or a list of codes into a string.", [
-        F(S(K("CHANGE"), P("s", "STR_VAR"), K("TO"), P("v", "ARRAY_NAME")),
+        F(S(K("CHANGE"), P("s", "STR_VAR"), K("TO"), P("v", "CODE_LIST")),
           {"s": dict(descr="A string variable."), "v": dict(descr="A numeric list: element 0 gets the length, the "
                                                                   "others the codes.")},
           [("STR_TO_CODES", "FULL", None)], orig="CHANGE A$ TO A", title="String to codes"),
-        F(S(K("CHANGE"), P("v", "ARRAY_NAME"), K("TO"), P("s", "STR_VAR")),
+        F(S(K("CHANGE"), P("v", "CODE_LIST"), K("TO"), P("s", "STR_VAR")),
           {"v": dict(descr="A numeric list: element 0 holds the number of characters."), "s": dict(descr="A string variable.")},
           [("STR_FROM_CODES", "FULL", None)], orig="CHANGE A TO A$", title="Codes to string")],
       notes="The codes are those of the table of [4] pp. 67-68 (ASCII: A = 65).", page="67-69"),
     redo(find(ENTRIES_1, "DEF", "STATEMENT"), "Functions without argument, and functions of several lines ended by "
                                               "FNEND.",
          forms=[F(S(K("DEF"), K("FN"), P("letter", "FN_LETTER", att=True),
-                    O(S(L("(", att=True), P("argument", "NUM_VAR", att=True), L(")", att=True)), att=True), K("="), P("formula")),
+                    O(S(L("(", att=True), P("argument", "FN_ARGUMENT", att=True), L(")", att=True)), att=True), K("="), P("formula")),
                   {"letter": dict(descr="A to Z."), "argument": dict(descr="Optional: `DEF FNA = 3.1416*R↑2`."),
                    "formula": dict(descr="Any formula; other variables take their values at the time of the call.")},
                   [("FN_DEFINE", "FULL", None)], orig="DEF FNA(X) = formula", title="One line"),
                 F(S(K("DEF"), K("FN"), P("letter", "FN_LETTER", att=True),
-                    O(S(L("(", att=True), P("argument", "NUM_VAR", att=True), L(")", att=True)), att=True)),
+                    O(S(L("(", att=True), P("argument", "FN_ARGUMENT", att=True), L(")", att=True)), att=True)),
                   {"letter": dict(descr="A to Z."), "argument": dict(descr="Optional.")},
                   [("FN_DEFINE", "FULL", "Several lines, ended by FNEND")], orig="DEF FNA(X)", title="Several lines",
                   descr="The lines that follow compute the result and give it to FNx (`LET FNA = ...`); FNEND ends "
@@ -3100,6 +3139,7 @@ def generate():
             counter["dt"] += 1
             old = type_id.get(code)
             w(row("data_type", dict(id=counter["dt"], layer_id=lid, code=code, name=name, suffix=suffix,
+                                    **TYPE_FORMAL.get((lid, code), {}),
                                     type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, max_length=maxlen,
                                     precision=prec, operation="REPLACE" if old else "ADD", redefines_id=old,
                                     notes=notes)))
@@ -3111,6 +3151,7 @@ def generate():
                                         data_type_id=type_id[dtype], dimensions=dims, name_rule=rule,
                                         name_pattern=pattern, max_name_length=maxlen, significant_chars=sig,
                                         examples=examples, notes=notes, operation="REPLACE" if old else "ADD",
+                                        role=VARIABLE_ROLE.get(code, "GENERAL"),
                                         redefines_id=old)))
             vkind_id[code] = counter["vk"]
         for code, name, nature, cls, vkind, notes in ld["parameter_kinds"]:
@@ -3118,7 +3159,8 @@ def generate():
             old = pkind_id.get(code)
             w(row("parameter_kind", dict(id=counter["pk"], layer_id=lid, code=code, name=name, nature=nature,
                                          type_class_id=TYPE_CLASS[cls] if cls else None,
-                                         variable_kind_id=vkind_id[vkind] if vkind else None, notes=notes,
+                                         variable_kind_id=vkind_id[vkind] if vkind else None,
+                                         data_type_id=type_id[PKIND_TYPE[code]] if code in PKIND_TYPE else None, notes=notes,
                                          operation="REPLACE" if old else "ADD", redefines_id=old)))
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:
@@ -3181,6 +3223,7 @@ def generate():
             w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
+                                no_errors=1 if (lid, e["name"]) in NO_ERRORS else 0,
                                 usage_mode=usage_mode(e))))
             w(row("entry_source", dict(entry_id=eid, source_id=src, page=e["page"])))
             entry_par_ids, form_ids = {}, {}
@@ -3222,6 +3265,11 @@ def generate():
                     for value, meaning in d.get("allowed", []):
                         w(row("allowed_value", dict(parameter_id=counter["par"], value=value, meaning=meaning,
                                                     evidence=pev)))
+                if e["name"] == "INT" and e["cat"] == "FUNCTION":
+                    w(row("form_conversion", dict(form_id=fid, from_standard_type_id=6, to_standard_type_id=6,
+                                                  mode="TRUNCATE" if lid == L1 else "FLOOR",
+                                                  notes="The result is still a real number.",
+                                                  evidence="TESTED" if lid == L1 else "MANUAL")))
                 node(f["tree"], fid, None, 1, par_ids)
                 entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
                 for code, coverage, note in f["actions"]:
@@ -3283,6 +3331,9 @@ def generate():
         snapshots[lid] = copy.deepcopy((type_id, vkind_id, pkind_id, feature_id, error_id, error_msg, keyword_id,
                                         entry_latest))
         w("")
+    # the line numbers of the DTSS commands (firmware kinds, written before the data types) are literals of the LONG type
+    w(f"UPDATE parameter_kind SET data_type_id = {type_id['LONG']} WHERE firmware_id IS NOT NULL AND code = 'LINE_NUMBER' "
+      f"AND id BETWEEN {ID} AND {ID + 9999};")
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

@@ -1,0 +1,13 @@
+PROBE 1 - key file consumed, process stops cleanly (no printer, no screenshot)
+Question: does Emma start with -c=comx and -x, read the key file given in <keyfile>, and type it by itself?
+Setup (once, same for all probes; EMMA = the folder with Emma 02.exe, data\ inside it = portable layout):
+  1. Copy b2b_p1.xml to EMMA\data\Xml\Comx\
+  2. Create EMMA\data\Comx\b2b\p1\ and copy p1.key.txt into it
+Run (Windows prompt, in EMMA):
+  "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p1.xml" -v
+  (if -x refuses the full path, retry with -x=b2b_p1.xml and write the form that worked in RESULT.txt)
+Look for (write in RESULT.txt):
+  a. Does the window open and the reset screen appear?  b. Is the key file typed without you touching the keyboard?
+  c. Screen shows B2B-P1, 5 and END-P1 (all three, exact)?  d. Anything printed by -v on the prompt (copy the lines)?
+  e. How to stop: ESC (only if enabled in Settings / Function and Hot Keys), closing the window, Ctrl+C? Did the prompt return?
+Note the time the whole typing takes (stopwatch, seconds).

@@ -7,8 +7,8 @@ PRAGMA foreign_keys = ON;
 BEGIN;
 
 INSERT INTO machine (id, code, name, manufacturer, char_encoding, video_kind, video_graphics, video_provided, sound_kind, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
-INSERT INTO machine_peripheral (machine_id, kind, provided, notes) VALUES (1, 'CASSETTE', 'NATIVE', 'MIC and EAR sockets for a cassette recorder (source [1]).');
-INSERT INTO dialect (id, code, name, version, author, year, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '(4K)', 'John Grant (Nine Tiles)', 1980, 'Integer-only BASIC.');
+INSERT INTO machine_peripheral (machine_id, kind, provided, notes) VALUES (1, 'CASSETTE', 'NATIVE', 'MIC and EAR sockets for a cassette recorder. [1]');
+INSERT INTO dialect (id, code, name, version, author, year, description, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '(4K)', 'John Grant (Nine Tiles)', 1980, 'The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.', 'Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.');
 INSERT INTO layer (id, code, name, kind, author, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K)', 'CORE', 'John Grant (Nine Tiles)', 1980);
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (1, 1, 1);
 INSERT INTO machine_dialect (machine_id, dialect_id, medium, is_default) VALUES (1, 1, 'ROM', 1);
@@ -549,6 +549,7 @@ INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE).' FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'COMPLETE', 'Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE).' FROM table_kind WHERE code = 'PROGRAM_LAYOUT';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'The ZX80 has no sound.' FROM table_kind WHERE code = 'MUSICAL_NOTES';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'No statement addresses a device by name or number: SAVE and LOAD use the tape sockets with no file name and there is no printer or disk command. [1]' FROM table_kind WHERE code = 'DEVICE_CODES';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'GLYPHS';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'COMPLETE', NULL FROM table_kind WHERE code = 'SCREEN_CODES';
 INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1, 'NOT_APPLICABLE', 'Black and white display.' FROM table_kind WHERE code = 'COLORS';
@@ -559,13 +560,13 @@ INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (3, 'ZX80 character set', 'Wikipedia', NULL, NULL, 'WEB', 'https://en.wikipedia.org/wiki/ZX80_character_set', NULL);
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (4, 'ZX80 keyboard layout', 'Grant Searle', NULL, NULL, 'IMAGE', NULL, 'Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png');
 
-INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type.');
-INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes) VALUES (2, 1, 'STRING', 'String', '$', 4, NULL, NULL, NULL, 'Any length, including empty, limited only by memory. The character with code 1 acts as terminator.');
+INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes, standard_type_id, is_bcd, is_signed, signed_evidence) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type.', 3, 0, 1, 'MANUAL');
+INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes, standard_type_id, is_bcd, is_signed, signed_evidence) VALUES (2, 1, 'STRING', 'String', '$', 4, NULL, NULL, NULL, 'Any length, including empty, limited only by memory. The character with code 1 acts as terminator.', 9, NULL, NULL, NULL);
 
-INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (1, 1, 'NUMERIC', 'Numeric variable', 1, 0, 'letter followed by letters or digits', '^[A-Z][A-Z0-9]*$', 0, 0, 'A, AB3', 'No length limit.');
-INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (2, 1, 'STRING', 'String variable', 2, 0, 'one letter followed by $', '^[A-Z]\$$', 1, 0, 'A$, Z$', 'At most 26 string variables.');
-INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (3, 1, 'NUMERIC_ARRAY', 'Numeric array', 1, 1, 'one letter; an element is written with one integer subscript in parentheses', '^[A-Z]$', 1, 0, 'B(5), F(12)', 'One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended).');
-INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes) VALUES (4, 1, 'LOOP_CONTROL', 'Loop control variable', 1, 0, 'one letter', '^[A-Z]$', 1, 0, 'I', NULL);
+INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, role) VALUES (1, 1, 'NUMERIC', 'Numeric variable', 1, 0, 'letter followed by letters or digits', '^[A-Z][A-Z0-9]*$', 0, 0, 'A, AB3', 'No length limit.', 'GENERAL');
+INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, role) VALUES (2, 1, 'STRING', 'String variable', 2, 0, 'one letter followed by $', '^[A-Z]\$$', 1, 0, 'A$, Z$', 'At most 26 string variables.', 'GENERAL');
+INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, role) VALUES (3, 1, 'NUMERIC_ARRAY', 'Numeric array', 1, 1, 'one letter; an element is written with one integer subscript in parentheses', '^[A-Z]$', 1, 0, 'B(5), F(12)', 'One dimension, subscripts start from 0. An array can have the same name as a variable (not recommended).', 'GENERAL');
+INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, role) VALUES (4, 1, 'LOOP_CONTROL', 'Loop control variable', 1, 0, 'one letter', '^[A-Z]$', 1, 0, 'I', NULL, 'LOOP_CONTROL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (1, 1, 'Name of one character', 1, 'Name', 0, 1, NULL, 'Character code of the letter OR $60.', 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (1, 1, 'Name of one character', 2, 'Value', 1, 2, 'LITTLE', NULL, 'MANUAL');
 INSERT INTO variable_layout_field (variable_kind_id, layout, layout_name, position, name, offset, size, byte_order, description, evidence) VALUES (1, 2, 'Name of more than one character', 1, 'First letter', 0, 1, NULL, 'Character code of the first letter AND $1F OR $40.', 'MANUAL');
@@ -703,10 +704,10 @@ INSERT INTO abbreviation (keyword_id, text) VALUES (15, '[[SHIFT]] + [[H]]');
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (16, 1, '=', 'Code used in the program (on screen 22).');
 INSERT INTO token (keyword_id, hex_value) VALUES (16, 'E3');
 INSERT INTO abbreviation (keyword_id, text) VALUES (16, '[[SHIFT]] + [[L]]');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (17, 1, '>', 'Appendix II of the manual swaps > and < (source [3]).');
+INSERT INTO keyword (id, layer_id, text, notes) VALUES (17, 1, '>', 'Appendix II of the manual swaps > and <. [3]');
 INSERT INTO token (keyword_id, hex_value) VALUES (17, 'E4');
 INSERT INTO abbreviation (keyword_id, text) VALUES (17, '[[SHIFT]] + [[M]]');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (18, 1, '<', 'Appendix II of the manual swaps > and < (source [3]).');
+INSERT INTO keyword (id, layer_id, text, notes) VALUES (18, 1, '<', 'Appendix II of the manual swaps > and <. [3]');
 INSERT INTO token (keyword_id, hex_value) VALUES (18, 'E5');
 INSERT INTO abbreviation (keyword_id, text) VALUES (18, '[[SHIFT]] + [[N]]');
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (19, 1, 'LIST', NULL);
@@ -1298,6 +1299,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (106, 24, 104, 2, 'KEYWORD', 1, NULL, 7);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (107, 24, 104, 3, 'PARAMETER', 1, NULL, 22, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (108, 24, 104, 4, 'KEYWORD', 1, NULL, 6);
+INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (24, 3, 9, 'CODE', 'The ZX80 character set, not ASCII; the code is taken modulo 256.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 24, id, 'FULL', 'The ZX80''s own character set, not ASCII' FROM action WHERE code = 'STR_CHR';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (24, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, 24, 1, 'Character from its code', 'In the ZX80 character set A has code 38.', 'PRINT CHR$(38)', 'A', 1, NULL);
@@ -1313,6 +1315,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (111, 25, 109, 2, 'KEYWORD', 1, NULL, 7);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (112, 25, 109, 3, 'PARAMETER', 1, NULL, 23, 4);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (113, 25, 109, 4, 'KEYWORD', 1, NULL, 6);
+INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (25, 9, 3, 'CODE', 'Code of the first character in the ZX80 character set; the empty string gives 1.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 25, id, 'FULL', 'The ZX80''s own character set, not ASCII' FROM action WHERE code = 'STR_CODE';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, 25, 1, 'Code of a character', 'The letter A has code 38 in the ZX80 character set, which is not ASCII.', 'PRINT CODE("A")', '38', 1, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, 25, 2, 'Only the first character counts', 'Z has code 63.', 'PRINT CODE("ZX80")', '63', 1, NULL);
@@ -1413,6 +1416,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (126, 28, 124, 2, 'KEYWORD', 1, NULL, 7);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (127, 28, 124, 3, 'PARAMETER', 1, NULL, 26, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (128, 28, 124, 4, 'KEYWORD', 1, NULL, 6);
+INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (28, 3, 9, 'FORMAT', 'Decimal digits, with a minus sign for a negative number.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 28, id, 'FULL', NULL FROM action WHERE code = 'STR_FROM_NUM';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (28, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, 28, 1, 'Number to string', 'Gives the string "1234".', 'STR$(1234)', NULL, 1, 1);

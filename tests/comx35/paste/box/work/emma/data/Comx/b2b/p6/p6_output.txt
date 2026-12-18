@@ -1,0 +1,53 @@
+﻿**********************
+Inizio trascrizione Windows PowerShell
+Ora di inizio: 20261217225247
+Nome utente: LAPTOP-STEFANO\stefa
+Esegui come utente: LAPTOP-STEFANO\stefa
+Nome configurazione: 
+Computer LAPTOP-STEFANO (Microsoft Windows NT 10.0.19045.0)
+Applicazione host: PowerShell.exe -noexit -command Set-Location -literalPath 'C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02'
+ID processo: 49320
+PSVersion: 5.1.19041.7940
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.7940
+BuildVersion: 10.0.19041.7940
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Copy-Item : Impossibile sovrascrivere l'elemento 
+C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.key.txt su se stesso.
+In C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.ps1:29 car:1
++ Copy-Item (Join-Path $PSScriptRoot "p6.key.txt") $runDir -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\stefa\...b\p6\p6.key.txt:String) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyError,Microsoft.PowerShell.Commands.CopyItemCommand
+Copy-Item : Impossibile sovrascrivere l'elemento
+C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.key.txt su se stesso.
+In C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.ps1:29 car:1
++ Copy-Item (Join-Path $PSScriptRoot "p6.key.txt") $runDir -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\stefa\...b\p6\p6.key.txt:String) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyError,Microsoft.PowerShell.Commands.CopyItemCommand
+
+png before:
+started pid 60776
+windows of the process:
+  3283352 visible=True title=[COMX-35 - VIS 1870]
+  4130294 visible=True title=[COMX-35 - MC6845]
+  2824820 visible=False title=[COMX-35]
+  2954506 visible=False title=[COMX-35]
+  1771710 visible=False title=[]
+  5511742 visible=False title=[Emma 02]
+  1576786 visible=False title=[]
+  10685144 visible=False title=[MSCTFIME UI]
+  4130502 visible=False title=[Default IME]
+AppActivate by title 'VIS 1870': True
+F5 sent
+png after:
+stopped pid 60776
+**********************
+Fine trascrizione Windows PowerShell
+Ora di fine: 20261217225301
+**********************

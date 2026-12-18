@@ -43,8 +43,9 @@ LAYER = dict(id=L_V104, code="COMX35_V104_layer", name="COMX BASIC V1.04 (High S
                    "configuration of these ROMs has a VT100 terminal and no cassette). Whether the cassette still works is not known.")
 DIALECT = dict(id=DIALECT_V104, code="COMX35_BASIC_V104", name="COMX BASIC", version="V1.04 (High Speed Direct Connect)",
                author="COMX World Operations", year=None,
-               notes="The COMX BASIC core plus the layer of the V1.04 ROMs: the serial direct connection (`BAUD`, serial PSAVE/PLOAD/DSAVE/DLOAD). "
-                     "A version of the family V1.00-V1.03 that changes the language; Tassonomia holds it as the node COMX_BASIC_V1_04_HSDC.")
+               description="A later ROM version of the COMX BASIC for the COMX-35, with High Speed Direct Connect: it saves and loads programs through a serial link, for example to a PC.",
+               notes="Year not stated in the sources. The COMX BASIC core plus the layer of the V1.04 ROMs: the serial direct connection (`BAUD`, serial PSAVE/PLOAD/DSAVE/DLOAD). "
+                     "A version of the family V1.00-V1.03 that changes the language.")
 
 POINTERS = [  # name, address, size, notes
     ("SERIAL_TIME_A", 0xBFF9, 1, "First timing constant of the serial line: stored by `BAUD`, read by the receive routines of `PLOAD` and `DLOAD` (INFERRED)."),

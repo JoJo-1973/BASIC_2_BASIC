@@ -1534,8 +1534,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The code is outside 0-255.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -1677,7 +1677,7 @@
    "error": "SN",
    "number": 2,
    "message": "?SN ERROR",
-   "cause": "The name does not start with a letter.",
+   "cause": "The expression is malformed (missing operand, parenthesis or operator).",
    "rule": "PARAMETER_KIND",
    "verified": 0,
    "probe": null,
@@ -1716,7 +1716,7 @@
    "error": "OM",
    "number": 12,
    "message": "?OM ERROR",
-   "cause": "A new variable is created and there is no room for it.",
+   "cause": "A variable or array met for the first time is created and there is no room.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
    "probe": null,
@@ -2067,10 +2067,10 @@
    "error": "SN",
    "number": 2,
    "message": "?SN ERROR",
-   "cause": "The name does not start with a letter.",
+   "cause": "The expression is malformed (missing operand, parenthesis or operator).",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2083,7 +2083,7 @@
    "cause": "A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number).",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2096,7 +2096,7 @@
    "cause": "A calculation in the expression overflows.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2122,7 +2122,7 @@
    "cause": "An array element in the expression has a subscript out of range.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2135,7 +2135,7 @@
    "cause": "A division by zero in the expression.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2148,7 +2148,7 @@
    "cause": "A string where a number is needed.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2161,7 +2161,7 @@
    "cause": "More than three temporary strings in the expression.",
    "rule": "PARAMETER_KIND",
    "verified": 0,
-   "probe": "FOR A = 1 TO 1",
+   "probe": "FOR I = 1 TO 1",
    "covered": false
   },
   {
@@ -2444,8 +2444,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The port is outside 0-255.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -2691,10 +2691,10 @@
    "error": "TM",
    "number": 24,
    "message": "?TM ERROR",
-   "cause": "A number where a string is needed.",
-   "rule": "PARAMETER_KIND",
+   "cause": "The argument is a number.",
+   "rule": "MANUAL",
    "verified": 0,
-   "probe": "LEN ( \"A\" )",
+   "probe": null,
    "covered": false
   },
   {
@@ -2981,32 +2981,6 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": null,
-   "covered": false
-  },
-  {
-   "task": 4,
-   "key": "error::NEXT:SN",
-   "entry": "NEXT",
-   "error": "SN",
-   "number": 2,
-   "message": "?SN ERROR",
-   "cause": "The name does not start with a letter.",
-   "rule": "PARAMETER_KIND",
-   "verified": 0,
-   "probe": "NEXT",
-   "covered": false
-  },
-  {
-   "task": 4,
-   "key": "error::NEXT:OM",
-   "entry": "NEXT",
-   "error": "OM",
-   "number": 12,
-   "message": "?OM ERROR",
-   "cause": "A new variable is created and there is no room for it.",
-   "rule": "PARAMETER_KIND",
-   "verified": 0,
-   "probe": "NEXT",
    "covered": false
   },
   {
@@ -3341,8 +3315,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The port is outside 0-255.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -3367,8 +3341,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The address is 32768 or more.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -3393,8 +3367,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The address is 32768 or more.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -4199,10 +4173,10 @@
    "error": "TM",
    "number": 24,
    "message": "?TM ERROR",
-   "cause": "A string where a number is needed.",
-   "rule": "PARAMETER_KIND",
+   "cause": "The argument is a string.",
+   "rule": "MANUAL",
    "verified": 0,
-   "probe": "STR$ ( 1 )",
+   "probe": null,
    "covered": false
   },
   {
@@ -4433,10 +4407,10 @@
    "error": "TM",
    "number": 24,
    "message": "?TM ERROR",
-   "cause": "A number where a string is needed.",
-   "rule": "PARAMETER_KIND",
+   "cause": "The argument is a number.",
+   "rule": "MANUAL",
    "verified": 0,
-   "probe": "VAL ( \"A\" )",
+   "probe": null,
    "covered": false
   },
   {
@@ -4485,8 +4459,8 @@
    "error": "FC",
    "number": 8,
    "message": "?FC ERROR",
-   "cause": "The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte).",
-   "rule": "PARAMETER_KIND",
+   "cause": "The port or the mask is outside 0-255.",
+   "rule": "MANUAL",
    "verified": 0,
    "probe": null,
    "covered": false
@@ -4948,16 +4922,16 @@
   },
   {
    "task": 7,
-   "key": "no_errors:DATA:candidate",
+   "key": "no_errors:DATA:marked",
    "entry": "DATA",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
    "task": 7,
-   "key": "no_errors:END:candidate",
+   "key": "no_errors:END:marked",
    "entry": "END",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -4969,23 +4943,375 @@
   },
   {
    "task": 7,
-   "key": "no_errors:REM:candidate",
+   "key": "no_errors:REM:marked",
    "entry": "REM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
    "task": 7,
-   "key": "no_errors:RESTORE:candidate",
+   "key": "no_errors:RESTORE:marked",
    "entry": "RESTORE",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
    "task": 7,
-   "key": "no_errors:STOP:candidate",
+   "key": "no_errors:STOP:marked",
    "entry": "STOP",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT32",
+   "standard": "SINGLE",
+   "key": "type:FLOAT32:range",
+   "what": "the ends of the range -1.7014118346046923e+38 .. 1.7014116317805963e+38 and the value just outside each",
+   "expect": "ends accepted; outside: the error or the wrap of the dialect (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT32",
+   "standard": "SINGLE",
+   "key": "type:FLOAT32:precision",
+   "what": "digits kept: mantissa 24 bits / None decimal digits / 24-bit two's complement mantissa (about 7 digits); 6 digits printed",
+   "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "FLOAT32",
+   "standard": "SINGLE",
+   "key": "type:FLOAT32:bcd",
+   "what": "stored as binary",
+   "expect": "0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "STRING",
+   "standard": "STRING_DYNAMIC",
+   "key": "type:STRING:precision",
+   "what": "digits kept: mantissa None bits / None decimal digits / 0 to 255 characters",
+   "expect": "PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "datatype": "STRING",
+   "standard": "STRING_DYNAMIC",
+   "key": "type:STRING:suffix",
+   "what": "the suffix '$' makes a variable of this type",
+   "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:FORMAL_PARAMETER:name",
+   "variable_kind": "FORMAL_PARAMETER",
+   "what": "name rule: same names as the numeric variables ^[A-Z][A-Z0-9]*$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:FORMAL_PARAMETER:role",
+   "variable_kind": "FORMAL_PARAMETER",
+   "what": "role FORMAL_PARAMETER",
+   "expect": "the variable can be used only where its role says",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:LOOP_VAR:name",
+   "variable_kind": "LOOP_VAR",
+   "what": "name rule: same names as the numeric variables ^[A-Z][A-Z0-9]*$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:LOOP_VAR:role",
+   "variable_kind": "LOOP_VAR",
+   "what": "role LOOP_CONTROL",
+   "expect": "the variable can be used only where its role says",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC:name",
+   "variable_kind": "NUMERIC",
+   "what": "name rule: a letter, optionally followed by a letter or a digit; further letters and digits are read and ignored ^[A-Z][A-Z0-9]*$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC_ARRAY:name",
+   "variable_kind": "NUMERIC_ARRAY",
+   "what": "name rule: same names as the numeric variables; an element is written with its subscripts in parentheses, separated by commas ^[A-Z][A-Z0-9]*$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:NUMERIC_ARRAY:index",
+   "variable_kind": "NUMERIC_ARRAY",
+   "what": "indexed variable of 255 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING:name",
+   "variable_kind": "STRING",
+   "what": "name rule: a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored ^[A-Z][A-Z0-9]*\\$$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING_ARRAY:name",
+   "variable_kind": "STRING_ARRAY",
+   "what": "name rule: a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored; subscripts in parentheses ^[A-Z][A-Z0-9]*\\$$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:STRING_ARRAY:index",
+   "variable_kind": "STRING_ARRAY",
+   "what": "indexed variable of 255 dimension(s)",
+   "expect": "first and last index accepted, one outside refused (see also the array base feature)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:USER_FUNCTION:name",
+   "variable_kind": "USER_FUNCTION",
+   "what": "name rule: FN followed by a letter and an optional letter or digit ^FN[A-Z][A-Z0-9]?$; maximum length None, significant characters 2",
+   "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "variable:USER_FUNCTION:role",
+   "variable_kind": "USER_FUNCTION",
+   "what": "role OTHER",
+   "expect": "the variable can be used only where its role says",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ANY_EXPR:accepts",
+   "parameter_kind": "ANY_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ARRAY_ELEMENT:accepts",
+   "parameter_kind": "ARRAY_ELEMENT",
+   "nature": "ARRAY_ELEMENT",
+   "what": "the nature ARRAY_ELEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:ARRAY_NAME:accepts",
+   "parameter_kind": "ARRAY_NAME",
+   "nature": "ARRAY_NAME",
+   "what": "the nature ARRAY_NAME",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:FN_NAME:accepts",
+   "parameter_kind": "FN_NAME",
+   "nature": "FUNCTION_NAME",
+   "what": "the nature FUNCTION_NAME",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:FORMAL_VAR:accepts",
+   "parameter_kind": "FORMAL_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:FREE_TEXT:accepts",
+   "parameter_kind": "FREE_TEXT",
+   "nature": "FREE_TEXT",
+   "what": "the nature FREE_TEXT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:INT_EXPR:accepts",
+   "parameter_kind": "INT_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:LINE_NUMBER:accepts",
+   "parameter_kind": "LINE_NUMBER",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:LOOP_VAR:accepts",
+   "parameter_kind": "LOOP_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_EXPR:accepts",
+   "parameter_kind": "NUM_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_LITERAL:accepts",
+   "parameter_kind": "NUM_LITERAL",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:NUM_VAR:accepts",
+   "parameter_kind": "NUM_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STATEMENT:accepts",
+   "parameter_kind": "STATEMENT",
+   "nature": "STATEMENT",
+   "what": "the nature STATEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_ARRAY_NAME:accepts",
+   "parameter_kind": "STR_ARRAY_NAME",
+   "nature": "ARRAY_NAME",
+   "what": "the nature ARRAY_NAME",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_DATA:accepts",
+   "parameter_kind": "STR_DATA",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_ELEMENT:accepts",
+   "parameter_kind": "STR_ELEMENT",
+   "nature": "ARRAY_ELEMENT",
+   "what": "the nature ARRAY_ELEMENT",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_EXPR:accepts",
+   "parameter_kind": "STR_EXPR",
+   "nature": "EXPRESSION",
+   "what": "an expression is accepted",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_LITERAL:accepts",
+   "parameter_kind": "STR_LITERAL",
+   "nature": "LITERAL",
+   "what": "a literal is accepted, an expression is refused",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "parameter:STR_VAR:accepts",
+   "parameter_kind": "STR_VAR",
+   "nature": "VARIABLE",
+   "what": "the nature VARIABLE",
+   "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:INT:SINGLE:SINGLE",
+   "entry": "INT",
+   "what": "SINGLE -> SINGLE, mode FLOOR",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:STR$:SINGLE:STRING_DYNAMIC",
+   "entry": "STR$",
+   "what": "SINGLE -> STRING_DYNAMIC, mode FORMAT",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:VAL:STRING_DYNAMIC:SINGLE",
+   "entry": "VAL",
+   "what": "STRING_DYNAMIC -> SINGLE, mode PARSE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:ASC:STRING_DYNAMIC:SINGLE",
+   "entry": "ASC",
+   "what": "STRING_DYNAMIC -> SINGLE, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "key": "conversion:CHR$:INTEGER:STRING_DYNAMIC",
+   "entry": "CHR$",
+   "what": "INTEGER -> STRING_DYNAMIC, mode CODE",
+   "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)",
    "covered": false
   }
  ]

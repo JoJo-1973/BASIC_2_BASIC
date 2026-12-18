@@ -8,7 +8,7 @@ cap: 15 KB
 
 # Control structures and SYS_NO_EFFECT
 
-## Loops and subroutines in memory (table CONTROL_STRUCTURES)
+## Structures in memory (table CONTROL_STRUCTURES; name until 2026-12-14: "Loops and subroutines in memory")
 
 - `control_structure_kind` (vocabulary in `data/base.sql`: FOR, GOSUB, WHILE, DO, REPEAT, USER_FUNCTION, PROCEDURE, ON_ERROR, BLOCK, CASE), `control_structure` (one row per kind a dialect has: storage, location, frame size, depth limit, overflow/underflow error, optional variable kind) and `control_structure_field` (fields of one frame). Table kind `CONTROL_STRUCTURES` (id 12): every dialect needs a `table_status` row for it.
 - Yes/no behaviours are features: FOR_STEP, NEXT_VARIABLE, FOR_LIMIT_EVALUATED, FOR_VALUE_AFTER_LOOP, FOR_NESTING_CHECK, FOR_REENTRY; section SUBROUTINES: GOSUB_NESTING, GOSUB_RECURSION. The FOR/NEXT/GOSUB/RETURN/DEF FN entries show the table (rule in `action_table_kind`).

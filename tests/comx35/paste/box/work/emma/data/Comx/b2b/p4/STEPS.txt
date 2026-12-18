@@ -1,0 +1,10 @@
+PROBE 4 - pacing with a 20-line program
+Question: are all 20 program lines, LIST and RUN typed without loss, and can the printer file be compared exactly?
+Setup: b2b_p4.xml, p4.key.txt in EMMA\data\Comx\b2b\p4\.
+Run: "Emma 02.exe" -p -c=comx -x="EMMA\data\Xml\Comx\b2b_p4.xml" -v
+Expected: printout.txt holds the 20 lines 10 PRINT "L01" ... 200 PRINT "L20" (LIST), then RUN prints L01..L20 on screen.
+Look for:
+  a. Are all 20 lines in printout.txt, exactly as in p4.key.txt (copy the file)? Any missing/doubled/changed character?
+  b. Does RUN show L01..L20 on screen (no printing)?  c. Total time in seconds.
+  d. If characters are lost: where (line number, position)? Does a slower or faster setting in the XML clock or the Settings menu change it?
+Copy printout.txt next to RESULT.txt.

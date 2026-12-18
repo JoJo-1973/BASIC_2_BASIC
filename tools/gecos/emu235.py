@@ -488,6 +488,7 @@ class Machine:
         bx = (hi << 20) | lo
         if self.amode == 'F':
             return self.fixed(op, bx)
+        self.fop = op; self.fsave = (self.AX, self.QX)
         {0o31: self.fad, 0o32: self.fsu, 0o35: self.fmp, 0o36: self.fdv}[op](bx)
 
     # --- floating point core
@@ -506,8 +507,13 @@ class Machine:
                 if E < -300: break
         if E > 255:
             self.ovfa = True; self.ovh = True
-            if self.trap: pass
-        if E < -256:
+            if not self.trap:                  # A9 (INFERRED from DTSS-Win T351, T353, T569..T572): overflow without trap: multiply leaves 0,
+                if getattr(self, 'fop', 0o35) == 0o35:   # add, subtract and divide leave the first operand (the dividend) in AX
+                    self.AX = self.QX = 0
+                else:
+                    self.AX, self.QX = self.fsave
+                return
+        if E < -256 or (E - 30 < -256 and not self.trap):   # A9: the low word (exponent E-30) must be representable too (T352: 1E-76 -> 0)
             self.unfa = True; self.unh = True
             self.AX = self.QX = 0
             return

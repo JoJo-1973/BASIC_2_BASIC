@@ -282,7 +282,7 @@
   {% for x in sources %}
   <tr><td>{{ x.mark }}</td>
       <td>{% if x.source.url %}<a href="{{ x.source.url }}">{{ x.source.title }}</a>{% else %}{{ x.source.title }}{% endif %}{% if x.source.author %}, {{ x.source.author }}{% endif %}{% if x.source.year %} ({{ x.source.year }}){% endif %}{% if x.kind %}<br><small>{{ x.kind }}</small>{% endif %}{% if x.notes %}<br><small>{{ x.notes }}</small>{% endif %}</td>
-      <td>{% if x.page %}{% set pg = x.page|string %}{{ pg if pg[:1]|lower in "abcdefghijklmnopqrstuvwxyz" else "p. " ~ pg }}{% elif x.needs_page %}<span class="tag warning">page missing</span>{% endif %}</td></tr>
+      <td>{% if x.page %}{% set pg = x.page|string %}{% set pgt = pg if pg[:1]|lower in "abcdefghijklmnopqrstuvwxyz" else "p. " ~ pg %}{% if "[" in pgt %}{{ pgt|mdi }}{% else %}{{ pgt }}{% endif %}{% elif x.needs_page %}<span class="tag warning">page missing</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>

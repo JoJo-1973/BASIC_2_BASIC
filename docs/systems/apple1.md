@@ -60,3 +60,4 @@ The hardware side (WozMon and ACI firmware commands, keyboard, character codes, 
 - Actions added for Apple I in `data/base.sql`: PROG_DELETE 199, PROG_AUTO 200, MEM_SET_HIMEM 201, MEM_SET_LOMEM 202, OP_MOD 203, OP_POS 204 (others: SYS_NO_EFFECT 210, MEM_GET_HIMEM 211, MEM_GET_LOMEM 212 by the database chat).
 - Taxonomy: the nodes are in `taxonomy/` and `data/sources/lineage/` (chat "Tassonomia"); this chat sends change requests.
 - Tests that cover the system: `tests/apple1/tests.json` through `tools/testsuite/suite.py apple1` (`--tests`, `--examples`, `--export`, `--compare`).
+- **Line numbers.** Type `LINE16` (INTEGER, signed 16 bits, 0-32767, two bytes little endian, INFERRED [8]) and parameter kind `LINE_NUMBER` for LIST, DEL, RUN, IF...THEN and the first AUTO value. The range is the one the tests accepted (`>32767 ERR` above it). Not tested: the reading of a line number as an integer literal, ranges above 32767, a Long literal; no Long type is recorded.

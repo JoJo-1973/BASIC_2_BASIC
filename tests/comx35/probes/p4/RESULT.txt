@@ -1,0 +1,67 @@
+PROBE 4 RESULT (fill in; user's observations only)
+Date: 17 december 2026
+Command line that worked: & '.\Emma 02.exe' -p -c=comx -x="b2b_p4.xml" -v
+Observations (a, b, c ...):
+a: All OK
+b: yes
+c: yes
+d: printout.txt grows with emma 02 still open. Total run about 11 seconds, printout about 1 second
+e: no characters lost
+Files copied here:
+
+READY
+:
+
+:LIST
+
+10 PRINT "L01"
+20 PRINT "L02"
+30 PRINT "L03"
+40 PRINT "L04"
+50 PRINT "L05"
+60 PRINT "L06"
+70 PRINT "L07"
+80 PRINT "L08"
+90 PRINT "L09"
+100 PRINT "L10"
+110 PRINT "L11"
+120 PRINT "L12"
+130 PRINT "L13"
+140 PRINT "L14"
+150 PRINT "L15"
+160 PRINT "L16"
+170 PRINT "L17"
+180 PRINT "L18"
+190 PRINT "L19"
+200 PRINT "L20"
+
+
+READY
+:RUN
+L01
+L02
+L03
+L04
+L05
+L06
+L07
+L08
+L09
+L10
+L11
+L12
+L13
+L14
+L15
+L16
+L17
+L18
+L19
+L20
+
+READY
+:PRINT "B2B-END"
+B2B-END
+
+READY
+:

@@ -52,7 +52,8 @@ MACHINE = dict(id=1, code="ZX80", name="Sinclair ZX80", manufacturer="Science of
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
 DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="(4K)",
                author="John Grant (Nine Tiles)", year=1980,
-               notes="Integer-only BASIC.")
+               description="The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.",
+               notes="Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.")
 LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K)", kind="CORE",
              author="John Grant (Nine Tiles)", year=1980)
 
@@ -310,8 +311,8 @@ KEYWORDS = [
     ("/", "DF", "Code used in the program (on screen 21)."),
     ("AND", "E0", None), ("OR", "E1", None), ("**", "E2", "Multi-character operator reduced to a single code."),
     ("=", "E3", "Code used in the program (on screen 22)."),
-    (">", "E4", "Appendix II of the manual swaps > and < (source [3])."),
-    ("<", "E5", "Appendix II of the manual swaps > and < (source [3])."),
+    (">", "E4", "Appendix II of the manual swaps > and <. [3]"),
+    ("<", "E5", "Appendix II of the manual swaps > and <. [3]"),
     ("LIST", "E6", None), ("RETURN", "E7", None), ("CLS", "E8", None), ("DIM", "E9", None),
     ("SAVE", "EA", None), ("FOR", "EB", None), ("GO TO", "EC", None), ("POKE", "ED", None),
     ("INPUT", "EE", None), ("RANDOMISE", "EF", None), ("LET", "F0", None), ("NEXT", "F3", None),
@@ -612,6 +613,7 @@ LAYER_TABLES = [
     ("VARIABLE_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The ZX80 has no sound."),
+    ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: SAVE and LOAD use the tape sockets with no file name and there is no printer or disk command. [1]"),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", None),
@@ -623,6 +625,13 @@ MACHINE_TABLES = [
 
 # ---------------------------------------------------------------------
 # Variable types: code, name, data type, dimensions, naming rule, name
+# Formal model of types: data type -> (standard_type_id, is_bcd). 3 = INTEGER, 9 = STRING_DYNAMIC; 16-bit binary integers.
+STANDARD_TYPE = {"INT16": (3, 0, 1, "MANUAL"), "STRING": (9, None, None, None)}   # + is_signed, signed_evidence (user decision 2026-12-17: INT16 signed; the manual gives -32768 to 32767)
+# Conversion functions: entry -> (from standard type, to standard type, mode, notes). 3 = INTEGER, 9 = STRING_DYNAMIC.
+CONVERSIONS = {"STR$": (3, 9, "FORMAT", "Decimal digits, with a minus sign for a negative number."),
+               "CODE": (9, 3, "CODE", "Code of the first character in the ZX80 character set; the empty string gives 1."),
+               "CHR$": (3, 9, "CODE", "The ZX80 character set, not ASCII; the code is taken modulo 256.")}
+
 # pattern, examples, notes. The memory layout is not entered yet.
 # ---------------------------------------------------------------------
 VARIABLE_KINDS = [
@@ -1254,7 +1263,7 @@ def generate():
 
     w(row("machine", MACHINE))
     w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="NATIVE",
-                                     notes="MIC and EAR sockets for a cassette recorder (source [1]).")))
+                                     notes="MIC and EAR sockets for a cassette recorder. [1]")))
     w(row("dialect", DIALECT))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))
@@ -1292,15 +1301,17 @@ def generate():
     for t in DATA_TYPES:
         tid, code, name, suffix, cls, mn, mx, nbytes, notes = t
         type_id[code] = tid
+        std, bcd, signed, signed_ev = STANDARD_TYPE[code]
         w(row("data_type", dict(id=tid, layer_id=layer_id, code=code, name=name, suffix=suffix,
-                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes)))
+                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes,
+                                standard_type_id=std, is_bcd=bcd, is_signed=signed, signed_evidence=signed_ev)))
     w("")
     variable_kind_id = {}
     for vid, code, name, dtype, dims, rule, pattern, max_length, significant, examples, notes in VARIABLE_KINDS:
         variable_kind_id[code] = vid
         w(row("variable_kind", dict(id=vid, layer_id=layer_id, code=code, name=name, data_type_id=type_id[dtype],
                                     dimensions=dims, name_rule=rule, name_pattern=pattern, max_name_length=max_length, significant_chars=significant, examples=examples,
-                                    notes=notes)))
+                                    notes=notes, role="LOOP_CONTROL" if code == "LOOP_CONTROL" else "GENERAL")))
     for vcode, layouts in VARIABLE_LAYOUTS.items():
         vid = next(v[0] for v in VARIABLE_KINDS if v[1] == vcode)
         for n, (lname, fields) in enumerate(layouts, start=1):
@@ -1416,6 +1427,10 @@ def generate():
                                                   notes=lim[2] if len(lim) > 2 else None, evidence=pev)))
             node(f["tree"], fid, None, 1, par_ids)
             entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
+            if k == 1 and e["name"] in CONVERSIONS:
+                cf, ct, cm, cn = CONVERSIONS[e["name"]]
+                w(row("form_conversion", dict(form_id=fid, from_standard_type_id=cf, to_standard_type_id=ct, mode=cm,
+                                              notes=cn, evidence="INFERRED")))
             for code, coverage, note in f["actions"]:
                 w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
                   f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")

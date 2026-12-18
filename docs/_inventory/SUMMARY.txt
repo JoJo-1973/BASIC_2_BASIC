@@ -1,7 +1,7 @@
-PROJECT.md md5 8079a959c8e4c72dafcc36caa70cb937, 8101 bytes, 16 paragraphs
+PROJECT.md md5 ef092d2654bfb553fe2bcdf066b8dc3d, 8189 bytes, 16 paragraphs
 
 destinazione                 par.      byte da_rivedere
-da_rivedere                    13      7395         13
+da_rivedere                    13      7483         13
 rules_PROJECT_thin              3       675          0
 
-.md files: 160 (1582926 bytes)
+.md files: 167 (1696118 bytes)

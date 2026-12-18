@@ -1,0 +1,38 @@
+﻿**********************
+Inizio trascrizione Windows PowerShell
+Ora di inizio: 20261217225928
+Nome utente: LAPTOP-STEFANO\stefa
+Esegui come utente: LAPTOP-STEFANO\stefa
+Nome configurazione: 
+Computer LAPTOP-STEFANO (Microsoft Windows NT 10.0.19045.0)
+Applicazione host: PowerShell.exe -noexit -command Set-Location -literalPath 'C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02'
+ID processo: 49320
+PSVersion: 5.1.19041.7940
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.7940
+BuildVersion: 10.0.19041.7940
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+same file, not copied: p6.key.txt
+png before: 0
+started pid 51668
+hwnd VIS 1870 = 2036676   hwnd MC6845 = 4987448
+try A keybd_event on VIS 1870
+foreground is VIS 1870: True
+  no new png
+try B PostMessage to VIS 1870
+  no new png
+try C PostMessage to MC6845
+  no new png
+try D keybd_event on MC6845
+foreground is MC6845: True
+WORKED: D keybd_event on MC6845
+  shot.png  12/17/2026 22:59:45  1307 bytes
+stopped pid 51668
+**********************
+Fine trascrizione Windows PowerShell
+Ora di fine: 20261217225947
+**********************

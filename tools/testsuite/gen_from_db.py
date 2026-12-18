@@ -11,6 +11,8 @@ It never writes the database, data/*.py or the site. Items (one per fact to chec
   5 feature    each recorded feature value (v_dialect_feature_all)
   6 difference entries with difference_notes (a case on both versions)
   7 no_errors  entries marked no_errors = 1 (attack them) and entries with no recorded error (candidates)
+  10 types     data types (range, width, signedness, precision, BCD, suffix), variable kinds (name rule, role, indices), parameter
+               kinds (what the parameter accepts) and conversions: does the machine behave as the recorded type says?
 An item is `covered` when a case of tests/<dir>/tests.json has its key in "covers" (list of item keys) or, for Dartmouth, an id
 "E<edition> <entry>: <error code>". `probe` is a line derived from the syntax tree of the form (placeholders for the parameters):
 it has NOT been run and may need review; where the form cannot be rendered it is null (write the case by hand).
@@ -97,7 +99,7 @@ def case_keys(dirname, dcode):
     p = os.path.join(ROOT, "tests", dirname, "tests.json")
     if os.path.exists(p):
         for c in json.load(open(p, encoding="utf-8")):
-            if dirname == "dartmouth" and dcode[-1] not in c["machines"]:
+            if dirname == "dartmouth" and dcode[-1] not in c.get("editions", c["machines"]):
                 keys.update(k for k in c.get("covers", []) if k.startswith("error:"))   # error keys name the edition themselves                                     # a Dartmouth case covers the editions it is run on (Card BASIC and the 4th: none)
             else:
                 keys.update(c.get("covers", []))
@@ -160,6 +162,49 @@ def items_for(db, d):
             out.append({"task": 7, "key": "no_errors:%s:marked" % r["en"], "entry": r["en"], "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)"})
         elif has == 0:
             out.append({"task": 7, "key": "no_errors:%s:candidate" % r["en"], "entry": r["en"], "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source"})
+    # 10 types (formal model of docs/schema/parameter-types-and-returns.md)
+    for r in db.q("""select d.code c, d.name n, d.suffix sf, d.minimum mi, d.maximum ma, d.bytes b, d.is_signed sg, d.mantissa_bits mb, d.mantissa_digits md,
+                            d.is_bcd bcd, d.point_kind pk, d.precision pr, st.code st
+                     from data_type d join v_dialect_data_type v on v.data_type_id=d.id and v.dialect_id=?
+                     left join standard_type st on st.id=d.standard_type_id""", did):
+        base = {"task": 10, "datatype": r["c"], "standard": r["st"]}
+        if r["mi"] is not None or r["ma"] is not None:
+            out.append(dict(base, key="type:%s:range" % r["c"], what="the ends of the range %s .. %s and the value just outside each" % (r["mi"], r["ma"]),
+                            expect="ends accepted; outside: the error or the wrap of the dialect (observe)"))
+        if r["b"] is not None and r["sg"] is not None:
+            bits = 8 * r["b"]
+            lo, hi = (-(2 ** (bits - 1)), 2 ** (bits - 1) - 1) if r["sg"] else (0, 2 ** bits - 1)
+            if r["st"] in ("INTEGER", "LONG", "LONGLONG", "CHAR", "BOOLEAN"):
+                out.append(dict(base, key="type:%s:width" % r["c"], what="width %d bytes, %s: %s .. %s and one more at each end" % (r["b"], "signed" if r["sg"] else "unsigned", lo, hi),
+                                expect="derived from bytes and is_signed; compare with the machine"))
+        if r["mb"] or r["md"] or r["pr"]:
+            out.append(dict(base, key="type:%s:precision" % r["c"], what="digits kept: mantissa %s bits / %s decimal digits / %s" % (r["mb"], r["md"], r["pr"]),
+                            expect="PRINT 1/3, 2/3, 1+1E-n (find the last digit that changes the sum)"))
+        if r["bcd"] is not None:
+            out.append(dict(base, key="type:%s:bcd" % r["c"], what="stored as %s" % ("BCD" if r["bcd"] else "binary"),
+                            expect="0.1+0.2 and 0.1*3 against 0.3 (a binary type shows the rounding of 0.1)"))
+        if r["sf"]:
+            out.append(dict(base, key="type:%s:suffix" % r["c"], what="the suffix '%s' makes a variable of this type" % r["sf"],
+                            expect="a variable with the suffix is accepted and holds a value of the type; the wrong value is refused"))
+    for r in db.q("""select vk.code c, vk.dimensions dm, vk.name_rule nr, vk.name_pattern np, vk.max_name_length ml, vk.significant_chars sc, vk.role ro
+                     from variable_kind vk join v_dialect_variable_kind v on v.variable_kind_id=vk.id and v.dialect_id=?""", did):
+        out.append({"task": 10, "key": "variable:%s:name" % r["c"], "variable_kind": r["c"], "what": "name rule: %s %s; maximum length %s, significant characters %s" % (r["nr"], r["np"], r["ml"], r["sc"]),
+                    "expect": "a name of the maximum length is accepted, one character more or an illegal one is refused; two names equal in the significant characters are one variable"})
+        if r["dm"]:
+            out.append({"task": 10, "key": "variable:%s:index" % r["c"], "variable_kind": r["c"], "what": "indexed variable of %s dimension(s)" % r["dm"],
+                        "expect": "first and last index accepted, one outside refused (see also the array base feature)"})
+        if r["ro"] and r["ro"] != "GENERAL":
+            out.append({"task": 10, "key": "variable:%s:role" % r["c"], "variable_kind": r["c"], "what": "role %s" % r["ro"], "expect": "the variable can be used only where its role says"})
+    for r in db.q("""select pk.code c, pk.nature nat, pk.data_type_id dt, pk.radix rx, pk.digits_kept dk
+                     from parameter_kind pk join v_dialect_parameter_kind v on v.parameter_kind_id=pk.id and v.dialect_id=?""", did):
+        what = {"LITERAL": "a literal is accepted, an expression is refused", "EXPRESSION": "an expression is accepted"}.get(r["nat"], "the nature %s" % r["nat"])
+        out.append({"task": 10, "key": "parameter:%s:accepts" % r["c"], "parameter_kind": r["c"], "nature": r["nat"], "what": what + (" (radix %s)" % r["rx"] if r["rx"] else "") + (", %s digits kept" % r["dk"] if r["dk"] else ""),
+                    "expect": "give the parameter an expression, a literal of the type and a literal of the other type; the result must follow the recorded nature"})
+    for r in db.q("""select e.name en, a.code fr, b.code tt, fc.mode md from form_conversion fc join syntax_form f on f.id=fc.form_id join entry e on e.id=f.entry_id
+                     join v_dialect_entry v on v.entry_id=e.id and v.dialect_id=? join standard_type a on a.id=fc.from_standard_type_id
+                     join standard_type b on b.id=fc.to_standard_type_id""", did):
+        out.append({"task": 10, "key": "conversion:%s:%s:%s" % (r["en"], r["fr"], r["tt"]), "entry": r["en"], "what": "%s -> %s, mode %s" % (r["fr"], r["tt"], r["md"]),
+                    "expect": "values on both sides of the rounding rule (TRUNCATE/FLOOR/ROUND: 2.5, -2.5, 2.4, 0.5)"})
     return out
 
 
@@ -183,13 +228,13 @@ def main(argv):
             s = by.setdefault(it["task"], [0, 0])
             s[0] += 1
             s[1] += it["covered"]
-        rows.append([d["code"], dirname or "-"] + [x for t in (2, 3, 4, 5, 6, 7) for x in (by.get(t, [0, 0])[1], by.get(t, [0, 0])[0])])
+        rows.append([d["code"], dirname or "-"] + [x for t in (2, 3, 4, 5, 6, 7, 10) for x in (by.get(t, [0, 0])[1], by.get(t, [0, 0])[0])])
         if "--print" not in argv:
             os.makedirs(OUT, exist_ok=True)
             p = os.path.join(OUT, d["code"] + ".json")
             open(p + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps({"dialect": d["code"], "tests_dir": dirname, "items": its}, indent=1, ensure_ascii=False) + "\n")
             os.replace(p + ".new", p)
-    head = ["dialect", "tests_dir"] + ["t%d_%s" % (t, k) for t in (2, 3, 4, 5, 6, 7) for k in ("covered", "items")]
+    head = ["dialect", "tests_dir"] + ["t%d_%s" % (t, k) for t in (2, 3, 4, 5, 6, 7, 10) for k in ("covered", "items")]
     for r in rows:
         print(" ".join("%s" % x for x in r))
     if "--print" not in argv:

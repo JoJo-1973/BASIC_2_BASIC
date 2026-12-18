@@ -52,3 +52,7 @@ Moved to `dartmouth-limits-and-errors.md` (control structures by edition, the li
 - Block structures (`BLOCK_STRUCTURES` in `data/dartmouth.py`, ids from 208001): `FOR_NEXT` and `GOSUB_RETURN` in the 1st edition, written again with REPLACE in the 2nd edition (FOR, NEXT), the 3rd (GOSUB, RETURN) and Card BASIC (all four); `DEF_FNEND` in the 4th edition with the several-lines form of DEF (form 2) and FNEND. `ON...GO TO` is a computed jump, not a structure.
 
 Parameter names: the generator writes the formulaic names of `docs/schema/formulaic-parameters.md` (table `FORMULAIC` in `data/dartmouth.py`; the keys used inside the generator stay the old ones). PRINT has two forms: `PRINT item[,item]...` and `PRINT "text" item` (a literal string followed by an expression with no separator, `text` + `item`); RND `x` is `dummy`. Free names kept with a specific description: MAT `c`, `a`, `b`, `k`, `m`, `n`, `matrix`, CHANGE...TO `s`, `v`, MAT INPUT `v`.
+
+## Types, dialect descriptions and comparison with the tests
+
+Moved to `dartmouth-types-and-logs.md` (formal model of types, `dialect.description`, `no_errors`, and the comparison with the DTSS-Win logs T291-T572).

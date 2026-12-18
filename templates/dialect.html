@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "_evidence.html" import ev_mark %}
 {% from "_cover.html" import steps with context %}
-{% from "_lineage.html" import st_mark, legend, node_link with context %}
+{% from "_lineage.html" import st_mark, legend, node_link, rev_node with context %}
+{% from "_colors.html" import colour_tables, palette_tables with context %}
 {% block title %}{{ dialect_name(dia) }}{% endblock %}
 
 {% macro panel(id, title) %}
@@ -47,52 +48,72 @@
 {% block content %}
 <p class="breadcrumbs"><a href="{{ root }}index.html">Machines</a> ›
   {% for x in machines %}<a href="{{ root }}{{ machine_url(x.m) }}">{{ x.m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %} ›</p>
-<h1>{{ dialect_name(dia) }}</h1>
-<p class="dialect-header">
-  <code>{{ dia.code }}</code>
-  {% if dia.author %} · {{ dia.author }}{% endif %}
-  {% if dia.year %} · {{ dia.year }}{% endif %}
-  · {% for x in machines %}<a href="{{ root }}{{ machine_url(x.m) }}">{{ x.m.name }}</a> ({{ x.r.medium|lower }}){% if not loop.last %}, {% endif %}{% endfor %}
-</p>
-{% if dia.notes %}<div class="md">{{ dia.notes|md }}</div>{% endif %}
+{% set levels = {"DIALECT": "BASIC dialect", "VERSION": "BASIC version", "EXTENSION": "BASIC extension", "STANDARD": "BASIC standard"} %}
+<h1><span class="entry-name">{{ dialect_name(dia) }}</span> <span class="category">{% if lineage and lineage.self and levels.get(lineage.self.level) %}{{ levels[lineage.self.level] }}{% else %}<span class="tag warning">kind missing</span>{% endif %}</span></h1>
+{% if dia.description %}<div class="subtitle md">{{ dia.description|md }}</div>{% else %}<p class="subtitle"><span class="tag warning">description missing</span></p>{% endif %}
+<dl class="facts">
+  <dt>Machines</dt><dd>{% for x in machines %}<a href="{{ root }}{{ machine_url(x.m) }}">{{ x.m.name }}</a> <small>{{ x.r.medium|lower }}</small>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+  <dt>Year</dt><dd>{% if year_shown.year %}{{ year_shown.year }}{% if year_shown.from_machine %} <small>year of the machine ({{ year_shown.from_machine }})</small>{% endif %}{% else %}<span class="tag warning">year missing</span>{% endif %}</dd>
+  <dt>Author</dt><dd>{% if dia.author %}{{ dia.author }}{% else %}<span class="tag warning">author missing</span>{% endif %}</dd>
+{% if not (lineage and lineage.predecessors and not (lineage.ancestors|selectattr("depth", "equalto", 1)|rejectattr("node.id", "in", lineage.predecessors|map(attribute="id")|list)|list)) %}  <dt>Based on</dt><dd>{% if lineage %}{% set pre_ids = lineage.predecessors|map(attribute="id")|list %}{% set parents = lineage.ancestors|selectattr("depth", "equalto", 1)|rejectattr("node.id", "in", pre_ids)|list %}{% if parents %}{% for x in parents %}{{ node_link(x.node) }}{% if not loop.last %}, {% endif %}{% endfor %} <small>(<a href="#lineage">ancestors and descendants</a>)</small>{% else %}<small>no ancestor recorded (<a href="#lineage">ancestors and descendants</a>)</small>{% endif %}{% else %}<span class="tag warning">not in the genealogy</span>{% endif %}</dd>{% endif %}
+{% if lineage and lineage.predecessors %}  <dt>Predecessors</dt><dd>{% for n in lineage.predecessors %}{{ rev_node(n) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+{% if lineage and lineage.successors %}  <dt>Successors</dt><dd>{% for n in lineage.successors %}{{ rev_node(n) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+  <dt>Contents</dt><dd>{{ n_entries }} entries · {{ keywords|length }} keywords · {{ stack|length }} layer{{ '' if stack|length == 1 else 's' }}</dd>
+  <dt>Code</dt><dd><code>{{ dia.code }}</code></dd>
+</dl>
+{% if dia.notes %}<h2>Notes</h2>
+<div class="md">{{ dia.notes|md }}</div>{% endif %}
 
+{% set var_mem = memory_areas.VARIABLES or pointers.VARIABLES or (variable_kinds|selectattr("layouts")|list) %}
+{% set prog_mem = program_layout or pointers.PROGRAM or pointers.OTHER or memory_areas.PROGRAM %}
+{# the mandatory tables: id, label, group, present, kind of table whose state can say "does not exist" #}
+{% set bar = [
+  ("layers", "Layers", "Language", true, none),
+  ("features", "Features", "Language", features, none),
+  ("keywords", "Keywords", "Language", true, none),
+  ("operators", "Operators", "Language", operators, "OPERATOR_PRECEDENCE"),
+  ("constructs", "Constructs", "Language", constructs, none),
+  ("types", "Data types", "Language", types or base_constants, none),
+  ("variables", "Variable types", "Language", variable_kinds, none),
+  ("parameters", "Parameter types", "Language", parameter_kinds, none),
+  ("errors", "Errors", "Language", errors, "ERRORS"),
+  ("characters", "Character codes", "Codes", charsets, "CHARACTER_CODES"),
+  ("screens", "Screen codes", "Codes", screen_grids, "SCREEN_CODES"),
+  ("keys", "Keyboard codes", "Codes", key_codes, "KEYBOARD_CODES"),
+  ("tokens", "Token codes", "Codes", token_grids, none),
+  ("program", "Program in memory", "Memory", prog_mem, "PROGRAM_LAYOUT"),
+  ("varmem", "Variables in memory", "Memory", var_mem, "VARIABLE_LAYOUT"),
+  ("control", "Structures in memory", "Memory", control_structures, "CONTROL_STRUCTURES"),
+] %}
+{% macro bar_row(group) %}{% for id, label, g, present, kind in bar if g == group %}{% if present %}<a href="#{{ id }}" data-panel>{{ label }}{% if id == "keywords" %} <small>{{ keywords|length }}</small>{% endif %}</a>{% elif not (kind and kind_na[kind]) %}<a class="missing" href="#{{ id }}" data-panel title="Not entered yet">{{ label }}</a>{% endif %}{% endfor %}{% endmacro %}
 <nav class="table-bar" aria-label="Dialect tables">
-  <a href="#layers" data-panel>Layers</a>
-  <a href="#keywords" data-panel>Keywords <small>{{ keywords|length }}</small></a>
-  {% if token_grids %}<a href="#tokens" data-panel>Token codes</a>{% endif %}
-  {% if operators %}<a href="#operators" data-panel>Operator precedence</a>{% endif %}
-  {% if types or base_constants %}<a href="#types" data-panel>Data types</a>{% endif %}
-  {% if variable_kinds %}<a href="#variables" data-panel>Variable types</a>{% endif %}
-  {% if parameter_kinds %}<a href="#parameters" data-panel>Parameter types</a>{% endif %}
-  {% if errors %}<a href="#errors" data-panel>Errors</a>{% endif %}
-  {% if features %}<a href="#features" data-panel>Features</a>{% endif %}
-  {% if constructs %}<a href="#constructs" data-panel>Constructs</a>{% endif %}
-  {% if charsets %}<a href="#characters" data-panel>Character codes</a>{% endif %}
-  {% if screen_grids %}<a href="#screens" data-panel>Screen codes</a>{% endif %}
-  {% if key_codes %}<a href="#keys" data-panel>Keyboard codes</a>{% endif %}
-  {% if card_codes %}<a href="#cards" data-panel>Card codes</a>{% endif %}
-  {% if program_layout or pointers.PROGRAM or pointers.OTHER or memory_areas.PROGRAM %}<a href="#program" data-panel>Program in memory</a>{% endif %}
-  {% if control_structures %}<a href="#control" data-panel>Loops and subroutines</a>{% endif %}
-  {% if no_effect %}<a href="#noeffect" data-panel>Tokens with no effect <small>{{ no_effect|length }}</small></a>{% endif %}
-  {% if musical_notes %}<a href="#notes" data-panel>Musical notes</a>{% endif %}
-  {% if procedures %}<a href="#procedures" data-panel>Procedures <small>{{ procedures|length }}</small></a>{% endif %}
-  {% for x in custom %}<a href="#custom-{{ x.t.code }}" data-panel>{{ x.t.title }}</a>{% endfor %}
-  <a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="{{ root }}{{ diagnostics_url(dia) }}" title="What is incomplete or not proven">Diagnostics{% if diag_total is defined %} <small>{{ diag_total }}</small>{% endif %}</a>
+  {% for group in ["Language", "Codes", "Memory"] %}<div class="bar-group"><span class="bar-label">{{ group }}</span>{{ bar_row(group) }}</div>
+  {% endfor %}
+  {% if machine_colours or musical_notes or card_codes or procedures %}<div class="bar-group"><span class="bar-label">Optional</span>
+    {% if machine_colours %}<a class="optional" href="#colors" data-panel>Color codes</a>{% endif %}
+    {% if musical_notes %}<a class="optional" href="#notes" data-panel>Musical notes</a>{% endif %}
+    {% if card_codes %}<a class="optional" href="#cards" data-panel>Card codes</a>{% endif %}
+    {% if procedures %}<a class="optional" href="#procedures" data-panel>Procedures <small>{{ procedures|length }}</small></a>{% endif %}</div>{% endif %}
+  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
+  <a class="diagnostics" href="{{ root }}{{ diagnostics_url(dia) }}" title="What is incomplete or not proven">Diagnostics{% if diag_total is defined %} <small>{{ diag_total }}</small>{% endif %}</a></div>
 </nav>
 
 {% if lineage %}
 <section class="lineage-block">
 <h2 id="lineage">Ancestors and descendants</h2>
-<p>In the genealogy: <a href="{{ root }}{{ lineage.self.anchor }}">{{ lineage.self.name }}</a>{{ st_mark(lineage.self.status) }}
-  <small>· <a href="{{ root }}{{ lineage.self.family.url }}">{{ lineage.self.family.name }}</a>{% if lineage.self.years %} · {{ lineage.self.years }}{% endif %}</small></p>
+<p>Family: <a href="{{ root }}{{ lineage.self.family.url }}">{{ lineage.self.family.name }}</a>.{% if lineage.predecessors or lineage.successors %} The revisions of this dialect are listed in the header.{% endif %}</p>
+{% macro lin_item(x) %}<li>{{ node_link(x.node) }}{{ st_mark(x.status) }} <span class="tag">{{ x.node.level|lower }}</span>{% if x.node.years or (not x.node.documented and x.node.status == 'UNVERIFIED') %} <small>{{ x.node.years }}{% if x.node.years and not x.node.documented and x.node.status == 'UNVERIFIED' %} · {% endif %}{% if not x.node.documented and x.node.status == 'UNVERIFIED' %}no known copy{% endif %}</small>{% endif %}</li>{% endmacro %}
 <div class="lineage-cols">
-  <div><h3>Ancestors <small>{{ lineage.ancestors|length }}</small></h3>
-  {% if lineage.ancestors %}<ul>{% for x in lineage.ancestors %}<li>{{ node_link(x.node) }}{{ st_mark(x.status) }} <small>{{ 'parent' if x.depth == 1 else x.depth ~ ' generations up' }}{% if x.node.years %} · {{ x.node.years }}{% endif %}</small></li>{% endfor %}</ul>
-  {% else %}<p class="note">None recorded.</p>{% endif %}</div>
-  <div><h3>Descendants <small>{{ lineage.descendants|length }}</small></h3>
-  {% if lineage.descendants %}<ul>{% for x in lineage.descendants %}<li>{{ node_link(x.node) }}{{ st_mark(x.status) }} <small>{{ 'child' if x.depth == 1 else x.depth ~ ' generations down' }}{% if x.node.years %} · {{ x.node.years }}{% endif %}</small></li>{% endfor %}</ul>
-  {% else %}<p class="note">None recorded.</p>{% endif %}</div>
+  <div><h3>Ancestors</h3>
+  {% set near = lineage.ancestors|selectattr("depth", "equalto", 1)|list %}{% set far = lineage.ancestors|rejectattr("depth", "equalto", 1)|list %}
+  {% if near %}<p class="lin-lab">Parents</p><ul>{% for x in near %}{{ lin_item(x) }}{% endfor %}</ul>{% endif %}
+  {% if far %}<p class="lin-lab">Earlier</p><ul>{% for x in far %}{{ lin_item(x) }}{% endfor %}</ul>{% endif %}
+  {% if not lineage.ancestors %}<p class="note">None recorded.</p>{% endif %}</div>
+  <div><h3>Descendants</h3>
+  {% set near = lineage.descendants|selectattr("depth", "equalto", 1)|list %}{% set far = lineage.descendants|rejectattr("depth", "equalto", 1)|list %}
+  {% if near %}<p class="lin-lab">Children</p><ul>{% for x in near %}{{ lin_item(x) }}{% endfor %}</ul>{% endif %}
+  {% if far %}<p class="lin-lab">Later</p><ul>{% for x in far %}{{ lin_item(x) }}{% endfor %}</ul>{% endif %}
+  {% if not lineage.descendants %}<p class="note">None recorded.</p>{% endif %}</div>
 </div>
 {{ legend() }}
 </section>
@@ -111,17 +132,18 @@
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
   </label>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" data-total="{{ n_entries }}"></span>
 </form>
 <div id="entry-list">
 {% macro entry_table(items, cls='') %}
 <table class="entries"{% if cls %} data-class="{{ cls }}"{% endif %}>
+  <thead><tr><th>Name</th><th>Description</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   <tbody>
   {% for x in items %}
   <tr data-text="{{ x.e.name }} {{ x.e.description or '' }}" data-entry="{{ x.e.id }}">
     <td class="name"><a href="{{ root }}{{ entry_url(x.e) }}">{{ x.e.name }}</a>
       {% if x.titles %}<small>{{ x.titles|join(', ')|lower }}</small>{% endif %}
-      {% if x.usage and x.usage[1] %}<span class="tag usage" title="{{ x.usage[2] }}">{{ x.usage[1] }}</span>{% endif %}{% if x.e.implemented == 0 %}<span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}
+      {% if x.usage and x.usage[1] %}<span class="tag usage" title="{{ x.usage[2] }}">{{ x.usage[1] }}</span>{% endif %}{% if x.container %}<span class="tag">container</span>{% endif %}{% if x.e.implemented == 0 %}<span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}
       {% if x.e.operation == 'REPLACE' %}<span class="tag">redefined</span>{% endif %}</td>
     <td>{{ (x.e.description)|mdi }}</td>
     {% if stack|length > 1 %}<td class="layer"><code>{{ x.layer.code }}</code></td>{% endif %}
@@ -132,7 +154,7 @@
 {% endmacro %}
 {% for cat, items, subgroups in by_category %}
 <section class="category-entries" data-category="{{ cat.code }}">
-<h3>{{ plural(cat.name) }}</h3>
+<h3>{{ plural(cat.name) }} <small>{{ items|length }}</small></h3>
 {% if subgroups %}
   {% for cl, rows in subgroups %}
   <div class="subgroup" data-class="{{ cl.code if cl else '-' }}">
@@ -146,6 +168,7 @@
 </section>
 {% endfor %}
 </div>
+<p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 {# ------------------------------------------------------------------ panels #}
 {% call panel("layers", "Layers") %}
@@ -280,11 +303,14 @@
   {% endfor %}
   </tbody>
 </table>
-{% if memory_areas.VARIABLES or pointers.VARIABLES or variable_kinds|selectattr("layouts")|list %}
+{% endcall %}
+{% endif %}
+
+{% if var_mem %}
+{% call panel("varmem", "Variables in memory") %}
 <h3>Variables area in memory</h3>
 {{ area_ends(memory_areas.VARIABLES) }}
 {% if pointers.VARIABLES %}{{ pointer_table(pointers.VARIABLES) }}{% endif %}
-{% endif %}
 {% for x in variable_kinds if x.layouts %}
 <h3>{{ x.v.name }} in memory</h3>
 {% for l in x.layouts %}
@@ -531,7 +557,7 @@
 {% endif %}
 
 {% if control_structures %}
-{% call panel("control", "Loops and subroutines in memory") %}
+{% call panel("control", "Structures in memory") %}
 <table class="control">
   <thead><tr><th>Structure</th><th>Kept in</th><th>Where</th><th class="num">Entry</th><th>Nesting</th><th>Overflow</th><th>Underflow</th><th>Description</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
@@ -554,21 +580,6 @@
 {% endcall %}
 {% endif %}
 
-{% if no_effect %}
-{% call panel("noeffect", "Tokens with no effect") %}
-<p class="note">Tokens that exist in the interpreter but do nothing, or are refused (undocumented or not implemented). They are not equivalent to anything.</p>
-<table>
-  <thead><tr><th>Entry</th><th>Syntax</th><th>What happens</th></tr></thead>
-  <tbody>
-  {% for x in no_effect %}
-  <tr><td><a href="{{ root }}{{ entry_url(x.e) }}">{{ x.e.name }}</a>{% if x.multi and x.f.title %} <small>({{ x.f.title }})</small>{% endif %}</td>
-      <td>{% if x.syntax %}<code class="syntax">{{ x.syntax }}</code>{% endif %}</td>
-      <td>{{ (x.notes)|mdi }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% endcall %}
-{% endif %}
 
 {% if card_codes %}
 {% call panel("cards", "Punched-card codes") %}
@@ -627,13 +638,20 @@
 {% endcall %}
 {% endif %}
 
-{% for x in custom %}
-{% call panel("custom-" ~ x.t.code, x.t.title) %}
-{% if x.t.description %}<div class="md">{{ x.t.description|md }}</div>{% endif %}
-<table>
-  <thead><tr>{% for h in x.columns %}<th>{{ h }}</th>{% endfor %}</tr></thead>
-  <tbody>{% for r in x.rows %}<tr>{% for v in r %}<td>{{ (v or '')|mdi }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-</table>
+
+{% if machine_colours %}
+{% call panel("colors", "Color codes") %}
+{% for x in machine_colours %}
+{% if machine_colours|length > 1 %}<h3>{{ x.m.name }}</h3>{% endif %}
+{{ colour_tables(x.colors) }}
+{{ palette_tables(x.palettes) }}
+{% endfor %}
+{% endcall %}
+{% endif %}
+
+{% for id, label, g, present, kind in bar if not present and not (kind and kind_na[kind]) %}
+{% call panel(id, label) %}
+<p class="note">This table has not been entered yet.</p>
 {% endcall %}
 {% endfor %}
 

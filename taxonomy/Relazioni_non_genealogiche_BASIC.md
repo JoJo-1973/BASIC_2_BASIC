@@ -32,6 +32,7 @@ Spostate fuori da `Albero_BASIC_definitivo.md` il 27/11/2026: l'albero contiene 
 - EhBASIC ↔ Microsoft 6502: forum PAL6502 (Hans Otten) dice «disassemblato ed esteso», la pagina di Davison non lo dichiara; se confermato diventa discendenza (nodo nell'albero con riserva 8) ?
 - SuperCharger Disk Extended BASIC ↔ SuperCharger vwBASIC (si dichiara compatibile) ?
 - VTech Laser 500/700 definiti «cloni MSX» da Wikipedia (non confermato) ?
+- Cloni dello ZX80 (riserva 27, non sono nodi): MicroAce (CompShop, 1980; ROM copia di quella dello ZX80 con i bit scambiati, licenza dopo la causa Sinclair) ✔ Wikipedia · NE-Z80 (Nova Eletrônica, Brasile, 1981), TK80 e TK82 (Microdigital, Brasile, 1981): «4K Sinclair BASIC», compatibili con lo ZX80 per Wikipedia; ROM identica allo ZX80 non controllata ?
 
 ## 4. Stesso hardware o OEM
 - Video Genie I/II ↔ TRS-80 (cloni hardware) ✔

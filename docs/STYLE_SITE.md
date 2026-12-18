@@ -21,6 +21,7 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 | `docs/site/style-machine-page.md` | M1-M21 machine page |
 | `docs/site/style-other-pages.md` | A1-A3 Actions page and the other pages |
 | `docs/site/style-entry-page.md` | A4-A12 entry page: header, Syntax, Equivalents, Errors, Tables |
+| `docs/site/style-dialect-page.md` | A25, A25b, A27, A28 dialect page: header, revisions, ancestors and descendants, list of the entries |
 | `docs/site/style-entry-sections.md` | A13-A22 entry page: Keywords, Notes, Related entries, Structures, Examples, Sources, order, layers, operators, navigation |
 
 
@@ -66,12 +67,13 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
   page: # | Title | Author | Publisher | Year | URL, one row for each source of the system. Pages, chapters and sections
   ("p. 12", "ch. 3", "section 1.a") stay in the tip and never make a new source. Title and author are required for the sources a page cites ("Unknown" when the source does not state it); the year too, shown "n.d." when the source is of kind WEB with a URL, or when its notes say "year not stated" (user decision, 2026-12-11).
 
-- G14 A link never holds another link (HTML does not allow it and the page breaks): a reference inside a card of the index is a mark with a
+- G14 When in doubt, ask (user rule, 2026-12-14): this holds for everything, not for one kind of text. Whenever the right choice is not certain (a wording the automatic rewriting cannot fix, a data value, a layout, a name, the reading of a request), the chat does not decide alone: it shows the case (file, line, current text when there is one), proposes one or two alternatives and waits for the user's choice. Only then the data or the page is changed and the change reported to Organizzazione and to the owner chat.
   tip, not a link to the table Sources. Checked on every page of the site.
 - G15 A dialogue between the computer and the user (the HELLO sequence, a prompt with the answers typed after it) is a fenced block marked
   dialogue (three backticks and the word dialogue): what the computer says is between double braces ({{USER NUMBER--}}), the rest of the
   line is what the user types. The site shows the computer in green and the typed text as typed text, one line for each exchange
   (user decision, 2026-12-12). Never a dialogue in one code mark. Checked on the machine pages (audit).
+- G14 Text the tools cannot fix by themselves (user rule, 2026-12-14): when a check finds a wording that the automatic rewriting does not cover, the text is never changed on my own. The chat lists each occurrence (file, line, current text), proposes one or two alternatives, and waits for the user's choice; only then the data is changed and the change reported to Organizzazione and to the owner chat.
 
 ## Text
 - T1 Never a "More" button or any collapsed part of a description. Descriptions show the first sentences only, the rest is

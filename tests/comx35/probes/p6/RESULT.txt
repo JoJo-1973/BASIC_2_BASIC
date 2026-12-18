@@ -1,0 +1,112 @@
+PROBE 6 RESULT (fill in; user's observations only)
+Date: 17 december 2026
+Command line that worked: .\p6.ps1 -Emma "C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02"
+Observations (a, b, c ...):
+a: yes
+b: yes
+c: yes
+d: no
+e: yes
+f:
+Copy-Item : Impossibile sovrascrivere l'elemento
+C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.key.txt su se stesso.
+In C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.ps1:29 car:1
++ Copy-Item (Join-Path $PSScriptRoot "p6.key.txt") $runDir -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\stefa\...b\p6\p6.key.txt:String) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyError,Microsoft.PowerShell.Commands.CopyItemCommand
+
+Files copied here:
+**********************
+Inizio trascrizione Windows PowerShell
+Ora di inizio: 20261217224715
+Nome utente: LAPTOP-STEFANO\stefa
+Esegui come utente: LAPTOP-STEFANO\stefa
+Nome configurazione: 
+Computer LAPTOP-STEFANO (Microsoft Windows NT 10.0.19045.0)
+Applicazione host: PowerShell.exe -noexit -command Set-Location -literalPath 'C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02'
+ID processo: 49320
+PSVersion: 5.1.19041.7940
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.7940
+BuildVersion: 10.0.19041.7940
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Copy-Item : Impossibile sovrascrivere l'elemento 
+C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.key.txt su se stesso.
+In C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.ps1:29 car:1
++ Copy-Item (Join-Path $PSScriptRoot "p6.key.txt") $runDir -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\stefa\...b\p6\p6.key.txt:String) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyError,Microsoft.PowerShell.Commands.CopyItemCommand
+Copy-Item : Impossibile sovrascrivere l'elemento
+C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.key.txt su se stesso.
+In C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx\b2b\p6\p6.ps1:29 car:1
++ Copy-Item (Join-Path $PSScriptRoot "p6.key.txt") $runDir -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\stefa\...b\p6\p6.key.txt:String) [Copy-Item], IOException
+    + FullyQualifiedErrorId : CopyError,Microsoft.PowerShell.Commands.CopyItemCommand
+
+png before:
+started pid 54008
+windows of the process:
+  2300400 visible=True title=[COMX-35 - VIS 1870]
+  1055264 visible=True title=[COMX-35 - MC6845]
+  4063472 visible=False title=[COMX-35]
+  7604854 visible=False title=[COMX-35]
+  4722210 visible=False title=[]
+  14880208 visible=False title=[Emma 02]
+  3605344 visible=False title=[]
+  16321230 visible=False title=[MSCTFIME UI]
+  8916132 visible=False title=[Default IME]
+AppActivate by title 'VIS 1870': True
+F5 sent
+png after:
+stopped pid 54008
+**********************
+Fine trascrizione Windows PowerShell
+Ora di fine: 20261217224726
+**********************
+
+ROUND 2
+**********************
+Inizio trascrizione Windows PowerShell
+Ora di inizio: 20261217225928
+Nome utente: LAPTOP-STEFANO\stefa
+Esegui come utente: LAPTOP-STEFANO\stefa
+Nome configurazione: 
+Computer LAPTOP-STEFANO (Microsoft Windows NT 10.0.19045.0)
+Applicazione host: PowerShell.exe -noexit -command Set-Location -literalPath 'C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02'
+ID processo: 49320
+PSVersion: 5.1.19041.7940
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.7940
+BuildVersion: 10.0.19041.7940
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+same file, not copied: p6.key.txt
+png before: 0
+started pid 51668
+hwnd VIS 1870 = 2036676   hwnd MC6845 = 4987448
+try A keybd_event on VIS 1870
+foreground is VIS 1870: True
+  no new png
+try B PostMessage to VIS 1870
+  no new png
+try C PostMessage to MC6845
+  no new png
+try D keybd_event on MC6845
+foreground is MC6845: True
+WORKED: D keybd_event on MC6845
+  shot.png  12/17/2026 22:59:45  1307 bytes
+stopped pid 51668
+**********************
+Fine trascrizione Windows PowerShell
+Ora di fine: 20261217225947
+**********************
