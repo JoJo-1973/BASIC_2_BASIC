@@ -20,19 +20,8 @@ INSERT INTO firmware (id, machine_id, code, name, kind, rom_range, parse_mode, e
 
 **Cards**: `CARD S`, `CARD B` and `CARD F` find and select cards (card types 1 standard printer, 2 thermal printer, 3 disk, 4 80-column, 5 EPROM programmer, 6 network, 33 `USB` firmware: always slot 4). Not tested here: nothing of the Superboard was run.');
 INSERT INTO layer (id, code, name, kind, author, year, notes) VALUES (530003, 'COMX35_THERMAL_layer', 'COMX-35 Thermal Printer Interface Card', 'LAYER', 'COMX World Operations', NULL, 'The thermal printer interface card adds no keyword and no entry of its own: the box statement `CARD T` runs its functions, and the ROM entries are the commands of the firmware section of the card.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 4, 'Delete the character at the cursor and shift the rest of the line left.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 5, 'Move the cursor to the end of the current line.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 9, 'Insert a space at the cursor and shift the rest of the line right.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 140, 'Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard.');
 INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 135, 'Clear the screen and put the character size back to normal.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 22, 'Paste the content of the copy buffer at the cursor.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 23, 'Wipe the current line from the cursor.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 24, 'Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; without a RAM chip the buffer of [[CNTL + R]] is used.');
 INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 32, 'Pause the listing during `LIST` until the next press of the [[SPACE]] bar.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 136, 'Moves the cursor up (the manual says only ''joystick: move cursor''; the codes are those of the joystick keys).');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 137, 'Moves the cursor right.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 138, 'Moves the cursor down.');
-INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 139, 'Moves the cursor left.');
 INSERT INTO firmware_state (id, firmware_id, code, name, description, lifetime, initial_value) VALUES (530501, 530002, 'CLOCK_DISPLAY', 'Clock display', 'Clock display on or off; kept in NVRAM and started at power-up.', 'PERSISTENT', 'not stated');
 INSERT INTO firmware_state (id, firmware_id, code, name, description, lifetime, initial_value) VALUES (530502, 530002, 'BOOT_MESSAGE', 'Boot message', 'Boot message (with W for warm start) on or off; kept in NVRAM (`USB BOOTMSG`).', 'PERSISTENT', 'not stated');
 INSERT INTO firmware_state (id, firmware_id, code, name, description, lifetime, initial_value) VALUES (530503, 530002, 'CHARACTER_SET', 'Selected character set', 'Set chosen with `USB CHAR`; kept in NVRAM.', 'PERSISTENT', '`USB CHAR (0)`, the normal COMX character set (stated as the default of the PC program''s case conversion)');

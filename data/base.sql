@@ -62,7 +62,27 @@ INSERT INTO table_kind (id, code, name, scope, position, description) VALUES
  (10,'MUSICAL_NOTES','Musical notes','DIALECT',10,'Value of each note in the sound statements (table musical_note)'),
  (11,'FIRMWARE_COMMANDS','Firmware commands','MACHINE',11,'Commands of the monitor or loader of the machine (tables firmware, firmware_command)'),
  (12,'CONTROL_STRUCTURES','Structures in memory','DIALECT',12,'How the state of FOR, GOSUB and the other control structures is kept (tables control_structure, control_structure_field)'),
+ (14,'EDITING','Editing','DIALECT',14,'Line entry and line editing, one pair of tables per configuration of the editor (tables editor_config, editor_row)'),
  (13,'DEVICE_CODES','Device codes','DIALECT',13,'Names or codes with which the dialect addresses the devices: printer, tape, disk, joystick... (table device_code)');
+
+-- Closed list of the editing operations (standard names). context: ENTRY = table "Line entry", EDIT = table "Line editing".
+INSERT INTO editor_operation (id, code, name, context, position, description) VALUES
+ (1,'DELETE_CHAR','Delete the character','BOTH',1,'Erase the character before the cursor (or under it)'),
+ (2,'CANCEL_LINE','Cancel the line','BOTH',2,'Throw away the line being typed or edited'),
+ (3,'END_LINE','End the line','BOTH',3,'Accept the line and store it or execute it'),
+ (4,'AUTO_NUMBER','Automatic line numbers','ENTRY',4,'Command or mechanism that supplies the next line number (an entry aid, not an editor)'),
+ (5,'MOVE_CURSOR','Move the cursor','EDIT',5,'Left, right, up, down, start or end of the line'),
+ (6,'INSERT','Insert','EDIT',6,'Insert characters at the cursor'),
+ (7,'REPLACE_CHAR','Replace the character','EDIT',7,'Overwrite the character at the cursor'),
+ (8,'RECALL_LINE','Recall a line','EDIT',8,'Bring an existing line (or the last line typed) back for editing'),
+ (9,'CHOOSE_LINE','Choose the line','EDIT',9,'Select which line to edit (by number, by cursor position, by scrolling)'),
+ (10,'PUT_BACK','Put the line back','EDIT',10,'Store the edited line in the program'),
+ (11,'DELETE_LINE','Delete a line','EDIT',11,'Remove a whole line of the program'),
+ (12,'COPY','Copy','EDIT',12,'Copy text'),
+ (13,'PASTE','Paste','EDIT',13,'Paste copied text'),
+ (14,'FIND','Find','EDIT',14,'Search a string in the program'),
+ (15,'REPLACE_TEXT','Replace','EDIT',15,'Search and replace a string'),
+ (16,'UNDO','Undo','EDIT',16,'Undo the last change');
 
 -- Optional tables (no rows is not a gap): colors, musical notes, device codes.
 UPDATE table_kind SET is_optional = 1 WHERE code IN ('COLORS','MUSICAL_NOTES','DEVICE_CODES');
@@ -426,7 +446,8 @@ INSERT INTO feature_section (id, code, name, position) VALUES
  (8,'STRINGS','Strings',8),
  (9,'SUBROUTINES','Subroutines',9),
  (10,'OPERATORS','Operators',10),
- (11,'TYPES','Variable types',11);
+ (11,'TYPES','Variable types',11),
+ (12,'USER_FUNCTIONS','User functions',12);
 
 INSERT INTO feature_kind (id, code, section_id, position, name, answers, description) VALUES
  (1,'LINE_NUMBERS',1,1,'Range of line numbers','e.g. 1-9999, 0-63999',NULL),
@@ -457,7 +478,14 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (28,'MIXED_NUMERIC_MODES',11,3,'Operations between different numeric types','Automatic conversion / Error / Not applicable','What happens when an expression mixes, for example, an integer and a floating point value. Not applicable: the dialect has one numeric type.'),
  (25,'RELATIONAL_REVERSED',10,2,'Reversed forms are accepted (=<, =>, ><)','Yes / No / Not applicable','Whether the compound operators can also be written with the characters in the other order. Say in the notes whether spaces between the characters are accepted. Not applicable: each compound operator is a single token or does not exist.'),
  (15,'STRING_STORAGE',8,1,'How string variables are stored','None / Dynamic / Fixed / Declared','Dynamic: any length, the space follows the value; Fixed: a capacity set by the machine; Declared: the capacity is set with DIM (e.g. DIM A$(20)). The notes give the maximum and the rule for a string without DIM.'),
- (29,'STRING_TERMINATOR',8,2,'String terminator character','Code of the character / None / Not applicable','Character that ends a string variable in memory (answer: its code, e.g. 0). None: the string has a fixed capacity or its length is stored, so no character ends it. Not applicable: the dialect has no string variables. The notes say where the character applies (stored string, input); the closing quote of a literal is not a terminator.');
+ (29,'STRING_TERMINATOR',8,2,'String terminator character','Code of the character / None / Not applicable','Character that ends a string variable in memory (answer: its code, e.g. 0). None: the string has a fixed capacity or its length is stored, so no character ends it. Not applicable: the dialect has no string variables. The notes say where the character applies (stored string, input); the closing quote of a literal is not a terminator.'),
+ (30,'LINE_MAX_CHARS',1,5,'Maximum length of a program line, in characters','e.g. 72 characters / Not limited','Characters that can be typed in one program line (line number included or not: say it in the notes of the value). The limit of the line as typed, before the keywords are turned into tokens.'),
+ (31,'LINE_MAX_TOKENS',1,6,'Maximum length of a program line, in tokens','e.g. 255 tokens / Not limited / Not applicable','Limit of the line after the interpreter has stored it, keywords counted as the dialect stores them (a keyword is one token). Not applicable: the line is stored as typed. Say in the notes of the value whether the line number is counted.'),
+ (32,'DIM_REQUIREMENT',7,2,'DIM requirement of arrays','Always / Only above a size / Never','Always: an array must be declared with DIM before use. Only above a size: an array of up to a given size exists without DIM (say the size in the notes). Never: arrays need no declaration.'),
+ (33,'MAX_ARRAY_DIMENSIONS',7,3,'Maximum array dimensions','e.g. 1, 2, 255','The largest number of subscripts of an array of the dialect (the maximum of the variable kinds).'),
+ (34,'STRINGS_AS_ARRAYS',8,3,'Strings as arrays of characters','No / Yes / Yes, with slicing','Whether a string is also an array of characters (A$="BASIC" has 5 elements; DIM A$(10,5) can be an array of 10x5 characters). To be verified by tests.'),
+ (35,'SHARED_NAME_SPACE',11,4,'Scalars, arrays and user functions share the name space','Yes / No','Yes: the same name denotes the same variable (A and A(1) are the same variable). The notes of the variable kind say how far the sharing goes.'),
+ (36,'FORMAL_PARAMETER_SCOPE',12,1,'Scope of the formal parameters of a user function','Local / Global','Local: the formal parameter of DEF FN keeps its own value outside the definition. Global: it is the variable of the program with the same name.');
 
 -- Rules that link actions to the tables an entry uses (view v_entry_table_kind).
 -- Transcoding -> character codes; variable assignment, creation and deletion

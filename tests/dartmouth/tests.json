@@ -21359,7 +21359,7 @@
    "20000 END"
   ],
   "title": "GO TO with line number 20000 (largest accepted)",
-  "description": "Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21373,7 +21373,7 @@
    "30000 END"
   ],
   "title": "GO TO with line number 30000 (largest accepted)",
-  "description": "Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21387,7 +21387,7 @@
    "32767 END"
   ],
   "title": "GO TO with line number 32767 (largest accepted)",
-  "description": "Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21401,7 +21401,7 @@
    "32768 END"
   ],
   "title": "GO TO with line number 32768 (largest accepted)",
-  "description": "Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21415,7 +21415,7 @@
    "50000 END"
   ],
   "title": "GO TO with line number 50000 (largest accepted)",
-  "description": "Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21429,7 +21429,7 @@
    "65535 END"
   ],
   "title": "GO TO with line number 65535 (largest accepted)",
-  "description": "Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21443,7 +21443,7 @@
    "65536 END"
   ],
   "title": "GO TO with line number 65536 (largest accepted)",
-  "description": "Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -21457,7 +21457,343 @@
    "99998 END"
   ],
   "title": "GO TO with line number 99998 (largest accepted)",
-  "description": "Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "description": "Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 11000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 11000",
+   "11000 END"
+  ],
+  "title": "GO TO with line number 11000 (largest accepted)",
+  "description": "Line number 11000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 12000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 12000",
+   "12000 END"
+  ],
+  "title": "GO TO with line number 12000 (largest accepted)",
+  "description": "Line number 12000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 13000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 13000",
+   "13000 END"
+  ],
+  "title": "GO TO with line number 13000 (largest accepted)",
+  "description": "Line number 13000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 14000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 14000",
+   "14000 END"
+  ],
+  "title": "GO TO with line number 14000 (largest accepted)",
+  "description": "Line number 14000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 15000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 15000",
+   "15000 END"
+  ],
+  "title": "GO TO with line number 15000 (largest accepted)",
+  "description": "Line number 15000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 16000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 16000",
+   "16000 END"
+  ],
+  "title": "GO TO with line number 16000 (largest accepted)",
+  "description": "Line number 16000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 16383",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 16383",
+   "16383 END"
+  ],
+  "title": "GO TO with line number 16383 (largest accepted)",
+  "description": "Line number 16383 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 16384",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 16384",
+   "16384 END"
+  ],
+  "title": "GO TO with line number 16384 (largest accepted)",
+  "description": "Line number 16384 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 17000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 17000",
+   "17000 END"
+  ],
+  "title": "GO TO with line number 17000 (largest accepted)",
+  "description": "Line number 17000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 18000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 18000",
+   "18000 END"
+  ],
+  "title": "GO TO with line number 18000 (largest accepted)",
+  "description": "Line number 18000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 19000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 19000",
+   "19000 END"
+  ],
+  "title": "GO TO with line number 19000 (largest accepted)",
+  "description": "Line number 19000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 19999",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 19999",
+   "19999 END"
+  ],
+  "title": "GO TO with line number 19999 (largest accepted)",
+  "description": "Line number 19999 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10002",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10002",
+   "10002 END"
+  ],
+  "title": "GO TO with line number 10002 (largest accepted)",
+  "description": "Line number 10002 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10010",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10010",
+   "10010 END"
+  ],
+  "title": "GO TO with line number 10010 (largest accepted)",
+  "description": "Line number 10010 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10100",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10100",
+   "10100 END"
+  ],
+  "title": "GO TO with line number 10100 (largest accepted)",
+  "description": "Line number 10100 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10200",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10200",
+   "10200 END"
+  ],
+  "title": "GO TO with line number 10200 (largest accepted)",
+  "description": "Line number 10200 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10300",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10300",
+   "10300 END"
+  ],
+  "title": "GO TO with line number 10300 (largest accepted)",
+  "description": "Line number 10300 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10400",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10400",
+   "10400 END"
+  ],
+  "title": "GO TO with line number 10400 (largest accepted)",
+  "description": "Line number 10400 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10500",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10500",
+   "10500 END"
+  ],
+  "title": "GO TO with line number 10500 (largest accepted)",
+  "description": "Line number 10500 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10600",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10600",
+   "10600 END"
+  ],
+  "title": "GO TO with line number 10600 (largest accepted)",
+  "description": "Line number 10600 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10700",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10700",
+   "10700 END"
+  ],
+  "title": "GO TO with line number 10700 (largest accepted)",
+  "description": "Line number 10700 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10800",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10800",
+   "10800 END"
+  ],
+  "title": "GO TO with line number 10800 (largest accepted)",
+  "description": "Line number 10800 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10900",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10900",
+   "10900 END"
+  ],
+  "title": "GO TO with line number 10900 (largest accepted)",
+  "description": "Line number 10900 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
+  "covers": []
+ },
+ {
+  "id": "U4 GO TO line 10999",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10999",
+   "10999 END"
+  ],
+  "title": "GO TO with line number 10999 (largest accepted)",
+  "description": "Line number 10999 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured",
   "covers": []
  },
@@ -24423,5 +24759,492 @@
   "editions": [
    "3"
   ]
+ },
+ {
+  "id": "U5 GO TO target 100",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 100",
+   "100 END"
+  ],
+  "title": "GO TO with target 100 (search for the largest target accepted)",
+  "description": "Target 100 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 999",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 999",
+   "999 END"
+  ],
+  "title": "GO TO with target 999 (search for the largest target accepted)",
+  "description": "Target 999 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 1000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 1000",
+   "1000 END"
+  ],
+  "title": "GO TO with target 1000 (search for the largest target accepted)",
+  "description": "Target 1000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 2000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 2000",
+   "2000 END"
+  ],
+  "title": "GO TO with target 2000 (search for the largest target accepted)",
+  "description": "Target 2000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 5000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 5000",
+   "5000 END"
+  ],
+  "title": "GO TO with target 5000 (search for the largest target accepted)",
+  "description": "Target 5000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 9000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 9000",
+   "9000 END"
+  ],
+  "title": "GO TO with target 9000 (search for the largest target accepted)",
+  "description": "Target 9000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 9999",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 9999",
+   "9999 END"
+  ],
+  "title": "GO TO with target 9999 (search for the largest target accepted)",
+  "description": "Target 9999 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U5 GO TO target 10000",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GO TO 10000",
+   "10000 END"
+  ],
+  "title": "GO TO with target 10000 (search for the largest target accepted)",
+  "description": "Target 10000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured",
+  "covers": []
+ },
+ {
+  "id": "U6 line number 11000 stored",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "11000 END"
+  ],
+  "title": "Program with the last line numbered 11000",
+  "description": "Is the line number 11000 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest line number is not measured",
+  "covers": []
+ },
+ {
+  "id": "U6 line number 20000 stored",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "20000 END"
+  ],
+  "title": "Program with the last line numbered 20000",
+  "description": "Is the line number 20000 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest line number is not measured",
+  "covers": []
+ },
+ {
+  "id": "U6 line number 32767 stored",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "32767 END"
+  ],
+  "title": "Program with the last line numbered 32767",
+  "description": "Is the line number 32767 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest line number is not measured",
+  "covers": []
+ },
+ {
+  "id": "U6 line number 99999 stored",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "99999 END"
+  ],
+  "title": "Program with the last line numbered 99999",
+  "description": "Is the line number 99999 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the largest line number is not measured",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 60 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 60 letters",
+  "description": "Is a REM line with 60 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 70 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 70 letters",
+  "description": "Is a REM line with 70 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 72 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 72 letters",
+  "description": "Is a REM line with 72 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 73 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 73 letters",
+  "description": "Is a REM line with 73 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 75 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 75 letters",
+  "description": "Is a REM line with 75 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 80 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 80 letters",
+  "description": "Is a REM line with 80 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 100 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 100 letters",
+  "description": "Is a REM line with 100 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 150 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 150 letters",
+  "description": "Is a REM line with 150 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM line with 200 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 200 letters",
+  "description": "Is a REM line with 200 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 60 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 60 letters",
+  "description": "Is the label of 60 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 70 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 70 letters",
+  "description": "Is the label of 70 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 72 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 72 letters",
+  "description": "Is the label of 72 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 73 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 73 letters",
+  "description": "Is the label of 73 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 75 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 75 letters",
+  "description": "Is the label of 75 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 80 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 80 letters",
+  "description": "Is the label of 80 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 100 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 100 letters",
+  "description": "Is the label of 100 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 150 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 150 letters",
+  "description": "Is the label of 150 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 PRINT label of 200 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "Line 10 prints a label of 200 letters",
+  "description": "Is the label of 200 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 blanks: 60 blanks between PRINT and 1",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT                                                            1",
+   "20 END"
+  ],
+  "title": "Line 10 has 60 blanks between PRINT and 1",
+  "description": "The compiler deletes blanks: do they count in the length? A line of about 68 characters with 60 blanks between PRINT and 1; RUN prints 1 if it is accepted. Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 blanks: 150 blanks between PRINT and 1",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT                                                                                                                                                      1",
+   "20 END"
+  ],
+  "title": "Line 10 has 150 blanks between PRINT and 1",
+  "description": "The compiler deletes blanks: do they count in the length? A line of about 158 characters with 150 blanks between PRINT and 1; RUN prints 1 if it is accepted. Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM with blanks: 20 letters spaced",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A A A A A A A A A A A A A A A A A A A A ",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 20 letters, each followed by a blank",
+  "description": "The line is 47 characters long with 20 letters: does the limit count the blanks? RUN prints OK if whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
+ },
+ {
+  "id": "U7 REM with blanks: 40 letters spaced",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A ",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "Line 10 is REM with 40 letters, each followed by a blank",
+  "description": "The line is 87 characters long with 40 letters: does the limit count the blanks? RUN prints OK if whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
+  "covers": []
  }
 ]

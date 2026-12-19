@@ -37,14 +37,14 @@ INSERT INTO character_code (id, layer_id, code, mode, kind, screen_code, action,
 INSERT INTO character_code (id, layer_id, code, mode, kind, screen_code, action, name, notes, evidence, operation, redefines_id) VALUES (567132, 560001, 132, NULL, 'UNUSED', NULL, NULL, NULL, 'Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC treats it as carriage return).', 'INFERRED', 'REPLACE', 504132);
 INSERT INTO character_code (id, layer_id, code, mode, kind, screen_code, action, name, notes, evidence, operation, redefines_id) VALUES (567133, 560001, 133, NULL, 'UNUSED', NULL, NULL, NULL, 'Not handled by the 80-column output routine: written to the screen as a glyph (the 40-column BASIC clears to the end of the screen).', 'INFERRED', 'REPLACE', 504133);
 INSERT INTO character_code (id, layer_id, code, mode, kind, screen_code, action, name, notes, evidence, operation, redefines_id) VALUES (567134, 560001, 134, NULL, 'CONTROL', NULL, 'Delete', 'Delete', '80-column board: one column left and a space written (in the 40-column BASIC the same as cursor left).', 'INFERRED', 'REPLACE', 504134);
-INSERT INTO custom_table (id, code, title, description, layer_id, machine_id, position) VALUES (565001, 'COMX35_80COL_CONTROL_KEYS', '80-column control keys (manual)', 'Manual 2.2. The key codes are the ones of the core layer (CNTL-letter, manual A.2). The Reset key must not be used: control goes back to the 40-column output (manual 2.2.7). CNTL-F is not in the manual: see the keyword mode table.', 560001, NULL, 1);
+INSERT INTO custom_table (id, code, title, description, layer_id, machine_id, position) VALUES (565001, 'COMX35_80COL_CONTROL_KEYS', '80-column control keys (manual)', 'Manual 2.2. The key codes are the ones of the core layer (CNTL-letter, manual A.2). The Reset key must not be used: control goes back to the 40-column output. [60002] sec. 2.2.7 CNTL-F is not in the manual: see the keyword mode table.', 560001, NULL, 1);
 INSERT INTO custom_column (table_id, position, header) VALUES (565001, 1, 'Key');
 INSERT INTO custom_column (table_id, position, header) VALUES (565001, 2, 'Code');
 INSERT INTO custom_column (table_id, position, header) VALUES (565001, 3, 'Function');
 INSERT INTO custom_row (id, table_id, position) VALUES (56500101, 565001, 1);
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500101, 1, 'CNTL-L');
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500101, 2, '$0C');
-INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500101, 3, 'Shift lock: lower case letters become upper case and vice versa; other keys unchanged. Again to leave (manual 2.2.2).');
+INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500101, 3, 'Shift lock: lower case letters become upper case and vice versa; other keys unchanged. Again to leave. [60002] sec. 2.2.2');
 INSERT INTO custom_row (id, table_id, position) VALUES (56500102, 565001, 2);
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500102, 1, 'CNTL-H');
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500102, 2, '$08');
@@ -263,7 +263,7 @@ INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500507, 1, '-
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500507, 2, '-');
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500507, 3, '$41DF');
 INSERT INTO custom_cell (row_id, column_position, value) VALUES (56500507, 4, 'Keyword mode flag');
-INSERT INTO custom_table (id, code, title, description, layer_id, machine_id, position) VALUES (565006, 'COMX35_80COL_CRTC_REGISTERS', 'MC6845 register values loaded by the firmware ($C4E0)', 'The 16 bytes at `$C4E0` of the ROM are written to registers R0-R15 by the initialisation (INFERRED from the disassembly of `$C011`; the descriptions are the manual''s, 4.1). The dot clock is 14.31818 MHz divided by 7 for the character clock (manual 3).', 560001, NULL, 6);
+INSERT INTO custom_table (id, code, title, description, layer_id, machine_id, position) VALUES (565006, 'COMX35_80COL_CRTC_REGISTERS', 'MC6845 register values loaded by the firmware ($C4E0)', 'The 16 bytes at `$C4E0` of the ROM are written to registers R0-R15 by the initialisation (INFERRED from the disassembly of `$C011`; the descriptions are the manual''s, 4.1). The dot clock is 14.31818 MHz divided by 7 for the character clock. [60002] sec. 3', 560001, NULL, 6);
 INSERT INTO custom_column (table_id, position, header) VALUES (565006, 1, 'Register');
 INSERT INTO custom_column (table_id, position, header) VALUES (565006, 2, 'Value');
 INSERT INTO custom_column (table_id, position, header) VALUES (565006, 3, 'Meaning');

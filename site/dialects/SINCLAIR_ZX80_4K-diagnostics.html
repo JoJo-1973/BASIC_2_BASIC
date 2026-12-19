@@ -6,8 +6,8 @@
 <title>Diagnostics · Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,13 +53,13 @@
   <tr class=""><td><a href="#evidence">Evidence</a></td>
       <td class="num">129</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">7</td></tr>
+      <td class="num">14</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
-      <td class="num">1</td></tr>
+      <td class="num">2</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">9</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">190</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">198</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -384,23 +384,28 @@
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#control">Subroutine call</a></li>
 </ul>
 
-<h2 id="features">Features <small>7</small></h2>
-<h3>Missing answers <small>0</small></h3>
-<p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>7</small></h3>
+<h2 id="features">Features <small>14</small></h2>
+<h3>Missing answers <small>3</small></h3>
+
+<table>
+  <thead><tr><th>Section</th><th>Feature</th></tr></thead>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum length of a program line, in characters</a></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum length of a program line, in tokens</a></td></tr><tr><td><small>User functions</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scope of the formal parameters of a user function</a></td></tr></tbody>
+</table>
+<h3>Answers to verify <small>11</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The character with code 1 ends a string variable in memory; the empty string is just the terminator (ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>, inferred on an emulator).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only numeric type: integers from -32768 to 32767.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>One numeric type.</small></td></tr></tbody>
+  <tbody><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">DIM requirement of arrays</a></td><td><code>Always</code> <small>An array must be declared with DIM before use. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum array dimensions</a></td><td><code>1</code> <small>Only one subscript. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>Strings of any length, the empty string included; no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The character with code 1 ends a string variable in memory; the empty string is just the terminator (ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>, inferred on an emulator).</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Strings as arrays of characters</a></td><td><code>No</code> <small>A string has no elements to index and no slicing.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>).</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code> <small>The only numeric type: integers from -32768 to 32767.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code> <small>One numeric type.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scalars, arrays and user functions share the name space</a></td><td><code>No</code> <small>An array can have the same name as a variable: they are different variables.</small></td></tr></tbody>
 </table>
 
-<h2 id="tables">Tables <small>1</small></h2>
-<h3>To do or partial <small>1</small></h3>
+<h2 id="tables">Tables <small>2</small></h2>
+<h3>To do or partial <small>2</small></h3>
 
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
   <tbody><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Keyboard codes</a></td><td>Sinclair ZX80 BASIC (4K)</td>
-      <td><span class="tag warning">partial</span></td><td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr></tbody>
+      <td><span class="tag warning">partial</span></td><td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Editing</a></td><td>Sinclair ZX80 BASIC (4K)</td>
+      <td><span class="tag warning">partial</span></td><td>Find, replace, copy, undo and deletion of a whole line with one key are not found in the sources: to verify with tests. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td></tr></tbody>
 </table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -465,7 +470,7 @@
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 </body>
 </html>

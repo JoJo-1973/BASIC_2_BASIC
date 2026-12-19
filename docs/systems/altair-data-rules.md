@@ -24,3 +24,19 @@ Rules of the site and of the schema as applied in `data/altair.py`; evidence is 
 ## Device codes
 
 The table kind DEVICE_CODES is NOT_APPLICABLE in both layers: no statement addresses a device by name or number (no file or tape statements); OUT, INP and WAIT take an I/O port number.
+
+## Line length
+
+LINE_MAX_CHARS: 69 characters (1.0) and 71 (2.0), the typed line with its number, read in the input routines [1][6]. LINE_MAX_TOKENS is left out: the typed line is limited, the tokenised length was not traced.
+
+## Types, exponent and name rules (2026-12-19)
+
+- Exponent of FLOAT32: 8 bits, binary; range -128..127 in 1.0 (signed byte), -127..127 in 2.0 (excess 80H, 00H = zero). Read in the layout of the floating point [1][6].
+- The parameter kind LINE_NUMBER carries the limits: 0-32759 (1.0), 0-65529 (2.0), as the feature LINE_NUMBERS.
+- The user function has the variable role USER_FUNCTION; its note carries no layout.
+- Features: DIM_REQUIREMENT "Only above a size" (11 elements), MAX_ARRAY_DIMENSIONS 1 / 255, STRINGS_AS_ARRAYS "Not applicable" / "No", SHARED_NAME_SPACE "No", FORMAL_PARAMETER_SCOPE "Local" (2.0). Whether FNA and the variable A share a slot stays da verificare (note of SHARED_NAME_SPACE).
+- No CONDITION parameter kind: the IF condition is a numeric expression (1.0: a relation); asked to Organizzazione.
+
+## Editing (2026-12-19)
+
+One configuration `LINE_EDITOR`, class NONE, default, in the 1.0 layer; the 2.0 layer inherits it (the same routine, read in [6]). Rows: ENTRY delete the character (SHIFT + O, back arrow), cancel the line (SHIFT + P, @), end the line (RETURN); EDIT delete a line (line number alone + RETURN: an unknown number is ignored). Evidence INFERRED, source the listing [1]. No automatic line numbers. The line length is in LINE_MAX_CHARS.

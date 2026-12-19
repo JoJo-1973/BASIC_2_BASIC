@@ -718,3 +718,12 @@ table.related td { padding: 0.15rem 1.5rem 0.15rem 0; vertical-align: top; }
 .table-bar .bar-label { width: 5.5rem; font-size: 0.8rem; color: var(--muted); }
 .table-bar a.missing { color: var(--muted); background: var(--bg); }
 .table-bar a.optional { border-style: dotted; }
+
+/* A30: grouped rows of the Variable types panel, group titles of the Parameter types panel */
+tr.grp-next td { border-top: 1px dashed var(--border); }
+tr.grp-title td { background: var(--bg-neutral); padding-top: .4em; }
+td .gap, th .gap { color: var(--text-secondary); }
+table.proc-index, table.proc-steps { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.proc-index th, table.proc-steps th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.proc-index td, table.proc-steps td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+table.proc-steps td.n { width: 1.6em; color: var(--text-secondary); }

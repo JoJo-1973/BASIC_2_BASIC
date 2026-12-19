@@ -35,7 +35,7 @@ Test build of 2026-12-06 (`python3 build_database.py --file /tmp/dostest.db`): `
 
 ## 3. Open questions and test items
 
-Moved to `docs/systems/comx35-open.md` (open questions by area; the items to demonstrate in the COMX-35 test suite). The table `open_question` (layers 500001-590001) holds the details.
+Moved to `docs/systems/comx35-open.md` (open questions by area; the Emma 02 results are in `docs/systems/comx35-test-results.md`; the items to demonstrate in the COMX-35 test suite). The table `open_question` (layers 500001-590001) holds the details.
 
 ## 4. Analyses and sources
 

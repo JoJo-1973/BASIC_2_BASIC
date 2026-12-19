@@ -4475,12 +4475,298 @@
   },
   {
    "task": 4,
+   "key": "error::*:E15",
+   "entry": "*",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "The result is too large (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 * 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::+:E15",
+   "entry": "+",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "The result is too large (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 + 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::-:E15",
+   "entry": "-",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "The result is too large (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 - 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::/:E08",
+   "entry": "/",
+   "error": "E08",
+   "number": 8,
+   "message": "ERR CODE 8",
+   "cause": "Division by zero (TESTED on the Emma 02: `PRINT 1/0` with no printer on the screen shows ERR CODE 8).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 / 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<:E09",
+   "entry": "<",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 < 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<:E30",
+   "entry": "<",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 < 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<=:E09",
+   "entry": "<=",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 <= 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<=:E30",
+   "entry": "<=",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 <= 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<>:E09",
+   "entry": "<>",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 <> 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::<>:E30",
+   "entry": "<>",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 <> 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::=:E09",
+   "entry": "=",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::=:E30",
+   "entry": "=",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::>:E09",
+   "entry": ">",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 > 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::>:E30",
+   "entry": ">",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 > 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::>=:E09",
+   "entry": ">=",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "After IF, text against text or against a number (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 >= 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::>=:E30",
+   "entry": ">=",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 >= 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::^:E09",
+   "entry": "^",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "`0^-1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 ^ 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::ABS:E05",
+   "entry": "ABS",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "No parentheses or two arguments (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "ABS ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::ABS:E09",
+   "entry": "ABS",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "ABS ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::AND:E09",
+   "entry": "AND",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A missing first operand, as `AND 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 AND 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::AND:E30",
+   "entry": "AND",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "A text operand, as `\"A\" AND 1`: the text is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 AND 1",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::ASC:E01",
    "entry": "ASC",
    "error": "E01",
    "number": 1,
    "message": "ERR CODE 1",
    "cause": "Syntax error in ASC.",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "ASC ( \"A\" )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::ASC:E54",
+   "entry": "ASC",
+   "error": "E54",
+   "number": 54,
+   "message": "ERR CODE 54",
+   "cause": "A number instead of a string, as in `ASC(5)` (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "ASC ( \"A\" )",
@@ -4501,6 +4787,32 @@
   },
   {
    "task": 4,
+   "key": "error::CALL:E05",
+   "entry": "CALL",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "`CALL` or `CALL \"A\"` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "CALL 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::CHR$:E09",
+   "entry": "CHR$",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "No argument, as in `CHR$()` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "CHR$ ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::CHR$:E37",
    "entry": "CHR$",
    "error": "E37",
@@ -4510,6 +4822,32 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "CHR$ ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::CLD:E42",
+   "entry": "CLD",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement, as in `CLD 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "CLD",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::CLS:E42",
+   "entry": "CLS",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement, as in `CLS 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "CLS",
    "covered": false
   },
   {
@@ -4571,7 +4909,7 @@
    "error": "E31",
    "number": 31,
    "message": "ERR CODE 31",
-   "cause": "Syntax error in DATA.",
+   "cause": "Syntax error in DATA. Not raised by `DATA 1,,2` (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": null,
@@ -4588,6 +4926,32 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "DEFINT",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::DEFUS:E09",
+   "entry": "DEFUS",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or no argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "DEFUS 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::DEG:E42",
+   "entry": "DEG",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement, as in `DEG 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "DEG",
    "covered": false
   },
   {
@@ -4610,7 +4974,20 @@
    "error": "E03",
    "number": 3,
    "message": "ERR CODE 3",
-   "cause": "Dimension error (for instance a second DIM).",
+   "cause": "Dimension error (for instance a second DIM). Not raised by `DIM B(5)` done twice (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": null,
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::DIM:E05",
+   "entry": "DIM",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "A name of more than one letter, as `DIM AB(2)` or `DIM A1(2)` (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": null,
@@ -4624,6 +5001,19 @@
    "number": 57,
    "message": "ERR CODE 57",
    "cause": "The file is not a BASIC program.",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "DLOAD",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::DLOAD:E58",
+   "entry": "DLOAD",
+   "error": "E58",
+   "number": 58,
+   "message": "ERR CODE 58",
+   "cause": "The tape was written by PSAVE (the machine gives 58, not 57) (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "DLOAD",
@@ -6945,6 +7335,45 @@
   },
   {
    "task": 4,
+   "key": "error::DSAVE:E42",
+   "entry": "DSAVE",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "`DSAVE 1`: an argument after the statement (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "DSAVE",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::EOD:E42",
+   "entry": "EOD",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement: the address is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "EOD",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::EOP:E42",
+   "entry": "EOP",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement: the address is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "EOP",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::EXIT:E10",
    "entry": "EXIT",
    "error": "E10",
@@ -6993,6 +7422,45 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "FIXED 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::FNUM:E05",
+   "entry": "FNUM",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "No parentheses (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "FNUM ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::FNUM:E09",
+   "entry": "FNUM",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text, an empty string or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "FNUM ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::FNUM:E15",
+   "entry": "FNUM",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "`FNUM(1E38)` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "FNUM ( 1 )",
    "covered": false
   },
   {
@@ -7062,6 +7530,19 @@
   },
   {
    "task": 4,
+   "key": "error::FVAL:E42",
+   "entry": "FVAL",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "`FVAL(\"1\")` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "FVAL ( \"A\" )",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::GOSUB:E13",
    "entry": "GOSUB",
    "error": "E13",
@@ -7119,10 +7600,23 @@
    "error": "E47",
    "number": 47,
    "message": "ERR CODE 47",
-   "cause": "Unacceptable operation in the IF statement.",
+   "cause": "Unacceptable operation in the IF statement. Not raised by `IF 1=1 REM` (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "IF 1 = 1 REM",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::IF...THEN:E54",
+   "entry": "IF...THEN",
+   "error": "E54",
+   "number": 54,
+   "message": "ERR CODE 54",
+   "cause": "A string variable of the condition has not been set (TESTED on the Emma 02: `IF A$ = \"LIST\" LET B=3 : GOTO 100` with A$ not set).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "IF \"A\" = \"A\" REM",
    "covered": false
   },
   {
@@ -7158,10 +7652,36 @@
    "error": "E33",
    "number": 33,
    "message": "ERR CODE 33",
-   "cause": "No such string found in the INPUT statement.",
+   "cause": "No such string found in the INPUT statement. Not raised by an empty answer to `INPUT A$`: it is accepted and LEN gives 0 (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "INPUT A$",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::INT:E05",
+   "entry": "INT",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "No parentheses (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "INT ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::INT:E09",
+   "entry": "INT",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "INT ( 1 )",
    "covered": false
   },
   {
@@ -7175,6 +7695,32 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "INUM ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::KEY:E30",
+   "entry": "KEY",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "An argument after KEY: the value 0 is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "KEY",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::LEN:E01",
+   "entry": "LEN",
+   "error": "E01",
+   "number": 1,
+   "message": "ERR CODE 1",
+   "cause": "No argument, as in `LEN()` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "LEN ( A$ )",
    "covered": false
   },
   {
@@ -7218,12 +7764,51 @@
   },
   {
    "task": 4,
+   "key": "error::LET:E09",
+   "entry": "LET",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "`LET A=\"\"` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "A = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::LET:E15",
+   "entry": "LET",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "A floating point number above 1.7E38, as 1.8E38 (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "A = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::LET:E21",
    "entry": "LET",
    "error": "E21",
    "number": 21,
    "message": "ERR CODE 21",
    "cause": "Syntax error in the assignment.",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "A = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::LET:E27",
+   "entry": "LET",
+   "error": "E27",
+   "number": 27,
+   "message": "ERR CODE 27",
+   "cause": "A number or a letter is expected: a hexadecimal constant with `@` has fewer than four digits (TESTED on the Emma 02: `@1F3` gives this error, `@01F3` is accepted).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "A = 1",
@@ -7244,12 +7829,38 @@
   },
   {
    "task": 4,
+   "key": "error::LET:E44",
+   "entry": "LET",
+   "error": "E44",
+   "number": 44,
+   "message": "ERR CODE 44",
+   "cause": "An integer above 2147483647 (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "A = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::LET:E54",
+   "entry": "LET",
+   "error": "E54",
+   "number": 54,
+   "message": "ERR CODE 54",
+   "cause": "`A$=5` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "A = 1",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::LIST:E23",
    "entry": "LIST",
    "error": "E23",
    "number": 23,
    "message": "ERR CODE 23",
-   "cause": "Syntax error in LIST.",
+   "cause": "Syntax error in LIST. Not raised by `LIST A` (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "LIST",
@@ -7275,10 +7886,23 @@
    "error": "E15",
    "number": 15,
    "message": "ERR CODE 15",
-   "cause": "Argument too large to convert.",
+   "cause": "Argument too large to convert. Not raised for `LOG(1E38)`: the machine prints 87.4982 (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "LOG ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::MEM:E30",
+   "entry": "MEM",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "An argument after MEM: the value is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "MEM",
    "covered": false
   },
   {
@@ -7322,6 +7946,19 @@
   },
   {
    "task": 4,
+   "key": "error::NEW:E42",
+   "entry": "NEW",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement, as in `NEW 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "NEW",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::NEXT:E26",
    "entry": "NEXT",
    "error": "E26",
@@ -7344,6 +7981,97 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "NOISE ( 1 , 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::NOT:E05",
+   "entry": "NOT",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "`NOT` with no parentheses, as `NOT 0` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "NOT ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::NOT:E09",
+   "entry": "NOT",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "`NOT(\"A\")`, `NOT(\"\")` or `NOT()` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "NOT ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::NOT:E15",
+   "entry": "NOT",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "`NOT(1E38)` or `NOT(-1E38)` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "NOT ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::OR:E15",
+   "entry": "OR",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "An operand of `1E10` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 OR 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::PEEK:E05",
+   "entry": "PEEK",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "No parentheses (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "PEEK ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::PEEK:E09",
+   "entry": "PEEK",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "PEEK ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::PI:E30",
+   "entry": "PI",
+   "error": "E30",
+   "number": 30,
+   "message": "ERR CODE 30",
+   "cause": "An argument after PI: the value is printed and then the error comes (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "PI",
    "covered": false
   },
   {
@@ -7374,15 +8102,41 @@
   },
   {
    "task": 4,
+   "key": "error::POUT:E21",
+   "entry": "POUT",
+   "error": "E21",
+   "number": 21,
+   "message": "ERR CODE 21",
+   "cause": "No printer connected (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "POUT",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::POUT:E62",
    "entry": "POUT",
    "error": "E62",
    "number": 62,
    "message": "ERR CODE 62",
-   "cause": "ROM or ROM card not present.",
+   "cause": "ROM or ROM card not present. Not raised with no printer: error 21 comes (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "POUT",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::PRINT:E09",
+   "entry": "PRINT",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A list that ends with an operator, as in `PRINT 1+` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "PRINT",
    "covered": false
   },
   {
@@ -7396,6 +8150,32 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "PRINT",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::PSAVE:E42",
+   "entry": "PSAVE",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "`PSAVE 1`: an argument after the statement (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "PSAVE",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::RAD:E42",
+   "entry": "RAD",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "An argument after the statement, as in `RAD 1` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "RAD",
    "covered": false
   },
   {
@@ -7465,6 +8245,58 @@
   },
   {
    "task": 4,
+   "key": "error::RESTORE:E42",
+   "entry": "RESTORE",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "`RESTORE 999` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "RESTORE",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::RND:E08",
+   "entry": "RND",
+   "error": "E08",
+   "number": 8,
+   "message": "ERR CODE 8",
+   "cause": "`RND(0)` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "RND",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::RND:E09",
+   "entry": "RND",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "RND",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::RND:E15",
+   "entry": "RND",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "`RND(1E38)` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "RND",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::RUN:E46",
    "entry": "RUN",
    "error": "E46",
@@ -7487,6 +8319,32 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "SCREEN ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::SGN:E05",
+   "entry": "SGN",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "No parentheses (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "SGN ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::SGN:E09",
+   "entry": "SGN",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or an empty argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "SGN ( 1 )",
    "covered": false
   },
   {
@@ -7522,7 +8380,7 @@
    "error": "E15",
    "number": 15,
    "message": "ERR CODE 15",
-   "cause": "Argument too large to convert.",
+   "cause": "Argument too large to convert. Not raised for `SQR(1E38)`: the machine prints .1E+20 (TESTED on the Emma 02).",
    "rule": "MANUAL",
    "verified": 0,
    "probe": "SQR ( 1 )",
@@ -7543,6 +8401,19 @@
   },
   {
    "task": 4,
+   "key": "error::TAB:E06",
+   "entry": "TAB",
+   "error": "E06",
+   "number": 6,
+   "message": "ERR CODE 6",
+   "cause": "A negative argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "TAB ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::TIME:E29",
    "entry": "TIME",
    "error": "E29",
@@ -7552,6 +8423,19 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "TIME ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::TIMOUT:E28",
+   "entry": "TIMOUT",
+   "error": "E28",
+   "number": 28,
+   "message": "ERR CODE 28",
+   "cause": "`TIMOUT(1,2)` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "TIMOUT ( 1 )",
    "covered": false
   },
   {
@@ -7582,6 +8466,58 @@
   },
   {
    "task": 4,
+   "key": "error::TOUT:E42",
+   "entry": "TOUT",
+   "error": "E42",
+   "number": 42,
+   "message": "ERR CODE 42",
+   "cause": "`TOUT \"A\"`: an argument after the statement (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "TOUT",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::TRACE:E09",
+   "entry": "TRACE",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "A text or no argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "TRACE 1",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::USR:E05",
+   "entry": "USR",
+   "error": "E05",
+   "number": 5,
+   "message": "ERR CODE 5",
+   "cause": "`PRINT USR` with no argument (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "USR ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::USR:E09",
+   "entry": "USR",
+   "error": "E09",
+   "number": 9,
+   "message": "ERR CODE 9",
+   "cause": "`PRINT USR(\"A\")` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "USR ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
    "key": "error::VOLUME:E70",
    "entry": "VOLUME",
    "error": "E70",
@@ -7604,6 +8540,19 @@
    "rule": "MANUAL",
    "verified": 0,
    "probe": "WAIT ( 1 )",
+   "covered": false
+  },
+  {
+   "task": 4,
+   "key": "error::XOR:E15",
+   "entry": "XOR",
+   "error": "E15",
+   "number": 15,
+   "message": "ERR CODE 15",
+   "cause": "An operand of `1E10` (TESTED on the Emma 02).",
+   "rule": "MANUAL",
+   "verified": 0,
+   "probe": "1 XOR 1",
    "covered": false
   },
   {
@@ -7839,6 +8788,51 @@
    "covered": false
   },
   {
+   "task": 5,
+   "key": "feature:STRINGS_AS_ARRAYS",
+   "feature": "Strings as arrays of characters",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:DIM_REQUIREMENT",
+   "feature": "DIM requirement of arrays",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:MAX_ARRAY_DIMENSIONS",
+   "feature": "Maximum array dimensions",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:SHARED_NAME_SPACE",
+   "feature": "Scalars, arrays and user functions share the name space",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:FORMAL_PARAMETER_SCOPE",
+   "feature": "Scope of the formal parameters of a user function",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
    "task": 6,
    "key": "difference:DOS",
    "entry": "DOS",
@@ -7850,132 +8844,6 @@
    "key": "difference:USB",
    "entry": "USB",
    "notes": "The Superboard BASIC has the word `USB` where the COMX BASIC has `TOUT`.",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:*:candidate",
-   "entry": "*",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:+:candidate",
-   "entry": "+",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:-:candidate",
-   "entry": "-",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:/:candidate",
-   "entry": "/",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:<:candidate",
-   "entry": "<",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:<=:candidate",
-   "entry": "<=",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:<>:candidate",
-   "entry": "<>",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:=:candidate",
-   "entry": "=",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:>:candidate",
-   "entry": ">",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:>=:candidate",
-   "entry": ">=",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:^:candidate",
-   "entry": "^",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:ABS:candidate",
-   "entry": "ABS",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:AND:candidate",
-   "entry": "AND",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:CALL:candidate",
-   "entry": "CALL",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:CLD:candidate",
-   "entry": "CLD",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:CLS:marked",
-   "entry": "CLS",
-   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:DEFUS:candidate",
-   "entry": "DEFUS",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:DEG:candidate",
-   "entry": "DEG",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
    "covered": false
   },
   {
@@ -8043,16 +8911,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:DSAVE:candidate",
-   "entry": "DSAVE",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:EDIT:candidate",
+   "key": "no_errors:EDIT:marked",
    "entry": "EDIT",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -8064,97 +8925,6 @@
   },
   {
    "task": 7,
-   "key": "no_errors:EOD:candidate",
-   "entry": "EOD",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:EOP:candidate",
-   "entry": "EOP",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:FNUM:candidate",
-   "entry": "FNUM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:INT:candidate",
-   "entry": "INT",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:KEY:candidate",
-   "entry": "KEY",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:MEM:candidate",
-   "entry": "MEM",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:NEW:marked",
-   "entry": "NEW",
-   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:NOT:candidate",
-   "entry": "NOT",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:OR:candidate",
-   "entry": "OR",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:PEEK:candidate",
-   "entry": "PEEK",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:PI:candidate",
-   "entry": "PI",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:PSAVE:candidate",
-   "entry": "PSAVE",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:RAD:candidate",
-   "entry": "RAD",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
    "key": "no_errors:REM:marked",
    "entry": "REM",
    "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
@@ -8162,51 +8932,9 @@
   },
   {
    "task": 7,
-   "key": "no_errors:RESTORE:candidate",
-   "entry": "RESTORE",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:RETURN:candidate",
+   "key": "no_errors:RETURN:marked",
    "entry": "RETURN",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:RND:candidate",
-   "entry": "RND",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:SGN:candidate",
-   "entry": "SGN",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:TAB:candidate",
-   "entry": "TAB",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:TOUT:candidate",
-   "entry": "TOUT",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:TRACE:candidate",
-   "entry": "TRACE",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
+   "what": "marked no_errors = 1: try to make it fail (one error disproves the marker)",
    "covered": false
   },
   {
@@ -8945,20 +9673,6 @@
    "covered": false
   },
   {
-   "task": 7,
-   "key": "no_errors:USR:candidate",
-   "entry": "USR",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
-   "task": 7,
-   "key": "no_errors:XOR:candidate",
-   "entry": "XOR",
-   "what": "no recorded error: try to make it fail; if it survives, no_errors = 1 with the test as source",
-   "covered": false
-  },
-  {
    "task": 10,
    "datatype": "FLOAT",
    "standard": "SINGLE",
@@ -9028,6 +9742,114 @@
    "key": "type:STRING:suffix",
    "what": "the suffix '$' makes a variable of this type",
    "expect": "a variable with the suffix is accepted and holds a value of the type; the wrong value is refused",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "#",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:#:digits",
+   "what": "constant # (radix 16): the number of digits (min None, max None): one digit, the maximum, one more than the maximum, none",
+   "expect": "the digits accepted by the dialect, and the error or the wrap beyond (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "#",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:#:range",
+   "what": "constant #: the value width 8 bits: the largest value and one above",
+   "expect": "the largest accepted; above: an error or a wrap (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "#",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:#:invalid",
+   "what": "constant #: a character that is not a digit of the base",
+   "expect": "the error of the dialect",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "#",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:#:use",
+   "what": "constant # used in an expression, in a variable and in a program line (LIST)",
+   "expect": "the value; LIST shows what is stored",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "@",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:@:digits",
+   "what": "constant @ (radix 16): the number of digits (min 4, max 4): one digit, the maximum, one more than the maximum, none",
+   "expect": "the digits accepted by the dialect, and the error or the wrap beyond (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "@",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:@:range",
+   "what": "constant @: the value width 16 bits: the largest value and one above",
+   "expect": "the largest accepted; above: an error or a wrap (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "@",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:@:invalid",
+   "what": "constant @: a character that is not a digit of the base",
+   "expect": "the error of the dialect",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "@",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:@:use",
+   "what": "constant @ used in an expression, in a variable and in a program line (LIST)",
+   "expect": "the value; LIST shows what is stored",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "\\",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:\\:digits",
+   "what": "constant \\...\\ (radix 2): the number of digits (min None, max None): one digit, the maximum, one more than the maximum, none",
+   "expect": "the digits accepted by the dialect, and the error or the wrap beyond (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "\\",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:\\:range",
+   "what": "constant \\...\\: the value width 8 bits: the largest value and one above",
+   "expect": "the largest accepted; above: an error or a wrap (observe)",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "\\",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:\\:invalid",
+   "what": "constant \\...\\: a character that is not a digit of the base, the closing mark missing (recorded error E38)",
+   "expect": "the error of the dialect",
+   "covered": false
+  },
+  {
+   "task": 10,
+   "base_mark": "\\",
+   "parameter_kind": "NUM_EXPR",
+   "key": "base:\\:use",
+   "what": "constant \\...\\ used in an expression, in a variable and in a program line (LIST)",
+   "expect": "the value; LIST shows what is stored",
    "covered": false
   },
   {

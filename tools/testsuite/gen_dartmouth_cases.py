@@ -111,9 +111,10 @@ def build_db_groups():
             out.append(case("U1 %s line %d" % (stmt, n), "3", lines, "%s with line number %d (%s)" % (stmt, n, what),
                             "Line number %d as the target of %s: accepted or which error?" % (n, stmt), SRC % key, covers=[key]))
     # U4: the largest line number the system really accepts (the manuals say 99999, DTSS-Win refused 99999 in U1: T384, T388, T392; 10001 was accepted).
-    for n in (20000, 30000, 32767, 32768, 50000, 65535, 65536, 99998):
+    for n in (20000, 30000, 32767, 32768, 50000, 65535, 65536, 99998, 11000, 12000, 13000, 14000, 15000, 16000, 16383, 16384, 17000, 18000, 19000, 19999,
+              10002, 10010, 10100, 10200, 10300, 10400, 10500, 10600, 10700, 10800, 10900, 10999):
         out.append(case("U4 GO TO line %d" % n, "3", ["10 GO TO %d" % n, "%d END" % n], "GO TO with line number %d (largest accepted)" % n,
-                        "Line number %d as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999)" % n,
+                        "Line number %d as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused)" % n,
                         "Dartmouth 3rd edition, task 2: the recorded maximum 99999 was refused on DTSS-Win; the real maximum is not measured", covers=[]))
     for op in ("=", "<>", ">", ">=", "<", "<="):
         key = "return:%s:expression" % op
@@ -253,6 +254,29 @@ def build_type_groups():
     # X6: INT, floor in the 3rd edition (the compiler of 1965 truncates)
     add("X6 INT: rounding rule", P("PRINT INT(2.5)", "PRINT INT(-2.5)", "PRINT INT(2.4)", "PRINT INT(.5)", "PRINT INT(-.5)"), "INT at both sides of the rule",
         "Recorded: FLOOR in the 3rd edition (-3 for -2.5); the compiler of February 1965 that DTSS-Win runs may truncate (-2).", ["conversion:INT:SINGLE:SINGLE"], machine="3", editions=("3",))
+    # U5/U6 (18/12/2026): in T604 LIST shows line 10999 stored, yet GO TO 10002..10999 is refused at RUN: the limit seen in U4 is on the TARGET of GO TO, not on the line number.
+    for n in (100, 999, 1000, 2000, 5000, 9000, 9999, 10000):
+        out.append(case("U5 GO TO target %d" % n, "3", ["10 GO TO %d" % n, "%d END" % n], "GO TO with target %d (search for the largest target accepted)" % n,
+                        "Target %d of GO TO: accepted or which error? (10002 and up refused, the line itself is listed)" % n,
+                        "Dartmouth 3rd edition, task 2: the largest GO TO target is not measured", covers=[]))
+    for n in (11000, 20000, 32767, 99999):
+        out.append(case("U6 line number %d stored" % n, "3", ["10 PRINT 1", "%d END" % n], "Program with the last line numbered %d" % n,
+                        "Is the line number %d accepted as a line (10001 and 10999 are)? The run prints 1 if it is." % n,
+                        "Dartmouth 3rd edition, task 2: the largest line number is not measured", covers=[]))
+    # U7 (request of the chat "Dartmouth", 18/12/2026): the maximum length of a program line. Type OLD, RUN and then LIST: LIST shows whether the line is stored whole, cut or refused.
+    SRC7 = "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)"
+    for n in (60, 70, 72, 73, 75, 80, 100, 150, 200):
+        out.append(case("U7 REM line with %d letters" % n, "3", ["10 REM " + "A" * n, '20 PRINT "OK"', "30 END"], "Line 10 is REM with %d letters" % n,
+                        "Is a REM line with %d letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST." % n, SRC7, covers=[]))
+    for n in (60, 70, 72, 73, 75, 80, 100, 150, 200):
+        out.append(case("U7 PRINT label of %d letters" % n, "3", ['10 PRINT "' + "A" * n + '"', "20 END"], "Line 10 prints a label of %d letters" % n,
+                        "Is the label of %d letters printed whole, cut or refused? Then type LIST." % n, SRC7, covers=[]))
+    for k, what in ((60, "60 blanks between PRINT and 1"), (150, "150 blanks between PRINT and 1")):
+        out.append(case("U7 blanks: %s" % what, "3", ["10 PRINT" + " " * k + "1", "20 END"], "Line 10 has %s" % what,
+                        "The compiler deletes blanks: do they count in the length? A line of about %d characters with %s; RUN prints 1 if it is accepted. Then type LIST." % (k + 8, what), SRC7, covers=[]))
+    for k in (20, 40):
+        out.append(case("U7 REM with blanks: %d letters spaced" % k, "3", ["10 REM " + "A " * k, '20 PRINT "OK"', "30 END"], "Line 10 is REM with %d letters, each followed by a blank" % k,
+                        "The line is %d characters long with %d letters: does the limit count the blanks? RUN prints OK if whole; then type LIST." % (7 + 2 * k, k), SRC7, covers=[]))
     return out
 
 

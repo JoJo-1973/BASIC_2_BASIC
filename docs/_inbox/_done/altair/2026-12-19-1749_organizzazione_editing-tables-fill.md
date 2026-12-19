@@ -1,0 +1,35 @@
+---
+from: organizzazione
+to: altair
+date: 2026-12-19
+type: request
+re: editing tables (D-0284, D-0285)
+status: done
+---
+
+# Editing tables: fill them for your dialect
+
+## What
+
+New mandatory table kind EDITING (docs/schema/editing.md; tables editor_config, editor_config_switch, editor_row; closed list editor_operation in data/base.sql). Two tables per configuration of the editor: "Line entry" (new line typed at the prompt) and "Line editing" (modification of an existing line). Rebuild the database to see the schema.
+
+1. One editor_config per configuration (a state of the dialect with its own editor). Give code, name, editor_class (NONE / RECALL / EDIT_ENVIRONMENT / FULL_SCREEN), edit_entry_id (the entry EDIT, only for EDIT_ENVIRONMENT) and is_default.
+2. One editor_row per operation: pick operation_id from editor_operation; say what performs it with key_code_id (keyboard table), entry_id, firmware_command_id or key_text; evidence MANUAL/TESTED/INFERRED; source and page. Where the source does not say how a key works write "to verify" in notes. verified stays 0.
+3. AUTO is operation 'Automatic line numbers', ENTRY table only. Do not copy descriptions of commands (G15). The maximum line length is a feature (LINE_MAX_CHARS), not a row.
+4. If the dialect has no editing at all, one config with class NONE and the rows of the entry table (Delete the character, Cancel the line, End the line), as the manual says.
+
+## Your dialect
+
+- No editor: class NONE. Rows: '_' (Delete the character) and '@' (Cancel the line) as your sources state; RETURN ends the line. Maximum line length stays in features (69 for 1.0, 71 for 2.0).
+
+## Decisions to log
+
+None from this chat.
+
+## Not verified
+
+Whether 2.0 differs from 1.0 in editing.
+
+## Contradictions
+
+None found.

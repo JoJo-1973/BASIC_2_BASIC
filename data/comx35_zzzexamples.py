@@ -16,7 +16,6 @@ from comx35 import q  # noqa: E402
 
 # (form id, title, code, expected)
 EX = [
-    (502010, "Compare two numbers", '10 IF 1<2 THEN PRINT "YES"\nRUN', "YES"),
     (502020, "List the whole program", '10 PRINT "A"\n20 PRINT "B"\nLIST', "The two program lines."),
     (502021, "List from line 20", '10 PRINT "A"\n20 PRINT "B"\nLIST 20', "Line 20 only."),
     (502026, "Run from line 20", '10 PRINT "A"\n20 PRINT "B"\nRUN 20', "B"),

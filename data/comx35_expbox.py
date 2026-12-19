@@ -51,7 +51,7 @@ LAYER = dict(id=L_EXP, code="COMX35_EXPBOX_layer", name="COMX-35 expansion box",
 PK = {}
 PARAMETER_KINDS = [  # code, name, nature, type class, notes
     ("SLOT_NUMBER", "Slot number", "LITERAL", "INTEGER", "One digit 1-4 written right after `S`: the slot of the box."),
-    ("THERMAL_FUNCTION", "Thermal printer function", "LITERAL", "INTEGER", "One digit 0-8 written right after `T` (manual 2.2)."),
+    ("THERMAL_FUNCTION", "Thermal printer function", "LITERAL", "INTEGER", "One digit 0-8 written right after `T`. [70002] sec. 2.2"),
     ("PRINTER_FUNCTION", "Standard printer function", "LITERAL", "INTEGER",
      "A number 0-10 written right after `P`; the manual says the range is 1 to 11 but lists 0-6, 8 and 10 (no 7 or 9)."),
     ("BANK_NUMBER", "RAM card bank", "LITERAL", "INTEGER", "One digit 0-3 written right after `B`."),

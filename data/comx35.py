@@ -287,8 +287,13 @@ FEATURES = [
     ("STATEMENT_SEPARATOR", ":", False,
      "Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT "
      "($2800) and the statements the handlers read. Not tested on the machine."),
+    ("MAX_ARRAY_DIMENSIONS", "2", False, "One or two dimensions, each of size 1 to 255. [2] sec. 5.6"),
+    ("DIM_REQUIREMENT", "Always", False,
+     "Numeric arrays must be dimensioned with DIM before use. [2] sec. 5.6 String arrays need no DIM: each element exists when it is generated. [2] sec. 5.5"),
+    ("STRINGS_AS_ARRAYS", "No", False,
+     "A$ is the same as A$(0): the argument selects a string, not a character of it. [2] sec. 5.5 To verify by tests."),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
-     "Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x)."),
+     "Every variable letter starts as floating point; DEFINT makes the letters A..var integer. [2] sec. 5.9"),
     ("TYPE_DECLARATION", "By initial letter (DEFxxx)", False,
      "Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point."),
     ("MIXED_NUMERIC_MODES", "Error", False,
@@ -406,11 +411,9 @@ for _n, _text in ERRORS:
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
 DATA_TYPES = [   # code, name, suffix, class, minimum, maximum, max_length, precision, bytes, notes
     ("INT32", "Integer", None, "INTEGER", -2147483647, 2147483647, None, "exact", 4,
-     "32-bit signed integers; a number typed without a decimal point or exponent is an integer (manual 5.2). Four bytes "
-     "per array element (manual 3.x)."),
-    ("FLOAT", "Floating point", None, "REAL", -0.170141e39, 0.170141e39, None, "6 digits", 4,
-     "Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact "
-     "format (binary or BCD) is not read yet."),
+     "32-bit signed integers; a number typed without a decimal point or exponent is an integer. [2] sec. 5.2"),
+    ("FLOAT", "Floating point", None, "REAL", -0.170141e39, 0.170141e39, None, None, 4,
+     "Six significant digits. [2] sec. 5.2"),
     ("STRING", "String", "$", "STRING", None, None, 127, None, None,
      "Up to 127 characters (error 66 beyond that); memory is allocated when the string is generated, no DIM needed."),
 ]
@@ -420,14 +423,13 @@ VARIABLE_KINDS = [   # code, name, data type, dimensions, rule, pattern, max_nam
      "Every letter starts as floating point; DEFINT can turn the letters A..var into integers."),
     ("INTEGER_VARIABLE", "Integer variable", "INT32", 0, "A single letter A-Z, declared with DEFINT", "^[A-Z]$", 1, 1,
      "A, D", "A letter of the range of the last DEFINT; NEW reverts it to floating point."),
-    ("FLOAT_ARRAY", "Floating point array", "FLOAT", 2, "A single letter A-Z followed by (", "^[A-Z]\\($", 1, 1,
-     "A(10), G(255,255)", "One or two dimensions, each from 1 to 255, DIM required; five bytes of header and four per "
-     "element. The mode is that of the letter."),
-    ("INTEGER_ARRAY", "Integer array", "INT32", 2, "A single letter A-Z followed by (, declared with DEFINT",
+    ("FLOAT_ARRAY", "Floating point array", "FLOAT", 2, "A single letter A-Z", "^[A-Z]\\($", 1, 1,
+     "A(10), G(255,255)", "One or two dimensions, each from 1 to 255, DIM required. The mode is that of the letter."),
+    ("INTEGER_ARRAY", "Integer array", "INT32", 2, "A single letter A-Z, declared with DEFINT",
      "^[A-Z]\\($", 1, 1, "B(20)", "As the floating point array; the mode is that of the letter."),
-    ("STRING_VARIABLE", "String variable", "STRING", 0, "A single letter A-Z followed by $", "^[A-Z]\\$$", 1, 1, "A$, Z$",
+    ("STRING_VARIABLE", "String variable", "STRING", 0, "A single letter A-Z", "^[A-Z]\\$$", 1, 1, "A$, Z$",
      "A$ is the same as A$(0). 26 strings."),
-    ("STRING_ARRAY", "String array", "STRING", 1, "A single letter A-Z followed by $(", "^[A-Z]\\$\\($", 1, 1,
+    ("STRING_ARRAY", "String array", "STRING", 1, "A single letter A-Z", "^[A-Z]\\$\\($", 1, 1,
      "C$(10)", "One index, 0-255, no DIM; only the elements that have been generated exist (reading another is an "
      "error)."),
 ]
@@ -484,11 +486,13 @@ PARAMETER_KINDS = [   # code, name, nature, type class, variable kind, notes
      "Integer or floating point; the mode follows the variables (DEFINT) and the first operand."),
     ("STR_EXPR", "String expression", "EXPRESSION", "STRING", None, None),
     ("ANY_EXPR", "Numeric or string expression", "EXPRESSION", "ANY", None, None),
-    ("NUM_VAR", "Numeric variable name", "VARIABLE", None, "FLOAT_VARIABLE", "A letter A-Z (integer if declared by DEFINT)."),
-    ("STR_VAR", "String variable name", "VARIABLE", None, "STRING_VARIABLE", "A letter A-Z followed by $."),
-    ("NUM_ARRAY_NAME", "Numeric array name", "ARRAY_NAME", None, "FLOAT_ARRAY", "A letter A-Z."),
+    ("NUM_VAR", "Numeric variable name", "VARIABLE", None, "FLOAT_VARIABLE", None),
+    ("STR_VAR", "String variable name", "VARIABLE", None, "STRING_VARIABLE", None),
+    ("NUM_ARRAY_NAME", "Numeric array name", "ARRAY_NAME", None, "FLOAT_ARRAY", None),
     ("STATEMENT", "Statement", "STATEMENT", None, None, None),
-    ("FREE_TEXT", "Free text", "FREE_TEXT", None, None, "Copied literally up to the end of the line."),
+    ("FREE_TEXT", "Free text", "FREE_TEXT", None, None, "Copied literally up to the end of the line."),    ("CONDITION", "Condition", "CONDITION", "BOOLEAN", None,
+     "Only a relation is accepted, as in `IF 1<2`: a number or `NOT(0)` after IF gives error 9 or 16 (TESTED on the Emma 02)."),
+    ("LINE_NUMBER", "Line number", "EXPRESSION", "NUMERIC", None, "The limits of the program lines are not stated by a source read: the minimum and the maximum are left out."),
 ]
 PARAMETER_KIND_ID = {k[0]: ID + 800 + n for n, k in enumerate(PARAMETER_KINDS, start=1)}
 
@@ -515,7 +519,7 @@ ENTRIES += [
       examples=[X("Print a string", 'PR "HI COMX-35"', "HI COMX-35", manual=True)]),
     E("GOTO", "STATEMENT",
       "Branches to the line whose number is the value of the expression; the expression can be computed.",
-      [F(S(K("GOTO"), P("line", "NUM_EXPR")),
+      [F(S(K("GOTO"), P("line", "LINE_NUMBER")),
          par=dict(line=dict(descr="A numeric expression giving a line number (GOTO A+B and GOTO 100*(A-B) are allowed).",
                             error="E46", missing_line="ERROR")),
          actions=[("FLOW_GOTO", "FULL", None)], orig="GOTO expr")],
@@ -545,7 +549,7 @@ ENTRIES += [
     E("EXIT", "STATEMENT",
       "Branches to the line given by the expression and leaves one level of FOR/NEXT or GOSUB nesting (clears that "
       "entry of the stack).",
-      [F(S(K("EXIT"), P("line", "NUM_EXPR")),
+      [F(S(K("EXIT"), P("line", "LINE_NUMBER")),
          par=dict(line=dict(descr="Line number to branch to.", error="E46", missing_line="ERROR")),
          actions=[("FLOW_GOTO", "PARTIAL", "Also removes one FOR/NEXT or GOSUB level from the stack.")],
          orig="EXIT expr")],
@@ -575,7 +579,7 @@ ENTRIES += [
     E("GOSUB", "STATEMENT",
       "Calls the subroutine that starts at the line given by the expression; RETURN comes back to the next "
       "statement. Nesting is limited by the stack.",
-      [F(S(K("GOSUB"), P("line", "NUM_EXPR")),
+      [F(S(K("GOSUB"), P("line", "LINE_NUMBER")),
          par=dict(line=dict(descr="Line number of the subroutine.", error="E46", missing_line="ERROR")),
          actions=[("FLOW_GOSUB", "FULL", None)], orig="GOSUB expr")],
       errors=[EE(13, "The GOSUB stack overflows."), EE(46, "The line does not exist.", par="line")], usage=None),
@@ -587,26 +591,19 @@ ENTRIES += [
       "The mode of the first expression decides the mode of the second. Strings are compared only with = and <>. "
       "Observed in the Emma emulator (2026-12-04, user): IF N>127 AND N<144 GOTO 170 raised error 42 once N was "
       "above 127 (AND binds tighter than the relational operators, see the notes of AND); THEN GOTO itself works.",
-      [F(S(K("IF"), P("left", "NUM_EXPR"), _op("=", "<>", ">", "<", ">=", "<="), P("right", "NUM_EXPR"),
-          O(K("THEN")), P("then", "STATEMENT")),
-         title="Numeric comparison", par=dict(left=dict(descr="Left expression.", error="E16"),
-                                              right=dict(descr="Right expression.")),
-         actions=[("FLOW_IF", "FULL", None)], orig="IF expr relop expr [THEN] statement"),
-       F(S(K("IF"), P("left", "STR_EXPR"), _op("=", "<>"), P("right", "STR_EXPR"), O(K("THEN")),
-           P("then", "STATEMENT")),
-         title="String comparison", par=dict(left=dict(descr="Left string expression.", error="E16"),
-                                             right=dict(descr="Right string expression.")),
-         actions=[("FLOW_IF", "FULL", None)], orig="IF sexpr (= | <>) sexpr [THEN] statement")],
+      [F(S(K("IF"), P("condition", "CONDITION"), O(K("THEN")), P("then", "STATEMENT")),
+         title="Condition", par=dict(condition=dict(descr="A relation between two numbers, or between two strings with = or <>.", error="E16")),
+         actions=[("FLOW_IF", "FULL", None)], orig="IF condition [THEN] statement")],
       notes="The first word after IF selects the string comparison when it is a string variable, MID$, STR$ or CHR$ "
             "(INFERRED from the ROM); a string constant on the left is not in that list (to test).",
       errors=[EE(16, "A relational operator other than = or <> is used with strings, or the operator is not acceptable.",
-                 form=2, par="left"),
+                 par="condition"),
               EE(47, "Unacceptable operation in the IF statement."),
               EE(54, "A string variable of the condition has not been set (TESTED on the Emma 02: `IF A$ = \"LIST\" LET B=3 : GOTO 100` with A$ not set).",
-                 form=2, par="left")],
+                 par="condition")],
       usage=None,
       examples=[X("Several statements after the condition", 'IF A$ = "LIST" LET B=3 : GOTO 100', None,
-                  "Both statements after the condition run only when A$ is LIST.", form=2, manual=True)]),
+                  "Both statements after the condition run only when A$ is LIST.", manual=True)]),
     E("WAIT", "STATEMENT",
       "Waits for the given number of units; one unit is about 16000 CPU clock cycles (roughly 8 ms).",
       [F(S(K("WAIT"), K("("), P("time", "NUM_EXPR", att=True), K(")")),
@@ -625,7 +622,7 @@ ENTRIES += [
       notes="A wrong argument gives error 29, whose message mentions POKE because the two words share code [2].",
       errors=[EE(29, "Wrong number of arguments (the message speaks of POKE).")], usage=None),
     E("EDIT", "STATEMENT", "Opens the line given by the expression for character editing.",
-      [F(S(K("EDIT"), P("line", "NUM_EXPR")), par=dict(line=dict(descr="Line to edit.")), orig="EDIT expr")],
+      [F(S(K("EDIT"), P("line", "LINE_NUMBER")), par=dict(line=dict(descr="Line to edit.")), orig="EDIT expr")],
       usage="DIRECT"),
     E("EOD", "STATEMENT", "Prints the hexadecimal address of the end of the data space.",
       [F(S(K("EOD")), orig="EOD")], usage=None),
@@ -643,9 +640,9 @@ ENTRIES += [
       "Lists the program: all of it, from a line, or between two lines. A line number that does not exist starts at "
       "the next existing line.",
       [F(S(K("LIST")), title="Whole program", actions=[("PROG_LIST", "FULL", None)], orig="LIST"),
-       F(S(K("LIST"), P("first", "NUM_EXPR")), title="From a line", actions=[("PROG_LIST", "FULL", None)],
+       F(S(K("LIST"), P("first", "LINE_NUMBER")), title="From a line", actions=[("PROG_LIST", "FULL", None)],
          orig="LIST expr"),
-       F(S(K("LIST"), P("first", "NUM_EXPR"), K(","), P("last", "NUM_EXPR")), title="Between two lines",
+       F(S(K("LIST"), P("first", "LINE_NUMBER"), K(","), P("last", "LINE_NUMBER")), title="Between two lines",
          actions=[("PROG_LIST", "FULL", None)], orig="LIST expr, expr")],
       errors=[EE(23, "Syntax error in LIST.")], usage="DIRECT"),
     E("NEW", "STATEMENT", "Erases the program, initialises BASIC, the user space and the data space, and resets all variables to floating point.",
@@ -662,7 +659,7 @@ ENTRIES += [
       "Runs the program. RUN clears strings and arrays; RUN with a line number starts there and keeps the data; "
       "RUN + converts GOTO/GOSUB targets to absolute addresses (faster; a converted program must not be saved).",
       [F(S(K("RUN")), title="From the start", actions=[("PROG_RUN", "FULL", None)], orig="RUN"),
-       F(S(K("RUN"), P("line", "NUM_EXPR")), title="From a line", par=dict(line=dict(descr="Line number.",
+       F(S(K("RUN"), P("line", "LINE_NUMBER")), title="From a line", par=dict(line=dict(descr="Line number.",
                                                                                        error="E46")),
          actions=[("PROG_RUN", "FULL", None)], orig="RUN expr"),
        F(S(K("RUN"), K("+")), title="With converted branches", actions=[("PROG_RUN", "PARTIAL", "Also converts the targets.")],
@@ -964,7 +961,7 @@ ENTRIES += [
     E("TIMOUT", "STATEMENT",
       "When the time set by TIME has elapsed, branches to the subroutine at the line given; RETURN goes back to the "
       "statement after TIMOUT. The clock can be set again inside the subroutine.",
-      [F(S(K("TIMOUT"), *paren(P("line", "NUM_EXPR", att=True))), par=dict(line=dict(descr="Line of the subroutine called when the time has elapsed.", error="E46", missing_line="ERROR")),
+      [F(S(K("TIMOUT"), *paren(P("line", "LINE_NUMBER", att=True))), par=dict(line=dict(descr="Line of the subroutine called when the time has elapsed.", error="E46", missing_line="ERROR")),
          actions=[("FLOW_GOSUB", "PARTIAL", "Called when the time has elapsed.")], orig="TIMOUT (expr)")],
       notes="Spelled TIMOUT in the ROM; the Superboard list has TIMEOUT.", usage=None,
       examples=[X("Set the alarm subroutine", "TIMOUT(1000)", None, None, manual=True)]),
@@ -1216,7 +1213,6 @@ FORMULAIC = {
     ("CPOS", "row"): ("row", "Row of the text cursor position."), ("CPOS", "column"): ("column", "Column of the text cursor position."),
     ("WAIT", "time"): ("time", "Duration, in the unit given by the dialect."),
     ("COLOR", "colour"): ("color", "Color code from the color table of the machine."),
-    ("IF", "left"): ("left", "Left operand."), ("IF", "right"): ("right", "Right operand."),
 }
 for _fn in ("ABS", "SGN", "ATN", "EXP", "LOG", "SQR", "INT", "INUM", "FNUM"):
     FORMULAIC[(_fn, "expr")] = ("expr", _EXPR)
@@ -1626,13 +1622,13 @@ VARIABLE_LAYOUT = [
      "Five bytes: the letter; the record length minus 3 as a 16-bit little-endian number in two bytes (14 0 for DIM Q(3), 6 0 for X(1), 42 0 for Y(10), 26 0 for Z(2,3), 146 1 = 402 for B(100)); the number of dimensions (1 or 2); the size of the last dimension (3 for Z(2,3): the number of columns). "
      "DIM reserves 4 x elements + 5 bytes (ROM `$2146-$215D`). TESTED in Emma (2026-12-04, COMX_arrays_test.bas, COMX_arrays2_test.bas and COMX_arrays3_test.bas). The header does not store the number type.", "TESTED"),
     ("FLOAT_ARRAY", 1, "Array A-Z", 2, "Elements", 5, None, None,
-     "Four bytes per element in the format of the variables, first element subscript 1 (Q(1) = `129 0 0 0`, Q(2) = `130 0 0 0`, Q(3) = `130 64 0 0`); Q(0) and Q(4) give error 2. One or two dimensions of at most 255 (manual). The elements of a 2-D array are stored row by row (Z(1,1), Z(1,2), Z(1,3), Z(2,1)... = 11, 12, 13, 21... gave `132 48`, `132 64`, `132 80`, `133 40`...). DIM does not clear the elements: after DEFINT and DIM W(2) the first element held the old bytes `76 76 79 13` of a string that had been moved up (TESTED).", "TESTED"),
+     "Four bytes per element in the format of the variables, first element subscript 1 (Q(1) = `129 0 0 0`, Q(2) = `130 0 0 0`, Q(3) = `130 64 0 0`); Q(0) and Q(4) give error 2. One or two dimensions of at most 255. [2] sec. 5.6 The elements of a 2-D array are stored row by row (Z(1,1), Z(1,2), Z(1,3), Z(2,1)... = 11, 12, 13, 21... gave `132 48`, `132 64`, `132 80`, `133 40`...). DIM does not clear the elements: after DEFINT and DIM W(2) the first element held the old bytes `76 76 79 13` of a string that had been moved up (TESTED).", "TESTED"),
     ("INTEGER_ARRAY", 1, "Array A-Z", 1, "Header", 0, 5, None, "Same five bytes as for floating point arrays (`87 10 0 1 2` for DIM W(2) after DEFINT Z): the type is not stored, it follows the DEFINT limit at the moment of use: after DEFINT X the float element X(1) = 1.5 (`129 64 0 0`) printed as -2126512128, the same four bytes read as an integer, without conversion. TESTED in Emma (2026-12-04, COMX_arrays3_test.bas).", "TESTED"),
     ("INTEGER_ARRAY", 1, "Array A-Z", 2, "Elements", 5, None, None, "Four bytes per element, 32-bit signed integer, big-endian (W(2) = 7 gave `0 0 0 7`). TESTED in Emma (2026-12-04).", "TESTED"),
     ("STRING_VARIABLE", 1, "String A$-Z$", 1, "Name", 0, 1, None, "The letter of the variable (`A$` = 65), stored in the string area from the pointer `$4292`.", "TESTED"),
     ("STRING_VARIABLE", 1, "String A$-Z$", 2, "Index", 1, 1, None, "0 for a simple string variable (the index of a string array element, INFERRED).", "TESTED"),
     ("STRING_VARIABLE", 1, "String A$-Z$", 3, "Length", 2, 1, None, "Number of characters plus one (HELLO = 6, XY = 3), counting the terminator.", "TESTED"),
-    ("STRING_VARIABLE", 1, "String A$-Z$", 4, "Characters", 3, None, None, "The characters followed by `$0D`; up to 127 characters (manual 5.4). `A$=\"HELLO\"` = `65 0 6 72 69 76 76 79 13`.", "TESTED"),
+    ("STRING_VARIABLE", 1, "String A$-Z$", 4, "Characters", 3, None, None, "The characters followed by `$0D`; up to 127 characters. [2] sec. 5.5 `A$=\"HELLO\"` = `65 0 6 72 69 76 76 79 13`.", "TESTED"),
     ("STRING_ARRAY", 1, "String array A$-Z$", 1, "Strings", 0, None, None,
      "A string is chosen by a numeric index (maximum 255); `A$` has index 0. Record format as for simple strings with the index in the second byte (INFERRED, not dumped).", "INFERRED"),
 ]
@@ -1962,6 +1958,8 @@ def generate():
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
                                      variable_kind_id=VARIABLE_KIND_ID[vkind] if vkind else None, notes=notes,
                                      radix=10 if code == "NUM_EXPR" else None,
+                                     is_line_number=1 if code == "LINE_NUMBER" else 0,
+                                     condition_value="BOOLEAN" if code == "CONDITION" else None,
                                      operation="ADD", redefines_id=None)))
     for mark, radix, end_mark, bits, itok, err, notes in BASE_MARKS:
         w(row("parameter_kind_base_mark", dict(parameter_kind_id=PARAMETER_KIND_ID["NUM_EXPR"], mark=mark, side="PREFIX",

@@ -1,0 +1,8 @@
+B11-tape and B13-tape2 - COMX-35 BASIC V1.00, Emma 02, box, no printer, tape file named in the <cassette> element (tape.wav). Read 18/12/2026 from the screenshots. INFERRED.
+B11
+- C241 saved `10 PRINT 1` with PSAVE; C243 (NEW, PLOAD, LIST, RUN, reading that tape): LIST shows 10 PRINT 1 and RUN prints 1. PLOAD reloads what PSAVE wrote.
+- C244 (A=5, B=7 typed directly, DSAVE) and C245 (PRINT A, DLOAD, PRINT A,B): A and B are 0 before and after the DLOAD. Simple variables are not brought back.
+B13 (to find out why)
+- C248 (DIM A(2), A(1)=5, A(2)=7, DSAVE) and C250 (DIM A(2), PRINT A(1),A(2) = 0 0, DLOAD, PRINT A(1),A(2)): after DLOAD A(1)=5 and A(2)=7. An array is saved and restored.
+- C251 (a program sets A=5 and B=7, then DSAVE; RUN) and C252 (a program: PRINT A,B, DLOAD, PRINT A,B; RUN): 0 0 before and 0 0 after. Simple variables are not restored, also inside a program.
+- Conclusion (INFERRED): DSAVE and DLOAD move the dimensioned arrays; simple variables are not part of the tape. C249 is a leftover case of the generator and was never run.

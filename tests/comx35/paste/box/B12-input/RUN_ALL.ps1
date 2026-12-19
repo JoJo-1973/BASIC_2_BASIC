@@ -2,6 +2,7 @@
 # Usage (PowerShell, from the folder of this file):  .\RUN_ALL.ps1 -Emma "C:\...\Emma_02"
 # Works on a private copy of the Emma folder (the original is not touched), starts Emma once per case and stops only that process.
 param([Parameter(Mandatory=$true)][string]$Emma, [string]$Work = "$PSScriptRoot\work", [int]$TimeoutS = 30, [switch]$Screenshots, [string[]]$Only)
+$titles = @{}   # window title(s), separated by |, that receive F5 (default MC6845)
 $wait = @{"C246"=15; "C247"=15}   # cases with no printer file: wait this many seconds, the screenshot is the only result
 if ($Screenshots -or $wait.Count -gt 0) {   # F5 reaches Emma only this way (probe 6): keybd_event with the MC6845 window in front; the dump is the VIS 1870 screen
   $src2 = @"
@@ -41,6 +42,8 @@ function Read-Shared([string]$f) {   # Emma keeps the printer file open: read it
 }
 $app = Join-Path $Work "emma"
 if (-not (Test-Path $app)) { Copy-Item $Emma $app -Recurse }
+# the Comx folder of Emma has no vt100.bin (the font of the VT100 window of the HSDC machine): the private copy takes it from the Elf folder (the 16 copies in Emma are identical)
+$vt = Join-Path $app "data\Comx\vt100.bin"; if (-not (Test-Path $vt)) { Copy-Item (Join-Path $app "data\Elf\vt100.bin") $vt }
 $ini = Join-Path $app "emma_02.ini"
 if (Test-Path $ini) {
   $t = Get-Content $ini -Raw
@@ -66,7 +69,7 @@ foreach ($n in $names) {
   if ($wait.ContainsKey($n)) { Start-Sleep -Seconds $wait[$n]; $done = $true }
   if ($Screenshots -or $wait.ContainsKey($n)) {   # also after a timeout: the screen is then the only evidence
     Start-Sleep -Seconds 1
-    $sent = [B2BShot]::F5([uint32]$p.Id, "MC6845"); Start-Sleep -Seconds 2
+    $sent = $false; foreach ($tt in ($(if ($titles.ContainsKey($n)) { $titles[$n] } else { "MC6845" }) -split "\|")) { if ([B2BShot]::F5([uint32]$p.Id, $tt)) { $sent = $true; Start-Sleep -Seconds 2 } }
     $shot = Join-Path $dir "shot.png"
     if ($sent -and (Test-Path $shot)) { Copy-Item $shot (Join-Path $PSScriptRoot "results\$n.png") -Force } else { Write-Host "$n no screenshot" }
   }

@@ -6,8 +6,8 @@
 <title>General Electric GE-235 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -95,7 +95,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: <samp class="answer">READY.</samp> (at the end of the <code>HELLO</code> dialogue)</p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command).</td></tr><tr><td><kbd>←</kbd><br><kbd>SHIFT</kbd> + <kbd>O</kbd></td><td>The computer ignores the character typed before it; pushed several times, as many characters, but only back to the start of the line <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 16.</span></a></td></tr><tr><td><kbd>ALT MODE</kbd></td><td>Deletes the whole line typed, at any time before <kbd>RETURN</kbd> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 16</span></a> (code 125 on the non-parity keyboard).</td></tr></tbody>
+  <tbody><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command).</td></tr></tbody>
 </table>
 </details>
 <details class="sub">
@@ -191,7 +191,7 @@
 <summary>UI</summary>
 <p>Typed on the keyboard. Prompt: <samp class="answer">READY.</samp></p><table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody><tr><td><kbd>RETURN</kbd></td><td>The computer ignores the line being typed until this key is pushed <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 39.</span></a></td></tr><tr><td><kbd>CTRL</kbd> + <kbd>X</kbd></td><td>Deletes the whole line being typed; it also acts as a carriage return <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 39.</span></a></td></tr><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command). The executive accepts S as a command of its own <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 1310.</td></tr><tr><td><kbd>←</kbd><br><kbd>SHIFT</kbd> + <kbd>O</kbd></td><td>Deletes the character or space before it; typed N times, the N characters before it <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 39</span></a> (code 95 is the back arrow of the ASCII of 1963, the underscore later).</td></tr></tbody>
+  <tbody><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command). The executive accepts S as a command of its own <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 1310.</td></tr></tbody>
 </table>
 <p>An unknown command is answered <samp class="answer">WHAT?</samp> (decoded from the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 2882-2886); a command typed before the <code>HELLO</code> sequence is answered <samp class="answer">YOU HAVE FORGOTTEN TO TYPE -HELLO-...</samp> (<a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 3421).</p></details>
 <details class="sub">
@@ -310,8 +310,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
-<script src="../static/sections.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
+<script src="../static/sections.js?v=1797705121"></script>
 </body>
 </html>

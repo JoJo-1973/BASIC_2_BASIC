@@ -29,6 +29,7 @@ formats" (memory map, variables, program lines, file formats).
 """
 
 import os
+import re
 
 ID = 100000                       # offset of every explicit id of this dialect
 
@@ -160,8 +161,9 @@ SOURCES = [
 # BCD, signed, with 12 mantissa digits in use; the strings have a fixed allocation in memory (STRING_FIXED).
 TYPE_FORMAL = {
     "REAL": dict(standard_type_id=6, point_kind="FLOATING", is_bcd=1, mantissa_digits=12, is_signed=1,
-                 signed_evidence="MANUAL"),
-    "STRING": dict(standard_type_id=8),
+                 signed_evidence="MANUAL", exponent_digits=2, exponent_min=-99, exponent_max=99),
+    "STRING": dict(standard_type_id=8, max_length=7),
+    "EXCLUSIVE_STRING": dict(standard_type_id=8, max_length=30),
 }
 # Conversion functions: (entry, form position) -> (from standard type, to standard type, mode, note, evidence)
 CONVERSIONS = {
@@ -172,13 +174,14 @@ CONVERSIONS = {
 DATA_TYPES = [
     # id, code, name, suffix, class, minimum, maximum, bytes, notes
     (ID + 1, "REAL", "Real number", None, "REAL", -9.999999999e99, 9.999999999e99, None,
-     "Absolute values from 1E-99 to 9.999999999E99, and 0; calculations use 12 mantissa digits [1], stored as "
-     "12 decimal digits [7]; the display has 10 mantissa positions, minus sign included (8 with an exponent) [1]. Below 1E-99 the result becomes 0; above the range: error 3. "
-     "A memory takes the place of 8 program steps. In a program a number is stored as its characters; the "
-     "exponent is a character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent [5]."),
+     "Absolute values from 1E-99 to 9.999999999E99, and 0. Calculations use 12 mantissa digits; the display has 10 "
+     "mantissa positions, minus sign included (8 with an exponent). [1] The digits are stored as 12 decimal digits. [7] "
+     "Below 1E-99 the result becomes 0. In a program a number is stored as its characters; the exponent is a "
+     "character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent. [5]"),
     (ID + 2, "STRING", "Character string", "$", "STRING", None, None, None,
-     "Up to 7 characters in a character variable (A$-Z$), up to 30 in the exclusive character variable $. "
      "Only joining (+) and comparison are possible."),
+    (ID + 3, "EXCLUSIVE_STRING", "Exclusive character string", None, "STRING", None, None, None,
+     "Only joining (+) and comparison are possible; MID takes part of it."),
 ]
 
 # Features: answers to the catalogue in data/base.sql (feature_kind).
@@ -206,17 +209,27 @@ FEATURES = [
     ("FOR_VARIABLE_CHANGEABLE", "Yes", False,
      "From the PokecomGO2 simulator (source [9]): `I=I+4` inside `FOR I=1 TO 10` gives 5, then 10, then the loop "
      "ends. Not tested on the real machine."),
-    ("ARRAY_BASE", "0", False, "There is no DIM: A(0) is the memory A, A(1) the memory B, and so on (manual)."),
+    ("ARRAY_BASE", "0", False, "A(0) is the memory A, A(1) the memory B, and so on. [1]"),
+    ("DIM_REQUIREMENT", "Never", False, "Arrays need no declaration: they are a view of the memories. [1]"),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "The arrays have a single subscript. [1]"),
+    ("STRINGS_AS_ARRAYS", "No", False, "A string is not an array of characters; MID takes part of $. Not tested."),
+    ("SHARED_NAME_SPACE", "Yes", False,
+     "A$ uses the memory of A, A(1) is B, and K$(0)-K$(9) are the memories K-T. [8] The numeric variables, the "
+     "character variables and the arrays all live in the same 26 memories A-Z."),
     ("STRING_TERMINATOR", "None", False,
      "A$-Z$ store their length in the last nibble of the memory, so no character ends them; the exclusive $ has a "
      "length byte and also ends with `$FF` (source [7]). Not tested."),
+    ("LINE_MAX_CHARS", "62 characters", False,
+     "The line number is counted: \"the number of characters which can be written on one line must be 62 or less, "
+     "including the line number\" (PRINT section, p. 46 of the PB-100 manual [12]); the display also accepts 62 "
+     "characters of input (p. 10 [12]). What happens beyond the limit is not stated. Not tested."),
     ("STRING_STORAGE", "Fixed", False,
-     "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30 (manual)."),
-    ("FOR_STEP", "Yes", False, "FOR ... TO ... STEP (manual)."),
-    ("NEXT_VARIABLE", "Required", False, "NEXT is followed by the variable of the loop (manual)."),
+     "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30. [1]"),
+    ("FOR_STEP", "Yes", False, "FOR ... TO ... STEP. [1]"),
+    ("NEXT_VARIABLE", "Required", False, "NEXT is followed by the variable of the loop. [1]"),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False,
      "The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once."),
-    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels (manual; the GOSUB stack of source [7] has 8 places)."),
+    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels. [1] The GOSUB stack has 8 places. [7]"),
     ("GOSUB_RECURSION", "Yes", False, "Follows from the stack: a subroutine can call itself within the 8 levels. Not tested."),
     ("RELATIONAL_COMPOUND", "One token each", False, "≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with [[SHIFT]] and a key."),
     ("RELATIONAL_REVERSED", "Not applicable", False, "There are no multi-character forms to reverse."),
@@ -307,11 +320,11 @@ NO_ERRORS_NOTE = ("No error is known: it has no argument and the error list of t
 ENTRY_ERRORS = {
     "VAC": [EE("SYNTAX", "Written in a multistatement (the manual [1] says it cannot be used there; the error is inferred).")],
     "EXP": [EE("SYNTAX", "An argument other than 1 (the manual [1] says it can only be 1; the error is inferred).")],
-    "FOR...TO...STEP": [EE("NESTING", "More than 4 nested FOR loops (manual; the FOR stack of source [7] has 4 "
-                                      "places). The PokecomGO2 simulator has no limit.")],
-    "NEXT": [EE("NESTING", "NEXT outside a FOR loop (manual; the PokecomGO2 simulator gives error 2).")],
+    "FOR...TO...STEP": [EE("NESTING", "More than 4 nested FOR loops. [1] The FOR stack has 4 "
+                                      "places. [7] The PokecomGO2 simulator has no limit. [9]")],
+    "NEXT": [EE("NESTING", "NEXT outside a FOR loop. [1] The PokecomGO2 simulator gives error 2. [9]")],
     "GOSUB": [EE("NESTING", "More than 8 subroutine levels.")],
-    "RETURN": [EE("NESTING", "RETURN without GOSUB (manual; the PokecomGO2 simulator gives error 2).")],
+    "RETURN": [EE("NESTING", "RETURN without GOSUB. [1] The PokecomGO2 simulator gives error 2. [9]")],
     "VAL": [EE("SYNTAX", "The string holds no number (e.g. \"ABC\"); in a program the message is {{ERR 2}} "
                          "without program area and line.")],
     "DEFM": [EE("MEMORY_OVERFLOW", "Not enough free program steps for the memories asked for.")],
@@ -568,15 +581,17 @@ LAYER_TABLES = [
                                       "`2+3*SIN(17+13)↑2` = 2.75 puts the function before the power). The change of "
                                       "sign is placed before the power as in the PokecomGO2 simulator, where "
                                       "`-2↑2` = 4. [9] Not tested on the real machine."),
-    ("VARIABLE_LAYOUT", "COMPLETE", "From source [7]. The RAM has 4-bit words, so the fields are given in nibbles. "
+    ("VARIABLE_LAYOUT", "COMPLETE", "From the data formats page. [7] The RAM has 4-bit words, so the fields are given in nibbles. "
                                     "Each memory takes 16 nibbles (8 steps). Memory map of the FX-700P: $0000-$00FF "
                                     "buffers, $0100 ANS, $0110 seed of RAN#, $0120 position for MID, $0140-$01BF FOR "
                                     "stack (4 entries), $01C0-$01DF GOSUB stack (8 entries), $01E0-$021F $, "
                                     "$0220-$0E5F programs, $0E60-$0FFF memories Z to A."),
-    ("PROGRAM_LAYOUT", "COMPLETE", "From source [7], confirmed by bas2fx70 [5] and by the step counts of p. 22. "
+    ("PROGRAM_LAYOUT", "COMPLETE", "From the data formats page, confirmed by bas2fx70 and by the step counts of p. 22. [7] [5] "
                                    "The end of each program area ($E0) is assumed."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The command list has no sound command."),
-    ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only, from the table layouts of source [7]. The order of the fields "
+    ("EDITING", "PARTIAL", "One editor of class RECALL, from the PB-100 manual [12], which describes the same editing. The key symbols "
+                           "are damaged in the scan, so the key names are to verify."),
+    ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only, from the table layouts of the data formats page. [7] The order of the fields "
                                        "in the FOR entry and the details of how NEXT finds its entry are not stated."),
 ]
 MACHINE_TABLES = [
@@ -592,23 +607,21 @@ MACHINE_TABLES = [
 # ---------------------------------------------------------------------
 VARIABLE_KINDS = [
     (ID + 1, "NUMERIC", "Numeric variable", "REAL", 0, "one letter", r"^[A-Z]$", 1, 0, "A, Z",
-     "The 26 memories A-Z. A memory holds either a number or a string: the same letter cannot be used "
-     "as numeric and character variable at the same time (error 6)."),
+     "The 26 memories A-Z. The same letter cannot be used as a numeric and a character variable at the same time."),
     (ID + 2, "STRING", "Character variable", "STRING", 0, "one letter followed by $", r"^[A-Z]\$$", 1, 0, "A$, X$",
-     "Up to 7 characters. Uses the memory of the numeric variable with the same letter."),
-    (ID + 3, "EXCLUSIVE_STRING", "Exclusive character variable", "STRING", 0, "the sign $ alone", r"^\$$", None, None, "$",
-     "Up to 30 characters, in a special memory not counted by DEFM. MID works on it only."),
+     "Uses the memory of the numeric variable with the same letter."),
+    (ID + 3, "EXCLUSIVE_STRING", "Exclusive character variable", "EXCLUSIVE_STRING", 0, "the sign $ alone", r"^\$$", 1, 0, "$",
+     "MID works on it only. It has no array. [1]"),
     (ID + 4, "NUMERIC_ARRAY", "Numeric array", "REAL", 1,
      "one letter followed by a subscript in parentheses", r"^[A-Z]$", 1, 0, "A(5), Z(10)",
-     "There is no DIM: an array is a view of the memories. A(0) = A, A(1) = B, ..., A(25) = Z; in general the "
+     "A view of the memories: A(0) = A, A(1) = B, ..., A(25) = Z; in general the "
      "element X(i) is the memory i places after X, so B(24) = Z and Z(1) is the first expanded memory "
      "(A(221) = Z(196) with all 222 memories). Expand the memories with DEFM before using elements beyond Z."),
     (ID + 5, "STRING_ARRAY", "Character array", "STRING", 1,
      "one letter followed by $ and a subscript in parentheses", r"^[A-Z]\$$", 1, 0, "A$(5), K$(9)",
      "Like the numeric array, a view of the memories: A$(0) = A$, A$(1) = B$, ...; an element uses the memory "
-     "of the numeric element with the same letter and subscript, and holds up to 7 characters. Source [8] "
-     "(PC-4 guide): `K$(0)` to `K$(9)` are the memories K to T, so they cannot be used together with K(0)-K(9). "
-     "The FX-700P manual shows numeric arrays only: not tested."),
+     "of the numeric element with the same letter and subscript. `K$(0)` to `K$(9)` are the memories K to T, so "
+     "they cannot be used together with K(0)-K(9). [8] The FX-700P manual shows numeric arrays only: not tested."),
 ]
 
 # Parameter types: id, code, name, nature, type class, variable kind, notes
@@ -619,15 +632,15 @@ PARAMETER_KINDS = [
     (ID + 4, "STR_EXPR", "Character expression", "EXPRESSION", "STRING", None,
      "String literal, character variable, character array element, $, MID or KEY, or a sum of them."),
     (ID + 5, "NUM_VAR", "Numeric variable", "VARIABLE", None, "NUMERIC", None),
-    (ID + 6, "STR_VAR", "Character variable", "VARIABLE", None, "STRING", "A$-Z$ or the exclusive $."),
+    (ID + 6, "STR_VAR", "Character variable", "VARIABLE", None, "STRING", None),
     (ID + 7, "ARRAY_ELEMENT", "Array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", "E.g. A(5)."),
     (ID + 11, "STR_ARRAY_ELEMENT", "Character array element", "ARRAY_ELEMENT", None, "STRING_ARRAY",
-     "E.g. K$(3). Source [8] (PDF pages 125-138: K$(0)-K$(9) are the memories K-T, A(0)-A(9) are A-J); a PC-4 guide, not tested on the FX-700P."),
-    (ID + 8, "ANY_VAR", "Any variable", "VARIABLE", None, None, "Numeric or character variable, $ or array element (numeric or character)."),
+     "E.g. K$(3). Described in a PC-4 guide, not tested on the FX-700P. [8]"),
     (ID + 9, "CONDITION", "Comparison", "CONDITION", "NUMERIC", None,
-     "Two numeric expressions, or two character expressions, joined by = ≠ > ≥ < ≤. Strings are compared by "
-     "their character codes; numbers and strings cannot be compared."),
+     "Two expressions of the same type joined by = ≠ > ≥ < ≤. Strings are compared by their character codes."),
     (ID + 10, "STATEMENT", "Statement", "STATEMENT", None, None, None),
+    (ID + 13, "LINE_EXPR", "Line number", "EXPRESSION", "NUMERIC", None, "A constant, a variable or an expression."),
+    (ID + 14, "LINE_LITERAL", "Line number (constant)", "LITERAL", "NUMERIC", None, None),
     (ID + 12, "PROGRAM_AREA", "Program area", "PROGRAM_AREA", None, None, "The digit 0-9 of a program area P0-P9, written after #."),
 ]
 
@@ -690,7 +703,7 @@ IN_PROGRAM_IGNORED = ("In a program: not known on the real machine (the manual [
                       "command when it is reached, with no error.")
 
 A_NOTE = ("The `A` of the \"all areas\" form is the letter A, not a keyword: it has no token of its own "
-          "(the token tables of source [5] have only LIST, CLEAR, SAVE and LOAD).")
+          "(the token tables of bas2fx70 [5] have only LIST, CLEAR, SAVE and LOAD).")
 
 LINE = dict(descr="Target line number.", conversion="TRUNCATE",
             limit=(1, 9999), missing_line="ERROR", error="UNDEFINED_LINE")
@@ -704,14 +717,14 @@ FILENAME = dict(descr="Name of the file or program.")
 ENTRIES = [
     # ------------------------------------------------------------ commands
     E("RUN", "COMMAND", "Runs the program of the current area.", [
-        F(S(K("RUN"), O(P("line", "NUM_LITERAL"))), {"line": dict(descr="Target line number.", limit=(1, 9999))},
+        F(S(K("RUN"), O(P("line", "LINE_LITERAL"))), {"line": dict(descr="Target line number.", limit=(1, 9999))},
           [("PROG_RUN", "FULL", None)], orig="RUN [line number]")],
       notes="A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode.\n\n"
             "In a program: not known on the real machine. The PokecomGO2 simulator (source [9]) gives error 2 for "
             "`10 RUN 20`, probably because it skips RUN and then reads the 20 as a syntax error.", page="27"),
     E("LIST", "COMMAND", "Lists the program of the current area, or (LIST A) the programs of all areas and the "
                          "data in all memories.", [
-        F(S(K("LIST"), O(P("first", "NUM_LITERAL"))), {"first": dict(descr="First line of the range.", limit=(1, 9999))},
+        F(S(K("LIST"), O(P("first", "LINE_LITERAL"))), {"first": dict(descr="First line of the range.", limit=(1, 9999))},
           [("PROG_LIST", "FULL", None)], orig="LIST [line number]", title="Current area", page="28"),
         F(S(K("LIST"), L("A", meaning="All program areas P0-P9")), {}, [("PROG_LIST", "FULL", "All areas, and the variables too")],
           orig="LIST A", title="All areas", page="64")],
@@ -728,7 +741,7 @@ ENTRIES = [
                                   "Without it, the number of memories is shown.", limit=(0, 196))},
           [("VAR_RESERVE", "FULL", None)], orig=None)],
       notes="The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to "
-            "source [2] DEFM can only be used manually on the PB-100 and FX-700P.\n\n" + IN_PROGRAM_IGNORED +
+            "the FX-730P manual [2], DEFM can only be used manually on the PB-100 and FX-700P.\n\n" + IN_PROGRAM_IGNORED +
             " Tried with `10 DEFM 5`.", page="8"),
     E("SAVE", "COMMAND", "Records on tape the program of the current area, or (SAVE A) the programs of all areas.", [
         F(S(K("SAVE"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -786,14 +799,14 @@ ENTRIES = [
                 "position, so `PRINT \"N=\";N` shows {{N= 15}}.")],
       notes="With the printer on (MODE 7) the output is also printed.", page="52"),
     E("GOTO", "STATEMENT", "Jumps to a line, or to the start of another program area.", [
-        F(S(K("GOTO"), P("line")), {"line": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
+        F(S(K("GOTO"), P("line", "LINE_EXPR")), {"line": LINE}, [("FLOW_GOTO", "FULL", "Accepts an expression")],
           orig="GOTO {line number | variable}", title="Line"),
         F(S(K("GOTO"), L("#"), P("area", "PROGRAM_AREA", att=True)), {"area": AREA},
           [("FLOW_GOTO", "PARTIAL", "To the first line of program area P0-P9")], title="Program area")],
       page="35"),
     E("IF", "STATEMENT", "Conditional jump or statement: if the comparison is false, the program goes on with "
                          "the next line.", [
-        F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), C(P("line"), S(L("#"), P("area", "PROGRAM_AREA", att=True)))),
+        F(S(K("IF"), P("condition", "CONDITION"), K("THEN"), C(P("line", "LINE_EXPR"), S(L("#"), P("area", "PROGRAM_AREA", att=True)))),
           {"condition": dict(descr="Expression tested."), "line": IF_LINE, "area": IF_AREA},
           [("FLOW_IF", "FULL", "No ELSE")], orig="IF comparison THEN line number", title="Jump",
           descr="The condition is one comparison."),
@@ -804,7 +817,7 @@ ENTRIES = [
           descr="The condition is one comparison; the statement is a command or an assignment.")],
       notes="When the comparison is false the rest of the line is skipped as well.", page="40"),
     E("GOSUB", "STATEMENT", "Calls a subroutine; RETURN goes back to the statement after GOSUB.", [
-        F(S(K("GOSUB"), P("line")), {"line": LINE}, [("FLOW_GOSUB", "FULL", "Accepts an expression")],
+        F(S(K("GOSUB"), P("line", "LINE_EXPR")), {"line": LINE}, [("FLOW_GOSUB", "FULL", "Accepts an expression")],
           orig="GOSUB {line number | variable}", title="Line"),
         F(S(K("GOSUB"), L("#"), P("area", "PROGRAM_AREA", att=True)), {"area": AREA},
           [("FLOW_GOSUB", "PARTIAL", "Subroutine at the start of program area P0-P9")], title="Program area")],
@@ -850,7 +863,7 @@ ENTRIES = [
       notes="SET E n: n significant digits (SET E0 gives 8); SET F n: n decimal places; SET N: back to normal. "
             "Only the display is rounded: the value in memory does not change.", page="54"),
     E("PUT", "STATEMENT", "Records variables on tape.", [
-        F(S(K("PUT"), O(P("filename", "STR_LITERAL")), P("first", "ANY_VAR"), O(S(L(","), P("last", "ANY_VAR")))),
+        F(S(K("PUT"), O(P("filename", "STR_LITERAL")), C(P("first", "NUM_VAR"), P("first", "STR_VAR"), P("first", "ARRAY_ELEMENT"), P("first", "STR_ARRAY_ELEMENT")), O(S(L(","), C(P("last", "NUM_VAR"), P("last", "STR_VAR"), P("last", "ARRAY_ELEMENT"), P("last", "STR_ARRAY_ELEMENT"))))),
           {"filename": FILENAME,
            "first": dict(descr="First variable; with $, write it first."),
            "last": dict(descr="Last variable: all the memories from the first to the last are recorded.")},
@@ -858,7 +871,7 @@ ENTRIES = [
       notes="The variables are recorded without their names. The tape format is in the dossier (source [7]).",
       page="64"),
     E("GET", "STATEMENT", "Loads variables from tape.", [
-        F(S(K("GET"), O(P("filename", "STR_LITERAL")), P("first", "ANY_VAR"), O(S(L(","), P("last", "ANY_VAR")))),
+        F(S(K("GET"), O(P("filename", "STR_LITERAL")), C(P("first", "NUM_VAR"), P("first", "STR_VAR"), P("first", "ARRAY_ELEMENT"), P("first", "STR_ARRAY_ELEMENT")), O(S(L(","), C(P("last", "NUM_VAR"), P("last", "STR_VAR"), P("last", "ARRAY_ELEMENT"), P("last", "STR_ARRAY_ELEMENT"))))),
           {"filename": FILENAME, "first": dict(descr="First variable that receives data."), "last": dict(descr="Last variable that receives data.")},
           [("TAPE_DATA_LOAD", "FULL", None)], orig='GET ["filename"] variable')], page="64"),
     # ----------------------------------------------------------- functions
@@ -1048,7 +1061,7 @@ EXAMPLES = {
                           "A negative increment counts down from 3 to 1."),
                         X("Body executed at least once", '10 FOR I=5 TO 1\n20 PRINT I\n30 NEXT I\n40 PRINT "FINE"',
                           "5\nFINE", "The end value is smaller than the start, but the body runs once "
-                          "(so in the PokecomGO2 simulator, source [9])."),
+                          "(as in the PokecomGO2 simulator [9])."),
                         X("Changing the loop variable", "10 FOR I=1 TO 10\n20 I=I+4\n30 PRINT I\n40 NEXT I",
                           "5\n10", "NEXT adds 1 to the changed value; after 10 the loop ends (so in PokecomGO2 [9]).")],
     "NEXT": [X("Steps of 2", "10 FOR I=1 TO 10 STEP 2\n20 PRINT I;\n30 NEXT I", "1 3 5 7 9",
@@ -1195,6 +1208,48 @@ OPEN_QUESTIONS = [
 # ---------------------------------------------------------------------
 # SQL generation
 # ---------------------------------------------------------------------
+_REF = re.compile(r"(?<!\[)\[(\d+)\](?!\])")
+
+
+def cite(t):
+    """A26: a source reference goes after the full stop of its sentence: `text. [1] [7]`."""
+    if not _REF.search(t):
+        return t
+    parts = re.split(r"(?<=[^\s.])\.(?=\s+(?:[A-Z`(\"{\\]|\[\d))", t)
+    items = []
+    for i, sent in enumerate(parts):
+        carry = []
+        lead = re.match(r"\s*((?:\[\d+\]\s*)+)", sent) if i else None
+        if lead:
+            carry = _REF.findall(lead.group(1))
+            sent = sent[lead.end():]
+        refs = []
+
+        def grab(m):
+            refs.extend(_REF.findall(m.group(0)))
+            return ""
+        sent = re.sub(r"(?:,\s*|\s*)\(?\b[Ss]ources?\s+\[\d+\](?:,\s*\[\d+\])*\)?", grab, sent)
+        sent = re.sub(r"\s*(?<!\[)\[\d+\](?!\])(?:\s*\[\d+\])*", grab, sent)
+        sent = re.sub(r";\s*\)", ")", sent)
+        sent = re.sub(r",\s*\)", ")", sent)
+        items.append([sent.rstrip(), refs, carry])
+    out = []
+    for i, (sent, refs, carry) in enumerate(items):
+        allrefs = []
+        for r in refs + (items[i + 1][2] if i + 1 < len(items) else []):
+            if r not in allrefs:
+                allrefs.append(r)
+        last = i == len(items) - 1
+        if not last and not sent.endswith("."):
+            sent += "."
+        if allrefs:
+            if not sent.endswith("."):
+                sent += "."
+            sent += " " + " ".join(f"[{r}]" for r in allrefs)
+        out.append(sent.strip())
+    return " ".join(out)
+
+
 def q(v):
     if v is None:
         return "NULL"
@@ -1202,12 +1257,32 @@ def q(v):
         return "1" if v else "0"
     if isinstance(v, (int, float)):
         return repr(v) if isinstance(v, float) else str(v)
-    return "'" + str(v).replace("'", "''") + "'"
+    return "'" + cite(str(v)).replace("'", "''") + "'"
 
 
 def row(table, values):
     columns = ", ".join(values)
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
+
+
+# Editing tables: one configuration (the manual describes one editor). Rows: (part, operation, entry, key_text, notes,
+# evidence, page). The key names are not readable in the scan of [12] (symbols damaged): the rows say "to verify".
+EDITOR_CONFIG = dict(id=ID + 1, code="LINE_EDITOR", name="Line editor", editor_class="RECALL", is_default=1,
+                     notes="Works in the WRT mode, with a program area designated. LIST n brings a line back.")
+EDITOR_ROWS = [
+    ("ENTRY", "DELETE_CHAR", None, "DEL", "Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
+    ("ENTRY", "CANCEL_LINE", None, "AC", "Key not named in the readable text: to verify.", "INFERRED", None),
+    ("ENTRY", "END_LINE", None, "EXE", "Key symbol damaged in the scan: to verify.", "INFERRED", "36"),
+    ("EDIT", "RECALL_LINE", "LIST", None, None, "MANUAL", "34-35"),
+    ("EDIT", "CHOOSE_LINE", "LIST", "Line number after LIST; a cursor key steps to the next line", "Which key steps: to verify.", "MANUAL", "34"),
+    ("EDIT", "MOVE_CURSOR", None, "Cursor keys, left and right", "Held for more than 1 second the cursor moves continuously.", "MANUAL", "18, 35"),
+    ("EDIT", "REPLACE_CHAR", None, "Type over the character at the cursor", None, "MANUAL", "18"),
+    ("EDIT", "INSERT", None, "INS", "Opens one character space. Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
+    ("EDIT", "DELETE_CHAR", None, "DEL", "Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
+    ("EDIT", "PUT_BACK", None, "EXE", "Without it only the display changes. Key symbol damaged in the scan: to verify.", "INFERRED", "35"),
+    ("EDIT", "CANCEL_LINE", None, "AC", "Releases the change condition of a line. Key symbol damaged in the scan: to verify.", "INFERRED", "37"),
+    ("EDIT", "DELETE_LINE", None, "Line number alone, then EXE", None, "MANUAL", "38"),
+]
 
 
 CASSETTE_NOTES = {"PB100": "FA-3 cassette interface (option), as in the PB-100 manual (source [12]).",
@@ -1288,7 +1363,7 @@ def generate():
         w(row("variable_kind", dict(id=vid, layer_id=layer_id, code=code, name=name, data_type_id=type_id[dtype],
                                     dimensions=dims, name_rule=rule, name_pattern=pattern, max_name_length=max_length,
                                     significant_chars=significant, examples=examples, notes=notes,
-                                    role="OTHER" if code == "EXCLUSIVE_STRING" else "GENERAL")))
+                                    role="GENERAL")))
     for code, fields in VARIABLE_LAYOUTS.items():
         for k, (name, offset, size, descr) in enumerate(fields, start=1):
             w(row("variable_layout_field", dict(variable_kind_id=variable_kind_id[code], position=k, name=name,
@@ -1300,7 +1375,9 @@ def generate():
         parameter_kind_id[code] = pid
         w(row("parameter_kind", dict(id=pid, layer_id=layer_id, code=code, name=name, nature=nature,
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
-                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes)))
+                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes,
+                                     **({"is_line_number": 1, "minimum": 1, "maximum": 9999} if code.startswith("LINE_") else {}),
+                                     **({"condition_value": "BOOLEAN"} if nature == "CONDITION" else {}))))
     w("")
     for (kcode, storage, loc, fsize, dlimit, maxd, ovf, unf, vk, descr, fields) in CONTROL_STRUCTURES:
         w(f"INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, "
@@ -1463,6 +1540,14 @@ def generate():
             part_id += 1
             w(row("block_structure_part", dict(id=part_id, structure_id=ID + k, position=pos, role=role,
                                                entry_id=entry_id[entry])))
+    ec = EDITOR_CONFIG
+    w(row("editor_config", dict(id=ec["id"], layer_id=layer_id, code=ec["code"], name=ec["name"],
+                                editor_class=ec["editor_class"], is_default=ec["is_default"], position=1, notes=ec["notes"])))
+    for k, (part, oper, ent, key, notes, evid, page) in enumerate(EDITOR_ROWS, start=1):
+        w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, entry_id, key_text, notes, evidence, source_id, page) "
+          f"VALUES ({ec['id'] * 1 + k}, {ec['id']}, {q(part)}, (SELECT id FROM editor_operation WHERE code = {q(oper)}), {k}, "
+          + (f"(SELECT id FROM entry WHERE layer_id = {layer_id} AND name = {q(ent)})" if ent else "NULL")
+          + f", {q(key)}, {q(notes)}, {q(evid)}, {ID + 12}, {q(page)});")
     for k, text in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
     w("")

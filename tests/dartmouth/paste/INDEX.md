@@ -2516,7 +2516,7 @@ Then Print the whole session to one log and give it to `suite.py dartmouth --com
 
 Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (already verified); 2: FOR...TO...STEP #3 (already verified); 2: FOR...TO...STEP #4 (already verified); 2: STOP #1 (already verified); 2: STOP #2 (already verified); 2: PRINT #1 (already verified); 2: PRINT #2 (already verified); 2: PRINT #3 (already verified); 2: PRINT #4 (already verified)
 
-## Version 3: 79 cases
+## Version 3: 137 cases
 
 | File | Cases |
 |---|---|
@@ -2585,6 +2585,30 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | `3/T578` | U4 GO TO line 65535 |
 | `3/T579` | U4 GO TO line 65536 |
 | `3/T580` | U4 GO TO line 99998 |
+| `3/T581` | U4 GO TO line 11000 |
+| `3/T582` | U4 GO TO line 12000 |
+| `3/T583` | U4 GO TO line 13000 |
+| `3/T584` | U4 GO TO line 14000 |
+| `3/T585` | U4 GO TO line 15000 |
+| `3/T586` | U4 GO TO line 16000 |
+| `3/T587` | U4 GO TO line 16383 |
+| `3/T588` | U4 GO TO line 16384 |
+| `3/T589` | U4 GO TO line 17000 |
+| `3/T590` | U4 GO TO line 18000 |
+| `3/T591` | U4 GO TO line 19000 |
+| `3/T592` | U4 GO TO line 19999 |
+| `3/T593` | U4 GO TO line 10002 |
+| `3/T594` | U4 GO TO line 10010 |
+| `3/T595` | U4 GO TO line 10100 |
+| `3/T596` | U4 GO TO line 10200 |
+| `3/T597` | U4 GO TO line 10300 |
+| `3/T598` | U4 GO TO line 10400 |
+| `3/T599` | U4 GO TO line 10500 |
+| `3/T600` | U4 GO TO line 10600 |
+| `3/T601` | U4 GO TO line 10700 |
+| `3/T602` | U4 GO TO line 10800 |
+| `3/T603` | U4 GO TO line 10900 |
+| `3/T604` | U4 GO TO line 10999 |
 | `3/T394` | U2 relation as a value: = |
 | `3/T395` | U2 relation as a value: <> |
 | `3/T396` | U2 relation as a value: > |
@@ -2599,6 +2623,40 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | `3/T405` | U3 SQR extremes |
 | `3/T406` | U3 EXP extremes |
 | `3/T567` | X6 INT: rounding rule |
+| `3/T605` | U5 GO TO target 100 |
+| `3/T606` | U5 GO TO target 999 |
+| `3/T607` | U5 GO TO target 1000 |
+| `3/T608` | U5 GO TO target 2000 |
+| `3/T609` | U5 GO TO target 5000 |
+| `3/T610` | U5 GO TO target 9000 |
+| `3/T611` | U5 GO TO target 9999 |
+| `3/T612` | U5 GO TO target 10000 |
+| `3/T613` | U6 line number 11000 stored |
+| `3/T614` | U6 line number 20000 stored |
+| `3/T615` | U6 line number 32767 stored |
+| `3/T616` | U6 line number 99999 stored |
+| `3/T617` | U7 REM line with 60 letters |
+| `3/T618` | U7 REM line with 70 letters |
+| `3/T619` | U7 REM line with 72 letters |
+| `3/T620` | U7 REM line with 73 letters |
+| `3/T621` | U7 REM line with 75 letters |
+| `3/T622` | U7 REM line with 80 letters |
+| `3/T623` | U7 REM line with 100 letters |
+| `3/T624` | U7 REM line with 150 letters |
+| `3/T625` | U7 REM line with 200 letters |
+| `3/T626` | U7 PRINT label of 60 letters |
+| `3/T627` | U7 PRINT label of 70 letters |
+| `3/T628` | U7 PRINT label of 72 letters |
+| `3/T629` | U7 PRINT label of 73 letters |
+| `3/T630` | U7 PRINT label of 75 letters |
+| `3/T631` | U7 PRINT label of 80 letters |
+| `3/T632` | U7 PRINT label of 100 letters |
+| `3/T633` | U7 PRINT label of 150 letters |
+| `3/T634` | U7 PRINT label of 200 letters |
+| `3/T635` | U7 blanks: 60 blanks between PRINT and 1 |
+| `3/T636` | U7 blanks: 150 blanks between PRINT and 1 |
+| `3/T637` | U7 REM with blanks: 20 letters spaced |
+| `3/T638` | U7 REM with blanks: 40 letters spaced |
 
 | Name | Example | What | Expected (INFERRED) | Note |
 |---|---|---|---|---|
@@ -2659,14 +2717,38 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | T391 | U1 IF...THEN line 0 | IF...THEN with line number 0 (below min) | (observation) | Line number 0 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T392 | U1 IF...THEN line 99999 | IF...THEN with line number 99999 (max) | (observation) | Line number 99999 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T393 | U1 IF...THEN line 100000 | IF...THEN with line number 100000 (above max) | (observation) | Line number 100000 as the target of IF...THEN: accepted or which error? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T573 | U4 GO TO line 20000 | GO TO with line number 20000 (largest accepted) | (observation) | Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T574 | U4 GO TO line 30000 | GO TO with line number 30000 (largest accepted) | (observation) | Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T575 | U4 GO TO line 32767 | GO TO with line number 32767 (largest accepted) | (observation) | Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T576 | U4 GO TO line 32768 | GO TO with line number 32768 (largest accepted) | (observation) | Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T577 | U4 GO TO line 50000 | GO TO with line number 50000 (largest accepted) | (observation) | Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T578 | U4 GO TO line 65535 | GO TO with line number 65535 (largest accepted) | (observation) | Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T579 | U4 GO TO line 65536 | GO TO with line number 65536 (largest accepted) | (observation) | Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
-| T580 | U4 GO TO line 99998 | GO TO with line number 99998 (largest accepted) | (observation) | Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum between 10001 and 99999) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T573 | U4 GO TO line 20000 | GO TO with line number 20000 (largest accepted) | (observation) | Line number 20000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T574 | U4 GO TO line 30000 | GO TO with line number 30000 (largest accepted) | (observation) | Line number 30000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T575 | U4 GO TO line 32767 | GO TO with line number 32767 (largest accepted) | (observation) | Line number 32767 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T576 | U4 GO TO line 32768 | GO TO with line number 32768 (largest accepted) | (observation) | Line number 32768 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T577 | U4 GO TO line 50000 | GO TO with line number 50000 (largest accepted) | (observation) | Line number 50000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T578 | U4 GO TO line 65535 | GO TO with line number 65535 (largest accepted) | (observation) | Line number 65535 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T579 | U4 GO TO line 65536 | GO TO with line number 65536 (largest accepted) | (observation) | Line number 65536 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T580 | U4 GO TO line 99998 | GO TO with line number 99998 (largest accepted) | (observation) | Line number 99998 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T581 | U4 GO TO line 11000 | GO TO with line number 11000 (largest accepted) | (observation) | Line number 11000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T582 | U4 GO TO line 12000 | GO TO with line number 12000 (largest accepted) | (observation) | Line number 12000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T583 | U4 GO TO line 13000 | GO TO with line number 13000 (largest accepted) | (observation) | Line number 13000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T584 | U4 GO TO line 14000 | GO TO with line number 14000 (largest accepted) | (observation) | Line number 14000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T585 | U4 GO TO line 15000 | GO TO with line number 15000 (largest accepted) | (observation) | Line number 15000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T586 | U4 GO TO line 16000 | GO TO with line number 16000 (largest accepted) | (observation) | Line number 16000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T587 | U4 GO TO line 16383 | GO TO with line number 16383 (largest accepted) | (observation) | Line number 16383 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T588 | U4 GO TO line 16384 | GO TO with line number 16384 (largest accepted) | (observation) | Line number 16384 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T589 | U4 GO TO line 17000 | GO TO with line number 17000 (largest accepted) | (observation) | Line number 17000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T590 | U4 GO TO line 18000 | GO TO with line number 18000 (largest accepted) | (observation) | Line number 18000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T591 | U4 GO TO line 19000 | GO TO with line number 19000 (largest accepted) | (observation) | Line number 19000 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T592 | U4 GO TO line 19999 | GO TO with line number 19999 (largest accepted) | (observation) | Line number 19999 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T593 | U4 GO TO line 10002 | GO TO with line number 10002 (largest accepted) | (observation) | Line number 10002 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T594 | U4 GO TO line 10010 | GO TO with line number 10010 (largest accepted) | (observation) | Line number 10010 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T595 | U4 GO TO line 10100 | GO TO with line number 10100 (largest accepted) | (observation) | Line number 10100 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T596 | U4 GO TO line 10200 | GO TO with line number 10200 (largest accepted) | (observation) | Line number 10200 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T597 | U4 GO TO line 10300 | GO TO with line number 10300 (largest accepted) | (observation) | Line number 10300 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T598 | U4 GO TO line 10400 | GO TO with line number 10400 (largest accepted) | (observation) | Line number 10400 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T599 | U4 GO TO line 10500 | GO TO with line number 10500 (largest accepted) | (observation) | Line number 10500 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T600 | U4 GO TO line 10600 | GO TO with line number 10600 (largest accepted) | (observation) | Line number 10600 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T601 | U4 GO TO line 10700 | GO TO with line number 10700 (largest accepted) | (observation) | Line number 10700 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T602 | U4 GO TO line 10800 | GO TO with line number 10800 (largest accepted) | (observation) | Line number 10800 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T603 | U4 GO TO line 10900 | GO TO with line number 10900 (largest accepted) | (observation) | Line number 10900 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T604 | U4 GO TO line 10999 | GO TO with line number 10999 (largest accepted) | (observation) | Line number 10999 as the target of GO TO: accepted or which error? (search for the real maximum: 10001 accepted, 11000 refused) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T394 | U2 relation as a value: = | PRINT 1 = 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T395 | U2 relation as a value: <> | PRINT 1 <> 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T396 | U2 relation as a value: > | PRINT 1 > 1 | (observation) | A relation has no value: is it an error when used in an expression? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
@@ -2681,6 +2763,40 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | T405 | U3 SQR extremes | SQR at the ends of its range | (observation) | Extreme and middle arguments of SQR: the returned values stay inside the declared range? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T406 | U3 EXP extremes | EXP at the ends of its range | (observation) | Extreme and middle arguments of EXP: the returned values stay inside the declared range? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T567 | X6 INT: rounding rule | INT at both sides of the rule | (observation) | Recorded: FLOOR in the 3rd edition (-3 for -2.5); the compiler of February 1965 that DTSS-Win runs may truncate (-2). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T605 | U5 GO TO target 100 | GO TO with target 100 (search for the largest target accepted) | (observation) | Target 100 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T606 | U5 GO TO target 999 | GO TO with target 999 (search for the largest target accepted) | (observation) | Target 999 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T607 | U5 GO TO target 1000 | GO TO with target 1000 (search for the largest target accepted) | (observation) | Target 1000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T608 | U5 GO TO target 2000 | GO TO with target 2000 (search for the largest target accepted) | (observation) | Target 2000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T609 | U5 GO TO target 5000 | GO TO with target 5000 (search for the largest target accepted) | (observation) | Target 5000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T610 | U5 GO TO target 9000 | GO TO with target 9000 (search for the largest target accepted) | (observation) | Target 9000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T611 | U5 GO TO target 9999 | GO TO with target 9999 (search for the largest target accepted) | (observation) | Target 9999 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T612 | U5 GO TO target 10000 | GO TO with target 10000 (search for the largest target accepted) | (observation) | Target 10000 of GO TO: accepted or which error? (10002 and up refused, the line itself is listed) [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T613 | U6 line number 11000 stored | Program with the last line numbered 11000 | (observation) | Is the line number 11000 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T614 | U6 line number 20000 stored | Program with the last line numbered 20000 | (observation) | Is the line number 20000 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T615 | U6 line number 32767 stored | Program with the last line numbered 32767 | (observation) | Is the line number 32767 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T616 | U6 line number 99999 stored | Program with the last line numbered 99999 | (observation) | Is the line number 99999 accepted as a line (10001 and 10999 are)? The run prints 1 if it is. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T617 | U7 REM line with 60 letters | Line 10 is REM with 60 letters | (observation) | Is a REM line with 60 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T618 | U7 REM line with 70 letters | Line 10 is REM with 70 letters | (observation) | Is a REM line with 70 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T619 | U7 REM line with 72 letters | Line 10 is REM with 72 letters | (observation) | Is a REM line with 72 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T620 | U7 REM line with 73 letters | Line 10 is REM with 73 letters | (observation) | Is a REM line with 73 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T621 | U7 REM line with 75 letters | Line 10 is REM with 75 letters | (observation) | Is a REM line with 75 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T622 | U7 REM line with 80 letters | Line 10 is REM with 80 letters | (observation) | Is a REM line with 80 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T623 | U7 REM line with 100 letters | Line 10 is REM with 100 letters | (observation) | Is a REM line with 100 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T624 | U7 REM line with 150 letters | Line 10 is REM with 150 letters | (observation) | Is a REM line with 150 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T625 | U7 REM line with 200 letters | Line 10 is REM with 200 letters | (observation) | Is a REM line with 200 letters stored whole, cut or refused? RUN prints OK if the program is whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T626 | U7 PRINT label of 60 letters | Line 10 prints a label of 60 letters | (observation) | Is the label of 60 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T627 | U7 PRINT label of 70 letters | Line 10 prints a label of 70 letters | (observation) | Is the label of 70 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T628 | U7 PRINT label of 72 letters | Line 10 prints a label of 72 letters | (observation) | Is the label of 72 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T629 | U7 PRINT label of 73 letters | Line 10 prints a label of 73 letters | (observation) | Is the label of 73 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T630 | U7 PRINT label of 75 letters | Line 10 prints a label of 75 letters | (observation) | Is the label of 75 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T631 | U7 PRINT label of 80 letters | Line 10 prints a label of 80 letters | (observation) | Is the label of 80 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T632 | U7 PRINT label of 100 letters | Line 10 prints a label of 100 letters | (observation) | Is the label of 100 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T633 | U7 PRINT label of 150 letters | Line 10 prints a label of 150 letters | (observation) | Is the label of 150 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T634 | U7 PRINT label of 200 letters | Line 10 prints a label of 200 letters | (observation) | Is the label of 200 letters printed whole, cut or refused? Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T635 | U7 blanks: 60 blanks between PRINT and 1 | Line 10 has 60 blanks between PRINT and 1 | (observation) | The compiler deletes blanks: do they count in the length? A line of about 68 characters with 60 blanks between PRINT and 1; RUN prints 1 if it is accepted. Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T636 | U7 blanks: 150 blanks between PRINT and 1 | Line 10 has 150 blanks between PRINT and 1 | (observation) | The compiler deletes blanks: do they count in the length? A line of about 158 characters with 150 blanks between PRINT and 1; RUN prints 1 if it is accepted. Then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T637 | U7 REM with blanks: 20 letters spaced | Line 10 is REM with 20 letters, each followed by a blank | (observation) | The line is 47 characters long with 20 letters: does the limit count the blanks? RUN prints OK if whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T638 | U7 REM with blanks: 40 letters spaced | Line 10 is REM with 40 letters, each followed by a blank | (observation) | The line is 87 characters long with 40 letters: does the limit count the blanks? RUN prints OK if whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 
 Lines to type in DTSS-Win, in this order (lower case is accepted for the commands; the name is the file name):
 
@@ -2881,6 +2997,78 @@ old
 T580
 run
 old
+T581
+run
+old
+T582
+run
+old
+T583
+run
+old
+T584
+run
+old
+T585
+run
+old
+T586
+run
+old
+T587
+run
+old
+T588
+run
+old
+T589
+run
+old
+T590
+run
+old
+T591
+run
+old
+T592
+run
+old
+T593
+run
+old
+T594
+run
+old
+T595
+run
+old
+T596
+run
+old
+T597
+run
+old
+T598
+run
+old
+T599
+run
+old
+T600
+run
+old
+T601
+run
+old
+T602
+run
+old
+T603
+run
+old
+T604
+run
+old
 T394
 run
 old
@@ -2921,6 +3109,108 @@ T406
 run
 old
 T567
+run
+old
+T605
+run
+old
+T606
+run
+old
+T607
+run
+old
+T608
+run
+old
+T609
+run
+old
+T610
+run
+old
+T611
+run
+old
+T612
+run
+old
+T613
+run
+old
+T614
+run
+old
+T615
+run
+old
+T616
+run
+old
+T617
+run
+old
+T618
+run
+old
+T619
+run
+old
+T620
+run
+old
+T621
+run
+old
+T622
+run
+old
+T623
+run
+old
+T624
+run
+old
+T625
+run
+old
+T626
+run
+old
+T627
+run
+old
+T628
+run
+old
+T629
+run
+old
+T630
+run
+old
+T631
+run
+old
+T632
+run
+old
+T633
+run
+old
+T634
+run
+old
+T635
+run
+old
+T636
+run
+old
+T637
+run
+old
+T638
 run
 ```
 

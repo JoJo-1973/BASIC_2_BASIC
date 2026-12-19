@@ -6,8 +6,8 @@
 <title>Dartmouth BASIC 1st Edition · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,7 +53,7 @@
 <div class="bar-group"><span class="bar-label">Memory</span><a class="missing" href="#program" data-panel title="Not entered yet">Program in memory</a><a class="missing" href="#varmem" data-panel title="Not entered yet">Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#procedures" data-panel>Procedures <small>4</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>364</small></a></div>
+  <a class="diagnostics" href="../dialects/DARTMOUTH_BASIC_1-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>371</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -533,16 +533,28 @@
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Long integer</td><td></td>
-      <td>integer</td>
+  <tr><td>Long integer</td>
+      <td>Integer</td>
+      <td></td>
+      <td class="num">32</td>
       <td class="nowrap"></td>
-      <td></td><td class="num"></td><td>Not a type of variables: the type of the line numbers, which go up to 99999 and so do not fit 16 bits (more than 65535).</td></tr>
-  <tr><td>Number</td><td></td>
-      <td>real</td>
-      <td class="nowrap">[-5.7896e+76, 5.7896e+76]</td>
-      <td>9 digits</td><td class="num"></td><td>Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (the manual says up to 9 digits, "the limit of accuracy of the computer"), binary exponent from -256 to 255 <a class="ref" href="../machines/GE225.html#source-6">[6]<span class="ref-tip"><b>Dartmouth BASIC: summary of language and commands</b><br>Thomas E. Kurtz · Dartmouth College · 2005<br>https://www.dartmouth.edu/basicfifty/commands.html</span></a>, so magnitudes from about 4.31809E-78 to 5.78960E76 (the limits printed in the GE manual <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 37</span></a>). A constant has up to 9 digits, a decimal point and a minus sign, and can be followed by E and a power of ten: <code>5E1</code>, <code>2.39E-12</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5.</span></a></td></tr>
+      <td></td>
+      <td></td>
+      <td>binary</td>
+      <td><span class="gap">to verify</span></td>
+      <td>Not a type of variables: the type of the line numbers, which go up to 99999 and so do not fit 16 bits (more than 65535).</td></tr>
+  <tr><td>Single precision</td>
+      <td>Real</td>
+      <td></td>
+      <td class="num">32</td>
+      <td class="nowrap">±5.7896E76</td>
+      <td>30 bits</td>
+      <td>9 bits, -256 to 255</td>
+      <td>binary, floating</td>
+      <td>yes</td>
+      <td>Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (the manual says up to 9 digits, "the limit of accuracy of the computer"), binary exponent from -256 to 255 <a class="ref" href="../machines/GE225.html#source-6">[6]<span class="ref-tip"><b>Dartmouth BASIC: summary of language and commands</b><br>Thomas E. Kurtz · Dartmouth College · 2005<br>https://www.dartmouth.edu/basicfifty/commands.html</span></a>, so magnitudes from about 4.31809E-78 to 5.78960E76 (the limits printed in the GE manual <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 37</span></a>). A constant has up to 9 digits, a decimal point and a minus sign, and can be followed by E and a power of ten: <code>5E1</code>, <code>2.39E-12</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5.</span></a></td></tr>
   </tbody>
 </table>
 </div>
@@ -551,38 +563,50 @@
 <dialog class="panel" id="variables" aria-labelledby="variables-title">
   <header><h2 id="variables-title">Variable types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Form</th><th>Role</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Variable</td><td>Number</td><td class="num">0</td>
+  <tr class="grp-first">
+<td rowspan="6"><b>Single precision</b></td>      <td>Scalar</td><td>General</td>
       <td>one letter, or one letter followed by one digit</td>
       <td>2</td>
       <td>all</td>
       <td><code>A, X, N5, X0, K9</code></td>
       <td>286 names. Only capital letters exist on the Teletype <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5.</span></a> The manual does not say what an unassigned variable holds; Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> says that variables were first set to zero in the 4th edition.</td></tr>
-  <tr><td>Control loop variable</td><td>Number</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>Loop control</td>
       <td>one letter, or one letter followed by one digit</td>
       <td>2</td>
       <td>all</td>
       <td><code>I, X, N5</code></td>
       <td>The variable of FOR...NEXT: a simple variable, not a list or table element <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 9.</span></a></td></tr>
-  <tr><td>Formal parameter</td><td>Number</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>Formal parameter</td>
       <td>one letter, or one letter followed by one digit</td>
       <td>2</td>
       <td>all</td>
       <td><code>Z, X1</code></td>
-      <td>The dummy variable in DEF FN: it keeps its own value outside the definition.</td></tr>
-  <tr><td>List</td><td>Number</td><td class="num">1</td>
+      <td>The dummy variable in DEF FN.</td></tr>
+  <tr class="grp-next">
+      <td>Scalar</td><td>User function</td>
+      <td>FN followed by one letter</td>
+      <td>3</td>
+      <td>all</td>
+      <td><code>FNA, FNZ</code></td>
+      <td>The name of a function defined by DEF: 26 functions at most.</td></tr>
+  <tr class="grp-next">
+      <td>Array, up to 1 dimension</td><td>General</td>
       <td>one letter followed by a subscript in parentheses</td>
       <td>1</td>
       <td>all</td>
       <td><code>A(5), B(I+1)</code></td>
-      <td>A one-dimensional array (vector). Part II of the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing: from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> and from source <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>, whose description of the 1st edition is that a list needs no DIM up to 10 elements, numbered <strong>from 1 to 10</strong> (subscript 0 came with the 2nd edition). Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> confirms it: without DIM, subscripts 1-10 in each dimension. A letter can be a simple variable and a list at the same time, not a list and a table.</td></tr>
-  <tr><td>Table</td><td>Number</td><td class="num">2</td>
+      <td>A one-dimensional array (vector). Part II of the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing: from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> and from source <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>. Numbered <strong>from 1</strong> (subscript 0 came with the 2nd edition); Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> confirms it.</td></tr>
+  <tr class="grp-next">
+      <td>Array, up to 2 dimensions</td><td>General</td>
       <td>one letter followed by two subscripts in parentheses</td>
       <td>1</td>
       <td>all</td>
       <td><code>B(1,1), M(I,J)</code></td>
-      <td>A two-dimensional array (matrix). Inferred from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> (Part II of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing): subscripts from 1 to 10 without DIM, as for the lists.</td></tr>
+      <td>A two-dimensional array (matrix). Inferred from the 2nd edition manual <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> (Part II of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing): numbered from 1, as the lists.</td></tr>
   </tbody>
 </table>
 </div>
@@ -592,50 +616,26 @@
 <dialog class="panel" id="parameters" aria-labelledby="parameters-title">
   <header><h2 id="parameters-title">Parameter types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Parameter type</th><th>Accepts</th><th>Limits</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Number</td><td>literal</td>
-      <td>numeric</td>
-      <td>Up to 9 digits, decimal point, sign, E and exponent.</td></tr>
-  <tr><td>Line number</td><td>literal</td>
-      <td>integer</td>
-      <td>1 to 99999, written as digits. A literal of the type LONG.</td></tr>
-  <tr><td>Label</td><td>literal</td>
-      <td>string</td>
-      <td>Text in quotes, printed as it is.</td></tr>
-  <tr><td>Function letter</td><td>function name</td>
-      <td></td>
-      <td>One letter A-Z, written right after FN: FNA to FNZ.</td></tr>
-  <tr><td>Formula</td><td>expression</td>
-      <td>numeric</td>
-      <td>Numbers, variables, list and table elements, functions and the operators + - * / ↑, with parentheses.</td></tr>
-  <tr><td>Variable</td><td>variable</td>
-      <td>variable</td>
-      <td></td></tr>
-  <tr><td>Loop variable</td><td>variable</td>
-      <td>control loop variable</td>
-      <td>The control variable of FOR and NEXT.</td></tr>
-  <tr><td>Formal parameter</td><td>variable</td>
-      <td>formal parameter</td>
-      <td>The dummy variable of DEF FN.</td></tr>
-  <tr><td>List element</td><td>array element</td>
-      <td>list</td>
-      <td>E.g. A(I).</td></tr>
-  <tr><td>Table element</td><td>array element</td>
-      <td>table</td>
-      <td>E.g. B(I,J).</td></tr>
-  <tr><td>Variable or element</td><td>variable</td>
-      <td>any</td>
-      <td>A variable or an element of a list or table.</td></tr>
-  <tr><td>List or table name</td><td>array name</td>
-      <td>any</td>
-      <td>One letter.</td></tr>
-  <tr><td>Relation</td><td>condition</td>
-      <td>numeric</td>
-      <td>Two formulas joined by one relation: = &lt; &lt;= &gt; &gt;= &lt;&gt;. Only after IF; it produces no value.</td></tr>
-  <tr><td>Remark</td><td>free text</td>
-      <td></td>
-      <td>Any text up to the end of the line.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Expressions</b></td></tr>
+  <tr><td>Formula</td><td>Any numeric type</td><td class="nowrap"></td><td>Numbers, variables, list and table elements, functions and the operators + - * / ↑, with parentheses.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Literals</b></td></tr>
+  <tr><td>Number</td><td>Any numeric type</td><td class="nowrap"></td><td>Up to 9 digits, decimal point, sign, E and exponent.</td></tr>
+  <tr><td>Label</td><td>Any string type</td><td class="nowrap"></td><td>Text in quotes, printed as it is.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Variable names</b></td></tr>
+  <tr><td>Variable</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Loop variable</td><td>Scalar, single precision</td><td class="nowrap"></td><td>The control variable of FOR and NEXT.</td></tr>
+  <tr><td>Formal parameter</td><td>Scalar, single precision</td><td class="nowrap"></td><td>The dummy variable of DEF FN.</td></tr>
+  <tr><td>List element</td><td>Array element, single precision</td><td class="nowrap"></td><td>E.g. A(I).</td></tr>
+  <tr><td>Table element</td><td>Array element, single precision</td><td class="nowrap"></td><td>E.g. B(I,J).</td></tr>
+  <tr><td>Variable or element</td><td>Scalar</td><td class="nowrap"></td><td>A variable or an element of a list or table.</td></tr>
+  <tr><td>List or table name</td><td>Array</td><td class="nowrap"></td><td>One letter.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Specialised</b></td></tr>
+  <tr><td>Line number</td><td>Long integer only</td><td class="nowrap">1 to 99999</td><td>Written as digits.</td></tr>
+  <tr><td>Function letter</td><td>A function name</td><td class="nowrap"></td><td>One letter A-Z, written right after FN: FNA to FNZ.</td></tr>
+  <tr><td>Relation</td><td>Boolean</td><td class="nowrap"></td><td>Two formulas joined by one relation: = &lt; &lt;= &gt; &gt;= &lt;&gt;. Only after IF; it produces no value.</td></tr>
+  <tr><td>Remark</td><td>Text</td><td class="nowrap"></td><td>Any text up to the end of the line.</td></tr>
   </tbody>
 </table>
 </div>
@@ -697,12 +697,12 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>29 to verify.</p><table class="features">
+  <div class="panel-body"><p>2 not entered yet. 34 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td><code>1-99999</code> <span class="tag warning">to verify</span></td>
-      <td>Called instruction numbers; statements are run in the order of their numbers, whatever the order they were typed in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4.</span></a> A line with the number of an existing one replaces it; a number alone deletes the line <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000 and 10001 are accepted, but <code>GO TO 99999</code>, <code>GOSUB 99999</code> and <code>IF...THEN 99999</code> give ILLEGAL NUMBER IN 10 as <code>GO TO 100000</code> does, and a jump to line 0 gives UNDEFINED NUMBER (tests T135, T136, T382-T393): the largest number the compiler accepts was not measured.</td>
+      <td>Called instruction numbers; statements are run in the order of their numbers, whatever the order they were typed in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4.</span></a> A line with the number of an existing one replaces it; a number alone deletes the line <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a <code>GO TO</code>, <code>GOSUB</code> or <code>IF...THEN</code> whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616).</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td><code>No</code> <span class="tag warning">to verify</span></td>
@@ -715,6 +715,14 @@
   <tr id="feature-LET"><td>LET keyword</td>
       <td><code>Mandatory</code> <span class="tag warning">to verify</span></td>
       <td>Every assignment starts with LET: <code>10 A=5*5</code> is not a statement. <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a></td>
+</tr>
+  <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
+      <td><em>not entered</em></td>
+      <td></td>
+</tr>
+  <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
+      <td><em>not entered</em></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
@@ -798,6 +806,14 @@
       <td><code>1</code> <span class="tag warning">to verify</span></td>
       <td>Lists and tables numbered from 1 (1 to 10 without DIM): from source <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a> and Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a>, since Part II of the May manual is missing. Subscript 0 came with the 2nd edition.</td>
 </tr>
+  <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
+      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
+      <td>Lists and tables need no DIM up to 10 elements in each dimension, numbered from 1 <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>; Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> confirms it.</td>
+</tr>
+  <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
+      <td><code>2</code> <span class="tag warning">to verify</span></td>
+      <td>Lists have one subscript and tables two <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 37.</span></a></td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Strings</th></tr>
@@ -808,6 +824,10 @@
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
       <td>No string variables (see STRING_STORAGE).</td>
+</tr>
+  <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>There are no strings: the language works on numbers only.</td>
 </tr>
   </tbody>
   <tbody>
@@ -845,6 +865,17 @@
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
       <td>One numeric type only: the question does not arise.</td>
+</tr>
+  <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A letter can be a simple variable and a list at the same time, not a list and a table <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">User functions</th></tr>
+  <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
+      <td><code>Local</code> <span class="tag warning">to verify</span></td>
+      <td>The argument of DEF is used only in the definition: the manual says not to use it elsewhere in the program <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 13.</span></a></td>
 </tr>
   </tbody>
 </table>
@@ -3970,40 +4001,88 @@
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<table class="proc-index">
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <tbody><tr><td><a href="#proc-DTSS_1964_CORRECT">Correct a program</a></td>
+    <td>General Electric GE-225</td><td>3</td>
+    <td><a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</td></tr><tr><td><a href="#proc-DTSS_OCT1964_CORRECT">Correct a program</a></td>
+    <td>General Electric GE-235</td><td>3</td>
+    <td><a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</td></tr><tr><td><a href="#proc-DTSS_OCT1964_CONTINUE_SAVED">Go on with a saved program</a></td>
+    <td>General Electric GE-235</td><td>4</td>
+    <td></td></tr><tr><td><a href="#proc-DTSS_OCT1964_NEW_PROGRAM">Write and run a new program</a></td>
+    <td>General Electric GE-235</td><td>4</td>
+    <td></td></tr></tbody>
+</table>
 <div class="procedure" id="proc-DTSS_1964_CORRECT">
-  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-225</small></h3>
-<ol class="steps">
-  <li>Retype a line with the same line number: it replaces the old one.</li>
-  <li>Type a line with a new line number: it is put in its place in the program.</li>
-  <li>Type a line number alone, then RETURN: that line is deleted.</li>
-</ol>
-<div class="md"><p>Corrections are made at the Teletype, before the next RUN, by three rules <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>pp. 19-20</span></a>:</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>19-20</span></a>.</small></p></div>
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <p><small>On General Electric GE-225 · Carries out <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (One line at a time: its number alone)</small></p>
+<div class="md"><p>Corrections are made at the Teletype, before the next RUN, by three rules <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>pp. 19-20</span></a>:</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td>Retype a line with the same line number: it replaces the old one.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">2</td>
+      <td>Type a line with a new line number: it is put in its place in the program.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>Type a line number alone, then RETURN: that line is deleted.</td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-DTSS_OCT1964_CORRECT">
-  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
-<ol class="steps">
-  <li>Retype a line with the same line number: it replaces the old one.</li>
-  <li>Type a line with a new line number: it is put in its place in the program.</li>
-  <li>Type a line number alone, then RETURN: that line is deleted.</li>
-</ol>
-<div class="md"><p>The three kinds of correction of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 21</span></a> (changing, inserting and deleting a line):</p></div><p><small>Carries out: <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (partial)</small></p><p><small>Source: <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>21</span></a>.</small></p></div>
+  <h3>Correct a program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <p><small>On General Electric GE-235 · Carries out <a href="../actions.html#PROG_DELETE" class="action-code">PROG_DELETE</a> (One line at a time: its number alone)</small></p>
+<div class="md"><p>The three kinds of correction of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 21</span></a> (changing, inserting and deleting a line):</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td>Retype a line with the same line number: it replaces the old one.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">2</td>
+      <td>Type a line with a new line number: it is put in its place in the program.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>Type a line number alone, then RETURN: that line is deleted.</td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-DTSS_OCT1964_CONTINUE_SAVED">
-  <h3>Go on with a saved program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
-<ol class="steps">
-  <li><code>SAVE</code> <small>monitor</small></li>
-  <li>Later, in a new session:</li>
-  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
-  <li>Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD at any time). <small>→ READY.</small></li>
-</ol>
-<div class="md"><p>A program saved in one session is taken up again in a later one <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 20</span></a>:</p></div><p><small>Source: <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>20</span></a>.</small></p></div>
+  <h3>Go on with a saved program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <p><small>On General Electric GE-235</small></p>
+<div class="md"><p>A program saved in one session is taken up again in a later one <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 20</span></a>:</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>SAVE</code></td>
+      <td><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Save</a> <small>(Dartmouth Time-Sharing System (October 1964))</small></td>
+      <td></td></tr><tr><td class="n">2</td>
+      <td>Later, in a new session:</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td><code>HELLO</code></td>
+      <td><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Start a session</a> <small>(Dartmouth Time-Sharing System (October 1964))</small></td>
+      <td>USER NUMBER--</td></tr><tr><td class="n">4</td>
+      <td>Answer OLD to NEW OR OLD, and type the problem name exactly as when it was saved (or type OLD at any time).</td>
+      <td></td>
+      <td>READY.</td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-DTSS_OCT1964_NEW_PROGRAM">
-  <h3>Write and run a new program <span class="tag warning" title="Not yet verified">to verify</span> <small>on General Electric GE-235</small></h3>
-<ol class="steps">
-  <li><code>HELLO</code> <small>monitor</small> <small>→ USER NUMBER--</small></li>
-  <li>Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name (LINEAR). <small>→ READY.</small></li>
-  <li>Type the program, each line starting with its line number (at most five digits, no spaces, at the very beginning of the line).</li>
-  <li><code>RUN</code> <small>monitor</small> <small>→ A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.</small></li>
-</ol>
-<div class="md"><p>The session of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 17-19</span></a> (the answers after the dashes are typed by the user):</p></div><p><small>Source: <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>17-19</span></a>.</small></p></div>
+  <h3>Write and run a new program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <p><small>On General Electric GE-235</small></p>
+<div class="md"><p>The session of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 17-19</span></a> (the answers after the dashes are typed by the user):</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>HELLO</code></td>
+      <td><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Start a session</a> <small>(Dartmouth Time-Sharing System (October 1964))</small></td>
+      <td>USER NUMBER--</td></tr><tr><td class="n">2</td>
+      <td>Answer the questions: the user number (999999), the system (BASIC), NEW, the problem name (LINEAR).</td>
+      <td></td>
+      <td>READY.</td></tr><tr><td class="n">3</td>
+      <td>Type the program, each line starting with its line number (at most five digits, no spaces, at the very beginning of the line).</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">4</td>
+      <td><code>RUN</code></td>
+      <td><a href="../machines/GE235.html#fw-DTSS_EXEC_OCT1964">Run</a> <small>(Dartmouth Time-Sharing System (October 1964))</small></td>
+      <td>A heading with the user number, the problem name, the date and the time; the answers; TIME: 1 SECS.</td></tr></tbody>
+  </table></div>
 </div>
 </dialog>
 
@@ -4063,6 +4142,9 @@
   <tr><td rowspan="1">Device codes</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No statement names a device: the output goes to the Teletype, or to the high-speed printer in Card BASIC <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50</span></a>, and the input comes from the keyboard or from the cards.</td></tr>
+  <tr><td rowspan="1">Editing</td>      <td><code>DARTMOUTH_1ED_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>Class NONE: the line is retyped whole. Keys of the Teletype <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 16.</span></a></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -4071,8 +4153,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
-<script src="../static/dialect.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
+<script src="../static/dialect.js?v=1797705121"></script>
 </body>
 </html>

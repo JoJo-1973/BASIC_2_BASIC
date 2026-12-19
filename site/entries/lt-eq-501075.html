@@ -6,8 +6,8 @@
 <title>&lt;= · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -164,7 +164,18 @@
 
 
 <h2>Errors</h2>
-<p class="note"><span class="tag warning">errors not recorded</span></p>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>9</td>
+      <td><code>ERR CODE 9</code></td>
+      <td>After IF, text against text or against a number (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>30</td>
+      <td><code>ERR CODE 30</code></td>
+      <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
   <thead><tr><th>Table</th><th>Where</th></tr></thead>
@@ -233,8 +244,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

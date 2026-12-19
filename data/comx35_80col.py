@@ -62,9 +62,9 @@ CTRL = "$%02X (%d)"
 TABLES = [
     ("COMX35_80COL_CONTROL_KEYS", "80-column control keys (manual)",
      "Manual 2.2. The key codes are the ones of the core layer (CNTL-letter, manual A.2). The Reset key must not be used: control "
-     "goes back to the 40-column output (manual 2.2.7). CNTL-F is not in the manual: see the keyword mode table.",
+     "goes back to the 40-column output. [60002] sec. 2.2.7 CNTL-F is not in the manual: see the keyword mode table.",
      ("Key", "Code", "Function"),
-     [("CNTL-L", "$0C", "Shift lock: lower case letters become upper case and vice versa; other keys unchanged. Again to leave (manual 2.2.2)."),
+     [("CNTL-L", "$0C", "Shift lock: lower case letters become upper case and vice versa; other keys unchanged. Again to leave. [60002] sec. 2.2.2"),
       ("CNTL-H", "$08", "Home: clears the screen and puts the cursor at the top left (2.2.3)."),
       ("CNTL-B", "$02", "Inverse display: new characters are dark on a bright background; again to leave (2.2.4)."),
       ("CNTL-T", "$14", "Built-in self test (2.2.5)."),
@@ -111,7 +111,7 @@ TABLES = [
       ("-", "-", "$41D8, $41D9", "Home address (hardware scroll)"), ("-", "-", "$41DF", "Keyword mode flag")]),
     ("COMX35_80COL_CRTC_REGISTERS", "MC6845 register values loaded by the firmware ($C4E0)",
      "The 16 bytes at `$C4E0` of the ROM are written to registers R0-R15 by the initialisation (INFERRED from the disassembly of `$C011`; "
-     "the descriptions are the manual's, 4.1). The dot clock is 14.31818 MHz divided by 7 for the character clock (manual 3).",
+     "the descriptions are the manual's, 4.1). The dot clock is 14.31818 MHz divided by 7 for the character clock. [60002] sec. 3",
      ("Register", "Value", "Meaning"),
      [("R0", "$81", "Horizontal total (129)"), ("R1", "$50", "Horizontal displayed: 80 characters"),
       ("R2", "$66", "Horizontal sync position"), ("R3", "$14", "Sync width"), ("R4", "$22", "Vertical total"),

@@ -517,6 +517,13 @@ def check_reference_placement():
     for path in sorted(SITE.rglob("*.html")):
         if pat.search(path.read_text(encoding="utf-8")):
             fail("A26", str(path.relative_to(SITE)), "reference written as \"(source [n])\": put it after the full stop")
+    # a manual is a source of the machine: it is cited as a numbered reference with the section ("[1] sec. 5.2"), not in free text
+    free = re.compile(r"\((?:see\s+)?(?:the\s+)?(?:[\w.-]+\s+){0,2}manual(?:\s+\d|\s*,\s*(?:p|pp|ch|sec|sect|section|chapter)\b|\s+(?:p|pp|ch|sec|sect|section|chapter)\.?\s*\d)[^)<>]{0,30}\)", re.I)
+    for path in sorted(SITE.rglob("*.html")):
+        text = re.sub(r"<(script|style)\b.*?</\1>", "", path.read_text(encoding="utf-8"), flags=re.S)
+        m = free.search(text)
+        if m:
+            fail("A26", str(path.relative_to(SITE)), "manual cited in free text \"%s\": use the numbered reference of the source with the section (\"[1] sec. 5.2\")" % m.group(0))
 
 
 def check_table_bar():
@@ -541,6 +548,61 @@ def check_table_bar():
                 fail("A29", rel, "the bar link #%s opens no panel" % target)
         if "noeffect" in text:
             fail("A29", rel, "panel of the tokens with no effect (removed by decision)")
+
+
+def check_type_panels():
+    """A30: the panels Data types, Variable types and Parameter types of the dialect page have the approved columns; the role Other
+    and a type name of the dialect instead of a standard type do not appear as a column."""
+    want = {"types": ["Standard type", "Class", "Suffix", "Bits", "Range", "Mantissa", "Exponent", "Format", "Signed", "Notes"],
+            "variables": ["Standard type", "Form", "Role", "Name", "Maximum length", "Significant characters", "Examples", "Notes"],
+            "parameters": ["Parameter type", "Accepts", "Limits", "Notes"]}
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        for pid, cols in want.items():
+            m = re.search(r'<dialog class="panel" id="%s".*?</dialog>' % pid, text, re.S)
+            if not m:
+                continue
+            head = re.search(r"<thead>(.*?)</thead>", m.group(0), re.S)
+            got = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+            if got != cols:
+                fail("A30", rel, "panel %s: columns %s instead of %s" % (pid, got, cols))
+        v = re.search(r'<dialog class="panel" id="variables".*?</dialog>', text, re.S)
+        if v and re.search(r"<td>Other</td>", v.group(0)):
+            fail("A30", rel, "variable role Other is not valid")
+
+
+def check_procedures_panel():
+    """A32: the panel Procedures of the dialect page opens with an index (Procedure, On, Steps, Carries out) with one row for each
+    procedure, and every procedure with steps has a table with the columns Step, Where, Result."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="procedures".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        panel = m.group(0)
+        idx = re.search(r'<table class="proc-index">(.*?)</table>', panel, re.S)
+        if not idx:
+            fail("A32", rel, "Procedures without the index")
+            continue
+        head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", idx.group(1), re.S)]
+        if head != ["Procedure", "On", "Steps", "Carries out"]:
+            fail("A32", rel, "index columns %s" % head)
+        rows = len(re.findall(r"<tr>", idx.group(1))) - 1
+        blocks = len(re.findall(r'<div class="procedure" id="proc-', panel))
+        if rows != blocks:
+            fail("A32", rel, "index with %d rows for %d procedures" % (rows, blocks))
+        for t in re.findall(r'<table class="proc-steps">(.*?)</table>', panel, re.S):
+            cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+            if cols != ["", "Step", "Where", "Result"]:
+                fail("A32", rel, "steps columns %s" % cols)
+        if re.search(r"<ol class=\"steps\">", panel):
+            fail("A32", rel, "steps as a list instead of a table")
 
 
 def check_returns_line():
@@ -1024,6 +1086,8 @@ def main():
     check_errors_section()
     check_returns_line()
     check_table_bar()
+    check_type_panels()
+    check_procedures_panel()
     check_reference_placement()
     check_reference_numbers()
     check_procedure_tables()

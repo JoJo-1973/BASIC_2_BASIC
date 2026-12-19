@@ -257,13 +257,19 @@
 {% if types or base_constants %}
 {% call panel("types", "Data types") %}
 {% if types %}<table>
-  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
   <tbody>
   {% for x in types %}
-  <tr><td>{{ x.t.name }}</td><td>{% if x.t.suffix %}<code>{{ x.t.suffix }}</code>{% endif %}</td>
-      <td>{{ x.type_class.code|lower }}</td>
-      <td class="nowrap">{{ x.interval or '' }}{% if x.t.max_length %}max {{ x.t.max_length }} characters{% endif %}</td>
-      <td>{{ x.t.precision or '' }}</td><td class="num">{{ x.t.bytes or '' }}</td><td>{{ (x.t.notes)|mdi }}</td></tr>
+  <tr><td>{% if x.std %}{{ x.std.name }}{% else %}<span class="gap" title="This type has no standard type yet">&ndash;</span>{% endif %}</td>
+      <td>{{ x.class }}</td>
+      <td>{% if x.t.suffix %}<code>{{ x.t.suffix }}</code>{% endif %}</td>
+      <td class="num">{{ x.bits or '' }}</td>
+      <td class="nowrap">{% if x.is_string %}{% if x.t.max_length %}up to {{ x.t.max_length }} characters{% endif %}{% else %}{{ x.interval or '' }}{% endif %}</td>
+      <td>{% if x.mantissa %}{{ x.mantissa }}{% elif x.is_real %}<span class="gap">not recorded</span>{% endif %}</td>
+      <td>{% if x.exponent %}{{ x.exponent }}{% elif x.is_real %}<span class="gap">not recorded</span>{% endif %}</td>
+      <td>{% if x.format %}{{ x.format }}{% elif not x.is_string %}<span class="gap">to verify</span>{% endif %}</td>
+      <td>{% if x.signed %}{{ x.signed }}{% elif not x.is_string %}<span class="gap">to verify</span>{% endif %}</td>
+      <td>{{ (x.t.notes)|mdi }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
@@ -291,15 +297,19 @@
 {% if variable_kinds %}
 {% call panel("variables", "Variable types") %}
 <table>
-  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Form</th><th>Role</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
   <tbody>
-  {% for x in variable_kinds %}
-  <tr><td>{{ x.v.name }}</td><td>{{ x.type.name }}</td><td class="num">{{ x.v.dimensions }}</td>
-      <td>{{ x.v.name_rule or '' }}</td>
-      <td>{% if x.v.max_name_length == 0 %}no limit{% elif x.v.max_name_length is not none %}{{ x.v.max_name_length }}{% endif %}</td>
-      <td>{% if x.v.significant_chars == 0 %}all{% elif x.v.significant_chars is not none %}{{ x.v.significant_chars }}{% endif %}</td>
-      <td><code>{{ x.v.examples or '' }}</code></td>
-      <td>{{ (x.v.notes)|mdi }}</td></tr>
+  {% for g in variable_groups %}
+  {% for r in g.rows %}
+  <tr class="{{ 'grp-first' if loop.first else 'grp-next' }}">
+      {% if loop.first %}<td rowspan="{{ g.rows|length }}"><b>{% if g.std %}{{ g.std.name }}{% else %}<span class="gap" title="This type has no standard type yet">{{ g.type.name }}</span>{% endif %}</b></td>{% endif %}
+      <td>{{ r.form }}</td><td>{{ r.role }}</td>
+      <td>{{ r.v.name_rule or '' }}</td>
+      <td>{% if r.v.max_name_length == 0 %}no limit{% elif r.v.max_name_length is not none %}{{ r.v.max_name_length }}{% endif %}</td>
+      <td>{% if r.v.significant_chars == 0 %}all{% elif r.v.significant_chars is not none %}{{ r.v.significant_chars }}{% endif %}</td>
+      <td><code>{{ r.v.examples or '' }}</code></td>
+      <td>{{ (r.v.notes)|mdi }}</td></tr>
+  {% endfor %}
   {% endfor %}
   </tbody>
 </table>
@@ -324,12 +334,13 @@
 {% if parameter_kinds %}
 {% call panel("parameters", "Parameter types") %}
 <table>
-  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Parameter type</th><th>Accepts</th><th>Limits</th><th>Notes</th></tr></thead>
   <tbody>
-  {% for x in parameter_kinds %}
-  <tr><td>{{ x.p.name }}</td><td>{{ x.p.nature|lower|replace('_', ' ') }}</td>
-      <td>{% if x.type_class %}{{ x.type_class.code|lower }}{% elif x.variable_kind %}{{ x.variable_kind.name|lower }}{% elif x.p.nature in ('VARIABLE', 'ARRAY_NAME', 'ARRAY_ELEMENT') %}any{% endif %}</td>
-      <td>{{ (x.p.notes)|mdi }}</td></tr>
+  {% for g in parameter_groups %}
+  <tr class="grp-title"><td colspan="4"><b>{{ g.title }}</b></td></tr>
+  {% for r in g.rows %}
+  <tr><td>{{ r.p.name }}</td><td>{{ r.accepts }}</td><td class="nowrap">{{ r.limits or '' }}</td><td>{{ (r.p.notes)|mdi }}</td></tr>
+  {% endfor %}
   {% endfor %}
   </tbody>
 </table>
@@ -658,18 +669,29 @@
 {% if procedures %}
 {% call panel("procedures", "Procedures") %}
 <p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<table class="proc-index">
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <tbody>{% for x in procedures %}<tr><td><a href="#proc-{{ x.p.code }}">{{ x.p.name }}</a></td>
+    <td>{{ x.machine.name if x.machine else dialect_name(dia) }}</td><td>{{ x.step_rows|length or '' }}</td>
+    <td>{% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
+</table>
 {% for x in procedures %}
 <div class="procedure" id="proc-{{ x.p.code }}">
-  <h3>{{ x.p.name }}{% if not x.p.verified %} <span class="tag warning" title="Not yet verified">to verify</span>{% endif %}{% if x.machine %} <small>on {{ x.machine.name }}</small>{% endif %}</h3>
-  {% if x.p.detail == 'STEPS' and x.steps %}{{ steps(x.steps) }}{% endif %}
+  <h3>{{ x.p.name }}{% if not x.p.verified %} <span class="tag warning" title="Not yet verified">to verify</span>{% endif %}</h3>
+  <p><small>{% if x.machine %}On {{ x.machine.name }}{% else %}On {{ dialect_name(dia) }}{% endif %}{% if x.actions %} · Carries out {% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.notes %} ({{ r.notes|mdi }}){% elif r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if x.source and not x.own_ref %} · Source: {{ source_mark(x.source, x.p.page) }}{% endif %}</small></p>
   {% if x.p.description %}<div class="md">{{ x.p.description|md }}</div>{% endif %}
-  {% if x.actions %}<p><small>Carries out: {% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small></p>{% endif %}
+  {% if x.p.detail == 'STEPS' and x.step_rows %}<table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody>{% for s in x.step_rows %}<tr><td class="n">{{ s.n }}</td>
+      <td>{% if s.kind == 'TEXT' %}{{ s.text|mdi }}{% else %}<code>{{ s.text }}</code>{% endif %}</td>
+      <td>{% if s.where and s.where.command is defined %}{% if s.where.machine and s.where.anchor %}<a href="{{ root }}{{ machine_url(s.where.machine) }}#{{ s.where.anchor }}">{{ s.where.command }}</a>{% else %}{{ s.where.command }}{% endif %}{% if s.where.firmware %} <small>({{ s.where.firmware }})</small>{% endif %}{% elif s.where and s.where.entry is defined %}<a href="{{ root }}{{ entry_url(s.where.entry) }}">{{ s.where.entry.name }}</a>{% endif %}</td>
+      <td>{{ s.result|mdi if s.result else '' }}</td></tr>{% endfor %}</tbody>
+  </table>{% endif %}
   {% if x.tables %}<table class="eq-table entry-tables">
     <thead><tr><th>Table</th><th>Where</th></tr></thead>
     <tbody>{% for t in x.tables %}<tr><td>{{ t.k.name }}<br><small>{{ t.why|join(', ') }}</small></td>
       <td>{% if t.monitor is defined %}{% for w in t.monitor %}{% if w.machine %}<a href="{{ root }}{{ machine_url(w.machine) }}#{{ w.anchor }}">{{ w.machine.name }}: {{ w.name }}</a>{% else %}{{ w.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if t.monitor %}<br><small>section of the firmware of the machine (UI, Commands)</small>{% else %}<small>monitor not recorded</small> <span class="tag warning">firmware missing</span>{% endif %}{% elif t.machines %}{% for m in t.machines %}<a href="{{ root }}{{ machine_url(m) }}{% if t.machine_panel %}#{{ t.machine_panel }}{% endif %}">{{ m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}<br><small>table of the machines of the dialect</small>{% else %}<small>no machine of the dialects has this table</small>{% endif %}</td></tr>{% endfor %}</tbody>
   </table>{% endif %}
-  {% if x.source %}<p><small>Source: {{ source_mark(x.source, x.p.page) }}.</small></p>{% endif %}
 </div>
 {% endfor %}
 {% endcall %}

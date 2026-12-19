@@ -1680,6 +1680,51 @@
    "covered": false
   },
   {
+   "task": 5,
+   "key": "feature:STRINGS_AS_ARRAYS",
+   "feature": "Strings as arrays of characters",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:DIM_REQUIREMENT",
+   "feature": "DIM requirement of arrays",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:MAX_ARRAY_DIMENSIONS",
+   "feature": "Maximum array dimensions",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:SHARED_NAME_SPACE",
+   "feature": "Scalars, arrays and user functions share the name space",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
+   "task": 5,
+   "key": "feature:FORMAL_PARAMETER_SCOPE",
+   "feature": "Scope of the formal parameters of a user function",
+   "recorded": null,
+   "verified": 0,
+   "mandatory": true,
+   "covered": false
+  },
+  {
    "task": 7,
    "key": "no_errors:CLEAR:marked",
    "entry": "CLEAR",

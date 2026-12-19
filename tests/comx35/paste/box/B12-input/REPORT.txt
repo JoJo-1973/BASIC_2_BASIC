@@ -1,0 +1,3 @@
+B12-input - COMX-35 BASIC V1.00, Emma 02, box, no printer. C246, C247. Read 18/12/2026 from the screenshots. INFERRED.
+- C246: 10 INPUT "NAME" A$ (no separator), 20 PRINT A$, RUN, answer JOHN: the prompt prints NAME? and the program goes on: the next line is JOHN. The form without a separator works.
+- C247: 10 INPUT "NAME",A$ (comma): after the answer ERR CODE 21 AT LINE 10. With a semicolon (C206) the same error. Only the form with a space (no separator) is accepted.
