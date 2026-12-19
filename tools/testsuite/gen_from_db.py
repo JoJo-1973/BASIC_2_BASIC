@@ -29,7 +29,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DB = os.path.join(ROOT, "basic2basic.db")
 OUT = os.path.join(ROOT, "tests", "coverage")
 TESTDIR = {"SINCLAIR": "zx80", "CASIO": "fx700p", "DARTMOUTH": "dartmouth", "APPLE1": "apple1", "COMX35": "comx35"}
-COMX_TESTED = ("COMX35_BASIC_V100", "COMX35_BASIC_V100_EXPBOX")   # the COMX-35 cases run on the box (BASIC V1.00): only these dialects count them as covered
+MANDATORY_FEATURES = [("STRINGS_AS_ARRAYS", "Strings as arrays of characters"), ("DIM_REQUIREMENT", "DIM requirement of arrays"),
+                      ("MAX_ARRAY_DIMENSIONS", "Maximum array dimensions"), ("SHARED_NAME_SPACE", "Scalars, arrays and user functions share the name space"),
+                      ("FORMAL_PARAMETER_SCOPE", "Scope of the formal parameters of a user function")]   # base.sql feature_kind 32-36
+
+COMX_TESTED = ("COMX35_BASIC_V100", "COMX35_BASIC_V100_EXPBOX", "COMX35_BASIC_V104")   # the COMX-35 cases run on the box (BASIC V1.00): only these dialects count them as covered
 PLACE = {"NUM_LITERAL": "1", "NUM_EXPR": "1", "STR_LITERAL": '"A"', "STR_EXPR": '"A"', "NUM_VAR": "A", "STR_VAR": "A$", "ARRAY_NAME": "A",
          "ARRAY_ELEMENT": "A(1)", "LOOP_VAR": "I", "FREE_TEXT": "X", "STATEMENT": "REM", "CONDITION": "1=1"}
 
@@ -93,6 +97,12 @@ def machines_of(db, dialect_id):
     return [r["machine_id"] for r in db.q("select machine_id from machine_dialect where dialect_id=?", dialect_id)]
 
 
+EXTRA = {}
+_pe = os.path.join(ROOT, "tests", "comx35", "covers_extra.json")
+if os.path.exists(_pe):
+    EXTRA = json.load(open(_pe, encoding="utf-8"))
+
+
 def case_keys(dirname, dcode):
     keys = set()
     if not dirname:
@@ -102,10 +112,14 @@ def case_keys(dirname, dcode):
     p = os.path.join(ROOT, "tests", dirname, "tests.json")
     if os.path.exists(p):
         for c in json.load(open(p, encoding="utf-8")):
+            if dirname == "comx35" and (c.get("dialect") == "COMX35_BASIC_V104") != (dcode == "COMX35_BASIC_V104"):   # the V1.04 cases (ROM 1.04) count only for V1.04, the others only for the V1.00 dialects
+                continue
             if dirname == "dartmouth" and dcode[-1] not in c.get("editions", c["machines"]):
                 keys.update(k for k in c.get("covers", []) if k.startswith("error:"))   # error keys name the edition themselves                                     # a Dartmouth case covers the editions it is run on (Card BASIC and the 4th: none)
             else:
                 keys.update(c.get("covers", []))
+                if dirname == "comx35" and dcode != "COMX35_BASIC_V104":   # items the database got later (tests/comx35/covers_extra.json, made by make_covers_extra.py)
+                    keys.update(EXTRA.get(c["id"], []))
             m = re.match(r"^E(\d) ([^:]+): (\w+)$", c["id"])       # Dartmouth: "E1 LET: ILLEGAL_VARIABLE"
             if m and dirname == "dartmouth":
                 keys.add("error:%s:%s:%s" % (dcode[-1] if dcode[-1].isdigit() else "", m.group(2), m.group(3)))
@@ -154,6 +168,11 @@ def items_for(db, d):
     # 5 features
     for r in db.q("select code, name, value, verified from v_dialect_feature_all where dialect_id=? and value is not null", did):
         out.append({"task": 5, "key": "feature:%s" % r["code"], "feature": r["name"], "recorded": r["value"], "verified": r["verified"]})
+    # 5b mandatory checks (user decision 19/12/2026): characteristics tested for every dialect even when no value is recorded yet
+    have = {o["key"] for o in out if o["task"] == 5}
+    for code, name in MANDATORY_FEATURES:
+        if "feature:%s" % code not in have:
+            out.append({"task": 5, "key": "feature:%s" % code, "feature": name, "recorded": None, "verified": 0, "mandatory": True})
     # 6 differences
     for r in db.q("""select e.name en, e.difference_notes dn from entry e join v_dialect_entry v on v.entry_id=e.id and v.dialect_id=?
                      where e.difference_notes is not null and e.difference_notes <> ''""", did):
@@ -189,6 +208,18 @@ def items_for(db, d):
         if r["sf"]:
             out.append(dict(base, key="type:%s:suffix" % r["c"], what="the suffix '%s' makes a variable of this type" % r["sf"],
                             expect="a variable with the suffix is accepted and holds a value of the type; the wrong value is refused"))
+    # 10 numeric constants in a base other than 10 (rule of 18/12/2026: every representation in a non decimal base that the dialect supports must be tested)
+    for r in db.q("""select b.mark mk, b.side sd, b.radix rx, b.end_mark em, b.min_digits mn, b.max_digits mx, b.value_bits vb, b.error_code ec, pk.code pc
+                     from parameter_kind_base_mark b join parameter_kind pk on pk.id=b.parameter_kind_id
+                     join v_dialect_parameter_kind v on v.parameter_kind_id=pk.id and v.dialect_id=?""", did):
+        b = {"task": 10, "base_mark": r["mk"], "parameter_kind": r["pc"]}
+        nm = "%s%s" % (r["mk"], ("..." + r["em"]) if r["em"] else "")
+        out.append(dict(b, key="base:%s:digits" % r["mk"], what="constant %s (radix %s): the number of digits (min %s, max %s): one digit, the maximum, one more than the maximum, none" % (nm, r["rx"], r["mn"], r["mx"]),
+                        expect="the digits accepted by the dialect, and the error or the wrap beyond (observe)"))
+        out.append(dict(b, key="base:%s:range" % r["mk"], what="constant %s: the value width %s bits: the largest value and one above" % (nm, r["vb"]), expect="the largest accepted; above: an error or a wrap (observe)"))
+        out.append(dict(b, key="base:%s:invalid" % r["mk"], what="constant %s: a character that is not a digit of the base%s%s" % (nm, ", the closing mark missing" if r["em"] else "", " (recorded error %s)" % r["ec"] if r["ec"] else ""),
+                        expect="the error of the dialect"))
+        out.append(dict(b, key="base:%s:use" % r["mk"], what="constant %s used in an expression, in a variable and in a program line (LIST)" % nm, expect="the value; LIST shows what is stored"))
     for r in db.q("""select vk.code c, vk.dimensions dm, vk.name_rule nr, vk.name_pattern np, vk.max_name_length ml, vk.significant_chars sc, vk.role ro
                      from variable_kind vk join v_dialect_variable_kind v on v.variable_kind_id=vk.id and v.dialect_id=?""", did):
         out.append({"task": 10, "key": "variable:%s:name" % r["c"], "variable_kind": r["c"], "what": "name rule: %s %s; maximum length %s, significant characters %s" % (r["nr"], r["np"], r["ml"], r["sc"]),

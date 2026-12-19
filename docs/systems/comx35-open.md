@@ -52,24 +52,6 @@ Four answers wait for the suite; each has a proposed check on the Emma 02 (V1.00
 3. **FNUM.** `PRINT FNUM(3.7)`, `PRINT FNUM(4)`, `DEFINT A: A=5: PRINT FNUM(A)`, `PRINT FNUM(-3.5)`, `PRINT FNUM("A")` (error?), `PRINT INUM(FNUM(3.7))`: what type the argument must be and how .5 is rounded.
 4. **Years of V1.04, F&M V2.00 and the Expansion Box.** Not a test: read the copyright texts and dates of the ROM images (strings), the F&M and box manuals and the Emma 02 pages; otherwise the user's own knowledge. Until then the notes say "Year not stated in the sources."
 
-## 4. Results of the Emma 02 probes of 2026-12-17 (Test chat; TESTED, verified stays 0)
+## 4. Results of the Emma 02 runs
 
-- `POUT`: `ERR CODE 62` on the bare machine, `ERR CODE 21` with the box ROM (the word is replaced by `CARD`): agrees with the data. `TOUT`: no error, no visible effect (the tone is not checkable).
-- `CARD P1`, `P2`, `P4` agree with PMODE0, PMODE1, PMODE3. `CARD P2` on the bare machine: `ERR CODE 21`.
-- Printer card with no printer behind it (F&M printer ROM 1.2, slot 1): `CARD P2` prints the driver message and `<DEVICE  BUSY OR OFF>`, waits for a key, then shows `ERR CODE 248`. Probe 7 (2026-12-18): the same `ERR CODE 248` with `printer.bin` and with the F&M ROM, at the first and at the second call. The data now say 248 (TESTED); the manual says 80 and the ROM code raises $50 (80) there: the difference between the disassembly and the machine is not explained.
-- `CALL (@C050)` reset the machine while the key file went on: cause not known.
-
-## 5. Results of the 106 core examples on the Emma 02 (Test chat, 2026-12-18; INFERRED, verified stays 0)
-
-Entered in the data: the printed values of ATN, EXP, `^`, NOT, RESTORE and PEEK in the examples; the FVAL example moved into the program (RUN clears the variables); errors 54 (IF), 27 (LET) and 8 (`/`); the notes of TOUT, POUT and DOS. Open:
-- `PRINT 1/0` with the printer on: no error on the screen and the machine stopped answering (crash, INFERRED); with the printer on an error switches the printer off and the next keys are lost.
-- `INPUT "NAME";A$` with the answer JOHN: the machine did not go on after `NAME?JOHN` (cause unknown).
-- `LET B=#F8: C=@1F3` (the manual's example) gives ERR CODE 27 typed directly: base mark `#` or the colon?
-- `USR(@4400)` and `CALL @4400` with no code there: the machine stops answering (expected).
-- `RUN +` and `RUN+`: accepted; whether the branches are converted is not shown by the listing.
-- The 203 examples of the other layers have not run.
-
-## 6. Blocks B08-B10 of the Emma 02 (Test chat, 2026-12-18; INFERRED, verified stays 0)
-
-Entered in the data (`data/comx35_zzzzerrors.py` and the entries): the errors seen (15 for + - * and OR/XOR, 9 for `0^-1`, 30 for a comparison in PRINT, 44, 6 for TAB, 54 for ASC(5), 9 for CHR$(), 11 for FOR I=1, 42 for FVAL("1") and for an argument after CLD, CLS, DEG, RAD, NEW, RESTORE, EOD, EOP, 1 for LEN(), 28 for TIMOUT(1,2), 32 for READ), the ROM errors not raised by the machine (SQR 15, LOG 15, DIM 3, IF 47, LIST 23, DATA 31: noted in the cause), the limits of FLOAT and INT32, CPOS, FORMAT, FIXED, `@` with four hex digits, line numbers (65535 is a known bug of this ROM). `no_errors` stays only on REM (CLS and NEW give error 42 with an argument).
-Open: the codes of the ROM list that the machine does not give for the same text (ASC 1, CHR$ 37, FOR 12, FVAL 1, LEN 20, TIMOUT 46, READ 18, PRINT 30): the ROM rows stay; the 248 of the printer and `PRINT 1/0` with `CARD P2` (debugger); PSAVE/DSAVE write a .wav with a file name in the XML (tape not reloaded yet); `INPUT "NAME" A$` without the semicolon is to test (the example used `;` and gave error 21); COS and SIN of 1E38 are busy for more than a minute; CPOS E29, CTONE E69, DEFINT E4, DIM E2, STR$ E9, SQR E15 and GOSUB E13 were confirmed in block B10 only in part.
+The results of the probes, of the 106 core examples and of blocks B08-B14 are in comx35-test-results.md.

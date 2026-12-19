@@ -170,10 +170,20 @@ VARIABLE_LAYOUTS = {
     ])],
 }
 
+# Editing tables (docs/schema/editing.md): no editor, class NONE; rows read in the input routines [1][6].
+EDITOR = dict(code="LINE_EDITOR", name="Line editor", editor_class="NONE", rows=[
+    # part, operation, (key, modifier) or None, key_text, notes, page
+    ("ENTRY", "DELETE_CHAR", ("O", "SHIFT"), None,
+     "On an empty line it starts a new line. The same in 2.0 [6].", "INLIN 0386H"),
+    ("ENTRY", "CANCEL_LINE", ("P", "SHIFT"), None, "It starts a new input line. The same in 2.0 [6].", "INLIN 0386H"),
+    ("ENTRY", "END_LINE", ("RETURN", None), None, "The same in 2.0 [6].", "INLIN 0386H"),
+    ("EDIT", "DELETE_LINE", None, "Line number alone + RETURN",
+     "An unknown number is ignored, with no error. The same in 2.0 [6] (MAIN at 030BH).", "MAIN 0222H"),
+])
 PARAMETER_KINDS = [
     # id, code, name, nature, type class, variable kind, notes
     (ID + 1, "LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None,
-     "Digits only (not an expression), 0 to 32759: a larger number gives SN (routine at 0540H)."),
+     "Digits only, not an expression. A larger number gives SN [1] (routine at 0540H)."),
     (ID + 2, "NUM_LITERAL", "Numeric literal", "LITERAL", "NUMERIC", None,
      "Digits with an optional point and an exponent E with an optional sign."),
     (ID + 3, "STR_LITERAL", "String literal", "LITERAL", "STRING", None, "Enclosed in quotes; only in PRINT."),
@@ -268,6 +278,11 @@ FEATURES = [
     ("ARRAY_BASE", "0", False, "DIM A(n) creates A(0) to A(n)."),
     ("STRING_STORAGE", "None", False, "No string variables: strings exist only as literals in PRINT."),
     ("STRING_TERMINATOR", "Not applicable", False, "No string variables."),
+    ("DIM_REQUIREMENT", "Only above a size", False, "An array of up to 11 elements (0 to 10) exists without DIM [1]."),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "One-dimensional arrays only [1]."),
+    ("STRINGS_AS_ARRAYS", "Not applicable", False, "No string variables."),
+    ("SHARED_NAME_SPACE", "No", False, "Arrays and simple variables with the same name are separate [1]."),
+    ("LINE_MAX_CHARS", "69 characters", False, "The whole typed line is counted, line number included (input routine at 0386H [1]). The 70th character cancels the line and starts a new one."),
     ("FOR_STEP", "Yes", False, "Also negative. STEP 0: the loop ends only when the variable equals the limit."),
     ("NEXT_VARIABLE", "Optional", False, "NEXT without a variable closes the innermost loop."),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "Limit and step are stored as values in the frame."),
@@ -734,6 +749,7 @@ LAYER_TABLES = [
     ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly [1] (line entry at 0222H, relinking at 0283H)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound statements."),
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [1]."),
+    ("EDITING", "COMPLETE", "No editor: a line is corrected while it is typed and modified by retyping it; read in the input routine [1]."),
 ]
 MACHINE_TABLES = [
     ("GLYPHS", "NOT_APPLICABLE", "No video output of its own: BASIC writes to a serial terminal chosen by the user "
@@ -918,7 +934,7 @@ L1 = dict(
     variable_layouts=VARIABLE_LAYOUTS, parameter_kinds=[p[1:] for p in PARAMETER_KINDS],
     memory_areas=MEMORY_AREAS, memory_pointers=MEMORY_POINTERS, pointer_removes=[],
     program_layout=[(k, *f) for k, f in enumerate(PROGRAM_LAYOUT, start=1)],
-    tables=LAYER_TABLES, machine_tables=MACHINE_TABLES,
+    tables=LAYER_TABLES, machine_tables=MACHINE_TABLES, editor=EDITOR,
     errors=[(c, n, f"?{c} ERROR IN n", d) for c, n, d in ERRORS], error_removes=[], error_rules=ERROR_RULES,
     control_structures=CONTROL_STRUCTURES, features=FEATURES,
     keywords=KEYWORDS, keyword_removes=[], keyword_note=KEYWORD_TABLE_NOTE,
@@ -1049,7 +1065,12 @@ def caption(x):
 DT_FORMAL = {"FLOAT32": dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", mantissa_bits=24, is_signed=1,
                          signed_evidence="INFERRED"),
              "STRING": dict(standard_type_id=9)}
-VK_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FORMAL_PARAMETER": "FORMAL_PARAMETER", "USER_FUNCTION": "OTHER"}
+# Program line numbers: the limits of the two parsers (see the feature LINE_NUMBERS).
+PK_LINE = {"ALTAIR_BASIC_1_0_core": (0, 32759), "ALTAIR_BASIC_2_0_8K_layer": (0, 65529)}
+# Exponent of FLOAT32: 8 bits, binary, range read from the layout (1.0 signed byte; 2.0 excess 80H, 00H = zero).
+EXPONENT = {"ALTAIR_BASIC_1_0_core": dict(exponent_bits=8, exponent_min=-128, exponent_max=127),
+            "ALTAIR_BASIC_2_0_8K_layer": dict(exponent_bits=8, exponent_min=-127, exponent_max=127)}
+VK_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FORMAL_PARAMETER": "FORMAL_PARAMETER", "USER_FUNCTION": "USER_FUNCTION"}
 # Conversion functions: {(layer, entry): (from standard type, to standard type, mode, note)}; standard ids: INTEGER 3, SINGLE 6,
 # STRING_DYNAMIC 9. Evidence INFERRED.
 CONVERSIONS = {
@@ -1161,7 +1182,8 @@ def gen_layer(spec, st, counter, w):
         op, old = opx(type_id.get(code))
         w(row("data_type", dict(id=counter["dt"], layer_id=lid, code=code, name=name, suffix=suffix,
                                 type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, precision=prec, bytes=nbytes,
-                                notes=notes, operation=op, redefines_id=old, **DT_FORMAL.get(code, {}))))
+                                notes=notes, operation=op, redefines_id=old, **DT_FORMAL.get(code, {}),
+                                **(EXPONENT[spec["layer"]["code"]] if code == "FLOAT32" else {}))))
         type_id[code] = counter["dt"]
     for code, name, dtype, dims, rule, pattern, maxlen, sig, examples, notes in spec["variable_kinds"]:
         counter["vk"] += 1
@@ -1180,7 +1202,10 @@ def gen_layer(spec, st, counter, w):
     for code, name, nature, cls, vkind, notes in spec["parameter_kinds"]:
         counter["pk"] += 1
         op, old = opx(pkind_id.get(code))
+        lim = PK_LINE.get(spec["layer"]["code"]) if code == "LINE_NUMBER" else None
         w(row("parameter_kind", dict(id=counter["pk"], layer_id=lid, code=code, name=name, nature=nature,
+                                     is_line_number=1 if lim else 0, minimum=lim[0] if lim else None,
+                                     maximum=lim[1] if lim else None,
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
                                      variable_kind_id=vkind_id[vkind] if vkind else None, notes=notes,
                                      operation=op, redefines_id=old)))
@@ -1225,6 +1250,20 @@ def gen_layer(spec, st, counter, w):
     for kind, status, notes in spec.get("machine_tables", []):
         w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
           f"SELECT id, {MACHINE['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
+    if spec.get("editor"):
+        ed = spec["editor"]
+        w(row("editor_config", dict(id=ID + 8001, layer_id=lid, code=ed["code"], name=ed["name"],
+                                    editor_class=ed["editor_class"], is_default=1, position=1,
+                                    notes=None, operation="ADD")))
+        for n, (part, opcode, key, ktext, notes, page) in enumerate(ed["rows"], start=1):
+            kid = "NULL"
+            if key:
+                kmod = "modifier IS NULL" if key[1] is None else f"modifier = {q(key[1])}"
+                kid = f"(SELECT id FROM key_code WHERE layer_id = {lid} AND key = {q(key[0])} AND {kmod})"
+            w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, key_text, notes, "
+              f"evidence, source_id, page) SELECT {ID + 8100 + n}, {ID + 8001}, {q(part)}, o.id, {n}, {kid}, "
+              f"{q(ktext)}, {q(notes)}, {q(EVIDENCE)}, {ID + 1}, {q(page)} FROM editor_operation o "
+              f"WHERE o.code = {q(opcode)};")
     w("")
 
     error_id = st["error_id"]
@@ -1482,9 +1521,7 @@ VARIABLE_KINDS2 = [
      "is evaluated [6]."),
     ("USER_FUNCTION", "User function", "FLOAT32", 0, "FN followed by a letter and an optional letter or digit",
      r"^FN[A-Z][A-Z0-9]?$", None, 2, "FNA, FNB2",
-     "Defined by DEF and kept in the area of the simple variables, 6 bytes like a variable. In the code the name "
-     "seems to be encoded like that of a numeric variable (the ORI 80H at 0C42H is overwritten before use): whether FNA "
-     "and the variable A share the same slot is da verificare."),
+     "The name of a function defined by DEF FN [6]."),
 ]
 ARRAY_LAYOUT2 = [(None, [
     ("Second character", 0, 1, None, "As in the simple variables; bit 7 set for a string array."),
@@ -1513,8 +1550,7 @@ VARIABLE_LAYOUTS2 = {
 }
 PARAMETER_KINDS2 = [
     ("LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None,
-     "Digits only (not an expression), 0 to 65529: a larger number gives SN (limit 6552 before the last digit, routine "
-     "at 067EH)."),
+     "Digits only, not an expression. A larger number gives SN [6] (limit 6552 before the last digit, routine at 067EH)."),
     ("INT_EXPR", "Integer expression", "EXPRESSION", "NUMERIC", None,
      "A numeric expression converted to an integer (rounded down). The limits depend on the routine: 0-32767 for "
      "addresses (0665H), 0-255 for bytes (1037H); outside them FC."),
@@ -1581,6 +1617,11 @@ FEATURES2 = [
      "Any length from 0 to 255 in the string space, whose size is set at cold start ({{STRING SPACE}}, 200 bytes by default); "
      "garbage collection when it is full."),
     ("STRING_TERMINATOR", "None", False, "A string variable holds a 4-byte descriptor with the length, so no character ends the string [6][8]."),
+    ("MAX_ARRAY_DIMENSIONS", "255", False, "The number of dimensions is kept in one byte; no other limit seen in the code [6]."),
+    ("STRINGS_AS_ARRAYS", "No", False, "A string is a 4-byte descriptor, not an array of characters [6]."),
+    ("SHARED_NAME_SPACE", "No", False, "Arrays and simple variables with the same name are separate [6]. Whether a user function and a variable share a slot is da verificare."),
+    ("FORMAL_PARAMETER_SCOPE", "Local", False, "The formal parameter holds the value of the call only while the function is evaluated [6]."),
+    ("LINE_MAX_CHARS", "71 characters", False, "The whole typed line is counted, line number included (input routine at 048BH [6]). From the 72nd character on the bell rings and the character is not stored."),
     ("FOR_NESTING_CHECK", "Yes", False,
      "NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none."),
     ("FOR_REENTRY", "Restarts the loop", False,
@@ -2116,6 +2157,7 @@ def tty_key_rows2(layer_id, machine_id):
 
 
 LAYER_TABLES2 = [
+    ("EDITING", "COMPLETE", "Same as 1.0: no editor; read in the input routine [6]."),
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [6]."),
     ("CHARACTER_CODES", "COMPLETE", "Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, [[CTRL]] + [[C]] and "
                                     "[[CTRL]] + [[O]] have a role [6]."),

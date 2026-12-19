@@ -130,23 +130,11 @@ THERMAL_COMMANDS = [
      "INFERRED", SRC_THERMAL, None, None, None, None, ["CALL", "(@C040,11)"]),
 ]
 
-# keys of the screen editor (manual p. 52): code as the keyboard sends it, effect. CNTL-R and CNTL-S are the keyboard codes $8C and $87
+# keys of the screen editor that are not editing (manual p. 52); the editing keys are in data/comx35_zzzzzediting.py. Code as the keyboard sends it, effect. CNTL-R and CNTL-S are the keyboard codes $8C and $87
 # (manual A.2, "read from the keyboard"), not letter - 64; CNTL-I is 9 by the CNTL rule (not in A.2; INFERRED).
 SB_KEYS = [
-    (4, "Delete the character at the cursor and shift the rest of the line left."),
-    (5, "Move the cursor to the end of the current line."),
-    (9, "Insert a space at the cursor and shift the rest of the line right."),
-    (140, "Repeat the last line; eight lines are kept in a buffer if a RAM chip is installed on the Superboard."),
     (135, "Clear the screen and put the character size back to normal."),
-    (22, "Paste the content of the copy buffer at the cursor."),
-    (23, "Wipe the current line from the cursor."),
-    (24, "Copy the line of the cursor to the copy buffer (96 characters); on a longer line the cursor goes after the characters copied; "
-          "without a RAM chip the buffer of [[CNTL + R]] is used."),
     (32, "Pause the listing during `LIST` until the next press of the [[SPACE]] bar."),
-    (136, "Moves the cursor up (the manual says only 'joystick: move cursor'; the codes are those of the joystick keys)."),
-    (137, "Moves the cursor right."),
-    (138, "Moves the cursor down."),
-    (139, "Moves the cursor left."),
 ]
 
 # code, name, description, lifetime, initial value

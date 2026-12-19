@@ -6,8 +6,8 @@
 <title>Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -52,7 +52,7 @@
 <div class="bar-group"><span class="bar-label">Codes</span><a class="missing" href="#characters" data-panel title="Not entered yet">Character codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
   <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1087</small></a></div>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1094</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -1091,16 +1091,28 @@
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Floating point</td><td></td>
-      <td>real</td>
-      <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>4 bytes: exponent in excess 80H (00H = zero), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^(exponent - 80H). The layout of 1.0 with a biased exponent instead of a signed one; not MBF. Examples: 81 40 00 00 = 1, 7F 80 00 00 = -0.5, 80 58 B9 0C = LN 2 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
-  <tr><td>String</td><td><code>$</code></td>
-      <td>string</td>
+  <tr><td>Single precision</td>
+      <td>Real</td>
+      <td></td>
+      <td class="num">32</td>
+      <td class="nowrap">-1.70141E38 to 1.70141E38</td>
+      <td>24 bits</td>
+      <td>8 bits, -127 to 127</td>
+      <td>binary, floating</td>
+      <td>yes</td>
+      <td>4 bytes: exponent in excess 80H (00H = zero), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^(exponent - 80H). The layout of 1.0 with a biased exponent instead of a signed one; not MBF. Examples: 81 40 00 00 = 1, 7F 80 00 00 = -0.5, 80 58 B9 0C = LN 2 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+  <tr><td>String of dynamic length</td>
+      <td>Character string</td>
+      <td><code>$</code></td>
+      <td class="num"></td>
       <td class="nowrap"></td>
-      <td>0 to 255 characters</td><td class="num">4</td><td>Kept as a 4-byte descriptor (length, unused byte, address of the characters); the characters are in the string space (set at cold start by <samp class="answer">STRING SPACE</samp>, 200 bytes by default) or in the program text for a literal. Longer than 255: LS.</td></tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Kept as a 4-byte descriptor (length, unused byte, address of the characters); the characters are in the string space (set at cold start by <samp class="answer">STRING SPACE</samp>, 200 bytes by default) or in the program text for a literal. Longer than 255: LS.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1109,50 +1121,57 @@
 <dialog class="panel" id="variables" aria-labelledby="variables-title">
   <header><h2 id="variables-title">Variable types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Form</th><th>Role</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Numeric variable</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-first">
+<td rowspan="5"><b>Single precision</b></td>      <td>Scalar</td><td>General</td>
       <td>a letter, optionally followed by a letter or a digit; further letters and digits are read and ignored</td>
       <td></td>
       <td>2</td>
       <td><code>A, B1, XY</code></td>
       <td>Only the first two characters count: names that start with the same two are the same variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
-  <tr><td>Loop control variable</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>Loop control</td>
       <td>same names as the numeric variables</td>
       <td></td>
       <td>2</td>
       <td><code>I, J1</code></td>
       <td>The control variable of FOR and NEXT: a simple numeric variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
-  <tr><td>Numeric array</td><td>Floating point</td><td class="num">255</td>
-      <td>same names as the numeric variables; an element is written with its subscripts in parentheses, separated by commas</td>
-      <td></td>
-      <td>2</td>
-      <td><code>A(5), B1(I,J)</code></td>
-      <td>Any number of dimensions. Without DIM an array is created with 11 elements (0 to 10) in each dimension used; DIM A(n,m) creates (n+1)*(m+1) elements. Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. The number of dimensions is kept in one byte, hence 255 as the maximum; no other limit seen in the code (da verificare).</td></tr>
-  <tr><td>String variable</td><td>String</td><td class="num">0</td>
-      <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored</td>
-      <td></td>
-      <td>2</td>
-      <td><code>A$, N1$</code></td>
-      <td>Bit 7 of the second name byte marks a string variable, so A and A$ are different variables <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0B24H).</td></tr>
-  <tr><td>String array</td><td>String</td><td class="num">255</td>
-      <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored; subscripts in parentheses</td>
-      <td></td>
-      <td>2</td>
-      <td><code>A$(3)</code></td>
-      <td>Elements are 4-byte descriptors.</td></tr>
-  <tr><td>Formal parameter</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>Formal parameter</td>
       <td>same names as the numeric variables</td>
       <td></td>
       <td>2</td>
       <td><code>X, A1</code></td>
       <td>The dummy argument written in DEF FN: a numeric variable that holds the value of the call only while the function is evaluated <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
-  <tr><td>User function</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>User function</td>
       <td>FN followed by a letter and an optional letter or digit</td>
       <td></td>
       <td>2</td>
       <td><code>FNA, FNB2</code></td>
-      <td>Defined by DEF and kept in the area of the simple variables, 6 bytes like a variable. In the code the name seems to be encoded like that of a numeric variable (the ORI 80H at 0C42H is overwritten before use): whether FNA and the variable A share the same slot is da verificare.</td></tr>
+      <td>The name of a function defined by DEF FN <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+  <tr class="grp-next">
+      <td>Array, up to 255 dimensions</td><td>General</td>
+      <td>same names as the numeric variables; an element is written with its subscripts in parentheses, separated by commas</td>
+      <td></td>
+      <td>2</td>
+      <td><code>A(5), B1(I,J)</code></td>
+      <td>Any number of dimensions. Without DIM an array is created with 11 elements (0 to 10) in each dimension used; DIM A(n,m) creates (n+1)*(m+1) elements. Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. The number of dimensions is kept in one byte, hence 255 as the maximum; no other limit seen in the code (da verificare).</td></tr>
+  <tr class="grp-first">
+<td rowspan="2"><b>String of dynamic length</b></td>      <td>Scalar</td><td>General</td>
+      <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored</td>
+      <td></td>
+      <td>2</td>
+      <td><code>A$, N1$</code></td>
+      <td>Bit 7 of the second name byte marks a string variable, so A and A$ are different variables <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0B24H).</td></tr>
+  <tr class="grp-next">
+      <td>Array, up to 255 dimensions</td><td>General</td>
+      <td>a letter, optionally followed by a letter or a digit, then $; further letters and digits are read and ignored; subscripts in parentheses</td>
+      <td></td>
+      <td>2</td>
+      <td><code>A$(3)</code></td>
+      <td>Elements are 4-byte descriptors.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1295,65 +1314,31 @@
 <dialog class="panel" id="parameters" aria-labelledby="parameters-title">
   <header><h2 id="parameters-title">Parameter types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Parameter type</th><th>Accepts</th><th>Limits</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Numeric literal</td><td>literal</td>
-      <td>numeric</td>
-      <td>Digits with an optional point and an exponent E with an optional sign.</td></tr>
-  <tr><td>String literal</td><td>literal</td>
-      <td>string</td>
-      <td>Enclosed in quotes; only in PRINT.</td></tr>
-  <tr><td>Numeric expression</td><td>expression</td>
-      <td>numeric</td>
-      <td></td></tr>
-  <tr><td>Numeric variable name</td><td>variable</td>
-      <td>numeric variable</td>
-      <td></td></tr>
-  <tr><td>Array name</td><td>array name</td>
-      <td>numeric array</td>
-      <td></td></tr>
-  <tr><td>Array element</td><td>array element</td>
-      <td>numeric array</td>
-      <td>E.g. A(3).</td></tr>
-  <tr><td>Free text</td><td>free text</td>
-      <td></td>
-      <td></td></tr>
-  <tr><td>Statement</td><td>statement</td>
-      <td></td>
-      <td></td></tr>
-  <tr><td>Loop control variable name</td><td>variable</td>
-      <td>loop control variable</td>
-      <td></td></tr>
-  <tr><td>Line number</td><td>literal</td>
-      <td>numeric</td>
-      <td>Digits only (not an expression), 0 to 65529: a larger number gives SN (limit 6552 before the last digit, routine at 067EH).</td></tr>
-  <tr><td>Integer expression</td><td>expression</td>
-      <td>numeric</td>
-      <td>A numeric expression converted to an integer (rounded down). The limits depend on the routine: 0-32767 for addresses (0665H), 0-255 for bytes (1037H); outside them FC.</td></tr>
-  <tr><td>String expression</td><td>expression</td>
-      <td>string</td>
-      <td></td></tr>
-  <tr><td>String variable name</td><td>variable</td>
-      <td>string variable</td>
-      <td></td></tr>
-  <tr><td>String array element</td><td>array element</td>
-      <td>string array</td>
-      <td>E.g. A$(2).</td></tr>
-  <tr><td>String array name</td><td>array name</td>
-      <td>string array</td>
-      <td></td></tr>
-  <tr><td>Expression</td><td>expression</td>
-      <td>any</td>
-      <td>Numeric or string expression.</td></tr>
-  <tr><td>Function name</td><td>function name</td>
-      <td></td>
-      <td>The letters after FN.</td></tr>
-  <tr><td>Formal parameter name</td><td>variable</td>
-      <td>formal parameter</td>
-      <td></td></tr>
-  <tr><td>Data item</td><td>literal</td>
-      <td>any</td>
-      <td>A number, or a string, with or without quotes (without quotes it ends at a comma or a colon).</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Expressions</b></td></tr>
+  <tr><td>Numeric expression</td><td>Any numeric type</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Integer expression</td><td>Any numeric type</td><td class="nowrap"></td><td>A numeric expression converted to an integer (rounded down). The limits depend on the routine: 0-32767 for addresses (0665H), 0-255 for bytes (1037H); outside them FC.</td></tr>
+  <tr><td>String expression</td><td>Any string type</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Expression</td><td>Any type</td><td class="nowrap"></td><td>Numeric or string expression.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Literals</b></td></tr>
+  <tr><td>Numeric literal</td><td>Any numeric type</td><td class="nowrap"></td><td>Digits with an optional point and an exponent E with an optional sign.</td></tr>
+  <tr><td>String literal</td><td>Any string type</td><td class="nowrap"></td><td>Enclosed in quotes; only in PRINT.</td></tr>
+  <tr><td>Data item</td><td>Any type</td><td class="nowrap"></td><td>A number, or a string, with or without quotes (without quotes it ends at a comma or a colon).</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Variable names</b></td></tr>
+  <tr><td>Numeric variable name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Array name</td><td>Array, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Array element</td><td>Array element, single precision</td><td class="nowrap"></td><td>E.g. A(3).</td></tr>
+  <tr><td>Loop control variable name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>String variable name</td><td>Scalar, string of dynamic length</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>String array element</td><td>Array element, string of dynamic length</td><td class="nowrap"></td><td>E.g. A$(2).</td></tr>
+  <tr><td>String array name</td><td>Array, string of dynamic length</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Formal parameter name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Specialised</b></td></tr>
+  <tr><td>Free text</td><td>Text</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Statement</td><td>A statement</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Line number</td><td>Any numeric type</td><td class="nowrap">0 to 65529</td><td>Digits only, not an expression. A larger number gives SN <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (limit 6552 before the last digit, routine at 067EH).</td></tr>
+  <tr><td>Function name</td><td>A function name</td><td class="nowrap"></td><td>The letters after FN.</td></tr>
   </tbody>
 </table>
 </div>
@@ -1407,7 +1392,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>29 to verify.</p><table class="features">
+  <div class="panel-body"><p>1 not entered yet. 35 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1426,6 +1411,14 @@
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
       <td>A statement that does not start with a token is an assignment.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
+  <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
+      <td><code>71 characters</code> <span class="tag warning">to verify</span></td>
+      <td>The whole typed line is counted, line number included (input routine at 048BH <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>). From the 72nd character on the bell rings and the character is not stored.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Truth values</th></tr>
@@ -1508,6 +1501,14 @@
       <td><code>0</code> <span class="tag warning">to verify</span></td>
       <td>DIM A(n) creates A(0) to A(n).</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
+  <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
+      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
+      <td>An array of up to 11 elements (0 to 10) exists without DIM <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+<td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
+  <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
+      <td><code>255</code> <span class="tag warning">to verify</span></td>
+      <td>The number of dimensions is kept in one byte; no other limit seen in the code <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Strings</th></tr>
@@ -1518,6 +1519,10 @@
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
       <td><code>None</code> <span class="tag warning">to verify</span></td>
       <td>A string variable holds a 4-byte descriptor with the length, so no character ends the string <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a><a class="ref" href="../machines/ALTAIR_8800.html#source-8">[8]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - memory layout and language (BASIC_8K_Ver_2-0_memory_map.md)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A string is a 4-byte descriptor, not an array of characters <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
@@ -1556,6 +1561,17 @@
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
       <td>One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode.</td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
+  <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Whether a user function and a variable share a slot is da verificare.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">User functions</th></tr>
+  <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
+      <td><code>Local</code> <span class="tag warning">to verify</span></td>
+      <td>The formal parameter holds the value of the call only while the function is evaluated <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -2050,6 +2066,12 @@
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+  <tr><td rowspan="2">Editing</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>No editor: a line is corrected while it is typed and modified by retyping it; read in the input routine <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+  <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
+      <td class="st-complete">complete</td>
+      <td>Same as 1.0: no editor; read in the input routine <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -2058,8 +2080,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
-<script src="../static/dialect.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
+<script src="../static/dialect.js?v=1797705121"></script>
 </body>
 </html>

@@ -6,8 +6,8 @@
 <title>Diagnostics · COMX BASIC V1.00 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -45,21 +45,21 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">1</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">106</td></tr>
+      <td class="num">105</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">154</td></tr>
+      <td class="num">198</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
-      <td class="num">74</td></tr>
+      <td class="num">72</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">538</td></tr>
+      <td class="num">533</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
-      <td class="num">24</td></tr>
+      <td class="num">31</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
-      <td class="num">5</td></tr>
+      <td class="num">6</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">14</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">916</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">960</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -69,8 +69,8 @@
   <p class="note">COMX-35 BASIC V1.00</p>
 </div>
 
-<h2 id="examples">Examples <small>106</small></h2>
-<h3>Examples to verify <small>106</small></h3>
+<h2 id="examples">Examples <small>105</small></h2>
+<h3>Examples to verify <small>105</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -165,39 +165,30 @@ PRINT 12</code></td></tr>
       <td>Computed branch</td>
       <td><code class="diag-code">GOTO 100*(A-B)</code></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
-      <td>Several statements after the condition <small>(String comparison)</small></td>
+      <td>Several statements after the condition <small>(Condition)</small></td>
       <td><code class="diag-code">IF A$ = &#34;LIST&#34; LET B=3 : GOTO 100</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
-      <td>Compare two numbers <small>(Numeric comparison)</small></td>
-      <td><code class="diag-code">10 IF 1&lt;2 THEN PRINT &#34;YES&#34;
-RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a></td>
       <td>Read a number <small>(Numeric variables)</small></td>
       <td><code class="diag-code">10 INPUT A
 20 PRINT A</code></td></tr>
-  <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a></td>
-      <td>Input a string <small>(String variable)</small></td>
-      <td><code class="diag-code">10 INPUT &#34;NAME&#34; A$
-20 PRINT A$
-RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
       <td>Hexadecimal and decimal values <small>(Numeric)</small></td>
       <td><code class="diag-code">LET B=#F8: C=@1F3</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
-      <td>Assign a string <small>(String)</small></td>
-      <td><code class="diag-code">10 LET A$=&#34;HELLO&#34;
+      <td>Input a string <small>(Numeric)</small></td>
+      <td><code class="diag-code">10 INPUT &#34;NAME&#34; A$
 20 PRINT A$
 RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
       <td>List a range <small>(Between two lines)</small></td>
       <td><code class="diag-code">LIST 10,30</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
-      <td>List the whole program <small>(Whole program)</small></td>
+      <td>List the whole program <small>(From a line)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
-      <td>List from line 20 <small>(From a line)</small></td>
+      <td>List from line 20 <small>(Between two lines)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 LIST 20</code></td></tr>
@@ -221,6 +212,11 @@ LIST 20</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
       <td>With hexadecimal values</td>
       <td><code class="diag-code">POKE (@1F23, #FF)</code></td></tr>
+  <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
+      <td>Assign a string</td>
+      <td><code class="diag-code">10 LET A$=&#34;HELLO&#34;
+20 PRINT A$
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/POUT-501086.html">POUT</a></td>
       <td>Without the card</td>
       <td><code class="diag-code">POUT</code></td></tr>
@@ -264,16 +260,10 @@ PRINT SIN(0)</code></td></tr>
       <td><code class="diag-code">10 PRINT 1
 RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
-      <td>Run from line 20 <small>(From a line)</small></td>
+      <td>Run from line 20 <small>(With converted branches)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 RUN 20</code></td></tr>
-  <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
-      <td>Run with converted branches <small>(With converted branches)</small></td>
-      <td><code class="diag-code">10 GOTO 30
-20 PRINT &#34;A&#34;
-30 PRINT &#34;B&#34;
-RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/SCREEN-501092.html">SCREEN</a></td>
       <td>Select the background</td>
       <td><code class="diag-code">SCREEN(2)</code></td></tr>
@@ -295,6 +285,12 @@ RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
       <td>Trace on</td>
       <td><code class="diag-code">TRACE 1</code></td></tr>
+  <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
+      <td>Run with converted branches</td>
+      <td><code class="diag-code">10 GOTO 30
+20 PRINT &#34;A&#34;
+30 PRINT &#34;B&#34;
+RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>
       <td>Volume 10</td>
       <td><code class="diag-code">VOLUME(10)</code></td></tr>
@@ -451,12 +447,16 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>154</small></h2>
-<h3>Errors of the entries to verify <small>127</small></h3>
+<h2 id="errors">Errors <small>198</small></h2>
+<h3>Errors of the entries to verify <small>173</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
+    <tr><td class="name" rowspan="1"><a href="../entries/CALL-501077.html">CALL</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>CALL</code> or <code>CALL "A"</code> (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CLD-501012.html">CLD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -505,11 +505,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>last · <code class="par">last</code></small></td>
         <td></td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/DEFUS-501024.html">DEFUS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or no argument (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DEG-501025.html">DEG</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>An argument after the statement, as in <code>DEG 1</code> (TESTED on the Emma 02).</td></tr>
-    <tr><td class="name" rowspan="3"><a href="../entries/DIM-501027.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>ERR CODE 2</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/DIM-501027.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>ERR CODE 2</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Array out of range or not dimensioned.</td></tr>
@@ -517,18 +521,30 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Dimension error (for instance a second DIM). Not raised by <code>DIM B(5)</code> done twice (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A name of more than one letter, as <code>DIM AB(2)</code> or <code>DIM A1(2)</code> (TESTED on the Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">3 <code>ERR CODE 3</code></a></td>
         <td><small>parameter</small></td>
         <td><small>array · <code class="par">array</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/DLOAD-501083.html">DLOAD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">57 <code>ERR CODE 57</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/DLOAD-501083.html">DLOAD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">57 <code>ERR CODE 57</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The file is not a BASIC program.</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">58 <code>ERR CODE 58</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>The tape was written by PSAVE (the machine gives 58, not 57) (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DOS-501085.html">DOS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">62 <code>ERR CODE 62</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>ROM or ROM card not present.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/DSAVE-501082.html">DSAVE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>DSAVE 1</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/EOD-501016.html">EOD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -597,25 +613,21 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>line · <code class="par">line</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="5"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">16 <code>ERR CODE 16</code></a></td>
+    <tr><td class="name" rowspan="4"><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">16 <code>ERR CODE 16</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">left</code> (String comparison)</small></td>
+        <td><small><code class="par">condition</code> (Condition)</small></td>
         <td>A relational operator other than = or &lt;&gt; is used with strings, or the operator is not acceptable.</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">47 <code>ERR CODE 47</code></a></td>
         <td><small>manual</small></td>
-        <td><small> (Numeric comparison)</small></td>
+        <td><small> (Condition)</small></td>
         <td>Unacceptable operation in the IF statement. Not raised by <code>IF 1=1 REM</code> (TESTED on the Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
         <td><small>manual</small></td>
-        <td><small><code class="par">left</code> (String comparison)</small></td>
+        <td><small><code class="par">condition</code> (Condition)</small></td>
         <td>A string variable of the condition has not been set (TESTED on the Emma 02: <code>IF A$ = "LIST" LET B=3 : GOTO 100</code> with A$ not set).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">16 <code>ERR CODE 16</code></a></td>
         <td><small>parameter</small></td>
-        <td><small>left · <code class="par">left</code> (Numeric comparison)</small></td>
-        <td></td></tr>
-    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">16 <code>ERR CODE 16</code></a></td>
-        <td><small>parameter</small></td>
-        <td><small>left · <code class="par">left</code> (String comparison)</small></td>
+        <td><small>condition · <code class="par">condition</code> (Condition)</small></td>
         <td></td></tr>
     <tr><td class="name" rowspan="5"><a href="../entries/INPUT-501033.html">INPUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">17 <code>ERR CODE 17</code></a></td>
         <td><small>manual</small></td>
@@ -628,7 +640,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">33 <code>ERR CODE 33</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">variable</code> (String variable)</small></td>
-        <td>No such string found in the INPUT statement.</td></tr>
+        <td>No such string found in the INPUT statement. Not raised by an empty answer to <code>INPUT A$</code>: it is accepted and LEN gives 0 (TESTED on the Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">19 <code>ERR CODE 19</code></a></td>
         <td><small>parameter</small></td>
         <td><small>variable · <code class="par">variable</code> (Numeric variables)</small></td>
@@ -637,7 +649,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>variable · <code class="par">variable</code> (String variable)</small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="9"><a href="../entries/LET-501034.html">LET</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">21 <code>ERR CODE 21</code></a></td>
+    <tr><td class="name" rowspan="11"><a href="../entries/LET-501034.html">LET</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">21 <code>ERR CODE 21</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
         <td>Syntax error in the assignment.</td></tr>
@@ -661,6 +673,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
         <td>A floating point number above 1.7E38, as 1.8E38 (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numeric)</small></td>
+        <td><code>A$=5</code> (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numeric)</small></td>
+        <td><code>LET A=""</code> (TESTED on the Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>ERR CODE 2</code></a></td>
         <td><small>parameter</small></td>
         <td><small>subscript_1 · <code class="par">subscript_1</code> (Numeric)</small></td>
@@ -717,10 +737,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>address · <code class="par">address</code></small></td>
         <td></td></tr>
-    <tr><td class="name" rowspan="1"><a href="../entries/POUT-501086.html">POUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">62 <code>ERR CODE 62</code></a></td>
+    <tr><td class="name" rowspan="2"><a href="../entries/POUT-501086.html">POUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">62 <code>ERR CODE 62</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>ROM or ROM card not present.</td></tr>
+        <td>ROM or ROM card not present. Not raised with no printer: error 21 comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">21 <code>ERR CODE 21</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No printer connected (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/PRINT-501001.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">item</code></small></td>
@@ -733,6 +757,10 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>item · <code class="par">item</code></small></td>
         <td></td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/PSAVE-501080.html">PSAVE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>PSAVE 1</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/RAD-501026.html">RAD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -809,6 +837,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>frequency · <code class="par">frequency</code></small></td>
         <td></td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/TOUT-501084.html">TOUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>TOUT "A"</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/TRACE-501023.html">TRACE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or no argument (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">70 <code>ERR CODE 70</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">level</code></small></td>
@@ -825,6 +861,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>time · <code class="par">time</code></small></td>
         <td></td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/ABS-501036.html">ABS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No parentheses or two arguments (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/ASC-501052.html">ASC</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">1 <code>ERR CODE 1</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -857,6 +901,18 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Argument too large to convert.</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/FNUM-501046.html">FNUM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text, an empty string or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>FNUM(1E38)</code> (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/FVAL-501054.html">FVAL</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">17 <code>ERR CODE 17</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -869,10 +925,22 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td><code>FVAL("1")</code> (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/INT-501044.html">INT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No parentheses (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/INUM-501045.html">INUM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>The number is too large for an integer.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/KEY-501060.html">KEY</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>An argument after KEY: the value 0 is printed and then the error comes (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/LEN-501055.html">LEN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">20 <code>ERR CODE 20</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">string</code></small></td>
@@ -897,6 +965,10 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Argument too large to convert. Not raised for <code>LOG(1E38)</code>: the machine prints 87.4982 (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/MEM-501059.html">MEM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>An argument after MEM: the value is printed and then the error comes (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/MIDS-501056.html">MID$</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">25 <code>ERR CODE 25</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">string</code></small></td>
@@ -913,6 +985,38 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>parameter</small></td>
         <td><small>expr_2 · <code class="par">expr_2</code></small></td>
         <td></td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/PEEK-501050.html">PEEK</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/PI-501048.html">PI</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>An argument after PI: the value is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/RND-501049.html">RND</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">8 <code>ERR CODE 8</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Random fraction)</small></td>
+        <td><code>RND(0)</code> (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Random fraction)</small></td>
+        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Random fraction)</small></td>
+        <td><code>RND(1E38)</code> (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/SGN-501037.html">SGN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>No parentheses (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/SIN-501038.html">SIN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -929,6 +1033,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>A negative argument (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/USR-501051.html">USR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>PRINT USR</code> with no argument (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>PRINT USR("A")</code> (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lparen-rparen-501076.html">( )</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">28 <code>ERR CODE 28</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -953,6 +1065,74 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>Division by zero (TESTED on the Emma 02: <code>PRINT 1/0</code> with no printer on the screen shows ERR CODE 8).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/lt-501073.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/lt-eq-501075.html">&lt;=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/eq-501070.html">=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/gt-501072.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/gt-eq-501074.html">&gt;=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Numbers)</small></td>
+        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="2"><a href="../entries/AND-501066.html">AND</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A text operand, as <code>"A" AND 1</code>: the text is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>A missing first operand, as <code>AND 1</code> (TESTED on the Emma 02).</td></tr>
+    <tr><td class="name" rowspan="3"><a href="../entries/NOT-501069.html">NOT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>NOT</code> with no parentheses, as <code>NOT 0</code> (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>NOT("A")</code>, <code>NOT("")</code> or <code>NOT()</code> (TESTED on the Emma 02).</td></tr>
+    <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td><code>NOT(1E38)</code> or <code>NOT(-1E38)</code> (TESTED on the Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/OR-501067.html">OR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -967,7 +1147,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
         <td><code>0^-1</code> (TESTED on the Emma 02).</td></tr>
   </tbody>
 </table>
-<h3>Errors of the dialect that no entry uses <small>27</small></h3>
+<h3>Errors of the dialect that no entry uses <small>25</small></h3>
 
 <table>
   <thead><tr><th class="num">No.</th><th>Message</th><th>Code</th><th>Description</th></tr></thead>
@@ -975,9 +1155,6 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="num">0</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 0</code></a></td>
       <td><small>E00</small></td><td>Program HALTED by USER</td></tr>
-  <tr><td class="num">5</td>
-      <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 5</code></a></td>
-      <td><small>E05</small></td><td>PARENTHESES missing in ARGUMENT</td></tr>
   <tr><td class="num">7</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 7</code></a></td>
       <td><small>E07</small></td><td>MIXED MODE calculation encountered</td></tr>
@@ -1035,9 +1212,6 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="num">56</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 56</code></a></td>
       <td><small>E56</small></td><td>TAPE WRITE error</td></tr>
-  <tr><td class="num">58</td>
-      <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 58</code></a></td>
-      <td><small>E58</small></td><td>FILE is not BASIC data</td></tr>
   <tr><td class="num">59</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 59</code></a></td>
       <td><small>E59</small></td><td>Reserved: the manual gives no meaning. The ROM raises it in LET (helper called by the handler at $2500, INFERRED).</td></tr>
@@ -1056,8 +1230,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="syntax">Syntax <small>74</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>71</small></h3>
+<h2 id="syntax">Syntax <small>72</small></h2>
+<h3>Manual syntax different from the rebuilt one <small>69</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
@@ -1092,10 +1266,6 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB expr</code></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-501002.html">GOTO</a></td>
       <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(Numeric comparison)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span> <span class="meta">|</span> <span class="kw">&gt;</span> <span class="meta">|</span> <span class="kw">&lt;</span> <span class="meta">|</span> <span class="kw">&gt;=</span> <span class="meta">|</span> <span class="kw">&lt;=</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">statement</span></code></td><td><code>IF expr relop expr [THEN] statement</code></td></tr>
-  <tr><td class="name"><a href="../entries/IF-THEN-501010.html">IF...THEN</a> <small>(String comparison)</small></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">left</span> <span class="meta">&lt;</span><span class="kw">=</span> <span class="meta">|</span> <span class="kw">&lt;&gt;</span><span class="meta">&gt;</span> <span class="par">right</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">statement</span></code></td><td><code>IF sexpr (= | &lt;&gt;) sexpr [THEN] statement</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></td>
       <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT var [, var] ...</code></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></td>
@@ -1217,20 +1387,20 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>538</small></h2>
+<h2 id="evidence">Evidence <small>533</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">124</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">124</td></tr>
+<td class="num">120</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">120</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num">19</td><td class="num hot">5</td><td class="num"></td><td class="num"></td>      <td class="num">24</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num">18</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">18</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">91</td><td class="num hot">14</td><td class="num"></td><td class="num"></td>      <td class="num">105</td></tr>
+<td class="num">90</td><td class="num hot">14</td><td class="num"></td><td class="num"></td>      <td class="num">104</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
 <td class="num">244</td><td class="num hot">12</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
@@ -1245,7 +1415,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>124 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>120 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · address</a></li>
@@ -1269,12 +1439,8 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FORMAT-501018.html">FORMAT · size</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB · line</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison) · statement</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison) · statement</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN · condition</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN · statement</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables) · variable</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · prompt</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · variable</a></li>
@@ -1423,7 +1589,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 7</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 8</a></li>
 </ul>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>105 not tested</small></h3>
+<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>104 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CALL-501077.html">CALL</a></li>
@@ -1461,8 +1627,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (Numeric comparison)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN (String comparison)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable)</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric)</a></li>
@@ -1568,17 +1733,21 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3 id="ev-control_structure">Loops and subroutines in memory <small>0 not tested</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="features">Features <small>24</small></h2>
-<h3>Missing answers <small>0</small></h3>
-<p class="nothing">Nothing left</p>
-<h3>Answers to verify <small>24</small></h3>
+<h2 id="features">Features <small>31</small></h2>
+<h3>Missing answers <small>4</small></h3>
+
+<table>
+  <thead><tr><th>Section</th><th>Feature</th></tr></thead>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Maximum length of a program line, in characters</a></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Maximum length of a program line, in tokens</a></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Scalars, arrays and user functions share the name space</a></td></tr><tr><td><small>User functions</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Scope of the formal parameters of a user function</a></td></tr></tbody>
+</table>
+<h3>Answers to verify <small>27</small></h3>
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Range of line numbers</a></td><td><code>Up to 65534</code> <small>The line number is a 16-bit integer (section 4.2 of the technical manual <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations</span></a>); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>The colon separates statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Statement separator</a></td><td><code>:</code> <small>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">LET keyword</a></td><td><code>Optional</code> <small>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a true comparison</a></td><td><code>TRUE</code> <small>Expressions with relational operators are evaluated to true or false rather than to a numeric value <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a false comparison</a></td><td><code>FALSE</code> <small>Same as TRUE_VALUE.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">How a value used as a condition is read</a></td><td><code>Only comparisons</code> <small>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (INT); INUM rounds</code> <small>INT returns the integer part and stays floating point <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>The test is made at NEXT <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>, so the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>The variable can be modified at any time during the loop <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR var = expr TO expr [STEP expr].</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>Without a name NEXT returns to the last FOR; with a name it must match (error 26) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit</code> <small>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>A comma moves to the next multiple-of-8 column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>TAB (expr) in PRINT moves the cursor to any column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the zones of the comma are fixed.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>As deep as memory allows (the stack grows) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Type of a simple numeric variable at start</a></td><td><code>Floating point</code> <small>Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x).</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Declaring the type of the variables</a></td><td><code>By initial letter (DEFxxx)</code> <small>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Operations between different numeric types</a></td><td><code>Error</code> <small>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</small></td></tr></tbody>
+  <tbody><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Range of line numbers</a></td><td><code>Up to 65534</code> <small>The line number is a 16-bit integer (section 4.2 of the technical manual <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations</span></a>); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Multiple statements per line</a></td><td><code>Yes</code> <small>The colon separates statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Statement separator</a></td><td><code>:</code> <small>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</small></td></tr><tr><td><small>Program lines and statements</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">LET keyword</a></td><td><code>Optional</code> <small>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a true comparison</a></td><td><code>TRUE</code> <small>Expressions with relational operators are evaluated to true or false rather than to a numeric value <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value produced by a false comparison</a></td><td><code>FALSE</code> <small>Same as TRUE_VALUE.</small></td></tr><tr><td><small>Truth values</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">How a value used as a condition is read</a></td><td><code>Only comparisons</code> <small>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Numbers</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Conversion of non-integer values to integers</a></td><td><code>Truncation (INT); INUM rounds</code> <small>INT returns the integer part and stays floating point <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The body of a FOR loop is always executed at least once</a></td><td><code>Yes</code> <small>The test is made at NEXT <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>, so the body always runs once.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The loop variable can be changed inside the loop</a></td><td><code>Yes</code> <small>The variable can be modified at any time during the loop <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">FOR has a STEP</a></td><td><code>Yes</code> <small>FOR var = expr TO expr [STEP expr].</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">The variable after NEXT</a></td><td><code>Optional</code> <small>Without a name NEXT returns to the last FOR; with a name it must match (error 26) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">When the limit (and the step) are evaluated</a></td><td><code>Once, at FOR</code> <small>INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further.</small></td></tr><tr><td><small>FOR loops</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Value of the loop variable after the last iteration</a></td><td><code>The first value past the limit</code> <small>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Keyboard</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Modal keyboard for entering keywords</a></td><td><code>No</code> <small>The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Width of the fixed tabulation zones</a></td><td><code>8 columns</code> <small>A comma moves to the next multiple-of-8 column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Screen output</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Variable tab stops</a></td><td><code>Yes</code> <small>TAB (expr) in PRINT moves the cursor to any column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the zones of the comma are fixed.</small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">DIM requirement of arrays</a></td><td><code>Always</code> <small>Numeric arrays must be dimensioned with DIM before use. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a> String arrays need no DIM: each element exists when it is generated. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a></small></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Maximum array dimensions</a></td><td><code>2</code> <small>One or two dimensions, each of size 1 to 255. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a></small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Strings as arrays of characters</a></td><td><code>No</code> <small>A$ is the same as A$(0): the argument selects a string, not a character of it. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a> To verify by tests.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Nested subroutine calls</a></td><td><code>Yes</code> <small>As deep as memory allows (the stack grows) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></td></tr><tr><td><small>Subroutines</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">A subroutine can call itself</a></td><td><code>Yes</code> <small>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>One token each</code> <small>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>No</code> <small>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Type of a simple numeric variable at start</a></td><td><code>Floating point</code> <small>Every variable letter starts as floating point; DEFINT makes the letters A..var integer. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.9</span></a></small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Declaring the type of the variables</a></td><td><code>By initial letter (DEFxxx)</code> <small>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</small></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/COMX35_BASIC_V100.html#features">Operations between different numeric types</a></td><td><code>Error</code> <small>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</small></td></tr></tbody>
 </table>
 
-<h2 id="tables">Tables <small>5</small></h2>
+<h2 id="tables">Tables <small>6</small></h2>
 <h3>To do or partial <small>5</small></h3>
 
 <table>
@@ -1590,9 +1759,9 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><span class="tag warning">partial</span></td><td>The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words).</td></tr><tr><td><a href="../dialects/COMX35_BASIC_V100.html#tables">Structures in memory</a></td><td>COMX-35 BASIC V1.00</td>
       <td><span class="tag warning">partial</span></td><td>FOR and GOSUB on the machine stack; field order not fully traced.</td></tr></tbody>
 </table>
-<h3>Tables without any state <small>0</small></h3>
-<p class="nothing">Nothing left</p>
+<h3>Tables without any state <small>1</small></h3>
 
+<p class="diag-list"><a href="../dialects/COMX35_BASIC_V100.html#tables">Editing</a></p>
 <h2 id="gaps">Gaps <small>14</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
@@ -1663,7 +1832,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 </body>
 </html>

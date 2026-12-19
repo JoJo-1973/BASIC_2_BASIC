@@ -6,8 +6,8 @@
 <title>LET · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -244,15 +244,18 @@
   <tr><td>2</td>
       <td><code>ERR CODE 2</code></td>
       <td><span class="tag">Numeric</span> Array out of range or not dimensioned. <span class="tag warning">to verify</span></td></tr>
+  <tr><td>9</td>
+      <td><code>ERR CODE 9</code></td>
+      <td><span class="tag">Numeric</span> <code>LET A=""</code> (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
   <tr><td>15</td>
       <td><code>ERR CODE 15</code></td>
       <td><span class="tag">Numeric</span> A floating point number above 1.7E38, as 1.8E38 (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
   <tr><td>21</td>
       <td><code>ERR CODE 21</code></td>
-      <td>Syntax error in ASSIGNMENT statement <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> Syntax error in the assignment. <span class="tag warning">to verify</span></td></tr>
   <tr><td>21</td>
       <td><code>ERR CODE 21</code></td>
-      <td><span class="tag">Numeric</span> Syntax error in the assignment. <span class="tag warning">to verify</span></td></tr>
+      <td>Syntax error in ASSIGNMENT statement <span class="tag warning">to verify</span></td></tr>
   <tr><td>27</td>
       <td><code>ERR CODE 27</code></td>
       <td><span class="tag">Numeric</span> A number or a letter is expected: a hexadecimal constant with <code>@</code> has fewer than four digits (TESTED on the Emma 02: <code>@1F3</code> gives this error, <code>@01F3</code> is accepted). <span class="tag warning">to verify</span></td></tr>
@@ -262,6 +265,9 @@
   <tr><td>44</td>
       <td><code>ERR CODE 44</code></td>
       <td><span class="tag">Numeric</span> An integer above 2147483647 (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+  <tr><td>54</td>
+      <td><code>ERR CODE 54</code></td>
+      <td><span class="tag">Numeric</span> <code>A$=5</code> (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -301,16 +307,16 @@
   <pre class="listing"><b class="kw">LET</b> B=#F8: C=@1F3</pre>
 <figcaption>The manual shows this line; on the Emma 02 <code>@1F3</code> gives ERR CODE 27 because <code>@</code> needs four hexadecimal digits: <code>@01F3</code> works (TESTED). <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
 </figure>
-<h3 class="ex-form">String</h3><figure class="example">
-  <h4>Assign a string <span class="tag warning">to verify</span></h4>
+<figure class="example">
+  <h4>Input a string <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
-  <pre class="listing">10 <b class="kw">LET</b> A$=&quot;HELLO&quot;
+  <pre class="listing">10 <b class="kw">INPUT</b> &quot;NAME&quot; A$
 20 <b class="kw">PRINT</b> A$
 <b class="kw">RUN</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">HELLO</samp></pre><figcaption>Assign a string.</figcaption>
+<samp class="answer">The name typed is printed back.</samp></pre><figcaption>Input a string.</figcaption>
 </figure>
-
+<h3 class="ex-form">String</h3><p><span class="tag warning">no example</span></p>
 
 <h2>Sources</h2>
 <table class="eq-table entry-sources">
@@ -358,8 +364,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

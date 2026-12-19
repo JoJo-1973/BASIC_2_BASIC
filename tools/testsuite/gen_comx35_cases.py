@@ -167,7 +167,7 @@ def main():
     if dry:
         return 0
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("X") or c["id"].startswith(("XB", "XT"))]   # XB cases belong to gen_comx35_coverage_cases.py
+    keep = [c for c in old if not c["id"].startswith("X") or c["id"].startswith(("XB", "XT", "XC", "XD", "XW", "XV", "XU", "XR", "XL", "XE", "XK", "XQ", "XJ", "XF"))]   # XB cases belong to gen_comx35_coverage_cases.py
     open(PATH + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(keep + cases, indent=1, ensure_ascii=False))
     os.replace(PATH + ".new", PATH)
     print("-> %s (%d cases)" % (PATH, len(keep) + len(cases)))

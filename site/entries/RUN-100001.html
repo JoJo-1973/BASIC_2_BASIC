@@ -6,8 +6,8 @@
 <title>RUN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -62,7 +62,7 @@
     <tbody>
     <tr>
       <td><code class="par">line</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
-      <td>numeric literal</td>
+      <td>line number (constant)</td>
       <td><code>1-9999</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span><br></td>
       <td>Target line number.</td>
     </tr>
@@ -155,7 +155,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode.</li><li>In a program: not known on the real machine. The PokecomGO2 simulator. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> gives error 2 for <code>10 RUN 20</code>, probably because it skips RUN and then reads the 20 as a syntax error.</li></ol>
+<ol class="form-notes"><li>A program can also be started with S and the number of its area (S 0 to S 9) in RUN mode. In a program: not known on the real machine. The PokecomGO2 simulator gives error 2 for <code>10 RUN 20</code>, probably because it skips RUN and then reads the 20 as a syntax error. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a></li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Run from a line <span class="tag warning">to verify</span></h4>
@@ -180,8 +180,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

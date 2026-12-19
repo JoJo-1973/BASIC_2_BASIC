@@ -1,0 +1,61 @@
+B14-closing: run of 18/12/2026, Emma 02, box, COMX BASIC V1.00. All results INFERRED (screenshots, contact sheets SHEET_s00..s07.png).
+Cases C253..C293 and C331..C334. Reruns prepared as C335..C348 (see section 9).
+
+1. Errors (task 4)
+- INPUT A, answer XYZ: ERR CODE 19 AT LINE 10 (as the manual). `10 INPUT` with no variable: the `?` prompt waits, no error at RUN.
+- INPUT A$ with an empty answer: no error, LEN(A$) is 0 (E33 is not raised this way).
+- READ of ABC into a numeric variable: ERR CODE 19 AT LINE 20. READ with no DATA: ERR CODE 32 AT LINE 10.
+- RENUMBER with GOTO 999 and no line 999: ERR CODE 64, the program is left as it was. RENUMBER E63 (memory) not tried.
+- DOS on the box: the banner "COMX DOS V1.4 COPYRIGHT BY COMX - 1984" then ERR CODE 126 (the box has the DOS card; E62 is not raised). POUT with no printer: ERR CODE 21, not 62.
+- NEW 1: ERR 42. A=1.8E38: ERR 15. LET C=@1F3: ERR 27. IF Z$="A" THEN PRINT 1 (Z$ not set): ERR 54.
+- DLOAD of a program tape and PLOAD of a data tape (E57): the screen shows only the command: the tape was still loading (about 30 s); rerun with 90 s.
+
+2. Features (task 5)
+- FOR: the loop variable can be changed (I=I+1 in the loop prints 1 3 5). The limit is evaluated once (N changed in the loop: 1 2 3). NEXT I with J the innermost open loop: ERR 26 AT LINE 30. The same variable in two FOR (inner and outer): prints 1 2 and ends without error.
+- GOSUB: nested calls print A B END; a subroutine that calls itself (N<5) prints 5.
+- A string with CHR$(13) inside: LEN 2, PRINT shows AB: code 13 ends the string.
+- MEM: 30934; after A$="HELLO" 30925 (-9); after B$="HELLO WORLD" 30910 (-15): a string takes its length + 4 bytes.
+- TAB(5) and TAB(12) put the text in column 5 and 12; the comma zones are at columns 0, 8, 16.
+- PRINT 1+1 typed letter by letter gives 2 (no keyword mode).
+
+3. No errors (task 7)
+- CALL with no argument and CALL "A": ERR 5; PRINT USR: ERR 5; PRINT USR("A"): ERR 9. TOUT alone: no error; TOUT "A": ERR 42. PSAVE 1 and DSAVE 1: ERR 42. So CALL, USR, TOUT, PSAVE and DSAVE are NOT free of errors.
+- REM with quotes, separators and keywords, and an empty REM: no error, the program prints 1 (the marker no_errors holds).
+- PSAVE of an empty program and DSAVE with no variables: the screen shows only the command (the machine was still busy): rerun with 90 s.
+
+4. Variables (task 10)
+- Float array: DIM A(2), A(1)=7, PRINT A(1) work; DIM AB(2) and DIM A1(2): ERR 5. DIM 1A(2) after DIM A(2): ERR 3 (rerun alone).
+- After DEFINT Z: A=5.7 then PRINT A gives 6 (an integer variable rounds, it does not truncate); AB=1: ERR 21; 1A=1 not shown (keys were still being typed).
+- Integer array of two dimensions: A(1,1)=7 and A(2,2)=9 print 7 and 9; A(3,1), A(1,3) and A(0,1) all give ERR 2. The two-letter name was cut (rerun).
+- String array: DIM A$(2) gives ERR 3 on a fresh machine, yet A$(1)="X" and PRINT A$(1) work afterwards; DIM AB$(2): ERR 5; DIM 1$(2): ERR 27.
+
+5. Parameters (task 10)
+- ANY_EXPR: PRINT 1+1 prints 2, PRINT "A"+"B" prints AB, PRINT 5>3 prints 5 and then ERR 30; DATA 1+1 read into A gives 2 (the expression is evaluated).
+- FREE_TEXT: REM text is free; INPUT "TEXT, 1+1" A$ prints the prompt `TEXT, 1+1?` and takes the answer.
+- NUM_ARRAY_NAME: DIM A(3) works; DIM 5(3): ERR 3; DIM A: ERR 5; DIM A(1+1): no error (the size can be an expression); DIM A$(2): ERR 3.
+- NUM_VAR: LET A="": ERR 9; FOR 5=1 TO 2: ERR 11; DEFINT 5: ERR 4; READ B from DATA 3 gives 3. (LET A=1 and LET 5=1 are cut at the top of the screen: rerun.)
+- STATEMENT: IF 1=1 THEN PRINT 1 prints 1; IF 1=0 THEN PRINT 2 prints nothing; IF 1=1 THEN GOTO 30 skips line 20; IF 1=1 THEN with nothing after: ERR 5.
+- STR_VAR: PRINT LEN(5): ERR 1; PRINT MID$(5,1,1): ERR 25; A$=5: ERR 54; READ B$ from DATA "X" gives X. (A$="XYZ", LEN(A$), MID$ cut at the top: rerun.)
+
+6. Differences from the recorded data to report to comx35
+- E62 (DOS, POUT: ROM or card not present) is not raised on the box: DOS shows its banner and then ERR 126; POUT gives ERR 21.
+- E33 (INPUT, no such string): an empty answer to INPUT A$ is accepted.
+- CALL, USR, TOUT, PSAVE, DSAVE raise errors: the candidates for no_errors are disproved.
+
+7. Not done
+- RENUMBER E63; DLOAD E57 and PLOAD E57 (rerun); PSAVE/DSAVE without a program or variables (rerun).
+
+8. Cut or late screens
+- C279 (last probe), C280 (last probe typed too late), C285 and C287 (top of the screen scrolled away) and the four tape cases C288, C290, C292, C293.
+
+9. Reruns prepared (block B14-closing, C335..C348)
+.\RUN_ALL.ps1 -Emma "C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02" -Work "...\paste\box\work" -Screenshots -Only C335,C336,C337,C338,C339,C340,C341,C342,C343,C344,C345,C346,C347,C348
+
+10. Reruns of 18/12/2026 (C335..C348), INFERRED
+- DEFINT Z, A=5.7: PRINT A gives 6. AB=1: ERR 21. `1A=1` gives no error: it is stored as line 1 (`A=1`).
+- Integer array A(2,2): A(1,1)=7, A(2,2)=9 print 7 and 9; A(3,1), A(1,3) and A(0,1) each give ERR 2. DIM AB(2): ERR 5.
+- DIM 1A(2) and DIM 5(3) alone on a fresh machine: ERR 3. DIM A(1+1): no error, A(2)=5 and PRINT A(2) give 5.
+- LET A=1: no error; LET 5=1: ERR 21; LET A="": ERR 9. A$="XYZ": LEN 3, MID$(A$,2,1) gives Y.
+- PSAVE of an empty program: the screenshot at 90 s still shows no READY, but tape.wav is complete (29.0 s, 639107 samples, RIFF header). DSAVE with no variables: READY, tape.wav 25.4 s. The first-run files C288 and C290 are truncated (no RIFF header: the run was stopped while the file was written); do not use them.
+- DLOAD of a PSAVE tape (C241): ERR CODE 58 (not 57). PLOAD of a DSAVE tape (C244): ERR CODE 57. So E57 is raised by PLOAD; DLOAD gives 58 on a program tape.
+- The first run of C343 gave no screenshot (a glitch); the second run is the result above.

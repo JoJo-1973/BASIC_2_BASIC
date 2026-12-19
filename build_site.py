@@ -777,6 +777,7 @@ class SiteData:
         self.parameters = by_id(q("SELECT * FROM parameter ORDER BY id"))
         self.variable_kinds = by_id(q("SELECT * FROM variable_kind"))
         self.parameter_kinds = by_id(q("SELECT * FROM parameter_kind"))
+        self.standard_types = by_id(q("SELECT * FROM standard_type")) if self.table_exists("standard_type") else {}
         # parameter types accepted by each parameter (from its nodes, in tree order)
         self.parameter_node_kinds = defaultdict(list)
         for r in q("SELECT parameter_id, parameter_kind_id FROM syntax_node "
@@ -1734,6 +1735,115 @@ TABLE_PANELS = {"GLYPHS": "characters", "CHARACTER_CODES": "characters", "SCREEN
 RULE_TEXT = {"PARAMETER": "parameter {}", "ACTION": "action {}", "OPERATOR": "operator", "MANUAL": "{}"}
 
 
+CLASS_LABEL = {"INTEGER": "Integer", "REAL": "Real", "STRING": "Character string", "BOOLEAN": "Boolean", "NUMERIC": "Numeric", "ANY": "Any"}
+ROLE_LABEL = {"GENERAL": "General", "LOOP_CONTROL": "Loop control", "FORMAL_PARAMETER": "Formal parameter",
+              "USER_FUNCTION": "User function", "OTHER": "Other"}
+CLASS_ACCEPTS = {"NUMERIC": "Any numeric type", "INTEGER": "Integer", "REAL": "Real", "STRING": "Any string type",
+                 "ANY": "Any type", "BOOLEAN": "Boolean"}
+
+
+def range_text(minimum, maximum):
+    """Range of a data type for the Data types panel: "-32768 to 32767", or "±1.70141E38" when it is symmetric."""
+    if minimum is None and maximum is None:
+        return None
+    def num(x):
+        if x == int(x) and abs(x) < 1e7:
+            return str(int(x))
+        return ("%.6g" % x).replace("e+0", "E").replace("e+", "E").replace("e-0", "E-").replace("e-", "E-")
+    if minimum is not None and maximum is not None and minimum == -maximum and maximum != 0 and abs(maximum) >= 1e7:
+        return "±" + num(maximum)
+    return "%s to %s" % (num(minimum) if minimum is not None else "−∞", num(maximum) if maximum is not None else "∞")
+
+
+def type_row(d, t):
+    """A data type for the Data types panel (rule A30): standard type, class, size, mantissa, exponent, format, sign."""
+    std = d.standard_types.get(t.get("standard_type_id"))
+    cls = d.type_classes[t["type_class_id"]]["code"]
+    is_string = cls == "STRING"
+    bits = None if is_string else (t["bytes"] * 8 if t.get("bytes") else (std["bits"] if std else None))
+    mantissa = None
+    if t.get("mantissa_bits"):
+        mantissa = "%d bits" % t["mantissa_bits"] + (" or %d, chosen at start" % t["mantissa_bits_alt"] if t.get("mantissa_bits_alt") else "")
+    elif t.get("mantissa_digits"):
+        mantissa = "%d digits" % t["mantissa_digits"]
+    elif std and std.get("mantissa_bits"):
+        mantissa = "%d bits" % std["mantissa_bits"]
+    exponent = ("%d bits" % t["exponent_bits"] if t.get("exponent_bits") else
+                "%d digits" % t["exponent_digits"] if t.get("exponent_digits") else None)
+    if t.get("exponent_min") is not None and t.get("exponent_max") is not None:
+        exponent = (exponent + ", " if exponent else "") + "%d to %d" % (t["exponent_min"], t["exponent_max"])
+    fmt = []
+    if t.get("is_bcd") == 1:
+        fmt.append("BCD")
+    elif t.get("is_bcd") == 0:
+        fmt.append("binary")
+    if t.get("point_kind"):
+        fmt.append(t["point_kind"].lower())
+    signed = None
+    if not is_string:
+        signed = "yes" if t.get("is_signed") == 1 else "no" if t.get("is_signed") == 0 else None
+    return {"t": t, "std": std, "class": CLASS_LABEL.get(cls, cls.title()), "is_string": is_string, "is_real": cls == "REAL",
+            "bits": bits, "mantissa": mantissa, "exponent": exponent, "format": ", ".join(fmt),
+            "signed": signed, "interval": range_text(t["minimum"], t["maximum"])}
+
+
+def variable_groups(d, variable_kinds):
+    """Variable kinds grouped by standard type for the Variable types panel (rule A30): scalar first, then arrays."""
+    groups = {}
+    for x in variable_kinds:
+        v = x["v"]
+        std = d.standard_types.get(x["type"].get("standard_type_id"))
+        key = std["id"] if std else 1000000 + x["type"]["id"]
+        g = groups.setdefault(key, {"std": std, "type": x["type"], "rows": []})
+        form = "Scalar" if not v["dimensions"] else "Array, up to %d dimension%s" % (v["dimensions"], "" if v["dimensions"] == 1 else "s")
+        g["rows"].append({"v": v, "form": form, "role": ROLE_LABEL.get(v.get("role") or "GENERAL", "General"), "order": v["dimensions"] > 0})
+    out = sorted(groups.values(), key=lambda g: (g["std"]["id"] if g["std"] else 1000000 + g["type"]["id"]))
+    for g in out:
+        g["rows"].sort(key=lambda r: (r["order"], r["v"]["id"]))
+    return out
+
+
+PARAM_GROUPS = ["Expressions", "Literals", "Variable names", "Specialised"]
+
+
+def parameter_groups(d, parameter_kinds, limits):
+    """Parameter types grouped by nature (rule A30): Expressions, Literals, Variable names, Specialised."""
+    groups = {g: [] for g in PARAM_GROUPS}
+    for x in parameter_kinds:
+        p = x["p"]
+        nat = p["nature"]
+        code = p["code"]
+        is_line = bool(p.get("is_line_number")) or "LINE" in code
+        std = d.standard_types.get(d.data_types[p["data_type_id"]].get("standard_type_id")) if p.get("data_type_id") else None
+        if nat == "EXPRESSION":
+            grp, acc = "Expressions", None
+        elif nat == "LITERAL":
+            grp, acc = ("Specialised" if is_line else "Literals"), None
+        elif nat in ("VARIABLE", "ARRAY_NAME", "ARRAY_ELEMENT"):
+            grp = "Variable names"
+            vk = x["variable_kind"]
+            vstd = d.standard_types.get(d.data_types[vk["data_type_id"]].get("standard_type_id")) if vk else None
+            form = {"VARIABLE": "Scalar", "ARRAY_NAME": "Array", "ARRAY_ELEMENT": "Array element"}[nat]
+            acc = form + (", " + vstd["name"].lower() if vstd else (", " + d.data_types[vk["data_type_id"]]["name"].lower() if vk else ""))
+        else:
+            grp = "Specialised"
+            acc = {"STATEMENT": "A statement", "FREE_TEXT": "Text", "FUNCTION_NAME": "A function name",
+                   "PROGRAM_AREA": "A program area"}.get(nat)
+        if acc is None:
+            if std:
+                acc = "%s only" % std["name"]
+            else:
+                tc = x["type_class"]["code"] if x["type_class"] else None
+                acc = CLASS_ACCEPTS.get(tc, "")
+                if nat == "CONDITION":
+                    cv = {"BOOLEAN": "Boolean", "INTEGER": "Integer", "NUMERIC": "Any numeric type"}.get(p.get("condition_value"))
+                    acc = cv or (acc or "")
+        lim = (range_text(p.get("minimum"), p.get("maximum")) if p.get("minimum") is not None or p.get("maximum") is not None
+               else limits.get(p["id"])) if is_line else None      # limits are those of the line numbers only
+        groups[grp].append({"p": p, "accepts": acc, "limits": lim})
+    return [{"title": g, "rows": groups[g]} for g in PARAM_GROUPS if groups[g]]
+
+
 def dialect_has_table(d, kind, dia):
     """False only when the dialect (its layers, or its machines for a table of the machines) declares the table as not applicable."""
     if kind["scope"] == "DIALECT":
@@ -1812,6 +1922,40 @@ def entry_tables(d, e, dialects):
         out.append({"k": k, "why": sorted(why[kid]), "panel": TABLE_PANELS.get(k["code"], "tables"), "families": families,
                     "machines": machines, "machine_panel": MACHINE_TABLE_PANELS.get(k["code"], ""),
                     "all": len(has) == len(dialects) and len(dialects) > 1, "n": len(has)})
+    return out
+
+
+def firmware_short_name(fw):
+    """Short name of a firmware for the column Where: the word in brackets when it is a single word (WozMon, ACI), else the name."""
+    m = re.search(r"\(([^()\s]+)\)", fw["name"])
+    return m.group(1) if m else fw["name"]
+
+
+def procedure_steps(d, p, dia, machine):
+    """Steps of a procedure for the table of the panel (rule A32): number, text, kind, Where (the firmware command of the step with the
+    firmware that carries it, linked to the section of the firmware on the machine page) and the expected result."""
+    out = []
+    for s in d.steps[p["id"]]:
+        where = None
+        cmd = d.firmware_commands.get(s["firmware_command_id"]) if s["firmware_command_id"] else None
+        if cmd:
+            fw = d.firmwares.get(cmd["firmware_id"])
+            host = None
+            if fw:
+                mids = {fw["machine_id"]} if fw.get("machine_id") else set()
+                if fw.get("hardware_module_id"):
+                    try:
+                        mids |= {x["machine_id"] for x in d.q("SELECT machine_id FROM v_machine_module WHERE hardware_module_id = ?",
+                                                              fw["hardware_module_id"])}
+                    except sqlite3.OperationalError:
+                        pass
+                cands = [machine] if machine else [d.machines[x["machine_id"]] for x in d.dialect_machines(dia["id"])]
+                host = next((m for m in cands if m["id"] in mids), None) or (d.machines.get(fw["machine_id"]) if fw.get("machine_id") else None)
+            where = {"command": cmd["name"], "firmware": firmware_short_name(fw) if fw else "", "machine": host,
+                     "anchor": ("fw-" + fw["code"]) if fw else ""}
+        elif s["entry_id"] and s["entry_id"] in d.entries:
+            where = {"entry": d.entries[s["entry_id"]]}
+        out.append({"n": s["position"], "kind": s["kind"], "text": s["text"], "where": where, "result": s["expected_result"]})
     return out
 
 
@@ -1936,8 +2080,7 @@ def dialect_context(d, dia):
         for mk in d.kind_marks.get(kid, []):
             base_constants.append(dict(mark_text(d, k, mk), kind=k))
     types = [d.data_types[t] for t in d.active("v_dialect_data_type", "data_type_id", did)]
-    types = [{"t": t, "type_class": d.type_classes[t["type_class_id"]],
-              "interval": interval(t["minimum"], t["maximum"])} for t in types]
+    types = [dict(type_row(d, t), type_class=d.type_classes[t["type_class_id"]]) for t in types]
     errors = d.q("SELECT e.* FROM v_dialect_error x JOIN error e ON e.id = x.error_id "
                  "WHERE x.dialect_id = ? ORDER BY e.number, e.code", did)
     features = []
@@ -2028,6 +2171,17 @@ def dialect_context(d, dia):
                         "type_class": d.type_classes.get(d.parameter_kinds[p]["type_class_id"]),
                         "variable_kind": d.variable_kinds.get(d.parameter_kinds[p]["variable_kind_id"])}
                        for p in sorted(d.active("v_dialect_parameter_kind", "parameter_kind_id", did))]
+    # limits of the parameters that take each parameter type (line numbers): the widest range recorded
+    kind_limits = {}
+    for r in d.q("SELECT parameter_id, minimum, maximum FROM parameter_limit WHERE machine_id IS NULL"):
+        for kid in d.parameter_node_kinds.get(r["parameter_id"], []):
+            lo, hi = kind_limits.get(kid, (None, None))
+            mn, mx = r["minimum"], r["maximum"]
+            kind_limits[kid] = (mn if lo is None or (mn is not None and mn < lo) else lo,
+                                mx if hi is None or (mx is not None and mx > hi) else hi)
+    kind_limits = {k: range_text(*v) for k, v in kind_limits.items() if v != (None, None)}
+    parameter_groups_ = parameter_groups(d, parameter_kinds, kind_limits)
+    variable_groups_ = variable_groups(d, variable_kinds)
 
     # operator precedence: one row per level, highest first
     # (forms of an entry at the same level are shown once; the form title
@@ -2224,6 +2378,8 @@ def dialect_context(d, dia):
     for r in proc_rows:
         p = d.procedures[r["procedure_id"]]
         procedures.append({"p": p, "steps": d.steps[p["id"]], "machine": d.machines.get(r["machine_id"]),
+                           "step_rows": procedure_steps(d, p, dia, d.machines.get(r["machine_id"])),
+                           "own_ref": bool(re.search(r"\[\d+\]", p["description"] or "")),
                            "source": d.sources.get(p["source_id"]),
                            "actions": [(d.actions[x["action_id"]], x) for x in d.procedure_actions[p["id"]]],
                            "tables": procedure_tables(d, p, dia, d.machines.get(r["machine_id"]))})
@@ -2289,7 +2445,8 @@ def dialect_context(d, dia):
             "n_entries": len(entries), "keywords": keywords, "types": types, "errors": errors,
             "features": features, "features_missing": features_missing,
             "features_to_verify": features_to_verify, "errors_notes": errors_notes, "constructs": constructs, "operators": operators,
-            "variable_kinds": variable_kinds, "parameter_kinds": parameter_kinds}
+            "variable_kinds": variable_kinds, "parameter_kinds": parameter_kinds,
+            "variable_groups": variable_groups_, "parameter_groups": parameter_groups_}
 
 
 # ---------------------------------------------------------------------

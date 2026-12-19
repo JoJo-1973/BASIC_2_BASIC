@@ -6,8 +6,8 @@
 <title>TOUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -126,7 +126,15 @@
 
 
 <h2>Errors</h2>
-<p class="note"><span class="tag warning">errors not recorded</span></p>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>42</td>
+      <td><code>ERR CODE 42</code></td>
+      <td><code>TOUT "A"</code>: an argument after the statement (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
+
 
 <h2>Notes</h2>
 <ol class="form-notes"><li>Not described in the Introduction manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>. It looks like the tone generator of the tape output (INFERRED, not fully understood). TESTED on the Emma 02: as a direct command it returns to READY; the line <code>10 TOUT</code> hangs the machine, a fault that the manual of the Superboard V1.2 <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016</span></a> lists when it replaces TOUT with USB. TESTED on the Emma 02 (2026-12-18) with a printer card switched on by <code>CARD P2</code>: after <code>TOUT</code> the commands typed next appear on the screen again.</li></ol>
@@ -185,8 +193,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

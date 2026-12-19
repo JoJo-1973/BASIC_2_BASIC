@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,7 +53,7 @@
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#colors" data-panel>Color codes</a><a class="optional" href="#notes" data-panel>Musical notes</a><a class="optional" href="#procedures" data-panel>Procedures <small>6</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1389</small></a></div>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V100_EXPBOX-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1433</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -784,27 +784,27 @@
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-501073.html">&lt;</a></td>
       <td></td>
-<td class="tokens"><code>$C6</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="tokens"><code>$C6</code></td><td></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-eq-501075.html">&lt;=</a></td>
       <td></td>
-<td class="tokens"><code>$BE</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="tokens"><code>$BE</code></td><td></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-gt-501071.html">&lt;&gt;</a></td>
       <td></td>
-<td class="tokens"><code>$BF</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="tokens"><code>$BF</code></td><td></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/eq-501070.html">=</a></td>
       <td></td>
-<td class="tokens"><code>$CC</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/IF-THEN-501010.html">IF...THEN</a><br><a href="../entries/LET-501034.html">LET</a></td>
+<td class="tokens"><code>$CC</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-501034.html">LET</a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-501072.html">&gt;</a></td>
       <td></td>
-<td class="tokens"><code>$C7</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="tokens"><code>$C7</code></td><td></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-eq-501074.html">&gt;=</a></td>
       <td></td>
-<td class="tokens"><code>$BD</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="tokens"><code>$BD</code></td><td></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-501036.html">ABS</a></td>
       <td></td>
@@ -1616,20 +1616,38 @@
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Floating point</td><td></td>
-      <td>real</td>
-      <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>6 digits</td><td class="num">4</td><td>Six significant digits (manual 5.2). The manual gives four bytes per array element for both modes; the exact format (binary or BCD) is not read yet. The largest value is 1.7E38 (printed .17E+39); 1.8E38 gives error 15. Six digits are printed and the number is cut, not rounded, and a number below 1 is printed without the zero before the point (TESTED on the Emma 02). Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
-  <tr><td>Integer</td><td></td>
-      <td>integer</td>
-      <td class="nowrap">[-2.14748e+09, 2.14748e+09]</td>
-      <td>exact</td><td class="num">4</td><td>32-bit signed integers; a number typed without a decimal point or exponent is an integer (manual 5.2). Four bytes per array element (manual 3.x). The largest value is 2147483647; the next number gives error 44 (TESTED on the Emma 02).</td></tr>
-  <tr><td>String</td><td><code>$</code></td>
-      <td>string</td>
-      <td class="nowrap">max 127 characters</td>
-      <td></td><td class="num"></td><td>Up to 127 characters (error 66 beyond that); memory is allocated when the string is generated, no DIM needed.</td></tr>
+  <tr><td>Single precision</td>
+      <td>Real</td>
+      <td></td>
+      <td class="num">32</td>
+      <td class="nowrap">±1.70141E38</td>
+      <td>23 bits</td>
+      <td><span class="gap">not recorded</span></td>
+      <td>binary, floating</td>
+      <td>yes</td>
+      <td>Six significant digits. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.2</span></a> The largest value is 1.7E38 (printed .17E+39); 1.8E38 gives error 15. Six digits are printed and the number is cut, not rounded, and a number below 1 is printed without the zero before the point (TESTED on the Emma 02). Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.</td></tr>
+  <tr><td>Long integer</td>
+      <td>Integer</td>
+      <td></td>
+      <td class="num">32</td>
+      <td class="nowrap">±2.14748E9</td>
+      <td></td>
+      <td></td>
+      <td>binary</td>
+      <td>yes</td>
+      <td>32-bit signed integers; a number typed without a decimal point or exponent is an integer. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.2</span></a> The largest value is 2147483647; the next number gives error 44 (TESTED on the Emma 02).</td></tr>
+  <tr><td>String of dynamic length</td>
+      <td>Character string</td>
+      <td><code>$</code></td>
+      <td class="num"></td>
+      <td class="nowrap">up to 127 characters</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Up to 127 characters (error 66 beyond that); memory is allocated when the string is generated, no DIM needed.</td></tr>
   </tbody>
 </table>
 <h3 id="base-constants">Constants in other bases</h3>
@@ -1654,7 +1672,7 @@
       <td>hexadecimal</td><td>4</td><td class="num">16</td>
       <td><a href="#tokens" data-panel title="16-bit hexadecimal constant"><code>$D0</code></a> <small>16-bit hexadecimal constant</small></td>
       <td></td>
-      <td>Manual: @1F3, @1F23. Tested on the Emma 02: <code>@1F3</code> gives error 27 and <code>@01F3</code> is accepted, so four digits are needed.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+      <td>Manual: @1F3, @1F23. Tested on the Emma 02: <code>@1F3</code> gives error 27 and <code>@01F3</code> is accepted, so four digits are needed. The key is <kbd>@</kbd> (code $40); on the screen of the COMX-35 the character at $40 is a solid block, so the manual prints the prefix as a block (example of EOD, manual 4.x) and the screen shows a block.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   <tr><td>Hexadecimal address <small>literal</small></td>
       <td class="nowrap"><code>@<i>digits</i></code> <small>required</small></td>
       <td>hexadecimal</td><td>1–4</td><td class="num">16</td>
@@ -1669,40 +1687,46 @@
 <dialog class="panel" id="variables" aria-labelledby="variables-title">
   <header><h2 id="variables-title">Variable types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Form</th><th>Role</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Floating point variable</td><td>Floating point</td><td class="num">0</td>
-      <td>A single letter A-Z</td>
-      <td>1</td>
-      <td>1</td>
-      <td><code>A, Z</code></td>
-      <td>Every letter starts as floating point; DEFINT can turn the letters A..var into integers.</td></tr>
-  <tr><td>Integer variable</td><td>Integer</td><td class="num">0</td>
+  <tr class="grp-first">
+<td rowspan="2"><b>Long integer</b></td>      <td>Scalar</td><td>General</td>
       <td>A single letter A-Z, declared with DEFINT</td>
       <td>1</td>
       <td>1</td>
       <td><code>A, D</code></td>
       <td>A letter of the range of the last DEFINT; NEW reverts it to floating point.</td></tr>
-  <tr><td>Floating point array</td><td>Floating point</td><td class="num">2</td>
-      <td>A single letter A-Z followed by (</td>
-      <td>1</td>
-      <td>1</td>
-      <td><code>A(10), G(255,255)</code></td>
-      <td>One or two dimensions, each from 1 to 255, DIM required; five bytes of header and four per element. The mode is that of the letter.</td></tr>
-  <tr><td>Integer array</td><td>Integer</td><td class="num">2</td>
-      <td>A single letter A-Z followed by (, declared with DEFINT</td>
+  <tr class="grp-next">
+      <td>Array, up to 2 dimensions</td><td>General</td>
+      <td>A single letter A-Z, declared with DEFINT</td>
       <td>1</td>
       <td>1</td>
       <td><code>B(20)</code></td>
       <td>As the floating point array; the mode is that of the letter.</td></tr>
-  <tr><td>String variable</td><td>String</td><td class="num">0</td>
-      <td>A single letter A-Z followed by $</td>
+  <tr class="grp-first">
+<td rowspan="2"><b>Single precision</b></td>      <td>Scalar</td><td>General</td>
+      <td>A single letter A-Z</td>
+      <td>1</td>
+      <td>1</td>
+      <td><code>A, Z</code></td>
+      <td>Every letter starts as floating point; DEFINT can turn the letters A..var into integers.</td></tr>
+  <tr class="grp-next">
+      <td>Array, up to 2 dimensions</td><td>General</td>
+      <td>A single letter A-Z</td>
+      <td>1</td>
+      <td>1</td>
+      <td><code>A(10), G(255,255)</code></td>
+      <td>One or two dimensions, each from 1 to 255, DIM required. The mode is that of the letter.</td></tr>
+  <tr class="grp-first">
+<td rowspan="2"><b>String of dynamic length</b></td>      <td>Scalar</td><td>General</td>
+      <td>A single letter A-Z</td>
       <td>1</td>
       <td>1</td>
       <td><code>A$, Z$</code></td>
       <td>A$ is the same as A$(0). 26 strings.</td></tr>
-  <tr><td>String array</td><td>String</td><td class="num">1</td>
-      <td>A single letter A-Z followed by $(</td>
+  <tr class="grp-next">
+      <td>Array, up to 1 dimension</td><td>General</td>
+      <td>A single letter A-Z</td>
       <td>1</td>
       <td>1</td>
       <td><code>C$(10)</code></td>
@@ -1767,7 +1791,7 @@
   <tr><td class="num">0</td><td class="num">5</td>
       <td>Header</td><td></td><td>Five bytes: the letter; the record length minus 3 as a 16-bit little-endian number in two bytes (14 0 for DIM Q(3), 6 0 for X(1), 42 0 for Y(10), 26 0 for Z(2,3), 146 1 = 402 for B(100)); the number of dimensions (1 or 2); the size of the last dimension (3 for Z(2,3): the number of columns). DIM reserves 4 x elements + 5 bytes (ROM <code>$2146-$215D</code>). TESTED in Emma (2026-12-04, COMX_arrays_test.bas, COMX_arrays2_test.bas and COMX_arrays3_test.bas). The header does not store the number type.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   <tr><td class="num">5</td><td class="num">variable</td>
-      <td>Elements</td><td></td><td>Four bytes per element in the format of the variables, first element subscript 1 (Q(1) = <code>129 0 0 0</code>, Q(2) = <code>130 0 0 0</code>, Q(3) = <code>130 64 0 0</code>); Q(0) and Q(4) give error 2. One or two dimensions of at most 255 (manual). The elements of a 2-D array are stored row by row (Z(1,1), Z(1,2), Z(1,3), Z(2,1)... = 11, 12, 13, 21... gave <code>132 48</code>, <code>132 64</code>, <code>132 80</code>, <code>133 40</code>...). DIM does not clear the elements: after DEFINT and DIM W(2) the first element held the old bytes <code>76 76 79 13</code> of a string that had been moved up (TESTED).</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+      <td>Elements</td><td></td><td>Four bytes per element in the format of the variables, first element subscript 1 (Q(1) = <code>129 0 0 0</code>, Q(2) = <code>130 0 0 0</code>, Q(3) = <code>130 64 0 0</code>); Q(0) and Q(4) give error 2. One or two dimensions of at most 255. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a> The elements of a 2-D array are stored row by row (Z(1,1), Z(1,2), Z(1,3), Z(2,1)... = 11, 12, 13, 21... gave <code>132 48</code>, <code>132 64</code>, <code>132 80</code>, <code>133 40</code>...). DIM does not clear the elements: after DEFINT and DIM W(2) the first element held the old bytes <code>76 76 79 13</code> of a string that had been moved up (TESTED).</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   </tbody>
 </table>
 
@@ -1793,7 +1817,7 @@
   <tr><td class="num">2</td><td class="num">1</td>
       <td>Length</td><td></td><td>Number of characters plus one (HELLO = 6, XY = 3), counting the terminator.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   <tr><td class="num">3</td><td class="num">variable</td>
-      <td>Characters</td><td></td><td>The characters followed by <code>$0D</code>; up to 127 characters (manual 5.4). <code>A$="HELLO"</code> = <code>65 0 6 72 69 76 76 79 13</code>.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
+      <td>Characters</td><td></td><td>The characters followed by <code>$0D</code>; up to 127 characters. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a> <code>A$="HELLO"</code> = <code>65 0 6 72 69 76 76 79 13</code>.</td><td class="ev-col"><span class="evm evm-tested" title="Tested on the machine or an emulator">✓</span></td></tr>
   </tbody>
 </table>
 
@@ -1812,59 +1836,31 @@
 <dialog class="panel" id="parameters" aria-labelledby="parameters-title">
   <header><h2 id="parameters-title">Parameter types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Parameter type</th><th>Accepts</th><th>Limits</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Numeric expression</td><td>expression</td>
-      <td>numeric</td>
-      <td>Integer or floating point; the mode follows the variables (DEFINT) and the first operand.</td></tr>
-  <tr><td>String expression</td><td>expression</td>
-      <td>string</td>
-      <td></td></tr>
-  <tr><td>Numeric or string expression</td><td>expression</td>
-      <td>any</td>
-      <td></td></tr>
-  <tr><td>Numeric variable name</td><td>variable</td>
-      <td>floating point variable</td>
-      <td>A letter A-Z (integer if declared by DEFINT).</td></tr>
-  <tr><td>String variable name</td><td>variable</td>
-      <td>string variable</td>
-      <td>A letter A-Z followed by $.</td></tr>
-  <tr><td>Numeric array name</td><td>array name</td>
-      <td>floating point array</td>
-      <td>A letter A-Z.</td></tr>
-  <tr><td>Statement</td><td>statement</td>
-      <td></td>
-      <td></td></tr>
-  <tr><td>Free text</td><td>free text</td>
-      <td></td>
-      <td>Copied literally up to the end of the line.</td></tr>
-  <tr><td>File name</td><td>literal</td>
-      <td>string</td>
-      <td>A string typed between quotation marks (error 128 if a quotation mark is missing); at most 18 characters are kept in the directory (the manual says 18 in one place and 19 in another: see the open questions).</td></tr>
-  <tr><td>Drive number</td><td>literal</td>
-      <td>numeric</td>
-      <td>1 or 2; written after a slash, at the end of the command.</td></tr>
-  <tr><td>Hexadecimal address</td><td>literal</td>
-      <td>numeric</td>
-      <td>Written with the prefix <code>@</code> and four hexadecimal digits (<code>@4400</code>); address of the first or last byte.</td></tr>
-  <tr><td>String array</td><td>array element</td>
-      <td>string array</td>
-      <td><code>A$(x)</code> or <code>A$(x,y)</code>: the name of the array and the number of elements to transfer.</td></tr>
-  <tr><td>Numeric array</td><td>array element</td>
-      <td>floating point array</td>
-      <td><code>C(x)</code> or <code>C(x,y)</code>: the name of the array and the number of elements to transfer (4 bytes each).</td></tr>
-  <tr><td>Slot number</td><td>literal</td>
-      <td>numeric</td>
-      <td>One digit 1-4 written right after <code>S</code>: the slot of the box.</td></tr>
-  <tr><td>Thermal printer function</td><td>literal</td>
-      <td>numeric</td>
-      <td>One digit 0-8 written right after <code>T</code> (manual 2.2).</td></tr>
-  <tr><td>Standard printer function</td><td>literal</td>
-      <td>numeric</td>
-      <td>A number 0-10 written right after <code>P</code>; the manual says the range is 1 to 11 but lists 0-6, 8 and 10 (no 7 or 9).</td></tr>
-  <tr><td>RAM card bank</td><td>literal</td>
-      <td>numeric</td>
-      <td>One digit 0-3 written right after <code>B</code>.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Expressions</b></td></tr>
+  <tr><td>Numeric expression</td><td>Any numeric type</td><td class="nowrap"></td><td>Integer or floating point; the mode follows the variables (DEFINT) and the first operand.</td></tr>
+  <tr><td>String expression</td><td>Any string type</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Numeric or string expression</td><td>Any type</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Line number</td><td>Any numeric type</td><td class="nowrap"></td><td>The limits of the program lines are not stated by a source read: the minimum and the maximum are left out.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Literals</b></td></tr>
+  <tr><td>File name</td><td>Any string type</td><td class="nowrap"></td><td>A string typed between quotation marks (error 128 if a quotation mark is missing); at most 18 characters are kept in the directory (the manual says 18 in one place and 19 in another: see the open questions).</td></tr>
+  <tr><td>Drive number</td><td>Any numeric type</td><td class="nowrap"></td><td>1 or 2; written after a slash, at the end of the command.</td></tr>
+  <tr><td>Hexadecimal address</td><td>Any numeric type</td><td class="nowrap"></td><td>Written with the prefix <code>@</code> and four hexadecimal digits (<code>@4400</code>); address of the first or last byte.</td></tr>
+  <tr><td>Slot number</td><td>Any numeric type</td><td class="nowrap"></td><td>One digit 1-4 written right after <code>S</code>: the slot of the box.</td></tr>
+  <tr><td>Thermal printer function</td><td>Any numeric type</td><td class="nowrap"></td><td>One digit 0-8 written right after <code>T</code>. <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>sec. 2.2</span></a></td></tr>
+  <tr><td>Standard printer function</td><td>Any numeric type</td><td class="nowrap"></td><td>A number 0-10 written right after <code>P</code>; the manual says the range is 1 to 11 but lists 0-6, 8 and 10 (no 7 or 9).</td></tr>
+  <tr><td>RAM card bank</td><td>Any numeric type</td><td class="nowrap"></td><td>One digit 0-3 written right after <code>B</code>.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Variable names</b></td></tr>
+  <tr><td>Numeric variable name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>String variable name</td><td>Scalar, string of dynamic length</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Numeric array name</td><td>Array, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>String array</td><td>Array element, string of dynamic length</td><td class="nowrap"></td><td><code>A$(x)</code> or <code>A$(x,y)</code>: the name of the array and the number of elements to transfer.</td></tr>
+  <tr><td>Numeric array</td><td>Array element, single precision</td><td class="nowrap"></td><td><code>C(x)</code> or <code>C(x,y)</code>: the name of the array and the number of elements to transfer (4 bytes each).</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Specialised</b></td></tr>
+  <tr><td>Statement</td><td>A statement</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Free text</td><td>Text</td><td class="nowrap"></td><td>Copied literally up to the end of the line.</td></tr>
+  <tr><td>Condition</td><td>Boolean</td><td class="nowrap"></td><td>Only a relation is accepted, as in <code>IF 1&lt;2</code>: a number or <code>NOT(0)</code> after IF gives error 9 or 16 (TESTED on the Emma 02).</td></tr>
   </tbody>
 </table>
 </div>
@@ -2112,7 +2108,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>24 to verify.</p><table class="features">
+  <div class="panel-body"><p>4 not entered yet. 27 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="4">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -2131,6 +2127,14 @@
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
       <td>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
+  <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Truth values</th></tr>
@@ -2213,6 +2217,14 @@
       <td><code>1</code></td>
       <td>TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
+      <td><code>Always</code> <span class="tag warning">to verify</span></td>
+      <td>Numeric arrays must be dimensioned with DIM before use. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a> String arrays need no DIM: each element exists when it is generated. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
+      <td><code>2</code> <span class="tag warning">to verify</span></td>
+      <td>One or two dimensions, each of size 1 to 255. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
   <tr><th colspan="4">Strings</th></tr>
@@ -2223,6 +2235,10 @@
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
       <td><code>Code 13</code></td>
       <td>TESTED in Emma (2026-12-04): each string record ends with a carriage return.</td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>A$ is the same as A$(0): the argument selects a string, not a character of it. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a> To verify by tests.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
@@ -2251,7 +2267,7 @@
   <tr><th colspan="4">Variable types</th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
       <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
-      <td>Every variable letter starts as floating point; DEFINT makes the letters A..var integer (manual 5.x).</td>
+      <td>Every variable letter starts as floating point; DEFINT makes the letters A..var integer. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.9</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
       <td><code>By initial letter (DEFxxx)</code> <span class="tag warning">to verify</span></td>
@@ -2261,6 +2277,17 @@
       <td><code>Error</code> <span class="tag warning">to verify</span></td>
       <td>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="4">User functions</th></tr>
+  <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
+      <td><em>not entered</em></td>
+      <td></td>
+<td class="layer"></td></tr>
   </tbody>
 </table>
 </div>
@@ -13313,56 +13340,124 @@
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<table class="proc-index">
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <tbody><tr><td><a href="#proc-COMX35_DOS_COPY_FILE">Copy a file (COPY)</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>3</td>
+    <td></td></tr><tr><td><a href="#proc-COMX35_DOS_FORMAT_DISK">Format a new disk (INIT)</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>4</td>
+    <td></td></tr><tr><td><a href="#proc-COMX35_DOS_MERGE_FILES">Join text files (MERGE)</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>4</td>
+    <td></td></tr><tr><td><a href="#proc-COMX35_DOS_ERROR_LOOKUP">Look up an error code (HELP)</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>2</td>
+    <td></td></tr><tr><td><a href="#proc-COMX35_DOS_COPY_MASTER">Make a working copy of the master disk</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>4</td>
+    <td></td></tr><tr><td><a href="#proc-COMX35_DOS_LOCK_FILE">Protect or unprotect a file (LOCK, UNLOCK)</a></td>
+    <td>COMX BASIC V1.00 (Expansion Box)</td><td>3</td>
+    <td></td></tr></tbody>
+</table>
 <div class="procedure" id="proc-COMX35_DOS_COPY_FILE">
   <h3>Copy a file (COPY) <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS URUN,&#34;COPY&#34;</code></li>
-  <li>Type the source file name (RETURN) and its drive number.</li>
-  <li>Type the new file name (RETURN) and its drive number.</li>
-</ol>
-<div class="md"><p>Copies any file to a name that does not exist yet. With one drive the copy stays on the same disk.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Copies any file to a name that does not exist yet. With one drive the copy stays on the same disk.</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS URUN,&#34;COPY&#34;</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td></td></tr><tr><td class="n">2</td>
+      <td>Type the source file name (RETURN) and its drive number.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>Type the new file name (RETURN) and its drive number.</td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-COMX35_DOS_FORMAT_DISK">
   <h3>Format a new disk (INIT) <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS URUN,&#34;INIT&#34; [/DR]</code> <small>→ INSERT FORMAT DISK THEN PRESS ANY KEY</small></li>
-  <li>Put the new disk in a drive and press a key; answer ARE YOU SURE ? with Y.</li>
-  <li>Answer DRIVER NO. (1 OR 2), DOUBLE TRACK DENSITY (Y/N) and, for single density, SINGLE(1) OR DOUBLE(2) SIDE; confirm again with Y.</li>
-  <li>Type the disk name (8 characters at most) and the date (DD-MM-YY). <small>→ The verify pass prints a result for each track.</small></li>
-</ol>
-<div class="md"><p>Formats a disk and writes the volume table, the block map, the directory and a copy of BOOT. The disk is checked afterwards: <code>O.K.</code> for a good track, <code>BAD</code> for non-zero bytes, <code>R,W</code> or <code>SEEK</code> errors for damaged tracks (the block is marked unusable and the free count drops by one).</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Formats a disk and writes the volume table, the block map, the directory and a copy of BOOT. The disk is checked afterwards: <code>O.K.</code> for a good track, <code>BAD</code> for non-zero bytes, <code>R,W</code> or <code>SEEK</code> errors for damaged tracks (the block is marked unusable and the free count drops by one).</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS URUN,&#34;INIT&#34; [/DR]</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td>INSERT FORMAT DISK THEN PRESS ANY KEY</td></tr><tr><td class="n">2</td>
+      <td>Put the new disk in a drive and press a key; answer ARE YOU SURE ? with Y.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>Answer DRIVER NO. (1 OR 2), DOUBLE TRACK DENSITY (Y/N) and, for single density, SINGLE(1) OR DOUBLE(2) SIDE; confirm again with Y.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">4</td>
+      <td>Type the disk name (8 characters at most) and the date (DD-MM-YY).</td>
+      <td></td>
+      <td>The verify pass prints a result for each track.</td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-COMX35_DOS_MERGE_FILES">
   <h3>Join text files (MERGE) <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS URUN,&#34;MERGE&#34;</code> <small>→ DESTINATION FILENAME ?</small></li>
-  <li>Type the destination name (it must not exist) and its drive number.</li>
-  <li>For each source file type its name and drive; READING ... and WRITING ... are shown.</li>
-  <li><code>CNTL S when FILENAME ? appears to finish.</code> <small>keys</small> <small>→ READY</small></li>
-</ol>
-<div class="md"><p>Appends text files one after the other into a new destination file. It works in steps of 20 KB, so a long file is read and written several times. Empty files cannot be merged (<code>FILE SIZE EQUAL TO ZERO</code>).</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Appends text files one after the other into a new destination file. It works in steps of 20 KB, so a long file is read and written several times. Empty files cannot be merged (<code>FILE SIZE EQUAL TO ZERO</code>).</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS URUN,&#34;MERGE&#34;</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td>DESTINATION FILENAME ?</td></tr><tr><td class="n">2</td>
+      <td>Type the destination name (it must not exist) and its drive number.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>For each source file type its name and drive; READING ... and WRITING ... are shown.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">4</td>
+      <td><code>CNTL S when FILENAME ? appears to finish.</code></td>
+      <td></td>
+      <td>READY</td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-COMX35_DOS_ERROR_LOOKUP">
   <h3>Look up an error code (HELP) <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS URUN,&#34;HELP&#34; [/DR]</code> <small>→ INPUT ERROR CODE :</small></li>
-  <li>Type the code (for example 123 gives PARENTHESIS MISSING); RETURN alone ends with ERROR NOT FOUND.</li>
-</ol>
-<div class="md"><p>Prints the meaning of a DOS error code.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Prints the meaning of a DOS error code.</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS URUN,&#34;HELP&#34; [/DR]</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td>INPUT ERROR CODE :</td></tr><tr><td class="n">2</td>
+      <td>Type the code (for example 123 gives PARENTHESIS MISSING); RETURN alone ends with ERROR NOT FOUND.</td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-COMX35_DOS_COPY_MASTER">
   <h3>Make a working copy of the master disk <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS NEW</code> <small>→ COMX DOS V1.2 / COPYRIGHT BY COMX - 1984</small></li>
-  <li><code>DOS URUN,&#34;INIT&#34;</code> <small>→ Format the blank disk (answers as in the format procedure).</small></li>
-  <li>For each program put the master in, <code>DOS LOAD,"name"</code>, then put the new disk in and save it with the addresses: INIT <code>@B000,@B600</code>; LOCK, UNLOCK and COPY <code>@B000,@B300</code>; HELP <code>@AF00,@B500</code>; MERGE <code>@A000,@B200</code>; DEMO (BASIC) with no address.</li>
-  <li><code>RT and the [[SPACE]] bar to reset, then `DOS NEW`.</code> <small>keys</small></li>
-</ol>
-<div class="md"><p>Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for making copies). Reset with RT and the <kbd>SPACE</kbd> bar and start again with <code>DOS NEW</code> after each program.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for making copies). Reset with RT and the <kbd>SPACE</kbd> bar and start again with <code>DOS NEW</code> after each program.</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS NEW</code></td>
+      <td><a href="../entries/DOS-NEW-551008.html">DOS NEW</a></td>
+      <td>COMX DOS V1.2 / COPYRIGHT BY COMX - 1984</td></tr><tr><td class="n">2</td>
+      <td><code>DOS URUN,&#34;INIT&#34;</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td>Format the blank disk (answers as in the format procedure).</td></tr><tr><td class="n">3</td>
+      <td>For each program put the master in, <code>DOS LOAD,"name"</code>, then put the new disk in and save it with the addresses: INIT <code>@B000,@B600</code>; LOCK, UNLOCK and COPY <code>@B000,@B300</code>; HELP <code>@AF00,@B500</code>; MERGE <code>@A000,@B200</code>; DEMO (BASIC) with no address.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">4</td>
+      <td><code>RT and the [[SPACE]] bar to reset, then `DOS NEW`.</code></td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 <div class="procedure" id="proc-COMX35_DOS_LOCK_FILE">
   <h3>Protect or unprotect a file (LOCK, UNLOCK) <span class="tag warning" title="Not yet verified">to verify</span></h3>
-<ol class="steps">
-  <li><code>DOS URUN,&#34;LOCK&#34; (or &#34;UNLOCK&#34;)</code> <small>→ FILENAME ?</small></li>
-  <li>Type the file name and RETURN, then the option number (delete, write or both); no RETURN is needed.</li>
-  <li>Type the drive number (1 or 2), again without RETURN.</li>
-</ol>
-<div class="md"><p>Sets or clears the software protection of a file: delete protection (D), write protection (W) or both. Write protection is meant for text files. The hardware protection is the write-protect notch of the disk.</p></div><p><small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a>.</small></p></div>
+  <p><small>On COMX BASIC V1.00 (Expansion Box) · Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 6</span></a></small></p>
+<div class="md"><p>Sets or clears the software protection of a file: delete protection (D), write protection (W) or both. Write protection is meant for text files. The hardware protection is the write-protect notch of the disk.</p></div><table class="proc-steps">
+    <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
+    <tbody><tr><td class="n">1</td>
+      <td><code>DOS URUN,&#34;LOCK&#34; (or &#34;UNLOCK&#34;)</code></td>
+      <td><a href="../entries/DOS-URUN-551005.html">DOS URUN</a></td>
+      <td>FILENAME ?</td></tr><tr><td class="n">2</td>
+      <td>Type the file name and RETURN, then the option number (delete, write or both); no RETURN is needed.</td>
+      <td></td>
+      <td></td></tr><tr><td class="n">3</td>
+      <td>Type the drive number (1 or 2), again without RETURN.</td>
+      <td></td>
+      <td></td></tr></tbody>
+  </table></div>
 </div>
 </dialog>
 
@@ -13545,16 +13640,34 @@
   <tr>      <td><code>COMX35_THERMAL_layer</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>The printer card is driven by its own statements, not by device codes.</td></tr>
+  <tr><td rowspan="6">Editing</td>      <td><code>COMX35_V100_core</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>COMX35_EXPBOX_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>COMX35_DOS_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>COMX35_PRINTER_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>COMX35_80COL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
+  <tr>      <td><code>COMX35_THERMAL_layer</code></td>
+      <td class="st-unknown">state not recorded</td>
+      <td></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
-<p><strong>Examples:</strong> 114 of 115 entries have at least one usage example; 140 examples are still to be verified.</p>
+<p><strong>Examples:</strong> 114 of 115 entries have at least one usage example; 139 examples are still to be verified.</p>
 </div>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
-<script src="../static/dialect.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
+<script src="../static/dialect.js?v=1797705121"></script>
 </body>
 </html>

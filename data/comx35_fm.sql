@@ -113,7 +113,7 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (593004, 592004, 'line', 'NONE', NULL, NULL, 'Line to edit.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (6900011, 592004, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (6900012, 592004, 6900011, 1, 'KEYWORD', 0, NULL, 500451, 500451);
-INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900013, 592004, 6900011, 2, 'PARAMETER', 0, NULL, 593004, 500801);
+INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900013, 592004, 6900011, 2, 'PARAMETER', 0, NULL, 593004, 500810);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 592004, id, 'FULL', NULL FROM action WHERE code = 'PROG_EDIT';
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (591003, 590001, 'LIST', 1, 'REPLACE', 501019, 'Lists the program as the COMX LIST does; the listing stops and goes on again with the [[SPACE]] bar.', 'The listing stops and goes on again with the [[SPACE]] bar.', 'Number 6 in the word list [90002]; this COMX word has its own form in the program. ', 'DIRECT', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (591003, 590002, 'p. 1-4');
@@ -125,16 +125,16 @@ INSERT INTO syntax_form (id, entry_id, position, title, description, original_sy
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (593005, 592006, 'first', 'NONE', NULL, NULL, 'First line of the range.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (6900016, 592006, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (6900017, 592006, 6900016, 1, 'KEYWORD', 0, NULL, 500411, 500411);
-INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900018, 592006, 6900016, 2, 'PARAMETER', 0, NULL, 593005, 500801);
+INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900018, 592006, 6900016, 2, 'PARAMETER', 0, NULL, 593005, 500810);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 592006, id, 'FULL', NULL FROM action WHERE code = 'PROG_LIST';
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (592007, 591003, 3, 'Between two lines', NULL, 'LIST expr, expr', 590002, 'p. 1-4', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (593006, 592007, 'first', 'NONE', NULL, NULL, 'First line of the range.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (593007, 592007, 'last', 'NONE', NULL, NULL, 'Last line of the range.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (6900019, 592007, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (6900020, 592007, 6900019, 1, 'KEYWORD', 0, NULL, 500411, 500411);
-INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900021, 592007, 6900019, 2, 'PARAMETER', 0, NULL, 593006, 500801);
+INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900021, 592007, 6900019, 2, 'PARAMETER', 0, NULL, 593006, 500810);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (6900022, 592007, 6900019, 3, 'KEYWORD', 0, NULL, 500466, 500466);
-INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900023, 592007, 6900019, 4, 'PARAMETER', 0, NULL, 593007, 500801);
+INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (6900023, 592007, 6900019, 4, 'PARAMETER', 0, NULL, 593007, 500810);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 592007, id, 'FULL', NULL FROM action WHERE code = 'PROG_LIST';
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented) VALUES (591004, 590001, 'POINT', 3, 'ADD', NULL, 'Gives the ASCII code of the character that is on the screen at position x,y.', NULL, 'Number 3 in the word list [90002] (LIJST 2). The word is stored in a program in a form of its own (INFERRED, see the layer notes). The manual''s example prints an A at 0,0 and then the character found there.', 'BOTH', 1);
 INSERT INTO entry_source (entry_id, source_id, page) VALUES (591004, 590002, 'p. 1-4');

@@ -56,6 +56,13 @@ From the **built database**, read-only with `sqlite3` (a script reads; nothing i
 - Hand-run backend: OK / DIFFERENCE / OBSERVED / NOT RUN.
 - Cases in `tests.json` with `"observe": true` have no fixed expected result because it depends on the environment (e.g. RAM contents on POM1); they are exported and reported as OBSERVED. Details: `tests/PROCEDURE.md`.
 
+## Mandatory checks
+
+These checks are required for every dialect that has the feature (rules in `tests/PROCEDURE.md`, owned by Test):
+
+- numeric representations in non decimal bases (items `base:<mark>:digits`, `:range`, `:invalid`, `:use` from `parameter_kind_base_mark`);
+- strings as arrays of characters (a string as an array, an array of strings with one more dimension, DIM fixing the length).
+
 ## Dialects without an emulator of their own
 
 Two ways: export a file to paste (`suite.py <dialect> --export`) and read the transcripts (`--compare ... --report`; `--compare` expands wildcards because PowerShell does not). Apple I is automatic through `tools/6502/pom1_tcp.py` (the Terminal Card of POM1 1.9.8, TCP port 6502); Dartmouth/DTSS-Win is done by hand with OLD.

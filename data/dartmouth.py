@@ -42,13 +42,16 @@ ID = 200000                       # offset of every explicit id of this dialect
 # formal model of types (D-0230 and following): standard type, BCD flag, fixed/floating point, mantissa width.
 # is_signed 1 for the numbers (negative numbers are supported, user 2026-12-17); NULL for LONG (line numbers). Key: (layer id, data type code). Filled after the layers are defined.
 TYPE_FORMAL_SPEC = {
-    ("L1", "REAL"): dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", mantissa_bits=30, is_signed=1, signed_evidence="MANUAL"),
+    ("L1", "REAL"): dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", mantissa_bits=30, exponent_bits=9, exponent_min=-256, exponent_max=255, is_signed=1, signed_evidence="MANUAL"),
     ("L4", "REAL"): dict(standard_type_id=6, is_bcd=0, point_kind="FLOATING", is_signed=1, signed_evidence="MANUAL"),
     ("L4", "STRING"): dict(standard_type_id=9),
     ("L1", "LONG"): dict(standard_type_id=4, is_bcd=0),
 }
 PKIND_TYPE = {"LINE_NUMBER": "LONG", "LINE_LIST": "LONG"}
-VARIABLE_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FN_PARAM": "FORMAL_PARAMETER"}
+VARIABLE_ROLE = {"LOOP_VAR": "LOOP_CONTROL", "FN_PARAM": "FORMAL_PARAMETER", "FN_NAME": "USER_FUNCTION"}
+# line-number kinds (is_line_number, minimum, maximum) and the value of the conditions
+PKIND_LINE = {"LINE_NUMBER": (1, 99999), "LINE_LIST": (1, 99999)}
+PKIND_CONDITION = {"CONDITION": "BOOLEAN"}
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
 
@@ -340,7 +343,7 @@ DATA_TYPES_1 = [
      "Not a type of variables: the type of the line numbers, which go up to 99999 and so do not fit 16 bits (more than "
      "65535)."),
     # code, name, suffix, class, minimum, maximum, max_length, precision, notes
-    ("REAL", "Number", None, "REAL", -5.7896e76, 5.7896e76, None, "9 digits",
+    ("REAL", "Number", None, "REAL", -5.7896e76, 5.7896e76, None, None,
      "Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (the manual says up to 9 digits, \"the limit of "
      "accuracy of the computer\"), binary exponent from -256 to 255 [6], so magnitudes from about "
      "4.31809E-78 to 5.78960E76 (the limits printed in the GE manual [3], p. 37). A constant has up to 9 digits, "
@@ -356,23 +359,22 @@ VARIABLE_KINDS_1 = [
     ("LOOP_VAR", "Control loop variable", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
      "I, X, N5", "The variable of FOR...NEXT: a simple variable, not a list or table element [1] p. 9."),
     ("FN_PARAM", "Formal parameter", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
-     "Z, X1", "The dummy variable in DEF FN: it keeps its own value outside the definition."),
+     "Z, X1", "The dummy variable in DEF FN."),
+    ("FN_NAME", "User function", "REAL", 0, "FN followed by one letter", r"^FN[A-Z]$", 3, 0,
+     "FNA, FNZ", "The name of a function defined by DEF: 26 functions at most."),
     ("LIST", "List", "REAL", 1, "one letter followed by a subscript in parentheses", r"^[A-Z]$", 1, 0, "A(5), B(I+1)",
      "A one-dimensional array (vector). Part II of the manual [1] is missing: from the 2nd edition manual [2] and "
-     "from source [5], whose description of the 1st edition is that a list needs no DIM up to 10 elements, numbered "
-     "**from 1 to 10** (subscript 0 came with the 2nd edition). Kurtz [9] confirms it: without DIM, subscripts "
-     "1-10 in each dimension. A letter can be a simple variable and a list at the "
-     "same time, not a list and a table."),
+     "from source [5]. Numbered **from 1** (subscript 0 came with the 2nd edition); Kurtz [9] confirms it."),
     ("TABLE", "Table", "REAL", 2, "one letter followed by two subscripts in parentheses", r"^[A-Z]$", 1, 0,
      "B(1,1), M(I,J)",
      "A two-dimensional array (matrix). Inferred from the 2nd edition manual [2] (Part II of [1] is missing): "
-     "subscripts from 1 to 10 without DIM, as for the lists."),
+     "numbered from 1, as the lists."),
 ]
 
 PARAMETER_KINDS_1 = [
     # code, name, nature, type class, variable kind, notes
     ("NUM_LITERAL", "Number", "LITERAL", "NUMERIC", None, "Up to 9 digits, decimal point, sign, E and exponent."),
-    ("LINE_NUMBER", "Line number", "LITERAL", "INTEGER", None, "1 to 99999, written as digits. A literal of the type LONG."),
+    ("LINE_NUMBER", "Line number", "LITERAL", "INTEGER", None, "Written as digits."),
     ("LABEL", "Label", "LITERAL", "STRING", None, "Text in quotes, printed as it is."),
     ("FN_LETTER", "Function letter", "FUNCTION_NAME", None, None, "One letter A-Z, written right after FN: FNA to FNZ."),
     ("NUM_EXPR", "Formula", "EXPRESSION", "NUMERIC", None,
@@ -394,7 +396,7 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; statements are run in the order of their numbers, whatever the order they were "
-     "typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000 and 10001 are accepted, but `GO TO 99999`, `GOSUB 99999` and `IF...THEN 99999` give ILLEGAL NUMBER IN 10 as `GO TO 100000` does, and a jump to line 0 gives UNDEFINED NUMBER (tests T135, T136, T382-T393): the largest number the compiler accepts was not measured."),
+     "typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616)."),
     ("MULTIPLE_STATEMENTS", "No", False, "One statement per line."),
     ("STATEMENT_SEPARATOR", "None", False, None),
     ("LET", "Mandatory", False, "Every assignment starts with LET: `10 A=5*5` is not a statement. [5]"),
@@ -1264,10 +1266,9 @@ PROCEDURES_DTSS = [
 # =====================================================================
 VARIABLE_KINDS_2 = [
     ("LIST", "List", "REAL", 1, "one letter followed by a subscript in parentheses", r"^[A-Z]$", 1, 0, "A(5), B(I+1)",
-     "Subscripts from **0** to 10 without DIM; DIM sets other upper limits. A letter can be a simple variable and "
-     "a list at the same time, not a list and a table [2] pp. 36-38. Up to 1500 elements in all lists and tables."),
+     "Subscripts from **0**. Up to 1500 elements in all lists and tables [2] pp. 36-38."),
     ("TABLE", "Table", "REAL", 2, "one letter followed by two subscripts in parentheses", r"^[A-Z]$", 1, 0,
-     "B(0,0), M(I,J)", "Subscripts from 0 to 10 in each dimension without DIM [2] p. 37."),
+     "B(0,0), M(I,J)", "Subscripts from 0 [2] p. 37."),
 ]
 FEATURES_2 = [
     ("FOR_RUNS_ONCE", "No", True,
@@ -1714,7 +1715,7 @@ TABLES_3 = [
 # 4th EDITION - January 1968 [4]
 # =====================================================================
 DATA_TYPES_4 = [
-    ("REAL", "Number", None, "REAL", -1.70141e38, 1.70141e38, None, "9 digits",
+    ("REAL", "Number", None, "REAL", -1.70141e38, 1.70141e38, None, None,
      "Floating point of the GE-635. Constants of up to nine digits, with E and an exponent: `1E7`, `.123456789E-2` "
      "[4] p. 14. The largest value is inferred from EXP TOO LARGE (an argument above 88.029 [4] p. 72): about "
      "1.70141E38."),
@@ -1729,6 +1730,8 @@ VARIABLE_KINDS_4 = [
      "I, X, N5", "The variable of FOR...NEXT."),
     ("FN_PARAM", "Formal parameter", "REAL", 0, "one letter, or one letter followed by one digit", r"^[A-Z][0-9]?$", 2, 0,
      "Z, X1", "The dummy variable in DEF FN."),
+    ("FN_NAME", "User function", "REAL", 0, "FN followed by one letter", r"^FN[A-Z]$", 3, 0,
+     "FNA, FNZ", "The name of a function defined by DEF."),
     ("STRING", "String variable", "STRING", 0, "a variable name followed by $", r"^[A-Z][0-9]?\$$", 2, 0, "A$, C7$",
      "Empty when the program starts (not stated)."),
     ("STRING_LIST", "String list", "STRING", 1, "one letter followed by $ and a subscript in parentheses", r"^[A-Z]\$$",
@@ -1747,7 +1750,7 @@ PARAMETER_KINDS_4 = [
     ("CONDITION", "Relation", "CONDITION", "ANY", None,
      "Two formulas, or two strings, joined by one relation: = < <= > >= <>. Strings are compared in alphabetical "
      "order, trailing blanks ignored [4] p. 65."),
-    ("LINE_LIST", "Line numbers", "LITERAL", "INTEGER", None, "Line numbers separated by commas. Literals of the type LONG."),
+    ("LINE_LIST", "Line numbers", "LITERAL", "INTEGER", None, "Line numbers separated by commas."),
     ("CODE_LIST", "Numeric list", "ARRAY_NAME", None, "LIST", "The list of character codes of CHANGE...TO: one letter."),
 ]
 FEATURES_4 = [
@@ -2048,6 +2051,20 @@ FEATURES_C = [
     ("TAB_ZONE_WIDTH", "8 zones per line", False,
      "The high-speed printer prints 8 numbers per line, up to 18 in packed format [2] p. 50; the width of a zone is "
      "not given."),
+]
+FEATURES_1 += [
+    ("DIM_REQUIREMENT", "Only above a size", False,
+     "Lists and tables need no DIM up to 10 elements in each dimension, numbered from 1 [5]; Kurtz [9] confirms it."),
+    ("MAX_ARRAY_DIMENSIONS", "2", False, "Lists have one subscript and tables two [2] p. 37."),
+    ("STRINGS_AS_ARRAYS", "No", False, "There are no strings: the language works on numbers only."),
+    ("SHARED_NAME_SPACE", "No", False,
+     "A letter can be a simple variable and a list at the same time, not a list and a table [5]."),
+    ("FORMAL_PARAMETER_SCOPE", "Local", False,
+     "The argument of DEF is used only in the definition: the manual says not to use it elsewhere in the program [1] p. 13."),
+]
+FEATURES_4 += [
+    ("STRINGS_AS_ARRAYS", "No", False,
+     "No joining or substrings; CHANGE...TO converts a string to a list of codes and back [4] p. 75."),
 ]
 KEYWORDS_C = [("EQU", None), ("NQU", None), ("LSS", None), ("LQU", None),
               ("GRT", "Greater than, on the cards [2] p. 50."), ("GQU", None),
@@ -2843,6 +2860,35 @@ BLOCK_STRUCTURES = {
     L5: [_FOR_NEXT, _GOSUB_RETURN],
 }
 
+# Editing tables (docs/schema/editing.md): the keys of the Teletype line, formerly firmware_input_key. Class NONE: a line is
+# retyped whole. The EDIT command of the 4th edition (appendix C of [4]) is not read.
+EDITING_KEY_CODES = {13, 24, 95, 125}          # the keys that moved from firmware_input_key to editor_row
+_LEFT, _ALT, _RET, _CTRLX = "\u2190", "ALT MODE", "RETURN", "X"
+EDITOR_CONFIGS = {
+    L1: dict(id=ID + 7000, code="TELETYPE", name="Teletype line", redefines=None, operation="ADD", rows=[
+        ("DELETE_CHAR", (_LEFT, None, GE225), "Pushed several times, one character each.", "MANUAL", SRC_MAY64, "16"),
+        ("CANCEL_LINE", (_ALT, None, GE225), "Pushed instead of RETURN.", "MANUAL", SRC_MAY64, "16"),
+        ("END_LINE", (_RET, None, None), "The computer ignores a line until it is pushed.", "MANUAL", SRC_MAY64, "16")]),
+    L2: dict(id=ID + 7001, code="TELETYPE", name="Teletype line", redefines=ID + 7000, operation="REPLACE", rows=[
+        ("DELETE_CHAR", (_LEFT, None, GE235), "Only back to the start of the line.", "MANUAL", SRC_OCT64, "16"),
+        ("CANCEL_LINE", (_ALT, None, GE235), "At any time before RETURN.", "MANUAL", SRC_OCT64, "16"),
+        ("END_LINE", (_RET, None, None), None, "MANUAL", SRC_OCT64, "16")]),
+    L3: dict(id=ID + 7002, code="TELETYPE", name="Teletype line", redefines=ID + 7001, operation="REPLACE", rows=[
+        ("DELETE_CHAR", (_LEFT, None, GE235), "Typed N times, the N characters before it.", "MANUAL", SRC_GE67, "39"),
+        ("CANCEL_LINE", (_CTRLX, "CTRL", None), "Also acts as a carriage return. ALT MODE is not listed in [3]: to verify.",
+         "MANUAL", SRC_GE67, "39"),
+        ("END_LINE", (_RET, None, None), None, "MANUAL", SRC_GE67, "39")]),
+    L5: dict(id=ID + 7003, code="TELETYPE", name="Teletype line", redefines=ID + 7001, operation="REMOVE", rows=[]),
+}
+EDITOR_TABLE_STATUS = {
+    L1: ("COMPLETE", "Class NONE: the line is retyped whole. Keys of the Teletype [1] p. 16."),
+    L2: ("COMPLETE", "As in the 1st edition, with the notes of [2] p. 16."),
+    L3: ("COMPLETE", "Keys of the GE manual [3] p. 39: CTRL+X cancels the line."),
+    L4: ("PARTIAL", "The keys of the 4th edition are not listed in the sources read, and the EDIT command (appendix C of [4]) is "
+                    "not read: to verify."),
+    L5: ("NOT_APPLICABLE", "No keyboard: punched cards."),
+}
+
 LAYER_DATA = [
     dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
          parameter_kinds=PARAMETER_KINDS_1, features=FEATURES_1,
@@ -3019,6 +3065,8 @@ def generate():
                                error_effect=fw["error_effect"], prompt=fw["prompt"], input_buffer_size=None,
                                overflow_effect=None, notes=fw["notes"])))
         for code, effect in fw["keys"]:
+            if code in EDITING_KEY_CODES:
+                continue
             w(row("firmware_input_key", dict(firmware_id=fw["id"], code=code, effect=effect)))
         for pos, (name, syntax, actions, descr, ev, src, page) in enumerate(fw["commands"], start=1):
             cid = fw["id"] * 100 - ID * 99 + pos          # ID + 100 * n + position, n = number of the firmware
@@ -3135,6 +3183,22 @@ def generate():
         for kind, status, notes in ld["tables"]:
             w(f"INSERT INTO table_status (table_kind_id, layer_id, status, notes) "
               f"SELECT id, {lid}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
+        if lid in EDITOR_TABLE_STATUS:
+            st, stn = EDITOR_TABLE_STATUS[lid]
+            w(f"INSERT INTO table_status (table_kind_id, layer_id, status, notes) "
+              f"SELECT id, {lid}, {q(st)}, {q(stn)} FROM table_kind WHERE code = 'EDITING';")
+        if lid in EDITOR_CONFIGS:
+            ec = EDITOR_CONFIGS[lid]
+            w(row("editor_config", dict(id=ec["id"], layer_id=lid, code=ec["code"], name=ec["name"], editor_class="NONE",
+                                        edit_entry_id=None, is_default=1, position=1, notes=None,
+                                        operation=ec["operation"], redefines_id=ec["redefines"])))
+            for k, (opc, (kkey, kmod, kmach), enotes, eev, esrc, epage) in enumerate(ec["rows"], 1):
+                kid = [r["id"] for r in TTY_KEYS if r["key"] == kkey and r["modifier"] == kmod
+                       and r.get("machine_id") == kmach]
+                assert len(kid) == 1, (kkey, kmod, kmach, kid)
+                w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, notes, evidence, "
+                  f"source_id, page) SELECT {ec['id'] * 10 + k}, {ec['id']}, 'ENTRY', id, {k}, {kid[0]}, {q(enotes)}, "
+                  f"{q(eev)}, {esrc}, {q(epage)} FROM editor_operation WHERE code = {q(opc)};")
         for code, name, suffix, cls, mn, mx, maxlen, prec, notes in ld["data_types"]:
             counter["dt"] += 1
             old = type_id.get(code)
@@ -3161,6 +3225,10 @@ def generate():
                                          type_class_id=TYPE_CLASS[cls] if cls else None,
                                          variable_kind_id=vkind_id[vkind] if vkind else None,
                                          data_type_id=type_id[PKIND_TYPE[code]] if code in PKIND_TYPE else None, notes=notes,
+                                         is_line_number=1 if code in PKIND_LINE else 0,
+                                         minimum=PKIND_LINE[code][0] if code in PKIND_LINE else None,
+                                         maximum=PKIND_LINE[code][1] if code in PKIND_LINE else None,
+                                         condition_value=PKIND_CONDITION.get(code) if nature == "CONDITION" else None,
                                          operation="REPLACE" if old else "ADD", redefines_id=old)))
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:
@@ -3332,8 +3400,8 @@ def generate():
                                         entry_latest))
         w("")
     # the line numbers of the DTSS commands (firmware kinds, written before the data types) are literals of the LONG type
-    w(f"UPDATE parameter_kind SET data_type_id = {type_id['LONG']} WHERE firmware_id IS NOT NULL AND code = 'LINE_NUMBER' "
-      f"AND id BETWEEN {ID} AND {ID + 9999};")
+    w(f"UPDATE parameter_kind SET data_type_id = {type_id['LONG']}, is_line_number = 1, minimum = 1, maximum = 99999 "
+      f"WHERE firmware_id IS NOT NULL AND code = 'LINE_NUMBER' AND id BETWEEN {ID} AND {ID + 9999};")
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

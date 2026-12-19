@@ -39,6 +39,7 @@ cap: 15 KB
 - Year of the machine: not stated by the sources read.
 - The LINE_NUMBERS rule inherited from the 1.0 error rule says "above 32759", while the 2.0 limit is 65529. Whether the rule needs its own REPLACE row in the layer is to be decided.
 - Emulator: none has been installed. Candidates for the test backend: z80pack `altairsim` (8080, 88-SIO, 88-DCDD) and SIMH AltairZ80 (2SIO console, disks, `expect`/`send`); the 88-SIO setup in AltairZ80 is not verified. Not needed before the disk versions.
+- CONDITION parameter kind (user, 2026-12-19): added only if a test shows that `PRINT 1>0` gives an error; otherwise not. In 1.0 the listing says the relational signs work only inside IF [1]; 2.0 gives -1 or 0 [6]. Blocked by: needs an emulator test.
 - Whether 1.0 and 2.0 are nodes of the tree is for the chat "Tassonomia" (note sent on 2026-11-29).
 
 ## 4. Analyses and sources

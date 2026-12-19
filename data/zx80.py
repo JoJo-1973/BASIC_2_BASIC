@@ -186,6 +186,10 @@ FEATURES = [
     ("TAB_ZONE_WIDTH", "8 columns", True, "4 zones on the 32-column screen."),
     ("VARIABLE_TAB_STOPS", "No", True, None),
     ("ARRAY_BASE", "0", True, "`DIM A(n)` creates the elements A(0) to A(n)."),
+    ("DIM_REQUIREMENT", "Always", False, "An array must be declared with DIM before use. [1]"),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "Only one subscript. [1]"),
+    ("STRINGS_AS_ARRAYS", "No", False, "A string has no elements to index and no slicing."),
+    ("SHARED_NAME_SPACE", "No", False, "An array can have the same name as a variable: they are different variables."),
     ("STRING_STORAGE", "Dynamic", False, "Strings of any length, the empty string included; no DIM for strings."),
     ("STRING_TERMINATOR", "Code 1", False, "The character with code 1 ends a string variable in memory; "
      "the empty string is just the terminator (ROM listing [2], inferred on an emulator)."),
@@ -250,6 +254,9 @@ ERROR_RULES = [
     ("PARAMETER_KIND", "NUM_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
     ("PARAMETER_KIND", "NUM_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
     ("PARAMETER_KIND", "NUM_EXPR", "OVERFLOW", EXPR_OVERFLOW, True),
+    ("PARAMETER_KIND", "LINE_NUM", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
+    ("PARAMETER_KIND", "LINE_NUM", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
+    ("PARAMETER_KIND", "LINE_NUM", "OVERFLOW", EXPR_OVERFLOW, True),
     ("PARAMETER_KIND", "STR_EXPR", "VARIABLE_NOT_FOUND", EXPR_VARIABLE, True),
     ("PARAMETER_KIND", "STR_EXPR", "SUBSCRIPT_OUT_OF_RANGE", EXPR_SUBSCRIPT, True),
     ("PARAMETER_KIND", "STR_EXPR", "OVERFLOW", EXPR_OVERFLOW, True),
@@ -613,8 +620,31 @@ LAYER_TABLES = [
     ("VARIABLE_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The ZX80 has no sound."),
+    ("EDITING", "PARTIAL", "Find, replace, copy, undo and deletion of a whole line with one key are not found in the sources: to verify with tests. [1]"),
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: SAVE and LOAD use the tape sockets with no file name and there is no printer or disk command. [1]"),
 ]
+# Editing tables (docs/schema/editing.md). One configuration: class RECALL (the EDIT key brings a line back, cursor keys and RUBOUT correct it;
+# no EDIT command, no find or replace). Rows: (part, operation, key legend, plane, key_text, evidence, page, notes). Source [1], manual.
+EDITOR_CONFIG = dict(code="LINE_EDITOR", name="Line editor", editor_class="RECALL", is_default=1,
+                     notes="The same editor works in the input area for a command and for a program line.")
+EDITOR_ROWS = [
+    ("ENTRY", "DELETE_CHAR", "0", "SHIFT", None, "MANUAL", "104", "RUBOUT."),
+    ("ENTRY", "CANCEL_LINE", "NEWLINE", "SHIFT", "EDIT, then NEWLINE", "MANUAL", "105", "EDIT replaces the input line with a program line, or with an empty one if there is no program; NEWLINE then submits it."),
+    ("ENTRY", "END_LINE", "NEWLINE", None, None, "MANUAL", "105", "Ignored while the inverse S symbol (syntax error) is shown."),
+    ("EDIT", "RECALL_LINE", "NEWLINE", "SHIFT", None, "MANUAL", "104", "EDIT."),
+    ("EDIT", "CHOOSE_LINE", "7", "SHIFT", None, "MANUAL", "103", "Cursor up: the preceding line."),
+    ("EDIT", "CHOOSE_LINE", "6", "SHIFT", None, "MANUAL", "103", "Cursor down: the next line."),
+    ("EDIT", "CHOOSE_LINE", "9", "SHIFT", None, "MANUAL", "103", "HOME: no line is chosen (line 0)."),
+    ("EDIT", "MOVE_CURSOR", "5", "SHIFT", None, "MANUAL", "104", "Cursor left, over one symbol or token."),
+    ("EDIT", "MOVE_CURSOR", "8", "SHIFT", None, "MANUAL", "104", "Cursor right, over one symbol or token."),
+    ("EDIT", "INSERT", None, None, "any character or keyword key", "MANUAL", "104", "Inserted to the left of the cursor."),
+    ("EDIT", "DELETE_CHAR", "0", "SHIFT", None, "MANUAL", "104", "RUBOUT: the symbol or token to the left of the cursor."),
+    ("EDIT", "CANCEL_LINE", "NEWLINE", "SHIFT", "EDIT, then NEWLINE", "MANUAL", "105", "Throws away the input line."),
+    ("EDIT", "PUT_BACK", "NEWLINE", None, None, "MANUAL", "105", "The whole line is submitted, not only the part left of the cursor; a line with the same number is replaced."),
+    ("EDIT", "END_LINE", "NEWLINE", None, None, "MANUAL", "105", "Ignored while the inverse S symbol is shown."),
+    ("EDIT", "DELETE_LINE", None, None, "line number alone, then NEWLINE", "MANUAL", "105", None),
+]
+
 MACHINE_TABLES = [
     ("GLYPHS", "COMPLETE", None),
     ("SCREEN_CODES", "COMPLETE", None),
@@ -625,6 +655,10 @@ MACHINE_TABLES = [
 
 # ---------------------------------------------------------------------
 # Variable types: code, name, data type, dimensions, naming rule, name
+# Parameter kinds that are line numbers: code -> (minimum, maximum) of the program lines (MANUAL, LINE_NUMBERS 1-9999).
+LINE_KINDS = {"LINE_NUM": (1, 9999)}
+# Condition kinds: code -> condition_value (any number, zero is false).
+CONDITION_KINDS = {"CONDITION": "NUMERIC"}
 # Formal model of types: data type -> (standard_type_id, is_bcd). 3 = INTEGER, 9 = STRING_DYNAMIC; 16-bit binary integers.
 STANDARD_TYPE = {"INT16": (3, 0, 1, "MANUAL"), "STRING": (9, None, None, None)}   # + is_signed, signed_evidence (user decision 2026-12-17: INT16 signed; the manual gives -32768 to 32767)
 # Conversion functions: entry -> (from standard type, to standard type, mode, notes). 3 = INTEGER, 9 = STRING_DYNAMIC.
@@ -636,14 +670,13 @@ CONVERSIONS = {"STR$": (3, 9, "FORMAT", "Decimal digits, with a minus sign for a
 # ---------------------------------------------------------------------
 VARIABLE_KINDS = [
     (1, "NUMERIC", "Numeric variable", "INT16", 0, "letter followed by letters or digits",
-     r"^[A-Z][A-Z0-9]*$", 0, 0, "A, AB3", "No length limit."),
+     r"^[A-Z][A-Z0-9]*$", 0, 0, "A, AB3", None),
     (2, "STRING", "String variable", "STRING", 0, "one letter followed by $",
-     r"^[A-Z]\$$", 1, 0, "A$, Z$", "At most 26 string variables."),
+     r"^[A-Z]\$$", 1, 0, "A$, Z$", None),
     (3, "NUMERIC_ARRAY", "Numeric array", "INT16", 1,
      "one letter; an element is written with one integer subscript in parentheses",
      r"^[A-Z]$", 1, 0, "B(5), F(12)",
-     "One dimension, subscripts start from 0. An array can have the same name as a variable "
-     "(not recommended)."),
+     "An array can have the same name as a variable (not recommended)."),
     (4, "LOOP_CONTROL", "Loop control variable", "INT16", 0, "one letter",
      r"^[A-Z]$", 1, 0, "I", None),
 ]
@@ -663,7 +696,8 @@ PARAMETER_KINDS = [
     (10, "FREE_TEXT", "Free text", "FREE_TEXT", None, None, None),
     (11, "STATEMENT", "Statement", "STATEMENT", None, None, None),
     (12, "CONDITION", "Condition", "CONDITION", "NUMERIC", None,
-     "Usually a relational expression, whose terms can also be strings (A$=\"Y\"); its numeric value is read with the truth test: 0 = false, otherwise true."),
+     "Usually a relational expression, whose terms can also be strings (A$=\"Y\")."),
+    (13, "LINE_NUM", "Line number", "EXPRESSION", "NUMERIC", None, "An expression is accepted."),
 ]
 
 
@@ -720,7 +754,7 @@ LINE_NO_NOTE = ("The line can be an expression. If there is no such line, the ne
 ENTRIES = [
     # ------------------------------------------------------------ commands
     E("LIST", "COMMAND", "Makes a line the current line and lists the program on the upper screen.", [
-        F(S(K("LIST"), O(P("line"))),
+        F(S(K("LIST"), O(P("line", "LINE_NUM"))),
           {"line": dict(descr="Line that becomes the current line.")},
           [("PROG_LIST", "FULL", None)], orig="LIST n",
           descr="The current line is shown with an inverse > after its number in the listing; without an argument it is 0. "
@@ -730,7 +764,7 @@ ENTRIES = [
             "unless the current line comes before it; if the current line does not appear on the screen, the top line moves down "
             "one line at a time until it does (inferred on our emulator for short programs)."),
     E("RUN", "COMMAND", "Runs the program: same as CLEAR followed by GO TO n.", [
-        F(S(K("RUN"), O(P("line"))),
+        F(S(K("RUN"), O(P("line", "LINE_NUM"))),
           {"line": dict(descr="Target line number.", missing_line="NEXT_LINE")},
           [("PROG_RUN", "FULL", "Also clears the variables")], orig="RUN n", descr="Without an argument it starts from line 1.")],
       notes="Can also be used in a program (tested on the machine)."),
@@ -780,9 +814,9 @@ ENTRIES = [
           [("FLOW_IF", "FULL", "No ELSE")], orig="IF n THEN statement",
           descr="The condition is false if 0, true otherwise; comparisons give -1 or 0. The statement is any statement, with its keyword.")]),
     E("GO TO", "STATEMENT", "Jumps to the given line.", [
-        F(S(K("GO TO"), P("line")), {"line": LINE_NO}, [("FLOW_GOTO", "FULL", "Accepts an expression")], orig="GO TO n", descr=LINE_NO_NOTE)]),
+        F(S(K("GO TO"), P("line", "LINE_NUM")), {"line": LINE_NO}, [("FLOW_GOTO", "FULL", "Accepts an expression")], orig="GO TO n", descr=LINE_NO_NOTE)]),
     E("GO SUB", "STATEMENT", "Calls the subroutine that starts at the given line; RETURN goes back to the next line.", [
-        F(S(K("GO SUB"), P("line")), {"line": LINE_NO}, [("FLOW_GOSUB", "FULL", "Accepts an expression")], orig="GO SUB n", descr=LINE_NO_NOTE)],
+        F(S(K("GO SUB"), P("line", "LINE_NUM")), {"line": LINE_NO}, [("FLOW_GOSUB", "FULL", "Accepts an expression")], orig="GO SUB n", descr=LINE_NO_NOTE)],
       notes="Subroutines can call themselves."),
     E("RETURN", "STATEMENT", "Goes back to the line after the last GO SUB executed.", [
         F(S(K("RETURN")), actions=[("FLOW_RETURN", "FULL", None)], orig="RETURN")],
@@ -1294,6 +1328,7 @@ def generate():
         w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
           f"SELECT id, {MACHINE['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
     w("")
+    w("")
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     w("")
@@ -1325,7 +1360,11 @@ def generate():
         parameter_kind_id[code] = pid
         w(row("parameter_kind", dict(id=pid, layer_id=layer_id, code=code, name=name, nature=nature,
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
-                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes)))
+                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes,
+                                     is_line_number=1 if code in LINE_KINDS else 0,
+                                     minimum=LINE_KINDS[code][0] if code in LINE_KINDS else None,
+                                     maximum=LINE_KINDS[code][1] if code in LINE_KINDS else None,
+                                     condition_value=CONDITION_KINDS.get(code))))
     w("")
     for (kcode, storage, loc, fsize, dlimit, maxd, ovf, unf, vk, descr, fields) in CONTROL_STRUCTURES:
         w(f"INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, "
@@ -1359,6 +1398,16 @@ def generate():
     for kr in zx80_key_rows(keyword_id):
         w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")
+    w(row("editor_config", dict(layer_id=layer_id, position=1, **EDITOR_CONFIG)))
+    cfg = f"(SELECT id FROM editor_config WHERE layer_id = {layer_id} AND code = {q(EDITOR_CONFIG['code'])})"
+    for k, (part, op, key, plane, ktext, ev, page, enote) in enumerate(EDITOR_ROWS, start=1):
+        kid_sql = "NULL"
+        if key:
+            kid_sql = (f"(SELECT id FROM key_code WHERE layer_id = {layer_id} AND key = {q(key)} AND "
+                       + (f"modifier = {q(plane)}" if plane else "modifier IS NULL") + ")")
+        w(f"INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) "
+          f"SELECT {cfg}, {q(part)}, id, {k}, {kid_sql}, {q(ktext)}, {q(enote)}, {q(ev)}, 1, {q(page)} "
+          f"FROM editor_operation WHERE code = {q(op)};")
 
     assert set(ENTRY_ERRORS) <= {e["name"] for e in ENTRIES}, set(ENTRY_ERRORS) - {e["name"] for e in ENTRIES}
     counter = dict(entry=0, form=0, par=0, node=0)

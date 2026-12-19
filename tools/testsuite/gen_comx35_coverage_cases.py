@@ -117,6 +117,14 @@ TYPES = [
     ("conversions 2 and parameters", ['PRINT FVAL("12")', "PRINT STR$(12.5)", 'PRINT LEN("A"+"B")', "PRINT ABS(2+3)"], ["conversion:FVAL:STRING_DYNAMIC:SINGLE", "conversion:STR$:SINGLE:STRING_DYNAMIC", "parameter:STR_EXPR:accepts", "parameter:NUM_EXPR:accepts"]),
 ]
 
+# Errors the machine gave (TESTED rows, 18/12/2026): the probe line that shows each one in a case of this block (the keys are added to the covers of that case)
+MACHINE = {"PRINT 1E38*1E38": ["error:0:*:E15"], "PRINT 1E38+1E38": ["error:0:+:E15"], "PRINT -1E38-1E38": ["error:0:-:E15"], "PRINT 1/0": ["error:0:/:E08"],
+           "PRINT 0^-1": ["error:0:^:E09"], "PRINT ASC(5)": ["error:0:ASC:E54"], "PRINT CHR$()": ["error:0:CHR$:E09"], "CLD 1": ["error:0:CLD:E42"],
+           "CLS 1": ["error:0:CLS:E42"], "DEG 1": ["error:0:DEG:E42"], "RAD 1": ["error:0:RAD:E42"], "EOD 1": ["error:0:EOD:E42"], "EOP 1": ["error:0:EOP:E42"],
+           "RESTORE 999": ["error:0:RESTORE:E42"], 'FVAL("1")': ["error:0:FVAL:E42"], "PRINT LEN()": ["error:0:LEN:E01"], "PRINT 1E10 OR 1": ["error:0:OR:E15"],
+           "PRINT -1 XOR 1E10": ["error:0:XOR:E15"], "PRINT 1+": ["error:0:PRINT:E09"], 'PRINT TAB(-1);"X"': ["error:0:TAB:E06"], "TIMOUT(1,2)": ["error:0:TIMOUT:E28"],
+           "A=2147483648": ["error:0:LET:E44"]}
+
 
 def main():
     dry = "--dry" in sys.argv
@@ -125,7 +133,7 @@ def main():
 
     def add(group, name, keys, cover, why):
         assert all(x == x.upper() for x in keys), "not in capitals: %s" % [x for x in keys if x != x.upper()]
-        cover = sorted(set(cover))
+        cover = sorted(set(cover) | {k for x in keys for k in MACHINE.get(x, [])})
         for k in cover:
             if k not in known:
                 missing.add(k)

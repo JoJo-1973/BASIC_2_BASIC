@@ -370,16 +370,12 @@ INT16 = "INT16"
 # Formal model of types (rule of 2026-12-14): INT16 is the INTEGER standard type, binary, signed as the manual gives -32767 to 32767
 # [1] p. 4; the string has its maximum length declared with DIM [1] p. 6: STRING_FIXED. is_signed is only recorded as stated.
 DATA_TYPE_FORMAL = {INT16: dict(standard_type_id=3, is_bcd=0, is_signed=1, signed_evidence="MANUAL"),
-                    "LINE16": dict(standard_type_id=3, is_bcd=0, is_signed=1, signed_evidence="INFERRED"),
                     "STRING": dict(standard_type_id=8)}
 DATA_TYPES_C = [
     # code, name, suffix, class, min, max, max_length, precision, bytes, notes
     (INT16, "Integer", None, "INTEGER", -32767, 32767, None, "16 bits, signed", 2,
      "The only number type. The manual gives -32767 to 32767 [1] p. 4; a result outside gives >32767 ERR. "
      "Division truncates. Stored in two bytes, little endian."),
-    ("LINE16", "Line number", None, "INTEGER", 0, 32767, None, "16 bits, signed", 2,
-     "The type of the line numbers of a program: stored in two bytes, binary, little endian, signed like the integer type (INFERRED [8]). The range 0-32767 is the "
-     "largest line number the tests accepted (an error follows above it); whether a larger number could be a Long literal was not tested."),
     ("STRING", "String", "$", "STRING", None, None, 255, None, None,
      "A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that "
      "varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to "
@@ -388,12 +384,11 @@ DATA_TYPES_C = [
 VARIABLE_KINDS_C = [
     # code, name, data type, dimensions, name rule, pattern, max name length, significant, examples, notes
     ("NUMERIC", "Numeric variable", INT16, 0, "One letter, or a letter followed by a digit", "^[A-Z][0-9]?$", 2, 2,
-     "A, N, A1, T6", "[1] p. 4. A numeric variable and an array of the same name are the same record: A is A(1)."),
+     "A, N, A1, T6", "[1] p. 4. A and A(1) are the same variable."),
     ("NUMERIC_ARRAY", "Numeric array", INT16, 1, "One letter, or a letter followed by a digit", "^[A-Z][0-9]?$", 2, 2,
-     "N, B1", "[1] pp. 4-5. DIM B(n) gives n elements, subscripts 1 to n; B(0) gives RANGE ERR; A(1) is the variable A. "
-              "Without DIM an array has one element (INFERRED [8])."),
+     "N, B1", "[1] pp. 4-5."),
     ("STRING", "String variable", "STRING", 0, "One letter followed by $", "^[A-Z]\\$$", 1, 1, "A$, N$",
-     "[1] pp. 4 and 6. A1$ and AB$ are rejected (INFERRED [8])."),
+     "[1] pp. 4 and 6."),
 ]
 # memory layout of the variables: (name, offset, size, order, description)
 VARIABLE_LAYOUTS = {
@@ -445,7 +440,7 @@ PARAMETER_KINDS_C = [
     # code, name, nature, type class, variable type, notes
     ("NUM_EXPR", "Numeric expression", "EXPRESSION", "NUMERIC", None, "Subexpressions in parentheses nest at most to a limit (TOO MANY PARENS)."),
     ("NUM_LITERAL", "Number (value)", "LITERAL", "NUMERIC", None, None),
-    ("LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None, "A literal of the type Line number: an integer literal from 0 to 32767."),
+    ("LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None, "Typed in digits; the largest number the tests accepted is 32767 (an error follows above it). Stored in two bytes, little endian (INFERRED [8])."),
     ("STR_EXPR", "String expression", "EXPRESSION", "STRING", None,
      "A string variable, a substring or a literal: there is no concatenation operator."),
     ("STR_LITERAL", "String literal", "LITERAL", "STRING", None, "Between quotation marks; the string cannot contain one."),
@@ -453,7 +448,7 @@ PARAMETER_KINDS_C = [
     ("STR_VAR", "String variable name", "VARIABLE", None, "STRING", None),
     ("NUM_ARRAY_NAME", "Numeric array name", "ARRAY_NAME", None, "NUMERIC_ARRAY", None),
     ("NUM_ARRAY_ELEMENT", "Numeric array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", None),
-    ("CONDITION", "Condition", "CONDITION", "NUMERIC", None, "Any expression: zero is false, anything else true."),
+    ("CONDITION", "Condition", "CONDITION", "NUMERIC", None, "[1] p. 12."),
     ("STATEMENT", "Statement", "STATEMENT", None, None, None),
     ("FREE_TEXT", "Free text", "FREE_TEXT", None, None, "The text of a REM, kept literally, spaces included."),
 ]
@@ -569,6 +564,15 @@ CONTROL_STRUCTURES = [
 ]
 FEATURES_C += [
     # code, value, verified, notes
+    ("DIM_REQUIREMENT", "Only above a size", False,
+     "An array that was never dimensioned has one element: DIM is needed for more (INFERRED [8]; [1] pp. 4-5 for DIM B(n)). Size 1."),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "[1] pp. 4-5: DIM B(n) has one subscript."),
+    ("SHARED_NAME_SPACE", "Yes", False, "[1] p. 4: A and A(1) are the same variable."),
+    ("LINE_MAX_CHARS", "127 characters", False,
+     "The line, line number included, is typed into the buffer at $0200 and the routine at $E280-$E2AF stores each character at "
+     "$0200,Y: when the 128th character would be stored the index reaches $80 and the line is cancelled (a message is printed, as "
+     "for ESC) (INFERRED [3]; same routine in the six listings; not tested; the page of the listing is not stated). "
+     "The line number is counted: it is typed as part of the line."),
     ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False,
      "The only number type: a variable without the suffix $ is an integer from -32767 to 32767 [1] p. 4."),
     ("TYPE_DECLARATION", "None", False,
@@ -1921,30 +1925,30 @@ PROCEDURES = [
     dict(code="APPLE1_LOAD_BASIC", name="Load BASIC from tape", machine=APPLE1, source=SRC_MANUAL, page="1",
          description="BASIC is read from a cassette into $E000-$EFFF in about 30 seconds [1] p. 1: press CLEAR SCREEN and RESET, "
                      "put the tape in, then:",
-         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, None),
+         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
                 ("FIRMWARE", "E000.EFFFR (do not hit RETURN yet)", (ID + 2, 1), None, None),
-                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when BASIC is loaded.", None, None, "\\"),
+                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when BASIC is loaded.", None, None, "\\ (the backslash shows that the control is back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E000R", (ID + 1, 4), None, "> (the BASIC prompt)")], actions=[]),
     dict(code="APPLE1_SAVE_BASIC", name="Copy BASIC to another tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="[1] p. 2: exit BASIC with RESET, then:",
-         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, None),
+         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
                 ("FIRMWARE", "E000.EFFFW (do not hit RETURN yet)", (ID + 2, 2), None, None),
-                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\")],
+                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)")],
          actions=[]),
     dict(code="APPLE1_SAVE_PROGRAM", name="Save a BASIC program on tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="[1] p. 2: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF "
                      "holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:",
-         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, None),
+         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
                 ("FIRMWARE", "4A.00FFW 800.FFFW (do not hit RETURN yet)", (ID + 2, 2), None, None),
-                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\"),
+                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (back in BASIC, the program is kept)")],
          actions=[("TAPE_MEMORY_SAVE", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_LOAD_PROGRAM", name="Load a BASIC program from tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC "
                      "or later, by exiting BASIC, loading and re-entering it at E2B3 [1] p. 2.",
-         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, None),
+         steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
                 ("FIRMWARE", "4A.00FFR 800.FFFR (do not hit RETURN yet)", (ID + 2, 1), None, None),
-                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when finished.", None, None, "\\"),
+                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (the program is loaded)")],
          actions=[("TAPE_MEMORY_LOAD", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_REENTER_BASIC", name="Re-enter BASIC without losing the program", machine=APPLE1, source=SRC_MANUAL, page="1",
@@ -2150,7 +2154,10 @@ def generate():
             w(row("parameter_kind", dict(id=counter["pk"], layer_id=lid, code=code, name=name, nature=nature,
                                          type_class_id=TYPE_CLASS[cls] if cls else None,
                                          variable_kind_id=vkind_id[vkind] if vkind else None, notes=notes,
-                                         data_type_id=type_id["LINE16"] if code == "LINE_NUMBER" else None,
+                                         is_line_number=1 if code == "LINE_NUMBER" else 0,
+                                         minimum=0 if code == "LINE_NUMBER" else None,
+                                         maximum=32767 if code == "LINE_NUMBER" else None,
+                                         condition_value="NUMERIC" if code == "CONDITION" else None,
                                          operation="REPLACE" if old else "ADD", redefines_id=old)))
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:
@@ -2305,6 +2312,27 @@ def generate():
                 w(row("key_code", dict(id=ID * 10 + 700000 + kk, layer_id=lid, machine_id=APPLE1, key=key, modifier=mod, code=code,
                                        hw_x=hx, hw_y=hy, is_modifier=ismod,
                                        read_with=KEY_READ if code is not None else None, notes=note, operation="ADD")))
+            # Editing tables (docs/schema/editing.md): no editor, the line is retyped whole.
+            cid = ID * 10 + 800000 + 1
+            w(row("editor_config", dict(id=cid, layer_id=lid, code="LINE_ENTRY", name="Line entry", editor_class="NONE",
+                                        edit_entry_id=None, is_default=1, position=1,
+                                        notes="No editor: a line is corrected while it is typed and changed afterwards by typing it again.",
+                                        operation="ADD")))
+            def key_id(code):
+                return ID * 10 + 700000 + next(i for i, r in enumerate(KEY_ROWS, start=1) if r[2] == code)
+            def erow(rid, part, op, evidence, source, page=None, key=None, entry=None, text=None, notes=None):
+                w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, key_text, notes, "
+                  f"evidence, source_id, page) SELECT {ID * 10 + 810000 + rid}, {cid}, {q(part)}, id, {rid}, "
+                  f"{key if key else 'NULL'}, {entry if entry else 'NULL'}, {q(text)}, {q(notes)}, {q(evidence)}, "
+                  f"{source if source else 'NULL'}, {q(page)} FROM editor_operation WHERE code = {q(op)};")
+            erow(1, "ENTRY", "DELETE_CHAR", "INFERRED", SRC_DISASM, key=key_id(0xDF),
+                 notes="The key RUBOUT gives $FF and does not delete (INFERRED [3]; to verify on a keyboard with the key).")
+            erow(2, "ENTRY", "CANCEL_LINE", "INFERRED", SRC_DISASM, key=key_id(0x9B))
+            erow(3, "ENTRY", "END_LINE", "INFERRED", SRC_DISASM, key=key_id(0x8D))
+            erow(4, "ENTRY", "AUTO_NUMBER", "MANUAL", SRC_MANUAL, page="9", entry=layer_entry_ids["AUTO"])
+            erow(5, "EDIT", "DELETE_LINE", "MANUAL", SRC_MANUAL, page="10", entry=layer_entry_ids["DEL"])
+            erow(6, "EDIT", "DELETE_LINE", "INFERRED", SRC_ANALYSIS, text="line number alone + RETURN",
+                 notes="To verify: not tested.")
         for k, t in enumerate(CUSTOM_TABLES if ld.get("core") else [], start=1):
             tid = ID + k
             w(row("custom_table", dict(id=tid, code=t["code"], title=t["title"], description=t["description"], layer_id=lid,

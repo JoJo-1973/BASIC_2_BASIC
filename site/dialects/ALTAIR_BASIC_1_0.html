@@ -6,8 +6,8 @@
 <title>Altair BASIC 1.0 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797606434">
-<script src="../static/theme.js?v=1797606434"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797705121">
+<script src="../static/theme.js?v=1797705121"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -52,7 +52,7 @@
 <div class="bar-group"><span class="bar-label">Codes</span><a class="missing" href="#characters" data-panel title="Not entered yet">Character codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
   <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>667</small></a></div>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_1_0-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>674</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -875,12 +875,18 @@
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Type</th><th>Suffix</th><th>Family</th><th>Range</th><th>Precision</th><th class="num">Bytes</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Floating point</td><td></td>
-      <td>real</td>
-      <td class="nowrap">[-1.70141e+38, 1.70141e+38]</td>
-      <td>24-bit two&#39;s complement mantissa (about 7 digits); 6 digits printed</td><td class="num">4</td><td>The only type. 4 bytes: exponent (signed byte, two's complement), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^exponent. Normalised: |mantissa| / 2^23 in [0.5, 1); zero has a zero mantissa. Not Microsoft Binary Format. Examples: 01 40 00 00 = 1, FF 80 00 00 = -0.5, 00 58 B9 0C = LN 2 (all the constant tables of the ROM decode to the expected values) <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Overflow gives OV; the smallest normalised magnitude is 0.5 * 2^-128.</td></tr>
+  <tr><td>Single precision</td>
+      <td>Real</td>
+      <td></td>
+      <td class="num">32</td>
+      <td class="nowrap">-1.70141E38 to 1.70141E38</td>
+      <td>24 bits</td>
+      <td>8 bits, -128 to 127</td>
+      <td>binary, floating</td>
+      <td>yes</td>
+      <td>The only type. 4 bytes: exponent (signed byte, two's complement), then a 24-bit two's complement mantissa, most significant byte first; value = mantissa / 2^23 * 2^exponent. Normalised: |mantissa| / 2^23 in [0.5, 1); zero has a zero mantissa. Not Microsoft Binary Format. Examples: 01 40 00 00 = 1, FF 80 00 00 = -0.5, 00 58 B9 0C = LN 2 (all the constant tables of the ROM decode to the expected values) <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Overflow gives OV; the smallest normalised magnitude is 0.5 * 2^-128.</td></tr>
   </tbody>
 </table>
 </div>
@@ -889,21 +895,24 @@
 <dialog class="panel" id="variables" aria-labelledby="variables-title">
   <header><h2 id="variables-title">Variable types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Variable type</th><th>Data type</th><th class="num">Dimensions</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Standard type</th><th>Form</th><th>Role</th><th>Name</th><th>Maximum length</th><th>Significant characters</th><th>Examples</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Numeric variable</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-first">
+<td rowspan="3"><b>Single precision</b></td>      <td>Scalar</td><td>General</td>
       <td>a letter, optionally followed by a letter or a digit; further letters and digits are read and ignored</td>
       <td></td>
       <td>2</td>
       <td><code>A, B1, XY</code></td>
       <td>Only the first two characters count: names that start with the same two are the same variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created (value 0) the first time it is met, also when it is only read.</td></tr>
-  <tr><td>Loop control variable</td><td>Floating point</td><td class="num">0</td>
+  <tr class="grp-next">
+      <td>Scalar</td><td>Loop control</td>
       <td>same names as the numeric variables</td>
       <td></td>
       <td>2</td>
       <td><code>I, J1</code></td>
       <td>The control variable of FOR and NEXT: a simple numeric variable <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
-  <tr><td>Numeric array</td><td>Floating point</td><td class="num">1</td>
+  <tr class="grp-next">
+      <td>Array, up to 1 dimension</td><td>General</td>
       <td>same names as the numeric variables; an element is written with one subscript in parentheses</td>
       <td></td>
       <td>2</td>
@@ -978,38 +987,22 @@
 <dialog class="panel" id="parameters" aria-labelledby="parameters-title">
   <header><h2 id="parameters-title">Parameter types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><table>
-  <thead><tr><th>Parameter type</th><th>Nature</th><th>Of</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Parameter type</th><th>Accepts</th><th>Limits</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>Line number</td><td>literal</td>
-      <td>numeric</td>
-      <td>Digits only (not an expression), 0 to 32759: a larger number gives SN (routine at 0540H).</td></tr>
-  <tr><td>Numeric literal</td><td>literal</td>
-      <td>numeric</td>
-      <td>Digits with an optional point and an exponent E with an optional sign.</td></tr>
-  <tr><td>String literal</td><td>literal</td>
-      <td>string</td>
-      <td>Enclosed in quotes; only in PRINT.</td></tr>
-  <tr><td>Numeric expression</td><td>expression</td>
-      <td>numeric</td>
-      <td></td></tr>
-  <tr><td>Numeric variable name</td><td>variable</td>
-      <td>numeric variable</td>
-      <td></td></tr>
-  <tr><td>Array name</td><td>array name</td>
-      <td>numeric array</td>
-      <td></td></tr>
-  <tr><td>Array element</td><td>array element</td>
-      <td>numeric array</td>
-      <td>E.g. A(3).</td></tr>
-  <tr><td>Free text</td><td>free text</td>
-      <td></td>
-      <td></td></tr>
-  <tr><td>Statement</td><td>statement</td>
-      <td></td>
-      <td></td></tr>
-  <tr><td>Loop control variable name</td><td>variable</td>
-      <td>loop control variable</td>
-      <td></td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Expressions</b></td></tr>
+  <tr><td>Numeric expression</td><td>Any numeric type</td><td class="nowrap"></td><td></td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Literals</b></td></tr>
+  <tr><td>Numeric literal</td><td>Any numeric type</td><td class="nowrap"></td><td>Digits with an optional point and an exponent E with an optional sign.</td></tr>
+  <tr><td>String literal</td><td>Any string type</td><td class="nowrap"></td><td>Enclosed in quotes; only in PRINT.</td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Variable names</b></td></tr>
+  <tr><td>Numeric variable name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Array name</td><td>Array, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Array element</td><td>Array element, single precision</td><td class="nowrap"></td><td>E.g. A(3).</td></tr>
+  <tr><td>Loop control variable name</td><td>Scalar, single precision</td><td class="nowrap"></td><td></td></tr>
+  <tr class="grp-title"><td colspan="4"><b>Specialised</b></td></tr>
+  <tr><td>Line number</td><td>Any numeric type</td><td class="nowrap">0 to 32759</td><td>Digits only, not an expression. A larger number gives SN <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (routine at 0540H).</td></tr>
+  <tr><td>Free text</td><td>Text</td><td class="nowrap"></td><td></td></tr>
+  <tr><td>Statement</td><td>A statement</td><td class="nowrap"></td><td></td></tr>
   </tbody>
 </table>
 </div>
@@ -1053,7 +1046,7 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>1 not entered yet. 28 to verify.</p><table class="features">
+  <div class="panel-body"><p>3 not entered yet. 33 to verify.</p><table class="features">
   <tbody>
   <tr><th colspan="3">Program lines and statements</th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
@@ -1071,6 +1064,14 @@
   <tr id="feature-LET"><td>LET keyword</td>
       <td><code>Optional</code> <span class="tag warning">to verify</span></td>
       <td>A statement that does not start with a token is an assignment.</td>
+</tr>
+  <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
+      <td><code>69 characters</code> <span class="tag warning">to verify</span></td>
+      <td>The whole typed line is counted, line number included (input routine at 0386H <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>). The 70th character cancels the line and starts a new one.</td>
+</tr>
+  <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
+      <td><em>not entered</em></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
@@ -1154,6 +1155,14 @@
       <td><code>0</code> <span class="tag warning">to verify</span></td>
       <td>DIM A(n) creates A(0) to A(n).</td>
 </tr>
+  <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
+      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
+      <td>An array of up to 11 elements (0 to 10) exists without DIM <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+</tr>
+  <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
+      <td><code>1</code> <span class="tag warning">to verify</span></td>
+      <td>One-dimensional arrays only <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+</tr>
   </tbody>
   <tbody>
   <tr><th colspan="3">Strings</th></tr>
@@ -1162,6 +1171,10 @@
       <td>No string variables: strings exist only as literals in PRINT.</td>
 </tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
+      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>No string variables.</td>
+</tr>
+  <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
       <td>No string variables.</td>
 </tr>
@@ -1201,6 +1214,17 @@
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
       <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
       <td>One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode.</td>
+</tr>
+  <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
+      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+</tr>
+  </tbody>
+  <tbody>
+  <tr><th colspan="3">User functions</th></tr>
+  <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
+      <td><em>not entered</em></td>
+      <td></td>
 </tr>
   </tbody>
 </table>
@@ -1632,6 +1656,9 @@
   <tr><td rowspan="1">Device codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+  <tr><td rowspan="1">Editing</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
+      <td class="st-complete">complete</td>
+      <td>No editor: a line is corrected while it is typed and modified by retyping it; read in the input routine <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -1640,8 +1667,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797606434"></script>
-<script src="../static/search.js?v=1797606434"></script>
-<script src="../static/dialect.js?v=1797606434"></script>
+<script src="../static/search_index.js?v=1797705121"></script>
+<script src="../static/search.js?v=1797705121"></script>
+<script src="../static/dialect.js?v=1797705121"></script>
 </body>
 </html>

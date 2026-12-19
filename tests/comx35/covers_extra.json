@@ -1,0 +1,134 @@
+{
+ "XB36 return: comparisons 2": [
+  "error:0:<:E30",
+  "error:0:>:E30"
+ ],
+ "XW2 relation <: numbers, text, IF (b)": [
+  "error:0:<:E09"
+ ],
+ "XW3 relation <=: numbers, text, IF (a)": [
+  "error:0:<=:E30"
+ ],
+ "XW4 relation <=: numbers, text, IF (b)": [
+  "error:0:<=:E09"
+ ],
+ "XB35 return: comparisons 1": [
+  "error:0:<>:E30",
+  "error:0:=:E30"
+ ],
+ "XW6 relation <>: numbers, text, IF (b)": [
+  "error:0:<>:E09"
+ ],
+ "XW8 relation =: numbers, text, IF (b)": [
+  "error:0:=:E09"
+ ],
+ "XW10 relation >: numbers, text, IF (b)": [
+  "error:0:>:E09"
+ ],
+ "XW11 relation >=: numbers, text, IF (a)": [
+  "error:0:>=:E30"
+ ],
+ "XW12 relation >=: numbers, text, IF (b)": [
+  "error:0:>=:E09"
+ ],
+ "XW17 ABS: plain, text, none, 1E38 (a)": [
+  "error:0:ABS:E05"
+ ],
+ "XB53 no error: group 4 (ABS SGN INT FNUM PEEK)": [
+  "error:0:ABS:E09",
+  "error:0:FNUM:E15",
+  "error:0:SGN:E09"
+ ],
+ "XW14 AND: numbers, text, big values (b)": [
+  "error:0:AND:E09"
+ ],
+ "XB52 no error: group 3 (>= AND OR XOR NOT)": [
+  "error:0:AND:E30",
+  "error:0:NOT:E09"
+ ],
+ "XW42 DEFUS: kinds of argument (last: DEFUS 4400) (a)": [
+  "error:0:DEFUS:E09"
+ ],
+ "XW29 FNUM: plain, text, empty string, none (b)": [
+  "error:0:FNUM:E05"
+ ],
+ "XW28 FNUM: plain, text, empty string, none (a)": [
+  "error:0:FNUM:E09"
+ ],
+ "XW19 INT: plain, text, none, 1E38 (a)": [
+  "error:0:INT:E05",
+  "error:0:INT:E09"
+ ],
+ "XB54 no error: group 5 (MEM PI RND TAB KEY)": [
+  "error:0:KEY:E30",
+  "error:0:MEM:E30",
+  "error:0:PI:E30"
+ ],
+ "XW15 NOT: numbers, text, big values (a)": [
+  "error:0:NOT:E05"
+ ],
+ "XU4 NOT with parentheses: errors (a)": [
+  "error:0:NOT:E15"
+ ],
+ "XW27 PEEK: plain, negative, big, text, @ (b)": [
+  "error:0:PEEK:E05"
+ ],
+ "XW26 PEEK: plain, negative, big, text, @ (a)": [
+  "error:0:PEEK:E09"
+ ],
+ "XW23 RND: no argument, 0, negative, text (a)": [
+  "error:0:RND:E08",
+  "error:0:RND:E09"
+ ],
+ "XW24 RND: no argument, 0, negative, text (b)": [
+  "error:0:RND:E15"
+ ],
+ "XW21 SGN: plain, text, none, 1E38 (a)": [
+  "error:0:SGN:E05"
+ ],
+ "XW40 TRACE: typed with 1, 0, text, none": [
+  "error:0:TRACE:E09"
+ ],
+ "XW32 EDIT: the line given, then Enter": [
+  "no_errors:EDIT:marked"
+ ],
+ "XW33 END: plain use and with an argument": [
+  "no_errors:END:marked"
+ ],
+ "XB56 no error: group 7 (EOD EOP RESTORE RETURN TRACE)": [
+  "no_errors:RETURN:marked"
+ ],
+ "XC26 Float array names": [
+  "error:0:DIM:E05"
+ ],
+ "XC33 NUM_VAR in LET, FOR, DEFINT, READ": [
+  "error:0:LET:E09"
+ ],
+ "XC35 STR_VAR in LET, LEN, MID$, READ": [
+  "error:0:LET:E54"
+ ],
+ "XC19 CALL without argument": [
+  "error:0:CALL:E05"
+ ],
+ "XC21 USR without argument": [
+  "error:0:USR:E05"
+ ],
+ "XC22 USR with a text": [
+  "error:0:USR:E09"
+ ],
+ "XC24 TOUT with a text": [
+  "error:0:TOUT:E42"
+ ],
+ "XC37 PSAVE with an argument": [
+  "error:0:PSAVE:E42"
+ ],
+ "XC39 DSAVE with an argument": [
+  "error:0:DSAVE:E42"
+ ],
+ "XC8 POUT without a printer card": [
+  "error:0:POUT:E21"
+ ],
+ "XC40 DLOAD of a program tape": [
+  "error:0:DLOAD:E58"
+ ]
+}

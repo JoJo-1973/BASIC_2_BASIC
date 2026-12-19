@@ -297,6 +297,12 @@ CREATE TABLE data_type (
     mantissa_bits  INTEGER CHECK (mantissa_bits > 0),
     mantissa_bits_alt INTEGER CHECK (mantissa_bits_alt > 0),
     mantissa_digits INTEGER CHECK (mantissa_digits > 0),
+    -- Exponent of floating-point types: bits of a binary exponent, or decimal digits of a decimal exponent (FX-700P: 2).
+    exponent_bits   INTEGER CHECK (exponent_bits > 0),
+    exponent_digits INTEGER CHECK (exponent_digits > 0),
+    -- Range of the exponent (e.g. -99..99 in the FX-700P, -128..127): the owners enter what the source says.
+    exponent_min    INTEGER,
+    exponent_max    INTEGER,
     -- Numeric types: 1 = the value is stored in BCD (decimal digits), 0 = binary. NULL = not assessed. Strings: NULL.
     is_bcd         INTEGER CHECK (is_bcd IN (0,1)),
     -- Real (non-integer) types: FIXED = fixed point, FLOATING = floating point. NULL for integers and strings.
@@ -313,7 +319,7 @@ CREATE TABLE variable_kind (
     code           TEXT    NOT NULL,              -- 'NUMERIC', 'STRING', 'NUMERIC_ARRAY'
     name           TEXT    NOT NULL,
     data_type_id   INTEGER NOT NULL REFERENCES data_type(id),   -- type of the value / elements
-    dimensions     INTEGER NOT NULL DEFAULT 0 CHECK (dimensions >= 0),  -- 0 = scalar; arrays: max dimensions
+    dimensions     INTEGER NOT NULL DEFAULT 0 CHECK (dimensions >= 0),  -- 0 = scalar; arrays: the MAXIMUM number of dimensions
     name_rule      TEXT,                          -- naming rule, in words
     name_pattern   TEXT,                          -- optional regular expression for the name
     -- Name length, without the type suffix ($, %...). Some dialects accept names
@@ -328,8 +334,10 @@ CREATE TABLE variable_kind (
                    CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id   INTEGER REFERENCES variable_kind(id),
     -- GENERAL = ordinary variable; LOOP_CONTROL = control variable of the FOR loops; FORMAL_PARAMETER = formal parameter in the
-    -- definition of a function or procedure (DEF FN X(A,B)); OTHER = another specialized kind.
-    role           TEXT    NOT NULL DEFAULT 'GENERAL' CHECK (role IN ('GENERAL','LOOP_CONTROL','FORMAL_PARAMETER','OTHER')),
+    -- definition of a function or procedure (DEF FN X(A,B)); USER_FUNCTION = the name of a function defined by DEF FN
+    -- (FNA); OTHER is NOT VALID (user, 2026-12-19): kept in the CHECK only until the owners have replaced it, list
+    -- v_variable_kind_role_problem; OTHER = another specialized kind.
+    role           TEXT    NOT NULL DEFAULT 'GENERAL' CHECK (role IN ('GENERAL','LOOP_CONTROL','FORMAL_PARAMETER','USER_FUNCTION','OTHER')),
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -1279,6 +1287,14 @@ CREATE TABLE parameter_kind (
     -- Specific literal / expression of ONE data type (suffix = data_type.suffix). NULL = generic: the type class only
     -- ("Numeric literal", "String expression"). Only for the natures LITERAL, EXPRESSION, CONDITION.
     data_type_id      INTEGER REFERENCES data_type(id),
+    -- Line number (nature LITERAL or EXPRESSION: a literal in Commodore BASIC, an expression in a computed GOTO) with its
+    -- two limits (the range of the program lines of the dialect); the limits of a single statement are in parameter_limit.
+    is_line_number    INTEGER NOT NULL DEFAULT 0 CHECK (is_line_number IN (0,1)),
+    minimum           INTEGER,
+    maximum           INTEGER,
+    -- Condition: what the relation gives: BOOLEAN (usable only in the test), INTEGER (a value that can be stored), NUMERIC
+    -- (any numeric type, zero is false). NULL = not assessed.
+    condition_value   TEXT    CHECK (condition_value IN ('BOOLEAN','INTEGER','NUMERIC')),
     radix             INTEGER CHECK (radix IN (2,8,10,16)),
     digits_kept       INTEGER CHECK (digits_kept > 0),
     notes             TEXT,
@@ -1290,7 +1306,10 @@ CREATE TABLE parameter_kind (
     CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
     CHECK (nature NOT IN ('LITERAL','EXPRESSION','CONDITION') OR type_class_id IS NOT NULL),
     CHECK (nature IN ('LITERAL','EXPRESSION','CONDITION') OR type_class_id IS NULL),
-    CHECK (nature IN ('VARIABLE','ARRAY_NAME','ARRAY_ELEMENT') OR variable_kind_id IS NULL)
+    CHECK (nature IN ('VARIABLE','ARRAY_NAME','ARRAY_ELEMENT') OR variable_kind_id IS NULL),
+    CHECK (is_line_number = 0 OR nature IN ('LITERAL','EXPRESSION')),
+    CHECK (is_line_number = 1 OR (minimum IS NULL AND maximum IS NULL)),
+    CHECK (condition_value IS NULL OR nature = 'CONDITION')
 ) STRICT;
 
 -- Marks that give the base of a number typed in digits: '$' (hexadecimal), '%' (binary), '0x', '&H'... as a
@@ -2983,3 +3002,103 @@ CREATE TABLE device_code (
     redefines_id INTEGER REFERENCES device_code(id),
     UNIQUE (layer_id, device, code)
 ) STRICT;
+
+-- Must be empty: the role OTHER is not valid (user, 2026-12-19): replace it case by case (USER_FUNCTION, GENERAL...).
+CREATE VIEW v_variable_kind_role_problem AS
+SELECT v.id AS variable_kind_id, v.layer_id, v.code FROM variable_kind v WHERE v.role = 'OTHER';
+
+-- ---------------------------------------------------------------------
+-- EDITING (table kind EDITING, mandatory, dialect scope; user decisions 2026-12-18/19, D-0284, D-0285)
+-- Two tables per configuration of the dialect: "Line entry" (the new line typed at the prompt) and "Line editing" (the
+-- modification of an existing line). A configuration is a state of the dialect with its own editor (COMX "Line editor" and
+-- "F&M screen editor"). Documentation: docs/schema/editing.md.
+-- ---------------------------------------------------------------------
+
+-- Closed list of the operations, with standard names (data/base.sql). context: which table can hold the operation.
+CREATE TABLE editor_operation (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,          -- 'DELETE_CHAR'
+    name        TEXT    NOT NULL,                 -- 'Delete the character'
+    context     TEXT    NOT NULL CHECK (context IN ('ENTRY','EDIT','BOTH')),
+    position    INTEGER NOT NULL,
+    description TEXT
+) STRICT;
+
+-- A configuration of the editor of a dialect. It follows the layers (operation ADD / REPLACE / REMOVE).
+CREATE TABLE editor_config (
+    id             INTEGER PRIMARY KEY,
+    layer_id       INTEGER NOT NULL REFERENCES layer(id),
+    code           TEXT    NOT NULL,              -- 'LINE_EDITOR', 'FM_SCREEN_EDITOR'
+    name           TEXT    NOT NULL,              -- title of the pair of tables: 'Line editor'
+    -- class of the editor for the modification of an existing line:
+    --   NONE              the line is retyped whole (or deleted by its number)
+    --   RECALL            a command or a key brings the line back and it is corrected with cursor keys
+    --   EDIT_ENVIRONMENT  an EDIT environment with a set of commands (or only cursor movement and deletion)
+    --   FULL_SCREEN       a full-screen editor
+    editor_class   TEXT    NOT NULL CHECK (editor_class IN ('NONE','RECALL','EDIT_ENVIRONMENT','FULL_SCREEN')),
+    edit_entry_id  INTEGER REFERENCES entry(id),  -- the entry EDIT when the editor is entered by a BASIC command
+    is_default     INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0,1)),   -- the configuration at power-up
+    position       INTEGER NOT NULL DEFAULT 1,
+    notes          TEXT,
+    operation      TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id   INTEGER REFERENCES editor_config(id),
+    CHECK (editor_class <> 'NONE' OR edit_entry_id IS NULL),
+    UNIQUE (layer_id, code)
+) STRICT;
+
+-- How one configuration passes to another: the command, the entry or the procedure that selects the configuration
+-- (USB SCREEN, USB LINE). from_config_id NULL = from any configuration. The command's own description is not repeated.
+CREATE TABLE editor_config_switch (
+    id                  INTEGER PRIMARY KEY,
+    config_id           INTEGER NOT NULL REFERENCES editor_config(id) ON DELETE CASCADE,   -- the configuration selected
+    from_config_id      INTEGER REFERENCES editor_config(id),
+    entry_id            INTEGER REFERENCES entry(id),
+    firmware_command_id INTEGER REFERENCES firmware_command(id),
+    procedure_id        INTEGER REFERENCES procedure(id),
+    notes               TEXT,
+    CHECK ((entry_id IS NOT NULL) + (firmware_command_id IS NOT NULL) + (procedure_id IS NOT NULL) = 1)
+) STRICT;
+
+-- A row of one of the two tables of a configuration. part: ENTRY = "Line entry", EDIT = "Line editing".
+CREATE TABLE editor_row (
+    id                  INTEGER PRIMARY KEY,
+    config_id           INTEGER NOT NULL REFERENCES editor_config(id) ON DELETE CASCADE,
+    part                TEXT    NOT NULL CHECK (part IN ('ENTRY','EDIT')),
+    operation_id        INTEGER NOT NULL REFERENCES editor_operation(id),
+    position            INTEGER NOT NULL DEFAULT 1,
+    -- what performs the operation: a key of the keyboard table, a BASIC entry (a command), a firmware command, a text
+    -- (keys not in the keyboard table, 'line number alone + RETURN', 'none') or a software code. At least one.
+    key_code_id         INTEGER REFERENCES key_code(id),
+    entry_id            INTEGER REFERENCES entry(id),
+    firmware_command_id INTEGER REFERENCES firmware_command(id),
+    key_text            TEXT,
+    code                INTEGER,
+    notes               TEXT,                     -- not the description of the command or the key (G15); 'to verify' if the source does not say
+    evidence            TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id           INTEGER REFERENCES source(id),
+    page                TEXT,
+    CHECK (key_code_id IS NOT NULL OR entry_id IS NOT NULL OR firmware_command_id IS NOT NULL OR key_text IS NOT NULL OR code IS NOT NULL)
+) STRICT;
+
+-- Must be empty: an operation in the wrong table, a class NONE with an EDIT environment link, a row of a removed config.
+CREATE VIEW v_editor_row_problem AS
+SELECT r.id AS editor_row_id, c.code AS config, o.code AS operation, 'operation not allowed in this table' AS problem
+FROM editor_row r JOIN editor_config c ON c.id = r.config_id JOIN editor_operation o ON o.id = r.operation_id
+WHERE o.context <> 'BOTH' AND o.context <> r.part
+UNION ALL
+SELECT r.id, c.code, o.code, 'row of a configuration that is removed'
+FROM editor_row r JOIN editor_config c ON c.id = r.config_id JOIN editor_operation o ON o.id = r.operation_id
+WHERE c.operation = 'REMOVE';
+
+-- Lists for the owners: configurations whose class needs the entry EDIT but have none, layers with configurations and
+-- no default, configurations with no row at all.
+CREATE VIEW v_editor_config_gap AS
+SELECT c.id AS editor_config_id, c.code, 'class EDIT_ENVIRONMENT without the entry EDIT' AS gap
+FROM editor_config c WHERE c.editor_class = 'EDIT_ENVIRONMENT' AND c.edit_entry_id IS NULL AND c.operation <> 'REMOVE'
+UNION ALL
+SELECT c.id, c.code, 'no row in the tables'
+FROM editor_config c WHERE c.operation <> 'REMOVE' AND NOT EXISTS (SELECT 1 FROM editor_row r WHERE r.config_id = c.id)
+UNION ALL
+SELECT c.id, c.code, 'layer with configurations and none is the default'
+FROM editor_config c WHERE c.position = (SELECT MIN(c2.position) FROM editor_config c2 WHERE c2.layer_id = c.layer_id)
+  AND NOT EXISTS (SELECT 1 FROM editor_config d WHERE d.layer_id = c.layer_id AND d.is_default = 1);
