@@ -33,14 +33,7 @@ SOURCES = [
 ]
 LAYER = dict(id=L_PR, code="COMX35_PRINTER_layer", name="COMX-35 printer interface card", kind="LAYER", author="COMX World Operations",
              year=None,
-             notes="The printer interface card (parallel Centronics, or RS-232C serial in the version V2.00 described by the manual) has a 2 KB "
-                   "ROM at `$C000-$C7FF` while the card is selected. It adds **no keyword**: every function is a `CALL`. `CALL (@C040,n)` "
-                   "jumps to the routine at `$C050 + 16 x n` (n = 0 to 10; 11 or more prints `<NO-SUCH-COMMAND>`), so n = 0 is the same as "
-                   "`CALL (@C050)`. With the expansion box the same routines are reached by `CARD Pm`, where m = n + 1. Once switched "
-                   "on, the card sends to the printer every character that the BASIC prints (the output hook is changed), until "
-                   "`CALL (@C050)` or a reset. The card checks by itself if the printer is serial or parallel (through the signal lines "
-                   "of the cable; jumper J1 forces the parallel interface). Version numbers: the letter V and three digits; the first "
-                   "changes with big changes, the second with changes that need a new assembly, the third with small ones.")
+             notes='Adds no keyword: its functions are CALL (@C040,n) or, in the box, CARD Pm.')
 MESSAGES = [  # code, number, text, cause
     ("PRN_ERR_248", 248, "ERR CODE 248", "The printer is not ready (parallel card, after the key press that follows the driver messages): the program stops with this error and BASIC goes on normally. TESTED on the Emma 02 (2026-12-18): with `printer.bin` and with the F&M printer ROM 1.2, the first and the second call of `CARD P2` both end with `ERR CODE 248`. The manual (3.c) says error 80 for this case; the serial card (5.1.c) has the same text in the manual and was not tested."),
 ]

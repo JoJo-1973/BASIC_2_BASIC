@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DB = os.path.join(ROOT, "basic2basic.db")
 OUT = os.path.join(ROOT, "tests", "coverage")
 TESTDIR = {"SINCLAIR": "zx80", "CASIO": "fx700p", "DARTMOUTH": "dartmouth", "APPLE1": "apple1", "COMX35": "comx35"}
+MANDATORY_TESTS = [("UNARY_PLUS", "Unary plus (+5, +A, -+5, +\"A\"): accepted or not, result, precedence")]   # user decision 20/12/2026
 MANDATORY_FEATURES = [("STRINGS_AS_ARRAYS", "Strings as arrays of characters"), ("DIM_REQUIREMENT", "DIM requirement of arrays"),
                       ("MAX_ARRAY_DIMENSIONS", "Maximum array dimensions"), ("SHARED_NAME_SPACE", "Scalars, arrays and user functions share the name space"),
                       ("FORMAL_PARAMETER_SCOPE", "Scope of the formal parameters of a user function")]   # base.sql feature_kind 32-36
@@ -173,6 +174,8 @@ def items_for(db, d):
     for code, name in MANDATORY_FEATURES:
         if "feature:%s" % code not in have:
             out.append({"task": 5, "key": "feature:%s" % code, "feature": name, "recorded": None, "verified": 0, "mandatory": True})
+    for code, name in MANDATORY_TESTS:   # mandatory checks that are not a characteristic
+        out.append({"task": 5, "key": "mandatory:%s" % code, "feature": name, "recorded": None, "verified": 0, "mandatory": True})
     # 6 differences
     for r in db.q("""select e.name en, e.difference_notes dn from entry e join v_dialect_entry v on v.entry_id=e.id and v.dialect_id=?
                      where e.difference_notes is not null and e.difference_notes <> ''""", did):

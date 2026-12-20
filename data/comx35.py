@@ -49,9 +49,7 @@ MACHINES = [
 L_CORE = ID + 1
 LAYERS = [
     dict(id=L_CORE, code="COMX35_V100_core", name="COMX-35 BASIC V1.00", kind="CORE", author=None, year=1983,
-         notes="The BASIC of the first ROM revision (md5 2abe3e8eca2bda786359e2e6cca432b2, 16 KB; token table at $1100, "
-               "dispatch table at $1500). Revisions 1.01-1.04 differ by a few bytes that do not touch the language "
-               "(notes only, decision 2026-12-04); the DOS and the 80-column board commands will be later layers."),
+         notes='The BASIC of the first ROM revision, V1.00; revisions 1.01 to 1.04 differ by a few bytes.'),
 ]
 
 DIALECTS = [
@@ -285,13 +283,12 @@ for _k, (_text, _tok, _off, _note) in enumerate(TOKENS, start=1):
 # ---------------------------------------------------------------------
 FEATURES = [
     ("STATEMENT_SEPARATOR", ":", False,
-     "Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT "
-     "($2800) and the statements the handlers read. Not tested on the machine."),
+     'It is the token `$CD` of the ROM table and ends the item list of PRINT (`$2800`) and the statements the handlers read. Not tested on the machine. [2] sec. 5.3'),
     ("MAX_ARRAY_DIMENSIONS", "2", False, "One or two dimensions, each of size 1 to 255. [2] sec. 5.6"),
     ("DIM_REQUIREMENT", "Always", False,
      "Numeric arrays must be dimensioned with DIM before use. [2] sec. 5.6 String arrays need no DIM: each element exists when it is generated. [2] sec. 5.5"),
     ("STRINGS_AS_ARRAYS", "No", False,
-     "A$ is the same as A$(0): the argument selects a string, not a character of it. [2] sec. 5.5 To verify by tests."),
+     'A$ is the same as A$(0): the argument selects a string, not a character of it. To verify by tests. [2] sec. 5.5'),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
      "Every variable letter starts as floating point; DEFINT makes the letters A..var integer. [2] sec. 5.9"),
     ("TYPE_DECLARATION", "By initial letter (DEFxxx)", False,
@@ -477,8 +474,8 @@ def X(title, code, expected=None, description=None, form=None, manual=False, pag
     return dict(title=title, code=code, expected=expected, description=description, form=form, manual=manual, page=page)
 
 
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
 
 PARAMETER_KINDS = [   # code, name, nature, type class, variable kind, notes
@@ -888,13 +885,19 @@ PREC_NOTE = ("Priorities [2]: unary minus and ^ first, * and / second, + and - t
              "read as N > (127 AND N) < 144 and the second < is an unacceptable line end. Use a separate IF for each "
              "comparison, or parentheses.")
 ENTRIES += [
-    _bin("+", "Sum of two numbers; joins two strings.", "OP_ADD", 3, "ARITHMETIC", notes=PREC_NOTE),
+    E("+", "OPERATOR", "Sum of two numbers; joins two strings.",
+      [F(S(P("a", "NUM_EXPR"), K("+"), P("b", "NUM_EXPR")), par=dict(a=dict(descr="Left operand."), b=dict(descr="Right operand.")),
+         actions=[("OP_ADD", "FULL", None)], title="Addition", ret=FLT, prec=3, op="ARITHMETIC", assoc="LEFT", orig="expr + expr"),
+       F(S(P("a", "STR_EXPR"), K("+"), P("b", "STR_EXPR")), par=dict(a=dict(descr="Left string."), b=dict(descr="Right string.")),
+         actions=[("STR_CONCAT", "FULL", None)], title="String concatenation", ret=STRR, prec=3, op="STRING",
+         assoc="LEFT", orig="sexpr + sexpr", page="sec. 5.5")],
+      notes=PREC_NOTE, usage=None),
     E("-", "OPERATOR", "Difference of two numbers; with one operand, the negative of the expression.",
       [F(S(P("a", "NUM_EXPR"), K("-"), P("b", "NUM_EXPR")), par=dict(a=dict(descr="Left operand."), b=dict(descr="Right operand.")),
          actions=[("OP_SUB", "FULL", None)], title="Subtraction", ret=FLT, prec=3, op="ARITHMETIC", assoc="LEFT",
          orig="expr - expr"),
        F(S(K("-"), P("a", "NUM_EXPR")), par=dict(a=dict(descr="The operand.")), actions=[("OP_NEG", "FULL", None)],
-         title="Unary minus", ret=FLT, prec=5, op="ARITHMETIC", assoc="RIGHT", orig="-expr")], usage=None),
+         title="Unary minus", ret=FLT, prec=5, op="UNARY_ARITHMETIC", assoc="NONE", orig="-expr")], usage=None),
     _bin("*", "Product of two numbers.", "OP_MUL", 4, "ARITHMETIC"),
     _bin("/", "Quotient of two numbers.", "OP_DIV", 4, "ARITHMETIC",
          errors=[EE(8, "Division by zero (TESTED on the Emma 02: `PRINT 1/0` with no printer on the screen shows ERR CODE 8).")]),
@@ -906,7 +909,7 @@ ENTRIES += [
     E("NOT", "OPERATOR", "Logical NOT of the value after conversion to an integer; its operand must be in parentheses.",
       [F(S(K("NOT"), K("(", att=True), P("a", "NUM_EXPR", att=True), K(")", att=True)),
          par=dict(a=dict(descr="The operand.")), actions=[("OP_NOT", "FULL", None)], ret=INTR, prec=3, op="LOGICAL",
-         assoc="LEFT", orig="NOT (expr)")], usage=None),
+         assoc="NONE", orig="NOT (expr)")], usage=None),
 ]
 for _n_, _d_, _a_, _a2_ in [("=", "True when the two values are equal.", "OP_EQ", "OP_STR_EQ"),
                             ("<>", "True when the two values differ.", "OP_NE", "OP_STR_NE"),
@@ -915,18 +918,18 @@ for _n_, _d_, _a_, _a2_ in [("=", "True when the two values are equal.", "OP_EQ"
                             (">=", "True when the first is greater than or equal to the second.", "OP_GE", None),
                             ("<=", "True when the first is less than or equal to the second.", "OP_LE", None)]:
     _forms = [F(S(P("a", "NUM_EXPR"), K(_n_), P("b", "NUM_EXPR")), par=dict(a=dict(descr="Left operand."), b=dict(descr="Right operand.")),
-                actions=[(_a_, "FULL", None)], title="Numbers", ret=("INT32", 0, 1), prec=2, op="RELATIONAL", assoc="LEFT",
+                actions=[(_a_, "FULL", None)], title="Numbers", ret=("INT32", 0, 1), prec=2, op="RELATIONAL", assoc=None,
                 orig="expr %s expr" % _n_, ev="INFERRED")]
     if _a2_:
         _forms.append(F(S(P("a", "STR_EXPR"), K(_n_), P("b", "STR_EXPR")), par=dict(a=dict(descr="Left string."), b=dict(descr="Right string.")),
                         actions=[(_a2_, "FULL", None)], title="Strings", ret=("INT32", 0, 1), prec=2, op="RELATIONAL",
-                        assoc="LEFT", orig="sexpr %s sexpr" % _n_))
+                        assoc=None, orig="sexpr %s sexpr" % _n_))
     ENTRIES.append(E(_n_, "OPERATOR", _d_ + " Only used in IF; the result is a condition, not a number.", _forms,
                      notes="Strings can be compared only with = and <>." if _a2_ else None, usage=None))
 ENTRIES += [
     E("( )", "OPERATOR", "Groups part of an expression.",
       [F(S(K("("), P("a", "NUM_EXPR", att=True), K(")", att=True)), par=dict(a=dict(descr="The grouped expression.", error="E28")),
-         actions=[("OP_GROUP", "FULL", None)], ret=FLT, prec=6, op="GROUPING", assoc="LEFT", orig="(expr)")],
+         actions=[("OP_GROUP", "FULL", None)], ret=FLT, prec=6, op="GROUPING", assoc="NONE", orig="(expr)")],
       errors=[EE(28, "Parenthesis missing.", par="a")], usage=None),
 ]
 
@@ -1282,28 +1285,28 @@ for _e in ENTRIES:
         _e["usage"] = "PROGRAM" if _e["name"] in ("RETURN", "EXIT", "DATA") else "BOTH"
 
 FEATURES += [
-    ("LINE_NUMBERS", "Up to 65534", False, "The line number is a 16-bit integer (section 4.2 of the technical manual [4]); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked."),
-    ("MULTIPLE_STATEMENTS", "Yes", False, "The colon separates statements [2]."),
-    ("LET", "Optional", False, "LET is optional [2]: a variable at the start of a statement is accepted."),
-    ("TRUE_VALUE", "TRUE", False, "Expressions with relational operators are evaluated to true or false rather than to a numeric value [2]."),
-    ("FALSE_VALUE", "FALSE", False, "Same as TRUE_VALUE."),
-    ("TRUTH_TEST", "Only comparisons", False, "IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors [2])."),
-    ("INTEGER_CONVERSION", "Truncation (INT); INUM rounds", False, "INT returns the integer part and stays floating point [2]; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked)."),
-    ("FOR_RUNS_ONCE", "Yes", False, "The test is made at NEXT [2], so the body always runs once."),
-    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, "The variable can be modified at any time during the loop [2]."),
+    ("LINE_NUMBERS", "Up to 65534", False, 'The line number is a 16-bit integer; the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked. [4] sec. 4.2'),
+    ("MULTIPLE_STATEMENTS", "Yes", False, 'The colon separates statements. [2] sec. 5.3'),
+    ("LET", "Optional", False, 'LET is optional: a variable at the start of a statement is accepted. [2] sec. 5.3'),
+    ("TRUE_VALUE", "TRUE", False, 'Expressions with relational operators are evaluated to true or false rather than to a numeric value. [2] sec. 5.3'),
+    ("FALSE_VALUE", "FALSE", False, 'A false relation gives the false result. [2] sec. 5.3'),
+    ("TRUTH_TEST", "Only comparisons", False, 'IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in appendix A.1). [2] sec. 5.3'),
+    ("INTEGER_CONVERSION", "Truncation (INT); INUM rounds", False, 'INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked). [2] sec. 5.4'),
+    ("FOR_RUNS_ONCE", "Yes", False, 'The test is made at NEXT, so the body always runs once. [2] sec. 5.7'),
+    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, 'The variable can be modified at any time during the loop. [2] sec. 5.7'),
     ("FOR_STEP", "Yes", False, "FOR var = expr TO expr [STEP expr]."),
-    ("NEXT_VARIABLE", "Optional", False, "Without a name NEXT returns to the last FOR; with a name it must match (error 26) [2]."),
+    ("NEXT_VARIABLE", "Optional", False, 'Without a name NEXT returns to the last FOR; with a name it must match (error 26). [2] sec. 5.7'),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further."),
-    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit", False, "The variable is incremented at NEXT and then compared; the loop ends when the sign does not match [2]."),
+    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit", False, 'The variable is incremented at NEXT and then compared; the loop ends when the sign does not match. [2] sec. 5.7'),
     ("FOR_NESTING_CHECK", "Yes: NEXT checks only the top frame", True, "TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (the ROM compares the variable with the top frame)."),
     ("FOR_REENTRY", "A new frame is pushed; the old one stays", True, "TESTED in Emma (2026-12-04, COMX_for_array_test2.bas): FOR K=1 TO 5 executed again and again without NEXT stopped with error 11 (FOR/NEXT stack overflow) at line 50 after 1536 executions (N = 1536), so frames of the same variable accumulate. The same variable reused in a nested FOR works (test A)."),
-    ("MODAL_KEYBOARD", "No", False, "The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual [2])."),
-    ("TAB_ZONE_WIDTH", "8 columns", False, "A comma moves to the next multiple-of-8 column [2]."),
-    ("VARIABLE_TAB_STOPS", "Yes", False, "TAB (expr) in PRINT moves the cursor to any column [2]; the zones of the comma are fixed."),
+    ("MODAL_KEYBOARD", "No", False, 'The keywords are typed letter by letter; the keyboard has no keyword mode.'),
+    ("TAB_ZONE_WIDTH", "8 columns", False, 'A comma moves to the next multiple-of-8 column. [2] sec. 5.11'),
+    ("VARIABLE_TAB_STOPS", "Yes", False, 'TAB (expr) in PRINT moves the cursor to any column; the zones of the comma are fixed. [2] sec. 5.11'),
     ("ARRAY_BASE", "1", True, "TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements."),
-    ("STRING_STORAGE", "Dynamic records after the arrays", True, "TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters [2]."),
+    ("STRING_STORAGE", "Dynamic records after the arrays", True, 'TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters. [2] sec. 5.5'),
     ("STRING_TERMINATOR", "Code 13", True, "TESTED in Emma (2026-12-04): each string record ends with a carriage return."),
-    ("GOSUB_NESTING", "Yes", False, "As deep as memory allows (the stack grows) [2]."),
+    ("GOSUB_NESTING", "Yes", False, 'As deep as memory allows (the stack grows). [2] sec. 5.7'),
     ("GOSUB_RECURSION", "Yes", False, "INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself."),
 ]
 
@@ -1932,7 +1935,7 @@ def generate():
             ("PROGRAM_LAYOUT", "COMPLETE", "layer", "Line format and end marker from the Technical Manual dump."),
             ("MUSICAL_NOTES", "PARTIAL", "layer", "56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured."),
             ("CONTROL_STRUCTURES", "PARTIAL", "layer", "FOR and GOSUB on the machine stack; field order not fully traced."),
-            ("ERRORS", "COMPLETE", "layer", "Errors 0-84 of the manual's appendix; per-entry errors in entry_error."),
+            ("ERRORS", "COMPLETE", "layer", "Printed as ERR CODE n; errors 0-84 of the manual's appendix. No statement traps errors. INFERRED from the list of statements [2]."),
             ("OPERATOR_PRECEDENCE", "COMPLETE", "layer", "Manual 5.3; relational operators INFERRED; AND/OR above them seen in Emma."),
             ("FIRMWARE_COMMANDS", "PARTIAL", "machine", "The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words)."),
             ("COLORS", "COMPLETE", "machine", "Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute."),

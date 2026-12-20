@@ -19,7 +19,7 @@ INSERT INTO firmware (id, machine_id, code, name, kind, rom_range, parse_mode, e
 **PC link**: FTDI `USB` serial port, 57600 or 115200 baud (jumper on the card; default 57600), PC program ''COMX `USB` Interface''.
 
 **Cards**: `CARD S`, `CARD B` and `CARD F` find and select cards (card types 1 standard printer, 2 thermal printer, 3 disk, 4 80-column, 5 EPROM programmer, 6 network, 33 `USB` firmware: always slot 4). Not tested here: nothing of the Superboard was run.');
-INSERT INTO layer (id, code, name, kind, author, year, notes) VALUES (530003, 'COMX35_THERMAL_layer', 'COMX-35 Thermal Printer Interface Card', 'LAYER', 'COMX World Operations', NULL, 'The thermal printer interface card adds no keyword and no entry of its own: the box statement `CARD T` runs its functions, and the ROM entries are the commands of the firmware section of the card.');
+INSERT INTO layer (id, code, name, kind, author, year, notes) VALUES (530003, 'COMX35_THERMAL_layer', 'COMX-35 Thermal Printer Interface Card', 'LAYER', 'COMX World Operations', NULL, 'Adds no keyword: the box statement CARD T runs the functions of the thermal printer card.');
 INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 135, 'Clear the screen and put the character size back to normal.');
 INSERT INTO firmware_input_key (firmware_id, code, effect) VALUES (530002, 32, 'Pause the listing during `LIST` until the next press of the [[SPACE]] bar.');
 INSERT INTO firmware_state (id, firmware_id, code, name, description, lifetime, initial_value) VALUES (530501, 530002, 'CLOCK_DISPLAY', 'Clock display', 'Clock display on or off; kept in NVRAM and started at power-up.', 'PERSISTENT', 'not stated');

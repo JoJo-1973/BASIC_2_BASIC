@@ -6,8 +6,8 @@
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,11 +48,11 @@
 <h2>Notes</h2>
 <div class="md"><p>BASIC of a programmable calculator: numeric variables A-Z, character variables A$-Z$ of up to 7 characters and the exclusive character variable $ of up to 30. The same BASIC runs on the Casio PB-100 (less memory, no F key for the functions) and on its rebrandings TRS-80 PC-4 and Olympia OP-544. Memory addresses in the tables are those of the FX-700P.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>58</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
-<div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a class="missing" href="#keys" data-panel title="Not entered yet">Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>58</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
+<div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
   <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>872</small></a></div>
+  <a class="diagnostics" href="../dialects/CASIO_FX700P-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>871</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -76,7 +76,7 @@
 <option value="STATEMENT">Statements (23)</option>
 <option value="FUNCTION">Functions (22)</option>
 <option value="OPERATOR">Operators (12)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (1)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -329,8 +329,36 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>12</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Parentheses: the expression inside is calculated first." data-entry="100051">
+    <td class="name"><a href="../entries/lparen-rparen-100051.html">( )</a>
+</td>
+    <td>Parentheses: the expression inside is calculated first.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr data-text="- Change of sign and subtraction." data-entry="100047">
+    <td class="name"><a href="../entries/minus-100047.html">-</a>
+<small>change of sign</small></td>
+    <td>Change of sign and subtraction.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
@@ -346,7 +374,7 @@
   </tr>
   <tr data-text="- Change of sign and subtraction." data-entry="100047">
     <td class="name"><a href="../entries/minus-100047.html">-</a>
-</td>
+<small>subtraction</small></td>
     <td>Change of sign and subtraction.</td>
   </tr>
   <tr data-text="/ Division." data-entry="100049">
@@ -363,8 +391,22 @@
 </table>
 
   </div>
+  <div class="subgroup" data-class="STRING">
+    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
+    <table class="entries" data-class="STRING">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr data-text="+ Addition, and joining of strings." data-entry="100050">
+    <td class="name"><a href="../entries/plus-100050.html">+</a>
+<small>joining</small></td>
+    <td>Addition, and joining of strings.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
@@ -402,285 +444,205 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="STRING">
-    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
-    <table class="entries" data-class="STRING">
-  <thead><tr><th>Name</th><th>Description</th></tr></thead>
-  <tbody>
-  <tr data-text="+ Addition, and joining of strings." data-entry="100050">
-    <td class="name"><a href="../entries/plus-100050.html">+</a>
-<small>joining</small></td>
-    <td>Addition, and joining of strings.</td>
-  </tr>
-  </tbody>
-</table>
-
-  </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Parentheses: the expression inside is calculated first." data-entry="100051">
-    <td class="name"><a href="../entries/lparen-rparen-100051.html">( )</a>
-</td>
-    <td>Parentheses: the expression inside is calculated first.</td>
-  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="core"><span class="pos">1</span>
-    <strong>Casio FX-700P BASIC</strong> <code>FX700P_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">1</td>
+    <td>Casio FX-700P BASIC <small>core</small><br><code>FX700P_core</code></td>
+    <td>Always</td>
+    <td>Casio</td>
+    <td><span class="gap">to verify</span></td>
+    <td>adds 57</td>
+    <td></td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token Casio FX-700P</th><th>Token Casio PB-100</th><th>Token Tandy Radio Shack TRS-80 PC-4</th>    <th>Used in</th></tr></thead>
+  <div class="panel-body"><p class="note">58 keywords.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Typed as</th><th>Token Casio FX-700P</th><th>Token Casio PB-100</th><th>Token Tandy Radio Shack TRS-80 PC-4</th>    <th>Used in</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../entries/star-100048.html">*</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td><td></td>
+<td></td><td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td><td class="tokens"><code>$03</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/plus-100050.html">+</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td><td></td>
+<td></td><td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td><td class="tokens"><code>$01</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/minus-100047.html">-</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td><td></td>
+<td></td><td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td><td class="tokens"><code>$02</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/slash-100049.html">/</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td></td>
+<td></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/lt-100056.html">&lt;</a></td>
-      <td><code>[[SHIFT]] + [[/]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[/]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[/]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>/</kbd></a></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/eq-100008.html">=</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/gt-100054.html">&gt;</a></td>
-      <td><code>[[SHIFT]] + [[*]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[*]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[*]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>*</kbd></a></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ABS-100041.html">ABS</a></td>
-      <td><code>[[F]] + [[X]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>X</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ACS-100033.html">ACS</a></td>
-      <td><code>[[F]] + [[G]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>G</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ASN-100032.html">ASN</a></td>
-      <td><code>[[F]] + [[F]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>F</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ATN-100034.html">ATN</a></td>
-      <td><code>[[F]] + [[H]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>H</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/CLEAR-100003.html">CLEAR</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td></td>
+<td></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/COS-100030.html">COS</a></td>
-      <td><code>[[F]] + [[S]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>S</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/CSR-100025.html">CSR</a></td>
-      <td><code>[[F]] + [[M]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td><a href="../entries/PRINT-100010.html">PRINT</a></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>M</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td><a href="../entries/PRINT-100010.html">PRINT</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/DEFM-100004.html">DEFM</a></td>
-      <td><code>[[SHIFT]] + [[V]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[V]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[V]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>V</kbd></a></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/END-100018.html">END</a></td>
-      <td><code>[[SHIFT]] + [[C]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[C]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[C]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>C</kbd></a></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/EXP-100036.html">EXP</a></td>
-      <td><code>[[F]] + [[L]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>L</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td></td>
 </tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td><code>[[SHIFT]] + [[S]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[S]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[S]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>S</kbd></a></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/FRAC-100040.html">FRAC</a></td>
-      <td><code>[[F]] + [[B]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>B</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GET-100023.html">GET</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td></td>
+<td></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GOSUB-100013.html">GOSUB</a></td>
-      <td><code>[[SHIFT]] + [[A]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[A]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[A]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td>GOSUB...RETURN <small>(open)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>A</kbd></a></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td>GOSUB...RETURN <small>(open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GOTO-100011.html">GOTO</a></td>
-      <td><code>[[SHIFT]] + [[H]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[H]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[H]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>H</kbd></a></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/IF-100012.html">IF</a></td>
-      <td><code>[[SHIFT]] + [[J]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[J]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[J]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>J</kbd></a></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/INPUT-100009.html">INPUT</a></td>
-      <td><code>[[SHIFT]] + [[M]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[M]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[M]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>M</kbd></a></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/INT-100039.html">INT</a></td>
-      <td><code>[[F]] + [[V]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>V</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/KEY-100024.html">KEY</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td></td>
+<td></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td></td>
 </tr>
   <tr><td><span class="kw">LEN(</span></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td><a href="../entries/LEN-100026.html">LEN</a></td>
+<td></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td><a href="../entries/LEN-100026.html">LEN</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LIST-100002.html">LIST</a></td>
-      <td><code>[[SHIFT]] + [[N]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[N]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[N]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>N</kbd></a></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LN-100037.html">LN</a></td>
-      <td><code>[[F]] + [[K]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>K</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LOAD-100006.html">LOAD</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td></td>
+<td></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LOG-100038.html">LOG</a></td>
-      <td><code>[[F]] + [[J]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>J</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td></td>
 </tr>
   <tr><td><span class="kw">MID(</span></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td><a href="../entries/MID-100027.html">MID</a></td>
+<td></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td><a href="../entries/MID-100027.html">MID</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/MODE-100020.html">MODE</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td></td>
+<td></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/NEXT-100016.html">NEXT</a></td>
-      <td><code>[[SHIFT]] + [[G]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[G]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[G]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td>FOR...NEXT <small>(close)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>G</kbd></a></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td>FOR...NEXT <small>(close)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/PRINT-100010.html">PRINT</a></td>
-      <td><code>[[SHIFT]] + [[L]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[L]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[L]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>L</kbd></a></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/PUT-100022.html">PUT</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td></td>
+<td></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RAN-100044.html">RAN#</a></td>
-      <td><code>[[F]] + [[N]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>N</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RETURN-100014.html">RETURN</a></td>
-      <td><code>[[SHIFT]] + [[Z]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[Z]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[Z]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td>GOSUB...RETURN <small>(close)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>Z</kbd></a></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td>GOSUB...RETURN <small>(close)</small></td>
 </tr>
   <tr><td><span class="kw">RND(</span></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td><a href="../entries/RND-100043.html">RND</a></td>
+<td></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td><a href="../entries/RND-100043.html">RND</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RUN-100001.html">RUN</a></td>
-      <td><code>[[SHIFT]] + [[B]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[B]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[B]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>B</kbd></a></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SAVE-100005.html">SAVE</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td></td>
+<td></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SET-100021.html">SET</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td></td>
+<td></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SGN-100042.html">SGN</a></td>
-      <td><code>[[F]] + [[C]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>C</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SIN-100029.html">SIN</a></td>
-      <td><code>[[F]] + [[A]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>A</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SQR-100035.html">SQR</a></td>
-      <td><code>[[F]] + [[Z]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>Z</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td></td>
 </tr>
   <tr><td><span class="kw">STEP</span></td>
-      <td><code>[[SHIFT]] + [[F]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[F]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[F]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>F</kbd></a></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/STOP-100017.html">STOP</a></td>
-      <td><code>[[SHIFT]] + [[X]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[X]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[X]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>X</kbd></a></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/TAN-100031.html">TAN</a></td>
-      <td><code>[[F]] + [[D]]</code> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>D</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td></td>
 </tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td><code>[[SHIFT]] + [[K]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[K]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[K]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td><a href="../entries/IF-100012.html">IF</a></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>K</kbd></a></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td><a href="../entries/IF-100012.html">IF</a></td>
 </tr>
   <tr><td><span class="kw">TO</span></td>
-      <td><code>[[SHIFT]] + [[D]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[D]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[D]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>D</kbd></a></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/VAC-100019.html">VAC</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td></td>
+<td></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td></td>
 </tr>
   <tr><td><span class="kw">VAL(</span></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td><td><a href="../entries/VAL-100028.html">VAL</a></td>
+<td></td><td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td><td class="tokens"><code>$91</code></td><td><a href="../entries/VAL-100028.html">VAL</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/VER-100007.html">VER</a></td>
-      <td><em>none</em> <small>(Casio FX-700P)</small>, <em>none</em> <small>(Casio PB-100)</small>, <em>none</em> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td></td>
+<td></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100045.html">π</a></td>
-      <td><code>[[SHIFT]] + [[EE]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[EE]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[EE]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>EE</kbd></a></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100046.html">↑</a></td>
-      <td><code>[[SHIFT]] + [[.]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[.]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[.]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>.</kbd></a></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100053.html">≠</a></td>
-      <td><code>[[SHIFT]] + [[=]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[=]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[=]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>=</kbd></a></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100057.html">≤</a></td>
-      <td><code>[[SHIFT]] + [[-]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[-]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[-]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>-</kbd></a></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100055.html">≥</a></td>
-      <td><code>[[SHIFT]] + [[+]]</code> <small>(Casio FX-700P)</small>, <code>[[SHIFT]] + [[+]]</code> <small>(Casio PB-100)</small>, <code>[[SHIFT]] + [[+]]</code> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td>
-<td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>+</kbd></a></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td></td>
 </tr>
   </tbody>
 </table>
@@ -1772,32 +1734,52 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Grouping</td>
+      <td><span class="gap"><code>( )</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">5</td>
+      <td>Unary arithmetic</td>
       <td><a class="op" href="../entries/minus-100047.html">-</a> <small>change of sign</small></td>
-      <td class="num">5</td>
-      <td></td></tr>
-  <tr><td class="num">2</td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Unary arithmetic</td>
+      <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">4</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/x-100046.html">↑</a></td>
-      <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">3</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/star-100048.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-100049.html">/</a></td>
-      <td class="num">3</td>
       <td>left to right</td></tr>
-  <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/minus-100047.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-100050.html">+</a></td>
-      <td class="num">2</td>
+  <tr><td class="num">2</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/minus-100047.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-100050.html">+</a> <small>addition</small></td>
       <td>left to right</td></tr>
-  <tr><td class="num">5</td>
+  <tr><td class="num">2</td>
+      <td>String</td>
+      <td><a class="op" href="../entries/plus-100050.html">+</a> <small>joining</small></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">1</td>
+      <td>Relational</td>
       <td><a class="op" href="../entries/eq-100052.html">=</a><span class="sep"> </span><a class="op" href="../entries/x-100053.html">≠</a><span class="sep"> </span><a class="op" href="../entries/gt-100054.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/x-100055.html">≥</a><span class="sep"> </span><a class="op" href="../entries/lt-100056.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/x-100057.html">≤</a></td>
-      <td class="num">1</td>
-      <td></td></tr>
+      <td><span class="gap">not recorded</span></td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -2017,210 +1999,222 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Shown as <samp class="answer">ERRn Pa-l</samp>: n = error code, a = program area, l = line number (in manual calculation only <samp class="answer">ERRn</samp>). There is no error 8.</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">8 errors.</p>
+<div class="md"><p>No statement traps errors (inferred from the list of statements). Shown as <samp class="answer">ERRn Pa-l</samp>: n = error code, a = program area, l = line number (in manual calculation only <samp class="answer">ERRn</samp>). There is no error 8.</p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
   <tbody>
-  <tr id="err-MEMORY_OVERFLOW"><td class="num">1</td>
-      <td class="nowrap"><code>ERR1</code></td><td>Memory overflow or system stack overflow: not enough program steps, or a formula too complex for the stack.</td></tr>
-  <tr id="err-SYNTAX"><td class="num">2</td>
-      <td class="nowrap"><code>ERR2</code></td><td>Syntax error: format error in the program, different formats on the two sides of an assignment, etc.</td></tr>
-  <tr id="err-MATHEMATICAL"><td class="num">3</td>
-      <td class="nowrap"><code>ERR3</code></td><td>Mathematical error: a result of 1E100 or more, an argument outside the range of a function, or a result that is indefinite or impossible.</td></tr>
-  <tr id="err-UNDEFINED_LINE"><td class="num">4</td>
-      <td class="nowrap"><code>ERR4</code></td><td>Undefined line number: the line of a GOTO or GOSUB does not exist.</td></tr>
-  <tr id="err-ARGUMENT"><td class="num">5</td>
-      <td class="nowrap"><code>ERR5</code></td><td>Argument error: the argument of a command or function is outside its range.</td></tr>
-  <tr id="err-VARIABLE"><td class="num">6</td>
-      <td class="nowrap"><code>ERR6</code></td><td>Variable error: a memory that has not been expanded, or the same memory used as a numeric and as a character variable at the same time.</td></tr>
-  <tr id="err-NESTING"><td class="num">7</td>
-      <td class="nowrap"><code>ERR7</code></td><td>Nesting error: RETURN without GOSUB, NEXT outside a FOR loop, more than 8 subroutine levels or more than 4 FOR loops.</td></tr>
-  <tr id="err-OPTION"><td class="num">9</td>
-      <td class="nowrap"><code>ERR9</code></td><td>Option error: no printer or tape recorder connected when PRT mode or a tape command such as SAVE is used.</td></tr>
+  <tr id="err-MEMORY_OVERFLOW"><td class="num">1</td>      <td class="nowrap"><code>ERR1</code></td><td>Memory overflow or system stack overflow: not enough program steps, or a formula too complex for the stack.</td>
+      <td><a href="../entries/DEFM-100004.html">DEFM</a></td>
+</tr>
+  <tr id="err-SYNTAX"><td class="num">2</td>      <td class="nowrap"><code>ERR2</code></td><td>Syntax error: format error in the program, different formats on the two sides of an assignment, etc.</td>
+      <td><a href="../entries/eq-100008.html">=</a>, <a href="../entries/EXP-100036.html">EXP</a>, <a href="../entries/INPUT-100009.html">INPUT</a>, <a href="../entries/VAC-100019.html">VAC</a>, <a href="../entries/VAL-100028.html">VAL</a></td>
+</tr>
+  <tr id="err-MATHEMATICAL"><td class="num">3</td>      <td class="nowrap"><code>ERR3</code></td><td>Mathematical error: a result of 1E100 or more, an argument outside the range of a function, or a result that is indefinite or impossible.</td>
+      <td><details><summary>32 entries</summary><a href="../entries/lparen-rparen-100051.html">( )</a>, <a href="../entries/star-100048.html">*</a>, <a href="../entries/plus-100050.html">+</a>, <a href="../entries/minus-100047.html">-</a>, <a href="../entries/slash-100049.html">/</a>, <a href="../entries/lt-100056.html">&lt;</a>, <a href="../entries/eq-100008.html">=</a>, <a href="../entries/eq-100052.html">=</a>, <a href="../entries/gt-100054.html">&gt;</a>, <a href="../entries/ABS-100041.html">ABS</a>, <a href="../entries/ACS-100033.html">ACS</a>, <a href="../entries/ASN-100032.html">ASN</a>, <a href="../entries/ATN-100034.html">ATN</a>, <a href="../entries/COS-100030.html">COS</a>, <a href="../entries/CSR-100025.html">CSR</a>, <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a>, <a href="../entries/FRAC-100040.html">FRAC</a>, <a href="../entries/IF-100012.html">IF</a>, <a href="../entries/INT-100039.html">INT</a>, <a href="../entries/LN-100037.html">LN</a>, <a href="../entries/LOG-100038.html">LOG</a>, <a href="../entries/MID-100027.html">MID</a>, <a href="../entries/PRINT-100010.html">PRINT</a>, <a href="../entries/RND-100043.html">RND</a>, <a href="../entries/SGN-100042.html">SGN</a>, <a href="../entries/SIN-100029.html">SIN</a>, <a href="../entries/SQR-100035.html">SQR</a>, <a href="../entries/TAN-100031.html">TAN</a>, <a href="../entries/x-100046.html">↑</a>, <a href="../entries/x-100053.html">≠</a>, <a href="../entries/x-100057.html">≤</a>, <a href="../entries/x-100055.html">≥</a></details></td>
+</tr>
+  <tr id="err-UNDEFINED_LINE"><td class="num">4</td>      <td class="nowrap"><code>ERR4</code></td><td>Undefined line number: the line of a GOTO or GOSUB does not exist.</td>
+      <td><a href="../entries/GOSUB-100013.html">GOSUB</a>, <a href="../entries/GOTO-100011.html">GOTO</a>, <a href="../entries/IF-100012.html">IF</a></td>
+</tr>
+  <tr id="err-ARGUMENT"><td class="num">5</td>      <td class="nowrap"><code>ERR5</code></td><td>Argument error: the argument of a command or function is outside its range.</td>
+      <td><a href="../entries/CSR-100025.html">CSR</a>, <a href="../entries/GOTO-100011.html">GOTO</a>, <a href="../entries/MID-100027.html">MID</a>, <a href="../entries/SET-100021.html">SET</a></td>
+</tr>
+  <tr id="err-VARIABLE"><td class="num">6</td>      <td class="nowrap"><code>ERR6</code></td><td>Variable error: a memory that has not been expanded, or the same memory used as a numeric and as a character variable at the same time.</td>
+      <td><details><summary>38 entries</summary><a href="../entries/lparen-rparen-100051.html">( )</a>, <a href="../entries/star-100048.html">*</a>, <a href="../entries/plus-100050.html">+</a>, <a href="../entries/minus-100047.html">-</a>, <a href="../entries/slash-100049.html">/</a>, <a href="../entries/lt-100056.html">&lt;</a>, <a href="../entries/eq-100008.html">=</a>, <a href="../entries/eq-100052.html">=</a>, <a href="../entries/gt-100054.html">&gt;</a>, <a href="../entries/ABS-100041.html">ABS</a>, <a href="../entries/ACS-100033.html">ACS</a>, <a href="../entries/ASN-100032.html">ASN</a>, <a href="../entries/ATN-100034.html">ATN</a>, <a href="../entries/COS-100030.html">COS</a>, <a href="../entries/CSR-100025.html">CSR</a>, <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a>, <a href="../entries/FRAC-100040.html">FRAC</a>, <a href="../entries/GET-100023.html">GET</a>, <a href="../entries/IF-100012.html">IF</a>, <a href="../entries/INPUT-100009.html">INPUT</a>, <a href="../entries/INT-100039.html">INT</a>, <a href="../entries/LEN-100026.html">LEN</a>, <a href="../entries/LN-100037.html">LN</a>, <a href="../entries/LOG-100038.html">LOG</a>, <a href="../entries/MID-100027.html">MID</a>, <a href="../entries/NEXT-100016.html">NEXT</a>, <a href="../entries/PRINT-100010.html">PRINT</a>, <a href="../entries/PUT-100022.html">PUT</a>, <a href="../entries/RND-100043.html">RND</a>, <a href="../entries/SGN-100042.html">SGN</a>, <a href="../entries/SIN-100029.html">SIN</a>, <a href="../entries/SQR-100035.html">SQR</a>, <a href="../entries/TAN-100031.html">TAN</a>, <a href="../entries/VAL-100028.html">VAL</a>, <a href="../entries/x-100046.html">↑</a>, <a href="../entries/x-100053.html">≠</a>, <a href="../entries/x-100057.html">≤</a>, <a href="../entries/x-100055.html">≥</a></details></td>
+</tr>
+  <tr id="err-NESTING"><td class="num">7</td>      <td class="nowrap"><code>ERR7</code></td><td>Nesting error: RETURN without GOSUB, NEXT outside a FOR loop, more than 8 subroutine levels or more than 4 FOR loops.</td>
+      <td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a>, <a href="../entries/GOSUB-100013.html">GOSUB</a>, <a href="../entries/NEXT-100016.html">NEXT</a>, <a href="../entries/RETURN-100014.html">RETURN</a></td>
+</tr>
+  <tr id="err-OPTION"><td class="num">9</td>      <td class="nowrap"><code>ERR9</code></td><td>Option error: no printer or tape recorder connected when PRT mode or a tape command such as SAVE is used.</td>
+      <td><details><summary>6 entries</summary><a href="../entries/GET-100023.html">GET</a>, <a href="../entries/LOAD-100006.html">LOAD</a>, <a href="../entries/MODE-100020.html">MODE</a>, <a href="../entries/PUT-100022.html">PUT</a>, <a href="../entries/SAVE-100005.html">SAVE</a>, <a href="../entries/VER-100007.html">VER</a></details></td>
+</tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>5 not entered yet. 31 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 31 entered, 5 not entered. 31 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><th colspan="3">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="3">Program lines and statements <small>(5 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><code>1-9999</code> <span class="tag warning">to verify</span></td>
+      <td>1-9999 <span class="tag warning">to verify</span></td>
       <td>A line with the same number as an existing one replaces it.</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>VAC and EXP cannot be used in a multistatement.</td>
 </tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
       <td><code>:</code> <span class="tag warning">to verify</span></td>
       <td></td>
 </tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Absent</code> <span class="tag warning">to verify</span></td>
-      <td>There is no LET keyword: an assignment is written <code>variable = expression</code>.</td>
+      <td>Absent <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><code>62 characters</code> <span class="tag warning">to verify</span></td>
-      <td>The line number is counted: "the number of characters which can be written on one line must be 62 or less, including the line number" (PRINT section, p. 46 of the PB-100 manual); the display also accepts 62 characters of input (p. 10). <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> What happens beyond the limit is not stated. Not tested.</td>
+      <td>62 characters <span class="tag warning">to verify</span></td>
+      <td>The line number is counted. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>p. 46</span></a> The display also accepts 62 characters of input. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>p. 10</span></a> What happens beyond the limit is not stated. Not tested.</td>
 </tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Truth values</th></tr>
+  <tr class="sec"><th colspan="3">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>None <span class="tag warning">to verify</span></td>
       <td>Comparisons can only be written in IF: they produce no value.</td>
 </tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>Comparisons can only be written in IF: they produce no value.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>Comparison only</code> <span class="tag warning">to verify</span></td>
-      <td>IF needs a comparison; a number alone is not a condition.</td>
+      <td>Comparison only <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Numbers</th></tr>
+  <tr class="sec"><th colspan="3">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Truncation (the decimal part is cut off)</code> <span class="tag warning">to verify</span></td>
+      <td>Truncation (the decimal part is cut off) <span class="tag warning">to verify</span></td>
       <td>Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">FOR loops</th></tr>
+  <tr class="sec"><th colspan="3">FOR loops <small>(5 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>From the PokecomGO2 simulator: <code>FOR I=5 TO 1</code> executes the body once. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> Weak evidence: in its code the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>From the PokecomGO2 simulator: <code>FOR I=5 TO 1</code> executes the body once. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> Weak evidence: in its code the test that should skip the loop always succeeds. Not tested on the real machine.</td>
 </tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td>From the PokecomGO2 simulator: <code>I=I+4</code> inside <code>FOR I=1 TO 10</code> gives 5, then 10, then the loop ends. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> Not tested on the real machine.</td>
 </tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>FOR ... TO ... STEP. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Required</code> <span class="tag warning">to verify</span></td>
-      <td>NEXT is followed by the variable of the loop. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td>Required <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
-      <td>The FOR stack entry holds the value of TO and the value of STEP, so they are computed once. <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a></td>
+      <td>Once, at FOR <span class="tag warning">to verify</span></td>
+      <td>The FOR stack entry holds the value of TO and the value of STEP, so they are computed once. <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> </td>
 </tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Keyboard</th></tr>
+  <tr class="sec"><th colspan="3">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>Both</code> <span class="tag warning">to verify</span></td>
+      <td>Both <span class="tag warning">to verify</span></td>
       <td>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Screen output</th></tr>
+  <tr class="sec"><th colspan="3">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>After ',' the next item is shown on a cleared display, after ';' it follows the previous one.</td>
 </tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>CSR n (0-11) inside PRINT shows the next item from position n.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Arrays</th></tr>
+  <tr class="sec"><th colspan="3">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>0</code> <span class="tag warning">to verify</span></td>
-      <td>A(0) is the memory A, A(1) the memory B, and so on. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td></td>
 </tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Never</code> <span class="tag warning">to verify</span></td>
-      <td>Arrays need no declaration: they are a view of the memories. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td>Never <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>The arrays have a single subscript. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td>Only arrays with one subscript appear in the manual. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Strings</th></tr>
+  <tr class="sec"><th colspan="3">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>Fixed</code> <span class="tag warning">to verify</span></td>
-      <td>A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> </td>
+      <td>Fixed <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>A$-Z$ store their length in the last nibble of the memory, so no character ends them; the exclusive $ has a length byte and also ends with <code>$FF</code>. <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> Not tested.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>A$-Z$ store their length in the last nibble of the memory; the exclusive $ has a length byte and also ends with <code>$FF</code>. <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> Not tested.</td>
 </tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A string is not an array of characters; MID takes part of $. Not tested.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>MID takes part of $. Not tested.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Subroutines</th></tr>
+  <tr class="sec"><th colspan="3">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Up to 8 levels. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> The GOSUB stack has 8 places. <a class="ref" href="../machines/FX700P.html#source-7">[7]<span class="ref-tip"><b>Casio FX-700P - data formats</b><br>Piotr Piatek<br>https://mk.bs0dd.net/piotr433/formats.htm</span></a> </td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td>Follows from the stack: a subroutine can call itself within the 8 levels. Not tested.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Operators</th></tr>
+  <tr class="sec"><th colspan="3">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>One token each</code> <span class="tag warning">to verify</span></td>
-      <td>≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with <kbd>SHIFT</kbd> and a key.</td>
+      <td>One token each <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>There are no multi-character forms to reverse.</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Variable types</th></tr>
+  <tr class="sec"><th colspan="3">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
-      <td>Numbers are 10-digit mantissa with an exponent (the memory format is in Variables in memory).</td>
+      <td>Floating point <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>None <span class="tag warning">to verify</span></td>
       <td></td>
 </tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>One numeric type; a number and a character string cannot be mixed (error 6 when the same memory is read both ways).</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>A$ uses the memory of A, A(1) is B, and K$(0)-K$(9) are the memories K-T. <a class="ref" href="../machines/FX700P.html#source-8">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></a> The numeric variables, the character variables and the arrays all live in the same 26 memories A-Z.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>A$ uses the memory of A, A(1) is B, and K$(0)-K$(9) are the memories K-T. <a class="ref" href="../machines/FX700P.html#source-8">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></a> </td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">User functions</th></tr>
+  <tr class="sec"><th colspan="3">User functions <small>(0 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   </tbody>
@@ -2637,59 +2631,59 @@
     </td>
   </tr>
   <tr><th>8_</th>
-    <td class="g-token ev-manual" title="128 ($80) — SIN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="128 ($80) — SIN — token — typed with: A (F) — from the manual, not tested">
 <span class="token">SIN</span>
       <span class="code-num">128</span>
     </td>
-    <td class="g-token ev-manual" title="129 ($81) — COS — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="129 ($81) — COS — token — typed with: S (F) — from the manual, not tested">
 <span class="token">COS</span>
       <span class="code-num">129</span>
     </td>
-    <td class="g-token ev-manual" title="130 ($82) — TAN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="130 ($82) — TAN — token — typed with: D (F) — from the manual, not tested">
 <span class="token">TAN</span>
       <span class="code-num">130</span>
     </td>
-    <td class="g-token ev-manual" title="131 ($83) — ASN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="131 ($83) — ASN — token — typed with: F (F) — from the manual, not tested">
 <span class="token">ASN</span>
       <span class="code-num">131</span>
     </td>
-    <td class="g-token ev-manual" title="132 ($84) — ACS — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="132 ($84) — ACS — token — typed with: G (F) — from the manual, not tested">
 <span class="token">ACS</span>
       <span class="code-num">132</span>
     </td>
-    <td class="g-token ev-manual" title="133 ($85) — ATN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="133 ($85) — ATN — token — typed with: H (F) — from the manual, not tested">
 <span class="token">ATN</span>
       <span class="code-num">133</span>
     </td>
-    <td class="g-token ev-manual" title="134 ($86) — LOG — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="134 ($86) — LOG — token — typed with: J (F) — from the manual, not tested">
 <span class="token">LOG</span>
       <span class="code-num">134</span>
     </td>
-    <td class="g-token ev-manual" title="135 ($87) — LN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="135 ($87) — LN — token — typed with: K (F) — from the manual, not tested">
 <span class="token">LN</span>
       <span class="code-num">135</span>
     </td>
-    <td class="g-token ev-manual" title="136 ($88) — EXP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="136 ($88) — EXP — token — typed with: L (F) — from the manual, not tested">
 <span class="token">EXP</span>
       <span class="code-num">136</span>
     </td>
-    <td class="g-token ev-manual" title="137 ($89) — SQR — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="137 ($89) — SQR — token — typed with: Z (F) — from the manual, not tested">
 <span class="token">SQR</span>
       <span class="code-num">137</span>
     </td>
-    <td class="g-token ev-manual" title="138 ($8A) — INT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="138 ($8A) — INT — token — typed with: V (F) — from the manual, not tested">
 <span class="token">INT</span>
       <span class="code-num">138</span>
     </td>
-    <td class="g-token ev-manual" title="139 ($8B) — FRAC — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="139 ($8B) — FRAC — token — typed with: B (F) — from the manual, not tested">
 <span class="token">FRAC</span>
       <span class="code-num">139</span>
     </td>
-    <td class="g-token ev-manual" title="140 ($8C) — ABS — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="140 ($8C) — ABS — token — typed with: X (F) — from the manual, not tested">
 <span class="token">ABS</span>
       <span class="code-num">140</span>
     </td>
-    <td class="g-token ev-manual" title="141 ($8D) — SGN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="141 ($8D) — SGN — token — typed with: C (F) — from the manual, not tested">
 <span class="token">SGN</span>
       <span class="code-num">141</span>
     </td>
@@ -2697,7 +2691,7 @@
 <span class="token">RND(</span>
       <span class="code-num">142</span>
     </td>
-    <td class="g-token ev-manual" title="143 ($8F) — RAN# — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="143 ($8F) — RAN# — token — typed with: N (F) — from the manual, not tested">
 <span class="token">RAN#</span>
       <span class="code-num">143</span>
     </td>
@@ -2719,19 +2713,19 @@
 <span class="token">KEY</span>
       <span class="code-num">147</span>
     </td>
-    <td class="g-token ev-manual" title="148 ($94) — CSR — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="148 ($94) — CSR — token — typed with: M (F) — from the manual, not tested">
 <span class="token">CSR</span>
       <span class="code-num">148</span>
     </td>
-    <td class="g-token ev-manual" title="149 ($95) — TO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
 <span class="token">TO</span>
       <span class="code-num">149</span>
     </td>
-    <td class="g-token ev-manual" title="150 ($96) — STEP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
 <span class="token">STEP</span>
       <span class="code-num">150</span>
     </td>
-    <td class="g-token ev-manual" title="151 ($97) — THEN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
 <span class="token">THEN</span>
       <span class="code-num">151</span>
     </td>
@@ -2761,35 +2755,35 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token ev-manual" title="160 ($A0) — FOR — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
 <span class="token">FOR</span>
       <span class="code-num">160</span>
     </td>
-    <td class="g-token ev-manual" title="161 ($A1) — NEXT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
 <span class="token">NEXT</span>
       <span class="code-num">161</span>
     </td>
-    <td class="g-token ev-manual" title="162 ($A2) — GOTO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
 <span class="token">GOTO</span>
       <span class="code-num">162</span>
     </td>
-    <td class="g-token ev-manual" title="163 ($A3) — GOSUB — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
 <span class="token">GOSUB</span>
       <span class="code-num">163</span>
     </td>
-    <td class="g-token ev-manual" title="164 ($A4) — RETURN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
 <span class="token">RETURN</span>
       <span class="code-num">164</span>
     </td>
-    <td class="g-token ev-manual" title="165 ($A5) — IF — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
 <span class="token">IF</span>
       <span class="code-num">165</span>
     </td>
-    <td class="g-token ev-manual" title="166 ($A6) — PRINT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
 <span class="token">PRINT</span>
       <span class="code-num">166</span>
     </td>
-    <td class="g-token ev-manual" title="167 ($A7) — INPUT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
 <span class="token">INPUT</span>
       <span class="code-num">167</span>
     </td>
@@ -2797,11 +2791,11 @@
 <span class="token">MODE</span>
       <span class="code-num">168</span>
     </td>
-    <td class="g-token ev-manual" title="169 ($A9) — STOP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
 <span class="token">STOP</span>
       <span class="code-num">169</span>
     </td>
-    <td class="g-token ev-manual" title="170 ($AA) — END — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
 <span class="token">END</span>
       <span class="code-num">170</span>
     </td>
@@ -2876,7 +2870,7 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token ev-manual" title="192 ($C0) — DEFM — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
 <span class="token">DEFM</span>
       <span class="code-num">192</span>
     </td>
@@ -2892,11 +2886,11 @@
 <span class="token">VER</span>
       <span class="code-num">195</span>
     </td>
-    <td class="g-token ev-manual" title="196 ($C4) — LIST — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
 <span class="token">LIST</span>
       <span class="code-num">196</span>
     </td>
-    <td class="g-token ev-manual" title="197 ($C5) — RUN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
 <span class="token">RUN</span>
       <span class="code-num">197</span>
     </td>
@@ -3586,15 +3580,15 @@
 <span class="token">CSR</span>
       <span class="code-num">148</span>
     </td>
-    <td class="g-token ev-manual" title="149 ($95) — TO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
 <span class="token">TO</span>
       <span class="code-num">149</span>
     </td>
-    <td class="g-token ev-manual" title="150 ($96) — STEP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
 <span class="token">STEP</span>
       <span class="code-num">150</span>
     </td>
-    <td class="g-token ev-manual" title="151 ($97) — THEN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
 <span class="token">THEN</span>
       <span class="code-num">151</span>
     </td>
@@ -3624,35 +3618,35 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token ev-manual" title="160 ($A0) — FOR — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
 <span class="token">FOR</span>
       <span class="code-num">160</span>
     </td>
-    <td class="g-token ev-manual" title="161 ($A1) — NEXT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
 <span class="token">NEXT</span>
       <span class="code-num">161</span>
     </td>
-    <td class="g-token ev-manual" title="162 ($A2) — GOTO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
 <span class="token">GOTO</span>
       <span class="code-num">162</span>
     </td>
-    <td class="g-token ev-manual" title="163 ($A3) — GOSUB — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
 <span class="token">GOSUB</span>
       <span class="code-num">163</span>
     </td>
-    <td class="g-token ev-manual" title="164 ($A4) — RETURN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
 <span class="token">RETURN</span>
       <span class="code-num">164</span>
     </td>
-    <td class="g-token ev-manual" title="165 ($A5) — IF — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
 <span class="token">IF</span>
       <span class="code-num">165</span>
     </td>
-    <td class="g-token ev-manual" title="166 ($A6) — PRINT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
 <span class="token">PRINT</span>
       <span class="code-num">166</span>
     </td>
-    <td class="g-token ev-manual" title="167 ($A7) — INPUT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
 <span class="token">INPUT</span>
       <span class="code-num">167</span>
     </td>
@@ -3660,11 +3654,11 @@
 <span class="token">MODE</span>
       <span class="code-num">168</span>
     </td>
-    <td class="g-token ev-manual" title="169 ($A9) — STOP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
 <span class="token">STOP</span>
       <span class="code-num">169</span>
     </td>
-    <td class="g-token ev-manual" title="170 ($AA) — END — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
 <span class="token">END</span>
       <span class="code-num">170</span>
     </td>
@@ -3739,7 +3733,7 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token ev-manual" title="192 ($C0) — DEFM — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
 <span class="token">DEFM</span>
       <span class="code-num">192</span>
     </td>
@@ -3755,11 +3749,11 @@
 <span class="token">VER</span>
       <span class="code-num">195</span>
     </td>
-    <td class="g-token ev-manual" title="196 ($C4) — LIST — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
 <span class="token">LIST</span>
       <span class="code-num">196</span>
     </td>
-    <td class="g-token ev-manual" title="197 ($C5) — RUN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
 <span class="token">RUN</span>
       <span class="code-num">197</span>
     </td>
@@ -4449,15 +4443,15 @@
 <span class="token">CSR</span>
       <span class="code-num">148</span>
     </td>
-    <td class="g-token ev-manual" title="149 ($95) — TO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
 <span class="token">TO</span>
       <span class="code-num">149</span>
     </td>
-    <td class="g-token ev-manual" title="150 ($96) — STEP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
 <span class="token">STEP</span>
       <span class="code-num">150</span>
     </td>
-    <td class="g-token ev-manual" title="151 ($97) — THEN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
 <span class="token">THEN</span>
       <span class="code-num">151</span>
     </td>
@@ -4487,35 +4481,35 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token ev-manual" title="160 ($A0) — FOR — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
 <span class="token">FOR</span>
       <span class="code-num">160</span>
     </td>
-    <td class="g-token ev-manual" title="161 ($A1) — NEXT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
 <span class="token">NEXT</span>
       <span class="code-num">161</span>
     </td>
-    <td class="g-token ev-manual" title="162 ($A2) — GOTO — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
 <span class="token">GOTO</span>
       <span class="code-num">162</span>
     </td>
-    <td class="g-token ev-manual" title="163 ($A3) — GOSUB — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
 <span class="token">GOSUB</span>
       <span class="code-num">163</span>
     </td>
-    <td class="g-token ev-manual" title="164 ($A4) — RETURN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
 <span class="token">RETURN</span>
       <span class="code-num">164</span>
     </td>
-    <td class="g-token ev-manual" title="165 ($A5) — IF — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
 <span class="token">IF</span>
       <span class="code-num">165</span>
     </td>
-    <td class="g-token ev-manual" title="166 ($A6) — PRINT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
 <span class="token">PRINT</span>
       <span class="code-num">166</span>
     </td>
-    <td class="g-token ev-manual" title="167 ($A7) — INPUT — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
 <span class="token">INPUT</span>
       <span class="code-num">167</span>
     </td>
@@ -4523,11 +4517,11 @@
 <span class="token">MODE</span>
       <span class="code-num">168</span>
     </td>
-    <td class="g-token ev-manual" title="169 ($A9) — STOP — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
 <span class="token">STOP</span>
       <span class="code-num">169</span>
     </td>
-    <td class="g-token ev-manual" title="170 ($AA) — END — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
 <span class="token">END</span>
       <span class="code-num">170</span>
     </td>
@@ -4602,7 +4596,7 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token ev-manual" title="192 ($C0) — DEFM — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
 <span class="token">DEFM</span>
       <span class="code-num">192</span>
     </td>
@@ -4618,11 +4612,11 @@
 <span class="token">VER</span>
       <span class="code-num">195</span>
     </td>
-    <td class="g-token ev-manual" title="196 ($C4) — LIST — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
 <span class="token">LIST</span>
       <span class="code-num">196</span>
     </td>
-    <td class="g-token ev-manual" title="197 ($C5) — RUN — token — from the manual, not tested">
+    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
 <span class="token">RUN</span>
       <span class="code-num">197</span>
     </td>
@@ -6436,6 +6430,93 @@
 <p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell for the glyph number, the inversion and the notes. Codes are in decimal.</p>
 </div>
 </dialog>
+<dialog class="panel" id="keys" aria-labelledby="keys-title">
+  <header><h2 id="keys-title">Keyboard codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><table>
+  <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td><kbd>A</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">GOSUB</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>S</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">FOR</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>D</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">TO</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>F</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">STEP</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>G</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">NEXT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>H</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">GOTO</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>J</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">IF</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>K</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">THEN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>L</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">PRINT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>Z</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">RETURN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>X</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">STOP</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>C</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">END</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>V</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">DEFM</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>B</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">RUN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>N</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">LIST</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>M</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">INPUT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>A</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">SIN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>S</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">COS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>D</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">TAN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>F</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">ASN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>G</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">ACS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>H</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">ATN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>J</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">LOG</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>K</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">LN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>L</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">EXP</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>Z</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">SQR</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>X</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">ABS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>C</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">SGN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>V</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">INT</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>B</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">FRAC</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>N</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">RAN#</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>M</kbd></td><td>F</td><td class="num"></td>
+      <td></td><td><span class="kw">CSR</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
+  <tr><td><kbd>+</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">≥</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>-</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">≤</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>*</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">&gt;</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>/</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">&lt;</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>=</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">≠</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>.</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">↑</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>EE</kbd></td><td>SHIFT</td><td class="num"></td>
+      <td></td><td><span class="kw">π</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  </tbody>
+</table>
+</div>
+</dialog>
 
 <dialog class="panel" id="program" aria-labelledby="program-title">
   <header><h2 id="program-title">Program in memory</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -6562,16 +6643,59 @@
 
 
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="editing-config" id="edit-LINE_EDITOR">
+<h3>Line editor: Line entry</h3>
+<p><small>Maximum line length: see the features. Works in the WRT mode, with a program area designated. LIST n brings a line back.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td>DEL</td>
+    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
+    <td>AC</td>
+    <td>Key not named in the readable text: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>End the line</td>
+    <td>EXE</td>
+    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>36</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
+</table><h3>Line editor: Line editing</h3>
+<p><small>Editor: a command or a key recalls the line.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td>DEL</td>
+    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
+    <td>AC</td>
+    <td>Releases the change condition of a line. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>37</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Move the cursor</td>
+    <td>Cursor keys, left and right</td>
+    <td>Held for more than 1 second the cursor moves continuously. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>18, 35</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Insert</td>
+    <td>INS</td>
+    <td>Opens one character space. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Replace the character</td>
+    <td>Type over the character at the cursor</td>
+    <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>18</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Recall a line</td>
+    <td><a href="../entries/LIST-100002.html">LIST</a></td>
+    <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34-35</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><a href="../entries/LIST-100002.html">LIST</a>, Line number after LIST; a cursor key steps to the next line</td>
+    <td>Which key steps: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Put the line back</td>
+    <td>EXE</td>
+    <td>Without it only the display changes. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>35</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Delete a line</td>
+    <td>Line number alone, then EXE</td>
+    <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>38</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table></div>
 </div>
 </dialog>
-<dialog class="panel" id="keys" aria-labelledby="keys-title">
-  <header><h2 id="keys-title">Keyboard codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
-</div>
-</dialog>
+
 
 
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
@@ -6605,7 +6729,7 @@
       <td>KEY gives the character of the key pressed; whether keys have codes is not known.</td></tr>
   <tr><td rowspan="1">Error messages</td>      <td><code>FX700P_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Shown as <samp class="answer">ERRn Pa-l</samp>: n = error code, a = program area, l = line number (in manual calculation only <samp class="answer">ERRn</samp>). There is no error 8.</td></tr>
+      <td>No statement traps errors (inferred from the list of statements). Shown as <samp class="answer">ERRn Pa-l</samp>: n = error code, a = program area, l = line number (in manual calculation only <samp class="answer">ERRn</samp>). There is no error 8.</td></tr>
   <tr><td rowspan="1">Operator precedence</td>      <td><code>FX700P_core</code></td>
       <td class="st-partial">partial</td>
       <td>From p. 10: functions, power, multiplication and division, addition and subtraction; left to right at the same level (the manual's example <code>2+3*SIN(17+13)↑2</code> = 2.75 puts the function before the power). The change of sign is placed before the power as in the PokecomGO2 simulator, where <code>-2↑2</code> = 4. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> Not tested on the real machine.</td></tr>
@@ -6653,8 +6777,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

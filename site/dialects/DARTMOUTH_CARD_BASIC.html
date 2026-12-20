@@ -6,8 +6,8 @@
 <title>Dartmouth Card BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,7 +48,7 @@
 <h2>Notes</h2>
 <div class="md"><p>Released in October 1964. A parallel version of the 2nd edition for decks of punched cards: longer programs, no limit on the data, faster output on the high-speed printer, matrix statements <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50.</span></a></p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>54</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>54</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a class="missing" href="#editing" data-panel title="Not entered yet">Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a class="missing" href="#tokens" data-panel title="Not entered yet">Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
@@ -77,7 +77,7 @@
 <option value="STATEMENT">Statements (18)</option>
 <option value="FUNCTION">Functions (11)</option>
 <option value="OPERATOR">Operators (12)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (1)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -250,8 +250,36 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>12</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200031">
+    <td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a>
+<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+    <td>Parentheses: the formula inside is computed first.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="- Change of sign and subtraction." data-entry="200027">
+    <td class="name"><a href="../entries/minus-200027.html">-</a>
+<small>change of sign</small><span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+    <td>Change of sign and subtraction.</td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -267,7 +295,7 @@
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
   <tr data-text="- Change of sign and subtraction." data-entry="200027">
     <td class="name"><a href="../entries/minus-200027.html">-</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
+<small>subtraction</small><span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
     <td>Change of sign and subtraction.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
   <tr data-text="/ Division." data-entry="200029">
@@ -285,7 +313,7 @@
 
   </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -323,260 +351,206 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Parentheses: the formula inside is computed first." data-entry="200031">
-    <td class="name"><a href="../entries/lparen-rparen-200031.html">( )</a>
-<span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Parentheses: the formula inside is computed first.</td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="layer"><span class="pos">3</span>
-    <strong>Card BASIC</strong> <code>DARTMOUTH_CARD_layer</code></li>
-  <li class="layer"><span class="pos">2</span>
-    <strong>Dartmouth BASIC, 2nd edition</strong> <code>DARTMOUTH_2ED_layer</code></li>
-  <li class="core"><span class="pos">1</span>
-    <strong>Dartmouth BASIC, 1st edition</strong> <code>DARTMOUTH_1ED_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">3</td>
+    <td>Card BASIC<br><code>DARTMOUTH_CARD_layer</code></td>
+    <td>Always</td>
+    <td>John G. Kemeny, Thomas E. Kurtz</td>
+    <td>1964</td>
+    <td>adds 10, replaces 11, removes 7</td>
+    <td>October 1964 <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> chapter IV: the 2nd edition run from punched cards, output on the printer.</td></tr><tr><td class="n">2</td>
+    <td>Dartmouth BASIC, 2nd edition<br><code>DARTMOUTH_2ED_layer</code></td>
+    <td>Always</td>
+    <td>John G. Kemeny, Thomas E. Kurtz</td>
+    <td>1964</td>
+    <td>adds 1, replaces 4</td>
+    <td>October 1964 <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>: STOP, the semicolon in PRINT, subscripts from 0.</td></tr><tr><td class="n">1</td>
+    <td>Dartmouth BASIC, 1st edition <small>core</small><br><code>DARTMOUTH_1ED_core</code></td>
+    <td>Always</td>
+    <td>John G. Kemeny, Thomas E. Kurtz</td>
+    <td>1964</td>
+    <td>adds 37</td>
+    <td>May 1964 <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a>: the first edition; Part II (arrays, GOSUB, DIM, REM) is taken from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
+  <div class="panel-body"><p class="note">54 keywords, 54 without a token.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Token</th>    <th>Used in</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../entries/star-200028.html">*</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/plus-200030.html">+</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/minus-200027.html">-</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/slash-200029.html">/</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">;</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td>Packed output in PRINT.</td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   <tr><td><span class="kw">&lt;</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">&lt;=</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">&lt;&gt;</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td>Not equal ("less or greater").</td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">=</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/DEF-200008.html">DEF</a><br><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-200001.html">LET</a><br><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/DEF-200008.html">DEF</a><br><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-200001.html">LET</a><br><a href="../entries/MAT-200105.html">MAT</a></td>
+<td>Assignment in LET, relation in IF.</td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">&gt;</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">&gt;=</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-200022.html">ABS</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ATN-200018.html">ATN</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">CON</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/COS-200016.html">COS</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">DATA</span></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DEF-200008.html">DEF</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DIM-200013.html">DIM</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/END-200003.html">END</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EQU-200093.html">EQU</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/EXP-200019.html">EXP</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/FN-200111.html">FN</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/DEF-200008.html">DEF</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/DEF-200008.html">DEF</a></td>
+<td>Followed by one letter: FNA to FNZ.</td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GO-TO-200106.html">GO TO</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td>Spaces do not count: also written GOTO, as in the examples of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a>.</td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOSUB-200108.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GQU-200098.html">GQU</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/GRT-200097.html">GRT</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td>Greater than, on the cards <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50.</span></a></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><span class="kw">IDN</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><span class="kw">IF</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/INT-200024.html">INT</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">INV</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LET-200001.html">LET</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LOG-200110.html">LOG</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LQU-200096.html">LQU</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LSS-200095.html">LSS</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/MAT-200105.html">MAT</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a><br><a href="../entries/MAT-READ-200103.html">MAT READ</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a><br><a href="../entries/MAT-READ-200103.html">MAT READ</a></td>
+<td>Starts every matrix statement.</td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEXT-200113.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"></td><td>FOR...NEXT loop <small>(close)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td>FOR...NEXT loop <small>(close)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NQU-200094.html">NQU</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PAGE-200102.html">PAGE</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PRINT-200099.html">PRINT</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-PRINT-200104.html">MAT PRINT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/READ-200101.html">READ</a></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-READ-200103.html">MAT READ</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-READ-200103.html">MAT READ</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/REM-200014.html">REM</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RETURN-200109.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RND-200023.html">RND</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SIN-200015.html">SIN</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SQR-200021.html">SQR</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">STEP</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/STOP-200114.html">STOP</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/TAN-200017.html">TAN</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">TO</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr><td><span class="kw">TRN</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><span class="kw">ZER</span></td>
-      <td></td>
-<td class="tokens"></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
-<td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td><a href="../entries/MAT-200105.html">MAT</a></td>
+<td></td><td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/x-200026.html">↑</a></td>
-      <td></td>
-<td class="tokens"></td><td></td>
-<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+<td class="tokens"><span class="gap">no token</span></td><td></td>
+<td>Power: an upward arrow on the Teletype (^ in ASCII).</td><td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -585,32 +559,48 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Grouping</td>
+      <td><span class="gap"><code>( )</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">5</td>
+      <td>Unary arithmetic</td>
       <td><a class="op" href="../entries/minus-200027.html">-</a> <small>change of sign</small></td>
-      <td class="num">5</td>
-      <td></td></tr>
-  <tr><td class="num">2</td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Unary arithmetic</td>
+      <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">4</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/x-200026.html">↑</a></td>
-      <td class="num">4</td>
       <td>left to right</td></tr>
   <tr><td class="num">3</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/star-200028.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-200029.html">/</a></td>
-      <td class="num">3</td>
       <td>left to right</td></tr>
-  <tr><td class="num">4</td>
+  <tr><td class="num">2</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/minus-200027.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-200030.html">+</a></td>
-      <td class="num">2</td>
       <td>left to right</td></tr>
-  <tr><td class="num">5</td>
+  <tr><td class="num">1</td>
+      <td>Relational</td>
       <td><a class="op" href="../entries/EQU-200093.html">EQU</a><span class="sep"> </span><a class="op" href="../entries/NQU-200094.html">NQU</a><span class="sep"> </span><a class="op" href="../entries/LSS-200095.html">LSS</a><span class="sep"> </span><a class="op" href="../entries/LQU-200096.html">LQU</a><span class="sep"> </span><a class="op" href="../entries/GRT-200097.html">GRT</a><span class="sep"> </span><a class="op" href="../entries/GQU-200098.html">GQU</a></td>
-      <td class="num">1</td>
-      <td></td></tr>
+      <td><span class="gap">not recorded</span></td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -754,239 +744,265 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</p></div><div class="md"><p>Appendix A of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 53-54</span></a> (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 24.</span></a> The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): <code>UNDEFINED NUMBER 99</code> prints the missing number, with no <code>IN line</code>; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints <code>RETURN BEFORE GOSUB IN 10</code>; <code>GO TO A</code> and <code>GOSUB A</code> give ILLEGAL NUMBER IN 10; <code>NEXT 5</code> gives ILLEGAL VARIABLE; <code>DIM 5(3)</code> gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; <code>PRINT 1 2</code> prints 12 (the blank is deleted); a line after END gives no END IS NOT LAST; <code>EXP(1000)</code> prints 0 with no message; 21 DATA lines of ten numbers give NO END INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and "CUT PROGRAM OR DIMS."; 230 PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. Read in the listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); limits found in the object code and the listing (INFERRED, 2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): GOSUB: 162 words of stack (<code>rst</code> to <code>exl</code>, one word per level, <code>push</code> tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots (irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): INT(100<em>RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 (DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form <code>d.ddddd E sn</code> (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); 0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator (DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. DIM: the first bound is packed as (rows+1)</em>512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION (printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG (DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator (INFERRED). Differences between the object and the listing that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, <code>bxh exl-rst,1</code> has K = -162, one more pair in table mstab; every other routine and constant of the zone 1400-3667 behaves as in the listing. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG. Final tests of 2026-12-01 (OBSERVED on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 OBSERVED; not verified by the user): PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 (the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (INFERRED, emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS.</p></div><div class="md"><p>The messages of appendix A of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 53-54</span></a>; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">22 errors, 3 not raised by any recorded entry.</p>
+<div class="md"><p>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. No statement of the language traps errors. INFERRED from the lists of statements <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>.</p></div><div class="md"><p>Appendix A of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 53-54</span></a> (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 24.</span></a> The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): <code>UNDEFINED NUMBER 99</code> prints the missing number, with no <code>IN line</code>; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints <code>RETURN BEFORE GOSUB IN 10</code>; <code>GO TO A</code> and <code>GOSUB A</code> give ILLEGAL NUMBER IN 10; <code>NEXT 5</code> gives ILLEGAL VARIABLE; <code>DIM 5(3)</code> gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; <code>PRINT 1 2</code> prints 12 (the blank is deleted); a line after END gives no END IS NOT LAST; <code>EXP(1000)</code> prints 0 with no message; 21 DATA lines of ten numbers give NO END INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and "CUT PROGRAM OR DIMS."; 230 PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. Read in the listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); limits found in the object code and the listing (INFERRED, 2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): GOSUB: 162 words of stack (<code>rst</code> to <code>exl</code>, one word per level, <code>push</code> tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots (irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): INT(100<em>RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 (DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form <code>d.ddddd E sn</code> (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); 0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator (DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. DIM: the first bound is packed as (rows+1)</em>512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION (printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG (DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator (INFERRED). Differences between the object and the listing that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, <code>bxh exl-rst,1</code> has K = -162, one more pair in table mstab; every other routine and constant of the zone 1400-3667 behaves as in the listing. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG. Final tests of 2026-12-01 (OBSERVED on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 OBSERVED; not verified by the user): PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 (the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (INFERRED, emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS.</p></div><div class="md"><p>The messages of appendix A of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 53-54</span></a>; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards).</p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr id="err-CUT_PROGRAM_OR_DIMS"><td class="num"></td>
-      <td class="nowrap"><code>CUT PROGRAM OR DIMS</code></td><td>The program and the arrays do not fit together. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> (the same message in <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> and <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>).</td></tr>
-  <tr id="err-DIMENSION_TOO_LARGE"><td class="num"></td>
-      <td class="nowrap"><code>DIMENSION TOO LARGE</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-END_NOT_LAST"><td class="num"></td>
-      <td class="nowrap"><code>END IS NOT LAST</code></td><td>A statement has a number greater than END (also two END statements). Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) does not print it for <code>10 END</code> followed by <code>20 PRINT 5</code>: nothing is printed (test T506).</td></tr>
-  <tr id="err-FOR_WITHOUT_NEXT"><td class="num"></td>
-      <td class="nowrap"><code>FOR WITHOUT NEXT</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_CONSTANT"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL CONSTANT</code></td><td>More than nine digits, or a number of the wrong form. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_FORMULA"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL FORMULA</code></td><td>The commonest error: missing parentheses, illegal variable names, missing multiplication signs, illegal numbers. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) prints it for <code>PRINT (1+</code> and <code>PRINT FNA(1+)</code> but hangs, printing nothing, on a formula ending with an operator in PRINT, LET, DEF and FOR (<code>PRINT 1+</code>, tests T449-T459).</td></tr>
-  <tr id="err-ILLEGAL_INSTRUCTION"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL INSTRUCTION</code></td><td>The word after the line number is not a statement. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_LINE_NUMBER"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits (the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_RELATION"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL RELATION</code></td><td>The relation of an IF...THEN is wrong. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_RETURN"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL RETURN</code></td><td>RETURN before any GOSUB. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-ILLEGAL_VARIABLE"><td class="num"></td>
-      <td class="nowrap"><code>ILLEGAL VARIABLE</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-INCORRECT_FORMAT"><td class="num"></td>
-      <td class="nowrap"><code>INCORRECT FORMAT</code></td><td>The form of the statement is wrong, especially IF...THEN and FOR. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td></tr>
-  <tr id="err-NOT_MATCH_WITH_FOR"><td class="num"></td>
-      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly (the listing of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> spells it NOT MATCHED WITH FOR, BA-3 p. 93). From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-NO_DATA"><td class="num"></td>
-      <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td></tr>
-  <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). The eleven cases W1-W11 of 2026-12-18 (one line, a three-digit number, two or three lines, a bad line, a blank-only line, a long REM, trailing blanks, unordered numbers) all give the same ten messages and never NO END INSTRUCTION; the number after IN is empty for <code>1 PRINT 5</code>, 23 for <code>123 PRINT 5</code> and 0 for the others, and a wrong line is reported before the series (<code>ILLEGAL INSTRUCTION IN 10</code>, <code>INCORRECT FORMAT IN 20</code>). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td></tr>
-  <tr id="err-PROGRAM_TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length.</td></tr>
-  <tr id="err-SUBSCRIPT_ERROR"><td class="num"></td>
-      <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-TOO_MANY_LABELS"><td class="num"></td>
-      <td class="nowrap"><code>TOO MANY LABELS</code></td><td>The labels to print are too long altogether. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-TOO_MANY_LOOPS"><td class="num"></td>
-      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. The listing of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td></tr>
-  <tr id="err-TOO_MUCH_DATA"><td class="num"></td>
-      <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01).</td></tr>
-  <tr id="err-UNDEFINED_FUNCTION"><td class="num"></td>
-      <td class="nowrap"><code>UNDEFINED FUNCTION</code></td><td>A function FN is used but never defined with DEF. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
-  <tr id="err-UNDEFINED_NUMBER"><td class="num"></td>
-      <td class="nowrap"><code>UNDEFINED NUMBER</code></td><td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td></tr>
+  <tr id="err-CUT_PROGRAM_OR_DIMS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>CUT PROGRAM OR DIMS</code></td><td>The program and the arrays do not fit together. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> (the same message in <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> and <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>).</td>
+      <td><a href="../entries/DIM-200013.html">DIM</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-DIMENSION_TOO_LARGE"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>DIMENSION TOO LARGE</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/DIM-200013.html">DIM</a>, <a href="../entries/MAT-READ-200103.html">MAT READ</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-END_NOT_LAST"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>END IS NOT LAST</code></td><td>A statement has a number greater than END (also two END statements). Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) does not print it for <code>10 END</code> followed by <code>20 PRINT 5</code>: nothing is printed (test T506).</td>
+      <td><a href="../entries/END-200003.html">END</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-FOR_WITHOUT_NEXT"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>FOR WITHOUT NEXT</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_CONSTANT"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL CONSTANT</code></td><td>More than nine digits, or a number of the wrong form. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/DIM-200013.html">DIM</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_FORMULA"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL FORMULA</code></td><td>The commonest error: missing parentheses, illegal variable names, missing multiplication signs, illegal numbers. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) prints it for <code>PRINT (1+</code> and <code>PRINT FNA(1+)</code> but hangs, printing nothing, on a formula ending with an operator in PRINT, LET, DEF and FOR (<code>PRINT 1+</code>, tests T449-T459).</td>
+      <td><details><summary>29 entries</summary><a href="../entries/lparen-rparen-200031.html">( )</a>, <a href="../entries/star-200028.html">*</a>, <a href="../entries/plus-200030.html">+</a>, <a href="../entries/minus-200027.html">-</a>, <a href="../entries/slash-200029.html">/</a>, <a href="../entries/ABS-200022.html">ABS</a>, <a href="../entries/ATN-200018.html">ATN</a>, <a href="../entries/COS-200016.html">COS</a>, <a href="../entries/DEF-200008.html">DEF</a>, <a href="../entries/EQU-200093.html">EQU</a>, <a href="../entries/EXP-200019.html">EXP</a>, <a href="../entries/FN-200111.html">FN</a>, <a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a>, <a href="../entries/GQU-200098.html">GQU</a>, <a href="../entries/GRT-200097.html">GRT</a>, <a href="../entries/INT-200024.html">INT</a>, <a href="../entries/LET-200001.html">LET</a>, <a href="../entries/LOG-200110.html">LOG</a>, <a href="../entries/LQU-200096.html">LQU</a>, <a href="../entries/LSS-200095.html">LSS</a>, <a href="../entries/MAT-200105.html">MAT</a>, <a href="../entries/MAT-READ-200103.html">MAT READ</a>, <a href="../entries/NQU-200094.html">NQU</a>, <a href="../entries/PRINT-200099.html">PRINT</a>, <a href="../entries/RND-200023.html">RND</a>, <a href="../entries/SIN-200015.html">SIN</a>, <a href="../entries/SQR-200021.html">SQR</a>, <a href="../entries/TAN-200017.html">TAN</a>, <a href="../entries/x-200026.html">↑</a></details></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_INSTRUCTION"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL INSTRUCTION</code></td><td>The word after the line number is not a statement. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_LINE_NUMBER"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL LINE NUMBER</code></td><td>A line number of the wrong form or of more than five digits (the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> prints ILLEGAL NUMBER, BA-3 p. 91, as seen on DTSS-Win). From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/DIM-200013.html">DIM</a>, <a href="../entries/GO-TO-200106.html">GO TO</a>, <a href="../entries/GOSUB-200108.html">GOSUB</a>, <a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_RELATION"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL RELATION</code></td><td>The relation of an IF...THEN is wrong. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_RETURN"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL RETURN</code></td><td>RETURN before any GOSUB. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/RETURN-200109.html">RETURN</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-ILLEGAL_VARIABLE"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>ILLEGAL VARIABLE</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/DEF-200008.html">DEF</a>, <a href="../entries/DIM-200013.html">DIM</a>, <a href="../entries/LET-200001.html">LET</a>, <a href="../entries/READ-200101.html">READ</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-INCORRECT_FORMAT"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>INCORRECT FORMAT</code></td><td>The form of the statement is wrong, especially IF...THEN and FOR. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td>
+      <td><details><summary>9 entries</summary><a href="../entries/DEF-200008.html">DEF</a>, <a href="../entries/DIM-200013.html">DIM</a>, <a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a>, <a href="../entries/GO-TO-200106.html">GO TO</a>, <a href="../entries/GOSUB-200108.html">GOSUB</a>, <a href="../entries/IF-THEN-200107.html">IF...THEN</a>, <a href="../entries/LET-200001.html">LET</a>, <a href="../entries/NEXT-200113.html">NEXT</a>, <a href="../entries/PRINT-200099.html">PRINT</a></details></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-NO_DATA"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>NO DATA</code></td><td>The program has READ but no DATA statement. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td>
+      <td><a href="../entries/READ-200101.html">READ</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-NO_END"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>NO END INSTRUCTION</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, <code>10 PRINT 5</code> and RUN). The eleven cases W1-W11 of 2026-12-18 (one line, a three-digit number, two or three lines, a bad line, a blank-only line, a long REM, trailing blanks, unordered numbers) all give the same ten messages and never NO END INSTRUCTION; the number after IN is empty for <code>1 PRINT 5</code>, 23 for <code>123 PRINT 5</code> and 0 for the others, and a wrong line is reported before the series (<code>ILLEGAL INSTRUCTION IN 10</code>, <code>INCORRECT FORMAT IN 20</code>). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached.</td>
+      <td><a href="../entries/END-200003.html">END</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-NOT_MATCH_WITH_FOR"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>NOT MATCH WITH FOR</code></td><td>NEXT with the wrong variable, or loops not nested properly (the listing of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> spells it NOT MATCHED WITH FOR, BA-3 p. 93). From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/NEXT-200113.html">NEXT</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-PROGRAM_TOO_LONG"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>PROGRAM TOO LONG</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>: more than 240 lines, or the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-SUBSCRIPT_ERROR"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>SUBSCRIPT ERROR</code></td><td>A subscript outside the range given by DIM, or outside the default range without DIM. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/LET-200001.html">LET</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-TOO_MANY_LABELS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MANY LABELS</code></td><td>The labels to print are too long altogether. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><a href="../entries/PRINT-200099.html">PRINT</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-TOO_MANY_LOOPS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MANY LOOPS</code></td><td>More than 26 FOR loops. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. The listing of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> gives it for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19).</td>
+      <td><a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-TOO_MUCH_DATA"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MUCH DATA</code></td><td>From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01).</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-UNDEFINED_FUNCTION"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>UNDEFINED FUNCTION</code></td><td>A function FN is used but never defined with DEF. From <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td>
+      <td><details><summary>29 entries</summary><a href="../entries/lparen-rparen-200031.html">( )</a>, <a href="../entries/star-200028.html">*</a>, <a href="../entries/plus-200030.html">+</a>, <a href="../entries/minus-200027.html">-</a>, <a href="../entries/slash-200029.html">/</a>, <a href="../entries/ABS-200022.html">ABS</a>, <a href="../entries/ATN-200018.html">ATN</a>, <a href="../entries/COS-200016.html">COS</a>, <a href="../entries/DEF-200008.html">DEF</a>, <a href="../entries/EQU-200093.html">EQU</a>, <a href="../entries/EXP-200019.html">EXP</a>, <a href="../entries/FN-200111.html">FN</a>, <a href="../entries/FOR-TO-STEP-200112.html">FOR...TO...STEP</a>, <a href="../entries/GQU-200098.html">GQU</a>, <a href="../entries/GRT-200097.html">GRT</a>, <a href="../entries/INT-200024.html">INT</a>, <a href="../entries/LET-200001.html">LET</a>, <a href="../entries/LOG-200110.html">LOG</a>, <a href="../entries/LQU-200096.html">LQU</a>, <a href="../entries/LSS-200095.html">LSS</a>, <a href="../entries/MAT-200105.html">MAT</a>, <a href="../entries/MAT-READ-200103.html">MAT READ</a>, <a href="../entries/NQU-200094.html">NQU</a>, <a href="../entries/PRINT-200099.html">PRINT</a>, <a href="../entries/RND-200023.html">RND</a>, <a href="../entries/SIN-200015.html">SIN</a>, <a href="../entries/SQR-200021.html">SQR</a>, <a href="../entries/TAN-200017.html">TAN</a>, <a href="../entries/x-200026.html">↑</a></details></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
+  <tr id="err-UNDEFINED_NUMBER"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>UNDEFINED NUMBER</code></td><td>GO TO or IF...THEN names a line number that does not exist. Shown in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a></td>
+      <td><a href="../entries/GO-TO-200106.html">GO TO</a>, <a href="../entries/GOSUB-200108.html">GOSUB</a>, <a href="../entries/IF-THEN-200107.html">IF...THEN</a></td>
+<td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>2 not entered yet. 30 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 34 entered, 2 not entered. 30 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><th colspan="4">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="4">Program lines and statements <small>(4 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><code>1-99999</code> <span class="tag warning">to verify</span></td>
-      <td>Called instruction numbers; statements are run in the order of their numbers, whatever the order they were typed in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4.</span></a> A line with the number of an existing one replaces it; a number alone deletes the line <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19.</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a <code>GO TO</code>, <code>GOSUB</code> or <code>IF...THEN</code> whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616).</td>
+      <td>1-99999 <span class="tag warning">to verify</span></td>
+      <td>Called instruction numbers; the statements run in the order of their numbers, whatever the order they were typed in. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4</span></a> A line with the number of an existing one replaces it; a number alone deletes the line. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a <code>GO TO</code>, <code>GOSUB</code> or <code>IF...THEN</code> whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616).</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>One statement per line.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>None <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Mandatory</code> <span class="tag warning">to verify</span></td>
-      <td>Every assignment starts with LET: <code>10 A=5*5</code> is not a statement. <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a></td>
+      <td>Mandatory <span class="tag warning">to verify</span></td>
+      <td><code>10 A=5*5</code> is not a statement. <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Truth values</th></tr>
+  <tr class="sec"><th colspan="4">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>Relations can only be written in IF...THEN: they produce no value.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>A relation appears only in IF...THEN. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 12</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>Relations can only be written in IF...THEN: they produce no value.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>Relation only</code> <span class="tag warning">to verify</span></td>
-      <td>IF needs a relation between two formulas; a formula alone is not a condition.</td>
+      <td>Relation only <span class="tag warning">to verify</span></td>
+      <td>A formula alone is not a condition.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Numbers</th></tr>
+  <tr class="sec"><th colspan="4">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
-      <td>The manuals do not say what happens to a subscript that is not an integer. INT truncates towards zero (see INT).</td>
+      <td>Not stated <span class="tag warning">to verify</span></td>
+      <td>No manual says what happens to a subscript that is not an integer.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">FOR loops</th></tr>
+  <tr class="sec"><th colspan="4">FOR loops <small>(8 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><code>No</code></td>
-      <td>A loop whose start is already past the final value runs zero times; the variable is then left at the first value minus one step: after <code>FOR Z = 2 TO -2</code> Z is 1 <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 30.</span></a> Checked on DTSS-Win (compiler of February 1965).</td>
+      <td>No</td>
+      <td>The variable is left at the first value minus one step: after <code>FOR Z = 2 TO -2</code> Z is 1. <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 30</span></a> Checked on DTSS-Win (compiler of February 1965).</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><code>Not stated</code> <span class="tag warning">to verify</span></td>
+      <td>Not stated <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>STEP is optional: 1 when it is omitted <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>pp. 9-10.</span></a></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>STEP is optional: 1 when it is omitted. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>pp. 9-10</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Required</code> <span class="tag warning">to verify</span></td>
-      <td>NEXT names the variable of its FOR <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 9</span></a>; it must be "precisely the same one" <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 21</span></a>, <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 36.</span></a></td>
+      <td>Required <span class="tag warning">to verify</span></td>
+      <td>It must be "precisely the same one". <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 9</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 21</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 36</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code></td>
+      <td>Once, at FOR</td>
       <td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside <code>FOR I = 1 TO N</code> does not change the number of passages (TESTF2).</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><code>Value of the last passage</code></td>
-      <td>The variable keeps the value of the last passage through the loop: 9.25 after <code>FOR X4 = 6 TO 9.486 STEP 1/4</code>, 3 after <code>FOR X = 8 TO 3 STEP -1</code>; a loop that is not run leaves the first value minus the step <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 30.</span></a> Checked on DTSS-Win (compiler of February 1965): 2 after <code>FOR X = 1 TO 2 STEP .5</code>, 3 after <code>FOR I = 1 TO 3</code> (TESTF1). <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> and <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> do not say.</td>
+      <td>Value of the last passage</td>
+      <td>9.25 after <code>FOR X4 = 6 TO 9.486 STEP 1/4</code>, 3 after <code>FOR X = 8 TO 3 STEP -1</code>; a loop that is not run leaves the first value minus the step. <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 30</span></a> Checked on DTSS-Win (compiler of February 1965): 2 after <code>FOR X = 1 TO 2 STEP .5</code>, 3 after <code>FOR I = 1 TO 3</code> (TESTF1). <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> and <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> do not say.</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or for crossed loops <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> appendix A (Part II of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing).</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>NOT MATCH WITH FOR is given while compiling, for a NEXT with another variable and for crossed loops. <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> appendix A</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><code>Opens a nested loop</code></td>
+      <td>Opens a nested loop</td>
       <td>Checked on DTSS-Win (compiler of February 1965): <code>FOR I = 1 TO 2</code> with <code>FOR I = 1 TO 3</code> inside it is accepted, with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The manuals do not say.</td>
 <td class="layer"><code>DARTMOUTH_2ED_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Keyboard</th></tr>
+  <tr class="sec"><th colspan="4">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td>Teletype keyboard: everything is typed letter by letter.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Screen output</th></tr>
+  <tr class="sec"><th colspan="4">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>8 zones per line</code> <span class="tag warning">to verify</span></td>
-      <td>The high-speed printer prints 8 numbers per line, up to 18 in packed format <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50</span></a>; the width of a zone is not given.</td>
+      <td>8 zones per line <span class="tag warning">to verify</span></td>
+      <td>The printer prints 8 numbers per line, up to 18 in packed format; the width of a zone is not given. <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50</span></a></td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Arrays</th></tr>
+  <tr class="sec"><th colspan="4">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>Lists and tables start with element 1, not 0: the manual says "matrices" for both <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51</span></a> (reading confirmed by the editor).</td>
+      <td>The manual says "matrices" for both lists and tables. <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 51</span></a> Reading confirmed by the editor.</td>
 <td class="layer"><code>DARTMOUTH_CARD_layer</code></td></tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
-      <td>Lists and tables need no DIM up to 10 elements in each dimension, numbered from 1 <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>; Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> confirms it.</td>
+      <td>Only above a size <span class="tag warning">to verify</span></td>
+      <td>The size is 10 elements in each dimension, numbered from 1. <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a> <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
       <td><code>2</code> <span class="tag warning">to verify</span></td>
-      <td>Lists have one subscript and tables two <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 37.</span></a></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Strings</th></tr>
+  <tr class="sec"><th colspan="4">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No string variables: text appears only as labels in PRINT. Strings came with the 4th edition.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>Text appears only as labels in PRINT. Strings came with the 4th edition.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>No string variables (see STRING_STORAGE).</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>There are no strings: the language works on numbers only.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Subroutines</th></tr>
+  <tr class="sec"><th colspan="4">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A GOSUB inside a subroutine "just won't work" <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 43</span></a> (Part II of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing). Kurtz <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a> writes that GOSUB used a stack; the compiler of February 1965 (DTSS-Win) nests them.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>Part II of <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> is missing. A GOSUB inside a subroutine "just won't work". <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 43</span></a> Kurtz writes that GOSUB used a stack, and the compiler of February 1965 (DTSS-Win) nests them. <a class="ref" href="../machines/GE225.html#source-9">[9]<span class="ref-tip"><b>BASIC (in History of Programming Languages, ed. R. L. Wexelblat)</b><br>Thomas E. Kurtz · Academic Press · 1981<br>https://doi.org/10.1145/800025.1198404</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>Not even nesting works <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 43.</span></a> The compiler of February 1965 (DTSS-Win) runs a recursive subroutine (TESTF4).</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4). <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 43</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Operators</th></tr>
+  <tr class="sec"><th colspan="4">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
-      <td><code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are two characters typed one after the other on the Teletype (there is no key for a single character) <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 12</span></a>, <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> (object BASICCOMPILER.TRU run on the emulator of the GE-235, INFERRED, 2026-12-04) the relation is read as the characters <code>&lt;</code>, <code>=</code> and <code>&gt;</code> one at a time: <code>A&lt;=B</code>, <code>A&gt;=B</code> and <code>A&lt;&gt;B</code> give the right answers (2&lt;=3, 3&lt;=3 true, 4&lt;=3 false, and so on). Blanks are deleted before the compiler reads the line, so <code>&lt; =</code> is the same as <code>&lt;=</code>. Not tried on the 1964 compiler, nor on the compilers of the 3rd and 4th editions (to verify).</td>
+      <td>Sequence of the single tokens <span class="tag warning">to verify</span></td>
+      <td><code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are two characters typed one after the other: there is no key for a single character. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 12</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> The compiler of February 1965 reads the characters one at a time, after deleting the blanks, so <code>&lt; =</code> is <code>&lt;=</code> (object run on the emulator of the GE-235, INFERRED, 2026-12-04). <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>In the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> (object run on the emulator of the GE-235, INFERRED, 2026-12-04) <code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give ILLEGAL FORMULA IN the line of the IF (not ILLEGAL RELATION), with or without a blank between the characters (<code>= &lt;</code>, <code>= &gt;</code>, <code>&gt; &lt;</code> too); <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> work, also with a blank in between (<code>&lt; =</code>, <code>&gt; =</code>, <code>&lt; &gt;</code>), because blanks are deleted first. The manuals show only <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code>. DTSS-Win itself gives the same answers (tests T339-T350, 2026-12-18). Not tried on the 1964 compiler or the compilers of the 3rd and 4th editions (to verify).</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give ILLEGAL FORMULA, not ILLEGAL RELATION, also with a blank between the characters (object run on the emulator of the GE-235, INFERRED, 2026-12-04). <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> DTSS-Win gives the same answers (tests T339-T350, 2026-12-18). The manuals show only <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code>. Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Variable types</th></tr>
+  <tr class="sec"><th colspan="4">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
-      <td>The only numeric type is the floating-point number of the GE-225/235 (data type REAL), for variables, subscripts, FOR counters and constants alike <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></a>, <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>, <a class="ref" href="../machines/GE225.html#source-6">[6]<span class="ref-tip"><b>Dartmouth BASIC: summary of language and commands</b><br>Thomas E. Kurtz · Dartmouth College · 2005<br>https://www.dartmouth.edu/basicfifty/commands.html</span></a>: the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> keeps every value as a two-word floating-point number (an element of a list takes 2 words; an integer such as 5 is printed without a point only when printing). A name is one letter or a letter and a digit with no suffix; in the 4th edition a letter followed by $ names a string, which is not a numeric type.</td>
+      <td>Floating point <span class="tag warning">to verify</span></td>
+      <td>The one type holds for variables, subscripts, FOR counters and constants. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-6">[6]<span class="ref-tip"><b>Dartmouth BASIC: summary of language and commands</b><br>Thomas E. Kurtz · Dartmouth College · 2005<br>https://www.dartmouth.edu/basicfifty/commands.html</span></a> The compiler of February 1965 keeps every value in two words. <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No statement gives a type to variables (no DEFINT or the like): the only declaration is DIM, which gives the size of a list or table, not a type. Read in the statement list of the manuals <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a>, <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>, <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a>, <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> and in the table of statements of the compiler of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> (DATA, DEF, DIM, END, FOR, GO TO, GOSUB, IF, INPUT, LET, NEXT, PRINT, READ, REM, RETURN, STOP). Table type_declaration: no row.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>The only declaration is DIM, which gives the size of a list or table, not a type. Read in the statement lists of the manuals and in the table of statements of the compiler of February 1965. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a> <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>One numeric type only: the question does not arise.</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A letter can be a simple variable and a list at the same time, not a list and a table <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a>.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>A simple variable and a list can have the same letter; a list and a table cannot. <a class="ref" href="../machines/GE225.html#source-5">[5]<span class="ref-tip"><b>Dartmouth BASIC</b><br>Wikipedia contributors · Wikipedia<br>https://en.wikipedia.org/wiki/Dartmouth_BASIC</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">User functions</th></tr>
+  <tr class="sec"><th colspan="4">User functions <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><code>Local</code> <span class="tag warning">to verify</span></td>
-      <td>The argument of DEF is used only in the definition: the manual says not to use it elsewhere in the program <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 13.</span></a></td>
+      <td>Local <span class="tag warning">to verify</span></td>
+      <td>The manual says not to use the argument elsewhere in the program. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 13</span></a></td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   </tbody>
 </table>
@@ -2763,8 +2779,9 @@ title="63: not assigned">
 
 
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">This table has not been entered yet.</p>
 </div>
 </dialog>
@@ -2875,7 +2892,7 @@ title="63: not assigned">
       <td>No keyboard: punched cards. The keyboard rows of the core are REMOVEd.</td></tr>
   <tr><td rowspan="3">Error messages</td>      <td><code>DARTMOUTH_1ED_core</code></td>
       <td class="st-partial">partial</td>
-      <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>.</td></tr>
+      <td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. No statement of the language traps errors. INFERRED from the lists of statements <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>.</td></tr>
   <tr>      <td><code>DARTMOUTH_2ED_layer</code></td>
       <td class="st-complete">complete</td>
       <td>Appendix A of <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>pp. 53-54</span></a> (22 messages, found while compiling: the program does not run, checked on DTSS-Win with <code>ILLEGAL FORMULA IN 20</code>); printed with the line number: <code>INCORRECT FORMAT IN 5</code> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 24.</span></a> The compiler of February 1965 (DTSS-Win) also has run-time messages that do <strong>not</strong> stop the program: <code>SQUARE ROOT OF NEGATIVE NUMBER IN 20</code> is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): <code>UNDEFINED NUMBER 99</code> prints the missing number, with no <code>IN line</code>; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints <code>RETURN BEFORE GOSUB IN 10</code>; <code>GO TO A</code> and <code>GOSUB A</code> give ILLEGAL NUMBER IN 10; <code>NEXT 5</code> gives ILLEGAL VARIABLE; <code>DIM 5(3)</code> gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; <code>PRINT 1 2</code> prints 12 (the blank is deleted); a line after END gives no END IS NOT LAST; <code>EXP(1000)</code> prints 0 with no message; 21 DATA lines of ten numbers give NO END INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and "CUT PROGRAM OR DIMS."; 230 PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. Read in the listing <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); limits found in the object code and the listing (INFERRED, 2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): GOSUB: 162 words of stack (<code>rst</code> to <code>exl</code>, one word per level, <code>push</code> tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots (irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): INT(100<em>RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 (DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form <code>d.ddddd E sn</code> (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); 0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator (DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. DIM: the first bound is packed as (rows+1)</em>512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION (printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG (DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator (INFERRED). Differences between the object and the listing that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, <code>bxh exl-rst,1</code> has K = -162, one more pair in table mstab; every other routine and constant of the zone 1400-3667 behaves as in the listing. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG. Final tests of 2026-12-01 (OBSERVED on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 OBSERVED; not verified by the user): PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 (the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (INFERRED, emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS.</td></tr>
@@ -2959,8 +2976,8 @@ title="63: not assigned">
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

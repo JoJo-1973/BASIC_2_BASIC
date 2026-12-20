@@ -42,12 +42,7 @@ SOURCES = [
 ]
 LAYER = dict(id=L_EXP, code="COMX35_EXPBOX_layer", name="COMX-35 expansion box", kind="LAYER", author="COMX World Operations",
              year=None,
-             notes="The expansion box holds four interface-card slots and a 4 KB EPROM. The EPROM answers at `$E800-$EFFF` (the "
-                   "firmware) and at `$1600-$17FF`, where it replaces a part of the BASIC ROM (the BASIC ROM is switched off "
-                   "through the slot pin EXTROM). The firmware changes two things in the language: the word `POUT` (token `$AD`) "
-                   "becomes `CARD`, and the handlers of `DOS` (`$AC`) and `CARD` (`$AD`) both point to `$E817`, so `DOS` finds "
-                   "the disk controller card in any slot. The box also hooks the keyboard and screen routines when the "
-                   "80-column card is selected. Year of the box: not stated in the manual.")
+             notes='The box EPROM changes POUT into CARD and points DOS and CARD to one routine.')
 PK = {}
 PARAMETER_KINDS = [  # code, name, nature, type class, notes
     ("SLOT_NUMBER", "Slot number", "LITERAL", "INTEGER", "One digit 1-4 written right after `S`: the slot of the box."),
@@ -65,7 +60,7 @@ MESSAGES = [  # code, text, cause
     ("EXP_NO_THERMAL_PRINTER_CARD", "NO THERMAL PRINTER CARD", "`CARD Tm` and no thermal printer card (text at `$E986`)."),
     ("EXP_NO_PRINTER_CARD", "NO PRINTER CARD", "`CARD Pm` and no standard printer card (text at `$EA51`)."),
     ("EXP_NO_RAM_CARD", "NO RAM CARD", "`CARD Bm` and no RAM card (text at `$EAD8`)."),
-    ("EXP_SYNTAX_ERROR", "SYNTAX ERROR", "The letter after `CARD` is not one of S, T, P, B, M, V, Q (the handler jumps to `$EC9D`; the text is at `$EC9E`)."),
+    ("EXP_SYNTAX_ERROR", "SYNTAX", "The letter after `CARD` is not one of S, T, P, B, M, V, Q (the handler jumps to `$EC9D`; the text is at `$EC9E`)."),
 ]
 ERR_ID = {m[0]: D + 600 + k for k, m in enumerate(MESSAGES, start=1)}
 
@@ -268,7 +263,7 @@ def generate():
             w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
             for cpos, v in enumerate(cells, start=1):
                 w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
-    ts = [("ERRORS", "COMPLETE", "Six messages found in the ROM (the manual names EMPTY SLOT and the three card-not-found messages); none has a number."),
+    ts = [("ERRORS", "COMPLETE", "Six messages found in the ROM (the manual names EMPTY SLOT and the three card-not-found messages); none has a number; printed as the text only. No statement traps errors. INFERRED from the list of statements [2]."),
           ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor.")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"

@@ -172,7 +172,7 @@ def generate():
                                overflow_effect=fw["overflow_effect"], description=fw["description"],
                                state_description=fw.get("state_description"), notes=fw["notes"])))
     w(row("layer", dict(id=L_THERMAL, code="COMX35_THERMAL_layer", name="COMX-35 Thermal Printer Interface Card", kind="LAYER", author="COMX World Operations", year=None,
-                        notes="The thermal printer interface card adds no keyword and no entry of its own: the box statement `CARD T` runs its functions, and the ROM entries are the commands of the firmware section of the card.")))
+                        notes='Adds no keyword: the box statement CARD T runs the functions of the thermal printer card.')))
     # Superboard: screen editor keys and states
     for code, effect in SB_KEYS:
         w(row("firmware_input_key", dict(firmware_id=FW_SB, code=code, effect=effect)))

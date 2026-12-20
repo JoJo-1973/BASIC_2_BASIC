@@ -1238,6 +1238,31 @@ def group_by_machine(items, value_key, all_ids):
     return list(groups.values())
 
 
+def keyword_columns(d, keywords, machines, key_codes):
+    """A38: the columns Abbreviation and Typed as of the panel Keywords. Abbreviation: the rows of the table abbreviation that are not key
+    sequences (text without [[ ]]); Typed as: the rows of the keyboard codes that point to the keyword (modifier + key). Values equal on
+    all the machines are written once (A13). Fills k["abbr_groups"], k["typed"] and returns the number of abbreviations that are key
+    sequences (they belong to the keyboard codes: a data gap)."""
+    all_ids = {m["m"]["id"] for m in machines}
+    by_kw = defaultdict(list)
+    for kc in key_codes:
+        if kc.get("keyword_id"):
+            by_kw[kc["keyword_id"]].append(kc)
+    seq = 0
+    for k in keywords:
+        kid = k["k"]["id"]
+        items = []
+        for a in k["abbr"]:
+            if "[[" in (a["text"] or ""):
+                seq += 1
+            elif a["text"]:
+                items.append({"machine": a["machine"], "text": a["text"]})
+        k["abbr_groups"] = group_by_machine(items, lambda i: i["text"], all_ids)
+        typed = [{"machine": d.machines.get(kc["machine_id"]), "mod": kc["modifier"], "key": kc["key"]} for kc in by_kw.get(kid, [])]
+        k["typed"] = group_by_machine(typed, lambda i: (i["mod"], i["key"]), all_ids)
+    return seq
+
+
 def keyword_unimplemented(d, did):
     # keywords of the dialect used only by entries marked not implemented (entry.implemented = 0)
     by_text = {d.keywords[k]["text"].upper(): k for k in d.dialect_keywords[did]}
@@ -1925,10 +1950,116 @@ def entry_tables(d, e, dialects):
     return out
 
 
+# Classes of the rows of the table of precedence, in the order of the panel (rule A35). The class of a form is operator_class
+# (the vocabulary of base.sql); the unary arithmetic forms (actions OP_NEG, OP_POS) are a class of their own; MEMORY is the old name of
+# INDIRECTION. "Function call" has no entry of the category Operator: its two rows are always present.
+OP_CLASS_ORDER = ["FUNCTION_CALL", "GROUPING", "UNARY_ARITHMETIC", "ARITHMETIC", "STRING", "LOGICAL", "BITWISE", "CONDITIONAL",
+                  "RELATIONAL", "INDIRECTION"]
+OP_CLASS_NAME = {"FUNCTION_CALL": "Function call", "GROUPING": "Grouping", "UNARY_ARITHMETIC": "Unary arithmetic",
+                 "ARITHMETIC": "Arithmetic", "STRING": "String", "LOGICAL": "Logical", "BITWISE": "Bitwise",
+                 "CONDITIONAL": "Conditional", "RELATIONAL": "Relational", "INDIRECTION": "Indirection"}
+
+
+def operator_rows(d, entries):
+    """Rows of the panel Operator precedence: [{"precedence", "cls", "class_name", "assoc", "items": [{"e", "title"}], "gap"}].
+    One row for each (precedence, class, associativity); the rows with the same precedence follow the order of the classes. The
+    parentheses, the unary plus and the two calls of functions (intrinsic, defined by the user) are always in the list: without data
+    their row is a gap (precedence and associativity not recorded)."""
+    groups, where = {}, {}
+    seq = 0
+    have_unary_plus = False
+    for x in entries:
+        forms = [f for f in d.entry_forms[x["id"]] if f.get("precedence") is not None]
+        for f in forms:
+            acts = {d.actions[fa["action_id"]]["code"] for fa in d.form_actions[f["id"]]}
+            oc = d.operator_classes.get(f.get("operator_class_id"))
+            code = oc["code"] if oc else "ARITHMETIC"
+            code = "INDIRECTION" if code == "MEMORY" else code
+            if acts & {"OP_NEG", "OP_POS"}:
+                code = "UNARY_ARITHMETIC"
+            if "OP_POS" in acts:
+                have_unary_plus = True
+            key = (f["precedence"], code, f.get("associativity"))
+            if key not in groups:
+                seq += 1
+                groups[key] = {"precedence": f["precedence"], "cls": code, "assoc": f.get("associativity"), "items": [], "gap": False, "seq": seq}
+            if not any(i["e"]["id"] == x["id"] for i in groups[key]["items"]):          # an entry once in a row
+                groups[key]["items"].append({"e": x, "title": f["title"], "order": f["id"]})
+            where.setdefault(x["id"], set()).add(key)
+    rows = sorted(groups.values(), key=lambda r: (-r["precedence"], OP_CLASS_ORDER.index(r["cls"]) if r["cls"] in OP_CLASS_ORDER else 99, r["seq"]))
+    if not rows:
+        return []
+    for r in rows:
+        r["items"].sort(key=lambda i: i["order"])
+        r["class_name"] = OP_CLASS_NAME.get(r["cls"], r["cls"].title())
+        for i in r["items"]:          # the form is named only when the entry is in more than one row
+            if len(where[i["e"]["id"]]) < 2:
+                i["title"] = None
+    gaps = []
+    if not any(r["cls"] == "GROUPING" for r in rows):
+        gaps.append((0, "GROUPING", [{"e": None, "title": None, "text": "( )"}]))
+    if not have_unary_plus:
+        gaps.append((1, "UNARY_ARITHMETIC", [{"e": None, "title": "unary plus", "text": "+"}]))
+    gaps = [(0, "FUNCTION_CALL", [{"e": None, "title": None, "text": "intrinsic function, SIN(x)"}]),
+            (0, "FUNCTION_CALL", [{"e": None, "title": None, "text": "function defined by the user"}])] + gaps
+    for pos, code, items in reversed(gaps):
+        row = {"precedence": None, "cls": code, "assoc": None, "items": items, "gap": True, "class_name": OP_CLASS_NAME[code]}
+        if code == "UNARY_ARITHMETIC":          # after the other unary operators
+            idx = max([i for i, r in enumerate(rows) if r["cls"] == "UNARY_ARITHMETIC"], default=-1) + 1
+            if idx == 0:
+                idx = next((i for i, r in enumerate(rows) if r["cls"] == "ARITHMETIC"), len(rows))
+            rows.insert(idx, row)
+        else:          # function calls and parentheses: at the top
+            top = 0 if code == "FUNCTION_CALL" else sum(1 for r in rows if r["gap"] and r["cls"] == "FUNCTION_CALL")
+            rows.insert(top, row)
+    return rows
+
+
+def error_rows(d, did):
+    """A37: rows of the panel Error messages: numbered errors first (ascending), then the ones without a number (alphabetical by message);
+    each row has `raised_by` (entries of the dialect that list the error, A11) and `trappable` (the column error.trappable, 1 when the
+    database has no such column)."""
+    rows = d.q("SELECT e.* FROM v_dialect_error x JOIN error e ON e.id = x.error_id WHERE x.dialect_id = ?", did)
+    raised = {}
+    try:
+        for r in d.q("SELECT DISTINCT error_id, entry_id FROM v_entry_error WHERE dialect_id = ? AND error_id IS NOT NULL", did):
+            raised.setdefault(r["error_id"], set()).add(r["entry_id"])
+    except sqlite3.OperationalError:
+        pass
+    out = []
+    for r in rows:
+        r = dict(r)
+        r["raised_by"] = sorted((d.entries[i] for i in raised.get(r["id"], ()) if i in d.entries), key=lambda e: e["name"].upper())
+        r["trappable"] = r.get("trappable", 1) != 0
+        r["layer"] = d.layers.get(r["layer_id"])
+        out.append(r)
+    out.sort(key=lambda r: (r["number"] is None, r["number"] if r["number"] is not None else 0, r["message"].upper()))
+    return out
+
+
 def firmware_short_name(fw):
     """Short name of a firmware for the column Where: the word in brackets when it is a single word (WozMon, ACI), else the name."""
     m = re.search(r"\(([^()\s]+)\)", fw["name"])
     return m.group(1) if m else fw["name"]
+
+
+def firmware_where(d, cmd, dia, machine=None):
+    """Where a firmware command is shown: its name, the firmware that carries it (short name) and the machine page that holds the
+    section of that firmware (anchor fw-<code>)."""
+    fw = d.firmwares.get(cmd["firmware_id"])
+    host = None
+    if fw:
+        mids = {fw["machine_id"]} if fw.get("machine_id") else set()
+        if fw.get("hardware_module_id"):
+            try:
+                mids |= {x["machine_id"] for x in d.q("SELECT machine_id FROM v_machine_module WHERE hardware_module_id = ?",
+                                                      fw["hardware_module_id"])}
+            except sqlite3.OperationalError:
+                pass
+        cands = [machine] if machine else [d.machines[x["machine_id"]] for x in d.dialect_machines(dia["id"])]
+        host = next((m for m in cands if m["id"] in mids), None) or (d.machines.get(fw["machine_id"]) if fw.get("machine_id") else None)
+    return {"command": cmd["name"], "firmware": firmware_short_name(fw) if fw else "", "machine": host,
+            "anchor": ("fw-" + fw["code"]) if fw else ""}
 
 
 def procedure_steps(d, p, dia, machine):
@@ -1939,23 +2070,49 @@ def procedure_steps(d, p, dia, machine):
         where = None
         cmd = d.firmware_commands.get(s["firmware_command_id"]) if s["firmware_command_id"] else None
         if cmd:
-            fw = d.firmwares.get(cmd["firmware_id"])
-            host = None
-            if fw:
-                mids = {fw["machine_id"]} if fw.get("machine_id") else set()
-                if fw.get("hardware_module_id"):
-                    try:
-                        mids |= {x["machine_id"] for x in d.q("SELECT machine_id FROM v_machine_module WHERE hardware_module_id = ?",
-                                                              fw["hardware_module_id"])}
-                    except sqlite3.OperationalError:
-                        pass
-                cands = [machine] if machine else [d.machines[x["machine_id"]] for x in d.dialect_machines(dia["id"])]
-                host = next((m for m in cands if m["id"] in mids), None) or (d.machines.get(fw["machine_id"]) if fw.get("machine_id") else None)
-            where = {"command": cmd["name"], "firmware": firmware_short_name(fw) if fw else "", "machine": host,
-                     "anchor": ("fw-" + fw["code"]) if fw else ""}
+            where = firmware_where(d, cmd, dia, machine)
         elif s["entry_id"] and s["entry_id"] in d.entries:
             where = {"entry": d.entries[s["entry_id"]]}
         out.append({"n": s["position"], "kind": s["kind"], "text": s["text"], "where": where, "result": s["expected_result"]})
+    return out
+
+
+EDITOR_CLASS_LABEL = {"NONE": "none: the line is retyped whole", "RECALL": "a command or a key recalls the line",
+                      "EDIT_ENVIRONMENT": "EDIT environment with commands", "FULL_SCREEN": "full-screen editor"}
+
+
+def editing_data(d, dia):
+    """Panel Editing (rule A31): the configurations of the editor of the dialect (editor_config, layered), each with how it is selected
+    (editor_config_switch) and the rows of its two tables, "Line entry" and "Line editing" (editor_row, in the order of the
+    operations). Empty when the database has no such tables or no configuration."""
+    configs = d.layered("editor_config", ("code",), dia["id"])
+    if not configs:
+        return []
+    ops = {r["id"]: r for r in d.q("SELECT * FROM editor_operation")}
+    keys = {r["id"]: r for r in d.q("SELECT * FROM key_code")}
+    out = []
+    for c in sorted(configs, key=lambda r: (r["position"], r["id"])):
+        rows = {"ENTRY": [], "EDIT": []}
+        for r in d.q("SELECT * FROM editor_row WHERE config_id = ? ORDER BY position, id", c["id"]):
+            k, cmd = keys.get(r["key_code_id"]), d.firmware_commands.get(r["firmware_command_id"]) if r["firmware_command_id"] else None
+            label = None
+            if k:
+                label = " + ".join(x for x in (k["modifier"], k["key"]) if x)
+            rows[r["part"]].append({"op": ops[r["operation_id"]], "r": r, "key": label,
+                                    "entry": d.entries.get(r["entry_id"]) if r["entry_id"] else None,
+                                    "command": firmware_where(d, cmd, dia) if cmd else None,
+                                    "source": d.sources.get(r["source_id"])})
+        for part in rows:
+            rows[part].sort(key=lambda x: (x["op"]["position"], x["r"]["position"], x["r"]["id"]))
+        switches = []
+        for sw in d.q("SELECT * FROM editor_config_switch WHERE config_id = ?", c["id"]):
+            cmd = d.firmware_commands.get(sw["firmware_command_id"]) if sw["firmware_command_id"] else None
+            switches.append({"sw": sw, "entry": d.entries.get(sw["entry_id"]) if sw["entry_id"] else None,
+                             "command": firmware_where(d, cmd, dia) if cmd else None,
+                             "procedure": d.procedures.get(sw["procedure_id"]) if sw["procedure_id"] else None})
+        out.append({"c": c, "class_label": EDITOR_CLASS_LABEL.get(c["editor_class"], c["editor_class"]),
+                    "edit_entry": d.entries.get(c["edit_entry_id"]) if c["edit_entry_id"] else None,
+                    "switches": switches, "entry_rows": rows["ENTRY"], "edit_rows": rows["EDIT"]})
     return out
 
 
@@ -1984,6 +2141,49 @@ def procedure_tables(d, p, dia, machine):
             if not (st and st["status"] == "NOT_APPLICABLE") and m not in ms:
                 ms.append(m)
         out.append({"k": k, "why": ["action " + ", ".join(codes)], "machines": ms, "machine_panel": MACHINE_TABLE_PANELS.get(k["code"], "")})
+    return out
+
+
+def feature_value_is_literal(value):
+    """Rule A34: the value of a characteristic is in code font only when it is a literal: one character, or a code with a prefix ($3A, &H3A, 0x3A); any other value is plain text."""
+    v = (value or "").strip()
+    return bool(v) and (len(v) == 1 or re.fullmatch(r"(\$|&H?|0x)[0-9A-Fa-f]+", v) is not None)
+
+
+LAYER_NOTE_MAX = 120          # characters of the note of a layer (rule A33)
+
+
+def layer_rows(d, dia):
+    """Panel Layers (rule A33): the layers of the dialect from the topmost to the core, with the presence (always, or with the module
+    that holds it, linked to its section of the machine page), author, year, the number of entries it adds, replaces or removes,
+    and its note when it is short enough."""
+    counts = defaultdict(lambda: defaultdict(int))
+    for r in d.q("SELECT layer_id, operation, COUNT(*) AS n FROM entry GROUP BY layer_id, operation"):
+        counts[r["layer_id"]][r["operation"]] = r["n"]
+    machines = [d.machines[x["machine_id"]] for x in d.dialect_machines(dia["id"])]
+    out = []
+    for s in sorted(d.stacks[dia["id"]], key=lambda x: -x["position"]):
+        layer = d.layers[s["layer_id"]]
+        module = link = None
+        if layer.get("hardware_module_id"):
+            try:
+                mod = d.q("SELECT * FROM hardware_module WHERE id = ?", layer["hardware_module_id"])
+                mm = {x["machine_id"] for x in d.q("SELECT machine_id FROM machine_hardware_module WHERE hardware_module_id = ?",
+                                                   layer["hardware_module_id"])}
+                fw = d.q("SELECT code FROM firmware WHERE hardware_module_id = ? ORDER BY id LIMIT 1", layer["hardware_module_id"])
+            except sqlite3.OperationalError:
+                mod, mm, fw = [], set(), []
+            if mod:
+                module = mod[0]["name"]
+                host = next((m for m in machines if m["id"] in mm), None)
+                if host:
+                    link = machine_url(host) + "#" + (("fw-" + fw[0]["code"]) if fw else "module-" + mod[0]["code"])
+        c = counts[layer["id"]]
+        parts = [f"{verb} {c[op]}" for op, verb in (("ADD", "adds"), ("REPLACE", "replaces"), ("REMOVE", "removes")) if c.get(op)]
+        note = (layer.get("notes") or "").strip()
+        out.append({"position": s["position"], "layer": layer, "presence": s.get("presence") or "REQUIRED", "module": module,
+                    "module_link": link, "entries": ", ".join(parts), "note": note if len(note) <= LAYER_NOTE_MAX else None,
+                    "note_too_long": len(note) > LAYER_NOTE_MAX})
     return out
 
 
@@ -2081,19 +2281,28 @@ def dialect_context(d, dia):
             base_constants.append(dict(mark_text(d, k, mk), kind=k))
     types = [d.data_types[t] for t in d.active("v_dialect_data_type", "data_type_id", did)]
     types = [dict(type_row(d, t), type_class=d.type_classes[t["type_class_id"]]) for t in types]
-    errors = d.q("SELECT e.* FROM v_dialect_error x JOIN error e ON e.id = x.error_id "
-                 "WHERE x.dialect_id = ? ORDER BY e.number, e.code", did)
+    errors = error_rows(d, did)
     features = []
     for r in d.q("SELECT * FROM v_dialect_feature_all WHERE dialect_id = ? "
                  "ORDER BY section_position, position", did):
         if not features or features[-1]["section"] != r["section"]:
             features.append({"section": r["section"], "items": []})
-        features[-1]["items"].append(dict(r, layer=d.layers.get(r["layer_id"])))
+        features[-1]["items"].append(dict(r, layer=d.layers.get(r["layer_id"]), value_code=feature_value_is_literal(r["value"])))
+    for sec in features:
+        sec["total"] = len(sec["items"])
+        sec["entered"] = sum(1 for f in sec["items"] if f["feature_id"] is not None)
     features_missing = sum(1 for s in features for f in s["items"] if f["feature_id"] is None)
     features_to_verify = sum(1 for s in features for f in s["items"]
                              if f["feature_id"] is not None and not f["verified"])
-    constructs = [{"c": d.constructs[c], "syntax": d.construct_syntax(c)}
-                  for c in d.active("v_dialect_construct", "construct_id", did)]
+    entry_ids = {x["id"] for x in entries}
+    constructs = []
+    for c in d.active("v_dialect_construct", "construct_id", did):
+        try:
+            users = d.q("SELECT DISTINCT f.entry_id FROM parameter p JOIN syntax_form f ON f.id = p.form_id WHERE p.construct_type_id = ?", c)
+        except sqlite3.OperationalError:
+            users = []
+        used_by = sorted((d.entries[u["entry_id"]] for u in users if u["entry_id"] in entry_ids), key=lambda e: e["name"].upper())
+        constructs.append({"c": d.constructs[c], "syntax": d.construct_syntax(c), "used_by": used_by})
     def layouts(v):
         """The memory layouts of a variable type: [{"name": ..., "fields": [...]}], in order."""
         out = []
@@ -2183,21 +2392,8 @@ def dialect_context(d, dia):
     parameter_groups_ = parameter_groups(d, parameter_kinds, kind_limits)
     variable_groups_ = variable_groups(d, variable_kinds)
 
-    # operator precedence: one row per level, highest first
-    # (forms of an entry at the same level are shown once; the form title
-    # appears if the entry has forms at different levels)
-    levels = defaultdict(list)
-    for x in entries:
-        forms = d.entry_forms[x["id"]]
-        per_level = defaultdict(list)
-        for f in forms:
-            if f.get("precedence") is not None:
-                per_level[f["precedence"]].append(f)
-        for p, items in per_level.items():
-            titles = [f["title"] for f in items if f["title"]] if len(per_level) > 1 else []
-            levels[p].append({"e": x, "titles": titles, "order": items[0]["id"],
-                              "assoc": items[0].get("associativity")})
-    operators = [(p, sorted(levels[p], key=lambda o: o["order"])) for p in sorted(levels, reverse=True)]
+    # operator precedence (rule A35): one row for each precedence, class and associativity, highest first
+    operators = operator_rows(d, entries)
 
     # character sets of the machines that host the dialect, with the effective glyphs
     cs_attr, cs_legend = d.charset_colors()
@@ -2384,6 +2580,7 @@ def dialect_context(d, dia):
                            "actions": [(d.actions[x["action_id"]], x) for x in d.procedure_actions[p["id"]]],
                            "tables": procedure_tables(d, p, dia, d.machines.get(r["machine_id"]))})
     procedures.sort(key=lambda x: (x["p"]["name"].upper(), x["p"]["id"]))
+    editing = editing_data(d, dia)
     # screen codes: for each machine that hosts the dialect, the glyph shown by each code of video memory
     # (one grid per character set of the machine; without glyphs, only the glyph number)
     screen_grids = []
@@ -2436,14 +2633,15 @@ def dialect_context(d, dia):
         dated = sorted((x["m"]["year"], x["m"]["name"]) for x in main if x["m"]["year"])
         if dated:
             year_shown = {"year": dated[0][0], "from_machine": dated[0][1]}
+    keys_as_abbr = keyword_columns(d, keywords, machines, key_codes)
     return {"year_shown": year_shown, "dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
-            "tables": tables, "custom": custom, "machine_colours": machine_colours, "kind_na": kind_na, "program_layout": program_layout, "memory_areas": memory_areas,
+            "tables": tables, "custom": custom, "machine_colours": machine_colours, "kind_na": kind_na, "editing": editing, "layer_rows": layer_rows(d, dia), "program_layout": program_layout, "memory_areas": memory_areas,
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "base_constants": base_constants, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
             "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "compare": compare, "no_effect": no_effect, "musical_notes": musical_notes,
-            "n_entries": len(entries), "keywords": keywords, "types": types, "errors": errors,
-            "features": features, "features_missing": features_missing,
+            "n_entries": len(entries), "keywords": keywords, "keys_as_abbr": keys_as_abbr, "keywords_no_token": sum(1 for k in keywords if not any(k["tokens"])), "types": types, "errors": errors,
+            "features": features, "features_missing": features_missing, "features_total": sum(x["total"] for x in features),
             "features_to_verify": features_to_verify, "errors_notes": errors_notes, "constructs": constructs, "operators": operators,
             "variable_kinds": variable_kinds, "parameter_kinds": parameter_kinds,
             "variable_groups": variable_groups_, "parameter_groups": parameter_groups_}

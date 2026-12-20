@@ -638,6 +638,15 @@
   "T635": "10 PRINT                                                            1\n20 END",
   "T636": "10 PRINT                                                                                                                                                      1\n20 END",
   "T637": "10 REM A A A A A A A A A A A A A A A A A A A A \n20 PRINT \"OK\"\n30 END",
-  "T638": "10 REM A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A \n20 PRINT \"OK\"\n30 END"
+  "T638": "10 REM A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A \n20 PRINT \"OK\"\n30 END",
+  "T639": "10 PRINT +5\n20 PRINT 3*+2\n30 END",
+  "T640": "10 LET A=+5\n20 PRINT A\n30 END",
+  "T641": "10 PRINT 3++2\n20 PRINT 3-+2\n30 END",
+  "T642": "10 PRINT +(2+3)\n20 PRINT +A\n30 END",
+  "T643": "10 IF +1<2 THEN 30\n20 PRINT 0\n30 PRINT 1\n40 END",
+  "T644": "10 PRINT -+2\n20 PRINT +-2\n30 END",
+  "T645": "10 PRINT +2^2\n20 PRINT -+2^2\n30 END",
+  "T646": "10 PRINT +\"A\"\n20 END",
+  "T647": "10 PRINT -5\n20 PRINT 3*-2\n30 PRINT 3--2\n40 END"
  }
 }

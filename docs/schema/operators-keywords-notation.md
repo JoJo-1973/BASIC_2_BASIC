@@ -15,7 +15,8 @@ cap: 15 KB
 
 ## Operator class
 
-- `operator_class` (vocabulary in `data/base.sql`) and `syntax_form.operator_class_id`: Arithmetic, Bitwise, Conditional, Logical, Memory, Relational, String, Grouping.
+- `operator_class` (vocabulary in `data/base.sql`) and `syntax_form.operator_class_id`: Function call, Grouping, Unary arithmetic, Arithmetic, String, Logical, Bitwise, Conditional, Relational, Indirection (display order; ids 1-8 unchanged, `MEMORY` renamed `INDIRECTION` on 2026-12-20, `UNARY_ARITHMETIC` 9 and `FUNCTION_CALL` 10 added; D-0291, D-0294). The class belongs to the form. Associativity `NONE` = not applicable (unary operators, NOT, parentheses); NULL = not recorded. New actions `OP_INTDIV`, `OP_IMP`, `OP_EQV`, `INDIRECT_BYTE`, `INDIRECT_WORD`, `INDIRECT_STRING` (356-361).
+- `function_call_precedence`: precedence and associativity of the calls of intrinsic functions and of user-defined functions (`kind`), per layer, with source and evidence; two rows of the table of precedence (D-0292). The form of the unary minus and plus gets the class `UNARY_ARITHMETIC` (the owners set it; the site derives it from `OP_NEG`/`OP_POS` meanwhile).
 - The class belongs to the form: `+` is arithmetic and string; AND is bitwise, logical or conditional depending on the dialect.
 - **Conditional** (ZX81, ZX Spectrum), with TRUE = -1 and FALSE = 0: TRUE AND e = e, FALSE AND e = FALSE, TRUE OR e = TRUE, FALSE OR e = e, NOT TRUE = FALSE, NOT FALSE = TRUE, in general NOT e = -e-1.
 

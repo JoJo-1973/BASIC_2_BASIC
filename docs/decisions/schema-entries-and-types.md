@@ -40,3 +40,7 @@ D-0243 | 2026-12-14 | Organizzazione | formal model of types (user specification
 D-0244 | 2026-12-14 | user | FX-700P real type: floating point with a decimal mantissa | docs/systems/fx700p.md
 D-0245 | 2026-12-14 | Organizzazione | parameter natures FUNCTION_NAME (DEF FN, DEF FUNC, DEF PROC) and PROGRAM_AREA (Casio FX-700P P0-P9); variable role FORMAL_PARAMETER | docs/schema/parameter-types-and-returns.md
 D-0246 | 2026-12-14 | Organizzazione | new table kind DEVICE_CODES (dialect scope, table device_code); the name of CONTROL_STRUCTURES becomes "Structures in memory" | docs/schema/fixed-tables.md
+D-0250 | 2026-12-17 | user | optional table kinds: column table_kind.is_optional = 1 for DEVICE_CODES (user), COLORS and MUSICAL_NOTES (as in the approved mockup); no gap when a dialect has no rows | docs/schema/action-rules-and-special-entries.md
+D-0252 | 2026-12-17 | user | Dartmouth REAL is signed; COMX-35 INT32 and FLOAT are signed | docs/rules/types-filling-order.md
+D-0253 | 2026-12-18 | user | Dartmouth data type LONG (line numbers) has no variable kind: accepted (1st-edition layer, only line-number literals; the row stays in the gap list v_data_type_variable_gap) | docs/systems/dartmouth.md
+D-0255 | 2026-12-18 | user | Dartmouth: the overflow results of DTSS-Win (T351, T353, T569-T572: no message, wrong value) are most likely an inexactness of the simulator; the OVERFLOW error of the manual (3rd edition, p. 37) stands, with the observation in its text; not checked on the real machine | docs/systems/dartmouth-types-and-logs.md

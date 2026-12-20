@@ -70,8 +70,8 @@ def usage_mode(e, explicit=None):
     if explicit or e.get("usage"):
         return explicit or e["usage"]
     return "DIRECT" if e["cat"] == "COMMAND" else "PROGRAM"      # functions and operators are used in programs too
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 
 # ---------------------------------------------------------------------
 # Sources
@@ -194,37 +194,19 @@ NO_ERRORS = {(L1, "REM"), (L2, "STOP"), (L5, "STOP")}
 LAYERS = [
     dict(id=L1, code="DARTMOUTH_1ED_core", name="Dartmouth BASIC, 1st edition", kind="CORE",
          author="John G. Kemeny, Thomas E. Kurtz", year=1964,
-         notes="May 1964. The manual [1] describes 9 statements besides END; GOSUB, RETURN, DIM, REM, RND, INT and "
-               "the arrays (its Part II, not available) are taken from the October 1964 manual [2]. Kurtz [9], quoting the "
-               "complete manual of June 1964, confirms the 14 statements (LET, PRINT, END, FOR, NEXT, GO TO, IF...THEN, "
-               "DEF, READ, DATA, DIM, GOSUB, RETURN, REM) and the 10 functions."),
+         notes="May 1964 [1]: the first edition; Part II (arrays, GOSUB, DIM, REM) is taken from [2]."),
     dict(id=L2, code="DARTMOUTH_2ED_layer", name="Dartmouth BASIC, 2nd edition", kind="LAYER",
          author="John G. Kemeny, Thomas E. Kurtz", year=1964,
-         notes="October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0. The new commands of the time-sharing system (NEW, OLD, CATALOG...) are in the firmware of the GE-235, not in the dialect.\n\n"
-               "Some facts of this layer come from the compiler listing of February 1965 [7], the compiler run by "
-               "DTSS-Win (INFERRED unless tested). It deletes the blanks of a line and chooses the statement by its "
-               "first letter, then checks only part of the word: LET, DATA, DEF, DIM, END, FOR, IF, INPUT, NEXT, "
-               "PRINT, READ, STOP in full, but RETURN only as RET, REM as REM (the rest is the remark), GO TO as GOTO "
-               "and GOSUB as GOSU followed by any one letter (BA-1 pp. 8-12, 22-23). Addresses of the memory "
-               "pointers assume that the listing writes LOC in octal, as it does EQO."),
+         notes="October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0."),
     dict(id=L3, code="DARTMOUTH_3ED_layer", name="Dartmouth BASIC, 3rd edition", kind="LAYER",
          author="John G. Kemeny, Thomas E. Kurtz", year=1966,
-         notes="1966. From the GE manual of January 1967 [3] and Wikipedia [5] (the Dartmouth manual is not "
-               "available): INPUT, RESTORE, MAT, SGN, INT as floor, unary minus after the power, run-time "
-               "messages, nested GOSUB. Kurtz [9] confirms INPUT, MAT, SGN, RESTORE, INT as floor and the unary "
-               "minus (p. 40 of the 1966 manual), and says that Dartmouth stopped developing this version in 1965: "
-               "this is why the compiler of February 1965 (DTSS-Win) already behaves like it."),
+         notes="1966 [3]: INPUT, RESTORE, MAT, SGN, INT as floor, nested GOSUB."),
     dict(id=L4, code="DARTMOUTH_4ED_layer", name="Dartmouth BASIC, 4th edition", kind="LAYER",
          author="Dartmouth College", year=1968,
-         notes="January 1968 [4], GE-635: strings, ON...GO TO, TAB, RANDOMIZE, CHANGE, multi-line DEF, MAT INPUT, "
-               "NUM, DET, COT, RESTORE* and RESTORE$. According to Kurtz [9] most of it ran from spring 1967 on the "
-               "GE-635, described in the Supplement to the 3rd edition manual; the manual of 1968 added only "
-               "multi-line DEF and CHANGE. Designed with GE, which suggested the strings."),
+         notes="January 1968 [4]: strings, ON...GO TO, TAB, CHANGE, multi-line DEF, MAT INPUT."),
     dict(id=L5, code="DARTMOUTH_CARD_layer", name="Card BASIC", kind="LAYER",
          author="John G. Kemeny, Thomas E. Kurtz", year=1964,
-         notes="October 1964 [2] chapter IV, pp. 50-52: the 2nd edition run from punched cards, with the output on the "
-               "high-speed printer. Relations written as three-letter words, labels between single quotes, data on "
-               "cards after END, PAGE and MAT."),
+         notes="October 1964 [2] chapter IV: the 2nd edition run from punched cards, output on the printer."),
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default)
@@ -395,70 +377,36 @@ REMOVED = "(removed)"      # value of a feature row that takes away the answer i
 FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
-     "Called instruction numbers; statements are run in the order of their numbers, whatever the order they were "
-     "typed in [1] p. 4. A line with the number of an existing one replaces it; a number alone deletes the line [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616)."),
-    ("MULTIPLE_STATEMENTS", "No", False, "One statement per line."),
+     "Called instruction numbers; the statements run in the order of their numbers, whatever the order they were "
+     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616)."),
+    ("MULTIPLE_STATEMENTS", "No", False, None),
     ("STATEMENT_SEPARATOR", "None", False, None),
-    ("LET", "Mandatory", False, "Every assignment starts with LET: `10 A=5*5` is not a statement. [5]"),
-    ("TRUE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
-    ("FALSE_VALUE", "None", False, "Relations can only be written in IF...THEN: they produce no value."),
-    ("TRUTH_TEST", "Relation only", False, "IF needs a relation between two formulas; a formula alone is not a condition."),
-    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False,
-     "`<=`, `>=` and `<>` are two characters typed one after the other on the Teletype (there is no key for a single "
-     "character) [1] p. 12, [2]. In the compiler of February 1965 [7] (object BASICCOMPILER.TRU run on the emulator of the "
-     "GE-235, INFERRED, 2026-12-04) the relation is read as the characters `<`, `=` and `>` one at a time: `A<=B`, `A>=B` and "
-     "`A<>B` give the right answers (2<=3, 3<=3 true, 4<=3 false, and so on). Blanks are deleted before the compiler reads the "
-     "line, so `< =` is the same as `<=`. Not tried on the 1964 compiler, nor on the compilers of the 3rd and 4th editions "
-     "(to verify)."),
-    ("RELATIONAL_REVERSED", "No", False,
-     "In the compiler of February 1965 [7] (object run on the emulator of the GE-235, INFERRED, 2026-12-04) `=<`, `=>` and `><` "
-     "give ILLEGAL FORMULA IN the line of the IF (not ILLEGAL RELATION), with or without a blank between the characters "
-     "(`= <`, `= >`, `> <` too); `<=`, `>=` and `<>` work, also with a blank in between (`< =`, `> =`, `< >`), because "
-     "blanks are deleted first. The manuals show only `<=`, `>=` and `<>`. DTSS-Win itself gives the same answers (tests T339-T350, 2026-12-18). Not tried on the 1964 "
-     "compiler or the compilers of the 3rd and 4th editions (to verify)."),
-    ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
-     "The only numeric type is the floating-point number of the GE-225/235 (data type REAL), for variables, subscripts, "
-     "FOR counters and constants alike [1] p. 5, [2], [6]: the compiler of February 1965 [7] keeps every value as a two-word "
-     "floating-point number (an element of a list takes 2 words; an integer such as 5 is printed without a point only when "
-     "printing). A name is one letter or a letter and a digit with no suffix; in the 4th edition a letter followed by $ names "
-     "a string, which is not a numeric type."),
-    ("TYPE_DECLARATION", "None", False,
-     "No statement gives a type to variables (no DEFINT or the like): the only declaration is DIM, which gives the size of "
-     "a list or table, not a type. Read in the statement list of the manuals [1], [2], [3], [4] and in the table of "
-     "statements of the compiler of February 1965 [7] (DATA, DEF, DIM, END, FOR, GO TO, GOSUB, IF, INPUT, LET, NEXT, PRINT, "
-     "READ, REM, RETURN, STOP). Table type_declaration: no row."),
-    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type only: the question does not arise."),
-    ("INTEGER_CONVERSION", "Not stated", False,
-     "The manuals do not say what happens to a subscript that is not an integer. INT truncates towards zero "
-     "(see INT)."),
-    ("FOR_RUNS_ONCE", "No", False,
-     "Inferred from the 2nd edition manual [2] pp. 13-14: a loop whose start is already past the final value is "
-     "not executed at all; the May manual does not say."),
+    ("LET", "Mandatory", False, '`10 A=5*5` is not a statement. [5]'),
+    ("TRUE_VALUE", "None", False, 'A relation appears only in IF...THEN. [1] p. 12'),
+    ("FALSE_VALUE", "None", False, None),
+    ("TRUTH_TEST", "Relation only", False, 'A formula alone is not a condition.'),
+    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False, '`<=`, `>=` and `<>` are two characters typed one after the other: there is no key for a single character. [1] p. 12 [2] The compiler of February 1965 reads the characters one at a time, after deleting the blanks, so `< =` is `<=` (object run on the emulator of the GE-235, INFERRED, 2026-12-04). [7] Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
+    ("RELATIONAL_REVERSED", "No", False, '`=<`, `=>` and `><` give ILLEGAL FORMULA, not ILLEGAL RELATION, also with a blank between the characters (object run on the emulator of the GE-235, INFERRED, 2026-12-04). [7] DTSS-Win gives the same answers (tests T339-T350, 2026-12-18). The manuals show only `<=`, `>=` and `<>`. Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
+    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, 'The one type holds for variables, subscripts, FOR counters and constants. [1] p. 5 [2] [6] The compiler of February 1965 keeps every value in two words. [7]'),
+    ("TYPE_DECLARATION", "None", False, 'The only declaration is DIM, which gives the size of a list or table, not a type. Read in the statement lists of the manuals and in the table of statements of the compiler of February 1965. [1] [2] [3] [4] [7]'),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
+    ("INTEGER_CONVERSION", "Not stated", False, 'No manual says what happens to a subscript that is not an integer.'),
+    ("FOR_RUNS_ONCE", "No", False, 'Inferred from the 2nd edition: the May manual does not say. [2] pp. 13-14'),
     ("FOR_VARIABLE_CHANGEABLE", "Not stated", False, None),
     ("MODAL_KEYBOARD", "No", False, "Teletype keyboard: everything is typed letter by letter."),
-    ("TAB_ZONE_WIDTH", "15 columns", False,
-     "Five zones of 15 characters on a 75-character line: from the 2nd edition manual [2] p. 31; the May manual "
-     "only shows that commas separate the printed values."),
+    ("TAB_ZONE_WIDTH", "15 columns", False, 'From the 2nd edition manual; the May manual only shows that commas separate the printed values. [2] p. 31'),
     ("VARIABLE_TAB_STOPS", "No", False, None),
-    ("ARRAY_BASE", "1", False,
-     "Lists and tables numbered from 1 (1 to 10 without DIM): from source [5] and Kurtz [9], since Part II of the "
-     "May manual is missing. Subscript 0 came with the 2nd edition."),
-    ("STRING_STORAGE", "None", False, "No string variables: text appears only as labels in PRINT. Strings came with "
-                                      "the 4th edition."),
-    ("STRING_TERMINATOR", "Not applicable", False, "No string variables (see STRING_STORAGE)."),
-    ("FOR_STEP", "Yes", False, "STEP is optional: 1 when it is omitted [1] pp. 9-10."),
-    ("NEXT_VARIABLE", "Required", False, "NEXT names the variable of its FOR [1] p. 9; it must be \"precisely the same "
-                                         "one\" [3] p. 21, [4] p. 36."),
+    ("ARRAY_BASE", "1", False, 'Part II of the May manual is missing: the rule is from source [5] and Kurtz [9]. Subscript 0 came with the 2nd edition.'),
+    ("STRING_STORAGE", "None", False, 'Text appears only as labels in PRINT. Strings came with the 4th edition.'),
+    ("STRING_TERMINATOR", "Not applicable", False, None),
+    ("FOR_STEP", "Yes", False, 'STEP is optional: 1 when it is omitted. [1] pp. 9-10'),
+    ("NEXT_VARIABLE", "Required", False, 'It must be "precisely the same one". [1] p. 9 [3] p. 21 [4] p. 36'),
     ("FOR_LIMIT_EVALUATED", "Not stated", False, None),
     ("FOR_VALUE_AFTER_LOOP", "Not stated", False, None),
-    ("FOR_NESTING_CHECK", "Yes", False, "Checked while compiling: NOT MATCH WITH FOR for a NEXT with another variable or "
-                                        "for crossed loops [2] appendix A (Part II of [1] is missing)."),
+    ("FOR_NESTING_CHECK", "Yes", False, 'NOT MATCH WITH FOR is given while compiling, for a NEXT with another variable and for crossed loops. [2] appendix A'),
     ("FOR_REENTRY", "Not stated", False, None),
-    ("GOSUB_NESTING", "No", False, "A GOSUB inside a subroutine \"just won't work\" [2] p. 43 (Part II of [1] is "
-                                   "missing). Kurtz [9] writes that GOSUB used a stack; the compiler of February 1965 "
-                                   "(DTSS-Win) nests them."),
-    ("GOSUB_RECURSION", "No", False, "Not even nesting works [2] p. 43. The compiler of February 1965 (DTSS-Win) "
-                                     "runs a recursive subroutine (TESTF4)."),
+    ("GOSUB_NESTING", "No", False, 'Part II of [1] is missing. A GOSUB inside a subroutine "just won\'t work". [2] p. 43 Kurtz writes that GOSUB used a stack, and the compiler of February 1965 (DTSS-Win) nests them. [9]'),
+    ("GOSUB_RECURSION", "No", False, 'The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4). [2] p. 43'),
 ]
 
 ERRORS_1 = [
@@ -687,7 +635,7 @@ ENTRIES_1 = [
             "`A↑B↑C` is `(A↑B)↑C` [2] p. 10. The DTSS-Win simulator, which runs a compiler of February 1965, gives "
             "`(-2)↑3` = -8: the sign was already kept by then.", page="5"),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=5, op="ARITHMETIC", title="Change of sign",
+        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=5, assoc="NONE", op="UNARY_ARITHMETIC", title="Change of sign",
           ret=("REAL", None, None)),
         F(binary("-"), {}, [("OP_SUB", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", title="Subtraction",
           ret=("REAL", None, None))],
@@ -708,7 +656,7 @@ ENTRIES_1 = [
       page="5"),
     E("( )", "OPERATOR", "Parentheses: the formula inside is computed first.", [
         F(S(L("("), P("f", att=True), L(")", att=True)), {"f": dict(descr="Any formula.")}, [("OP_GROUP", "FULL", None)],
-          op="GROUPING", ret=("REAL", None, None))],
+          assoc="NONE", op="GROUPING", ret=("REAL", None, None))],
       notes="The compiler of February 1965 [7] translates round and square brackets to the same codes (table s2), so "
             "square brackets work in formulas too: `LET X = [2+3]*2` gives 10 (checked on DTSS-Win); round brackets "
             "in a label are printed square.",
@@ -886,7 +834,8 @@ TABLES_1 = [
                                    "reads the keyboard: INPUT reads whole lines. Card BASIC has no keyboard (cards): "
                                    "this table does not apply to it. [Teletype 33 Keyboard 574-121-100TC]"),
     ("ERRORS", "PARTIAL", "Printed with the line number: `ILLEGAL FORMULA IN 30` [1] p. 19 (some messages without "
-                          "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]."),
+                          "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]. No statement of the language "
+                          "traps errors. INFERRED from the lists of statements [1] [2] [3] [4]."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Parentheses, then the change of sign (before the power, source [6]), the "
                                         "power, * and /, + and -, left to right at the same level [2] p. 10."),
     ("VARIABLE_LAYOUT", "TO_DO", "Compiled program: to be taken from the listings [7]. The manuals do not describe the "
@@ -1271,17 +1220,10 @@ VARIABLE_KINDS_2 = [
      "B(0,0), M(I,J)", "Subscripts from 0 [2] p. 37."),
 ]
 FEATURES_2 = [
-    ("FOR_RUNS_ONCE", "No", True,
-     "A loop whose start is already past the final value runs zero times; the variable is then left at the first "
-     "value minus one step: after `FOR Z = 2 TO -2` Z is 1 [2] p. 30. Checked on DTSS-Win (compiler of February "
-     "1965)."),
-    ("TAB_ZONE_WIDTH", "15 columns", False, "Five zones of 15 characters on a 75-character line [2] p. 31."),
-    ("ARRAY_BASE", "0", True, "Subscripts from 0 to 10 without DIM [2] pp. 36-37. Checked on DTSS-Win (compiler of "
-                              "February 1965): `LET A(0) = 1` works."),
-    ("FOR_VALUE_AFTER_LOOP", "Value of the last passage", True,
-     "The variable keeps the value of the last passage through the loop: 9.25 after `FOR X4 = 6 TO 9.486 STEP 1/4`, "
-     "3 after `FOR X = 8 TO 3 STEP -1`; a loop that is not run leaves the first value minus the step [2] p. 30. "
-     "%s: 2 after `FOR X = 1 TO 2 STEP .5`, 3 after `FOR I = 1 TO 3` (TESTF1). [3] and [4] do not say." % "Checked on DTSS-Win (compiler of February 1965)"),
+    ("FOR_RUNS_ONCE", "No", True, 'The variable is left at the first value minus one step: after `FOR Z = 2 TO -2` Z is 1. [2] p. 30 Checked on DTSS-Win (compiler of February 1965).'),
+    ("TAB_ZONE_WIDTH", "15 columns", False, 'Five zones on a 75-character line. [2] p. 31'),
+    ("ARRAY_BASE", "0", True, 'Subscripts go up to 10 without DIM. [2] pp. 36-37 Checked on DTSS-Win (compiler of February 1965): `LET A(0) = 1` works.'),
+    ("FOR_VALUE_AFTER_LOOP", "Value of the last passage", True, '9.25 after `FOR X4 = 6 TO 9.486 STEP 1/4`, 3 after `FOR X = 8 TO 3 STEP -1`; a loop that is not run leaves the first value minus the step. [2] p. 30 Checked on DTSS-Win (compiler of February 1965): 2 after `FOR X = 1 TO 2 STEP .5`, 3 after `FOR I = 1 TO 3` (TESTF1). [3] and [4] do not say.'),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
      "[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not "
      "change the number of passages (TESTF2)."),
@@ -1482,18 +1424,10 @@ PARAMETER_KINDS_3 = [
     ("MATRIX_NAME", "Matrix name", "ARRAY_NAME", None, None, "A list (vector) or table (matrix): one letter."),
 ]
 FEATURES_3 = [
-    ("INTEGER_CONVERSION", "Not stated", False,
-     "INT now gives the largest integer not greater than the argument (floor) [3] p. 25."),
-    ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
-     "The formulas \"are evaluated once and for all upon entering the FOR statement\" [3] p. 21; the same in [4] p. 37."
-     " Also checked on DTSS-Win (TESTF2)."),
-    ("GOSUB_NESTING", "Yes", True, "A subroutine may call another [3] p. 28, [4] p. 49. Checked on DTSS-Win (compiler "
-                                   "of February 1965)."),
-    ("GOSUB_RECURSION", "No", False,
-     "A GOSUB inside a subroutine must not call a subroutine already entered: \"Recursion is not allowed!\" [3] p. 28 "
-     "(read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a "
-     "recursive subroutine correctly all the same (TESTF4: 3 2 1 DONE): the manual forbids what the compiler "
-     "happens to do."),
+    ("INTEGER_CONVERSION", "Not stated", False, 'INT now gives the largest integer not greater than the argument. [3] p. 25'),
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, 'The formulas are "evaluated once and for all upon entering the FOR statement". [3] p. 21 [4] p. 37 Also checked on DTSS-Win (TESTF2).'),
+    ("GOSUB_NESTING", "Yes", True, 'A subroutine may call another. [3] p. 28 [4] p. 49 Checked on DTSS-Win (compiler of February 1965).'),
+    ("GOSUB_RECURSION", "No", False, 'A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4: 3 2 1 DONE).'),
 ]
 ERRORS_3 = [
     ("OUT_OF_DATA", "OUT OF DATA", "READ finds no data left: the program stops [3] p. 36.", None),
@@ -1594,7 +1528,7 @@ ENTRIES_3 = [
          notes="`INT(-2.35)` = -3 [3] p. 25; rounding can now be written `INT(X+.5)` for every X.", page="25",
          src=None),
     redo(_minus1, "The change of sign comes after the power: -X↑2 = -(X↑2).",
-         forms=[F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=2, op="ARITHMETIC",
+         forms=[F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=2, assoc="NONE", op="UNARY_ARITHMETIC",
                   title="Change of sign", ret=("REAL", None, None)),
                 F(binary("-"), {}, [("OP_SUB", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", title="Subtraction",
                   ret=("REAL", None, None))],
@@ -1703,7 +1637,7 @@ TABLES_3 = [
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
                                    "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time "
-                           "errors only print a message and the program goes on."),
+                           "errors only print a message and the program goes on. Printed with the line number, as in the 2nd edition."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power. [5]"),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
@@ -1754,19 +1688,12 @@ PARAMETER_KINDS_4 = [
     ("CODE_LIST", "Numeric list", "ARRAY_NAME", None, "LIST", "The list of character codes of CHANGE...TO: one letter."),
 ]
 FEATURES_4 = [
-    ("INTEGER_CONVERSION", "Integer part (floor)", False,
-     "ON and TAB use the integer part of their formula [4] pp. 36, 40; INT is the floor."),
-    ("FOR_VARIABLE_CHANGEABLE", "Yes", False,
-     "The start, limit and step are computed once; the body may change the variable, and the end test uses its "
-     "current value [4] p. 37."),
-    ("VARIABLE_TAB_STOPS", "No", False, "TAB(n) in PRINT moves to column n (0-74), but there are no tab stops."),
-    ("ARRAY_BASE", "0", False,
-     "Subscripts start from 0, as in the 2nd and 3rd editions, but the MAT statements ignore row and column 0, which "
-     "still take room: for MAT the first element is (1,1) [4] pp. 53-61, [9]. In the 3rd edition MAT counted from 0."),
-    ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond", False,
-     "No fixed maximum length; a string longer than 60 characters needs a DIM, e.g. `DIM A$(1000)` [4] p. 75."),
-    ("STRING_TERMINATOR", REMOVED, False, "The 4th edition has string variables and no source read says how a string ends "
-                                          "in memory: the answer of the 1st edition does not hold."),
+    ("INTEGER_CONVERSION", "Integer part (floor)", False, 'ON and TAB use the integer part of their formula. [4] pp. 36, 40'),
+    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, 'The start, limit and step are computed once, and the end test uses the current value of the variable. [4] p. 37'),
+    ("VARIABLE_TAB_STOPS", "No", False, 'TAB(n) in PRINT moves to column n (0-74). [4] p. 40'),
+    ("ARRAY_BASE", "0", False, 'As in the 2nd and 3rd editions, but the MAT statements ignore row and column 0, which still take room: for MAT the first element is (1,1). [4] pp. 53-61 [9] In the 3rd edition MAT counted from 0.'),
+    ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond", False, 'No fixed maximum length; a string longer than 60 characters needs a DIM, e.g. `DIM A$(1000)`. [4] p. 75'),
+    ("STRING_TERMINATOR", REMOVED, False, 'No source read says how a string ends in memory.'),
 ]
 ERRORS_4 = [
     ("INCORRECT_FORMAT", "ILLEGAL FORMAT", "The form of the statement is wrong [4] p. 70.", "REPLACE"),
@@ -2046,25 +1973,18 @@ PARAMETER_KINDS_C = [
     ("MATRIX_NAME", "Matrix name", "ARRAY_NAME", None, None, "A list (vector) or table (matrix) with a DIM."),
 ]
 FEATURES_C = [
-    ("ARRAY_BASE", "1", False, "Lists and tables start with element 1, not 0: the manual says \"matrices\" "
-                               "for both [2] p. 51 (reading confirmed by the editor)."),
-    ("TAB_ZONE_WIDTH", "8 zones per line", False,
-     "The high-speed printer prints 8 numbers per line, up to 18 in packed format [2] p. 50; the width of a zone is "
-     "not given."),
+    ("ARRAY_BASE", "1", False, 'The manual says "matrices" for both lists and tables. [2] p. 51 Reading confirmed by the editor.'),
+    ("TAB_ZONE_WIDTH", "8 zones per line", False, 'The printer prints 8 numbers per line, up to 18 in packed format; the width of a zone is not given. [2] p. 50'),
 ]
 FEATURES_1 += [
-    ("DIM_REQUIREMENT", "Only above a size", False,
-     "Lists and tables need no DIM up to 10 elements in each dimension, numbered from 1 [5]; Kurtz [9] confirms it."),
-    ("MAX_ARRAY_DIMENSIONS", "2", False, "Lists have one subscript and tables two [2] p. 37."),
-    ("STRINGS_AS_ARRAYS", "No", False, "There are no strings: the language works on numbers only."),
-    ("SHARED_NAME_SPACE", "No", False,
-     "A letter can be a simple variable and a list at the same time, not a list and a table [5]."),
-    ("FORMAL_PARAMETER_SCOPE", "Local", False,
-     "The argument of DEF is used only in the definition: the manual says not to use it elsewhere in the program [1] p. 13."),
+    ("DIM_REQUIREMENT", "Only above a size", False, 'The size is 10 elements in each dimension, numbered from 1. [5] [9]'),
+    ("MAX_ARRAY_DIMENSIONS", "2", False, None),
+    ("STRINGS_AS_ARRAYS", "No", False, None),
+    ("SHARED_NAME_SPACE", "No", False, 'A simple variable and a list can have the same letter; a list and a table cannot. [5]'),
+    ("FORMAL_PARAMETER_SCOPE", "Local", False, 'The manual says not to use the argument elsewhere in the program. [1] p. 13'),
 ]
 FEATURES_4 += [
-    ("STRINGS_AS_ARRAYS", "No", False,
-     "No joining or substrings; CHANGE...TO converts a string to a list of codes and back [4] p. 75."),
+    ("STRINGS_AS_ARRAYS", "No", False, 'Strings cannot be joined or sliced; CHANGE...TO converts a string to a list of codes and back. [4] p. 75'),
 ]
 KEYWORDS_C = [("EQU", None), ("NQU", None), ("LSS", None), ("LQU", None),
               ("GRT", "Greater than, on the cards [2] p. 50."), ("GQU", None),

@@ -727,3 +727,26 @@ table.proc-index, table.proc-steps { width: 100%; border-collapse: collapse; fon
 table.proc-index th, table.proc-steps th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
 table.proc-index td, table.proc-steps td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
 table.proc-steps td.n { width: 1.6em; color: var(--text-secondary); }
+table.editing-rows { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.editing-rows th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.editing-rows td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+ol.editing-index { margin: 0.2rem 0 0.8rem; padding-left: 1.4rem; }
+table.layer-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.layer-table th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.layer-table td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+table.layer-table td.n { width: 1.6em; color: var(--text-secondary); }
+table.features thead th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.features tr.sec th { font-weight: 600; }
+table.features tr.sec th small { font-weight: 400; color: var(--text-secondary); }
+table.constructs { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.constructs th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.constructs td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+
+table.errors { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.errors th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.errors td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+table.errors details summary { cursor: pointer; color: var(--link, inherit); }
+
+table.keywords { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.keywords th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
+table.keywords td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }

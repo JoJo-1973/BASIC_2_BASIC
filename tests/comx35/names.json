@@ -821,6 +821,14 @@
   "XF8 bytes of A=1E10, B=1E-10": "C818",
   "XF9 bytes of A=1E38, B=-1": "C819",
   "XF10 bytes of A=-0.5, B=16777217": "C820",
-  "XF11 bytes of A=3, B=1E-38": "C821"
+  "XF11 bytes of A=3, B=1E-38": "C821",
+  "XJ12a V1.00 unary plus: numbers": "C822",
+  "XJ12b V1.04 unary plus: numbers": "C823",
+  "XJ13a V1.00 unary plus: signs together": "C824",
+  "XJ13b V1.04 unary plus: signs together": "C825",
+  "XJ14a V1.00 unary plus: precedence and strings": "C826",
+  "XJ14b V1.04 unary plus: precedence and strings": "C827",
+  "XJ15a V1.00 unary plus: integer variables": "C828",
+  "XJ15b V1.04 unary plus: integer variables": "C829"
  }
 }

@@ -52,3 +52,7 @@ D-0238 | 2026-12-14 | user | the custom tables are removed from the diagnostics 
 D-0242 | 2026-12-17 | user | table kind DEVICE_CODES is optional: excluded from the table_status gap check | docs/_inbox/organizzazione/2026-12-17-1155_interfaccia_device-codes-check.md
 D-0247 | 2026-12-14 | user | Dartmouth 4th-edition STRING is STRING_DYNAMIC | docs/systems/dartmouth.md
 D-0248 | 2026-12-14 | user | Dartmouth line-number parameters are Long literals (lines up to 99999, more than 65535) | docs/systems/dartmouth.md
+D-0251 | 2026-12-14 | user | Altair FLOAT32 is signed with a 24-bit mantissa and is SINGLE; ASC gives SINGLE; the 2.0 string is STRING_DYNAMIC | docs/systems/altair.md
+D-0265 | 2026-12-18 | user | the maximum length of a program line, in characters and in tokens, is a dialect feature (LINE_MAX_CHARS, LINE_MAX_TOKENS) in the section Program lines and statements | data/base.sql
+D-0271 | 2026-12-19 | user | the test of strings as arrays of characters is a mandatory check of the test suite (all dialects) | docs/_inbox/test/2026-12-19-1255_interfaccia_mandatory-check.md
+D-0272 | 2026-12-19 | user | G15 no redundancy: a note never repeats what another column, another table or the data model says (cases of Apple I and ZX80 variable kinds listed) | docs/STYLE_SITE.md

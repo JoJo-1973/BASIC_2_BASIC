@@ -36,11 +36,7 @@ SOURCES = [
 ]
 LAYER = dict(id=L_V104, code="COMX35_V104_layer", name="COMX BASIC V1.04 (High Speed Direct Connect)", kind="LAYER",
              author="COMX World Operations", year=None,
-             notes="The V1.04 ROMs print `PAL BASIC V1.04` (or `NTSC`) and `HIGH SPEED DIRECT CONNECT V1.00`. Against V1.03 they replace the word "
-                   "`TOUT` (token `$B4`) with `BAUD` and change the handlers of `PSAVE`, `PLOAD`, `DSAVE`, `DLOAD` and `EDIT`. The new code of "
-                   "`PSAVE`, `PLOAD`, `DSAVE` and `DLOAD` sends and receives the bytes on the serial line (Q output, EF4 input) with a software "
-                   "transmitter and receiver whose timing comes from two bytes in RAM set by `BAUD` (INFERRED from the code; the Emma 02 "
-                   "configuration of these ROMs has a VT100 terminal and no cassette). Whether the cassette still works is not known.")
+             notes='Replaces TOUT with BAUD and sends the cassette data on the serial line.')
 DIALECT = dict(id=DIALECT_V104, code="COMX35_BASIC_V104", name="COMX BASIC", version="V1.04 (High Speed Direct Connect)",
                author="COMX World Operations", year=None,
                description="A later ROM version of the COMX BASIC for the COMX-35, with High Speed Direct Connect: it saves and loads programs through a serial link, for example to a PC.",

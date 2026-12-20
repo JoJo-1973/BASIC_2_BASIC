@@ -6,8 +6,8 @@
 <title>Apple I BASIC D · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,12 +48,12 @@
 <h2>Notes</h2>
 <div class="md"><p>Revision D of the Apple I BASIC; it follows revision C. The version of the October 1976 manual.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>64</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>64</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#procedures" data-panel>Procedures <small>8</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_D-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>735</small></a></div>
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_D-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>732</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -77,7 +77,7 @@
 <option value="STATEMENT">Statements (27)</option>
 <option value="FUNCTION">Functions (10)</option>
 <option value="OPERATOR">Operators (18)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (6)</option><option value="OPERATOR:LOGICAL">&nbsp;&nbsp;&nbsp;Logical (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (7)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (2)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (6)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:LOGICAL">&nbsp;&nbsp;&nbsp;Logical (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (7)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -290,8 +290,41 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>18</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Operations inside a pair of parentheses are performed before any outside." data-entry="300045">
+    <td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a>
+</td>
+    <td>Operations inside a pair of parentheses are performed before any outside.</td>
+<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="+ Addition (the sum of the two expressions) and unary plus." data-entry="300029">
+    <td class="name"><a href="../entries/plus-300029.html">+</a>
+<small>unary plus</small></td>
+    <td>Addition (the sum of the two expressions) and unary plus.</td>
+<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
+  <tr data-text="- Subtraction, and the negative of the expression (minus one times)." data-entry="300030">
+    <td class="name"><a href="../entries/minus-300030.html">-</a>
+<small>negation</small></td>
+    <td>Subtraction, and the negative of the expression (minus one times).</td>
+<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -302,12 +335,12 @@
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="+ Addition (the sum of the two expressions) and unary plus." data-entry="300029">
     <td class="name"><a href="../entries/plus-300029.html">+</a>
-</td>
+<small>addition</small></td>
     <td>Addition (the sum of the two expressions) and unary plus.</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="- Subtraction, and the negative of the expression (minus one times)." data-entry="300030">
     <td class="name"><a href="../entries/minus-300030.html">-</a>
-</td>
+<small>subtraction</small></td>
     <td>Subtraction, and the negative of the expression (minus one times).</td>
 <td class="layer"><code>APPLE1_C_core</code></td>  </tr>
   <tr data-text="/ The quotient, truncated to an integer." data-entry="300032">
@@ -329,8 +362,22 @@
 </table>
 
   </div>
+  <div class="subgroup" data-class="STRING">
+    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
+    <table class="entries" data-class="STRING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="Substring Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant." data-entry="300046">
+    <td class="name"><a href="../entries/Substring-300046.html">Substring</a>
+</td>
+    <td>Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.</td>
+<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="LOGICAL">
-    <h4 title="AND, OR, NOT when they work on boolean expressions">Logical</h4>
+    <h4 title="AND, OR, XOR, NOT, IMP, EQV when they work on boolean expressions">Logical</h4>
     <table class="entries" data-class="LOGICAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -354,7 +401,7 @@
 
   </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -397,310 +444,228 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="STRING">
-    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
-    <table class="entries" data-class="STRING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="Substring Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant." data-entry="300046">
-    <td class="name"><a href="../entries/Substring-300046.html">Substring</a>
-</td>
-    <td>Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.</td>
-<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Operations inside a pair of parentheses are performed before any outside." data-entry="300045">
-    <td class="name"><a href="../entries/lparen-rparen-300045.html">( )</a>
-</td>
-    <td>Operations inside a pair of parentheses are performed before any outside.</td>
-<td class="layer"><code>APPLE1_C_core</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="layer"><span class="pos">2</span>
-    <strong>Apple I BASIC D</strong> <code>APPLE1_D_layer</code></li>
-  <li class="core"><span class="pos">1</span>
-    <strong>Apple I BASIC C</strong> <code>APPLE1_C_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">2</td>
+    <td>Apple I BASIC D<br><code>APPLE1_D_layer</code></td>
+    <td>Always</td>
+    <td>Steve Wozniak</td>
+    <td>1976</td>
+    <td>adds 4, replaces 5, removes 6</td>
+    <td>Revision D, the version of the October 1976 manual: PEEK, POKE, SGN and numeric INPUT with RETYPE LINE.</td></tr><tr><td class="n">1</td>
+    <td>Apple I BASIC C <small>core</small><br><code>APPLE1_C_core</code></td>
+    <td>Always</td>
+    <td>Steve Wozniak</td>
+    <td>1976</td>
+    <td>adds 57</td>
+    <td>Revision C, the earliest known copy: INP, OUT and SIGN in place of PEEK, POKE and SGN; numeric INPUT fails.</td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
+  <div class="panel-body"><p class="note">64 keywords.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
   <tbody>
   <tr><td><span class="kw">&#34;</span></td>
-      <td></td>
 <td class="tokens"><code>$28</code> <small>opening quote</small><br><code>$29</code> <small>closing quote</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/hash-300036.html">#</a></td>
-      <td></td>
 <td class="tokens"><code>$17</code> <small>numeric not-equal</small><br><code>$3A</code> <small>string not-equal</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">$</span></td>
-      <td></td>
 <td class="tokens"><code>$40</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">(</span></td>
-      <td></td>
 <td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/PEEK-300061.html">PEEK</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SGN-300062.html">SGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">)</span></td>
-      <td></td>
 <td class="tokens"><code>$72</code></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/LEN-300028.html">LEN</a><br><a href="../entries/PEEK-300061.html">PEEK</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SGN-300062.html">SGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/star-300031.html">*</a></td>
-      <td></td>
 <td class="tokens"><code>$14</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/plus-300029.html">+</a></td>
-      <td></td>
 <td class="tokens"><code>$12</code> <small>binary</small><br><code>$35</code> <small>unary</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">,</span></td>
-      <td></td>
 <td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$65</code> <small>in POKE</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small></td><td><a href="../entries/HLIN-AT-300069.html">HLIN...AT</a><br><a href="../entries/INPUT-300064.html">INPUT</a><br><a href="../entries/POKE-300063.html">POKE</a></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/minus-300030.html">-</a></td>
-      <td></td>
 <td class="tokens"><code>$13</code> <small>binary</small><br><code>$36</code> <small>unary</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/slash-300032.html">/</a></td>
-      <td></td>
 <td class="tokens"><code>$15</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">:</span></td>
-      <td></td>
 <td class="tokens"><code>$03</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">;</span></td>
-      <td></td>
 <td class="tokens"><code>$45</code> <small>in PRINT before a string</small><br><code>$46</code> <small>in PRINT before a number</small><br><code>$47</code> <small>at the end of PRINT</small></td><td><a href="../entries/PRINT-300010.html">PRINT</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-300038.html">&lt;</a></td>
-      <td></td>
 <td class="tokens"><code>$1C</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-eq-300040.html">&lt;=</a></td>
-      <td></td>
 <td class="tokens"><code>$1A</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
-      <td></td>
 <td class="tokens"><code>$1B</code> <small>numeric not-equal</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/eq-300035.html">=</a></td>
-      <td></td>
 <td class="tokens"><code>$16</code> <small>numeric comparison</small><br><code>$39</code> <small>string comparison</small><br><code>$56</code> <small>in FOR</small><br><code>$70</code> <small>string assignment</small><br><code>$71</code> <small>numeric assignment</small></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-300009.html">LET</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-300039.html">&gt;</a></td>
-      <td></td>
 <td class="tokens"><code>$19</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-eq-300041.html">&gt;=</a></td>
-      <td></td>
 <td class="tokens"><code>$18</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-300024.html">ABS</a></td>
-      <td></td>
 <td class="tokens"><code>$31</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/AND-300042.html">AND</a></td>
-      <td></td>
 <td class="tokens"><code>$1D</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">AT</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$6B</code> <small>in HLIN</small></td><td><a href="../entries/HLIN-AT-300069.html">HLIN...AT</a></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/AUTO-300006.html">AUTO</a></td>
-      <td></td>
 <td class="tokens"><code>$0D</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CALL-300017.html">CALL</a></td>
-      <td></td>
 <td class="tokens"><code>$4D</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CLR-300005.html">CLR</a></td>
-      <td></td>
 <td class="tokens"><code>$0C</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/COLOR-300070.html">COLOR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$3C</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/COLOR-300048.html">COLOR=</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$66</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DEL-300003.html">DEL</a></td>
-      <td></td>
 <td class="tokens"><code>$09</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DIM-300014.html">DIM</a></td>
-      <td></td>
 <td class="tokens"><code>$4E</code> <small>first a string</small><br><code>$4F</code> <small>first a numeric array</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/END-300023.html">END</a></td>
-      <td></td>
 <td class="tokens"><code>$51</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td></td>
 <td class="tokens"><code>$55</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOSUB-300020.html">GOSUB</a></td>
-      <td></td>
 <td class="tokens"><code>$5C</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOTO-300013.html">GOTO</a></td>
-      <td></td>
 <td class="tokens"><code>$5F</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/HIMEM-300071.html">HIMEM</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$3D</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/HIMEM-300007.html">HIMEM=</a></td>
-      <td></td>
 <td class="tokens"><code>$10</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">HLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$69</code></td><td><a href="../entries/HLIN-AT-300069.html">HLIN...AT</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">IF</span></td>
-      <td></td>
 <td class="tokens"><code>$60</code></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/INPUT-300064.html">INPUT</a></td>
-      <td></td>
 <td class="tokens"><code>$52</code> <small>first a string variable</small><br><code>$53</code> <small>with a prompt</small><br><code>$54</code> <small>first a numeric variable</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">LEN(</span></td>
-      <td></td>
 <td class="tokens"><code>$3B</code></td><td><a href="../entries/LEN-300028.html">LEN</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LET-300009.html">LET</a></td>
-      <td></td>
 <td class="tokens"><code>$5E</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LIST-300001.html">LIST</a></td>
-      <td></td>
 <td class="tokens"><code>$04</code> <small>with line numbers</small><br><code>$06</code> <small>no argument</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LOMEM-300072.html">LOMEM</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$3E</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LOMEM-300008.html">LOMEM=</a></td>
-      <td></td>
 <td class="tokens"><code>$11</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/MOD-300033.html">MOD</a></td>
-      <td></td>
 <td class="tokens"><code>$1F</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEXT-300019.html">NEXT</a></td>
-      <td></td>
 <td class="tokens"><code>$59</code></td><td>FOR...NEXT loop <small>(close)</small></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NOT-300044.html">NOT</a></td>
-      <td></td>
 <td class="tokens"><code>$37</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/OFF-300047.html">OFF</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$0F</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/OR-300043.html">OR</a></td>
-      <td></td>
 <td class="tokens"><code>$1E</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PEEK-300061.html">PEEK</a></td>
-      <td></td>
 <td class="tokens"><code>$2E</code></td><td></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PLOT-300049.html">PLOT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$67</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/POKE-300063.html">POKE</a></td>
-      <td></td>
 <td class="tokens"><code>$64</code></td><td></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PRINT-300010.html">PRINT</a></td>
-      <td></td>
 <td class="tokens"><code>$61</code> <small>first item a string</small><br><code>$62</code> <small>first item a number</small><br><code>$63</code> <small>no items</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/REM-300015.html">REM</a></td>
-      <td></td>
 <td class="tokens"><code>$5D</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RETURN-300021.html">RETURN</a></td>
-      <td></td>
 <td class="tokens"><code>$5B</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RND-300027.html">RND</a></td>
-      <td></td>
 <td class="tokens"><code>$2F</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RNDX-300066.html">RNDX</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$33</code></td><td></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RUN-300002.html">RUN</a></td>
-      <td></td>
 <td class="tokens"><code>$07</code> <small>with a line number</small><br><code>$08</code> <small>no argument</small></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SCR-300004.html">SCR</a></td>
-      <td></td>
 <td class="tokens"><code>$0B</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SGN-300062.html">SGN</a></td>
-      <td></td>
 <td class="tokens"><code>$30</code></td><td></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><span class="kw">STEP</span></td>
-      <td></td>
 <td class="tokens"><code>$58</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TAB-300011.html">TAB</a></td>
-      <td></td>
 <td class="tokens"><code>$50</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td></td>
 <td class="tokens"><code>$24</code> <small>line number</small><br><code>$25</code> <small>statement</small></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><span class="kw">TO</span></td>
-      <td></td>
 <td class="tokens"><code>$57</code></td><td></td>
 <td class="layer"><code>APPLE1_D_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/USR-300053.html">USR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
-      <td></td>
 <td class="tokens"><code>$32</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/caret-300034.html">^</a></td>
-      <td></td>
 <td class="tokens"><code>$20</code></td><td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
@@ -1127,40 +1092,56 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
-      <td><a class="op" href="../entries/caret-300034.html">^</a></td>
-      <td class="num">7</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>unary plus</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>negation</small><span class="sep"> </span><a class="op" href="../entries/NOT-300044.html">NOT</a></td>
-      <td class="num">6</td>
-      <td></td></tr>
-  <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-300031.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-300032.html">/</a><span class="sep"> </span><a class="op" href="../entries/MOD-300033.html">MOD</a></td>
-      <td class="num">5</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>addition</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>subtraction</small></td>
-      <td class="num">4</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">5</td>
-      <td><a class="op" href="../entries/eq-300035.html">=</a><span class="sep"> </span><a class="op" href="../entries/hash-300036.html">#</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-300037.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-300038.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/gt-300039.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-300040.html">&lt;=</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-300041.html">&gt;=</a></td>
-      <td class="num">3</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">6</td>
-      <td><a class="op" href="../entries/AND-300042.html">AND</a></td>
-      <td class="num">2</td>
-      <td>left to right</td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Grouping</td>
+      <td><span class="gap"><code>( )</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
   <tr><td class="num">7</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/caret-300034.html">^</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">6</td>
+      <td>Unary arithmetic</td>
+      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>unary plus</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>negation</small></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">6</td>
+      <td>Logical</td>
+      <td><a class="op" href="../entries/NOT-300044.html">NOT</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">5</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/star-300031.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-300032.html">/</a><span class="sep"> </span><a class="op" href="../entries/MOD-300033.html">MOD</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">4</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>addition</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>subtraction</small></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">3</td>
+      <td>Relational</td>
+      <td><a class="op" href="../entries/eq-300035.html">=</a><span class="sep"> </span><a class="op" href="../entries/hash-300036.html">#</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-300037.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-300038.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/gt-300039.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-300040.html">&lt;=</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-300041.html">&gt;=</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">2</td>
+      <td>Logical</td>
+      <td><a class="op" href="../entries/AND-300042.html">AND</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">1</td>
+      <td>Logical</td>
       <td><a class="op" href="../entries/OR-300043.html">OR</a></td>
-      <td class="num">1</td>
-      <td>left to right</td></tr>
+      <td><span class="gap">not recorded</span></td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -1331,61 +1312,83 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part.</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">18 errors, 2 not raised by any recorded entry.</p>
+<div class="md"><p>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part. No statement traps errors (INFERRED from the list of statements <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr id="err-BAD_BRANCH"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD BRANCH ERR</code></td><td>An attempt to branch to a non-existent line number <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-BAD_NEXT"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD NEXT ERR</code></td><td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-BAD_RETURN"><td class="num"></td>
-      <td class="nowrap"><code>*** BAD RETURN ERR</code></td><td>An attempt to execute more RETURNs than previously executed GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-DIM"><td class="num"></td>
-      <td class="nowrap"><code>*** DIM ERR</code></td><td>An attempt to dimension a string or array that has been previously dimensioned <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-GT_255"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;255 ERR</code></td><td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-GT_32767"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;32767 ERR</code></td><td>A value entered or calculated was less than -32767 or greater than 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-GT_8_FORS"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;8 FORS ERR</code></td><td>More than 8 nested FOR loops <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-GT_8_GOSUBS"><td class="num"></td>
-      <td class="nowrap"><code>*** &gt;8 GOSUBS ERR</code></td><td>More than 8 nested GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-MEM_FULL"><td class="num"></td>
-      <td class="nowrap"><code>*** MEM FULL ERR</code></td><td>The memory needed for the program has exceeded the memory allotted <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-NO_END"><td class="num"></td>
-      <td class="nowrap"><code>*** END ERR</code></td><td>The last statement executed was not an END <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> The message table still holds NO END, but the code enters it three characters later (LDY #$34 at $E89E): END ERR, as in the manual (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
-  <tr id="err-RANGE"><td class="num"></td>
-      <td class="nowrap"><code>*** RANGE ERR</code></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-RETYPE_LINE"><td class="num"></td>
-      <td class="nowrap"><code>RETYPE LINE</code></td><td>Illegal data typed in answer to an INPUT: the message asks for the item to be typed again <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> Not in C, whose numeric INPUT does not work.</td></tr>
-  <tr id="err-STOPPED"><td class="num"></td>
-      <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2.</span></a> The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td></tr>
-  <tr id="err-STRING"><td class="num"></td>
-      <td class="nowrap"><code>*** STRING ERR</code></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(start) = ... with start beyond the length plus one: INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
-  <tr id="err-STR_OVFL"><td class="num"></td>
-      <td class="nowrap"><code>*** STR OVFL ERR</code></td><td>The number of characters assigned to a string exceeded the dimensioned value <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-SYNTAX"><td class="num"></td>
-      <td class="nowrap"><code>*** SYNTAX ERR</code></td><td>A syntactic or typing error <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td></tr>
-  <tr id="err-TOO_LONG"><td class="num"></td>
-      <td class="nowrap"><code>*** TOO LONG ERR</code></td><td>The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td></tr>
-  <tr id="err-TOO_MANY_PARENS"><td class="num"></td>
-      <td class="nowrap"><code>*** TOO MANY PARENS ERR</code></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td></tr>
+  <tr id="err-GT_255"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;255</code></td><td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/COLOR-300048.html">COLOR=</a>, <a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/HLIN-AT-300069.html">HLIN...AT</a>, <a href="../entries/PLOT-300049.html">PLOT</a>, <a href="../entries/POKE-300063.html">POKE</a></td>
+<td class="layer"><code>APPLE1_D_layer</code></td></tr>
+  <tr id="err-GT_32767"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;32767</code></td><td>A value entered or calculated was less than -32767 or greater than 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><details><summary>42 entries</summary><a href="../entries/hash-300036.html">#</a>, <a href="../entries/lparen-rparen-300045.html">( )</a>, <a href="../entries/star-300031.html">*</a>, <a href="../entries/plus-300029.html">+</a>, <a href="../entries/minus-300030.html">-</a>, <a href="../entries/slash-300032.html">/</a>, <a href="../entries/lt-300038.html">&lt;</a>, <a href="../entries/lt-eq-300040.html">&lt;=</a>, <a href="../entries/lt-gt-300037.html">&lt;&gt;</a>, <a href="../entries/eq-300035.html">=</a>, <a href="../entries/gt-300039.html">&gt;</a>, <a href="../entries/gt-eq-300041.html">&gt;=</a>, <a href="../entries/ABS-300024.html">ABS</a>, <a href="../entries/AND-300042.html">AND</a>, <a href="../entries/AUTO-300006.html">AUTO</a>, <a href="../entries/CALL-300017.html">CALL</a>, <a href="../entries/COLOR-300048.html">COLOR=</a>, <a href="../entries/DEL-300003.html">DEL</a>, <a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a>, <a href="../entries/GOSUB-300020.html">GOSUB</a>, <a href="../entries/GOTO-300013.html">GOTO</a>, <a href="../entries/HIMEM-300007.html">HIMEM=</a>, <a href="../entries/HLIN-AT-300069.html">HLIN...AT</a>, <a href="../entries/IF-THEN-300012.html">IF...THEN</a>, <a href="../entries/LET-300009.html">LET</a>, <a href="../entries/LIST-300001.html">LIST</a>, <a href="../entries/LOMEM-300008.html">LOMEM=</a>, <a href="../entries/MOD-300033.html">MOD</a>, <a href="../entries/NOT-300044.html">NOT</a>, <a href="../entries/OR-300043.html">OR</a>, <a href="../entries/PEEK-300061.html">PEEK</a>, <a href="../entries/PLOT-300049.html">PLOT</a>, <a href="../entries/POKE-300063.html">POKE</a>, <a href="../entries/PRINT-300010.html">PRINT</a>, <a href="../entries/RND-300027.html">RND</a>, <a href="../entries/RUN-300002.html">RUN</a>, <a href="../entries/SGN-300062.html">SGN</a>, <a href="../entries/Substring-300046.html">Substring</a>, <a href="../entries/TAB-300011.html">TAB</a>, <a href="../entries/USR-300053.html">USR</a>, <a href="../entries/caret-300034.html">^</a></details></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-GT_8_FORS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 FORS</code></td><td>More than 8 nested FOR loops <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-GT_8_GOSUBS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 GOSUBS</code></td><td>More than 8 nested GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/GOSUB-300020.html">GOSUB</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-BAD_BRANCH"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD BRANCH</code></td><td>An attempt to branch to a non-existent line number <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/GOSUB-300020.html">GOSUB</a>, <a href="../entries/GOTO-300013.html">GOTO</a>, <a href="../entries/IF-THEN-300012.html">IF...THEN</a>, <a href="../entries/RUN-300002.html">RUN</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-BAD_NEXT"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD NEXT</code></td><td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/NEXT-300019.html">NEXT</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-BAD_RETURN"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD RETURN</code></td><td>An attempt to execute more RETURNs than previously executed GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/RETURN-300021.html">RETURN</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-DIM"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>DIM</code></td><td>An attempt to dimension a string or array that has been previously dimensioned <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/DIM-300014.html">DIM</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-NO_END"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>END</code></td><td>The last statement executed was not an END <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> The message table still holds NO END, but the code enters it three characters later (LDY #$34 at $E89E): END ERR, as in the manual (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td><a href="../entries/END-300023.html">END</a></td>
+<td class="layer"><code>APPLE1_D_layer</code></td></tr>
+  <tr id="err-MEM_FULL"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>MEM FULL</code></td><td>The memory needed for the program has exceeded the memory allotted <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/DIM-300014.html">DIM</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-RANGE"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>RANGE</code></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/HLIN-AT-300069.html">HLIN...AT</a>, <a href="../entries/INPUT-300064.html">INPUT</a>, <a href="../entries/LOMEM-300008.html">LOMEM=</a>, <a href="../entries/PLOT-300049.html">PLOT</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-RETYPE_LINE"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>RETYPE LINE</code></td><td>Illegal data typed in answer to an INPUT: the message asks for the item to be typed again <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> Not in C, whose numeric INPUT does not work.</td>
+      <td><a href="../entries/INPUT-300064.html">INPUT</a></td>
+<td class="layer"><code>APPLE1_D_layer</code></td></tr>
+  <tr id="err-STOPPED"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2.</span></a> The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-STR_OVFL"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STR OVFL</code></td><td>The number of characters assigned to a string exceeded the dimensioned value <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/LET-300009.html">LET</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-STRING"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STRING</code></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(start) = ... with start beyond the length plus one: INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td><a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/LET-300009.html">LET</a>, <a href="../entries/Substring-300046.html">Substring</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-SYNTAX"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>SYNTAX</code></td><td>A syntactic or typing error <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a></td>
+      <td><a href="../entries/AUTO-300006.html">AUTO</a>, <a href="../entries/DEL-300003.html">DEL</a>, <a href="../entries/LIST-300001.html">LIST</a>, <a href="../entries/RUN-300002.html">RUN</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-TOO_LONG"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO LONG</code></td><td>The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td>
+      <td><a href="../entries/lparen-rparen-300045.html">( )</a></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
+  <tr id="err-TOO_MANY_PARENS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MANY PARENS</code></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>7 not entered yet. 21 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 29 entered, 7 not entered. 21 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><th colspan="4">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="4">Program lines and statements <small>(4 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
@@ -1393,168 +1396,168 @@
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></a> ("Implied LET").</td>
+      <td>Optional <span class="tag warning">to verify</span></td>
+      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><code>127 characters</code> <span class="tag warning">to verify</span></td>
-      <td>The line, line number included, is typed into the buffer at $0200 and the routine at $E280-$E2AF stores each character at $0200,Y: when the 128th character would be stored the index reaches $80 and the line is cancelled (a message is printed, as for ESC) (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>; same routine in the six listings; not tested; the page of the listing is not stated). The line number is counted: it is typed as part of the line.</td>
+      <td>127 characters <span class="tag warning">to verify</span></td>
+      <td>The line number is counted; the line is cancelled when the 128th character is typed (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>: same routine in the six listings; not tested).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Truth values</th></tr>
+  <tr class="sec"><th colspan="4">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a> NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td>AND, OR and NOT give 0 or 1 (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
       <td><code>0</code> <span class="tag warning">to verify</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>NONZERO</code> <span class="tag warning">to verify</span></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>: the statement after THEN is executed if the value is one; zero stops it.</td>
+      <td>NONZERO <span class="tag warning">to verify</span></td>
+      <td>The statement after THEN is executed if the value is one; zero stops it. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Numbers</th></tr>
+  <tr class="sec"><th colspan="4">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Truncation</code> <span class="tag warning">to verify</span></td>
-      <td>The only number is the integer: the quotient is truncated <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a> The direction for negative results was not tested.</td>
+      <td>Truncation <span class="tag warning">to verify</span></td>
+      <td>The direction for negative results was not tested. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">FOR loops</th></tr>
+  <tr class="sec"><th colspan="4">FOR loops <small>(6 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>Yes</code></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a> (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error.</td>
+      <td>Yes</td>
+      <td>STEP 0 gives an endless loop, with no error (emulator). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Required</code></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a> gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td>Required</td>
+      <td>NEXT I,J closes two loops. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11.</span></a> A NEXT with no variable is accepted but does not repeat the loop (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code></td>
+      <td>Once, at FOR</td>
       <td>The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code></td>
-      <td>Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. The test is made after the addition: FOR I=32767 TO 32767 gives &gt;32767 ERR at the NEXT.</td>
+      <td>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</td>
+      <td>Emulator: 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, 1 TO 0 runs the body once. The test follows the addition: FOR I=32767 TO 32767 gives &gt;32767 ERR at the NEXT.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td>A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><code>Opens a nested loop</code></td>
+      <td>Opens a nested loop</td>
       <td>A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, &gt;8 FORS ERR (emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Keyboard</th></tr>
+  <tr class="sec"><th colspan="4">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td>A plain ASCII keyboard: keywords are typed letter by letter.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Screen output</th></tr>
+  <tr class="sec"><th colspan="4">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>8 columns</code> <span class="tag warning">to verify</span></td>
-      <td>Five columns of eight characters <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a>; the comma moves to the next one.</td>
+      <td>8 columns <span class="tag warning">to verify</span></td>
+      <td>Five zones; the comma moves to the next one. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td>TAB n prints n spaces (modulo 256); it does not set tab stops.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Arrays</th></tr>
+  <tr class="sec"><th colspan="4">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6.</span></a> The element A(1) is the variable A.</td>
+      <td>Element 0 or a negative subscript is a RANGE ERR. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
-      <td>An array that was never dimensioned has one element: DIM is needed for more (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5</span></a> for DIM B(n)). Size 1.</td>
+      <td>Only above a size <span class="tag warning">to verify</span></td>
+      <td>A never dimensioned array has one element (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5</span></a>: DIM B(n) has one subscript.</td>
+      <td>DIM has one subscript. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Strings</th></tr>
+  <tr class="sec"><th colspan="4">Strings <small>(1 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>Declared</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A$(n) sets the maximum length, from 1 to 255 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>; the length varies up to it (LEN). Without DIM the maximum length is 0 according to the manual and 1 character in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> says a shorter source is padded with blanks: the code does not do it.</td>
+      <td>Declared <span class="tag warning">to verify</span></td>
+      <td>The length varies up to the maximum (LEN). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6.</span></a> Without DIM the maximum is 0 in the manual and 1 in the code (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The code does not pad a shorter source with blanks, as the manual says <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Subroutines</th></tr>
+  <tr class="sec"><th colspan="4">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>Yes</code></td>
-      <td>Up to 8 levels: the ninth gives &gt;8 GOSUBS ERR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (tested on the emulator).</td>
+      <td>Yes</td>
+      <td>Up to 8 levels. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>; tested on the emulator.</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td>A subroutine can call itself while the depth stays within 8 levels (emulator).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Operators</th></tr>
+  <tr class="sec"><th colspan="4">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>One token each</code> <span class="tag warning">to verify</span></td>
-      <td>&lt;= ($1A), &gt;= ($18) and &lt;&gt; ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson).</td>
+      <td>One token each <span class="tag warning">to verify</span></td>
+      <td>Tokens $1A, $18 and $1B; the same in C, D, Huston and Nelson (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>=&lt;, =&gt; and &gt;&lt; give *** SYNTAX ERR. A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted (&lt; =, &gt; =, &lt; &gt; work); a space inside the reversed forms does not help (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; the same in all four versions, not tested on a real machine).</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted; a space inside the reversed forms does not help (emulator, INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; not tested on a real machine).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Variable types</th></tr>
+  <tr class="sec"><th colspan="4">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>16-bit integer</code> <span class="tag warning">to verify</span></td>
-      <td>The only number type: a variable without the suffix $ is an integer from -32767 to 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></td>
+      <td>16-bit integer <span class="tag warning">to verify</span></td>
+      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4, 6.</span></a> No entry of the syntax table is a type declaration (checked in the keyword table <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>The suffix $ makes a string. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4, 6.</span></a> No keyword of the syntax table declares a type (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>There is one numeric type, the 16-bit integer.</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>: A and A(1) are the same variable.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4.</span></a></td>
 <td class="layer"><code>APPLE1_C_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">User functions</th></tr>
+  <tr class="sec"><th colspan="4">User functions <small>(0 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
@@ -3777,16 +3780,16 @@
       <td>Page 1: ten arrays of 8 bytes, $0120-$016F (frame n is byte n-1 of each array, the high bytes in the array 8 bytes after the low ones). The number of open loops is in the zero-page byte $FB.</td>
       <td class="num">10</td>
       <td>8 levels</td>
-      <td>*** &gt;8 FORS ERR</td>
-      <td>*** BAD NEXT ERR</td>
+      <td>&gt;8 FORS</td>
+      <td>BAD NEXT</td>
       <td>There is no loop stack in the 6502 sense: each part of the frame is a byte array indexed by the count of open loops. The loop variable is an ordinary numeric variable: the frame holds its address, not its value. FOR evaluates the start value, the limit and the step once, stores the limit and the step in the frame and opens a new frame even if the same variable already has one (the ninth open loop gives &gt;8 FORS ERR). NEXT looks for the frame of its variable from the innermost outwards and discards the frames above it; if there is none it gives BAD NEXT ERR. The body always runs at least once.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr id="cs-GOSUB"><td>Subroutine call</td>
       <td>fixed table</td>
       <td>Page 1: four arrays of 8 bytes, $0100-$011F (frame n is byte n-1 of each array, the high bytes 8 bytes after the low ones). The number of active subroutines is in the zero-page byte $FC.</td>
       <td class="num">4</td>
       <td>8 levels</td>
-      <td>*** &gt;8 GOSUBS ERR</td>
-      <td>*** BAD RETURN ERR</td>
+      <td>&gt;8 GOSUBS</td>
+      <td>BAD RETURN</td>
       <td>GOSUB saves the line and the statement that follow it and goes to the line; the ninth nested GOSUB gives &gt;8 GOSUBS ERR. RETURN restores the last frame, or gives BAD RETURN ERR when the count is 0. A subroutine can call itself within the 8 levels.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
@@ -3826,11 +3829,41 @@
 
 
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="editing-config" id="edit-LINE_ENTRY">
+<h3>Line entry: Line entry</h3>
+<p><small>Maximum line length: see the features. No editor: a line is corrected while it is typed and changed afterwards by typing it again.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td><kbd>SHIFT</kbd> + <kbd>Blank key</kbd></td>
+    <td>The key RUBOUT gives $FF and does not delete (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>; to verify on a keyboard with the key). <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>ESC</kbd></td>
+    <td> <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>End the line</td>
+    <td><kbd>RETURN</kbd></td>
+    <td> <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Automatic line numbers</td>
+    <td><a href="../entries/AUTO-300006.html">AUTO</a></td>
+    <td> <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>9</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table><h3>Line entry: Line editing</h3>
+<p><small>Editor: none: the line is retyped whole.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete a line</td>
+    <td><a href="../entries/DEL-300003.html">DEL</a></td>
+    <td> <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>10</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Delete a line</td>
+    <td>line number alone + RETURN</td>
+    <td>To verify: not tested. <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
+</table></div>
 </div>
 </dialog>
+
 
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -4008,7 +4041,7 @@
       <td></td></tr>
   <tr><td rowspan="2">Error messages</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part.</td></tr>
+      <td>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part. No statement traps errors (INFERRED from the list of statements <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</td></tr>
   <tr>      <td><code>APPLE1_D_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -4068,8 +4101,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

@@ -37,8 +37,8 @@ def category_id(cat):
 def usage_mode(e, explicit=None):
     """entry.usage_mode: an explicit value, else DIRECT for the entries written as COMMAND, else not known."""
     return explicit or e.get("usage") or ("DIRECT" if e["cat"] == "COMMAND" else None)
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 
 # ---------------------------------------------------------------------
 # Dialect identity
@@ -183,29 +183,28 @@ FEATURES = [
     ("FOR_VARIABLE_CHANGEABLE", "Yes", True, None),
     ("MODAL_KEYBOARD", "Yes", True,
      "With the K cursor a key enters the whole keyword; functions are typed letter by letter."),
-    ("TAB_ZONE_WIDTH", "8 columns", True, "4 zones on the 32-column screen."),
+    ("TAB_ZONE_WIDTH", "8 columns", True, None),
     ("VARIABLE_TAB_STOPS", "No", True, None),
-    ("ARRAY_BASE", "0", True, "`DIM A(n)` creates the elements A(0) to A(n)."),
-    ("DIM_REQUIREMENT", "Always", False, "An array must be declared with DIM before use. [1]"),
-    ("MAX_ARRAY_DIMENSIONS", "1", False, "Only one subscript. [1]"),
-    ("STRINGS_AS_ARRAYS", "No", False, "A string has no elements to index and no slicing."),
+    ("ARRAY_BASE", "0", True, None),
+    ("DIM_REQUIREMENT", "Always", False, None),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, None),
+    ("STRINGS_AS_ARRAYS", "No", False, None),
     ("SHARED_NAME_SPACE", "No", False, "An array can have the same name as a variable: they are different variables."),
-    ("STRING_STORAGE", "Dynamic", False, "Strings of any length, the empty string included; no DIM for strings."),
-    ("STRING_TERMINATOR", "Code 1", False, "The character with code 1 ends a string variable in memory; "
-     "the empty string is just the terminator (ROM listing [2], inferred on an emulator)."),
-    ("FOR_STEP", "No", True, "The counter always increases by 1."),
-    ("NEXT_VARIABLE", "Required", True, "NEXT without a variable is a syntax error."),
+    ("STRING_STORAGE", "Dynamic", False, "The empty string is allowed; there is no DIM for strings."),
+    ("STRING_TERMINATOR", "Code 1", False, "The empty string is just the terminator. [2]"),
+    ("FOR_STEP", "No", True, None),
+    ("NEXT_VARIABLE", "Required", True, None),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, "The limit is stored in the loop variable when FOR runs."),
     ("FOR_VALUE_AFTER_LOOP", "Limit + 1", True, None),
     ("FOR_NESTING_CHECK", "No", True, "NEXT looks only at the variable it names; the nesting of loops is not checked."),
     ("FOR_REENTRY", "Restarts the loop", True, "A second FOR on the same letter rewrites the same variable (value, limit and line)."),
     ("GOSUB_NESTING", "Yes", True, None),
     ("GOSUB_RECURSION", "Yes", True, None),
-    ("RELATIONAL_COMPOUND", "None", False, "Only =, > and < exist: there is no <=, >= or <> (ROM keyword and operator tables [2])."),
+    ("RELATIONAL_COMPOUND", "None", False, "Only `=`, `>` and `<` exist. [2]"),
     ("RELATIONAL_REVERSED", "Not applicable", False, None),
-    ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False, "The only numeric type: integers from -32768 to 32767."),
+    ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False, None),
     ("TYPE_DECLARATION", "None", False, None),
-    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
 ]
 
 # Loops and subroutines in memory (ROM listing [2]: FOR L08C4, NEXT L08F9, GOSUB L0943, RETURN L0965).
@@ -267,6 +266,7 @@ ERROR_RULES = [
     ("PARAMETER_KIND", "ARRAY_ELEMENT", "SUBSCRIPT_OUT_OF_RANGE",
      "Subscript out of range, or an error while computing it.", True),
     ("OPERATOR_CLASS", "ARITHMETIC", "OVERFLOW", "The result is outside the range from -32768 to 32767.", True),
+    ("OPERATOR_CLASS", "UNARY_ARITHMETIC", "OVERFLOW", "The result is outside the range from -32768 to 32767.", True),
 ]
 
 
@@ -309,15 +309,15 @@ KEYWORDS = [
                 "10 PRINT \"ABC\" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual "
                 "lists $D4. $01 is not printable; the printable quote is code $D4."),
     ("THEN", "D5", None), ("TO", "D6", None),
-    (";", "D7", "Symbol: code used in the program."), (",", "D8", "Symbol: code used in the program."),
-    (")", "D9", "Symbol: code used in the program (on screen 17)."),
-    ("(", "DA", "Symbol: code used in the program (on screen 16)."),
-    ("NOT", "DB", None), ("-", "DC", "Code used in the program (on screen 18)."),
-    ("+", "DD", "Code used in the program (on screen 19)."),
-    ("*", "DE", "Code used in the program (on screen 20)."),
-    ("/", "DF", "Code used in the program (on screen 21)."),
+    (";", "D7", None), (",", "D8", None),
+    (")", "D9", None),
+    ("(", "DA", None),
+    ("NOT", "DB", None), ("-", "DC", None),
+    ("+", "DD", None),
+    ("*", "DE", None),
+    ("/", "DF", None),
     ("AND", "E0", None), ("OR", "E1", None), ("**", "E2", "Multi-character operator reduced to a single code."),
-    ("=", "E3", "Code used in the program (on screen 22)."),
+    ("=", "E3", None),
     (">", "E4", "Appendix II of the manual swaps > and <. [3]"),
     ("<", "E5", "Appendix II of the manual swaps > and <. [3]"),
     ("LIST", "E6", None), ("RETURN", "E7", None), ("CLS", "E8", None), ("DIM", "E9", None),
@@ -327,38 +327,19 @@ KEYWORDS = [
     ("CONTINUE", "F9", None), ("IF", "FA", None), ("GO SUB", "FB", None), ("LOAD", "FC", None),
     ("CLEAR", "FD", None), ("REM", "FE", None),
     # Functions: no token, typed letter by letter
-    ("ABS", None, "Function: typed letter by letter, it has no token."),
-    ("CHR$", None, "Function: typed letter by letter, it has no token."),
-    ("CODE", None, "Function: typed letter by letter, it has no token."),
-    ("PEEK", None, "Function: typed letter by letter, it has no token."),
-    ("RND", None, "Function: typed letter by letter, it has no token."),
-    ("STR$", None, "Function: typed letter by letter, it has no token."),
-    ("TL$", None, "Function: typed letter by letter, it has no token."),
-    ("USR", None, "Function: typed letter by letter, it has no token."),
+    ("ABS", None, None),
+    ("CHR$", None, None),
+    ("CODE", None, None),
+    ("PEEK", None, None),
+    ("RND", None, None),
+    ("STR$", None, None),
+    ("TL$", None, None),
+    ("USR", None, None),
 ]
 
 
 # ---------------------------------------------------------------------
-# Abbreviations: the key combination that types each keyword (source [4]).
-# Single key = the main symbol of the key; modified key = "SHIFT + key".
-# Keywords not listed here have no abbreviation (empty string).
-# The keyboard shortens some legends: RET = RETURN, CONT = CONTINUE,
-# GOTO = GO TO, GOSUB = GO SUB, RAND = RANDOMISE.
-# ---------------------------------------------------------------------
-ABBREVIATIONS = {
-    # shifted keys
-    "NOT": "SHIFT + 1", "AND": "SHIFT + 2", "THEN": "SHIFT + 3", "TO": "SHIFT + 4",
-    '"': "SHIFT + Y", "(": "SHIFT + I", ")": "SHIFT + O", "*": "SHIFT + P",
-    "**": "SHIFT + H", "-": "SHIFT + J", "+": "SHIFT + K", "=": "SHIFT + L",
-    ";": "SHIFT + X", "/": "SHIFT + V", "OR": "SHIFT + B", "<": "SHIFT + N",
-    ">": "SHIFT + M", ",": "SHIFT + .",
-    # single keys
-    "NEW": "Q", "LOAD": "W", "SAVE": "E", "RUN": "R", "CONTINUE": "T", "REM": "Y",
-    "IF": "U", "INPUT": "I", "PRINT": "O",
-    "LIST": "A", "STOP": "S", "DIM": "D", "FOR": "F", "GO TO": "G", "POKE": "H",
-    "RANDOMISE": "J", "LET": "K",
-    "CLEAR": "X", "CLS": "C", "GO SUB": "V", "RETURN": "B", "NEXT": "N",
-}
+# Abbreviations (key sequences) are not stored: the rows of key_code, which carry the keyword, say which key types it (user decision 2026-12-20).
 
 
 # ---------------------------------------------------------------------
@@ -484,7 +465,7 @@ ZX80_NAMES.update({128 + i: "inverse graphic" for i in range(2, 12)})
 
 # In K mode the keyboard routine adds $C0 to the code of a letter key and, from $E6 up, enters the sum as a command token: the keys
 # Z, L, M and P give these four codes, which are not keywords (ROM listing [2], KEY-LINE and EDC-2; the keyword/key pairs of the
-# other letters agree with ABBREVIATIONS).
+# other letters agree with the key_code rows).
 KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key [[Z]])", 241: " (entered in K mode by the key [[L]])",
                        242: " (entered in K mode by the key [[M]])", 245: " (entered in K mode by the key [[P]])"}
 PRINTED_AS_QUESTION_MARK = set(range(64, 128)) | set(range(192, 212)) | {241, 242, 245, 255}
@@ -615,7 +596,7 @@ LAYER_TABLES = [
                                  "and the position in the matrix. The unshifted key codes of the other planes and the way a program "
                                  "can read the keys (the routine at $013F, or IN on port $FE) are not entered."),
     ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only: the ZX80 has no other loops or user functions. Read from the ROM listing [2]."),
-    ("ERRORS", "COMPLETE", "Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command)."),
+    ("ERRORS", "COMPLETE", "Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command). No statement traps errors (INFERRED from the list of statements). [1]"),
     ("OPERATOR_PRECEDENCE", "COMPLETE", None),
     ("VARIABLE_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (FOR, NEXT, DIM, LOOK-VARS, NEXT-ONE)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "Checked against the ROM listing [2] on 2026-11-28 (MAIN-ADD, LINE-ADDR, NEXT-ONE)."),
@@ -918,7 +899,7 @@ ENTRIES = [
         F(binary("**"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_POWER", "FULL", None)], orig=None, assoc=LEFT, prec=10, op="ARITHMETIC", ret=("INT16", None, None))]),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
         F(S(K("-"), P("operand", att=True)), {"operand": dict(descr="Operand of a unary operator.")},
-          [("OP_NEG", "FULL", None)], orig=None, prec=9, op="ARITHMETIC", title="Change of sign", ret=("INT16", None, None)),
+          [("OP_NEG", "FULL", None)], orig=None, assoc="NONE", prec=9, op="UNARY_ARITHMETIC", title="Change of sign", ret=("INT16", None, None)),
         F(binary("-"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")},
           [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=6, op="ARITHMETIC", title="Subtraction", ret=("INT16", None, None))]),
     E("*", "OPERATOR", "Multiplication.", [
@@ -950,7 +931,7 @@ OR_TABLE = ("Each bit of the result:\n\n"
 
 ENTRIES += [
     E("NOT", "OPERATOR", "Bitwise negation: NOT n is -n-1.", [
-        F(S(K("NOT"), P("operand")), {"operand": dict(descr="Operand of a unary operator.")}, [("OP_NOT", "FULL", "Bitwise")], orig=None, prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
+        F(S(K("NOT"), P("operand")), {"operand": dict(descr="Operand of a unary operator.")}, [("OP_NOT", "FULL", "Bitwise")], orig=None, assoc="NONE", prec=4, op="BITWISE", ret=("INT16", None, None))], notes=NOT_TABLE + BITWISE_NOTE),
     E("AND", "OPERATOR", "Bitwise conjunction.", [
         F(binary("AND"), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [("OP_AND", "FULL", "Bitwise")], orig=None, assoc=LEFT, prec=3, op="BITWISE", ret=("INT16", None, None))], notes=AND_TABLE + BITWISE_NOTE),
     E("OR", "OPERATOR", "Bitwise disjunction.", [
@@ -958,10 +939,10 @@ ENTRIES += [
     E("( )", "OPERATOR", "Parentheses: the expression inside is evaluated before what surrounds it.", [
         F(S(L("("), P("expression", "NUM_EXPR", att=True), L(")", att=True)),
           {"expression": dict(descr="Numeric expression to evaluate first.")},
-          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("INT16", None, None), title="Numeric expression"),
+          [("OP_GROUP", "FULL", None)], orig=None, assoc="NONE", op="GROUPING", ret=("INT16", None, None), title="Numeric expression"),
         F(S(L("("), P("expression", "STR_EXPR", att=True), L(")", att=True)),
           {"expression": dict(descr="String expression to evaluate first.")},
-          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("STRING", None, None), title="String expression")]),
+          [("OP_GROUP", "FULL", None)], orig=None, assoc="NONE", op="GROUPING", ret=("STRING", None, None), title="String expression")]),
 ]
 
 # ---------------------------------------------------------------------
@@ -1388,13 +1369,11 @@ def generate():
                                  cause=cause, verified=verified)))
     w("")
     keyword_id = {}
-    assert set(ABBREVIATIONS) <= {k[0] for k in KEYWORDS}, set(ABBREVIATIONS) - {k[0] for k in KEYWORDS}
     for i, (text, tok, notes) in enumerate(KEYWORDS, start=1):
         keyword_id[text] = i
         w(row("keyword", dict(id=i, layer_id=layer_id, text=text, notes=notes)))
         if tok:
             w(row("token", dict(keyword_id=i, hex_value=tok)))
-        w(row("abbreviation", dict(keyword_id=i, text=" + ".join("[[%s]]" % k for k in ABBREVIATIONS[text].split(" + ")) if text in ABBREVIATIONS else "")))
     for kr in zx80_key_rows(keyword_id):
         w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")

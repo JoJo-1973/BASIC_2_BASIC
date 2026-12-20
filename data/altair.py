@@ -33,8 +33,8 @@ ID = 400000                       # offset of every explicit id of this dialect
 # ---------------------------------------------------------------------
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 EVIDENCE = "INFERRED"             # every row of this file: read from the disassembly [1]
 
 # ---------------------------------------------------------------------
@@ -115,8 +115,7 @@ DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version=
                      "for 1.0 in particular they are not stated by the sources read.")
 LAYER = dict(id=ID + 1, code="ALTAIR_BASIC_1_0_core", name="Altair BASIC 1.0", kind="CORE",
              author="Micro-Soft", year=1975,
-             notes="Read from the disassembly of the curator's patched tape [1][2]; the patches touch only the console I/O "
-                   "and the start-up, not the language.")
+             notes="The first BASIC of the Altair 8800: numbers only, ON...GOTO, one-dimensional arrays.")
 MEDIUM = ("TAPE", "Paper tape, a raw memory dump without checksum loader (readme [2]).")
 
 # ---------------------------------------------------------------------
@@ -612,12 +611,12 @@ ENTRIES = [
       notes="Equal precedences are evaluated from left to right: 2^3^2 = 64. A unary minus applies to the operand before "
             "the power: -2^2 = 4. 0 to any power gives 0."),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=4, op="ARITHMETIC", title="Change of sign",
+        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=4, assoc="NONE", op="UNARY_ARITHMETIC", title="Change of sign",
           ret=FLOAT),
         F(binary("-"), {}, [("OP_SUB", "FULL", None)], assoc=LEFT, prec=1, op="ARITHMETIC", title="Subtraction", ret=FLOAT)],
       notes="The change of sign applies to the operand that follows, before any binary operator."),
     E("+", "OPERATOR", "Unary plus and addition.", [
-        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], prec=4, op="ARITHMETIC", title="Unary plus",
+        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], prec=4, assoc="NONE", op="UNARY_ARITHMETIC", title="Unary plus",
           ret=FLOAT),
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], assoc=LEFT, prec=1, op="ARITHMETIC", title="Addition", ret=FLOAT)]),
     E("*", "OPERATOR", "Multiplication.", [
@@ -626,7 +625,7 @@ ENTRIES = [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], assoc=LEFT, prec=2, op="ARITHMETIC", ret=FLOAT)]),
     E("( )", "OPERATOR", "Parentheses: the expression inside is evaluated first.", [
         F(S(L("("), P("e", att=True), L(")", att=True)), {"e": dict(descr="Numeric expression.")},
-          [("OP_GROUP", "FULL", None)], op="GROUPING", ret=FLOAT)]),
+          [("OP_GROUP", "FULL", None)], assoc="NONE", op="GROUPING", ret=FLOAT)]),
 ]
 for _op, _actions, _name in (("<", ["OP_LT", "OP_LE", "OP_NE"], "Less than"), ("=", ["OP_EQ", "OP_LE", "OP_GE"], "Equal"),
                              (">", ["OP_GT", "OP_GE", "OP_NE"], "Greater than")):
@@ -741,7 +740,7 @@ LAYER_TABLES = [
     ("ERRORS", "COMPLETE", "Printed as `?` + code + ` ERROR IN ` + line number after a new line, e.g. {{?SN ERROR IN 10}} "
                            "(table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 "
                            "(INFERRED). Every code is raised somewhere in the code; the descriptions come from the "
-                           "conditions, not from a manual."),
+                           "conditions, not from a manual. No statement traps errors (INFERRED from the list of statements)."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal "
                                         "precedences from left to right; the unary minus applies to its operand first. "
                                         "Relational signs only in IF."),
@@ -935,7 +934,7 @@ L1 = dict(
     memory_areas=MEMORY_AREAS, memory_pointers=MEMORY_POINTERS, pointer_removes=[],
     program_layout=[(k, *f) for k, f in enumerate(PROGRAM_LAYOUT, start=1)],
     tables=LAYER_TABLES, machine_tables=MACHINE_TABLES, editor=EDITOR,
-    errors=[(c, n, f"?{c} ERROR IN n", d) for c, n, d in ERRORS], error_removes=[], error_rules=ERROR_RULES,
+    errors=[(c, n, c, d) for c, n, d in ERRORS], error_removes=[], error_rules=ERROR_RULES,
     control_structures=CONTROL_STRUCTURES, features=FEATURES,
     keywords=KEYWORDS, keyword_removes=[], keyword_note=KEYWORD_TABLE_NOTE,
     entries=ENTRIES, entry_errors=ENTRY_ERRORS, examples=EXAMPLES, structures=STRUCTURES,
@@ -944,6 +943,61 @@ DIALECTS = [(DIALECT, [LAYER])]
 
 
 # ---------------------------------------------------------------------
+# Notes of the characteristics (A34, G15, A26): they do not repeat the value; the reference follows the full stop.
+L1C, L2C = "ALTAIR_BASIC_1_0_core", "ALTAIR_BASIC_2_0_8K_layer"
+FEAT_NOTES = {
+    (L1C, "LINE_NUMBERS"): "A larger number gives SN. Whether line 0 behaves like the others is da verificare. [1]",
+    (L1C, "DEFAULT_NUMERIC_TYPE"): None,
+    (L1C, "TYPE_DECLARATION"): None,
+    (L1C, "MIXED_NUMERIC_MODES"): None,
+    (L1C, "STATEMENT_SEPARATOR"): None,
+    (L1C, "LET"): None,
+    (L1C, "TRUE_VALUE"): "Relational signs work only in IF; a comparison has no value of its own. [1]",
+    (L1C, "FALSE_VALUE"): None,
+    (L1C, "RELATIONAL_COMPOUND"): "`<=`, `>=` and `<>` are read as two tokens whose bit masks are combined (table at 004EH). [1]",
+    (L1C, "RELATIONAL_REVERSED"): "`=<`, `=>` and `><` give the same masks as the normal forms. Blanks between the signs "
+                                  "are accepted, a repeated sign counts once (`<<` is `<`) and `<=>` is always true. [1]",
+    (L1C, "INTEGER_CONVERSION"): "INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index. [1]",
+    (L1C, "FOR_RUNS_ONCE"): None,
+    (L1C, "FOR_VARIABLE_CHANGEABLE"): "NEXT adds the step to the current value of the variable. [1]",
+    (L1C, "TAB_ZONE_WIDTH"): "The terminal line is broken at column 70. [1]",
+    (L1C, "ARRAY_BASE"): "DIM A(n) creates A(0) to A(n). [1]",
+    (L1C, "STRING_STORAGE"): "Strings exist only as literals in PRINT. [1]",
+    (L1C, "STRING_TERMINATOR"): None,
+    (L1C, "DIM_REQUIREMENT"): "Up to 11 elements (0 to 10) exist without DIM. [1]",
+    (L1C, "MAX_ARRAY_DIMENSIONS"): None,
+    (L1C, "STRINGS_AS_ARRAYS"): None,
+    (L1C, "SHARED_NAME_SPACE"): "Arrays and simple variables with the same name are separate. [1]",
+    (L1C, "LINE_MAX_CHARS"): "The line number is counted. The 70th character cancels the line and starts a new one. [1]",
+    (L1C, "FOR_STEP"): "A negative step is allowed. STEP 0 ends the loop only when the variable equals the limit. [1]",
+    (L1C, "NEXT_VARIABLE"): "NEXT without a variable closes the innermost loop. [1]",
+    (L1C, "FOR_LIMIT_EVALUATED"): None,
+    (L1C, "FOR_VALUE_AFTER_LOOP"): "FOR I=1 TO 10 leaves I = 11. [1]",
+    (L1C, "FOR_NESTING_CHECK"): "NEXT checks only the top frame: NF if it is not a FOR frame, FN if its variable is not the one "
+                               "named. [1]",
+    (L1C, "FOR_REENTRY"): "FOR does not look for an open loop on the same variable. [1]",
+    (L1C, "GOSUB_NESTING"): "Only memory limits the depth. [1]",
+    (L1C, "GOSUB_RECURSION"): None,
+    (L2C, "LINE_NUMBERS"): "A larger number gives SN. [6]",
+    (L2C, "TRUE_VALUE"): None,
+    (L2C, "TRUTH_TEST"): "AND, OR and NOT work bit by bit on 16-bit integers. [6]",
+    (L2C, "STRING_STORAGE"): "The length is from 0 to 255. The string space is set at cold start ({{STRING SPACE}}, 200 bytes by "
+                             "default) and is compacted when it is full. [6]",
+    (L2C, "STRING_TERMINATOR"): None,
+    (L2C, "MAX_ARRAY_DIMENSIONS"): "The number of dimensions is kept in one byte; no other limit seen in the code. [6]",
+    (L2C, "STRINGS_AS_ARRAYS"): None,
+    (L2C, "SHARED_NAME_SPACE"): "Arrays and simple variables with the same name are separate. Whether a user function and a "
+                                "variable share a slot is da verificare. [6]",
+    (L2C, "FORMAL_PARAMETER_SCOPE"): None,
+    (L2C, "LINE_MAX_CHARS"): "The line number is counted. From the 72nd character on the bell rings and the character is not "
+                             "stored. [6]",
+    (L2C, "FOR_NESTING_CHECK"): "NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if "
+                                "there is none. [6]",
+    (L2C, "FOR_REENTRY"): "FOR removes an open loop on the same variable, with everything above it, before pushing the new "
+                          "frame. [6]",
+    (L2C, "TAB_ZONE_WIDTH"): "A comma past column 56 starts a new line; the terminal line is 72 columns. [6]",
+}
+
 # Rules of the site (docs/site: A7, A8, A14, A16, A17), applied when the entries are written
 # ---------------------------------------------------------------------
 # A8: formulaic parameter names and descriptions (docs/schema/formulaic-parameters.md, 2026-12-13).
@@ -1296,6 +1350,7 @@ def gen_layer(spec, st, counter, w):
             w(row("control_structure_field", dict(control_structure_id=cid, position=k, name=fname, offset=off, size=size,
                                                   byte_order=order, description=fdescr, evidence=EVIDENCE)))
     for code, value, verified, notes in spec["features"]:
+        notes = FEAT_NOTES.get((spec["layer"]["code"], code), notes)
         old = code in st["features"]
         w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id) "
           f"SELECT {lid}, k.id, {q(value)}, {q(verified)}, {q(notes)}, {q('REPLACE' if old else 'ADD')}, "
@@ -1485,9 +1540,7 @@ DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", vers
                       "multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).")
 LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair BASIC 2.0 (8K)", kind="LAYER",
               author="Micro-Soft", year=1975,
-              notes="Differences from 1.0, read from the disassembly of the 8K 2.0 tape [6][7]. The interpreter was "
-                    "rewritten: every token changes (80H + index instead of 80H + 2 * index), so every keyword is "
-                    "replaced.")
+              notes="Adds strings, DEF FN, multi-dimensional arrays and ON...GOSUB; the tokens are renumbered.")
 MEDIUM2 = ("TAPE", "Paper tape in the MITS checksum format, loaded by the bootstrap and the checksum loader; the readme "
                    "also mentions the 88-ACR cassette interface [7].")
 
@@ -1688,6 +1741,14 @@ ERRORS2 = [
     ("CN", 0x20, "CONT when the program cannot be continued (after an error, an edit or NEW)."),
     ("UF", 0x22, "FN of a function that has not been defined."),
 ]
+# Messages that are not in the table of codes: printed by their own routines, so the program cannot trap them (A37).
+ERRORS2_EXTRA = [
+    ("BREAK", None, "BREAK", "CTRL-C or STOP: the program stops and {{BREAK IN n}} is printed.", 0),
+    ("REDO FROM START", None, "REDO FROM START", "INPUT of a value that is not a number: the whole INPUT is asked again.", 0),
+    ("EXTRA IGNORED", None, "EXTRA IGNORED", "INPUT with more values than variables: the extra values are dropped and the program goes on.", 0),
+]
+ERRORS2_ALL = [(c, n, c, d) for c, n, d in ERRORS2] + [(c, n, m, d) for c, n, m, d, _ in ERRORS2_EXTRA]
+# No statement of either version traps errors, so every error keeps trappable = 1 (user, 2026-12-20).
 ERROR_REMOVES2 = ["OC", "FN", "NP"]
 ERROR_RULES2 = [
     ("PARAMETER_KIND", "NUM_EXPR", "OM", "A variable or array met for the first time is created and there is no room.", False),
@@ -1955,13 +2016,13 @@ ENTRIES2 = [
       diff="The unary minus now comes after the power: -2^2 = -4 (1.0: 4).",
       notes="Precedence byte 7FH; equal precedences from left to right."),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=7, op="ARITHMETIC", title="Change of sign",
+        F(S(K("-"), P("a", att=True)), {}, [("OP_NEG", "FULL", None)], prec=7, assoc="NONE", op="UNARY_ARITHMETIC", title="Change of sign",
           ret=FLOAT),
         F(binary("-"), {}, [("OP_SUB", "FULL", None)], assoc=LEFT, prec=5, op="ARITHMETIC", title="Subtraction", ret=FLOAT)],
       diff="The change of sign has precedence 7DH: below the power, above * and /.",
       notes="Precedence bytes: change of sign 7DH, subtraction 79H."),
     E("+", "OPERATOR", "Unary plus, addition and joining of strings.", [
-        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], op="ARITHMETIC", title="Unary plus", ret=FLOAT),
+        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], assoc="NONE", op="UNARY_ARITHMETIC", title="Unary plus", ret=FLOAT),
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], assoc=LEFT, prec=5, op="ARITHMETIC", title="Addition", ret=FLOAT),
         F(S(P("a", "STR_EXPR"), K("+"), P("b", "STR_EXPR")), {}, [("STR_CONCAT", "FULL", None)], assoc=LEFT, prec=5,
           op="STRING", title="Joining strings", ret=STRF)],
@@ -1973,7 +2034,7 @@ ENTRIES2 = [
         F(binary("/"), {}, [("OP_DIV", "FULL", None)], assoc=LEFT, prec=6, op="ARITHMETIC", ret=FLOAT)],
       diff="Same operation; precedence renumbered for the new operators (byte 7BH).", notes="Precedence byte 7BH."),
     E("NOT", "OPERATOR", "Bitwise complement of a 16-bit integer.", [
-        F(S(K("NOT"), P("a")), {}, [("OP_NOT", "FULL", "Bit by bit: NOT 0 = -1")], prec=3, op="BITWISE", ret=FLOAT)],
+        F(S(K("NOT"), P("a")), {}, [("OP_NOT", "FULL", "Bit by bit: NOT 0 = -1")], assoc="NONE", prec=3, op="BITWISE", ret=FLOAT)],
       notes="The operand is converted to an integer from -32768 to 32767 (FC otherwise); precedence byte 5AH."),
     E("AND", "OPERATOR", "Bitwise AND of two 16-bit integers.", [
         F(binary("AND"), {}, [("OP_AND", "FULL", "Bit by bit")], assoc=LEFT, prec=2, op="BITWISE", ret=FLOAT)],
@@ -1997,7 +2058,9 @@ for _op, _act, _sact, _name in (("<", ["OP_LT", "OP_LE", "OP_NE"], ["OP_STR_LT",
 
 ENTRY_ERRORS2 = {
     "CONT": [EE("CN", "Nothing to continue: after an error, an edit of the program, NEW or CLEAR.")],
-    "INPUT": [EE("ID", "INPUT in direct mode."), EE("OM", "No room for a new variable.")],
+    "INPUT": [EE("ID", "INPUT in direct mode."), EE("OM", "No room for a new variable."),
+              EE("REDO FROM START", "A value that is not a number."),
+              EE("EXTRA IGNORED", "More values than variables.")],
     "DEF FN": [EE("ID", "DEF in direct mode.")],
     "FN": [EE("UF", "The function has not been defined.")],
     "LET": [EE("TM", "The expression is not of the type of the variable."), EE("OM", "No room for a new variable.")],
@@ -2165,7 +2228,9 @@ LAYER_TABLES2 = [
                                    "in 2.0."),
     ("CONTROL_STRUCTURES", "PARTIAL", "FOR, GOSUB and the user function (DEF FN), read from the disassembly [6]; not tested."),
     ("ERRORS", "COMPLETE", "18 codes in the table at 01A2H; printed as `?` + code + ` ERROR`, plus ` IN n` when a program "
-                           "runs, then {{OK}}. Every code is raised somewhere in the code; descriptions from the conditions."),
+                           "runs, then {{OK}}. BREAK, REDO FROM START and EXTRA IGNORED are printed by their own routines. "
+                           "No statement traps errors (INFERRED from the list of statements). "
+                           "Every code is raised somewhere in the code; descriptions from the conditions."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Table at 0079H: ^ 7FH, change of sign 7DH, * / 7BH, + - 79H, relational 64H, NOT "
                                         "5AH, AND 50H, OR 46H; equal precedences from left to right."),
     ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [6] (PTRGET 0B24H, arrays 0C4CH-0D25H, strings 0D73H)."),
@@ -2196,7 +2261,7 @@ L2 = dict(
     data_types=DATA_TYPES2, variable_kinds=VARIABLE_KINDS2, variable_layouts=VARIABLE_LAYOUTS2,
     parameter_kinds=PARAMETER_KINDS2, memory_areas=MEMORY_AREAS2, memory_pointers=MEMORY_POINTERS2,
     pointer_removes=POINTER_REMOVES2, program_layout=PROGRAM_LAYOUT2, tables=LAYER_TABLES2,
-    errors=[(c, n, f"?{c} ERROR", d) for c, n, d in ERRORS2], error_removes=ERROR_REMOVES2,
+    errors=[(c, n, m, d) for c, n, m, d in ERRORS2_ALL], error_removes=ERROR_REMOVES2,
     error_rules=ERROR_RULES2, control_structures=CONTROL_STRUCTURES2, features=FEATURES2,
     keywords=KEYWORDS2, keyword_removes=["SCRATCH"], keyword_note=KEYWORD_TABLE_NOTE2,
     entries=ENTRIES2, entry_errors=ENTRY_ERRORS2, examples=EXAMPLES2, structures=STRUCTURES2,

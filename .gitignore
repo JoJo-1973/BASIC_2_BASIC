@@ -36,3 +36,6 @@ data/sources/unicode/x-zx80.txt
 
 # Inbox: record of the messages each chat has read (local)
 docs/_inbox/_seen/
+
+# Private copies of third-party emulators made by the test blocks (never in the repository)
+tests/*/paste/**/work/

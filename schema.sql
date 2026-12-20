@@ -599,6 +599,10 @@ CREATE TABLE error (
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES error(id),
     description   TEXT,
+    -- 0 = the program cannot trap it (ON ERROR / ERR_TRAP does not catch it), e.g. REDO FROM START (INPUT with an
+    -- illegal value) or BREAK (the key): examples, not a closed list. Default 1. Only where the dialect HAS a trapping mechanism: a dialect with none keeps 1 on
+    -- every error and says so in the notes of the table ERRORS (user decision 2026-12-20). The site shows the 0 ones in a second table (A37, D-0296).
+    trappable     INTEGER NOT NULL DEFAULT 1 CHECK (trappable IN (0,1)),
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -1061,7 +1065,7 @@ CREATE TABLE category (
 -- (+), or bitwise, logical or conditional (AND) depending on the dialect.
 CREATE TABLE operator_class (
     id          INTEGER PRIMARY KEY,
-    code        TEXT    NOT NULL UNIQUE,          -- ARITHMETIC, BITWISE, CONDITIONAL, ...
+    code        TEXT    NOT NULL UNIQUE,          -- ARITHMETIC, BITWISE, CONDITIONAL, INDIRECTION, FUNCTION_CALL, ...
     name        TEXT    NOT NULL,
     position    INTEGER NOT NULL DEFAULT 1,       -- display order
     description TEXT
@@ -1127,7 +1131,9 @@ CREATE TABLE syntax_form (
     -- because the same symbol can have different precedences (unary - 9,
     -- binary - 6).
     precedence            INTEGER CHECK (precedence IS NULL OR precedence >= 1),
-    associativity         TEXT    CHECK (associativity IN ('LEFT','RIGHT')),  -- at equal precedence
+    -- LEFT / RIGHT at equal precedence; NONE = not applicable (unary operators, NOT, the parentheses): a NULL means
+    -- "not recorded", NONE is a statement
+    associativity         TEXT    CHECK (associativity IN ('LEFT','RIGHT','NONE')),
     operator_class_id     INTEGER REFERENCES operator_class(id),
     evidence              TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     UNIQUE (entry_id, position)
@@ -3099,6 +3105,30 @@ UNION ALL
 SELECT c.id, c.code, 'no row in the tables'
 FROM editor_config c WHERE c.operation <> 'REMOVE' AND NOT EXISTS (SELECT 1 FROM editor_row r WHERE r.config_id = c.id)
 UNION ALL
-SELECT c.id, c.code, 'layer with configurations and none is the default'
-FROM editor_config c WHERE c.position = (SELECT MIN(c2.position) FROM editor_config c2 WHERE c2.layer_id = c.layer_id)
-  AND NOT EXISTS (SELECT 1 FROM editor_config d WHERE d.layer_id = c.layer_id AND d.is_default = 1);
+-- a dialect is a stack of layers: the default configuration can be in any layer of the stack (inheritance)
+SELECT MIN(c.id), 'dialect ' || d.code, 'dialect with editor configurations and none of its layers has a default'
+FROM dialect d JOIN dialect_layer dl ON dl.dialect_id = d.id
+JOIN editor_config c ON c.layer_id = dl.layer_id AND c.operation <> 'REMOVE'
+GROUP BY d.id
+HAVING NOT EXISTS (SELECT 1 FROM dialect_layer dl2 JOIN editor_config c2 ON c2.layer_id = dl2.layer_id
+                   WHERE dl2.dialect_id = d.id AND c2.is_default = 1 AND c2.operation <> 'REMOVE');
+
+-- ---------------------------------------------------------------------
+-- Precedence of the CALLS OF FUNCTIONS (D-0292): a call is not an operator but it is a row of the table of precedence
+-- (operator class FUNCTION_CALL). One row per kind of call and layer; the owners fill it from the manuals. Without a row
+-- the site writes "not recorded". Documentation: docs/schema/operators-keywords-notation.md.
+-- ---------------------------------------------------------------------
+CREATE TABLE function_call_precedence (
+    id            INTEGER PRIMARY KEY,
+    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    kind          TEXT    NOT NULL CHECK (kind IN ('INTRINSIC','USER_DEFINED')),   -- SIN, ASC...  /  FN...
+    precedence    INTEGER CHECK (precedence IS NULL OR precedence >= 1),   -- same scale as syntax_form.precedence
+    associativity TEXT    CHECK (associativity IN ('LEFT','RIGHT','NONE')),
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    source_id     INTEGER REFERENCES source(id),
+    page          TEXT,
+    notes         TEXT,
+    operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id  INTEGER REFERENCES function_call_precedence(id),
+    UNIQUE (layer_id, kind)
+) STRICT;

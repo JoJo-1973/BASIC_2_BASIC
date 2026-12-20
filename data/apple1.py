@@ -33,8 +33,8 @@ ID = 300000                       # offset of every explicit id of this dialect
 # ---------------------------------------------------------------------
 TYPE_CLASS = {"NUMERIC": 1, "INTEGER": 2, "REAL": 3, "STRING": 4, "ANY": 5, "BOOLEAN": 6}
 CATEGORY = {"STATEMENT": 1, "FUNCTION": 3, "OPERATOR": 4, "SYSTEM_VARIABLE": 5, "RESERVED_VARIABLE": 6}
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 
 
 def category_id(cat):
@@ -163,27 +163,14 @@ MACHINE_PERIPHERALS = [
 L_C, L_D, L_H, L_N = ID + 1, ID + 2, ID + 3, ID + 4
 LAYERS = [
     dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC C", kind="CORE", author="Steve Wozniak", year=1976,
-         notes="Revision C of the Apple I BASIC; revisions A and B are known only from the notes of W. Sander [4] and no copy survives; revision D follows. "
-               "The earliest copy known, from the disassembly 01 [3]. Differs from D in INP(addr) for PEEK, OUT value TO "
-               "addr for POKE addr,value, SIGN for SGN, a numeric INPUT that is parsed but crashes, VLIN and VTAB "
-               "accepted without effect and the message >256. The keywords of the syntax table that do nothing useful are "
-               "entries with implemented = 0 [8]. Unused slots of the syntax table (no keyword): $02, $21, $2B, $2C, $41, "
-               "$4A-$4C, $73, $75-$77; $74 is an internal marker written by INPUT."),
+         notes="Revision C, the earliest known copy: INP, OUT and SIGN in place of PEEK, POKE and SGN; numeric INPUT fails."),
     dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC D", kind="LAYER", author="Steve Wozniak", year=1976,
-         notes="Revision D of the Apple I BASIC; it follows revision C. "
-               "The version of the Preliminary Apple BASIC Users Manual of October 1976 [1]: PEEK, POKE, SGN, numeric "
-               "INPUT with RETYPE LINE. Coincides with the disassemblies of E. Smith and W. Gayler and with W. Sander's "
-               "\"Basic D\" [4]."),
+         notes="Revision D, the version of the October 1976 manual: PEEK, POKE, SGN and numeric INPUT with RETYPE LINE."),
     dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC D (Huston Version)", kind="LAYER", author=None, year=1977,
-         notes="Late 1977 / early 1978 [4][6]: version D plus 69 bytes. The operator ^ works (new code at $EEA6, "
-               "token $20); the code overwrites part of the dead handlers ($EE3F-$EE5D, $EEA7-$EECA). The author of "
-               "the change is not stated. A checksum program at $0300-$035F is not part of the image [3]."),
+         notes="Version D plus 69 bytes (late 1977): the operator ^ works."),
     dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC D (Nelson's Patch)", kind="LAYER", author="Larry Nelson",
          year=1980,
-         notes="About 1980, a private modification (C. Howell [5], from Nelson's letters of 1980 and 1981): version D "
-               "plus 68 bytes in $EE53-$EE62, $EEA6-$EEC7 and $EF86-$EFB2. HIMEM= and LOMEM= no longer destroy the "
-               "program. It is the version recorded on the cassette passed on by Nelson and Breidenbach, decoded byte by byte from the "
-               "audio by M. Steil (Pagetable [13], authoritative for the content of the tape) and presented as the original: it is NOT a version C."),
+         notes="Version D plus 68 bytes (about 1980): HIMEM= and LOMEM= keep the program."),
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default, medium)
@@ -457,22 +444,20 @@ FEATURES_C = [
     # code, value, verified, notes
     ("MULTIPLE_STATEMENTS", "Yes", False, "[1] p. 13."),
     ("STATEMENT_SEPARATOR", ":", False, "[1] p. 13."),
-    ("LET", "Optional", False, "[1] p. 10 (\"Implied LET\")."),
-    ("TRUE_VALUE", "1", False, "[1] p. 5. NOT 0 = 1, 3 AND 0 = 0, 3 OR 0 = 1: AND, OR and NOT give 0 or 1 (INFERRED [8])."),
+    ("LET", "Optional", False, "[1] p. 10."),
+    ("TRUE_VALUE", "1", False, "AND, OR and NOT give 0 or 1 (INFERRED [8]). [1] p. 5."),
     ("FALSE_VALUE", "0", False, "[1] p. 5."),
-    ("TRUTH_TEST", "NONZERO", False, "[1] p. 12: the statement after THEN is executed if the value is one; zero stops it."),
+    ("TRUTH_TEST", "NONZERO", False, "The statement after THEN is executed if the value is one; zero stops it. [1] p. 12."),
     ("INTEGER_CONVERSION", "Truncation", False,
-     "The only number is the integer: the quotient is truncated [1] p. 4. The direction for negative results was not tested."),
+     "The direction for negative results was not tested. [1] p. 4."),
     ("MODAL_KEYBOARD", "No", False, "A plain ASCII keyboard: keywords are typed letter by letter."),
-    ("TAB_ZONE_WIDTH", "8 columns", False, "Five columns of eight characters [1] p. 11; the comma moves to the next one."),
+    ("TAB_ZONE_WIDTH", "8 columns", False, "Five zones; the comma moves to the next one. [1] p. 11."),
     ("VARIABLE_TAB_STOPS", "No", False, "TAB n prints n spaces (modulo 256); it does not set tab stops."),
     ("ARRAY_BASE", "1", False,
-     "DIM A(n) gives n elements, subscripts 1 to n; element 0 or a negative subscript is a RANGE ERR [1] pp. 5-6. "
-     "The element A(1) is the variable A."),
+     "Element 0 or a negative subscript is a RANGE ERR. [1] pp. 5-6."),
     ("STRING_STORAGE", "Declared", False,
-     "DIM A$(n) sets the maximum length, from 1 to 255 [1] p. 6; the length varies up to it (LEN). Without DIM the maximum "
-     "length is 0 according to the manual and 1 character in the code (INFERRED [8]); a longer string gives STR OVFL ERR. "
-     "The manual [1] says a shorter source is padded with blanks: the code does not do it."),
+     "The length varies up to the maximum (LEN). [1] p. 6. Without DIM the maximum is 0 in the manual and 1 in the code "
+     "(INFERRED [8]); a longer string gives STR OVFL ERR. The code does not pad a shorter source with blanks, as the manual says [1]."),
 ]
 
 # ---------------------------------------------------------------------
@@ -480,39 +465,39 @@ FEATURES_C = [
 # ---------------------------------------------------------------------
 ERRORS_C = [
     # code, message, description, operation
-    ("SYNTAX", "*** SYNTAX ERR", "A syntactic or typing error [1] p. 14.", None),
-    ("GT_32767", "*** >32767 ERR", "A value entered or calculated was less than -32767 or greater than 32767 [1] p. 14.", None),
-    ("GT_255", "*** >256 ERR",
+    ("SYNTAX", "SYNTAX", "A syntactic or typing error [1] p. 14.", None),
+    ("GT_32767", ">32767", "A value entered or calculated was less than -32767 or greater than 32767 [1] p. 14.", None),
+    ("GT_255", ">256",
      "A value restricted to the range 0 to 255 was outside it [1] p. 14. In this version the message says >256 "
      "(corrected to >255 in D).", None),
-    ("BAD_BRANCH", "*** BAD BRANCH ERR", "An attempt to branch to a non-existent line number [1] p. 14.", None),
-    ("BAD_RETURN", "*** BAD RETURN ERR", "An attempt to execute more RETURNs than previously executed GOSUBs [1] p. 14.", None),
-    ("BAD_NEXT", "*** BAD NEXT ERR", "A NEXT with no corresponding FOR [1] p. 14.", None),
-    ("GT_8_GOSUBS", "*** >8 GOSUBS ERR", "More than 8 nested GOSUBs [1] p. 14.", None),
-    ("GT_8_FORS", "*** >8 FORS ERR", "More than 8 nested FOR loops [1] p. 14.", None),
-    ("NO_END", "*** NO END ERR",
+    ("BAD_BRANCH", "BAD BRANCH", "An attempt to branch to a non-existent line number [1] p. 14.", None),
+    ("BAD_RETURN", "BAD RETURN", "An attempt to execute more RETURNs than previously executed GOSUBs [1] p. 14.", None),
+    ("BAD_NEXT", "BAD NEXT", "A NEXT with no corresponding FOR [1] p. 14.", None),
+    ("GT_8_GOSUBS", ">8 GOSUBS", "More than 8 nested GOSUBs [1] p. 14.", None),
+    ("GT_8_FORS", ">8 FORS", "More than 8 nested FOR loops [1] p. 14.", None),
+    ("NO_END", "NO END",
      "The last statement executed was not an END [1] p. 14. The manual calls it END ERR; in this version the message is "
      "NO END ERR (LDY #$31 at $E89E, INFERRED [8]); corrected to END ERR in D.", None),
-    ("MEM_FULL", "*** MEM FULL ERR", "The memory needed for the program has exceeded the memory allotted [1] p. 14.", None),
-    ("TOO_LONG", "*** TOO LONG ERR",
+    ("MEM_FULL", "MEM FULL", "The memory needed for the program has exceeded the memory allotted [1] p. 14.", None),
+    ("TOO_LONG", "TOO LONG",
      "The manual [1] p. 14 says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which "
      "condition gives which was not tested.", None),
-    ("TOO_MANY_PARENS", "*** TOO MANY PARENS ERR",
+    ("TOO_MANY_PARENS", "TOO MANY PARENS",
      "In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).", None),
-    ("DIM", "*** DIM ERR", "An attempt to dimension a string or array that has been previously dimensioned [1] p. 14.", None),
-    ("RANGE", "*** RANGE ERR",
+    ("DIM", "DIM", "An attempt to dimension a string or array that has been previously dimensioned [1] p. 14.", None),
+    ("RANGE", "RANGE",
      "An array or string subscript larger than the dimensioned value or smaller than 1 [1] p. 14.", None),
-    ("STR_OVFL", "*** STR OVFL ERR",
+    ("STR_OVFL", "STR OVFL",
      "The number of characters assigned to a string exceeded the dimensioned value [1] p. 14.", None),
-    ("STRING", "*** STRING ERR", "An illegal string operation [1] p. 14 (e.g. A$(start) = ... with start beyond the length plus one: "
+    ("STRING", "STRING", "An illegal string operation [1] p. 14 (e.g. A$(start) = ... with start beyond the length plus one: "
                                   "INFERRED [8]).", None),
     ("STOPPED", "STOPPED AT n",
      "Not an error: printed when a running program is interrupted by pressing a key; n is the line [1] p. 2. The program is "
      "interrupted only at the end of a line. GOTO n resumes it without clearing the variables.", None),
 ]
 ERRORS_D = [
-    ("GT_255", "*** >255 ERR", "A value restricted to the range 0 to 255 was outside it [1] p. 14.", "REPLACE"),
-    ("NO_END", "*** END ERR",
+    ("GT_255", ">255", "A value restricted to the range 0 to 255 was outside it [1] p. 14.", "REPLACE"),
+    ("NO_END", "END",
      "The last statement executed was not an END [1] p. 14. The message table still holds NO END, but the code enters it "
      "three characters later (LDY #$34 at $E89E): END ERR, as in the manual (INFERRED [8]).", "REPLACE"),
     ("RETYPE_LINE", "RETYPE LINE",
@@ -565,39 +550,35 @@ CONTROL_STRUCTURES = [
 FEATURES_C += [
     # code, value, verified, notes
     ("DIM_REQUIREMENT", "Only above a size", False,
-     "An array that was never dimensioned has one element: DIM is needed for more (INFERRED [8]; [1] pp. 4-5 for DIM B(n)). Size 1."),
-    ("MAX_ARRAY_DIMENSIONS", "1", False, "[1] pp. 4-5: DIM B(n) has one subscript."),
-    ("SHARED_NAME_SPACE", "Yes", False, "[1] p. 4: A and A(1) are the same variable."),
+     "A never dimensioned array has one element (INFERRED [8]). [1] pp. 4-5."),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "DIM has one subscript. [1] pp. 4-5."),
+    ("SHARED_NAME_SPACE", "Yes", False, "[1] p. 4."),
     ("LINE_MAX_CHARS", "127 characters", False,
-     "The line, line number included, is typed into the buffer at $0200 and the routine at $E280-$E2AF stores each character at "
-     "$0200,Y: when the 128th character would be stored the index reaches $80 and the line is cancelled (a message is printed, as "
-     "for ESC) (INFERRED [3]; same routine in the six listings; not tested; the page of the listing is not stated). "
-     "The line number is counted: it is typed as part of the line."),
+     "The line number is counted; the line is cancelled when the 128th character is typed (INFERRED [3]: same routine in the six listings; not tested)."),
     ("DEFAULT_NUMERIC_TYPE", "16-bit integer", False,
-     "The only number type: a variable without the suffix $ is an integer from -32767 to 32767 [1] p. 4."),
+     "[1] p. 4."),
     ("TYPE_DECLARATION", "None", False,
-     "No statement declares a type (no DEF...): the type comes only from the name, the suffix $ makes a string [1] p. 4, 6. "
-     "No entry of the syntax table is a type declaration (checked in the keyword table [8])."),
-    ("MIXED_NUMERIC_MODES", "Not applicable", False, "There is one numeric type, the 16-bit integer."),
+     "The suffix $ makes a string. [1] pp. 4, 6. No keyword of the syntax table declares a type (INFERRED [8])."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
     ("RELATIONAL_COMPOUND", "One token each", False,
-     "<= ($1A), >= ($18) and <> ($1B) are one token each in the syntax table (the same table in C, D, Huston and Nelson)."),
+     "Tokens $1A, $18 and $1B; the same in C, D, Huston and Nelson (INFERRED [3])."),
     ("RELATIONAL_REVERSED", "No", False,
-     "=<, => and >< give *** SYNTAX ERR. A space between the two characters of <=, >= and <> is accepted (< =, > =, < > work); "
-     "a space inside the reversed forms does not help (emulator, INFERRED [8]; the same in all four versions, not tested on a real machine)."),
-    ("FOR_STEP", "Yes", False, "[1] p. 11 (FOR A = 100 TO 1 STEP -5). Emulator: STEP 0 gives an endless loop, with no error."),
+     "A space between the two characters of <=, >= and <> is accepted; a space inside the reversed forms does not help "
+     "(emulator, INFERRED [8]; not tested on a real machine)."),
+    ("FOR_STEP", "Yes", False, "STEP 0 gives an endless loop, with no error (emulator). [1] p. 11."),
     ("NEXT_VARIABLE", "Required", False,
-     "[1] p. 11 gives NEXT with a variable (NEXT I,J closes two loops). A NEXT with no variable is accepted but does not repeat "
-     "the loop (emulator, INFERRED [8])."),
+     "NEXT I,J closes two loops. [1] p. 11. A NEXT with no variable is accepted but does not repeat the loop "
+     "(emulator, INFERRED [8])."),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False,
      "The limit is copied into the frame by FOR: changing the variable it came from inside the loop has no effect (emulator)."),
     ("FOR_VALUE_AFTER_LOOP", "The first value past the limit (limit + step: 4 after FOR I=1 TO 3)", False,
-     "Emulator: 1 TO 3 gives 4, 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, and 1 TO 0 runs the body once and gives 2. "
-     "The test is made after the addition: FOR I=32767 TO 32767 gives >32767 ERR at the NEXT."),
+     "Emulator: 3 TO 1 STEP -1 gives 0, 1 TO 100 STEP 60 gives 121, 1 TO 0 runs the body once. "
+     "The test follows the addition: FOR I=32767 TO 32767 gives >32767 ERR at the NEXT."),
     ("FOR_NESTING_CHECK", "Yes", False,
      "A NEXT of an outer loop closes the loops inside it: the NEXT of the inner one then gives BAD NEXT ERR (emulator)."),
     ("FOR_REENTRY", "Opens a nested loop", False,
      "A FOR on a variable whose loop is still open (reached by a GOTO) opens a new frame: after 8 of them, >8 FORS ERR (emulator)."),
-    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels: the ninth gives >8 GOSUBS ERR [1] p. 14 (tested on the emulator)."),
+    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels. [1] p. 14; tested on the emulator."),
     ("GOSUB_RECURSION", "Yes", False, "A subroutine can call itself while the depth stays within 8 levels (emulator)."),
 ]
 
@@ -829,23 +810,23 @@ BOOL_RET = (INT16, 0, 1)
 def binop(name, descr, ctx, action, prec, op="ARITHMETIC", ret=INT_RET, title=None, notes=None, kind="NUM_EXPR", page="4"):
     return E(name, "OPERATOR", descr,
              [F(S(P("left", kind), K(name, ctx=ctx), P("right", kind)), par=TWO, actions=[(action, "FULL", None)], title=title,
-                ret=ret, prec=prec, op=op, assoc="LEFT", orig=f"expr {name} expr")], notes=notes, page=page)
+                ret=ret, prec=prec, op=op, assoc=None, orig=f"expr {name} expr")], notes=notes, page=page)
 
 
 def relation(name, ctx, num_action, str_action, descr, notes=None, str_ctx=None):
     forms = [F(S(P("left", "NUM_EXPR"), K(name, ctx=ctx), P("right", "NUM_EXPR")), par=TWO, actions=[(num_action, "FULL", None)],
-               title="Between numbers", ret=BOOL_RET, prec=3, op="RELATIONAL", assoc="LEFT", orig=f"expr {name} expr")]
+               title="Between numbers", ret=BOOL_RET, prec=3, op="RELATIONAL", assoc=None, orig=f"expr {name} expr")]
     if str_action:
         forms.append(F(S(P("left", "STR_VAR"), K(name, ctx=str_ctx), P("right", "STR_EXPR")),
                        par=dict(left=dict(descr="A string variable or substring (not a literal: INFERRED [8]).", ev="INFERRED"),
                                 right=dict(descr="A string expression.")),
                        actions=[(str_action, "FULL", None)], title="Between strings", ret=BOOL_RET, prec=3, op="RELATIONAL",
-                       assoc="LEFT", orig="IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)", page="8"))
+                       assoc=None, orig="IF A$(3,7) = B$(4,8) THEN ... ([1] p. 8)", page="8"))
     return E(name, "OPERATOR", descr, forms, notes=notes, page="5")
 
 
 POWER_BROKEN = F(S(P("left", "NUM_EXPR"), K("^"), P("right", "NUM_EXPR")), par=TWO, prec=7,
-                 actions=[("OP_POWER", "PARTIAL", "Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)")], op="ARITHMETIC", assoc="LEFT",
+                 actions=[("OP_POWER", "PARTIAL", "Does not work: the handler is $0000 and the program crashes (emulator, INFERRED)")], op="ARITHMETIC", assoc=None,
                  ret=INT_RET, ev="INFERRED", title="Power (does not work)")
 ENTRIES_C += [
     # ---- functions
@@ -875,16 +856,16 @@ ENTRIES_C += [
     # ---- operators
     E("+", "OPERATOR", "Addition (the sum of the two expressions) and unary plus.",
       [F(S(P("left", "NUM_EXPR"), K("+", ctx="binary"), P("right", "NUM_EXPR")), par=TWO, actions=[("OP_ADD", "FULL", None)],
-         title="Addition", ret=INT_RET, prec=4, op="ARITHMETIC", assoc="LEFT", orig="expr + expr"),
+         title="Addition", ret=INT_RET, prec=4, op="ARITHMETIC", assoc=None, orig="expr + expr"),
        F(S(K("+", ctx="unary"), P("operand", "NUM_EXPR")), par=dict(operand=dict(descr="Operand of a unary operator.")),
-         actions=[("OP_POS", "FULL", None)], title="Unary plus", ret=INT_RET, prec=6, op="ARITHMETIC", orig=None,
+         actions=[("OP_POS", "FULL", None)], title="Unary plus", ret=INT_RET, prec=6, op="UNARY_ARITHMETIC", assoc="NONE", orig=None,
          ev="INFERRED")],
-      notes="Precedences [8]: or 1, and 2, relations 3, + - 4, * / MOD 5, unary operators and NOT 6.", page="4"),
+      notes="Precedences [8]: or 1, and 2, relations 3, + - 4, * / MOD 5, unary operators and NOT 6. Equal precedences go left to right (INFERRED [8]).", page="4"),
     E("-", "OPERATOR", "Subtraction, and the negative of the expression (minus one times).",
       [F(S(P("left", "NUM_EXPR"), K("-", ctx="binary"), P("right", "NUM_EXPR")), par=TWO, actions=[("OP_SUB", "FULL", None)],
-         title="Subtraction", ret=INT_RET, prec=4, op="ARITHMETIC", assoc="LEFT", orig="expr - expr"),
+         title="Subtraction", ret=INT_RET, prec=4, op="ARITHMETIC", assoc=None, orig="expr - expr"),
        F(S(K("-", ctx="unary"), P("operand", "NUM_EXPR")), par=dict(operand=dict(descr="Operand of a unary operator.")),
-         actions=[("OP_NEG", "FULL", None)], title="Negation", ret=INT_RET, prec=6, op="ARITHMETIC", orig="-expr")],
+         actions=[("OP_NEG", "FULL", None)], title="Negation", ret=INT_RET, prec=6, op="UNARY_ARITHMETIC", assoc="NONE", orig="-expr")],
       page="4"),
     binop("*", "The product of the two expressions.", None, "OP_MUL", 5, title="Multiplication", page="4"),
     binop("/", "The quotient, truncated to an integer.", None, "OP_DIV", 5, title="Division", page="4",
@@ -911,17 +892,17 @@ ENTRIES_C += [
              notes="Also accepted with a space between the characters (> =); => is a syntax error (emulator, INFERRED [8])."),
     E("AND", "OPERATOR", "1 if neither expression equals zero, else 0.",
       [F(S(P("left", "NUM_EXPR"), K("AND"), P("right", "NUM_EXPR")), par=TWO, actions=[("OP_AND", "FULL", None)], ret=BOOL_RET, prec=2,
-         op="LOGICAL", assoc="LEFT", orig="expr AND expr")], page="5"),
+         op="LOGICAL", assoc=None, orig="expr AND expr")], page="5"),
     E("OR", "OPERATOR", "1 unless both expressions equal zero.",
       [F(S(P("left", "NUM_EXPR"), K("OR"), P("right", "NUM_EXPR")), par=TWO, actions=[("OP_OR", "FULL", None)], ret=BOOL_RET, prec=1,
-         op="LOGICAL", assoc="LEFT", orig="expr OR expr")], page="5"),
+         op="LOGICAL", assoc=None, orig="expr OR expr")], page="5"),
     E("NOT", "OPERATOR", "0 if the expression is non-zero, 1 if it is zero.",
       [F(S(K("NOT"), P("operand", "NUM_EXPR")), par=dict(operand=dict(descr="Operand of a unary operator.")), actions=[("OP_NOT", "FULL", None)],
-         ret=BOOL_RET, prec=6, op="LOGICAL", orig="NOT expr")],
+         ret=BOOL_RET, prec=6, op="LOGICAL", assoc="NONE", orig="NOT expr")],
       notes="NOT binds tighter than a comparison: write NOT (A>4) [1] p. 12.", page="4"),
     E("( )", "OPERATOR", "Operations inside a pair of parentheses are performed before any outside.",
       [F(S(K("(", ctx="in a numeric expression"), P("expr", "NUM_EXPR"), K(")")), par=dict(expr=dict(descr="Expression evaluated first.")),
-         actions=[("OP_GROUP", "FULL", None)], op="GROUPING", orig=None, ret=INT_RET)],
+         actions=[("OP_GROUP", "FULL", None)], op="GROUPING", assoc="NONE", orig=None, ret=INT_RET)],
       notes="Too many nested parentheses give an error (TOO LONG ERR in the manual [1]).", page="4"),
     E("Substring", "OPERATOR",
       "Part of a string variable: A$(start) is the characters from the start-th to the last, A$(start,end) those from start to end inclusive. "
@@ -1054,7 +1035,7 @@ ENTRIES_D += [
 ]
 
 POWER_OK = F(S(P("left", "NUM_EXPR"), K("^"), P("right", "NUM_EXPR")), par=TWO, actions=[("OP_POWER", "FULL", None)], prec=6, op="ARITHMETIC",
-             assoc="LEFT", ret=INT_RET, ev="INFERRED", title="Power")
+             assoc=None, ret=INT_RET, ev="INFERRED", title="Power")
 ENTRIES_H = [
     redo(find(ENTRIES_C, "^", "OPERATOR"),
          "The operator works: new code at $EEA6 for the token $20.",
@@ -1213,6 +1194,7 @@ ENTRY_ERRORS_C = {
     "OUT": [],
 }
 ENTRY_ERRORS_D = {
+    "INPUT": [EE("RETYPE_LINE", "Illegal data typed for a numeric item.")],
     "HLIN...AT": [EE("RANGE", "Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and "
                               "program lines crash (tested on the emulator).", par="y"),
                   EE("GT_255", "A value above 255, in direct mode (tested on the emulator).", par="x2")],
@@ -1429,7 +1411,7 @@ TABLES_C = [
                                   "which gives the 7-bit ASCII code with bit 7 set (INFERRED [2][8]): the codes entered include "
                                   "that bit. No BASIC function reads a key: the interpreter reads the port itself."),
     ("ERRORS", "COMPLETE", "The 17 messages of the ROM, printed as `*** text ERR` (STOPPED AT n and RETYPE LINE are not errors). "
-                           "Their names in the manual differ in part."),
+                           "Their names in the manual differ in part. No statement traps errors (INFERRED from the list of statements [3])."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "From the table of the interpreter: or 1, and 2, relations 3, + - 4, * / MOD 5, unary + - NOT 6 "
                                         "(and ^ in the Huston copy), all left to right (INFERRED [8])."),
     ("VARIABLE_LAYOUT", "COMPLETE", "Chained records from LOMEM to PV (INFERRED [8])."),

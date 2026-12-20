@@ -26,3 +26,5 @@ Facts worth knowing before touching the data:
 
 - 1.0: 43 keywords with token 80H + 2 * index; prompt READY; floating point = signed exponent byte + 24-bit two's complement mantissa (not MBF); no strings; one-dimensional arrays; FOR frame of 18 bytes (marker 82H) and GOSUB frame of 6 bytes (marker 98H) on the 8080 stack; sentinel at STREND; `:` separates statements; REM ends at the colon; a false IF skips only to the colon; `-2^2` = 4.
 - 2.0 (8K): token 80H + index; prompt OK; exponent in excess 80H; strings with 4-byte descriptors and a string space set at cold start; multi-dimensional arrays; DEF FN; FOR marker 81H and GOSUB marker 8CH; FOR restarts an open loop on the same variable; NEXT closes inner loops; RETURN discards open FOR loops; `-2^2` = -4; relational operators give -1 or 0.
+
+The 1.0 data are read from the disassembly of the patched tape of the curator [1][2]: the patches touch only the console I/O and the start-up, not the language. In 2.0 every token changes (80H + index instead of 80H + 2 * index) [6][7].

@@ -12918,6 +12918,220 @@
   "covers": []
  },
  {
+  "id": "XF1 smallest numbers",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "smallest numbers",
+  "description": "The smallest positive number that is not 0: a value, 0 or an error. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1E-38",
+   "PRINT 1E-39",
+   "PRINT 1E-45",
+   "PRINT 1E-99",
+   "PRINT 0.5E-38"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF2 largest numbers",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "largest numbers",
+  "description": "The largest number (1.7E38 and 1.8E38 are known), then above it. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1.7E38",
+   "PRINT 1.8E38",
+   "PRINT 3.4E38",
+   "PRINT 1E39",
+   "PRINT 1E99"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF3 exact integers: printed",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "exact integers: printed",
+  "description": "Which integers are printed exactly: the width of the mantissa. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 16777216",
+   "PRINT 16777217",
+   "PRINT 8388608",
+   "PRINT 8388609",
+   "PRINT 33554432"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF4 exact integers: sums",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "exact integers: sums",
+  "description": "The same by arithmetic: does adding 1 to 2^24 change the value. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 16777216+1",
+   "PRINT 16777217-16777216",
+   "PRINT 8388608+1",
+   "PRINT 33554432+2",
+   "PRINT 2^24+1"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF5 small values and exponents",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "small values and exponents",
+  "description": "Values used to read the bytes of the format (the PEEK part follows). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "PRINT 1E-10",
+   "PRINT 1E10",
+   "PRINT 0.5",
+   "PRINT 2",
+   "PRINT 4"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF6 bytes of A=1, B=0.5",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=1, B=0.5",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=1",
+   "B=0.5",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF7 bytes of A=2, B=4",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=2, B=4",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=2",
+   "B=4",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF8 bytes of A=1E10, B=1E-10",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=1E10, B=1E-10",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=1E10",
+   "B=1E-10",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF9 bytes of A=1E38, B=-1",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=1E38, B=-1",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=1E38",
+   "B=-1",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF10 bytes of A=-0.5, B=16777217",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=-0.5, B=16777217",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=-0.5",
+   "B=16777217",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XF11 bytes of A=3, B=1E-38",
+  "machines": [
+   "box"
+  ],
+  "block": "B25-float",
+  "title": "bytes of A=3, B=1E-38",
+  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "A=3",
+   "B=1E-38",
+   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
+   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+  ],
+  "no_printer": true,
+  "wait_s": 20,
+  "screen_only": true,
+  "covers": []
+ },
+ {
   "machines": [
    "box"
   ],
@@ -13426,217 +13640,187 @@
   ]
  },
  {
-  "id": "XF1 smallest numbers",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "smallest numbers",
-  "description": "The smallest positive number that is not 0: a value, 0 or an error. [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "PRINT 1E-38",
-   "PRINT 1E-39",
-   "PRINT 1E-45",
-   "PRINT 1E-99",
-   "PRINT 0.5E-38"
+   "PRINT +5",
+   "PRINT 3*+2",
+   "A=+5",
+   "PRINT A",
+   "PRINT +(2+3)"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ12a V1.00 unary plus: numbers",
+  "title": "V1.00: unary plus: numbers",
+  "description": "Is +5 accepted? after an operator, in a LET, before parentheses. [observation: screenshot]",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF2 largest numbers",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "largest numbers",
-  "description": "The largest number (1.7E38 and 1.8E38 are known), then above it. [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "PRINT 1.7E38",
-   "PRINT 1.8E38",
-   "PRINT 3.4E38",
-   "PRINT 1E39",
-   "PRINT 1E99"
+   "PRINT +5",
+   "PRINT 3*+2",
+   "A=+5",
+   "PRINT A",
+   "PRINT +(2+3)"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ12b V1.04 unary plus: numbers",
+  "title": "V1.04: unary plus: numbers",
+  "description": "Is +5 accepted? after an operator, in a LET, before parentheses. [V1.04 ROM in the box; observation: screenshot]",
+  "rom": "comix.1.04_hsdc.1.00_pal.bin",
+  "dialect": "COMX35_BASIC_V104",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF3 exact integers: printed",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "exact integers: printed",
-  "description": "Which integers are printed exactly: the width of the mantissa. [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "PRINT 16777216",
-   "PRINT 16777217",
-   "PRINT 8388608",
-   "PRINT 8388609",
-   "PRINT 33554432"
+   "PRINT 3++2",
+   "PRINT 3-+2",
+   "PRINT -+2",
+   "PRINT +-2",
+   "PRINT +B"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ13a V1.00 unary plus: signs together",
+  "title": "V1.00: unary plus: signs together",
+  "description": "Plus followed by plus, minus plus, plus minus, plus a variable not set. [observation: screenshot]",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF4 exact integers: sums",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "exact integers: sums",
-  "description": "The same by arithmetic: does adding 1 to 2^24 change the value. [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "PRINT 16777216+1",
-   "PRINT 16777217-16777216",
-   "PRINT 8388608+1",
-   "PRINT 33554432+2",
-   "PRINT 2^24+1"
+   "PRINT 3++2",
+   "PRINT 3-+2",
+   "PRINT -+2",
+   "PRINT +-2",
+   "PRINT +B"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ13b V1.04 unary plus: signs together",
+  "title": "V1.04: unary plus: signs together",
+  "description": "Plus followed by plus, minus plus, plus minus, plus a variable not set. [V1.04 ROM in the box; observation: screenshot]",
+  "rom": "comix.1.04_hsdc.1.00_pal.bin",
+  "dialect": "COMX35_BASIC_V104",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF5 small values and exponents",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "small values and exponents",
-  "description": "Values used to read the bytes of the format (the PEEK part follows). [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "PRINT 1E-10",
-   "PRINT 1E10",
-   "PRINT 0.5",
-   "PRINT 2",
-   "PRINT 4"
+   "PRINT +2^2",
+   "PRINT -+2^2",
+   "PRINT +\"A\"",
+   "A$=+\"A\"",
+   "PRINT 3--2"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ14a V1.00 unary plus: precedence and strings",
+  "title": "V1.00: unary plus: precedence and strings",
+  "description": "Precedence against the power, on a string, and the unary minus for comparison. [observation: screenshot]",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF6 bytes of A=1, B=0.5",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "bytes of A=1, B=0.5",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "A=1",
-   "B=0.5",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+   "PRINT +2^2",
+   "PRINT -+2^2",
+   "PRINT +\"A\"",
+   "A$=+\"A\"",
+   "PRINT 3--2"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ14b V1.04 unary plus: precedence and strings",
+  "title": "V1.04: unary plus: precedence and strings",
+  "description": "Precedence against the power, on a string, and the unary minus for comparison. [V1.04 ROM in the box; observation: screenshot]",
+  "rom": "comix.1.04_hsdc.1.00_pal.bin",
+  "dialect": "COMX35_BASIC_V104",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF7 bytes of A=2, B=4",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "bytes of A=2, B=4",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "A=2",
-   "B=4",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+   "DEFINT I",
+   "I=+5",
+   "PRINT I",
+   "PRINT +I/2",
+   "PRINT 5-+-5"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
+  "id": "XJ15a V1.00 unary plus: integer variables",
+  "title": "V1.00: unary plus: integer variables",
+  "description": "An integer stays an integer under the unary plus? [observation: screenshot]",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  },
  {
-  "id": "XF8 bytes of A=1E10, B=1E-10",
   "machines": [
    "box"
   ],
-  "block": "B25-float",
-  "title": "bytes of A=1E10, B=1E-10",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
+  "block": "B24-arrays",
   "raw_keys": [
-   "A=1E10",
-   "B=1E-10",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
+   "DEFINT I",
+   "I=+5",
+   "PRINT I",
+   "PRINT +I/2",
+   "PRINT 5-+-5"
   ],
   "no_printer": true,
   "wait_s": 20,
   "screen_only": true,
-  "covers": []
- },
- {
-  "id": "XF9 bytes of A=1E38, B=-1",
-  "machines": [
-   "box"
-  ],
-  "block": "B25-float",
-  "title": "bytes of A=1E38, B=-1",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
-  "raw_keys": [
-   "A=1E38",
-   "B=-1",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
-  ],
-  "no_printer": true,
-  "wait_s": 20,
-  "screen_only": true,
-  "covers": []
- },
- {
-  "id": "XF10 bytes of A=-0.5, B=16777217",
-  "machines": [
-   "box"
-  ],
-  "block": "B25-float",
-  "title": "bytes of A=-0.5, B=16777217",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
-  "raw_keys": [
-   "A=-0.5",
-   "B=16777217",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
-  ],
-  "no_printer": true,
-  "wait_s": 20,
-  "screen_only": true,
-  "covers": []
- },
- {
-  "id": "XF11 bytes of A=3, B=1E-38",
-  "machines": [
-   "box"
-  ],
-  "block": "B25-float",
-  "title": "bytes of A=3, B=1E-38",
-  "description": "The four bytes of the simple variables A (@4300) and B (@4304), read with PEEK (layout inferred by comx35). [observation: screenshot; no printer]",
-  "raw_keys": [
-   "A=3",
-   "B=1E-38",
-   "PRINT PEEK(@4300);PEEK(@4301);PEEK(@4302);PEEK(@4303)",
-   "PRINT PEEK(@4304);PEEK(@4305);PEEK(@4306);PEEK(@4307)"
-  ],
-  "no_printer": true,
-  "wait_s": 20,
-  "screen_only": true,
-  "covers": []
+  "id": "XJ15b V1.04 unary plus: integer variables",
+  "title": "V1.04: unary plus: integer variables",
+  "description": "An integer stays an integer under the unary plus? [V1.04 ROM in the box; observation: screenshot]",
+  "rom": "comix.1.04_hsdc.1.00_pal.bin",
+  "dialect": "COMX35_BASIC_V104",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  }
 ]

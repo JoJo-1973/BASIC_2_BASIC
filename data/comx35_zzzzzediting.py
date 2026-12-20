@@ -20,11 +20,11 @@ CFG_LINE, CFG_SB_FM, CFG_FM = 599001, 599002, 599003
 # config id, layer, code, name, class, edit entry (name, layer), default, position, notes
 CONFIGS = [
     (CFG_LINE, L_CORE, "LINE_EDITOR", "COMX line editor", "EDIT_ENVIRONMENT", ("EDIT", L_CORE), 1, 1,
-     "The BASIC V1.00 editor; the Superboard keeps it (USB LINE) and F&M BASIC V2.00 replaces EDIT."),
+     "The editor of BASIC V1.00."),
     (CFG_SB_FM, L_SB, "FM_SCREEN_EDITOR", "F&M screen editor", "FULL_SCREEN", None, 0, 1,
-     "Selected by USB SCREEN, left by USB LINE; the choice is kept in the NVRAM. Which of the two is active at the first power-up is not stated: no default is set."),
+     "The choice is kept in the NVRAM; the editor active at the first power-up is not stated, so no default is set."),
     (CFG_FM, L_FM, "FM_SCREEN_EDITOR", "F&M screen editor", "FULL_SCREEN", None, 1, 1,
-     "The editor of F&M BASIC V2.00: the cursor moves over the whole screen with the joystick."),
+     None),
 ]
 
 KEY = lambda key, mod=None, layer=L_CORE: ("key", key, mod, layer)
@@ -78,8 +78,9 @@ ROWS = [
 
 # config selected, from (None = any), firmware command syntax, notes
 SWITCHES = [
-    (CFG_SB_FM, None, "USB SCREEN", None),
-    (CFG_LINE, None, "USB LINE", None),
+    (CFG_SB_FM, ("fwc", "USB SCREEN"), None),
+    (CFG_LINE, ("fwc", "USB LINE"), None),
+    (CFG_FM, ("entry", "CALL", L_CORE), "`CALL (@5000)` starts F&M BASIC; no other command selects it."),
 ]
 
 
@@ -94,11 +95,16 @@ def generate():
     w = out.append
     for cid, layer, code, name, cls, entry, default, pos, notes in CONFIGS:
         eid = "(SELECT id FROM entry WHERE name = %s AND layer_id = %d)" % (q(entry[0]), entry[1]) if entry else "NULL"
-        w("INSERT INTO editor_config (id, layer_id, code, name, editor_class, edit_entry_id, is_default, position, notes, operation) VALUES "
-          "(%d, %d, %s, %s, %s, %s, %d, %d, %s, 'ADD');" % (cid, layer, q(code), q(name), q(cls), eid, default, pos, q(notes)))
-    for n, (cfg, frm, syntax, notes) in enumerate(SWITCHES, start=1):
-        w("INSERT INTO editor_config_switch (id, config_id, from_config_id, firmware_command_id, notes) VALUES "
-          "(%d, %d, NULL, (SELECT id FROM firmware_command WHERE syntax = %s AND firmware_id = 530002), %s);" % (599500 + n, cfg, q(syntax), q(notes) if notes else "NULL"))
+        op, redef = ("REPLACE", str(CFG_LINE)) if cid == CFG_FM else ("ADD", "NULL")
+        w("INSERT INTO editor_config (id, layer_id, code, name, editor_class, edit_entry_id, is_default, position, notes, operation, redefines_id) VALUES "
+          "(%d, %d, %s, %s, %s, %s, %d, %d, %s, '%s', %s);" % (cid, layer, q(code), q(name), q(cls), eid, default, pos, q(notes) if notes else "NULL", op, redef))
+    for n, (cfg, what, notes) in enumerate(SWITCHES, start=1):
+        if what[0] == "fwc":
+            col, val = "firmware_command_id", "(SELECT id FROM firmware_command WHERE syntax = %s AND firmware_id = 530002)" % q(what[1])
+        else:
+            col, val = "entry_id", "(SELECT id FROM entry WHERE name = %s AND layer_id = %d)" % (q(what[1]), what[2])
+        w("INSERT INTO editor_config_switch (id, config_id, from_config_id, %s, notes) VALUES (%d, %d, NULL, %s, %s);"
+          % (col, 599500 + n, cfg, val, q(notes) if notes else "NULL"))
     pos = {}
     for n, (cfg, part, op, perf, text, notes, ev, src, page) in enumerate(ROWS, start=1):
         pos[(cfg, part)] = pos.get((cfg, part), 0) + 1
@@ -111,7 +117,7 @@ def generate():
             fwid = "(SELECT id FROM firmware_command WHERE syntax = %s AND firmware_id = 530002)" % q(perf[1])
         w("INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, firmware_command_id, key_text, notes, evidence, source_id, page) "
           "VALUES (%d, %d, %s, (SELECT id FROM editor_operation WHERE code = %s), %d, %s, %s, %s, %s, %s, %s, %d, %s);"
-          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes) if notes else "NULL", q(ev), src, q(page)))
+          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes.strip()) if notes else "NULL", q(ev), src, q(page)))
     w("COMMIT;")
     return "\n".join(out) + "\n"
 
