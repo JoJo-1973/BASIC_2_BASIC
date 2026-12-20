@@ -61,6 +61,7 @@ From the **built database**, read-only with `sqlite3` (a script reads; nothing i
 These checks are required for every dialect that has the feature (rules in `tests/PROCEDURE.md`, owned by Test):
 
 - numeric representations in non decimal bases (items `base:<mark>:digits`, `:range`, `:invalid`, `:use` from `parameter_kind_base_mark`);
+- the unary plus: accepted or not, with strings, precedence (key `mandatory:UNARY_PLUS`);
 - strings as arrays of characters (a string as an array, an array of strings with one more dimension, DIM fixing the length).
 
 ## Dialects without an emulator of their own

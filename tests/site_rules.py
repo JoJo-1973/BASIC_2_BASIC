@@ -519,9 +519,10 @@ def check_reference_placement():
             fail("A26", str(path.relative_to(SITE)), "reference written as \"(source [n])\": put it after the full stop")
     # a manual is a source of the machine: it is cited as a numbered reference with the section ("[1] sec. 5.2"), not in free text
     free = re.compile(r"\((?:see\s+)?(?:the\s+)?(?:[\w.-]+\s+){0,2}manual(?:\s+\d|\s*,\s*(?:p|pp|ch|sec|sect|section|chapter)\b|\s+(?:p|pp|ch|sec|sect|section|chapter)\.?\s*\d)[^)<>]{0,30}\)", re.I)
+    free2 = re.compile(r"\bmanual\s+\d+(?:\.\d+)+\b|\bsection\s+\d+(?:\.\d+)*\s+of\s+the\s+(?:[\w.-]+\s+){0,2}manual\b", re.I)
     for path in sorted(SITE.rglob("*.html")):
         text = re.sub(r"<(script|style)\b.*?</\1>", "", path.read_text(encoding="utf-8"), flags=re.S)
-        m = free.search(text)
+        m = free.search(re.sub(r"<[^>]+>", " ", text)) or free2.search(re.sub(r"<[^>]+>", " ", text))
         if m:
             fail("A26", str(path.relative_to(SITE)), "manual cited in free text \"%s\": use the numbered reference of the source with the section (\"[1] sec. 5.2\")" % m.group(0))
 
@@ -603,6 +604,225 @@ def check_procedures_panel():
                 fail("A32", rel, "steps columns %s" % cols)
         if re.search(r"<ol class=\"steps\">", panel):
             fail("A32", rel, "steps as a list instead of a table")
+
+
+def check_editing_panel():
+    """A31: the panel Editing of the dialect page has, for each configuration, the tables "Line entry" and "Line editing" with the columns
+    Operation, Key or command, Notes, Evidence; "Automatic line numbers" only in the first; the link of the panel follows Errors in the
+    group Language of the table bar."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        bar = re.search(r'<nav class="table-bar".*?</nav>', text, re.S)
+        if bar:
+            labels = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<a [^>]*data-panel[^>]*>(.*?)</a>", bar.group(0), re.S)]
+            if "Editing" in labels and "Errors" in labels and labels.index("Editing") != labels.index("Errors") + 1:
+                fail("A31", rel, "the link Editing does not follow Errors in the table bar")
+        m = re.search(r'<dialog class="panel" id="editing".*?</dialog>', text, re.S)
+        if not m or "has not been entered yet" in m.group(0):
+            continue
+        for cfg in re.findall(r'<div class="editing-config".*?(?=<div class="editing-config"|</div>\s*</div>\s*</dialog>|$)', m.group(0), re.S):
+            titles = re.findall(r"<h3>(.*?)</h3>", cfg, re.S)
+            if [t.split(": ")[-1] for t in titles] != ["Line entry", "Line editing"]:
+                fail("A31", rel, "tables of a configuration: %s" % titles)
+        for t in re.findall(r'<table class="editing-rows">(.*?)</table>', m.group(0), re.S):
+            cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+            if cols != ["Operation", "Key or command", "Notes", "Evidence"]:
+                fail("A31", rel, "editing columns %s" % cols)
+        for h3, tab in re.findall(r"<h3>(.*?)</h3>(.*?)(?=<h3>|$)", m.group(0), re.S):
+            if h3.endswith("Line editing") and "Automatic line numbers" in tab:
+                fail("A31", rel, "Automatic line numbers in the table Line editing")
+
+
+def check_layers_panel():
+    """A33: the panel Layers of the dialect page is a table (Layer, Presence, Author, Year, Entries, Notes) from the topmost layer to the
+    core; the note of a layer is short (one sentence, up to 120 characters): a longer one is a data gap of the owner."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="layers".*?</dialog>', text, re.S)
+        if not m:
+            fail("A33", rel, "panel Layers missing")
+            continue
+        t = re.search(r'<table class="layer-table">(.*?)</table>', m.group(0), re.S)
+        if not t:
+            fail("A33", rel, "Layers is not a table")
+            continue
+        cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", t.group(1), re.S)]
+        if cols != ["", "Layer", "Presence", "Author", "Year", "Entries", "Notes"]:
+            fail("A33", rel, "layer columns %s" % cols)
+        nums = [int(x) for x in re.findall(r'<td class="n">(\d+)</td>', t.group(1))]
+        if nums != sorted(nums, reverse=True):
+            fail("A33", rel, "layers not from the topmost to the core")
+        for code in re.findall(r"<code>([^<]+)</code></td>\s*<td>[^<]*(?:<[^>]+>[^<]*)*?</td>\s*<td>[^<]*</td>\s*<td>[^<]*(?:<span[^>]*>[^<]*</span>)?</td>\s*<td>[^<]*(?:<span[^>]*>[^<]*</span>)?</td>\s*<td>[^<]*(?:<span[^>]*>[^<]*</span>)?</td>\s*<td><span class=\"gap\">note too long", t.group(1)):
+            fail("A33", rel, "note of the layer %s is longer than 120 characters (data gap)" % code)
+
+
+def check_features_panel():
+    """A34: the panel Features of the dialect page has the line with the counts, the row of column names (Characteristic, Value, Notes,
+    and Layer when the dialect has more than one layer), the count "(n of m entered)" on each section, and the value in code font only
+    when it is a literal (one character or a code with a prefix)."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="features".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        panel = m.group(0)
+        if not re.search(r"<p class=\"note\">\d+ characteristics:", panel):
+            fail("A34", rel, "Features without the line with the counts")
+        head = re.search(r"<thead>(.*?)</thead>", panel, re.S)
+        cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+        if cols not in (["Characteristic", "Value", "Notes"], ["Characteristic", "Value", "Notes", "Layer"]):
+            fail("A34", rel, "feature columns %s" % cols)
+        for sec in re.findall(r'<tr class="sec"><th[^>]*>(.*?)</th></tr>', panel, re.S):
+            if not re.search(r"\(\d+ of \d+ entered\)", sec):
+                fail("A34", rel, "section without the count: %s" % re.sub(r"<[^>]+>", "", sec)[:50])
+        for row in re.findall(r'<tr id="feature-[^"]*">(.*?)</tr>', panel, re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            mv = re.match(r"\s*<code>([^<]*)</code>", cells[1]) if len(cells) > 1 else None
+            if mv:
+                v = html_mod.unescape(mv.group(1)).strip()
+                if not (len(v) == 1 or re.fullmatch(r"(\$|&H?|0x)[0-9A-Fa-f]+", v)):
+                    fail("A34", rel, "value in code font that is not a literal: %s" % v[:40])
+
+
+def check_operators_panel():
+    """A35: the panel Operator precedence has the columns Precedence, Class, Operators, Associativity (no column Order); one row for each
+    precedence, class and associativity, highest precedence first; the classes are those of the vocabulary; the two calls of functions,
+    the parentheses and the unary plus are always in the list (a grey row "not recorded" without data)."""
+    classes = {"Function call", "Grouping", "Unary arithmetic", "Arithmetic", "String", "Logical", "Bitwise", "Conditional",
+               "Relational", "Indirection"}
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="operators".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        panel = m.group(0)
+        head = re.search(r"<thead>(.*?)</thead>", panel, re.S)
+        cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+        if cols != ["Precedence", "Class", "Operators", "Associativity"]:
+            fail("A35", rel, "operator columns %s" % cols)
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", re.search(r"<tbody>(.*?)</tbody>", panel, re.S).group(1), re.S)
+        cells = [[html_mod.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in rows]
+        seen = []
+        for c in cells:
+            if len(c) != 4:
+                continue
+            if c[1] not in classes:
+                fail("A35", rel, "class of operators not in the vocabulary: %s" % c[1])
+            seen.append(c)
+        precs = [int(c[0]) for c in seen if c[0].isdigit()]
+        if precs != sorted(precs, reverse=True):
+            fail("A35", rel, "precedence not from the highest to the lowest: %s" % precs)
+        if len({(c[0], c[1], c[3], c[2]) for c in seen}) != len(seen):
+            fail("A35", rel, "two equal rows")
+        if sum(1 for c in seen if c[1] == "Function call") != 2:
+            fail("A35", rel, "the two rows Function call are not both in the list")
+        if not any(c[1] == "Grouping" for c in seen):
+            fail("A35", rel, "no row Grouping")
+        if not any(c[1] == "Unary arithmetic" and re.search(r"(^|\s)\+(\s|$)", c[2]) for c in seen):
+            fail("A35", rel, "no row of the unary plus")
+
+
+def check_constructs_panel():
+    """A36: Constructs is an optional table: its link is in the group Optional of the table bar, only when the dialect has a construct, and
+    the panel is a table (Construct, Syntax, Notes, Used by)."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        nav = re.search(r'<nav class="table-bar".*?</nav>', text, re.S)
+        m = re.search(r'<dialog class="panel" id="constructs".*?</dialog>', text, re.S)
+        link = re.search(r'<a [^>]*href="#constructs"[^>]*>', nav.group(0)) if nav else None
+        if bool(m) != bool(link):
+            fail("A36", rel, "the panel Constructs and its link do not go together")
+        if link and (nav.group(0).find("Optional") == -1 or nav.group(0).find("Optional") > link.start()):
+            fail("A36", rel, "the link Constructs is not in the group Optional")
+        if m:
+            head = re.search(r"<thead>(.*?)</thead>", m.group(0), re.S)
+            cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+            if cols != ["Construct", "Syntax", "Notes", "Used by"]:
+                fail("A36", rel, "constructs columns %s" % cols)
+
+
+def check_errors_panel():
+    """A37: panel Error messages: columns [No.,] Message, Meaning, Raised by [, Layer]; numbered errors first ascending, then the ones
+    without a number alphabetical; the message is the short form (no initial "?", no final " ERROR", no "IN n"; a data gap otherwise)."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="errors".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        tables = re.findall(r'<table class="errors">(.*?)</table>', m.group(0), re.S)
+        for ti, tb in enumerate(tables):
+            head = re.search(r"<thead>(.*?)</thead>", tb, re.S)
+            cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+            core = [c for c in cols if c != "Layer"]
+            if core != (["No."] if ti == 0 else []) + ["Message", "Meaning", "Raised by"]:
+                fail("A37", rel, "errors columns %s" % cols)
+            rows = re.findall(r'<tr id="err-[^"]*">(.*?)</tr>', tb, re.S)
+            if ti == 0:
+                seq = []
+                for r in rows:
+                    num = re.search(r'<td class="num">(.*?)</td>', r, re.S)
+                    v = re.sub(r"<[^>]+>", "", num.group(1)).strip() if num else ""
+                    seq.append(int(v) if v.isdigit() else None)
+                nums = [x for x in seq if x is not None]
+                first_none = seq.index(None) if None in seq else len(seq)
+                if nums != sorted(nums) or any(x is not None for x in seq[first_none:]):
+                    fail("A37", rel, "errors not ordered (numbered ascending first, then unnumbered)")
+            for r in rows:
+                tds = re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)
+                msg = html_mod.unescape(re.sub(r"<[^>]+>", "", tds[1 if ti == 0 else 0])).strip()
+                if msg.startswith("?") or msg.endswith(" ERROR") or re.search(r"\bIN (n|LINE|\w*xx)\b", msg):
+                    fail("A37", rel, "error message not in the short form (data gap): %s" % msg)
+
+
+def check_keywords_panel():
+    """A38: panel Keywords: a counts line; columns Keyword, [Abbreviation,] Token..., Used in, [Notes,] [Layer]; a keyword without a token
+    shows the grey "no token" and the count in the line agrees."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="keywords".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        panel = m.group(0)
+        note = re.search(r'<p class="note">(\d+) keywords(?:, (\d+) without a token)?\.(?: <span class="gap">[^<]*</span>)?</p>', panel)
+        if not note:
+            fail("A38", rel, "keywords: counts line missing")
+            continue
+        if "abbreviations are key sequences" in panel:
+            fail("A38", rel, "keywords: abbreviations that are key sequences (data gap: they belong to the keyboard codes)")
+        if "[[" in panel:
+            fail("A38", rel, "keywords: unrendered key marks [[ ]]")
+        tb = re.search(r'<table class="keywords">(.*?)</table>', panel, re.S)
+        head = re.search(r"<thead>(.*?)</thead>", tb.group(1), re.S) if tb else None
+        cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+        if not cols or cols[0] != "Keyword" or "Used in" not in cols or not all(c.startswith("Token") or c in ("Keyword", "Abbreviation", "Typed as", "Used in", "Notes", "Layer") for c in cols):
+            fail("A38", rel, "keywords columns %s" % cols)
+        rows = re.findall(r"<tr><td>.*?</tr>", tb.group(1), re.S) if tb else []
+        if int(note.group(1)) != len(rows):
+            fail("A38", rel, "keywords count %s but %d rows" % (note.group(1), len(rows)))
+        no_tok = sum(1 for r in rows if not re.search(r'<td class="tokens">[^<]*(<code>|<span class="gap">no token)', r) or all('no token' in c for c in re.findall(r'<td class="tokens">(.*?)</td>', r, re.S)))
+        if int(note.group(2) or 0) != no_tok:
+            fail("A38", rel, "keywords without a token: line says %s, rows %d" % (note.group(2) or 0, no_tok))
 
 
 def check_returns_line():
@@ -1088,6 +1308,13 @@ def main():
     check_table_bar()
     check_type_panels()
     check_procedures_panel()
+    check_editing_panel()
+    check_layers_panel()
+    check_features_panel()
+    check_operators_panel()
+    check_constructs_panel()
+    check_errors_panel()
+    check_keywords_panel()
     check_reference_placement()
     check_reference_numbers()
     check_procedure_tables()

@@ -6,8 +6,8 @@
 <title>COMX BASIC V1.04 (High Speed Direct Connect) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,12 +48,12 @@
 <h2>Notes</h2>
 <div class="md"><p>Year not stated in the sources. The COMX BASIC core plus the layer of the V1.04 ROMs: the serial direct connection (<code>BAUD</code>, serial PSAVE/PLOAD/DSAVE/DLOAD). A version of the family V1.00-V1.03 that changes the language.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>102</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>102</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#colors" data-panel>Color codes</a><a class="optional" href="#notes" data-panel>Musical notes</a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/COMX35_BASIC_V104-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>966</small></a></div>
+  <a class="diagnostics" href="../dialects/COMX35_BASIC_V104-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>970</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -77,7 +77,7 @@
 <option value="STATEMENT">Statements (54)</option>
 <option value="FUNCTION">Functions (25)</option>
 <option value="OPERATOR">Operators (16)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:LOGICAL">&nbsp;&nbsp;&nbsp;Logical (4)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (1)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:LOGICAL">&nbsp;&nbsp;&nbsp;Logical (4)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (6)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -500,8 +500,36 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>16</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Groups part of an expression." data-entry="501076">
+    <td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a>
+</td>
+    <td>Groups part of an expression.</td>
+<td class="layer"><code>COMX35_V100_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="- Difference of two numbers; with one operand, the negative of the expression." data-entry="501062">
+    <td class="name"><a href="../entries/minus-501062.html">-</a>
+<small>unary minus</small></td>
+    <td>Difference of two numbers; with one operand, the negative of the expression.</td>
+<td class="layer"><code>COMX35_V100_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -512,12 +540,12 @@
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="+ Sum of two numbers; joins two strings." data-entry="501061">
     <td class="name"><a href="../entries/plus-501061.html">+</a>
-</td>
+<small>addition</small></td>
     <td>Sum of two numbers; joins two strings.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="- Difference of two numbers; with one operand, the negative of the expression." data-entry="501062">
     <td class="name"><a href="../entries/minus-501062.html">-</a>
-</td>
+<small>subtraction</small></td>
     <td>Difference of two numbers; with one operand, the negative of the expression.</td>
 <td class="layer"><code>COMX35_V100_core</code></td>  </tr>
   <tr data-text="/ Quotient of two numbers." data-entry="501064">
@@ -534,8 +562,22 @@
 </table>
 
   </div>
+  <div class="subgroup" data-class="STRING">
+    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
+    <table class="entries" data-class="STRING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="+ Sum of two numbers; joins two strings." data-entry="501061">
+    <td class="name"><a href="../entries/plus-501061.html">+</a>
+<small>string concatenation</small></td>
+    <td>Sum of two numbers; joins two strings.</td>
+<td class="layer"><code>COMX35_V100_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="LOGICAL">
-    <h4 title="AND, OR, NOT when they work on boolean expressions">Logical</h4>
+    <h4 title="AND, OR, XOR, NOT, IMP, EQV when they work on boolean expressions">Logical</h4>
     <table class="entries" data-class="LOGICAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -564,7 +606,7 @@
 
   </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -602,450 +644,344 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Groups part of an expression." data-entry="501076">
-    <td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a>
-</td>
-    <td>Groups part of an expression.</td>
-<td class="layer"><code>COMX35_V100_core</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="layer"><span class="pos">2</span>
-    <strong>COMX BASIC V1.04 (High Speed Direct Connect)</strong> <code>COMX35_V104_layer</code></li>
-  <li class="core"><span class="pos">1</span>
-    <strong>COMX-35 BASIC V1.00</strong> <code>COMX35_V100_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">2</td>
+    <td>COMX BASIC V1.04 (High Speed Direct Connect)<br><code>COMX35_V104_layer</code></td>
+    <td>Always</td>
+    <td>COMX World Operations</td>
+    <td><span class="gap">to verify</span></td>
+    <td>replaces 5</td>
+    <td>Replaces TOUT with BAUD and sends the cassette data on the serial line.</td></tr><tr><td class="n">1</td>
+    <td>COMX-35 BASIC V1.00 <small>core</small><br><code>COMX35_V100_core</code></td>
+    <td>Always</td>
+    <td></td>
+    <td>1983</td>
+    <td>adds 94</td>
+    <td>The BASIC of the first ROM revision, V1.00; revisions 1.01 to 1.04 differ by a few bytes.</td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
+  <div class="panel-body"><p class="note">102 keywords.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Abbreviation</th><th>Token</th>    <th>Used in</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
   <tr><td><span class="kw">(</span></td>
-      <td></td>
-<td class="tokens"><code>$D6</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$D6</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">)</span></td>
-      <td></td>
-<td class="tokens"><code>$C4</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C4</code></td><td><a href="../entries/COLOR-501091.html">COLOR</a><br><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/CTONE-501093.html">CTONE</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/SCREEN-501092.html">SCREEN</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TIME-501078.html">TIME</a><br><a href="../entries/TIMOUT-501079.html">TIMOUT</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/VOLUME-501087.html">VOLUME</a><br><a href="../entries/WAIT-501011.html">WAIT</a><br><a href="../entries/ABS-501036.html">ABS</a><br><a href="../entries/ASC-501052.html">ASC</a><br><a href="../entries/ATN-501040.html">ATN</a><br><a href="../entries/CHRS-501053.html">CHR$</a><br><a href="../entries/COS-501039.html">COS</a><br><a href="../entries/EXP-501041.html">EXP</a><br><a href="../entries/FNUM-501046.html">FNUM</a><br><a href="../entries/FVAL-501054.html">FVAL</a><br><a href="../entries/INT-501044.html">INT</a><br><a href="../entries/INUM-501045.html">INUM</a><br><a href="../entries/LEN-501055.html">LEN</a><br><a href="../entries/LOG-501042.html">LOG</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a><br><a href="../entries/PEEK-501050.html">PEEK</a><br><a href="../entries/RND-501049.html">RND</a><br><a href="../entries/SGN-501037.html">SGN</a><br><a href="../entries/SIN-501038.html">SIN</a><br><a href="../entries/SQR-501043.html">SQR</a><br><a href="../entries/STRS-501057.html">STR$</a><br><a href="../entries/TAB-501058.html">TAB</a><br><a href="../entries/USR-501051.html">USR</a><br><a href="../entries/lparen-rparen-501076.html">( )</a><br><a href="../entries/NOT-501069.html">NOT</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/star-501063.html">*</a></td>
-      <td></td>
-<td class="tokens"><code>$CA</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$CA</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/plus-501061.html">+</a></td>
-      <td></td>
-<td class="tokens"><code>$C8</code></td><td><a href="../entries/RUN-501022.html">RUN</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C8</code></td><td><a href="../entries/RUN-501022.html">RUN</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">,</span></td>
-      <td></td>
-<td class="tokens"><code>$C2</code></td><td><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/LIST-501019.html">LIST</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/PRINT-501001.html">PRINT</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C2</code></td><td><a href="../entries/CPOS-501014.html">CPOS</a><br><a href="../entries/DIM-501027.html">DIM</a><br><a href="../entries/LET-501034.html">LET</a><br><a href="../entries/LIST-501019.html">LIST</a><br><a href="../entries/MUSIC-501088.html">MUSIC</a><br><a href="../entries/NOISE-501090.html">NOISE</a><br><a href="../entries/POKE-501035.html">POKE</a><br><a href="../entries/PRINT-501001.html">PRINT</a><br><a href="../entries/SHAPE-501094.html">SHAPE</a><br><a href="../entries/TONE-501089.html">TONE</a><br><a href="../entries/MIDS-501056.html">MID$</a><br><a href="../entries/MOD-501047.html">MOD</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/minus-501062.html">-</a></td>
-      <td></td>
-<td class="tokens"><code>$C9</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C9</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/slash-501064.html">/</a></td>
-      <td></td>
-<td class="tokens"><code>$CB</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$CB</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">:</span></td>
-      <td></td>
-<td class="tokens"><code>$CD</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$CD</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">;</span></td>
-      <td></td>
-<td class="tokens"><code>$C3</code></td><td><a href="../entries/PRINT-501001.html">PRINT</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C3</code></td><td><a href="../entries/PRINT-501001.html">PRINT</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-501073.html">&lt;</a></td>
-      <td></td>
-<td class="tokens"><code>$C6</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C6</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-eq-501075.html">&lt;=</a></td>
-      <td></td>
-<td class="tokens"><code>$BE</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BE</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-gt-501071.html">&lt;&gt;</a></td>
-      <td></td>
-<td class="tokens"><code>$BF</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BF</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/eq-501070.html">=</a></td>
-      <td></td>
-<td class="tokens"><code>$CC</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-501034.html">LET</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$CC</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-501034.html">LET</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-501072.html">&gt;</a></td>
-      <td></td>
-<td class="tokens"><code>$C7</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C7</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-eq-501074.html">&gt;=</a></td>
-      <td></td>
-<td class="tokens"><code>$BD</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BD</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-501036.html">ABS</a></td>
-      <td></td>
-<td class="tokens"><code>$DE</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DE</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/AND-501066.html">AND</a></td>
-      <td></td>
-<td class="tokens"><code>$B5</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B5</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ASC-501052.html">ASC</a></td>
-      <td></td>
-<td class="tokens"><code>$E4</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E4</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/ATN-501040.html">ATN</a></td>
-      <td></td>
-<td class="tokens"><code>$D8</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$D8</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/BAUD-511000.html">BAUD</a></td>
-      <td></td>
-<td class="tokens"><code>$B4</code></td><td></td>
-<td class="layer"><code>COMX35_V104_layer</code></td></tr>
+<td></td><td class="tokens"><code>$B4</code></td><td></td>
+<td>Replaces TOUT in the word table of the V1.04 ROM (<code>$124E</code>, same length); same token <code>$B4</code>.</td><td class="layer"><code>COMX35_V104_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/CALL-501077.html">CALL</a></td>
-      <td></td>
-<td class="tokens"><code>$A8</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A8</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CHRS-501053.html">CHR$</a></td>
-      <td></td>
-<td class="tokens"><code>$B9</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B9</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CLD-501012.html">CLD</a></td>
-      <td></td>
-<td class="tokens"><code>$9F</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9F</code></td><td></td>
+<td>clear data</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CLS-501013.html">CLS</a></td>
-      <td></td>
-<td class="tokens"><code>$81</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$81</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/COLOR-501091.html">COLOR</a></td>
-      <td></td>
-<td class="tokens"><code>$A5</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A5</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/COS-501039.html">COS</a></td>
-      <td></td>
-<td class="tokens"><code>$D5</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$D5</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CPOS-501014.html">CPOS</a></td>
-      <td></td>
-<td class="tokens"><code>$B0</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B0</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/CTONE-501093.html">CTONE</a></td>
-      <td></td>
-<td class="tokens"><code>$A6</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A6</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DATA-501030.html">DATA</a></td>
-      <td></td>
-<td class="tokens"><code>$9B</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9B</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DEFINT-501003.html">DEFINT</a></td>
-      <td></td>
-<td class="tokens"><code>$96</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$96</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DEFUS-501024.html">DEFUS</a></td>
-      <td></td>
-<td class="tokens"><code>$99</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$99</code></td><td></td>
+<td>define start of user space</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DEG-501025.html">DEG</a></td>
-      <td></td>
-<td class="tokens"><code>$93</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$93</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DIM-501027.html">DIM</a></td>
-      <td></td>
-<td class="tokens"><code>$8E</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8E</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DLOAD-511004.html">DLOAD</a></td>
-      <td></td>
-<td class="tokens"><code>$A1</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A1</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DOS-501085.html">DOS</a></td>
-      <td></td>
-<td class="tokens"><code>$AC</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AC</code></td><td></td>
+<td>not in the Introduction manual</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/DSAVE-511003.html">DSAVE</a></td>
-      <td></td>
-<td class="tokens"><code>$A0</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A0</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EDIT-501015.html">EDIT</a></td>
-      <td></td>
-<td class="tokens"><code>$B2</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B2</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/END-501004.html">END</a></td>
-      <td></td>
-<td class="tokens"><code>$84</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$84</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EOD-501016.html">EOD</a></td>
-      <td></td>
-<td class="tokens"><code>$9E</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9E</code></td><td></td>
+<td>(in manual index)</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EOP-501017.html">EOP</a></td>
-      <td></td>
-<td class="tokens"><code>$9A</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9A</code></td><td></td>
+<td>prints end-of-program pointer</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EXIT-501005.html">EXIT</a></td>
-      <td></td>
-<td class="tokens"><code>$AE</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AE</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/EXP-501041.html">EXP</a></td>
-      <td></td>
-<td class="tokens"><code>$D9</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$D9</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/FIXED-501028.html">FIXED</a></td>
-      <td></td>
-<td class="tokens"><code>$91</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$91</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/FNUM-501046.html">FNUM</a></td>
-      <td></td>
-<td class="tokens"><code>$E3</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E3</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td></td>
-<td class="tokens"><code>$8F</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8F</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/FORMAT-501018.html">FORMAT</a></td>
-      <td></td>
-<td class="tokens"><code>$B3</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B3</code></td><td></td>
+<td>token $B3 is out of order (after EDIT $B2, before TOUT $B4)</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/FVAL-501054.html">FVAL</a></td>
-      <td></td>
-<td class="tokens"><code>$EC</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$EC</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOSUB-501008.html">GOSUB</a></td>
-      <td></td>
-<td class="tokens"><code>$8B</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8B</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOTO-501002.html">GOTO</a></td>
-      <td></td>
-<td class="tokens"><code>$87</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$87</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">IF</span></td>
-      <td></td>
-<td class="tokens"><code>$88</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$88</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/INPUT-501033.html">INPUT</a></td>
-      <td></td>
-<td class="tokens"><code>$89</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$89</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/INT-501044.html">INT</a></td>
-      <td></td>
-<td class="tokens"><code>$DC</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DC</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/INUM-501045.html">INUM</a></td>
-      <td></td>
-<td class="tokens"><code>$E1</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E1</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/KEY-501060.html">KEY</a></td>
-      <td></td>
-<td class="tokens"><code>$F0</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$F0</code></td><td></td>
+<td>function: ASCII code of the key pressed, 0 if none</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LEN-501055.html">LEN</a></td>
-      <td></td>
-<td class="tokens"><code>$E5</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E5</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LET-501034.html">LET</a></td>
-      <td></td>
-<td class="tokens"><code>$85</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$85</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LIST-501019.html">LIST</a></td>
-      <td></td>
-<td class="tokens"><code>$8A</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8A</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/LOG-501042.html">LOG</a></td>
-      <td></td>
-<td class="tokens"><code>$DA</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DA</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/MEM-501059.html">MEM</a></td>
-      <td></td>
-<td class="tokens"><code>$EE</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$EE</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/MIDS-501056.html">MID$</a></td>
-      <td></td>
-<td class="tokens"><code>$BA</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BA</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/MOD-501047.html">MOD</a></td>
-      <td></td>
-<td class="tokens"><code>$E8</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E8</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/MUSIC-501088.html">MUSIC</a></td>
-      <td></td>
-<td class="tokens"><code>$95</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$95</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEW-501020.html">NEW</a></td>
-      <td></td>
-<td class="tokens"><code>$82</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$82</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEXT-501007.html">NEXT</a></td>
-      <td></td>
-<td class="tokens"><code>$90</code></td><td>FOR...NEXT loop <small>(close)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$90</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NOISE-501090.html">NOISE</a></td>
-      <td></td>
-<td class="tokens"><code>$A3</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A3</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/NOT-501069.html">NOT</a></td>
-      <td></td>
-<td class="tokens"><code>$EA</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$EA</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/OR-501067.html">OR</a></td>
-      <td></td>
-<td class="tokens"><code>$B7</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B7</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PEEK-501050.html">PEEK</a></td>
-      <td></td>
-<td class="tokens"><code>$DD</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DD</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PI-501048.html">PI</a></td>
-      <td></td>
-<td class="tokens"><code>$EB</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$EB</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PLOAD-511002.html">PLOAD</a></td>
-      <td></td>
-<td class="tokens"><code>$98</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$98</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/POKE-501035.html">POKE</a></td>
-      <td></td>
-<td class="tokens"><code>$92</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$92</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/POUT-501086.html">POUT</a></td>
-      <td></td>
-<td class="tokens"><code>$AD</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AD</code></td><td></td>
+<td>not in the Introduction manual (emma02: replaced by CARD with the expansion box)</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PRINT-501001.html">PRINT</a></td>
-      <td><code>PR</code> <small>(COMX-35)</small></td>
-<td class="tokens"><code>$86</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td><code>PR</code></td><td class="tokens"><code>$86</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/PSAVE-511001.html">PSAVE</a></td>
-      <td></td>
-<td class="tokens"><code>$97</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$97</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RAD-501026.html">RAD</a></td>
-      <td></td>
-<td class="tokens"><code>$94</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$94</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/READ-501031.html">READ</a></td>
-      <td></td>
-<td class="tokens"><code>$9C</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9C</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/REM-501029.html">REM</a></td>
-      <td><code>!</code> <small>(COMX-35)</small></td>
-<td class="tokens"><code>$80</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td><code>!</code></td><td class="tokens"><code>$80</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
-      <td></td>
-<td class="tokens"><code>$B1</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B1</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RESTORE-501032.html">RESTORE</a></td>
-      <td></td>
-<td class="tokens"><code>$9D</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$9D</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RETURN-501009.html">RETURN</a></td>
-      <td></td>
-<td class="tokens"><code>$8C</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8C</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RND-501049.html">RND</a></td>
-      <td></td>
-<td class="tokens"><code>$DF</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DF</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/RUN-501022.html">RUN</a></td>
-      <td></td>
-<td class="tokens"><code>$83</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$83</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SCREEN-501092.html">SCREEN</a></td>
-      <td></td>
-<td class="tokens"><code>$A4</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A4</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SGN-501037.html">SGN</a></td>
-      <td></td>
-<td class="tokens"><code>$E7</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E7</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SHAPE-501094.html">SHAPE</a></td>
-      <td></td>
-<td class="tokens"><code>$AB</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AB</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SIN-501038.html">SIN</a></td>
-      <td></td>
-<td class="tokens"><code>$D4</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$D4</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/SQR-501043.html">SQR</a></td>
-      <td></td>
-<td class="tokens"><code>$DB</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$DB</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">STEP</span></td>
-      <td></td>
-<td class="tokens"><code>$C0</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C0</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/STRS-501057.html">STR$</a></td>
-      <td></td>
-<td class="tokens"><code>$ED</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$ED</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TAB-501058.html">TAB</a></td>
-      <td></td>
-<td class="tokens"><code>$BC</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BC</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td></td>
-<td class="tokens"><code>$C5</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C5</code></td><td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TIME-501078.html">TIME</a></td>
-      <td></td>
-<td class="tokens"><code>$AF</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AF</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TIMOUT-501079.html">TIMOUT</a></td>
-      <td></td>
-<td class="tokens"><code>$A2</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A2</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><span class="kw">TO</span></td>
-      <td></td>
-<td class="tokens"><code>$C1</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$C1</code></td><td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TONE-501089.html">TONE</a></td>
-      <td></td>
-<td class="tokens"><code>$AA</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$AA</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TOUT-501084.html">TOUT</a></td>
-      <td></td>
-<td class="tokens"><code>$B4</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B4</code></td><td></td>
+<td>not in the Introduction manual</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/TRACE-501023.html">TRACE</a></td>
-      <td></td>
-<td class="tokens"><code>$A7</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A7</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/USR-501051.html">USR</a></td>
-      <td></td>
-<td class="tokens"><code>$E0</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$E0</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/VOLUME-501087.html">VOLUME</a></td>
-      <td></td>
-<td class="tokens"><code>$A9</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$A9</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/WAIT-501011.html">WAIT</a></td>
-      <td></td>
-<td class="tokens"><code>$8D</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$8D</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/XOR-501068.html">XOR</a></td>
-      <td></td>
-<td class="tokens"><code>$B6</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$B6</code></td><td></td>
+<td></td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr><td><a class="kw" href="../entries/caret-501065.html">^</a></td>
-      <td></td>
-<td class="tokens"><code>$BB</code></td><td></td>
-<td class="layer"><code>COMX35_V100_core</code></td></tr>
+<td></td><td class="tokens"><code>$BB</code></td><td></td>
+<td>exponentiation (manual prints it as an up arrow)</td><td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -1476,32 +1412,60 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">6</td>
+      <td>Grouping</td>
       <td><a class="op" href="../entries/lparen-rparen-501076.html">( )</a></td>
-      <td class="num">6</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/minus-501062.html">-</a> <small>unary minus</small><span class="sep"> </span><a class="op" href="../entries/caret-501065.html">^</a></td>
-      <td class="num">5</td>
-      <td>right to left, left to right</td></tr>
-  <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-501063.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-501064.html">/</a></td>
-      <td class="num">4</td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">5</td>
+      <td>Unary arithmetic</td>
+      <td><a class="op" href="../entries/minus-501062.html">-</a> <small>unary minus</small></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Unary arithmetic</td>
+      <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">5</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/caret-501065.html">^</a></td>
       <td>left to right</td></tr>
   <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/plus-501061.html">+</a><span class="sep"> </span><a class="op" href="../entries/minus-501062.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/AND-501066.html">AND</a><span class="sep"> </span><a class="op" href="../entries/OR-501067.html">OR</a><span class="sep"> </span><a class="op" href="../entries/XOR-501068.html">XOR</a><span class="sep"> </span><a class="op" href="../entries/NOT-501069.html">NOT</a></td>
-      <td class="num">3</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/star-501063.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-501064.html">/</a></td>
       <td>left to right</td></tr>
-  <tr><td class="num">5</td>
+  <tr><td class="num">3</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/plus-501061.html">+</a> <small>addition</small><span class="sep"> </span><a class="op" href="../entries/minus-501062.html">-</a> <small>subtraction</small></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">3</td>
+      <td>String</td>
+      <td><a class="op" href="../entries/plus-501061.html">+</a> <small>string concatenation</small></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">3</td>
+      <td>Logical</td>
+      <td><a class="op" href="../entries/AND-501066.html">AND</a><span class="sep"> </span><a class="op" href="../entries/OR-501067.html">OR</a><span class="sep"> </span><a class="op" href="../entries/XOR-501068.html">XOR</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">3</td>
+      <td>Logical</td>
+      <td><a class="op" href="../entries/NOT-501069.html">NOT</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">2</td>
+      <td>Relational</td>
       <td><a class="op" href="../entries/eq-501070.html">=</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-501071.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/gt-501072.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-501073.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-501074.html">&gt;=</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-501075.html">&lt;=</a></td>
-      <td class="num">2</td>
-      <td>left to right</td></tr>
+      <td><span class="gap">not recorded</span></td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -1744,273 +1708,350 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Errors 0-84 of the manual's appendix; per-entry errors in entry_error.</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">73 errors, 27 not raised by any recorded entry.</p>
+<div class="md"><p>Printed as ERR CODE n; errors 0-84 of the manual's appendix. No statement traps errors. INFERRED from the list of statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr id="err-E00"><td class="num">0</td>
-      <td class="nowrap"><code>ERR CODE 0</code></td><td>Program HALTED by USER</td></tr>
-  <tr id="err-E01"><td class="num">1</td>
-      <td class="nowrap"><code>ERR CODE 1</code></td><td>Syntax error in ASC or LEN function</td></tr>
-  <tr id="err-E02"><td class="num">2</td>
-      <td class="nowrap"><code>ERR CODE 2</code></td><td>ARRAY out of RANGE or NOT DIMENSIONED</td></tr>
-  <tr id="err-E03"><td class="num">3</td>
-      <td class="nowrap"><code>ERR CODE 3</code></td><td>DIMENSION error</td></tr>
-  <tr id="err-E04"><td class="num">4</td>
-      <td class="nowrap"><code>ERR CODE 4</code></td><td>DEFINT has illegal ending</td></tr>
-  <tr id="err-E05"><td class="num">5</td>
-      <td class="nowrap"><code>ERR CODE 5</code></td><td>PARENTHESES missing in ARGUMENT</td></tr>
-  <tr id="err-E06"><td class="num">6</td>
-      <td class="nowrap"><code>ERR CODE 6</code></td><td>ARGUMENT out of range</td></tr>
-  <tr id="err-E07"><td class="num">7</td>
-      <td class="nowrap"><code>ERR CODE 7</code></td><td>MIXED MODE calculation encountered</td></tr>
-  <tr id="err-E08"><td class="num">8</td>
-      <td class="nowrap"><code>ERR CODE 8</code></td><td>DIVIDE by ZERO error, or LOG of NEGATIVE NUMBER</td></tr>
-  <tr id="err-E09"><td class="num">9</td>
-      <td class="nowrap"><code>ERR CODE 9</code></td><td>NON-EXECUTABLE function encountered</td></tr>
-  <tr id="err-E10"><td class="num">10</td>
-      <td class="nowrap"><code>ERR CODE 10</code></td><td>EXIT command must be used with FOR/NEXT or GOSUB/RETURN</td></tr>
-  <tr id="err-E11"><td class="num">11</td>
-      <td class="nowrap"><code>ERR CODE 11</code></td><td>FOR/NEXT stack overflow, or FOR/NEXT executed directly</td></tr>
-  <tr id="err-E12"><td class="num">12</td>
-      <td class="nowrap"><code>ERR CODE 12</code></td><td>Syntax error in FOR</td></tr>
-  <tr id="err-E13"><td class="num">13</td>
-      <td class="nowrap"><code>ERR CODE 13</code></td><td>GOSUB stack overflow</td></tr>
-  <tr id="err-E14"><td class="num">14</td>
-      <td class="nowrap"><code>ERR CODE 14</code></td><td>UNACCEPTABLE character in HEXADECIMAL number</td></tr>
-  <tr id="err-E15"><td class="num">15</td>
-      <td class="nowrap"><code>ERR CODE 15</code></td><td>FLOATING POINT NUMBER too large to be converted to INTEGER or INTEGER MULTIPLY overflow</td></tr>
-  <tr id="err-E16"><td class="num">16</td>
-      <td class="nowrap"><code>ERR CODE 16</code></td><td>UNACCEPTABLE OPERATOR in CONDITIONAL statement</td></tr>
-  <tr id="err-E17"><td class="num">17</td>
-      <td class="nowrap"><code>ERR CODE 17</code></td><td>INPUT or FVAL can not be directly executed</td></tr>
-  <tr id="err-E18"><td class="num">18</td>
-      <td class="nowrap"><code>ERR CODE 18</code></td><td>Must have VARIABLE or STRING name in READ</td></tr>
-  <tr id="err-E19"><td class="num">19</td>
-      <td class="nowrap"><code>ERR CODE 19</code></td><td>Syntax error in READ or INPUT</td></tr>
-  <tr id="err-E20"><td class="num">20</td>
-      <td class="nowrap"><code>ERR CODE 20</code></td><td>Syntax error in LEN function</td></tr>
-  <tr id="err-E21"><td class="num">21</td>
-      <td class="nowrap"><code>ERR CODE 21</code></td><td>Syntax error in ASSIGNMENT statement</td></tr>
-  <tr id="err-E22"><td class="num">22</td>
-      <td class="nowrap"><code>ERR CODE 22</code></td><td>Missing QUOTE</td></tr>
-  <tr id="err-E23"><td class="num">23</td>
-      <td class="nowrap"><code>ERR CODE 23</code></td><td>Syntax error in LIST</td></tr>
-  <tr id="err-E24"><td class="num">24</td>
-      <td class="nowrap"><code>ERR CODE 24</code></td><td>No such WORD found in LIBRARY</td></tr>
-  <tr id="err-E25"><td class="num">25</td>
-      <td class="nowrap"><code>ERR CODE 25</code></td><td>Syntax error in MID$ function</td></tr>
-  <tr id="err-E26"><td class="num">26</td>
-      <td class="nowrap"><code>ERR CODE 26</code></td><td>UNACCEPTABLE variable name found in NEXT statement</td></tr>
-  <tr id="err-E27"><td class="num">27</td>
-      <td class="nowrap"><code>ERR CODE 27</code></td><td>Either a NUMBER or a LETTER is EXPECTED</td></tr>
-  <tr id="err-E28"><td class="num">28</td>
-      <td class="nowrap"><code>ERR CODE 28</code></td><td>Missing arithmetic PARENTHESES</td></tr>
-  <tr id="err-E29"><td class="num">29</td>
-      <td class="nowrap"><code>ERR CODE 29</code></td><td>Wrong number of ARGUMENTS in POKE statement</td></tr>
-  <tr id="err-E30"><td class="num">30</td>
-      <td class="nowrap"><code>ERR CODE 30</code></td><td>UNACCEPTABLE last character in PRINT statement</td></tr>
-  <tr id="err-E31"><td class="num">31</td>
-      <td class="nowrap"><code>ERR CODE 31</code></td><td>Syntax error in DATA statement</td></tr>
-  <tr id="err-E32"><td class="num">32</td>
-      <td class="nowrap"><code>ERR CODE 32</code></td><td>No more DATA found</td></tr>
-  <tr id="err-E33"><td class="num">33</td>
-      <td class="nowrap"><code>ERR CODE 33</code></td><td>No such STRING found in INPUT statement</td></tr>
-  <tr id="err-E34"><td class="num">34</td>
-      <td class="nowrap"><code>ERR CODE 34</code></td><td>Missing EQUAL sign in ASSIGNMENT statement</td></tr>
-  <tr id="err-E35"><td class="num">35</td>
-      <td class="nowrap"><code>ERR CODE 35</code></td><td>Missing PARENTHESES in STRING ARRAY</td></tr>
-  <tr id="err-E36"><td class="num">36</td>
-      <td class="nowrap"><code>ERR CODE 36</code></td><td>Too many ARGUMENTS in USR or CALL</td></tr>
-  <tr id="err-E37"><td class="num">37</td>
-      <td class="nowrap"><code>ERR CODE 37</code></td><td>Syntax error in CHR$ function</td></tr>
-  <tr id="err-E38"><td class="num">38</td>
-      <td class="nowrap"><code>ERR CODE 38</code></td><td>UNACCEPTABLE character in BINARY number</td></tr>
-  <tr id="err-E39"><td class="num">39</td>
-      <td class="nowrap"><code>ERR CODE 39</code></td><td>Line buffer OVERFLOW</td></tr>
-  <tr id="err-E40"><td class="num">40</td>
-      <td class="nowrap"><code>ERR CODE 40</code></td><td>File not opened for INPUT</td></tr>
-  <tr id="err-E41"><td class="num">41</td>
-      <td class="nowrap"><code>ERR CODE 41</code></td><td>File not opened for OUTPUT</td></tr>
-  <tr id="err-E42"><td class="num">42</td>
-      <td class="nowrap"><code>ERR CODE 42</code></td><td>UNACCEPTABLE line end or NON-EXECUTABLE statement</td></tr>
-  <tr id="err-E43"><td class="num">43</td>
-      <td class="nowrap"><code>ERR CODE 43</code></td><td>STACK OVERFLOW</td></tr>
-  <tr id="err-E44"><td class="num">44</td>
-      <td class="nowrap"><code>ERR CODE 44</code></td><td>Too many DIGITS in number</td></tr>
-  <tr id="err-E45"><td class="num">45</td>
-      <td class="nowrap"><code>ERR CODE 45</code></td><td>UNACCEPTABLE character in NUMBER fold</td></tr>
-  <tr id="err-E46"><td class="num">46</td>
-      <td class="nowrap"><code>ERR CODE 46</code></td><td>No such LINE NUMBER found</td></tr>
-  <tr id="err-E47"><td class="num">47</td>
-      <td class="nowrap"><code>ERR CODE 47</code></td><td>UNACCEPTABLE operation in IF statement</td></tr>
-  <tr id="err-E48"><td class="num">48</td>
-      <td class="nowrap"><code>ERR CODE 48</code></td><td>MEMORY OVERFLOW</td></tr>
-  <tr id="err-E49"><td class="num">49</td>
-      <td class="nowrap"><code>ERR CODE 49</code></td><td>Wrong number of arguments in MOD statement</td></tr>
-  <tr id="err-E50"><td class="num">50</td>
-      <td class="nowrap"><code>ERR CODE 50</code></td><td>Program TOO LARGE for memory</td></tr>
-  <tr id="err-E51"><td class="num">51</td>
-      <td class="nowrap"><code>ERR CODE 51</code></td><td>ARGUMENT out of RANGE</td></tr>
-  <tr id="err-E52"><td class="num">52</td>
-      <td class="nowrap"><code>ERR CODE 52</code></td><td>Wrong number of arguments</td></tr>
-  <tr id="err-E53"><td class="num">53</td>
-      <td class="nowrap"><code>ERR CODE 53</code></td><td>Wrong number of arguments</td></tr>
-  <tr id="err-E54"><td class="num">54</td>
-      <td class="nowrap"><code>ERR CODE 54</code></td><td>STRING variable not defined</td></tr>
-  <tr id="err-E55"><td class="num">55</td>
-      <td class="nowrap"><code>ERR CODE 55</code></td><td>TAPE READ error</td></tr>
-  <tr id="err-E56"><td class="num">56</td>
-      <td class="nowrap"><code>ERR CODE 56</code></td><td>TAPE WRITE error</td></tr>
-  <tr id="err-E57"><td class="num">57</td>
-      <td class="nowrap"><code>ERR CODE 57</code></td><td>FILE is not a BASIC program</td></tr>
-  <tr id="err-E58"><td class="num">58</td>
-      <td class="nowrap"><code>ERR CODE 58</code></td><td>FILE is not BASIC data</td></tr>
-  <tr id="err-E59"><td class="num">59</td>
-      <td class="nowrap"><code>ERR CODE 59</code></td><td>Reserved: the manual gives no meaning. The ROM raises it in LET (helper called by the handler at $2500, INFERRED).</td></tr>
-  <tr id="err-E60"><td class="num">60</td>
-      <td class="nowrap"><code>ERR CODE 60</code></td><td>Reserved: the manual gives no meaning.</td></tr>
-  <tr id="err-E61"><td class="num">61</td>
-      <td class="nowrap"><code>ERR CODE 61</code></td><td>Reserved: the manual gives no meaning.</td></tr>
-  <tr id="err-E62"><td class="num">62</td>
-      <td class="nowrap"><code>ERR CODE 62</code></td><td>ROM or ROM CARD not PRESENT</td></tr>
-  <tr id="err-E63"><td class="num">63</td>
-      <td class="nowrap"><code>ERR CODE 63</code></td><td>Not enough MEMORY for RENUMBER to OPERATE</td></tr>
-  <tr id="err-E64"><td class="num">64</td>
-      <td class="nowrap"><code>ERR CODE 64</code></td><td>RENUMBER located LINE NUMBER error</td></tr>
-  <tr id="err-E65"><td class="num">65</td>
-      <td class="nowrap"><code>ERR CODE 65</code></td><td>No such SUBSCRIPT VARIABLE defined</td></tr>
-  <tr id="err-E66"><td class="num">66</td>
-      <td class="nowrap"><code>ERR CODE 66</code></td><td>STRING is over 127 characters</td></tr>
-  <tr id="err-E67"><td class="num">67</td>
-      <td class="nowrap"><code>ERR CODE 67</code></td><td>NUMBER OF ARGUMENTS in COLOR MUST BE 1</td></tr>
-  <tr id="err-E68"><td class="num">68</td>
-      <td class="nowrap"><code>ERR CODE 68</code></td><td>NUMBER OF ARGUMENTS in SCREEN MUST BE 1</td></tr>
-  <tr id="err-E69"><td class="num">69</td>
-      <td class="nowrap"><code>ERR CODE 69</code></td><td>NUMBER OF ARGUMENTS in CTONE MUST BE 1</td></tr>
-  <tr id="err-E70"><td class="num">70</td>
-      <td class="nowrap"><code>ERR CODE 70</code></td><td>NUMBER OF ARGUMENTS in VOLUME MUST BE 1</td></tr>
-  <tr id="err-E71"><td class="num">71</td>
-      <td class="nowrap"><code>ERR CODE 71</code></td><td>NUMBER OF ARGUMENTS in NOISE MUST BE 2</td></tr>
-  <tr id="err-E72"><td class="num">72</td>
-      <td class="nowrap"><code>ERR CODE 72</code></td><td>NUMBER OF ARGUMENTS in TONE or MUSIC MUST BE 3</td></tr>
+  <tr id="err-E00"><td class="num">0</td>      <td class="nowrap"><code>ERR CODE 0</code></td><td>Program HALTED by USER</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E01"><td class="num">1</td>      <td class="nowrap"><code>ERR CODE 1</code></td><td>Syntax error in ASC or LEN function</td>
+      <td><a href="../entries/ASC-501052.html">ASC</a>, <a href="../entries/FVAL-501054.html">FVAL</a>, <a href="../entries/LEN-501055.html">LEN</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E02"><td class="num">2</td>      <td class="nowrap"><code>ERR CODE 2</code></td><td>ARRAY out of RANGE or NOT DIMENSIONED</td>
+      <td><a href="../entries/DIM-501027.html">DIM</a>, <a href="../entries/LET-501034.html">LET</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E03"><td class="num">3</td>      <td class="nowrap"><code>ERR CODE 3</code></td><td>DIMENSION error</td>
+      <td><a href="../entries/DIM-501027.html">DIM</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E04"><td class="num">4</td>      <td class="nowrap"><code>ERR CODE 4</code></td><td>DEFINT has illegal ending</td>
+      <td><a href="../entries/DEFINT-501003.html">DEFINT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E05"><td class="num">5</td>      <td class="nowrap"><code>ERR CODE 5</code></td><td>PARENTHESES missing in ARGUMENT</td>
+      <td><details><summary>9 entries</summary><a href="../entries/ABS-501036.html">ABS</a>, <a href="../entries/CALL-501077.html">CALL</a>, <a href="../entries/DIM-501027.html">DIM</a>, <a href="../entries/FNUM-501046.html">FNUM</a>, <a href="../entries/INT-501044.html">INT</a>, <a href="../entries/NOT-501069.html">NOT</a>, <a href="../entries/PEEK-501050.html">PEEK</a>, <a href="../entries/SGN-501037.html">SGN</a>, <a href="../entries/USR-501051.html">USR</a></details></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E06"><td class="num">6</td>      <td class="nowrap"><code>ERR CODE 6</code></td><td>ARGUMENT out of range</td>
+      <td><a href="../entries/FIXED-501028.html">FIXED</a>, <a href="../entries/FORMAT-501018.html">FORMAT</a>, <a href="../entries/TAB-501058.html">TAB</a>, <a href="../entries/WAIT-501011.html">WAIT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E07"><td class="num">7</td>      <td class="nowrap"><code>ERR CODE 7</code></td><td>MIXED MODE calculation encountered</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E08"><td class="num">8</td>      <td class="nowrap"><code>ERR CODE 8</code></td><td>DIVIDE by ZERO error, or LOG of NEGATIVE NUMBER</td>
+      <td><a href="../entries/slash-501064.html">/</a>, <a href="../entries/LOG-501042.html">LOG</a>, <a href="../entries/RND-501049.html">RND</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E09"><td class="num">9</td>      <td class="nowrap"><code>ERR CODE 9</code></td><td>NON-EXECUTABLE function encountered</td>
+      <td><details><summary>22 entries</summary><a href="../entries/lt-501073.html">&lt;</a>, <a href="../entries/lt-eq-501075.html">&lt;=</a>, <a href="../entries/lt-gt-501071.html">&lt;&gt;</a>, <a href="../entries/eq-501070.html">=</a>, <a href="../entries/gt-501072.html">&gt;</a>, <a href="../entries/gt-eq-501074.html">&gt;=</a>, <a href="../entries/ABS-501036.html">ABS</a>, <a href="../entries/AND-501066.html">AND</a>, <a href="../entries/CHRS-501053.html">CHR$</a>, <a href="../entries/DEFUS-501024.html">DEFUS</a>, <a href="../entries/FNUM-501046.html">FNUM</a>, <a href="../entries/INT-501044.html">INT</a>, <a href="../entries/LET-501034.html">LET</a>, <a href="../entries/NOT-501069.html">NOT</a>, <a href="../entries/PEEK-501050.html">PEEK</a>, <a href="../entries/PRINT-501001.html">PRINT</a>, <a href="../entries/RND-501049.html">RND</a>, <a href="../entries/SGN-501037.html">SGN</a>, <a href="../entries/STRS-501057.html">STR$</a>, <a href="../entries/TRACE-501023.html">TRACE</a>, <a href="../entries/USR-501051.html">USR</a>, <a href="../entries/caret-501065.html">^</a></details></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E10"><td class="num">10</td>      <td class="nowrap"><code>ERR CODE 10</code></td><td>EXIT command must be used with FOR/NEXT or GOSUB/RETURN</td>
+      <td><a href="../entries/EXIT-501005.html">EXIT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E11"><td class="num">11</td>      <td class="nowrap"><code>ERR CODE 11</code></td><td>FOR/NEXT stack overflow, or FOR/NEXT executed directly</td>
+      <td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E12"><td class="num">12</td>      <td class="nowrap"><code>ERR CODE 12</code></td><td>Syntax error in FOR</td>
+      <td><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E13"><td class="num">13</td>      <td class="nowrap"><code>ERR CODE 13</code></td><td>GOSUB stack overflow</td>
+      <td><a href="../entries/GOSUB-501008.html">GOSUB</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E14"><td class="num">14</td>      <td class="nowrap"><code>ERR CODE 14</code></td><td>UNACCEPTABLE character in HEXADECIMAL number</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E15"><td class="num">15</td>      <td class="nowrap"><code>ERR CODE 15</code></td><td>FLOATING POINT NUMBER too large to be converted to INTEGER or INTEGER MULTIPLY overflow</td>
+      <td><details><summary>16 entries</summary><a href="../entries/star-501063.html">*</a>, <a href="../entries/plus-501061.html">+</a>, <a href="../entries/minus-501062.html">-</a>, <a href="../entries/ATN-501040.html">ATN</a>, <a href="../entries/COS-501039.html">COS</a>, <a href="../entries/EXP-501041.html">EXP</a>, <a href="../entries/FNUM-501046.html">FNUM</a>, <a href="../entries/INUM-501045.html">INUM</a>, <a href="../entries/LET-501034.html">LET</a>, <a href="../entries/LOG-501042.html">LOG</a>, <a href="../entries/NOT-501069.html">NOT</a>, <a href="../entries/OR-501067.html">OR</a>, <a href="../entries/RND-501049.html">RND</a>, <a href="../entries/SIN-501038.html">SIN</a>, <a href="../entries/SQR-501043.html">SQR</a>, <a href="../entries/XOR-501068.html">XOR</a></details></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E16"><td class="num">16</td>      <td class="nowrap"><code>ERR CODE 16</code></td><td>UNACCEPTABLE OPERATOR in CONDITIONAL statement</td>
+      <td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E17"><td class="num">17</td>      <td class="nowrap"><code>ERR CODE 17</code></td><td>INPUT or FVAL can not be directly executed</td>
+      <td><a href="../entries/FVAL-501054.html">FVAL</a>, <a href="../entries/INPUT-501033.html">INPUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E18"><td class="num">18</td>      <td class="nowrap"><code>ERR CODE 18</code></td><td>Must have VARIABLE or STRING name in READ</td>
+      <td><a href="../entries/READ-501031.html">READ</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E19"><td class="num">19</td>      <td class="nowrap"><code>ERR CODE 19</code></td><td>Syntax error in READ or INPUT</td>
+      <td><a href="../entries/INPUT-501033.html">INPUT</a>, <a href="../entries/READ-501031.html">READ</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E20"><td class="num">20</td>      <td class="nowrap"><code>ERR CODE 20</code></td><td>Syntax error in LEN function</td>
+      <td><a href="../entries/LEN-501055.html">LEN</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E21"><td class="num">21</td>      <td class="nowrap"><code>ERR CODE 21</code></td><td>Syntax error in ASSIGNMENT statement</td>
+      <td><a href="../entries/LET-501034.html">LET</a>, <a href="../entries/POUT-501086.html">POUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E22"><td class="num">22</td>      <td class="nowrap"><code>ERR CODE 22</code></td><td>Missing QUOTE</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E23"><td class="num">23</td>      <td class="nowrap"><code>ERR CODE 23</code></td><td>Syntax error in LIST</td>
+      <td><a href="../entries/LIST-501019.html">LIST</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E24"><td class="num">24</td>      <td class="nowrap"><code>ERR CODE 24</code></td><td>No such WORD found in LIBRARY</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E25"><td class="num">25</td>      <td class="nowrap"><code>ERR CODE 25</code></td><td>Syntax error in MID$ function</td>
+      <td><a href="../entries/MIDS-501056.html">MID$</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E26"><td class="num">26</td>      <td class="nowrap"><code>ERR CODE 26</code></td><td>UNACCEPTABLE variable name found in NEXT statement</td>
+      <td><a href="../entries/NEXT-501007.html">NEXT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E27"><td class="num">27</td>      <td class="nowrap"><code>ERR CODE 27</code></td><td>Either a NUMBER or a LETTER is EXPECTED</td>
+      <td><a href="../entries/LET-501034.html">LET</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E28"><td class="num">28</td>      <td class="nowrap"><code>ERR CODE 28</code></td><td>Missing arithmetic PARENTHESES</td>
+      <td><a href="../entries/lparen-rparen-501076.html">( )</a>, <a href="../entries/TIMOUT-501079.html">TIMOUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E29"><td class="num">29</td>      <td class="nowrap"><code>ERR CODE 29</code></td><td>Wrong number of ARGUMENTS in POKE statement</td>
+      <td><a href="../entries/CPOS-501014.html">CPOS</a>, <a href="../entries/POKE-501035.html">POKE</a>, <a href="../entries/TIME-501078.html">TIME</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E30"><td class="num">30</td>      <td class="nowrap"><code>ERR CODE 30</code></td><td>UNACCEPTABLE last character in PRINT statement</td>
+      <td><details><summary>11 entries</summary><a href="../entries/lt-501073.html">&lt;</a>, <a href="../entries/lt-eq-501075.html">&lt;=</a>, <a href="../entries/lt-gt-501071.html">&lt;&gt;</a>, <a href="../entries/eq-501070.html">=</a>, <a href="../entries/gt-501072.html">&gt;</a>, <a href="../entries/gt-eq-501074.html">&gt;=</a>, <a href="../entries/AND-501066.html">AND</a>, <a href="../entries/KEY-501060.html">KEY</a>, <a href="../entries/MEM-501059.html">MEM</a>, <a href="../entries/PI-501048.html">PI</a>, <a href="../entries/PRINT-501001.html">PRINT</a></details></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E31"><td class="num">31</td>      <td class="nowrap"><code>ERR CODE 31</code></td><td>Syntax error in DATA statement</td>
+      <td><a href="../entries/DATA-501030.html">DATA</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E32"><td class="num">32</td>      <td class="nowrap"><code>ERR CODE 32</code></td><td>No more DATA found</td>
+      <td><a href="../entries/READ-501031.html">READ</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E33"><td class="num">33</td>      <td class="nowrap"><code>ERR CODE 33</code></td><td>No such STRING found in INPUT statement</td>
+      <td><a href="../entries/INPUT-501033.html">INPUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E34"><td class="num">34</td>      <td class="nowrap"><code>ERR CODE 34</code></td><td>Missing EQUAL sign in ASSIGNMENT statement</td>
+      <td><a href="../entries/LET-501034.html">LET</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E35"><td class="num">35</td>      <td class="nowrap"><code>ERR CODE 35</code></td><td>Missing PARENTHESES in STRING ARRAY</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E36"><td class="num">36</td>      <td class="nowrap"><code>ERR CODE 36</code></td><td>Too many ARGUMENTS in USR or CALL</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E37"><td class="num">37</td>      <td class="nowrap"><code>ERR CODE 37</code></td><td>Syntax error in CHR$ function</td>
+      <td><a href="../entries/CHRS-501053.html">CHR$</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E38"><td class="num">38</td>      <td class="nowrap"><code>ERR CODE 38</code></td><td>UNACCEPTABLE character in BINARY number</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E39"><td class="num">39</td>      <td class="nowrap"><code>ERR CODE 39</code></td><td>Line buffer OVERFLOW</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E40"><td class="num">40</td>      <td class="nowrap"><code>ERR CODE 40</code></td><td>File not opened for INPUT</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E41"><td class="num">41</td>      <td class="nowrap"><code>ERR CODE 41</code></td><td>File not opened for OUTPUT</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E42"><td class="num">42</td>      <td class="nowrap"><code>ERR CODE 42</code></td><td>UNACCEPTABLE line end or NON-EXECUTABLE statement</td>
+      <td><details><summary>10 entries</summary><a href="../entries/CLD-501012.html">CLD</a>, <a href="../entries/CLS-501013.html">CLS</a>, <a href="../entries/DEG-501025.html">DEG</a>, <a href="../entries/EOD-501016.html">EOD</a>, <a href="../entries/EOP-501017.html">EOP</a>, <a href="../entries/FVAL-501054.html">FVAL</a>, <a href="../entries/NEW-501020.html">NEW</a>, <a href="../entries/RAD-501026.html">RAD</a>, <a href="../entries/RESTORE-501032.html">RESTORE</a>, <a href="../entries/TOUT-501084.html">TOUT</a></details></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E43"><td class="num">43</td>      <td class="nowrap"><code>ERR CODE 43</code></td><td>STACK OVERFLOW</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E44"><td class="num">44</td>      <td class="nowrap"><code>ERR CODE 44</code></td><td>Too many DIGITS in number</td>
+      <td><a href="../entries/LET-501034.html">LET</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E45"><td class="num">45</td>      <td class="nowrap"><code>ERR CODE 45</code></td><td>UNACCEPTABLE character in NUMBER fold</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E46"><td class="num">46</td>      <td class="nowrap"><code>ERR CODE 46</code></td><td>No such LINE NUMBER found</td>
+      <td><a href="../entries/EXIT-501005.html">EXIT</a>, <a href="../entries/GOSUB-501008.html">GOSUB</a>, <a href="../entries/GOTO-501002.html">GOTO</a>, <a href="../entries/RUN-501022.html">RUN</a>, <a href="../entries/TIMOUT-501079.html">TIMOUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E47"><td class="num">47</td>      <td class="nowrap"><code>ERR CODE 47</code></td><td>UNACCEPTABLE operation in IF statement</td>
+      <td><a href="../entries/IF-THEN-501010.html">IF...THEN</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E48"><td class="num">48</td>      <td class="nowrap"><code>ERR CODE 48</code></td><td>MEMORY OVERFLOW</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E49"><td class="num">49</td>      <td class="nowrap"><code>ERR CODE 49</code></td><td>Wrong number of arguments in MOD statement</td>
+      <td><a href="../entries/MOD-501047.html">MOD</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E50"><td class="num">50</td>      <td class="nowrap"><code>ERR CODE 50</code></td><td>Program TOO LARGE for memory</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E51"><td class="num">51</td>      <td class="nowrap"><code>ERR CODE 51</code></td><td>ARGUMENT out of RANGE</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E52"><td class="num">52</td>      <td class="nowrap"><code>ERR CODE 52</code></td><td>Wrong number of arguments</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E53"><td class="num">53</td>      <td class="nowrap"><code>ERR CODE 53</code></td><td>Wrong number of arguments</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E54"><td class="num">54</td>      <td class="nowrap"><code>ERR CODE 54</code></td><td>STRING variable not defined</td>
+      <td><a href="../entries/ASC-501052.html">ASC</a>, <a href="../entries/IF-THEN-501010.html">IF...THEN</a>, <a href="../entries/LEN-501055.html">LEN</a>, <a href="../entries/LET-501034.html">LET</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E55"><td class="num">55</td>      <td class="nowrap"><code>ERR CODE 55</code></td><td>TAPE READ error</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E56"><td class="num">56</td>      <td class="nowrap"><code>ERR CODE 56</code></td><td>TAPE WRITE error</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E57"><td class="num">57</td>      <td class="nowrap"><code>ERR CODE 57</code></td><td>FILE is not a BASIC program</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E58"><td class="num">58</td>      <td class="nowrap"><code>ERR CODE 58</code></td><td>FILE is not BASIC data</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E59"><td class="num">59</td>      <td class="nowrap"><code>ERR CODE 59</code></td><td>Reserved: the manual gives no meaning. The ROM raises it in LET (helper called by the handler at $2500, INFERRED).</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E60"><td class="num">60</td>      <td class="nowrap"><code>ERR CODE 60</code></td><td>Reserved: the manual gives no meaning.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E61"><td class="num">61</td>      <td class="nowrap"><code>ERR CODE 61</code></td><td>Reserved: the manual gives no meaning.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E62"><td class="num">62</td>      <td class="nowrap"><code>ERR CODE 62</code></td><td>ROM or ROM CARD not PRESENT</td>
+      <td><a href="../entries/DOS-501085.html">DOS</a>, <a href="../entries/POUT-501086.html">POUT</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E63"><td class="num">63</td>      <td class="nowrap"><code>ERR CODE 63</code></td><td>Not enough MEMORY for RENUMBER to OPERATE</td>
+      <td><a href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E64"><td class="num">64</td>      <td class="nowrap"><code>ERR CODE 64</code></td><td>RENUMBER located LINE NUMBER error</td>
+      <td><a href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E65"><td class="num">65</td>      <td class="nowrap"><code>ERR CODE 65</code></td><td>No such SUBSCRIPT VARIABLE defined</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E66"><td class="num">66</td>      <td class="nowrap"><code>ERR CODE 66</code></td><td>STRING is over 127 characters</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E67"><td class="num">67</td>      <td class="nowrap"><code>ERR CODE 67</code></td><td>NUMBER OF ARGUMENTS in COLOR MUST BE 1</td>
+      <td><a href="../entries/COLOR-501091.html">COLOR</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E68"><td class="num">68</td>      <td class="nowrap"><code>ERR CODE 68</code></td><td>NUMBER OF ARGUMENTS in SCREEN MUST BE 1</td>
+      <td><a href="../entries/SCREEN-501092.html">SCREEN</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E69"><td class="num">69</td>      <td class="nowrap"><code>ERR CODE 69</code></td><td>NUMBER OF ARGUMENTS in CTONE MUST BE 1</td>
+      <td><a href="../entries/CTONE-501093.html">CTONE</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E70"><td class="num">70</td>      <td class="nowrap"><code>ERR CODE 70</code></td><td>NUMBER OF ARGUMENTS in VOLUME MUST BE 1</td>
+      <td><a href="../entries/VOLUME-501087.html">VOLUME</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E71"><td class="num">71</td>      <td class="nowrap"><code>ERR CODE 71</code></td><td>NUMBER OF ARGUMENTS in NOISE MUST BE 2</td>
+      <td><a href="../entries/NOISE-501090.html">NOISE</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
+  <tr id="err-E72"><td class="num">72</td>      <td class="nowrap"><code>ERR CODE 72</code></td><td>NUMBER OF ARGUMENTS in TONE or MUSIC MUST BE 3</td>
+      <td><a href="../entries/MUSIC-501088.html">MUSIC</a>, <a href="../entries/SHAPE-501094.html">SHAPE</a>, <a href="../entries/TONE-501089.html">TONE</a></td>
+<td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>4 not entered yet. 27 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 32 entered, 4 not entered. 27 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><th colspan="4">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="4">Program lines and statements <small>(4 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><code>Up to 65534</code> <span class="tag warning">to verify</span></td>
-      <td>The line number is a 16-bit integer (section 4.2 of the technical manual <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations</span></a>); the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked.</td>
+      <td>Up to 65534 <span class="tag warning">to verify</span></td>
+      <td>The line number is a 16-bit integer; the ROM ends the program with a pseudo-line 65535 (END). Lowest number not checked. <a class="ref" href="../machines/COMX35.html#source-4">[4]<span class="ref-tip"><b>COMX 35 Technical Manual</b><br>COMX World Operations · COMX World Operations<br>sec. 4.2</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The colon separates statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>The colon separates statements. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
       <td><code>:</code> <span class="tag warning">to verify</span></td>
-      <td>Manual 5.3: the colon separates statements; it is the token $CD of the ROM table and ends the item list of PRINT ($2800) and the statements the handlers read. Not tested on the machine.</td>
+      <td>It is the token <code>$CD</code> of the ROM table and ends the item list of PRINT (<code>$2800</code>) and the statements the handlers read. Not tested on the machine. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>LET is optional <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>: a variable at the start of a statement is accepted.</td>
+      <td>Optional <span class="tag warning">to verify</span></td>
+      <td>LET is optional: a variable at the start of a statement is accepted. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Truth values</th></tr>
+  <tr class="sec"><th colspan="4">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>TRUE</code> <span class="tag warning">to verify</span></td>
-      <td>Expressions with relational operators are evaluated to true or false rather than to a numeric value <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>TRUE <span class="tag warning">to verify</span></td>
+      <td>Expressions with relational operators are evaluated to true or false rather than to a numeric value. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
-      <td><code>FALSE</code> <span class="tag warning">to verify</span></td>
-      <td>Same as TRUE_VALUE.</td>
+      <td>FALSE <span class="tag warning">to verify</span></td>
+      <td>A false relation gives the false result. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>Only comparisons</code> <span class="tag warning">to verify</span></td>
-      <td>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in the list of errors <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</td>
+      <td>Only comparisons <span class="tag warning">to verify</span></td>
+      <td>IF reads expression, relational operator, expression; a number alone is not a condition (errors 47 and 16 in appendix A.1). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.3</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Numbers</th></tr>
+  <tr class="sec"><th colspan="4">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Truncation (INT); INUM rounds</code> <span class="tag warning">to verify</span></td>
-      <td>INT returns the integer part and stays floating point <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked).</td>
+      <td>Truncation (INT); INUM rounds <span class="tag warning">to verify</span></td>
+      <td>INT returns the integer part and stays floating point; INUM rounds to an integer; AND, OR, XOR and NOT convert their operands to integers (rule not checked). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.4</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">FOR loops</th></tr>
+  <tr class="sec"><th colspan="4">FOR loops <small>(8 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The test is made at NEXT <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>, so the body always runs once.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>The test is made at NEXT, so the body always runs once. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.7</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The variable can be modified at any time during the loop <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>The variable can be modified at any time during the loop. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.7</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td>FOR var = expr TO expr [STEP expr].</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>Without a name NEXT returns to the last FOR; with a name it must match (error 26) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Optional <span class="tag warning">to verify</span></td>
+      <td>Without a name NEXT returns to the last FOR; with a name it must match (error 26). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.7</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
+      <td>Once, at FOR <span class="tag warning">to verify</span></td>
       <td>INFERRED from the ROM: the limit and the step are copied into the loop entry when FOR runs; not traced further.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><code>The first value past the limit</code> <span class="tag warning">to verify</span></td>
-      <td>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>The first value past the limit <span class="tag warning">to verify</span></td>
+      <td>The variable is incremented at NEXT and then compared; the loop ends when the sign does not match. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.7</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><code>Yes: NEXT checks only the top frame</code></td>
+      <td>Yes: NEXT checks only the top frame</td>
       <td>TESTED in Emma (2026-12-04): leaving an inner FOR I with GOTO and then NEXT J gave error 26 at the NEXT; the open frame of I is not skipped (the ROM compares the variable with the top frame).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><code>A new frame is pushed; the old one stays</code></td>
+      <td>A new frame is pushed; the old one stays</td>
       <td>TESTED in Emma (2026-12-04, COMX_for_array_test2.bas): FOR K=1 TO 5 executed again and again without NEXT stopped with error 11 (FOR/NEXT stack overflow) at line 50 after 1536 executions (N = 1536), so frames of the same variable accumulate. The same variable reused in a nested FOR works (test A).</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Keyboard</th></tr>
+  <tr class="sec"><th colspan="4">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>The keywords are typed letter by letter; the keyboard has no keyword mode (keyboard section of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>).</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>The keywords are typed letter by letter; the keyboard has no keyword mode.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Screen output</th></tr>
+  <tr class="sec"><th colspan="4">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>8 columns</code> <span class="tag warning">to verify</span></td>
-      <td>A comma moves to the next multiple-of-8 column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>8 columns <span class="tag warning">to verify</span></td>
+      <td>A comma moves to the next multiple-of-8 column. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.11</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>TAB (expr) in PRINT moves the cursor to any column <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the zones of the comma are fixed.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>TAB (expr) in PRINT moves the cursor to any column; the zones of the comma are fixed. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.11</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Arrays</th></tr>
+  <tr class="sec"><th colspan="4">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>1</code></td>
       <td>TESTED in Emma (2026-12-04, COMX_stack_test.bas and COMX_arrays_test.bas): after DIM A(3), A(0) and A(4) stop with error 2 (array out of range) while A(3) is accepted, so the subscripts run from 1 to n. DIM reserves 4 x n + 5 bytes for n elements.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Always</code> <span class="tag warning">to verify</span></td>
+      <td>Always <span class="tag warning">to verify</span></td>
       <td>Numeric arrays must be dimensioned with DIM before use. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.6</span></a> String arrays need no DIM: each element exists when it is generated. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
@@ -2019,65 +2060,65 @@
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Strings</th></tr>
+  <tr class="sec"><th colspan="4">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>Dynamic records after the arrays</code></td>
-      <td>TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Dynamic records after the arrays</td>
+      <td>TESTED in Emma (2026-12-04): each string is a record (letter, index, length + 1, characters, carriage return) in the string area that follows the arrays; a new array is inserted before it and the strings move up. Up to 127 characters. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><code>Code 13</code></td>
+      <td>Code 13</td>
       <td>TESTED in Emma (2026-12-04): each string record ends with a carriage return.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A$ is the same as A$(0): the argument selects a string, not a character of it. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a> To verify by tests.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>A$ is the same as A$(0): the argument selects a string, not a character of it. To verify by tests. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.5</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Subroutines</th></tr>
+  <tr class="sec"><th colspan="4">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>As deep as memory allows (the stack grows) <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>As deep as memory allows (the stack grows). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.7</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td>INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Operators</th></tr>
+  <tr class="sec"><th colspan="4">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>One token each</code> <span class="tag warning">to verify</span></td>
+      <td>One token each <span class="tag warning">to verify</span></td>
       <td>&lt;= ($BE), &gt;= ($BD) and &lt;&gt; ($BF) have their own entries in the ROM token table ($12F3-$12FE), placed before &lt; and &gt; ($1318, $131B): the keyword scan takes the first entry that matches, so the compound is found first. The condition code of IF (ROM $2674-$26AE) tests the single tokens &gt; $C7, &lt; $C6, = $CC, &lt;&gt; $BF, &lt;= $BE, &gt;= $BD; anything else raises error 16 (UNACCEPTABLE OPERATOR in CONDITIONAL statement). INFERRED from the disassembly; not tested.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td>=&lt;, =&gt; and &gt;&lt; have no table entry, so they become two tokens (= and &lt;, = and &gt;, &gt; and &lt;); the condition code of IF takes the first as the operator and would then have to evaluate an operand that starts with &lt; or &gt;, which is not an expression. Not traced to the exact error: to verify. Spaces: the tokeniser (ROM $1E55) skips spaces before it scans the table, so <code>&lt; &gt;</code> or <code>&gt; =</code> are two tokens, never the compound; INFERRED from the disassembly.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Variable types</th></tr>
+  <tr class="sec"><th colspan="4">Variable types <small>(3 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
+      <td>Floating point <span class="tag warning">to verify</span></td>
       <td>Every variable letter starts as floating point; DEFINT makes the letters A..var integer. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>sec. 5.9</span></a></td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>By initial letter (DEFxxx)</code> <span class="tag warning">to verify</span></td>
+      <td>By initial letter (DEFxxx) <span class="tag warning">to verify</span></td>
       <td>Only DEFINT exists, with the letter as the limit (A up to and including the letter); NEW reverts to floating point.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Error</code> <span class="tag warning">to verify</span></td>
+      <td>Error <span class="tag warning">to verify</span></td>
       <td>The manual lists error 7 'MIXED MODE calculation encountered'; INUM rounds to integer and FVAL converts to floating point. ROM: error 7 is raised at $1BC0 only when bits 2 and 3 of R8.1 (the mode flags of the operands) are both set (ANI $0C / XRI $0C at $1BBA); the meaning of the two bits (integer / floating) is INFERRED. Not tested.</td>
 <td class="layer"><code>COMX35_V100_core</code></td></tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">User functions</th></tr>
+  <tr class="sec"><th colspan="4">User functions <small>(0 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
@@ -12878,11 +12919,59 @@
 </div>
 </dialog>
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="editing-config" id="edit-LINE_EDITOR">
+<h3>COMX line editor: Line entry</h3>
+<p><small>Maximum line length: see the features. The editor of BASIC V1.00.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td><kbd>Delete key</kbd></td>
+    <td>The key moves the cursor back one place. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 11</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>CNTL</kbd> + <kbd>C</kbd></td>
+    <td>The cursor goes to the start of the next row and the typed line is ignored. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 8, 11</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>End the line</td>
+    <td>CR</td>
+    <td> <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 7</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table><h3>COMX line editor: Line editing</h3>
+<p><small>Editor: EDIT environment with commands (statement <a href="../entries/EDIT-501015.html">EDIT</a>).</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td>D, then SPACE once for each character</td>
+    <td> <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>CNTL</kbd> + <kbd>C</kbd></td>
+    <td>Leaves the edit mode and keeps the line unchanged. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 57</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Move the cursor</td>
+    <td><kbd>SPACE</kbd></td>
+    <td>Moves the cursor to the right, to one character before the one to change; no other cursor key is described for this mode (to verify). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Insert</td>
+    <td>I, then the characters</td>
+    <td>The characters go in after the position of the cursor. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Replace the character</td>
+    <td>C, then the new characters</td>
+    <td> <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Recall a line</td>
+    <td><a href="../entries/EDIT-501015.html">EDIT</a></td>
+    <td>Shows the line given by the argument and starts the edit mode. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><a href="../entries/EDIT-501015.html">EDIT</a></td>
+    <td>By the line number given as argument. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 55</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Put the line back</td>
+    <td><kbd>CNTL</kbd> + <kbd>S</kbd></td>
+    <td>One option (I, D or C) per pass; a second press leaves the edit mode. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 56</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Delete a line</td>
+    <td>The line number alone, then CR</td>
+    <td> <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 31</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table></div>
 </div>
 </dialog>
+
 
 
 <dialog class="panel" id="tables" aria-labelledby="tables-title">
@@ -12910,7 +12999,7 @@
       <td></td></tr>
   <tr><td rowspan="2">Error messages</td>      <td><code>COMX35_V100_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Errors 0-84 of the manual's appendix; per-entry errors in entry_error.</td></tr>
+      <td>Printed as ERR CODE n; errors 0-84 of the manual's appendix. No statement traps errors. INFERRED from the list of statements <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</td></tr>
   <tr>      <td><code>COMX35_V104_layer</code></td>
       <td class="st-unknown">state not recorded</td>
       <td></td></tr>
@@ -12970,8 +13059,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

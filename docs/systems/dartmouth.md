@@ -56,3 +56,11 @@ Parameter names: the generator writes the formulaic names of `docs/schema/formul
 ## Types, dialect descriptions and comparison with the tests
 
 Moved to `dartmouth-types-and-logs.md` (formal model of types, `dialect.description`, `no_errors`, and the comparison with the DTSS-Win logs T291-T572).
+
+## Notes on the layers (moved from the layer notes, 2026-12-19)
+
+- 1st edition: the manual [1] describes 9 statements besides END; GOSUB, RETURN, DIM, REM, RND, INT and the arrays (its Part II, not available) come from the October 1964 manual [2]. Kurtz [9], quoting the complete manual of June 1964, confirms the 14 statements (LET, PRINT, END, FOR, NEXT, GO TO, IF...THEN, DEF, READ, DATA, DIM, GOSUB, RETURN, REM) and the 10 functions.
+- 2nd edition: the new commands of the time-sharing system (NEW, OLD, CATALOG...) are in the firmware of the GE-235, not in the dialect. Some facts come from the compiler listing of February 1965 [7], the compiler run by DTSS-Win (INFERRED unless tested): it deletes the blanks of a line and chooses the statement by its first letter, then checks only part of the word (LET, DATA, DEF, DIM, END, FOR, IF, INPUT, NEXT, PRINT, READ, STOP in full; RETURN as RET; REM as REM; GO TO as GOTO; GOSUB as GOSU followed by one letter; BA-1 pp. 8-12, 22-23). The addresses of the memory pointers assume that the listing writes LOC in octal, as it does EQO.
+- 3rd edition: from the GE manual of January 1967 [3] and Wikipedia [5] (the Dartmouth manual is not available): also unary minus after the power and the run-time messages. Kurtz [9] confirms INPUT, MAT, SGN, RESTORE, INT as floor and the unary minus (p. 40 of the 1966 manual), and says that development of this version stopped in 1965: this is why the compiler of February 1965 (DTSS-Win) already behaves like it.
+- 4th edition: GE-635; also RANDOMIZE, NUM, DET, COT, RESTORE* and RESTORE$. According to Kurtz [9] most of it ran from spring 1967, described in the Supplement to the 3rd edition manual; the manual of 1968 added only multi-line DEF and CHANGE. Designed with GE, which suggested the strings.
+- Card BASIC: relations written as three-letter words, labels between single quotes, data on cards after END, PAGE and MAT.

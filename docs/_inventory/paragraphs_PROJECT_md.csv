@@ -1,7 +1,7 @@
 ﻿id;riga_da;riga_a;byte;tipo;intestazioni;destinazione_proposta;confidenza;sistemi_citati;segnalazioni;md5_paragrafo;anteprima
 1;1;1;30;heading;BASIC 2 BASIC: working rules;rules_PROJECT_thin;media;;;c4d03c9ac6bb8dc776810f8e2d33aef0;# BASIC 2 BASIC: working rules
 2;3;3;385;paragraph;BASIC 2 BASIC: working rules;rules_PROJECT_thin;media;;;552b4fdf4e4f3360221bbe5adfaa7be1;Encyclopedia of the BASIC dialects of the 8-bit computers of the 1980s. SQLite database (3.37+, `STRICT` table
-3;5;5;260;paragraph;BASIC 2 BASIC: working rules;rules_PROJECT_thin;media;;;1a60e222f8750d38bcd721f5b11686e6;"This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists every `.md` file"
+3;5;5;353;paragraph;BASIC 2 BASIC: working rules;rules_PROJECT_thin;media;;;0ffd36d2161d7e3edf6c4e91a653112e;"This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists the `.md` files "
 4;7;7;19;heading;BASIC 2 BASIC: working rules > Inviolable rules;da_rivedere;da_rivedere;;;7e7f348d628cfa07b151d643f3ecec13;## Inviolable rules
 5;9;18;2148;list;BASIC 2 BASIC: working rules > Inviolable rules;da_rivedere;da_rivedere;dartmouth:1;data;d7df4b1ac8c82ac043f617970f555fb0;"1. **The disk is the only source of truth.** The documents of the claude.ai Project are not working files; do "
 6;20;20;57;heading;"BASIC 2 BASIC: working rules > Who owns what (proposed; confirmed in `docs/INDEX.md`)";da_rivedere;da_rivedere;;;0c1c83562a6805a9c93d2d8bc72aa30b;"## Who owns what (proposed; confirmed in `docs/INDEX.md`)"

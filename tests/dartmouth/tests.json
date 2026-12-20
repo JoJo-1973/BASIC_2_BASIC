@@ -25246,5 +25246,159 @@
   "description": "The line is 87 characters long with 40 letters: does the limit count the blanks? RUN prints OK if whole; then type LIST. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
   "source": "Dartmouth 3rd edition, task 2: the maximum length of a program line is not measured (request of the chat Dartmouth)",
   "covers": []
+ },
+ {
+  "id": "U8 unary plus: +5 and 3*+2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +5",
+   "20 PRINT 3*+2",
+   "30 END"
+  ],
+  "title": "Unary plus: +5 and 3*+2",
+  "description": "Is the unary plus accepted in front of a number (+5) and after an operator (3*+2)? Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: LET A=+5",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A=+5",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "Unary plus: LET A=+5",
+  "description": "Unary plus in a LET. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: 3++2 and 3-+2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 3++2",
+   "20 PRINT 3-+2",
+   "30 END"
+  ],
+  "title": "Unary plus: 3++2 and 3-+2",
+  "description": "Binary plus followed by unary plus, and minus followed by unary plus. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: +(2+3) and +A",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +(2+3)",
+   "20 PRINT +A",
+   "30 END"
+  ],
+  "title": "Unary plus: +(2+3) and +A",
+  "description": "Unary plus before a parenthesised expression and before a variable that is not set. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: IF +1<2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF +1<2 THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "Unary plus: IF +1<2",
+  "description": "Unary plus inside a relation. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: -+2 and +-2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -+2",
+   "20 PRINT +-2",
+   "30 END"
+  ],
+  "title": "Unary plus: -+2 and +-2",
+  "description": "The two orders of the signs. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: +2^2 and -+2^2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +2^2",
+   "20 PRINT -+2^2",
+   "30 END"
+  ],
+  "title": "Unary plus: +2^2 and -+2^2",
+  "description": "Precedence of the unary plus against the power. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: + on a string",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +\"A\"",
+   "20 END"
+  ],
+  "title": "Unary plus: + on a string",
+  "description": "Unary plus before a string literal (a syntax or type error?). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: comparison: -5, 3*-2, 3--2",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -5",
+   "20 PRINT 3*-2",
+   "30 PRINT 3--2",
+   "40 END"
+  ],
+  "title": "Unary plus: comparison: -5, 3*-2, 3--2",
+  "description": "For comparison: the unary minus in the same places. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
  }
 ]

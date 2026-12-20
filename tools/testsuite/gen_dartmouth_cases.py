@@ -277,6 +277,19 @@ def build_type_groups():
     for k in (20, 40):
         out.append(case("U7 REM with blanks: %d letters spaced" % k, "3", ["10 REM " + "A " * k, '20 PRINT "OK"', "30 END"], "Line 10 is REM with %d letters, each followed by a blank" % k,
                         "The line is %d characters long with %d letters: does the limit count the blanks? RUN prints OK if whole; then type LIST." % (7 + 2 * k, k), SRC7, covers=[]))
+    # U8 (request of the chat "Dartmouth" and of Organizzazione, 20/12/2026): the unary plus is a mandatory check of every dialect.
+    SRC8 = "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)"
+    for title, lines, what in (
+            ("+5 and 3*+2", ["10 PRINT +5", "20 PRINT 3*+2", "30 END"], "Is the unary plus accepted in front of a number (+5) and after an operator (3*+2)?"),
+            ("LET A=+5", ["10 LET A=+5", "20 PRINT A", "30 END"], "Unary plus in a LET."),
+            ("3++2 and 3-+2", ["10 PRINT 3++2", "20 PRINT 3-+2", "30 END"], "Binary plus followed by unary plus, and minus followed by unary plus."),
+            ("+(2+3) and +A", ["10 PRINT +(2+3)", "20 PRINT +A", "30 END"], "Unary plus before a parenthesised expression and before a variable that is not set."),
+            ("IF +1<2", ["10 IF +1<2 THEN 30", "20 PRINT 0", "30 PRINT 1", "40 END"], "Unary plus inside a relation."),
+            ("-+2 and +-2", ["10 PRINT -+2", "20 PRINT +-2", "30 END"], "The two orders of the signs."),
+            ("+2^2 and -+2^2", ["10 PRINT +2^2", "20 PRINT -+2^2", "30 END"], "Precedence of the unary plus against the power."),
+            ("+ on a string", ['10 PRINT +"A"', "20 END"], "Unary plus before a string literal (a syntax or type error?)."),
+            ("comparison: -5, 3*-2, 3--2", ["10 PRINT -5", "20 PRINT 3*-2", "30 PRINT 3--2", "40 END"], "For comparison: the unary minus in the same places.")):
+        out.append(case("U8 unary plus: %s" % title, "3", lines, "Unary plus: %s" % title, what + " Report each output line or the error with its line.", SRC8, covers=["mandatory:UNARY_PLUS"]))
     return out
 
 

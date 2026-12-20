@@ -33,12 +33,7 @@ SOURCES = [
 ]
 LAYER = dict(id=L80, code="COMX35_80COL_layer", name="COMX-35 80-column board", kind="LAYER", author="COMX World Operations",
              year=1984,
-             notes="The 80-column video card (MC6845). It replaces the 40-column output with an 80 x 24 text display with lower "
-                   "case, inverse characters, shift lock and a software cursor, by changing the two RAM hooks of the BASIC "
-                   "(input `$428A`, output `$428E`). It adds **no BASIC statement**: the manual describes none; the firmware "
-                   "table at `$C4F0` that holds the words INPUT, DOSCAT, EDIT, LIST, NEW, PEEK, PR, POKE, CALL, CARD, DOSSAVE, "
-                   "DOSDEL, RUN, READ and RETURN is not understood yet (open question). One layer for both ROM versions: the "
-                   "code does not change, only the glyphs (two glyph tables).")
+             notes='The 80-column video card: an 80 x 24 text display, with no new BASIC statement.')
 POINTERS = [  # name, kind, (address, size) or fixed value, points_to, evidence
     ("INPUT_HOOK", "CURRENT", ("addr", 0x428B, 2), "Address bytes of the RAM stub `$428A-$428D` (`CALL addr; RETURN`, 4 bytes) that the BASIC calls to read a key. The firmware writes `$C0E9` here (routine at `$C0E9`). The manual says `$C0EA`: one byte more than the value the code stores.", "INFERRED"),
     ("OUTPUT_HOOK", "CURRENT", ("addr", 0x428F, 2), "Address bytes of the RAM stub `$428E-$4291` that the BASIC calls to print a character (code in RF.1). The firmware writes `$C24A` here. The manual says `$C1BC`, which is the start of the self-test code, not of the output routine; and a stub range up to `$4292`.", "INFERRED"),

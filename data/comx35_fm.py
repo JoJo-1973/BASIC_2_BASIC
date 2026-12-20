@@ -40,15 +40,7 @@ SOURCES = [
 ]
 LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind="LAYER", author="F&M",
              year=None,
-             notes="An extension of the COMX-35 BASIC V1.00 written by F&M (copyright text and name `S.T.J. DE BRUYN` in the program), loaded from "
-                   "tape or EPROM and started with `CALL (@5000)`; `RT` and the [[SPACE]] bar restart the BASIC without it, `CALL (@5000)` brings it back "
-                   "with the program that is in memory. It adds 29 words (numbers 1-34 in the manual's list, with gaps for the changed words "
-                   "READY, LIST, DEFUS, COLOR and EDIT), a screen editor with joystick cursor, [[CNTL]] function keys and the commands for the "
-                   "printer, the TURBO tape system (TOS) and the F&M JOY-CARD. **Storage (INFERRED from the three example tape files and from the "
-                   "strings `CALL(@50E2)` and `USR(@5E8D)` in the program): a new word typed in a line is stored as `CALL (@hhhh)` (statements) or "
-                   "`USR (@hhhh)` (the functions POINT, TYP, JOY1 and JOY2, which carry a flag byte `$01` in the word table), where hhhh is the handler address of the word table, and shown again as the word when the program is listed.** The "
-                   "COMX words keep their values (128 REM... 240 KEY). Programs written with the COMX BASIC load with BLOAD; a program saved with "
-                   "BSAVE holds the BASIC part only, not F&M BASIC (which must be loaded again).")
+             notes='F&M BASIC V2.00: 29 new words, a screen editor with joystick and CNTL function keys.')
 DIALECT = dict(id=DIALECT_FM, code="COMX35_FM_BASIC_V200", name="F&M BASIC", version="V2.00", author="F&M", year=None,
                description="A BASIC for the COMX-35 by F&M, built on the COMX BASIC V1.00: it adds printer, memory and screen-editing words and changes LIST and EDIT.",
                notes="The COMX BASIC V1.00 plus the F&M layer, derived from COMX BASIC V1.00. Year not stated in the sources.")

@@ -39,14 +39,16 @@ INSERT INTO category (id, code, name) VALUES
  (6,'RESERVED_VARIABLE','Reserved variable');
 
 INSERT INTO operator_class (id, code, name, position, description) VALUES
- (1,'ARITHMETIC','Arithmetic',1,'+, -, *, /, power, change of sign'),
- (2,'BITWISE','Bitwise',2,'AND, OR, NOT and similar when they work on single bits'),
- (3,'CONDITIONAL','Conditional',3,'With TRUE = -1 and FALSE = 0: TRUE AND e = e, FALSE AND e = FALSE, TRUE OR e = TRUE, FALSE OR e = e, NOT TRUE = FALSE, NOT FALSE = TRUE; in general NOT e = -e-1'),
- (4,'LOGICAL','Logical',4,'AND, OR, NOT when they work on boolean expressions'),
- (5,'MEMORY','Memory',5,'Direct memory access (e.g. ! ? $ in BBC BASIC)'),
- (6,'RELATIONAL','Relational',6,'Comparisons: =, <, >, <=, >=, <>'),
- (7,'STRING','String',7,'Concatenation (+ or &) and slicing (, or TO)'),
- (8,'GROUPING','Grouping',8,'Parentheses');
+ (10,'FUNCTION_CALL','Function call',1,'Call of an intrinsic function (SIN, ASC...) or of a function defined by the user (FN...): not an operator, but it has a precedence in the table'),
+ (8,'GROUPING','Grouping',2,'Parentheses'),
+ (9,'UNARY_ARITHMETIC','Unary arithmetic',3,'Change of sign and unary plus'),
+ (1,'ARITHMETIC','Arithmetic',4,'+, -, *, /, power, MOD, integer division'),
+ (7,'STRING','String',5,'Concatenation (+ or &) and slicing (, or TO)'),
+ (4,'LOGICAL','Logical',6,'AND, OR, XOR, NOT, IMP, EQV when they work on boolean expressions'),
+ (2,'BITWISE','Bitwise',7,'AND, OR, NOT and similar when they work on single bits'),
+ (3,'CONDITIONAL','Conditional',8,'With TRUE = -1 and FALSE = 0: TRUE AND e = e, FALSE AND e = FALSE, TRUE OR e = TRUE, FALSE OR e = e, NOT TRUE = FALSE, NOT FALSE = TRUE; in general NOT e = -e-1'),
+ (6,'RELATIONAL','Relational',9,'Comparisons: =, <, >, <=, >=, <>, #'),
+ (5,'INDIRECTION','Indirection',10,'Access to memory through an address (? ! $ in BBC BASIC): byte, word, string');
 
 -- The tables that always exist (see table_status), in display order.
 INSERT INTO table_kind (id, code, name, scope, position, description) VALUES
@@ -403,6 +405,12 @@ INSERT INTO action (id, code, name, group_id, description) VALUES
  (352,'FLOW_ON_GOSUB','Computed subroutine call',4,'Call the subroutine at the n-th line of a list'),
  (353,'ERR_TRAP','Trap errors',4,'Set a handler that takes control when an error occurs (ON ERROR GOTO, ONERR GOTO)'),
  (354,'SYS_OS_COMMAND','Pass a command to the operating system or an extension',17,'Hand the rest of the line to the operating system or to a ROM extension, which interprets it (BBC *, OSCLI; Amstrad |; MSX CALL _)'),
+ (356,'OP_INTDIV','Integer division',3,'Division of two numbers that gives the integer part (\ or DIV)'),
+ (357,'OP_IMP','Logical implication',12,'IMP: false only if the first is true and the second false'),
+ (358,'OP_EQV','Logical equivalence',12,'EQV: true if both are true or both false'),
+ (359,'INDIRECT_BYTE','Byte at an address',8,'Indirection operator ? : the byte at the address'),
+ (360,'INDIRECT_WORD','Word at an address',8,'Indirection operator ! : the word (4 bytes in BBC BASIC) at the address'),
+ (361,'INDIRECT_STRING','String at an address',8,'Indirection operator $ : the string at the address'),
  (355,'MEM_EDIT','Examine and change memory interactively',8,'Show a memory address and let the user type a new value for it, one address after another (the examine/change routine of a card or monitor, not a full monitor)');
 UPDATE action SET family = 'PROG_SAVE' WHERE id = 257;
 UPDATE action SET family = 'PROG_LOAD' WHERE id = 258;

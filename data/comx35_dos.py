@@ -46,13 +46,7 @@ SOURCES = [
 
 LAYER = dict(id=L_DOS, code="COMX35_DOS_layer", name="COMX-35 DOS 1.3", kind="LAYER", author="COMX World Operations",
              year=1984,
-             notes="The disk operating system of the COMX-35 (ROM card `fdc.bin` on the disk controller). It adds the "
-                   "sub-commands of the statement `DOS` (CAT, SAVE, LOAD, RUN, URUN, DEL, REN, NEW and the twelve "
-                   "text-file commands). The words are **not tokens of the BASIC ROM**: the base ROM only has the "
-                   "token `DOS` ($AC); the DOS ROM matches the words as text in its own table (INFERRED from the "
-                   "ROM). Manual: DOS Technical Manual V1.3 (20 March 1985); the disk images of the DOS 1.4 "
-                   "system disk were used for the disk layout. The 80-column board has its own front end "
-                   "(DOSCAT, DOSSAVE, DOSDEL, CARD): later layer.")
+             notes='Adds the sub-commands of the statement DOS for the disk controller card.')
 # --- actions: the 12 DOS actions live in data/base.sql (group 9 'Tape and disk', ids 230-241) -----
 _DOS_ACTIONS = ["FILE_CREATE", "FILE_OPEN", "FILE_CLOSE", "FILE_WRITE", "FILE_READ", "FILE_APPEND",
                 "FILE_SET_READ_POINTER", "FILE_SET_WRITE_POINTER", "FILE_GET_READ_POINTER",

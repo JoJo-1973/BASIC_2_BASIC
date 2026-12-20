@@ -6,8 +6,8 @@
 <title>Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,11 +48,11 @@
 <h2>Notes</h2>
 <div class="md"><p>Banner <samp class="answer">ALTAIR BASIC VERSION 2.0 [EIGHT-K VERSION]</samp>; the authors are named in the copyright text printed when <code>A</code> is the answer to <samp class="answer">MEMORY SIZE</samp> <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Year from the taxonomy node Altair BASIC (Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt <samp class="answer">OK</samp>, strings, DEF FN, multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>68</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>68</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a class="missing" href="#characters" data-panel title="Not entered yet">Character codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
   <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1094</small></a></div>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1095</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -76,7 +76,7 @@
 <option value="STATEMENT">Statements (28)</option>
 <option value="FUNCTION">Functions (25)</option>
 <option value="OPERATOR">Operators (12)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (2)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:STRING">&nbsp;&nbsp;&nbsp;String (1)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -369,8 +369,41 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>12</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Parentheses: the expression inside is evaluated first." data-entry="400037">
+    <td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a>
+</td>
+    <td>Parentheses: the expression inside is evaluated first.</td>
+<td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
+    <td class="name"><a href="../entries/plus-400088.html">+</a>
+<small>unary plus</small><span class="tag">redefined</span></td>
+    <td>Unary plus, addition and joining of strings.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
+  <tr data-text="- Change of sign and subtraction." data-entry="400087">
+    <td class="name"><a href="../entries/minus-400087.html">-</a>
+<small>change of sign</small><span class="tag">redefined</span></td>
+    <td>Change of sign and subtraction.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -381,12 +414,12 @@
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
     <td class="name"><a href="../entries/plus-400088.html">+</a>
-<small>unary plus, addition</small><span class="tag">redefined</span></td>
+<small>addition</small><span class="tag">redefined</span></td>
     <td>Unary plus, addition and joining of strings.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="- Change of sign and subtraction." data-entry="400087">
     <td class="name"><a href="../entries/minus-400087.html">-</a>
-<span class="tag">redefined</span></td>
+<small>subtraction</small><span class="tag">redefined</span></td>
     <td>Change of sign and subtraction.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   <tr data-text="/ Division." data-entry="400090">
@@ -398,6 +431,20 @@
     <td class="name"><a href="../entries/caret-400086.html">^</a>
 <span class="tag">redefined</span></td>
     <td>Power.</td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="STRING">
+    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
+    <table class="entries" data-class="STRING">
+  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
+    <td class="name"><a href="../entries/plus-400088.html">+</a>
+<small>joining strings</small><span class="tag">redefined</span></td>
+    <td>Unary plus, addition and joining of strings.</td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
   </tbody>
 </table>
@@ -428,7 +475,7 @@
 
   </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
   <tbody>
@@ -451,328 +498,242 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="STRING">
-    <h4 title="Concatenation (+ or &amp;) and slicing (, or TO)">String</h4>
-    <table class="entries" data-class="STRING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="+ Unary plus, addition and joining of strings." data-entry="400088">
-    <td class="name"><a href="../entries/plus-400088.html">+</a>
-<small>joining strings</small><span class="tag">redefined</span></td>
-    <td>Unary plus, addition and joining of strings.</td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th><th>Layer</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Parentheses: the expression inside is evaluated first." data-entry="400037">
-    <td class="name"><a href="../entries/lparen-rparen-400037.html">( )</a>
-</td>
-    <td>Parentheses: the expression inside is evaluated first.</td>
-<td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td>  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="layer"><span class="pos">2</span>
-    <strong>Altair BASIC 2.0 (8K)</strong> <code>ALTAIR_BASIC_2_0_8K_layer</code></li>
-  <li class="core"><span class="pos">1</span>
-    <strong>Altair BASIC 1.0</strong> <code>ALTAIR_BASIC_1_0_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">2</td>
+    <td>Altair BASIC 2.0 (8K)<br><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
+    <td>Always</td>
+    <td>Micro-Soft</td>
+    <td>1975</td>
+    <td>adds 26, replaces 29, removes 1</td>
+    <td>Adds strings, DEF FN, multi-dimensional arrays and ON...GOSUB; the tokens are renumbered.</td></tr><tr><td class="n">1</td>
+    <td>Altair BASIC 1.0 <small>core</small><br><code>ALTAIR_BASIC_1_0_core</code></td>
+    <td>Always</td>
+    <td>Micro-Soft</td>
+    <td>1975</td>
+    <td>adds 40</td>
+    <td>The first BASIC of the Altair 8800: numbers only, ON...GOTO, one-dimensional arrays.</td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th>    <th>Used in</th><th>Layer</th></tr></thead>
+  <div class="panel-body"><p class="note">68 keywords.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Token</th>    <th>Used in</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
   <tr><td><a class="kw" href="../entries/star-400089.html">*</a></td>
-      <td></td>
 <td class="tokens"><code>$A4</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/plus-400088.html">+</a></td>
-      <td></td>
 <td class="tokens"><code>$A2</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>Also joins strings.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/minus-400087.html">-</a></td>
-      <td></td>
 <td class="tokens"><code>$A3</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/slash-400090.html">/</a></td>
-      <td></td>
 <td class="tokens"><code>$A5</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/lt-400094.html">&lt;</a></td>
-      <td></td>
 <td class="tokens"><code>$AB</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>Relational, in any expression; combined with = and &gt;.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/eq-400095.html">=</a></td>
-      <td></td>
 <td class="tokens"><code>$AA</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a><br><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-400048.html">LET</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>Relational in expressions; also the assignment sign in LET, FOR and DEF.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/gt-400096.html">&gt;</a></td>
-      <td></td>
 <td class="tokens"><code>$A9</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>Relational, in any expression; combined with = and &lt;.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-400024.html">ABS</a></td>
-      <td></td>
 <td class="tokens"><code>$AE</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/AND-400092.html">AND</a></td>
-      <td></td>
 <td class="tokens"><code>$A7</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/ASC-400080.html">ASC</a></td>
-      <td></td>
 <td class="tokens"><code>$BF</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/ATN-400068.html">ATN</a></td>
-      <td></td>
 <td class="tokens"><code>$B9</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/CHRS-400081.html">CHR$</a></td>
-      <td></td>
 <td class="tokens"><code>$C0</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/CLEAR-400044.html">CLEAR</a></td>
-      <td></td>
 <td class="tokens"><code>$99</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/CONT-400047.html">CONT</a></td>
-      <td></td>
 <td class="tokens"><code>$97</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/COS-400066.html">COS</a></td>
-      <td></td>
 <td class="tokens"><code>$B6</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/DATA-400059.html">DATA</a></td>
-      <td></td>
 <td class="tokens"><code>$83</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">DEF</span></td>
-      <td></td>
 <td class="tokens"><code>$96</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/DIM-400057.html">DIM</a></td>
-      <td></td>
 <td class="tokens"><code>$85</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/END-400045.html">END</a></td>
-      <td></td>
 <td class="tokens"><code>$80</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>ROM table at 008EH, last character of each word with bit 7 set, end byte 00H. Token = 80H + index (checked on the syntax checks: TO 9CH, = A3H, GOTO 88H, THEN 9FH, FN 9EH, STEP A1H). Statement tokens 80H-9AH index the dispatch table at 016CH, function tokens ACH-C3H the one at 0049H.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/EXP-400026.html">EXP</a></td>
-      <td></td>
 <td class="tokens"><code>$B3</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/FN-400085.html">FN</a></td>
-      <td></td>
 <td class="tokens"><code>$9E</code></td><td><a href="../entries/DEF-FN-400061.html">DEF FN</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td></td>
 <td class="tokens"><code>$81</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/FRE-400073.html">FRE</a></td>
-      <td></td>
 <td class="tokens"><code>$B0</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOSUB-400010.html">GOSUB</a></td>
-      <td></td>
 <td class="tokens"><code>$8C</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small><br><a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a> <small>(GOSUB...RETURN subroutine call: open)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/GOTO-400009.html">GOTO</a></td>
-      <td></td>
 <td class="tokens"><code>$88</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a><br><a href="../entries/ON-GOTO-400053.html">ON...GOTO</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">IF</span></td>
-      <td></td>
 <td class="tokens"><code>$8A</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/INP-400075.html">INP</a></td>
-      <td></td>
 <td class="tokens"><code>$BA</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/INPUT-400050.html">INPUT</a></td>
-      <td></td>
 <td class="tokens"><code>$84</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/INT-400023.html">INT</a></td>
-      <td></td>
 <td class="tokens"><code>$AD</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LEFTS-400082.html">LEFT$</a></td>
-      <td></td>
 <td class="tokens"><code>$C1</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LEN-400077.html">LEN</a></td>
-      <td></td>
 <td class="tokens"><code>$BC</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LET-400048.html">LET</a></td>
-      <td></td>
 <td class="tokens"><code>$87</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LIST-400043.html">LIST</a></td>
-      <td></td>
 <td class="tokens"><code>$98</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/LOG-400025.html">LOG</a></td>
-      <td></td>
 <td class="tokens"><code>$B2</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/MIDS-400084.html">MID$</a></td>
-      <td></td>
 <td class="tokens"><code>$C3</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEW-400042.html">NEW</a></td>
-      <td></td>
 <td class="tokens"><code>$9A</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/NEXT-400056.html">NEXT</a></td>
-      <td></td>
 <td class="tokens"><code>$82</code></td><td>FOR...NEXT loop <small>(close)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/NOT-400091.html">NOT</a></td>
-      <td></td>
 <td class="tokens"><code>$A0</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/NULL-400065.html">NULL</a></td>
-      <td></td>
 <td class="tokens"><code>$92</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">ON</span></td>
-      <td></td>
 <td class="tokens"><code>$8E</code></td><td><a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a> <small>(GOSUB...RETURN subroutine call: open)</small><br><a href="../entries/ON-GOTO-400053.html">ON...GOTO</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/OR-400093.html">OR</a></td>
-      <td></td>
 <td class="tokens"><code>$A8</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/OUT-400063.html">OUT</a></td>
-      <td></td>
 <td class="tokens"><code>$91</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PEEK-400076.html">PEEK</a></td>
-      <td></td>
 <td class="tokens"><code>$BB</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/POKE-400062.html">POKE</a></td>
-      <td></td>
 <td class="tokens"><code>$94</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/POS-400074.html">POS</a></td>
-      <td></td>
 <td class="tokens"><code>$B1</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/PRINT-400049.html">PRINT</a></td>
-      <td></td>
 <td class="tokens"><code>$95</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/READ-400058.html">READ</a></td>
-      <td></td>
 <td class="tokens"><code>$86</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/REM-400060.html">REM</a></td>
-      <td></td>
 <td class="tokens"><code>$8F</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RESTORE-400020.html">RESTORE</a></td>
-      <td></td>
 <td class="tokens"><code>$8B</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RETURN-400052.html">RETURN</a></td>
-      <td></td>
 <td class="tokens"><code>$8D</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RIGHTS-400083.html">RIGHT$</a></td>
-      <td></td>
 <td class="tokens"><code>$C2</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RND-400071.html">RND</a></td>
-      <td></td>
 <td class="tokens"><code>$B5</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/RUN-400001.html">RUN</a></td>
-      <td></td>
 <td class="tokens"><code>$89</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/SGN-400022.html">SGN</a></td>
-      <td></td>
 <td class="tokens"><code>$AC</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/SIN-400067.html">SIN</a></td>
-      <td></td>
 <td class="tokens"><code>$B7</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">SPC(</span></td>
-      <td></td>
 <td class="tokens"><code>$9D</code></td><td><a href="../entries/PRINT-400049.html">PRINT</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>The parenthesis is part of the reserved word.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/SQR-400070.html">SQR</a></td>
-      <td></td>
 <td class="tokens"><code>$B4</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">STEP</span></td>
-      <td></td>
 <td class="tokens"><code>$A1</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/STOP-400046.html">STOP</a></td>
-      <td></td>
 <td class="tokens"><code>$90</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/STRS-400078.html">STR$</a></td>
-      <td></td>
 <td class="tokens"><code>$BD</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">TAB(</span></td>
-      <td></td>
 <td class="tokens"><code>$9B</code></td><td><a href="../entries/PRINT-400049.html">PRINT</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td>The parenthesis is part of the reserved word.</td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/TAN-400069.html">TAN</a></td>
-      <td></td>
 <td class="tokens"><code>$B8</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td></td>
 <td class="tokens"><code>$9F</code></td><td><a href="../entries/IF-THEN-400051.html">IF...THEN</a></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><span class="kw">TO</span></td>
-      <td></td>
 <td class="tokens"><code>$9C</code></td><td><a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/USR-400072.html">USR</a></td>
-      <td></td>
 <td class="tokens"><code>$AF</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/VAL-400079.html">VAL</a></td>
-      <td></td>
 <td class="tokens"><code>$BE</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/WAIT-400064.html">WAIT</a></td>
-      <td></td>
 <td class="tokens"><code>$93</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr><td><a class="kw" href="../entries/caret-400086.html">^</a></td>
-      <td></td>
 <td class="tokens"><code>$A6</code></td><td></td>
-<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+<td></td><td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -1047,44 +1008,64 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Grouping</td>
+      <td><span class="gap"><code>( )</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">8</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/caret-400086.html">^</a></td>
-      <td class="num">8</td>
       <td>left to right</td></tr>
-  <tr><td class="num">2</td>
+  <tr><td class="num">7</td>
+      <td>Unary arithmetic</td>
       <td><a class="op" href="../entries/minus-400087.html">-</a> <small>change of sign</small></td>
-      <td class="num">7</td>
-      <td></td></tr>
-  <tr><td class="num">3</td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Unary arithmetic</td>
+      <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">6</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/star-400089.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-400090.html">/</a></td>
-      <td class="num">6</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/minus-400087.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-400088.html">+</a></td>
-      <td class="num">5</td>
       <td>left to right</td></tr>
   <tr><td class="num">5</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/minus-400087.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-400088.html">+</a> <small>addition</small></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">5</td>
+      <td>String</td>
+      <td><a class="op" href="../entries/plus-400088.html">+</a> <small>joining strings</small></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">4</td>
+      <td>Relational</td>
       <td><a class="op" href="../entries/lt-400094.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/eq-400095.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-400096.html">&gt;</a></td>
-      <td class="num">4</td>
       <td>left to right</td></tr>
-  <tr><td class="num">6</td>
+  <tr><td class="num">3</td>
+      <td>Bitwise</td>
       <td><a class="op" href="../entries/NOT-400091.html">NOT</a></td>
-      <td class="num">3</td>
-      <td></td></tr>
-  <tr><td class="num">7</td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">2</td>
+      <td>Bitwise</td>
       <td><a class="op" href="../entries/AND-400092.html">AND</a></td>
-      <td class="num">2</td>
       <td>left to right</td></tr>
-  <tr><td class="num">8</td>
+  <tr><td class="num">1</td>
+      <td>Bitwise</td>
       <td><a class="op" href="../entries/OR-400093.html">OR</a></td>
-      <td class="num">1</td>
       <td>left to right</td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -1346,231 +1327,262 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</p></div><div class="md"><p>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. Every code is raised somewhere in the code; descriptions from the conditions.</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">21 errors, 1 not raised by any recorded entry.</p>
+<div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual. No statement traps errors (INFERRED from the list of statements).</p></div><div class="md"><p>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. BREAK, REDO FROM START and EXTRA IGNORED are printed by their own routines. No statement traps errors (INFERRED from the list of statements). Every code is raised somewhere in the code; descriptions from the conditions.</p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr id="err-NF"><td class="num">0</td>
-      <td class="nowrap"><code>?NF ERROR</code></td><td>NEXT without a matching FOR frame on the stack.</td></tr>
-  <tr id="err-SN"><td class="num">2</td>
-      <td class="nowrap"><code>?SN ERROR</code></td><td>Syntax error; also a DATA item that cannot be read (reported in the DATA line).</td></tr>
-  <tr id="err-RG"><td class="num">4</td>
-      <td class="nowrap"><code>?RG ERROR</code></td><td>RETURN without a GOSUB frame.</td></tr>
-  <tr id="err-OD"><td class="num">6</td>
-      <td class="nowrap"><code>?OD ERROR</code></td><td>READ after the last DATA item.</td></tr>
-  <tr id="err-FC"><td class="num">8</td>
-      <td class="nowrap"><code>?FC ERROR</code></td><td>Function call or argument out of range: USR not patched, SIN/COS/TAN/ATN removed at cold start, an integer argument outside its range (negative or 32768 and more for addresses, more than 255 for bytes), LOG of a number &lt;= 0, ASC of an empty string, a length of 0 in LEFT$/RIGHT$/MID$.</td></tr>
-  <tr id="err-OV"><td class="num">10</td>
-      <td class="nowrap"><code>?OV ERROR</code></td><td>Floating-point overflow.</td></tr>
-  <tr id="err-OM"><td class="num">12</td>
-      <td class="nowrap"><code>?OM ERROR</code></td><td>Out of memory: no room for a line, a variable or an array, or the stack would come within 22 bytes of the arrays.</td></tr>
-  <tr id="err-US"><td class="num">14</td>
-      <td class="nowrap"><code>?US ERROR</code></td><td>GOTO, GOSUB, ON or IF to a line that does not exist.</td></tr>
-  <tr id="err-BS"><td class="num">16</td>
-      <td class="nowrap"><code>?BS ERROR</code></td><td>Array subscript out of range.</td></tr>
-  <tr id="err-DD"><td class="num">18</td>
-      <td class="nowrap"><code>?DD ERROR</code></td><td>DIM of an array that already exists (also one created without DIM).</td></tr>
-  <tr id="err-/0"><td class="num">20</td>
-      <td class="nowrap"><code>?/0 ERROR</code></td><td>Division by zero.</td></tr>
-  <tr id="err-ID"><td class="num">22</td>
-      <td class="nowrap"><code>?ID ERROR</code></td><td>INPUT or DEF in direct mode.</td></tr>
-  <tr id="err-TM"><td class="num">24</td>
-      <td class="nowrap"><code>?TM ERROR</code></td><td>A number where a string is needed, or the other way round.</td></tr>
-  <tr id="err-OS"><td class="num">26</td>
-      <td class="nowrap"><code>?OS ERROR</code></td><td>Out of string space, after garbage collection.</td></tr>
-  <tr id="err-LS"><td class="num">28</td>
-      <td class="nowrap"><code>?LS ERROR</code></td><td>String longer than 255 characters.</td></tr>
-  <tr id="err-ST"><td class="num">30</td>
-      <td class="nowrap"><code>?ST ERROR</code></td><td>String formula too complex: more than three temporary strings.</td></tr>
-  <tr id="err-CN"><td class="num">32</td>
-      <td class="nowrap"><code>?CN ERROR</code></td><td>CONT when the program cannot be continued (after an error, an edit or NEW).</td></tr>
-  <tr id="err-UF"><td class="num">34</td>
-      <td class="nowrap"><code>?UF ERROR</code></td><td>FN of a function that has not been defined.</td></tr>
+  <tr id="err-NF"><td class="num">0</td>      <td class="nowrap"><code>NF</code></td><td>NEXT without a matching FOR frame on the stack.</td>
+      <td><a href="../entries/NEXT-400056.html">NEXT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-SN"><td class="num">2</td>      <td class="nowrap"><code>SN</code></td><td>Syntax error; also a DATA item that cannot be read (reported in the DATA line).</td>
+      <td><details><summary>41 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/GOSUB-400010.html">GOSUB</a>, <a href="../entries/GOTO-400009.html">GOTO</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INPUT-400050.html">INPUT</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LET-400048.html">LET</a>, <a href="../entries/LIST-400043.html">LIST</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/NULL-400065.html">NULL</a>, <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a>, <a href="../entries/ON-GOTO-400053.html">ON...GOTO</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/READ-400058.html">READ</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/RUN-400001.html">RUN</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-RG"><td class="num">4</td>      <td class="nowrap"><code>RG</code></td><td>RETURN without a GOSUB frame.</td>
+      <td><a href="../entries/RETURN-400052.html">RETURN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-OD"><td class="num">6</td>      <td class="nowrap"><code>OD</code></td><td>READ after the last DATA item.</td>
+      <td><a href="../entries/READ-400058.html">READ</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-FC"><td class="num">8</td>      <td class="nowrap"><code>FC</code></td><td>Function call or argument out of range: USR not patched, SIN/COS/TAN/ATN removed at cold start, an integer argument outside its range (negative or 32768 and more for addresses, more than 255 for bytes), LOG of a number &lt;= 0, ASC of an empty string, a length of 0 in LEFT$/RIGHT$/MID$.</td>
+      <td><details><summary>45 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ASC-400080.html">ASC</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/CHRS-400081.html">CHR$</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/DIM-400057.html">DIM</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INP-400075.html">INP</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LEFTS-400082.html">LEFT$</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/MIDS-400084.html">MID$</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a>, <a href="../entries/ON-GOTO-400053.html">ON...GOTO</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/OUT-400063.html">OUT</a>, <a href="../entries/PEEK-400076.html">PEEK</a>, <a href="../entries/POKE-400062.html">POKE</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/PRINT-400049.html">PRINT</a>, <a href="../entries/RIGHTS-400083.html">RIGHT$</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/WAIT-400064.html">WAIT</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-OV"><td class="num">10</td>      <td class="nowrap"><code>OV</code></td><td>Floating-point overflow.</td>
+      <td><details><summary>31 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-OM"><td class="num">12</td>      <td class="nowrap"><code>OM</code></td><td>Out of memory: no room for a line, a variable or an array, or the stack would come within 22 bytes of the arrays.</td>
+      <td><details><summary>35 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/DIM-400057.html">DIM</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INPUT-400050.html">INPUT</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LET-400048.html">LET</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/READ-400058.html">READ</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-US"><td class="num">14</td>      <td class="nowrap"><code>US</code></td><td>GOTO, GOSUB, ON or IF to a line that does not exist.</td>
+      <td><details><summary>6 entries</summary><a href="../entries/GOSUB-400010.html">GOSUB</a>, <a href="../entries/GOTO-400009.html">GOTO</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a>, <a href="../entries/ON-GOTO-400053.html">ON...GOTO</a>, <a href="../entries/RUN-400001.html">RUN</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-BS"><td class="num">16</td>      <td class="nowrap"><code>BS</code></td><td>Array subscript out of range.</td>
+      <td><details><summary>34 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INPUT-400050.html">INPUT</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LET-400048.html">LET</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/READ-400058.html">READ</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-DD"><td class="num">18</td>      <td class="nowrap"><code>DD</code></td><td>DIM of an array that already exists (also one created without DIM).</td>
+      <td><a href="../entries/DIM-400057.html">DIM</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-/0"><td class="num">20</td>      <td class="nowrap"><code>/0</code></td><td>Division by zero.</td>
+      <td><details><summary>31 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-ID"><td class="num">22</td>      <td class="nowrap"><code>ID</code></td><td>INPUT or DEF in direct mode.</td>
+      <td><a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/INPUT-400050.html">INPUT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-TM"><td class="num">24</td>      <td class="nowrap"><code>TM</code></td><td>A number where a string is needed, or the other way round.</td>
+      <td><details><summary>48 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ASC-400080.html">ASC</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/CHRS-400081.html">CHR$</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/DIM-400057.html">DIM</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INP-400075.html">INP</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LEFTS-400082.html">LEFT$</a>, <a href="../entries/LEN-400077.html">LEN</a>, <a href="../entries/LET-400048.html">LET</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/MIDS-400084.html">MID$</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a>, <a href="../entries/ON-GOTO-400053.html">ON...GOTO</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/OUT-400063.html">OUT</a>, <a href="../entries/PEEK-400076.html">PEEK</a>, <a href="../entries/POKE-400062.html">POKE</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/PRINT-400049.html">PRINT</a>, <a href="../entries/RIGHTS-400083.html">RIGHT$</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/VAL-400079.html">VAL</a>, <a href="../entries/WAIT-400064.html">WAIT</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-OS"><td class="num">26</td>      <td class="nowrap"><code>OS</code></td><td>Out of string space, after garbage collection.</td>
+      <td><details><summary>10 entries</summary><a href="../entries/plus-400088.html">+</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ASC-400080.html">ASC</a>, <a href="../entries/LEFTS-400082.html">LEFT$</a>, <a href="../entries/LEN-400077.html">LEN</a>, <a href="../entries/MIDS-400084.html">MID$</a>, <a href="../entries/RIGHTS-400083.html">RIGHT$</a>, <a href="../entries/VAL-400079.html">VAL</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-LS"><td class="num">28</td>      <td class="nowrap"><code>LS</code></td><td>String longer than 255 characters.</td>
+      <td><details><summary>10 entries</summary><a href="../entries/plus-400088.html">+</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ASC-400080.html">ASC</a>, <a href="../entries/LEFTS-400082.html">LEFT$</a>, <a href="../entries/LEN-400077.html">LEN</a>, <a href="../entries/MIDS-400084.html">MID$</a>, <a href="../entries/RIGHTS-400083.html">RIGHT$</a>, <a href="../entries/VAL-400079.html">VAL</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-ST"><td class="num">30</td>      <td class="nowrap"><code>ST</code></td><td>String formula too complex: more than three temporary strings.</td>
+      <td><details><summary>37 entries</summary><a href="../entries/lparen-rparen-400037.html">( )</a>, <a href="../entries/star-400089.html">*</a>, <a href="../entries/plus-400088.html">+</a>, <a href="../entries/minus-400087.html">-</a>, <a href="../entries/slash-400090.html">/</a>, <a href="../entries/lt-400094.html">&lt;</a>, <a href="../entries/eq-400095.html">=</a>, <a href="../entries/gt-400096.html">&gt;</a>, <a href="../entries/ABS-400024.html">ABS</a>, <a href="../entries/AND-400092.html">AND</a>, <a href="../entries/ASC-400080.html">ASC</a>, <a href="../entries/ATN-400068.html">ATN</a>, <a href="../entries/COS-400066.html">COS</a>, <a href="../entries/DEF-FN-400061.html">DEF FN</a>, <a href="../entries/EXP-400026.html">EXP</a>, <a href="../entries/FN-400085.html">FN</a>, <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a>, <a href="../entries/FRE-400073.html">FRE</a>, <a href="../entries/IF-THEN-400051.html">IF...THEN</a>, <a href="../entries/INT-400023.html">INT</a>, <a href="../entries/LEFTS-400082.html">LEFT$</a>, <a href="../entries/LEN-400077.html">LEN</a>, <a href="../entries/LOG-400025.html">LOG</a>, <a href="../entries/MIDS-400084.html">MID$</a>, <a href="../entries/NOT-400091.html">NOT</a>, <a href="../entries/OR-400093.html">OR</a>, <a href="../entries/POS-400074.html">POS</a>, <a href="../entries/RIGHTS-400083.html">RIGHT$</a>, <a href="../entries/RND-400071.html">RND</a>, <a href="../entries/SGN-400022.html">SGN</a>, <a href="../entries/SIN-400067.html">SIN</a>, <a href="../entries/SQR-400070.html">SQR</a>, <a href="../entries/STRS-400078.html">STR$</a>, <a href="../entries/TAN-400069.html">TAN</a>, <a href="../entries/USR-400072.html">USR</a>, <a href="../entries/VAL-400079.html">VAL</a>, <a href="../entries/caret-400086.html">^</a></details></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-CN"><td class="num">32</td>      <td class="nowrap"><code>CN</code></td><td>CONT when the program cannot be continued (after an error, an edit or NEW).</td>
+      <td><a href="../entries/CONT-400047.html">CONT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-UF"><td class="num">34</td>      <td class="nowrap"><code>UF</code></td><td>FN of a function that has not been defined.</td>
+      <td><a href="../entries/FN-400085.html">FN</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-BREAK"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BREAK</code></td><td>CTRL-C or STOP: the program stops and <samp class="answer">BREAK IN n</samp> is printed.</td>
+      <td><span class="gap">none recorded</span></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-EXTRA IGNORED"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>EXTRA IGNORED</code></td><td>INPUT with more values than variables: the extra values are dropped and the program goes on.</td>
+      <td><a href="../entries/INPUT-400050.html">INPUT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
+  <tr id="err-REDO FROM START"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>REDO FROM START</code></td><td>INPUT of a value that is not a number: the whole INPUT is asked again.</td>
+      <td><a href="../entries/INPUT-400050.html">INPUT</a></td>
+<td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>1 not entered yet. 35 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 35 entered, 1 not entered. 35 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th><th>Layer</th></tr></thead>
   <tbody>
-  <tr><th colspan="4">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="4">Program lines and statements <small>(5 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><code>0-65529</code> <span class="tag warning">to verify</span></td>
-      <td>The line number parser gives SN when the number would pass 65529.</td>
+      <td>0-65529 <span class="tag warning">to verify</span></td>
+      <td>A larger number gives SN. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
       <td><code>:</code> <span class="tag warning">to verify</span></td>
-      <td>CHRGET (RST 2) treats <code>:</code> like the end of the line.</td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>A statement that does not start with a token is an assignment.</td>
+      <td>Optional <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><code>71 characters</code> <span class="tag warning">to verify</span></td>
-      <td>The whole typed line is counted, line number included (input routine at 048BH <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>). From the 72nd character on the bell rings and the character is not stored.</td>
+      <td>71 characters <span class="tag warning">to verify</span></td>
+      <td>The line number is counted. From the 72nd character on the bell rings and the character is not stored. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 <td class="layer"></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Truth values</th></tr>
+  <tr class="sec"><th colspan="4">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>-1</code> <span class="tag warning">to verify</span></td>
-      <td>Relational operators work in any expression.</td>
+      <td>-1 <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
       <td><code>0</code> <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>NONZERO</code> <span class="tag warning">to verify</span></td>
-      <td>IF tests the sign routine of the expression: any value other than 0 is true. AND, OR and NOT work bit by bit on 16-bit integers.</td>
+      <td>NONZERO <span class="tag warning">to verify</span></td>
+      <td>AND, OR and NOT work bit by bit on 16-bit integers. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Numbers</th></tr>
+  <tr class="sec"><th colspan="4">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Rounding down (floor)</code> <span class="tag warning">to verify</span></td>
-      <td>INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index.</td>
+      <td>Rounding down (floor) <span class="tag warning">to verify</span></td>
+      <td>INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">FOR loops</th></tr>
+  <tr class="sec"><th colspan="4">FOR loops <small>(8 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>FOR does not test the limit: the body always runs once.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>The frame keeps the address of the variable; NEXT adds the step to its current value.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>NEXT adds the step to the current value of the variable. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Also negative. STEP 0: the loop ends only when the variable equals the limit.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>A negative step is allowed. STEP 0 ends the loop only when the variable equals the limit. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Optional</code> <span class="tag warning">to verify</span></td>
-      <td>NEXT without a variable closes the innermost loop.</td>
+      <td>Optional <span class="tag warning">to verify</span></td>
+      <td>NEXT without a variable closes the innermost loop. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code> <span class="tag warning">to verify</span></td>
-      <td>Limit and step are stored as values in the frame.</td>
+      <td>Once, at FOR <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><code>First value past the limit</code> <span class="tag warning">to verify</span></td>
-      <td>The step is added and stored before the comparison: FOR I=1 TO 10 leaves I = 11.</td>
+      <td>First value past the limit <span class="tag warning">to verify</span></td>
+      <td>FOR I=1 TO 10 leaves I = 11. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><code>Restarts the loop</code> <span class="tag warning">to verify</span></td>
-      <td>FOR looks for an open loop on the same variable and removes it, with everything above it, before pushing the new frame (FNDFOR, 027BH).</td>
+      <td>Restarts the loop <span class="tag warning">to verify</span></td>
+      <td>FOR removes an open loop on the same variable, with everything above it, before pushing the new frame. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Keyboard</th></tr>
+  <tr class="sec"><th colspan="4">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Screen output</th></tr>
+  <tr class="sec"><th colspan="4">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>14 columns</code> <span class="tag warning">to verify</span></td>
-      <td>A comma past column 56 starts a new line; the terminal line is 72 columns.</td>
+      <td>14 columns <span class="tag warning">to verify</span></td>
+      <td>A comma past column 56 starts a new line; the terminal line is 72 columns. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Arrays</th></tr>
+  <tr class="sec"><th colspan="4">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>0</code> <span class="tag warning">to verify</span></td>
-      <td>DIM A(n) creates A(0) to A(n).</td>
+      <td>DIM A(n) creates A(0) to A(n). <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Only above a size</code> <span class="tag warning">to verify</span></td>
-      <td>An array of up to 11 elements (0 to 10) exists without DIM <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+      <td>Only above a size <span class="tag warning">to verify</span></td>
+      <td>Up to 11 elements (0 to 10) exist without DIM. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
-      <td><code>255</code> <span class="tag warning">to verify</span></td>
-      <td>The number of dimensions is kept in one byte; no other limit seen in the code <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+      <td>255 <span class="tag warning">to verify</span></td>
+      <td>The number of dimensions is kept in one byte; no other limit seen in the code. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Strings</th></tr>
+  <tr class="sec"><th colspan="4">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>Dynamic</code> <span class="tag warning">to verify</span></td>
-      <td>Any length from 0 to 255 in the string space, whose size is set at cold start (<samp class="answer">STRING SPACE</samp>, 200 bytes by default); garbage collection when it is full.</td>
+      <td>Dynamic <span class="tag warning">to verify</span></td>
+      <td>The length is from 0 to 255. The string space is set at cold start (<samp class="answer">STRING SPACE</samp>, 200 bytes by default) and is compacted when it is full. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>A string variable holds a 4-byte descriptor with the length, so no character ends the string <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a><a class="ref" href="../machines/ALTAIR_8800.html#source-8">[8]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - memory layout and language (BASIC_8K_Ver_2-0_memory_map.md)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A string is a 4-byte descriptor, not an array of characters <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Subroutines</th></tr>
+  <tr class="sec"><th colspan="4">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>Only memory limits the depth.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td>Only memory limits the depth. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td>No check.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Operators</th></tr>
+  <tr class="sec"><th colspan="4">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>Sequence of the single tokens</code> <span class="tag warning">to verify</span></td>
-      <td><code>&lt;</code>, <code>=</code> and <code>&gt;</code> are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs their bit masks (01H, 02H, 04H, table at 004EH), so <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are sequences of two tokens. Same loop in 8K 2.0 (FRMEVL, 09A9H). Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>, not tested.</td>
+      <td>Sequence of the single tokens <span class="tag warning">to verify</span></td>
+      <td><code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> are read as two tokens whose bit masks are combined (table at 004EH). <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>Yes</code> <span class="tag warning">to verify</span></td>
-      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms, because the order does not matter. Spaces between the characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code>, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>, not tested.</td>
+      <td>Yes <span class="tag warning">to verify</span></td>
+      <td><code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> give the same masks as the normal forms. Blanks between the signs are accepted, a repeated sign counts once (<code>&lt;&lt;</code> is <code>&lt;</code>) and <code>&lt;=&gt;</code> is always true. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">Variable types</th></tr>
+  <tr class="sec"><th colspan="4">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>Floating point</code> <span class="tag warning">to verify</span></td>
-      <td>FLOAT32 is the only numeric type and has no suffix.</td>
+      <td>Floating point <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where the type is fixed by the name alone (a trailing <code>$</code> gives a string); DEF there only defines FN functions.</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode.</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_1_0_core</code></td></tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>Arrays and simple variables with the same name are separate <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. Whether a user function and a variable share a slot is da verificare.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td>Arrays and simple variables with the same name are separate. Whether a user function and a variable share a slot is da verificare. <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
   <tbody>
-  <tr><th colspan="4">User functions</th></tr>
+  <tr class="sec"><th colspan="4">User functions <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><code>Local</code> <span class="tag warning">to verify</span></td>
-      <td>The formal parameter holds the value of the call only while the function is evaluated <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
+      <td>Local <span class="tag warning">to verify</span></td>
+      <td></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
@@ -1903,24 +1915,24 @@
       <td>The 8080 stack, shared with the interpreter, below STKTOP.</td>
       <td class="num">18</td>
       <td>limited by memory</td>
-      <td>?OM ERROR</td>
-      <td>?NF ERROR</td>
+      <td>OM</td>
+      <td>NF</td>
       <td>The 18-byte frame of 1.0, marked by the new FOR token 81H. FOR first looks for an open loop on the same variable and removes it with everything above it (FNDFOR, 027BH), checks the stack room (GETSTK, 18 bytes, OM), pushes the frame and goes on: there is no test before the first pass. NEXT walks the FOR frames until it finds its variable (any frame if there is no variable), removing the inner ones; NF if none; <code>NEXT I,J</code> closes two loops. RETURN also removes the open FOR frames.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr id="cs-GOSUB"><td>Subroutine call</td>
       <td>machine stack</td>
       <td>The 8080 stack, shared with the interpreter, below STKTOP.</td>
       <td class="num">6</td>
       <td>limited by memory</td>
-      <td>?OM ERROR</td>
-      <td>?RG ERROR</td>
+      <td>OM</td>
+      <td>RG</td>
       <td>The 6-byte frame of 1.0, marked by the new GOSUB token 8CH; GETSTK checks 6 bytes (OM). RETURN first removes the open FOR frames above it, then needs a GOSUB frame (RG otherwise).</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   <tr id="cs-USER_FUNCTION"><td>Single-line user function</td>
       <td>variables area</td>
       <td>The 6-byte slot of the function in the area of the simple variables.</td>
       <td class="num">6</td>
       <td>limited by memory</td>
-      <td>?OM ERROR</td>
-      <td>?UF ERROR</td>
+      <td>OM</td>
+      <td>UF</td>
       <td>DEF stores the address of the expression and of the parameter variable in the slot of the function (not allowed in direct mode: ID). A call evaluates the argument, saves the current value of the parameter variable on the stack, stores the argument in it, evaluates the expression and restores the old value (0BECH). One parameter, numeric only. Calling a function that has not been defined gives UF. The underflow error column holds UF.</td><td class="ev-col"><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr>
   </tbody>
 </table>
@@ -1983,11 +1995,35 @@
 
 
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="editing-config" id="edit-LINE_EDITOR">
+<h3>Line editor: Line entry</h3>
+<p><small>Maximum line length: see the features.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td><kbd>SHIFT</kbd> + <kbd>O</kbd></td>
+    <td>On an empty line it starts a new line. The same in 2.0 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026<br>INLIN 0386H</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>P</kbd></td>
+    <td>It starts a new input line. The same in 2.0 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026<br>INLIN 0386H</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>End the line</td>
+    <td><kbd>RETURN</kbd></td>
+    <td>The same in 2.0 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>. <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026<br>INLIN 0386H</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
+</table><h3>Line editor: Line editing</h3>
+<p><small>Editor: none: the line is retyped whole.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete a line</td>
+    <td>Line number alone + RETURN</td>
+    <td>An unknown number is ignored, with no error. The same in 2.0 <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> (MAIN at 030BH). <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026<br>MAIN 0222H</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
+</table></div>
 </div>
 </dialog>
+
 <dialog class="panel" id="characters" aria-labelledby="characters-title">
   <header><h2 id="characters-title">Character codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">This table has not been entered yet.</p>
@@ -2020,10 +2056,10 @@
       <td>The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role in 2.0.</td></tr>
   <tr><td rowspan="2">Error messages</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual.</td></tr>
+      <td>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual. No statement traps errors (INFERRED from the list of statements).</td></tr>
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. Every code is raised somewhere in the code; descriptions from the conditions.</td></tr>
+      <td>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. BREAK, REDO FROM START and EXTRA IGNORED are printed by their own routines. No statement traps errors (INFERRED from the list of statements). Every code is raised somewhere in the code; descriptions from the conditions.</td></tr>
   <tr><td rowspan="2">Operator precedence</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
       <td>Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal precedences from left to right; the unary minus applies to its operand first. Relational signs only in IF.</td></tr>
@@ -2080,8 +2116,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

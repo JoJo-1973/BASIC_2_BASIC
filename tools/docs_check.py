@@ -27,7 +27,7 @@ def all_md():
     return sorted(out)
 
 files = all_md()
-index = open(os.path.join(ROOT, 'docs/INDEX.md'), encoding='utf-8').read()
+index = ''.join(open(os.path.join(ROOT, n), encoding='utf-8').read() for n in ['docs/INDEX.md', 'docs/INDEX_sources.md', 'docs/INDEX_archive.md'] if os.path.exists(os.path.join(ROOT, n)))
 listed = set(re.findall(r'^\| ([^|]+?) \|', index, re.M))
 for p in files:
     if p not in listed and not p.startswith(('docs/_inventory/', 'docs/_inbox/')): err(p, 'not in docs/INDEX.md (run tools/docs_inventory.py and tools/docs_index.py)')

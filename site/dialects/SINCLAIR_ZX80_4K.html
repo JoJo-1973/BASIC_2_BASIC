@@ -6,8 +6,8 @@
 <title>Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797705121">
-<script src="../static/theme.js?v=1797705121"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797767927">
+<script src="../static/theme.js?v=1797767927"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,7 +48,7 @@
 <h2>Notes</h2>
 <div class="md"><p>Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
-<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>48</small></a><a href="#operators" data-panel>Operators</a><a class="missing" href="#constructs" data-panel title="Not entered yet">Constructs</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a></div>
+<div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>48</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
@@ -77,7 +77,7 @@
 <option value="STATEMENT">Statements (22)</option>
 <option value="FUNCTION">Functions (8)</option>
 <option value="OPERATOR">Operators (12)</option>
-<option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option><option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option>    </select>
+<option value="OPERATOR:GROUPING">&nbsp;&nbsp;&nbsp;Grouping (1)</option><option value="OPERATOR:UNARY_ARITHMETIC">&nbsp;&nbsp;&nbsp;Unary arithmetic (1)</option><option value="OPERATOR:ARITHMETIC">&nbsp;&nbsp;&nbsp;Arithmetic (5)</option><option value="OPERATOR:BITWISE">&nbsp;&nbsp;&nbsp;Bitwise (3)</option><option value="OPERATOR:RELATIONAL">&nbsp;&nbsp;&nbsp;Relational (3)</option>    </select>
   </label>
   <label>Search
     <input id="filter-text" type="search" placeholder="Name or description…">
@@ -255,8 +255,36 @@
 </section>
 <section class="category-entries" data-category="OPERATOR">
 <h3>Operators <small>12</small></h3>
+  <div class="subgroup" data-class="GROUPING">
+    <h4 title="Parentheses">Grouping</h4>
+    <table class="entries" data-class="GROUPING">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr data-text="( ) Parentheses: the expression inside is evaluated before what surrounds it." data-entry="42">
+    <td class="name"><a href="../entries/lparen-rparen-42.html">( )</a>
+</td>
+    <td>Parentheses: the expression inside is evaluated before what surrounds it.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="subgroup" data-class="UNARY_ARITHMETIC">
+    <h4 title="Change of sign and unary plus">Unary arithmetic</h4>
+    <table class="entries" data-class="UNARY_ARITHMETIC">
+  <thead><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr data-text="- Change of sign and subtraction." data-entry="32">
+    <td class="name"><a href="../entries/minus-32.html">-</a>
+<small>change of sign</small></td>
+    <td>Change of sign and subtraction.</td>
+  </tr>
+  </tbody>
+</table>
+
+  </div>
   <div class="subgroup" data-class="ARITHMETIC">
-    <h4 title="+, -, *, /, power, change of sign">Arithmetic</h4>
+    <h4 title="+, -, *, /, power, MOD, integer division">Arithmetic</h4>
     <table class="entries" data-class="ARITHMETIC">
   <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
@@ -277,7 +305,7 @@
   </tr>
   <tr data-text="- Change of sign and subtraction." data-entry="32">
     <td class="name"><a href="../entries/minus-32.html">-</a>
-</td>
+<small>subtraction</small></td>
     <td>Change of sign and subtraction.</td>
   </tr>
   <tr data-text="/ Integer division, truncated towards zero." data-entry="34">
@@ -314,7 +342,7 @@
 
   </div>
   <div class="subgroup" data-class="RELATIONAL">
-    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;">Relational</h4>
+    <h4 title="Comparisons: =, &lt;, &gt;, &lt;=, &gt;=, &lt;&gt;, #">Relational</h4>
     <table class="entries" data-class="RELATIONAL">
   <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
@@ -337,232 +365,176 @@
 </table>
 
   </div>
-  <div class="subgroup" data-class="GROUPING">
-    <h4 title="Parentheses">Grouping</h4>
-    <table class="entries" data-class="GROUPING">
-  <thead><tr><th>Name</th><th>Description</th></tr></thead>
-  <tbody>
-  <tr data-text="( ) Parentheses: the expression inside is evaluated before what surrounds it." data-entry="42">
-    <td class="name"><a href="../entries/lparen-rparen-42.html">( )</a>
-</td>
-    <td>Parentheses: the expression inside is evaluated before what surrounds it.</td>
-  </tr>
-  </tbody>
-</table>
-
-  </div>
 </section>
 </div>
 <p class="note legend">Tags: <span class="tag usage">direct only</span> typed without a line number, not in a program · <span class="tag usage">program only</span> only in a program line · <span class="tag unimpl">not implemented</span> the interpreter recognizes the token but it does nothing useful · <span class="tag">redefined</span> changes an entry of a lower layer · <span class="tag">container</span> groups other entries.</p>
 
 <dialog class="panel" id="layers" aria-labelledby="layers-title">
   <header><h2 id="layers-title">Layers</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><ol class="stack">
-  <li class="core"><span class="pos">1</span>
-    <strong>Sinclair ZX80 BASIC (4K)</strong> <code>ZX80_4K_core</code></li>
-</ol>
-<p class="note">Each layer adds, redefines or removes entries of the layers below it; the topmost layer wins.</p>
+  <div class="panel-body"><p class="note">The topmost layer wins. A layer adds, replaces or removes entries of the layers below it.</p>
+<table class="layer-table">
+  <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Author</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
+  <tbody><tr><td class="n">1</td>
+    <td>Sinclair ZX80 BASIC (4K) <small>core</small><br><code>ZX80_4K_core</code></td>
+    <td>Always</td>
+    <td>John Grant (Nine Tiles)</td>
+    <td>1980</td>
+    <td>adds 42</td>
+    <td></td></tr></tbody>
+</table>
 </div>
 </dialog>
 
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Keyword</th><th>Abbreviation</th>
-<th>Token</th>    <th>Used in</th></tr></thead>
+  <div class="panel-body"><p class="note">48 keywords, 8 without a token.</p>
+<table class="keywords">
+  <thead><tr><th>Keyword</th><th>Typed as</th><th>Token</th>    <th>Used in</th><th>Notes</th></tr></thead>
   <tbody>
   <tr><td><span class="kw">&#34;</span></td>
-      <td><code>[[SHIFT]] + [[Y]]</code></td>
-<td class="tokens"><code>$01</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>Y</kbd></a></td><td class="tokens"><code>$01</code></td><td></td>
+<td>String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: 10 PRINT "ABC" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.</td></tr>
   <tr><td><span class="kw">(</span></td>
-      <td><code>[[SHIFT]] + [[I]]</code></td>
-<td class="tokens"><code>$DA</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>I</kbd></a></td><td class="tokens"><code>$DA</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
+<td></td></tr>
   <tr><td><span class="kw">)</span></td>
-      <td><code>[[SHIFT]] + [[O]]</code></td>
-<td class="tokens"><code>$D9</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>O</kbd></a></td><td class="tokens"><code>$D9</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/star-33.html">*</a></td>
-      <td><code>[[SHIFT]] + [[P]]</code></td>
-<td class="tokens"><code>$DE</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>P</kbd></a></td><td class="tokens"><code>$DE</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/star-star-31.html">**</a></td>
-      <td><code>[[SHIFT]] + [[H]]</code></td>
-<td class="tokens"><code>$E2</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>H</kbd></a></td><td class="tokens"><code>$E2</code></td><td></td>
+<td>Multi-character operator reduced to a single code.</td></tr>
   <tr><td><a class="kw" href="../entries/plus-35.html">+</a></td>
-      <td><code>[[SHIFT]] + [[K]]</code></td>
-<td class="tokens"><code>$DD</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>K</kbd></a></td><td class="tokens"><code>$DD</code></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">,</span></td>
-      <td><code>[[SHIFT]] + [[.]]</code></td>
-<td class="tokens"><code>$D8</code></td><td><a href="../entries/POKE-20.html">POKE</a><br><a href="../entries/PRINT-8.html">PRINT</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>.</kbd></a></td><td class="tokens"><code>$D8</code></td><td><a href="../entries/POKE-20.html">POKE</a><br><a href="../entries/PRINT-8.html">PRINT</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/minus-32.html">-</a></td>
-      <td><code>[[SHIFT]] + [[J]]</code></td>
-<td class="tokens"><code>$DC</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>J</kbd></a></td><td class="tokens"><code>$DC</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/slash-34.html">/</a></td>
-      <td><code>[[SHIFT]] + [[V]]</code></td>
-<td class="tokens"><code>$DF</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>V</kbd></a></td><td class="tokens"><code>$DF</code></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">;</span></td>
-      <td><code>[[SHIFT]] + [[X]]</code></td>
-<td class="tokens"><code>$D7</code></td><td><a href="../entries/PRINT-8.html">PRINT</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>X</kbd></a></td><td class="tokens"><code>$D7</code></td><td><a href="../entries/PRINT-8.html">PRINT</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/lt-38.html">&lt;</a></td>
-      <td><code>[[SHIFT]] + [[N]]</code></td>
-<td class="tokens"><code>$E5</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>N</kbd></a></td><td class="tokens"><code>$E5</code></td><td></td>
+<td>Appendix II of the manual swaps &gt; and &lt;. <a class="ref" href="../machines/ZX80.html#source-3">[3]<span class="ref-tip"><b>ZX80 character set</b><br>Wikipedia<br>https://en.wikipedia.org/wiki/ZX80_character_set</span></a></td></tr>
   <tr><td><a class="kw" href="../entries/eq-36.html">=</a></td>
-      <td><code>[[SHIFT]] + [[L]]</code></td>
-<td class="tokens"><code>$E3</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-7.html">LET</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>L</kbd></a></td><td class="tokens"><code>$E3</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-7.html">LET</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/gt-37.html">&gt;</a></td>
-      <td><code>[[SHIFT]] + [[M]]</code></td>
-<td class="tokens"><code>$E4</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>M</kbd></a></td><td class="tokens"><code>$E4</code></td><td></td>
+<td>Appendix II of the manual swaps &gt; and &lt;. <a class="ref" href="../machines/ZX80.html#source-3">[3]<span class="ref-tip"><b>ZX80 character set</b><br>Wikipedia<br>https://en.wikipedia.org/wiki/ZX80_character_set</span></a></td></tr>
   <tr><td><a class="kw" href="../entries/ABS-23.html">ABS</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/AND-40.html">AND</a></td>
-      <td><code>[[SHIFT]] + [[2]]</code></td>
-<td class="tokens"><code>$E0</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>2</kbd></a></td><td class="tokens"><code>$E0</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/CHRS-24.html">CHR$</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/CLEAR-18.html">CLEAR</a></td>
-      <td><code>[[X]]</code></td>
-<td class="tokens"><code>$FD</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>X</kbd></a></td><td class="tokens"><code>$FD</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/CLS-19.html">CLS</a></td>
-      <td><code>[[C]]</code></td>
-<td class="tokens"><code>$E8</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>C</kbd></a></td><td class="tokens"><code>$E8</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/CODE-25.html">CODE</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/CONTINUE-4.html">CONTINUE</a></td>
-      <td><code>[[T]]</code></td>
-<td class="tokens"><code>$F9</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>T</kbd></a></td><td class="tokens"><code>$F9</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/DIM-17.html">DIM</a></td>
-      <td><code>[[D]]</code></td>
-<td class="tokens"><code>$E9</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>D</kbd></a></td><td class="tokens"><code>$E9</code></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">FOR</span></td>
-      <td><code>[[F]]</code></td>
-<td class="tokens"><code>$EB</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>F</kbd></a></td><td class="tokens"><code>$EB</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/GO-SUB-12.html">GO SUB</a></td>
-      <td><code>[[V]]</code></td>
-<td class="tokens"><code>$FB</code></td><td>GO SUB...RETURN subroutine call <small>(open)</small></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>V</kbd></a></td><td class="tokens"><code>$FB</code></td><td>GO SUB...RETURN subroutine call <small>(open)</small></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/GO-TO-11.html">GO TO</a></td>
-      <td><code>[[G]]</code></td>
-<td class="tokens"><code>$EC</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>G</kbd></a></td><td class="tokens"><code>$EC</code></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">IF</span></td>
-      <td><code>[[U]]</code></td>
-<td class="tokens"><code>$FA</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>U</kbd></a></td><td class="tokens"><code>$FA</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/INPUT-9.html">INPUT</a></td>
-      <td><code>[[I]]</code></td>
-<td class="tokens"><code>$EE</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>I</kbd></a></td><td class="tokens"><code>$EE</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/LET-7.html">LET</a></td>
-      <td><code>[[K]]</code></td>
-<td class="tokens"><code>$F0</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>K</kbd></a></td><td class="tokens"><code>$F0</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/LIST-1.html">LIST</a></td>
-      <td><code>[[A]]</code></td>
-<td class="tokens"><code>$E6</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>A</kbd></a></td><td class="tokens"><code>$E6</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/LOAD-6.html">LOAD</a></td>
-      <td><code>[[W]]</code></td>
-<td class="tokens"><code>$FC</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>W</kbd></a></td><td class="tokens"><code>$FC</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/NEW-3.html">NEW</a></td>
-      <td><code>[[Q]]</code></td>
-<td class="tokens"><code>$F6</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>Q</kbd></a></td><td class="tokens"><code>$F6</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/NEXT-15.html">NEXT</a></td>
-      <td><code>[[N]]</code></td>
-<td class="tokens"><code>$F3</code></td><td>FOR...NEXT loop <small>(close)</small></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>N</kbd></a></td><td class="tokens"><code>$F3</code></td><td>FOR...NEXT loop <small>(close)</small></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/NOT-39.html">NOT</a></td>
-      <td><code>[[SHIFT]] + [[1]]</code></td>
-<td class="tokens"><code>$DB</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>1</kbd></a></td><td class="tokens"><code>$DB</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/OR-41.html">OR</a></td>
-      <td><code>[[SHIFT]] + [[B]]</code></td>
-<td class="tokens"><code>$E1</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>B</kbd></a></td><td class="tokens"><code>$E1</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/PEEK-26.html">PEEK</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/POKE-20.html">POKE</a></td>
-      <td><code>[[H]]</code></td>
-<td class="tokens"><code>$ED</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>H</kbd></a></td><td class="tokens"><code>$ED</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/PRINT-8.html">PRINT</a></td>
-      <td><code>[[O]]</code></td>
-<td class="tokens"><code>$F4</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>O</kbd></a></td><td class="tokens"><code>$F4</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
-      <td><code>[[J]]</code></td>
-<td class="tokens"><code>$EF</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>J</kbd></a></td><td class="tokens"><code>$EF</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/REM-22.html">REM</a></td>
-      <td><code>[[Y]]</code></td>
-<td class="tokens"><code>$FE</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>Y</kbd></a></td><td class="tokens"><code>$FE</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/RETURN-13.html">RETURN</a></td>
-      <td><code>[[B]]</code></td>
-<td class="tokens"><code>$E7</code></td><td>GO SUB...RETURN subroutine call <small>(close)</small></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>B</kbd></a></td><td class="tokens"><code>$E7</code></td><td>GO SUB...RETURN subroutine call <small>(close)</small></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/RND-27.html">RND</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/RUN-2.html">RUN</a></td>
-      <td><code>[[R]]</code></td>
-<td class="tokens"><code>$F7</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>R</kbd></a></td><td class="tokens"><code>$F7</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/SAVE-5.html">SAVE</a></td>
-      <td><code>[[E]]</code></td>
-<td class="tokens"><code>$EA</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>E</kbd></a></td><td class="tokens"><code>$EA</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/STOP-16.html">STOP</a></td>
-      <td><code>[[S]]</code></td>
-<td class="tokens"><code>$F8</code></td><td></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>K mode</kbd> + <kbd>S</kbd></a></td><td class="tokens"><code>$F8</code></td><td></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/STRS-28.html">STR$</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">THEN</span></td>
-      <td><code>[[SHIFT]] + [[3]]</code></td>
-<td class="tokens"><code>$D5</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>3</kbd></a></td><td class="tokens"><code>$D5</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/TLS-29.html">TL$</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   <tr><td><span class="kw">TO</span></td>
-      <td><code>[[SHIFT]] + [[4]]</code></td>
-<td class="tokens"><code>$D6</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
-</tr>
+<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>4</kbd></a></td><td class="tokens"><code>$D6</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
+<td></td></tr>
   <tr><td><a class="kw" href="../entries/USR-30.html">USR</a></td>
-      <td><em>none</em></td>
-<td class="tokens"></td><td></td>
-</tr>
+<td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
+<td></td></tr>
   </tbody>
 </table>
 </div>
@@ -787,48 +759,64 @@
 
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table class="operators">
-  <thead><tr><th class="num">Order</th><th>Operators</th><th class="num">Precedence</th><th>Associativity</th></tr></thead>
+  <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
+<table class="operators">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
   <tbody>
-  <tr><td class="num">1</td>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Function call</td>
+      <td><span class="gap"><code>function defined by the user</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Grouping</td>
+      <td><span class="gap"><code>( )</code></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">10</td>
+      <td>Arithmetic</td>
       <td><a class="op" href="../entries/star-star-31.html">**</a></td>
-      <td class="num">10</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">2</td>
-      <td><a class="op" href="../entries/minus-32.html">-</a> <small>change of sign</small></td>
-      <td class="num">9</td>
-      <td></td></tr>
-  <tr><td class="num">3</td>
-      <td><a class="op" href="../entries/star-33.html">*</a></td>
-      <td class="num">8</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">4</td>
-      <td><a class="op" href="../entries/slash-34.html">/</a></td>
-      <td class="num">7</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">5</td>
-      <td><a class="op" href="../entries/minus-32.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-35.html">+</a></td>
-      <td class="num">6</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">6</td>
-      <td><a class="op" href="../entries/eq-36.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-37.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-38.html">&lt;</a></td>
-      <td class="num">5</td>
-      <td>left to right</td></tr>
-  <tr><td class="num">7</td>
-      <td><a class="op" href="../entries/NOT-39.html">NOT</a></td>
-      <td class="num">4</td>
-      <td></td></tr>
-  <tr><td class="num">8</td>
-      <td><a class="op" href="../entries/AND-40.html">AND</a></td>
-      <td class="num">3</td>
       <td>left to right</td></tr>
   <tr><td class="num">9</td>
+      <td>Unary arithmetic</td>
+      <td><a class="op" href="../entries/minus-32.html">-</a> <small>change of sign</small></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td>Unary arithmetic</td>
+      <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">8</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/star-33.html">*</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">7</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/slash-34.html">/</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">6</td>
+      <td>Arithmetic</td>
+      <td><a class="op" href="../entries/minus-32.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-35.html">+</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">5</td>
+      <td>Relational</td>
+      <td><a class="op" href="../entries/eq-36.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-37.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-38.html">&lt;</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">4</td>
+      <td>Bitwise</td>
+      <td><a class="op" href="../entries/NOT-39.html">NOT</a></td>
+      <td><span class="gap">not recorded</span></td></tr>
+  <tr><td class="num">3</td>
+      <td>Bitwise</td>
+      <td><a class="op" href="../entries/AND-40.html">AND</a></td>
+      <td>left to right</td></tr>
+  <tr><td class="num">2</td>
+      <td>Bitwise</td>
       <td><a class="op" href="../entries/OR-41.html">OR</a></td>
-      <td class="num">2</td>
       <td>left to right</td></tr>
   </tbody>
 </table>
-<p class="note">From top to bottom: the operators at the top are evaluated first. The precedence is the number used by the manual.</p>
 </div>
 </dialog>
 
@@ -1020,68 +1008,82 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).</p></div><table>
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Description</th></tr></thead>
+  <div class="panel-body"><p class="note">10 errors, 1 not raised by any recorded entry.</p>
+<div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command). No statement traps errors (INFERRED from the list of statements). <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></p></div><table class="errors">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
   <tbody>
-  <tr id="err-OK"><td class="num">0</td>
-      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, <kbd>BREAK</kbd> pressed, or GO TO a line beyond the end of the program.</td></tr>
-  <tr id="err-NEXT_WITHOUT_FOR"><td class="num">1</td>
-      <td class="nowrap"><code>1/m</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td></tr>
-  <tr id="err-VARIABLE_NOT_FOUND"><td class="num">2</td>
-      <td class="nowrap"><code>2/m</code></td><td>Undefined variable (also an array that has not been dimensioned).</td></tr>
-  <tr id="err-SUBSCRIPT_OUT_OF_RANGE"><td class="num">3</td>
-      <td class="nowrap"><code>3/m</code></td><td>Array subscript out of range, or error while computing the subscript.</td></tr>
-  <tr id="err-OUT_OF_MEMORY"><td class="num">4</td>
-      <td class="nowrap"><code>4/m</code></td><td>Out of memory for a new variable, a longer string or the screen.</td></tr>
-  <tr id="err-SCREEN_FULL"><td class="num">5</td>
-      <td class="nowrap"><code>5/m</code></td><td>No more room on the screen (PRINT).</td></tr>
-  <tr id="err-OVERFLOW"><td class="num">6</td>
-      <td class="nowrap"><code>6/m</code></td><td>Result outside the range from -32768 to 32767.</td></tr>
-  <tr id="err-RETURN_WITHOUT_GOSUB"><td class="num">7</td>
-      <td class="nowrap"><code>7/m</code></td><td>RETURN without a matching GO SUB.</td></tr>
-  <tr id="err-INPUT_AS_COMMAND"><td class="num">8</td>
-      <td class="nowrap"><code>8/m</code></td><td>INPUT can only be used in a program.</td></tr>
-  <tr id="err-STOP"><td class="num">9</td>
-      <td class="nowrap"><code>9/m</code></td><td>STOP statement executed; CONTINUE resumes from the next line.</td></tr>
+  <tr id="err-OK"><td class="num">0</td>      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, <kbd>BREAK</kbd> pressed, or GO TO a line beyond the end of the program.</td>
+      <td><span class="gap">none recorded</span></td>
+</tr>
+  <tr id="err-NEXT_WITHOUT_FOR"><td class="num">1</td>      <td class="nowrap"><code>1/m</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td>
+      <td><a href="../entries/NEXT-15.html">NEXT</a></td>
+</tr>
+  <tr id="err-VARIABLE_NOT_FOUND"><td class="num">2</td>      <td class="nowrap"><code>2/m</code></td><td>Undefined variable (also an array that has not been dimensioned).</td>
+      <td><details><summary>32 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NEXT-15.html">NEXT</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+</tr>
+  <tr id="err-SUBSCRIPT_OUT_OF_RANGE"><td class="num">3</td>      <td class="nowrap"><code>3/m</code></td><td>Array subscript out of range, or error while computing the subscript.</td>
+      <td><details><summary>31 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+</tr>
+  <tr id="err-OUT_OF_MEMORY"><td class="num">4</td>      <td class="nowrap"><code>4/m</code></td><td>Out of memory for a new variable, a longer string or the screen.</td>
+      <td><details><summary>9 entries</summary><a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/LIST-1.html">LIST</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/STRS-28.html">STR$</a></details></td>
+</tr>
+  <tr id="err-SCREEN_FULL"><td class="num">5</td>      <td class="nowrap"><code>5/m</code></td><td>No more room on the screen (PRINT).</td>
+      <td><a href="../entries/PRINT-8.html">PRINT</a></td>
+</tr>
+  <tr id="err-OVERFLOW"><td class="num">6</td>      <td class="nowrap"><code>6/m</code></td><td>Result outside the range from -32768 to 32767.</td>
+      <td><details><summary>30 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+</tr>
+  <tr id="err-RETURN_WITHOUT_GOSUB"><td class="num">7</td>      <td class="nowrap"><code>7/m</code></td><td>RETURN without a matching GO SUB.</td>
+      <td><a href="../entries/RETURN-13.html">RETURN</a></td>
+</tr>
+  <tr id="err-INPUT_AS_COMMAND"><td class="num">8</td>      <td class="nowrap"><code>8/m</code></td><td>INPUT can only be used in a program.</td>
+      <td><a href="../entries/INPUT-9.html">INPUT</a></td>
+</tr>
+  <tr id="err-STOP"><td class="num">9</td>      <td class="nowrap"><code>9/m</code></td><td>STOP statement executed; CONTINUE resumes from the next line.</td>
+      <td><a href="../entries/STOP-16.html">STOP</a></td>
+</tr>
   </tbody>
 </table>
+
 </div>
 </dialog>
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p>3 not entered yet. 11 to verify.</p><table class="features">
+  <div class="panel-body"><p class="note">36 characteristics: 33 entered, 3 not entered. 11 to verify.</p>
+<table class="features">
+  <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><th colspan="3">Program lines and statements</th></tr>
+  <tr class="sec"><th colspan="3">Program lines and statements <small>(4 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td><code>1-9999</code></td>
+      <td>1-9999</td>
       <td>Line 0 is not stored: what follows the number runs as a direct command (<code>0 PRINT 1</code> prints <samp class="answer">1</samp> and ends with report <samp class="answer">0/-2</samp>; tested on the machine). A number above 9999 (e.g. <code>10000 PRINT 1</code>) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td><code>No</code></td>
+      <td>No</td>
       <td></td>
 </tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
-      <td><code>None</code></td>
+      <td>None</td>
       <td></td>
 </tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td><code>Mandatory</code></td>
+      <td>Mandatory</td>
       <td>Every statement starts with a keyword.</td>
 </tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Truth values</th></tr>
+  <tr class="sec"><th colspan="3">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>-1</code></td>
+      <td>-1</td>
       <td></td>
 </tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
@@ -1089,145 +1091,145 @@
       <td></td>
 </tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td><code>NONZERO</code></td>
+      <td>NONZERO</td>
       <td>AND, OR and NOT work bit by bit: NOT 1 = -2, which is true.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Numbers</th></tr>
+  <tr class="sec"><th colspan="3">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td><code>Truncation towards zero</code></td>
+      <td>Truncation towards zero</td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">FOR loops</th></tr>
+  <tr class="sec"><th colspan="3">FOR loops <small>(8 of 8 entered)</small></th></tr>
   <tr id="feature-FOR_RUNS_ONCE"><td>The body of a FOR loop is always executed at least once</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td></td>
 </tr>
   <tr id="feature-FOR_VARIABLE_CHANGEABLE"><td>The loop variable can be changed inside the loop</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td></td>
 </tr>
   <tr id="feature-FOR_STEP"><td>FOR has a STEP</td>
-      <td><code>No</code></td>
-      <td>The counter always increases by 1.</td>
+      <td>No</td>
+      <td></td>
 </tr>
   <tr id="feature-NEXT_VARIABLE"><td>The variable after NEXT</td>
-      <td><code>Required</code></td>
-      <td>NEXT without a variable is a syntax error.</td>
+      <td>Required</td>
+      <td></td>
 </tr>
   <tr id="feature-FOR_LIMIT_EVALUATED"><td>When the limit (and the step) are evaluated</td>
-      <td><code>Once, at FOR</code></td>
+      <td>Once, at FOR</td>
       <td>The limit is stored in the loop variable when FOR runs.</td>
 </tr>
   <tr id="feature-FOR_VALUE_AFTER_LOOP"><td>Value of the loop variable after the last iteration</td>
-      <td><code>Limit + 1</code></td>
+      <td>Limit + 1</td>
       <td></td>
 </tr>
   <tr id="feature-FOR_NESTING_CHECK"><td>NEXT must match the innermost open loop</td>
-      <td><code>No</code></td>
+      <td>No</td>
       <td>NEXT looks only at the variable it names; the nesting of loops is not checked.</td>
 </tr>
   <tr id="feature-FOR_REENTRY"><td>FOR on a variable that already is a loop variable</td>
-      <td><code>Restarts the loop</code></td>
+      <td>Restarts the loop</td>
       <td>A second FOR on the same letter rewrites the same variable (value, limit and line).</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Keyboard</th></tr>
+  <tr class="sec"><th colspan="3">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td>With the K cursor a key enters the whole keyword; functions are typed letter by letter.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Screen output</th></tr>
+  <tr class="sec"><th colspan="3">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td><code>8 columns</code></td>
-      <td>4 zones on the 32-column screen.</td>
+      <td>8 columns</td>
+      <td></td>
 </tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td><code>No</code></td>
+      <td>No</td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Arrays</th></tr>
+  <tr class="sec"><th colspan="3">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
       <td><code>0</code></td>
-      <td><code>DIM A(n)</code> creates the elements A(0) to A(n).</td>
+      <td></td>
 </tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td><code>Always</code> <span class="tag warning">to verify</span></td>
-      <td>An array must be declared with DIM before use. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td>
+      <td>Always <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
       <td><code>1</code> <span class="tag warning">to verify</span></td>
-      <td>Only one subscript. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Strings</th></tr>
+  <tr class="sec"><th colspan="3">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td><code>Dynamic</code> <span class="tag warning">to verify</span></td>
-      <td>Strings of any length, the empty string included; no DIM for strings.</td>
+      <td>Dynamic <span class="tag warning">to verify</span></td>
+      <td>The empty string is allowed; there is no DIM for strings.</td>
 </tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td><code>Code 1</code> <span class="tag warning">to verify</span></td>
-      <td>The character with code 1 ends a string variable in memory; the empty string is just the terminator (ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>, inferred on an emulator).</td>
+      <td>Code 1 <span class="tag warning">to verify</span></td>
+      <td>The empty string is just the terminator. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></td>
 </tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
-      <td>A string has no elements to index and no slicing.</td>
+      <td>No <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Subroutines</th></tr>
+  <tr class="sec"><th colspan="3">Subroutines <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-GOSUB_NESTING"><td>Nested subroutine calls</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td></td>
 </tr>
   <tr id="feature-GOSUB_RECURSION"><td>A subroutine can call itself</td>
-      <td><code>Yes</code></td>
+      <td>Yes</td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Operators</th></tr>
+  <tr class="sec"><th colspan="3">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
-      <td>Only =, &gt; and &lt; exist: there is no &lt;=, &gt;= or &lt;&gt; (ROM keyword and operator tables <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>).</td>
+      <td>None <span class="tag warning">to verify</span></td>
+      <td>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">Variable types</th></tr>
+  <tr class="sec"><th colspan="3">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td><code>16-bit integer</code> <span class="tag warning">to verify</span></td>
-      <td>The only numeric type: integers from -32768 to 32767.</td>
+      <td>16-bit integer <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td><code>None</code> <span class="tag warning">to verify</span></td>
+      <td>None <span class="tag warning">to verify</span></td>
       <td></td>
 </tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td><code>Not applicable</code> <span class="tag warning">to verify</span></td>
-      <td>One numeric type.</td>
+      <td>Not applicable <span class="tag warning">to verify</span></td>
+      <td></td>
 </tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td><code>No</code> <span class="tag warning">to verify</span></td>
+      <td>No <span class="tag warning">to verify</span></td>
       <td>An array can have the same name as a variable: they are different variables.</td>
 </tr>
   </tbody>
   <tbody>
-  <tr><th colspan="3">User functions</th></tr>
+  <tr class="sec"><th colspan="3">User functions <small>(0 of 1 entered)</small></th></tr>
   <tr id="feature-FORMAL_PARAMETER_SCOPE"><td>Scope of the formal parameters of a user function</td>
-      <td><em>not entered</em></td>
+      <td><span class="gap">not entered</span></td>
       <td></td>
 </tr>
   </tbody>
@@ -2963,11 +2965,68 @@
 
 
 
-<dialog class="panel" id="constructs" aria-labelledby="constructs-title">
-  <header><h2 id="constructs-title">Constructs</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">This table has not been entered yet.</p>
+<dialog class="panel" id="editing" aria-labelledby="editing-title">
+  <header><h2 id="editing-title">Editing</h2><button type="button" class="close" aria-label="Close">✕</button></header>
+  <div class="panel-body"><div class="editing-config" id="edit-LINE_EDITOR">
+<h3>Line editor: Line entry</h3>
+<p><small>Maximum line length: see the features. The same editor works in the input area for a command and for a program line.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td><kbd>SHIFT</kbd> + <kbd>0</kbd></td>
+    <td>RUBOUT. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>NEWLINE</kbd>, EDIT, then NEWLINE</td>
+    <td>EDIT replaces the input line with a program line, or with an empty one if there is no program; NEWLINE then submits it. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>End the line</td>
+    <td><kbd>NEWLINE</kbd></td>
+    <td>Ignored while the inverse S symbol (syntax error) is shown. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table><h3>Line editor: Line editing</h3>
+<p><small>Editor: a command or a key recalls the line.</small></p>
+<table class="editing-rows">
+  <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td>Delete the character</td>
+    <td><kbd>SHIFT</kbd> + <kbd>0</kbd></td>
+    <td>RUBOUT: the symbol or token to the left of the cursor. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Cancel the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>NEWLINE</kbd>, EDIT, then NEWLINE</td>
+    <td>Throws away the input line. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>End the line</td>
+    <td><kbd>NEWLINE</kbd></td>
+    <td>Ignored while the inverse S symbol is shown. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Move the cursor</td>
+    <td><kbd>SHIFT</kbd> + <kbd>5</kbd></td>
+    <td>Cursor left, over one symbol or token. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Move the cursor</td>
+    <td><kbd>SHIFT</kbd> + <kbd>8</kbd></td>
+    <td>Cursor right, over one symbol or token. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Insert</td>
+    <td>any character or keyword key</td>
+    <td>Inserted to the left of the cursor. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Recall a line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>NEWLINE</kbd></td>
+    <td>EDIT. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>104</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>7</kbd></td>
+    <td>Cursor up: the preceding line. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>103</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>6</kbd></td>
+    <td>Cursor down: the next line. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>103</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><kbd>SHIFT</kbd> + <kbd>9</kbd></td>
+    <td>HOME: no line is chosen (line 0). <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>103</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Put the line back</td>
+    <td><kbd>NEWLINE</kbd></td>
+    <td>The whole line is submitted, not only the part left of the cursor; a line with the same number is replaced. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Delete a line</td>
+    <td>line number alone, then NEWLINE</td>
+    <td> <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>105</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
+</table></div>
 </div>
 </dialog>
+
 
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
@@ -3102,7 +3161,7 @@ This writes the machine code over the REM text.</td>
       <td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr>
   <tr><td rowspan="1">Error messages</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command).</td></tr>
+      <td>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command). No statement traps errors (INFERRED from the list of statements). <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td></tr>
   <tr><td rowspan="1">Operator precedence</td>      <td><code>ZX80_4K_core</code></td>
       <td class="st-complete">complete</td>
       <td></td></tr>
@@ -3138,8 +3197,8 @@ This writes the machine code over the REM text.</td>
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797705121"></script>
-<script src="../static/search.js?v=1797705121"></script>
-<script src="../static/dialect.js?v=1797705121"></script>
+<script src="../static/search_index.js?v=1797767927"></script>
+<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/dialect.js?v=1797767927"></script>
 </body>
 </html>

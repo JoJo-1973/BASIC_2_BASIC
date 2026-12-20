@@ -59,8 +59,8 @@ def usage_mode(e, explicit=None):
     if e["cat"] == "COMMAND":
         return "DIRECT"
     return "BOTH" if e["cat"] in ("FUNCTION", "OPERATOR") or e["name"] in USAGE_BOTH else "PROGRAM"
-OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "MEMORY": 5,
-                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8}
+OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4, "INDIRECTION": 5,
+                  "RELATIONAL": 6, "STRING": 7, "GROUPING": 8, "UNARY_ARITHMETIC": 9, "FUNCTION_CALL": 10}
 
 # ---------------------------------------------------------------------
 # Dialect identity
@@ -73,8 +73,7 @@ MACHINE = dict(id=2, code="FX700P", name="Casio FX-700P", manufacturer="Casio", 
                      "26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and "
                      "$0800-$0FFF (source [4]). Options: FA-3 cassette interface, mini printer.")
 # Machines that share the dialect: the same calculator with less memory and a keyboard
-# without the F functions (according to the editor's sources). Their key combinations are
-# in PB100_ABBREVIATIONS.
+# without the F functions (according to the editor's sources).
 # Video, sound and options are those of the FX-700P: only the installed RAM differs (statement of the user, 2026-12-05).
 SAME_FACTS = dict(video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE")
 OTHER_MACHINES = [
@@ -188,54 +187,50 @@ DATA_TYPES = [
 # code, value, verified, notes. Nothing is verified on the real machine.
 FEATURES = [
     ("LINE_NUMBERS", "1-9999", False, "A line with the same number as an existing one replaces it."),
-    ("MULTIPLE_STATEMENTS", "Yes", False,
-     "A line holds up to 62 characters, line number included. VAC and EXP cannot be used in a multistatement."),
+    ("MULTIPLE_STATEMENTS", "Yes", False, "VAC and EXP cannot be used in a multistatement."),
     ("STATEMENT_SEPARATOR", ":", False, None),
-    ("LET", "Absent", False, "There is no LET keyword: an assignment is written `variable = expression`."),
+    ("LET", "Absent", False, None),
     ("TRUE_VALUE", "None", False, "Comparisons can only be written in IF: they produce no value."),
-    ("FALSE_VALUE", "None", False, "Comparisons can only be written in IF: they produce no value."),
-    ("TRUTH_TEST", "Comparison only", False, "IF needs a comparison; a number alone is not a condition."),
+    ("FALSE_VALUE", "None", False, None),
+    ("TRUTH_TEST", "Comparison only", False, None),
     ("INTEGER_CONVERSION", "Truncation (the decimal part is cut off)", False,
      "Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID."),
     ("MODAL_KEYBOARD", "Both", False,
      "With S the alphabet keys give statements (one-key commands), with F functions; "
      "everything can also be typed letter by letter."),
     ("TAB_ZONE_WIDTH", "None", False,
-     "No zones: after ',' the next item is shown on a cleared display, after ';' it follows the previous one."),
-    ("VARIABLE_TAB_STOPS", "Yes", False, "CSR n (0-11) inside PRINT shows the next item from position n."),
+     "After ',' the next item is shown on a cleared display, after ';' it follows the previous one."),
+    ("VARIABLE_TAB_STOPS", "Yes", False, None),
     ("FOR_RUNS_ONCE", "Yes", False,
-     "From the PokecomGO2 simulator (source [9]): `FOR I=5 TO 1` executes the body once. Weak evidence: in its code "
-     "the test that should skip the loop always succeeds, so it never skips. Not tested on the real machine."),
+     "From the PokecomGO2 simulator: `FOR I=5 TO 1` executes the body once. [9] Weak evidence: in its code "
+     "the test that should skip the loop always succeeds. Not tested on the real machine."),
     ("FOR_VARIABLE_CHANGEABLE", "Yes", False,
-     "From the PokecomGO2 simulator (source [9]): `I=I+4` inside `FOR I=1 TO 10` gives 5, then 10, then the loop "
-     "ends. Not tested on the real machine."),
-    ("ARRAY_BASE", "0", False, "A(0) is the memory A, A(1) the memory B, and so on. [1]"),
-    ("DIM_REQUIREMENT", "Never", False, "Arrays need no declaration: they are a view of the memories. [1]"),
-    ("MAX_ARRAY_DIMENSIONS", "1", False, "The arrays have a single subscript. [1]"),
-    ("STRINGS_AS_ARRAYS", "No", False, "A string is not an array of characters; MID takes part of $. Not tested."),
+     "From the PokecomGO2 simulator: `I=I+4` inside `FOR I=1 TO 10` gives 5, then 10, then the loop "
+     "ends. [9] Not tested on the real machine."),
+    ("ARRAY_BASE", "0", False, None),
+    ("DIM_REQUIREMENT", "Never", False, None),
+    ("MAX_ARRAY_DIMENSIONS", "1", False, "Only arrays with one subscript appear in the manual. [1]"),
+    ("STRINGS_AS_ARRAYS", "No", False, "MID takes part of $. Not tested."),
     ("SHARED_NAME_SPACE", "Yes", False,
-     "A$ uses the memory of A, A(1) is B, and K$(0)-K$(9) are the memories K-T. [8] The numeric variables, the "
-     "character variables and the arrays all live in the same 26 memories A-Z."),
+     "A$ uses the memory of A, A(1) is B, and K$(0)-K$(9) are the memories K-T. [8]"),
     ("STRING_TERMINATOR", "None", False,
-     "A$-Z$ store their length in the last nibble of the memory, so no character ends them; the exclusive $ has a "
-     "length byte and also ends with `$FF` (source [7]). Not tested."),
+     "A$-Z$ store their length in the last nibble of the memory; the exclusive $ has a length byte and also ends "
+     "with `$FF`. [7] Not tested."),
     ("LINE_MAX_CHARS", "62 characters", False,
-     "The line number is counted: \"the number of characters which can be written on one line must be 62 or less, "
-     "including the line number\" (PRINT section, p. 46 of the PB-100 manual [12]); the display also accepts 62 "
-     "characters of input (p. 10 [12]). What happens beyond the limit is not stated. Not tested."),
-    ("STRING_STORAGE", "Fixed", False,
-     "A$-Z$ hold up to 7 characters in the memory of the numeric variable; the exclusive $ up to 30. [1]"),
-    ("FOR_STEP", "Yes", False, "FOR ... TO ... STEP. [1]"),
-    ("NEXT_VARIABLE", "Required", False, "NEXT is followed by the variable of the loop. [1]"),
+     "The line number is counted. [12] p. 46 The display also accepts 62 characters of input. [12] p. 10 "
+     "What happens beyond the limit is not stated. Not tested."),
+    ("STRING_STORAGE", "Fixed", False, None),
+    ("FOR_STEP", "Yes", False, None),
+    ("NEXT_VARIABLE", "Required", False, None),
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", False,
-     "The FOR stack entry holds the value of TO and the value of STEP (source [7]), so they are computed once."),
-    ("GOSUB_NESTING", "Yes", False, "Up to 8 levels. [1] The GOSUB stack has 8 places. [7]"),
+     "The FOR stack entry holds the value of TO and the value of STEP, so they are computed once. [7]"),
+    ("GOSUB_NESTING", "Yes", False, None),
     ("GOSUB_RECURSION", "Yes", False, "Follows from the stack: a subroutine can call itself within the 8 levels. Not tested."),
-    ("RELATIONAL_COMPOUND", "One token each", False, "≠, ≥ and ≤ are single characters with their own token ($0F, $0B, $0D), typed with [[SHIFT]] and a key."),
-    ("RELATIONAL_REVERSED", "Not applicable", False, "There are no multi-character forms to reverse."),
-    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, "Numbers are 10-digit mantissa with an exponent (the memory format is in Variables in memory)."),
+    ("RELATIONAL_COMPOUND", "One token each", False, None),
+    ("RELATIONAL_REVERSED", "Not applicable", False, None),
+    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, None),
     ("TYPE_DECLARATION", "None", False, None),
-    ("MIXED_NUMERIC_MODES", "Not applicable", False, "One numeric type; a number and a character string cannot be mixed (error 6 when the same memory is read both ways)."),
+    ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
 ]
 
 # Loops and subroutines in memory (source [7], the FX-700P data formats; words are 4-bit, sizes in nibbles).
@@ -342,21 +337,21 @@ KEYWORDS = [
     ("INPUT", None), ("PRINT", None), ("CSR", None), ("GOTO", None), ("IF", None), ("THEN", None),
     ("GOSUB", None), ("RETURN", None), ("FOR", None), ("TO", None), ("STEP", None), ("NEXT", None),
     ("STOP", None), ("END", None), ("VAC", None), ("LIST", None), ("RUN", None), ("CLEAR", None),
-    ("MODE", None), ("SET", None), ("DEFM", None), ("KEY", None), ("LEN(", "The token includes the opening parenthesis."), ("MID(", "The token includes the opening parenthesis."),
-    ("VAL(", "The token includes the opening parenthesis."), ("SAVE", None), ("LOAD", None), ("PUT", None), ("GET", None), ("VER", None),
+    ("MODE", None), ("SET", None), ("DEFM", None), ("KEY", None), ("LEN(", None), ("MID(", None),
+    ("VAL(", None), ("SAVE", None), ("LOAD", None), ("PUT", None), ("GET", None), ("VER", None),
     ("SIN", None), ("COS", None), ("TAN", None), ("ASN", None), ("ACS", None), ("ATN", None),
     ("SQR", None), ("EXP", None), ("LN", None), ("LOG", None), ("INT", None), ("FRAC", None),
-    ("ABS", None), ("SGN", None), ("RND(", "The token includes the opening parenthesis."), ("RAN#", None),
-    ("π", "Constant pi: a character (code $1B), not a token."),
-    ("+", None), ("-", None), ("*", None), ("/", None), ("↑", "Power: x↑y."),
-    ("=", "Assignment and comparison."), ("≠", "Not equal (one character)."),
-    (">", None), ("≥", "One character."), ("<", None), ("≤", "One character."),
+    ("ABS", None), ("SGN", None), ("RND(", None), ("RAN#", None),
+    ("π", None),
+    ("+", None), ("-", None), ("*", None), ("/", None), ("↑", None),
+    ("=", None), ("≠", None),
+    (">", None), ("≥", None), ("<", None), ("≤", None),
 ]
 
 # Abbreviations: the key combination that types each keyword (manual pp. 5-7).
 # "S + key" = shift-in mode, "F + key" = function mode; the key is named by its
 # main symbol. EE is the exponent key. Keywords not listed: typed letter by letter.
-# They are entered for the FX-700P (machine_id); the PB-100 and PC-4 have PB100_ABBREVIATIONS.
+# They go to key_code: S keys on all the machines, F keys on the FX-700P only.
 _ABBR_RAW = {
     # S + alphabet keys: one-key commands
     "GOSUB": "S + A", "FOR": "S + S", "TO": "S + D", "STEP": "S + F", "NEXT": "S + G",
@@ -377,16 +372,6 @@ _ABBR_RAW = {
 # PB-100 and TRS-80 PC-4 (PC-4 manual pp. 5-6, the same as the PB-100 manual; images from the
 # editor, who read the key legends): the shift-in keys are those of the FX-700P (S + A = GOSUB,
 # ..., S + . = ↑, S + EE = π), but there is no F key: the functions are typed letter by letter.
-def _keys(v):
-    """"S + A" -> "[[SHIFT]] + [[A]]"; a keyword typed as itself (one character) has no abbreviation (empty text)."""
-    if " + " not in v:
-        return ""
-    mod, key = v.split(" + ")
-    return "[[%s]] + [[%s]]" % ({"S": "SHIFT", "F": "F"}[mod], key)
-
-
-ABBREVIATIONS = {k: _keys(v) for k, v in _ABBR_RAW.items()}
-PB100_ABBREVIATIONS = {k: _keys(v) for k, v in _ABBR_RAW.items() if not v.startswith("F + ")}
 
 # Tokens (source [5]): one byte, from $80. Operators and π are character codes,
 # not tokens: their code is given too, with a note.
@@ -574,7 +559,7 @@ LAYER_TABLES = [
                                        "MODE 7 and 8 switch the printer on and off, and SAVE, LOAD, VER, PUT and GET "
                                        "use the tape recorder."),
     ("KEYBOARD_CODES", "TO_DO", "KEY gives the character of the key pressed; whether keys have codes is not known."),
-    ("ERRORS", "COMPLETE", "Shown as {{ERRn Pa-l}}: n = error code, a = program area, l = line number "
+    ("ERRORS", "COMPLETE", "No statement traps errors (inferred from the list of statements). Shown as {{ERRn Pa-l}}: n = error code, a = program area, l = line number "
                            "(in manual calculation only {{ERRn}}). There is no error 8."),
     ("OPERATOR_PRECEDENCE", "PARTIAL", "From p. 10: functions, power, multiplication and division, addition and "
                                       "subtraction; left to right at the same level (the manual's example "
@@ -967,7 +952,7 @@ ENTRIES = [
           [("OP_POWER", "FULL", None)], orig="x↑y", assoc=LEFT, prec=4, op="ARITHMETIC", ret=("REAL", None, None))],
       notes="The left operand can be negative only when the right operand is a natural number.", page="12"),
     E("-", "OPERATOR", "Change of sign and subtraction.", [
-        F(S(K("-"), P("operand", att=True)), {"operand": dict(descr="Operand of a unary operator.", ev=None)}, [("OP_NEG", "FULL", None)], orig=None, prec=5, op="ARITHMETIC",
+        F(S(K("-"), P("operand", att=True)), {"operand": dict(descr="Operand of a unary operator.", ev=None)}, [("OP_NEG", "FULL", None)], orig=None, prec=5, assoc="NONE", op="UNARY_ARITHMETIC",
           title="Change of sign", ret=("REAL", None, None)),
         F(binary("-"), OPERANDS, [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
           title="Subtraction", ret=("REAL", None, None))],
@@ -990,7 +975,7 @@ ENTRIES = [
             "(7 characters, 30 for $).", page="24"),
     E("( )", "OPERATOR", "Parentheses: the expression inside is calculated first.", [
         F(S(L("("), P("expression", "NUM_EXPR", att=True), L(")", att=True)), {"expression": dict(descr="Numeric expression calculated first.")},
-          [("OP_GROUP", "FULL", None)], orig=None, op="GROUPING", ret=("REAL", None, None))], page="10"),
+          [("OP_GROUP", "FULL", None)], orig=None, assoc="NONE", op="GROUPING", ret=("REAL", None, None))], page="10"),
 ]
 
 for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("≠", "OP_NE", "Not equal"), (">", "OP_GT", "Greater than"),
@@ -1395,24 +1380,37 @@ def generate():
     error_codes = {x[0] for x in ERRORS}
     for code, number, descr in ERRORS:
         w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr)))
+    w(row("function_call_precedence", dict(layer_id=layer_id, kind="INTRINSIC", precedence=6, evidence="MANUAL",
+                                           source_id=SRC_MANUAL, page="10",
+                                           notes="Functions are calculated first, before the power.")))
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
         w(row("error_rule", dict(layer_id=layer_id, selector=selector, selector_value=value, error_code=code,
                                  cause=cause, verified=verified)))
     w("")
     keyword_id = {}
-    assert set(ABBREVIATIONS) <= {k[0] for k in KEYWORDS}, set(ABBREVIATIONS) - {k[0] for k in KEYWORDS}
+    assert set(_ABBR_RAW) <= {k[0] for k in KEYWORDS}, set(_ABBR_RAW) - {k[0] for k in KEYWORDS}
     assert set(TOKENS) <= {k[0] for k in KEYWORDS}, set(TOKENS) - {k[0] for k in KEYWORDS}
     for i, (text, notes) in enumerate(KEYWORDS, start=1):
         keyword_id[text] = ID + i
         w(row("keyword", dict(id=ID + i, layer_id=layer_id, text=text, notes=notes)))
-        # key combinations: FX-700P keyboard, then PB-100 / PC-4 keyboard
-        w(row("abbreviation", dict(keyword_id=ID + i, machine_id=MACHINE["id"], text=ABBREVIATIONS.get(text, ""))))
-        for m in OTHER_MACHINES:
-            w(row("abbreviation", dict(keyword_id=ID + i, machine_id=m["id"], text=PB100_ABBREVIATIONS.get(text, ""))))
+        # a keyword with no key combination on a machine keeps an empty abbreviation row; the combinations are in key_code
+        for m in machines:
+            v = _ABBR_RAW.get(text, "")
+            if " + " not in v or (v.startswith("F + ") and m is not MACHINE):
+                w(row("abbreviation", dict(keyword_id=ID + i, machine_id=m["id"], text="")))
         if text in TOKENS:
             w(row("token", dict(keyword_id=ID + i, hex_value=TOKENS[text],
                                 notes="Character code, not a token." if text in CHARACTER_TOKENS else None)))
+    # keys that type the keywords: S = shift-in (all the machines), F = function mode (FX-700P only)
+    for text, v in _ABBR_RAW.items():
+        if " + " not in v:
+            continue
+        mod, key = v.split(" + ")
+        shared = mod == "S"
+        w(row("key_code", dict(layer_id=layer_id, machine_id=None if shared else MACHINE["id"], key=key,
+                               modifier="SHIFT" if shared else "F", keyword_id=keyword_id[text],
+                               notes="[1] pp. 5-7 [12] p. 7 [13] pp. 5-6" if shared else "[1] pp. 5-7")))
     w("")
 
     names = [(e["name"], e["cat"]) for e in ENTRIES]

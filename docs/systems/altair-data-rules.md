@@ -40,3 +40,9 @@ LINE_MAX_CHARS: 69 characters (1.0) and 71 (2.0), the typed line with its number
 ## Editing (2026-12-19)
 
 One configuration `LINE_EDITOR`, class NONE, default, in the 1.0 layer; the 2.0 layer inherits it (the same routine, read in [6]). Rows: ENTRY delete the character (SHIFT + O, back arrow), cancel the line (SHIFT + P, @), end the line (RETURN); EDIT delete a line (line number alone + RETURN: an unknown number is ignored). Evidence INFERRED, source the listing [1]. No automatic line numbers. The line length is in LINE_MAX_CHARS.
+
+## Notes of the characteristics, operators, errors (2026-12-20)
+
+- Notes of the characteristics are in `FEAT_NOTES` (data/altair.py): they do not repeat the value, the reference follows the full stop; a note that only repeated is removed (None).
+- Operator classes: unary minus and plus are UNARY_ARITHMETIC, parentheses GROUPING, string joining STRING; associativity NONE on the unary operators, NOT and the parentheses; LEFT on the binary ones (read in the code, INFERRED). Altair has no MOD, integer division, IMP, EQV, XOR or indirection operators. No `function_call_precedence` row: the listings give no precedence of a function call, only its operand rule.
+- Error messages are the short code (`OD`); the printed form is in the notes of the table ERRORS. 2.0 adds BREAK, REDO FROM START and EXTRA IGNORED (read in [6]: 0276H, 0838H, 08F3H) (printed by their own routines). Neither version has a statement that traps errors, so every error keeps `trappable` 1 and the notes of ERRORS say "No statement traps errors" (user, 2026-12-20: 0 only where a trapping mechanism exists).

@@ -17,6 +17,7 @@ cap: 15 KB
 - Every row that follows the layers has `layer_id`, `operation` (`ADD` / `REPLACE` / `REMOVE`) and `redefines_id`. **The layer with the highest position wins; `REMOVE` hides the row.**
 - A redefinition **copies the whole entry**, not just the differences. `redefines_id` points to the previous entry and `difference_notes` explains what changes (e.g. INPUT that in the core accepts only numbers and in a later layer also strings and a prompt).
 - These follow the layers: `entry`, `keyword`, `data_type`, `variable_kind`, `parameter_kind`, `error`, `construct`, `feature`. The `v_dialect_*` views return the rebuilt dialect.
+- `error.trappable` (default 1): 0 = the program cannot trap the error (e.g. REDO FROM START, BREAK: examples, not a complete list: each owner records the ones of the dialect). Only where the dialect has a trapping mechanism (ON ERROR, ERR_TRAP): a dialect with none keeps 1 on every error and says "No statement traps errors." in the notes of the table ERRORS (user decision 2026-12-20); the page shows those in a second table (A37). The message is stored in the short form as the ROM has it (no initial `?`, no final ` ERROR`, no `IN n`); the printed form and encoded values go in the notes of the table ERRORS (`table_status.notes`).
 
 Example: the C64 shows *BASIC 2.0* = core 1.0 + layer 2.0 and *Simons' BASIC* = core 1.0 + layer 2.0 + Simons layer.
 

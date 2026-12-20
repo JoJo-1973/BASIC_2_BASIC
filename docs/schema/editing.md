@@ -37,4 +37,4 @@ Table kind `EDITING` (mandatory, dialect scope). Two tables per configuration of
 ## Checks
 
 - Must be empty: `v_editor_row_problem` (operation in the wrong table, row of a removed configuration).
-- Lists for owners: `v_editor_config_gap` (class EDIT_ENVIRONMENT without the entry EDIT, configuration without rows, layer with no default configuration).
+- Lists for owners: `v_editor_config_gap` (class EDIT_ENVIRONMENT without the entry EDIT, configuration without rows, dialect with editor configurations where no layer of its stack has a default: the default can sit in a lower layer, inheritance counts).

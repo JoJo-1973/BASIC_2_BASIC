@@ -56,3 +56,6 @@ D-0202 | 2026-12-14 | Dartmouth | entry.no_errors stays 0 for the entries withou
 D-0205 | 2026-12-14 | Dartmouth | parameter names and descriptions follow docs/schema/formulaic-parameters.md; free names kept for PRINT label/string, RND x, MAT and CHANGE...TO (dossier) | data/dartmouth.py
 D-0211 | 2026-12-14 | Dartmouth | PRINT: all items are the parameter item; second form PRINT "text" item for a literal string followed by an expression with no separator (user decision, via Organizzazione) | data/dartmouth.py
 D-0223 | 2026-12-14 | GE-235 | owner of docs/systems/ge235*.md, tools/gecos/ and tests/dartmouth/emulator/ is the chat Disassemblatore GE-235 (slug ge235); tests/dartmouth/EMULATOR_COMPARE.md is kept by Test, which receives the emulator log from ge235 | PROJECT.md
+D-0254 | 2026-12-18 | Dartmouth | no_errors = 1 for Dartmouth REM and STOP (1st edition REM; 2nd edition and Card STOP; tests of DTSS-Win, INFERRED) | docs/systems/dartmouth.md
+D-0263 | 2026-12-18 | COMX-35 | errors observed on the machine are entered as TESTED rows next to the ROM rows; where they disagree both stay and the cause says so | docs/systems/comx35.md
+D-0264 | 2026-12-18 | GE-235 | GE-235 emulator, trap off: overflow in multiply gives 0, in add, subtract and divide it leaves the first operand (INFERRED from DTSS-Win T351, T353, T569..T572) | docs/systems/ge235.md

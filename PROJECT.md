@@ -2,7 +2,7 @@
 
 Encyclopedia of the BASIC dialects of the 8-bit computers of the 1980s. SQLite database (3.37+, `STRICT` tables) built from generators; Letos is **only for consulting** it. Working folder `C:\Users\stefa\Documents\BASIC_2_BASIC`, public repository `https://github.com/JoJo-1973/BASIC_2_BASIC`, site on GitHub Pages. All project texts are in English; replies to the user are in Italian.
 
-This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists every `.md` file with owner and state. The previous 230 KB `PROJECT.md` is kept in `docs/archive/PROJECT_frozen_2026-12-06.md` (md5 21888ad83e026787ff5d21613940f87a).
+This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists the `.md` files with owner and state (the source files and the archive are in `docs/INDEX_sources.md` and `docs/INDEX_archive.md`). The previous 230 KB `PROJECT.md` is kept in `docs/archive/PROJECT_frozen_2026-12-06.md` (md5 21888ad83e026787ff5d21613940f87a).
 
 ## Inviolable rules
 

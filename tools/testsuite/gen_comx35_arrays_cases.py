@@ -25,7 +25,7 @@ CASES = []
 
 
 def add(title, keys, why, covers):
-    CASES.append((title, keys, why, ["feature:" + c for c in covers]))
+    CASES.append((title, keys, why, [c if ":" in c else "feature:" + c for c in covers]))
 
 
 add("DIM requirement: numeric arrays", ["A(10)=1", "PRINT A(10)", "A(11)=1", "A(1,1)=1", "PRINT A(1)"], "A numeric array used without DIM: size 10 accepted? 11? two subscripts?", ["DIM_REQUIREMENT"])
@@ -39,6 +39,13 @@ add("DIM fixes the length of the strings", ["DIM C$(3)", "C$(1)=" + Q + "ABCDEFG
 add("shared names: numeric", ["A=5", "A(1)=7", "PRINT A", "PRINT A(1)", "PRINT A(0)"], "A and A(1) one variable or two.", ["SHARED_NAME_SPACE"])
 add("shared names: after DIM", ["DIM A(3)", "A=9", "PRINT A", "PRINT A(0)", "PRINT A(1)"], "A scalar with the name of a DIMed array.", ["SHARED_NAME_SPACE"])
 add("shared names: string", ["A$=" + Q + "X" + Q, "C$(1)=" + Q + "Y" + Q, "PRINT A$", "PRINT C$(1)", "PRINT C$"], "A string and a string array.", ["SHARED_NAME_SPACE"])
+
+# the unary plus (mandatory check, user decision 20/12/2026; request of Organizzazione), appended at the end so that earlier ids stay
+U = "mandatory:UNARY_PLUS"
+add("unary plus: numbers", ["PRINT +5", "PRINT 3*+2", "A=+5", "PRINT A", "PRINT +(2+3)"], "Is +5 accepted? after an operator, in a LET, before parentheses.", [U])
+add("unary plus: signs together", ["PRINT 3++2", "PRINT 3-+2", "PRINT -+2", "PRINT +-2", "PRINT +B"], "Plus followed by plus, minus plus, plus minus, plus a variable not set.", [U])
+add("unary plus: precedence and strings", ["PRINT +2^2", "PRINT -+2^2", "PRINT +" + Q + "A" + Q, "A$=+" + Q + "A" + Q, "PRINT 3--2"], "Precedence against the power, on a string, and the unary minus for comparison.", [U])
+add("unary plus: integer variables", ["DEFINT I", "I=+5", "PRINT I", "PRINT +I/2", "PRINT 5-+-5"], "An integer stays an integer under the unary plus?", [U])
 
 
 def main():
